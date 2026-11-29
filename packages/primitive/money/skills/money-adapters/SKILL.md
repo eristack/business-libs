@@ -15,35 +15,31 @@ sources:
 
 # @eristack/money — Adapters
 
-Hub: `packages/primitive/money/docs/adapters.md`. Open **one** subpath guide for the layer you wire:
+Next file is `docs/wiring-production.md` only. Subpath names below are the exports in that guide, not extra files to open.
 
-| Subpath | Doc | Use |
-| --- | --- | --- |
-| `./drizzle` | `docs/drizzle.md` | SQL columns, pack/unpack, naming |
-| `./rest` | `docs/rest.md` | `parseMoneyJSON` / `serializeMoney` |
-| `./zod` | `docs/zod.md` | Zod **4** only (peer `^4.0.0`) |
-| `./express` | `docs/express.md` | `readMoney` / `sendMoney` |
-| `./nest` | `docs/nest.md` | `ParseMoneyPipe` |
-| `./client` | `docs/client.md` | `reviveMoney` after fetch |
-| `./react` | `docs/react.md` | TanStack Form string helpers |
+| Subpath | Use |
+| --- | --- |
+| `./drizzle` | SQL columns, pack/unpack, naming |
+| `./rest` | `parseMoneyJSON` / `serializeMoney` |
+| `./zod` | Zod **4** only (peer `^4.0.0`) |
+| `./express` | `readMoney` / `sendMoney` |
+| `./nest` | `ParseMoneyPipe` |
+| `./client` | `reviveMoney` after fetch |
+| `./react` | TanStack Form string helpers |
 
 ## Three representations
 
 | Layer | Shape |
 | --- | --- |
 | Wire / forms | `{ currency, amount }` strings |
-| App SQL | Flat `*_amount` + `currency` ([Drizzle](./drizzle.md)) |
+| App SQL | Flat `*_amount` + `currency` |
 | Hash-chained ledger | Decimal **text** in hash — never numeric SQL |
 
 ## Quick picks
 
-**Postgres line table:** load `drizzle.md` — `moneyField` + shared `currency`.
+**Postgres line table:** `moneyField` + shared `currency` in wiring-production.
 
-**API body → Money:** load `rest.md` or `zod.md` (not both unless you need both layers).
-
-**Express route:** `express.md` wraps `rest.md`.
-
-**Browser after fetch:** `client.md`. **Form state:** `react.md` (strings in state, Money on submit).
+**API body → Money:** `parseMoneyJSON` or Zod. **Express** wraps the REST helpers. **Browser after fetch:** `reviveMoney`. **Form state:** strings, `Money` on submit.
 
 **QUPS / shared row currency:** `createAmountOnlyFieldValidators({ currency })` + `submitAmountOnlyFormValue` — flat amount strings, not nested MoneyJSON.
 
