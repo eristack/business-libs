@@ -17,6 +17,7 @@ export type CatalogPackage = {
 };
 
 export type KnowledgeCatalog = {
+  /** SHA-256 prefix of `packages`. Not a timestamp. */
   generatedAt: string;
   packages: CatalogPackage[];
 };

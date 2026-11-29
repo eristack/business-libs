@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -224,9 +225,14 @@ function validateRecipes(recipes, catalog, localSkills) {
   }
 }
 
+/** Stable id of the package rows. Same catalog content → same file, no clock skew. */
+function catalogContentId(catalog) {
+  return createHash("sha256").update(JSON.stringify(catalog)).digest("hex").slice(0, 16);
+}
+
 function renderCatalogTs(catalog) {
   const payload = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: catalogContentId(catalog),
     packages: catalog,
   };
   return `// AUTO-GENERATED — run pnpm --filter @eristack/ai-knowledge sync
@@ -290,13 +296,6 @@ function writeOrCheck(filePath, next) {
   return true;
 }
 
-function normalizeMapForCheck(content) {
-  return content.replace(
-    /"generatedAt":\s*"[^"]*"/,
-    '"generatedAt": "<ignored>"',
-  );
-}
-
 function main() {
   const catalog = collectCatalog();
   if (catalog.some((pkg) => pkg.name === SELF_NAME)) {
@@ -312,26 +311,10 @@ function main() {
   const localSkillsTs = renderLocalSkillsTs(localSkills);
   const skillUpdate = updateRecommendSkill(catalog);
 
-  let ok = true;
-  if (CHECK) {
-    const existingCatalog = fs.existsSync(catalogOut)
-      ? fs.readFileSync(catalogOut, "utf8")
-      : "";
-    const nextNorm = normalizeMapForCheck(catalogTs);
-    const prevNorm = normalizeMapForCheck(existingCatalog);
-    if (nextNorm !== prevNorm) {
-      console.error(`Drift detected: ${path.relative(repoRoot, catalogOut)}`);
-      ok = false;
-    }
-    ok = writeOrCheck(recipesOut, recipesTs) && ok;
-    ok = writeOrCheck(localSkillsOut, localSkillsTs) && ok;
-    if (skillUpdate) ok = writeOrCheck(recommendSkillPath, skillUpdate) && ok;
-  } else {
-    ok = writeOrCheck(catalogOut, catalogTs) && ok;
-    ok = writeOrCheck(recipesOut, recipesTs) && ok;
-    ok = writeOrCheck(localSkillsOut, localSkillsTs) && ok;
-    if (skillUpdate) ok = writeOrCheck(recommendSkillPath, skillUpdate) && ok;
-  }
+  let ok = writeOrCheck(catalogOut, catalogTs);
+  ok = writeOrCheck(recipesOut, recipesTs) && ok;
+  ok = writeOrCheck(localSkillsOut, localSkillsTs) && ok;
+  if (skillUpdate) ok = writeOrCheck(recommendSkillPath, skillUpdate) && ok;
 
   if (!ok) {
     console.error(
