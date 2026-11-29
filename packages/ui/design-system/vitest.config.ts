@@ -1,5 +1,4 @@
 import { defineConfig } from "vitest/config";
+import { eristackTest } from "../../../internal/vitest-config.mjs";
 
-export default defineConfig({
-  test: { include: ["tests/**/*.test.{ts,tsx}"] },
-});
+export default defineConfig({ test: eristackTest({ include: ["tests/**/*.test.{ts,tsx}"] }) });
