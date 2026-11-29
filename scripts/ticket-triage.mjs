@@ -24,6 +24,8 @@ function usage() {
   process.exit(1);
 }
 
+const ARCHIVE_DIR = path.join(TICKETS_DIR, "archive");
+
 function listTicketFiles() {
   return fs
     .readdirSync(TICKETS_DIR)
@@ -34,6 +36,25 @@ function listTicketFiles() {
         !f.endsWith("-index-maintainer-priority-stack.md"),
     )
     .sort();
+}
+
+/** `file` may be `name.md` or `archive/name.md`. */
+function resolveTicketFile(file) {
+  const direct = path.join(TICKETS_DIR, file);
+  if (fs.existsSync(direct)) return direct;
+  const archived = path.join(ARCHIVE_DIR, path.basename(file));
+  if (fs.existsSync(archived)) return archived;
+  return direct;
+}
+
+function newestIngestDate() {
+  const names = [...listTicketFiles()];
+  if (fs.existsSync(ARCHIVE_DIR)) {
+    for (const f of fs.readdirSync(ARCHIVE_DIR)) {
+      if (f.endsWith(".md")) names.push(f);
+    }
+  }
+  return names.map(ingestDate).filter(Boolean).sort().at(-1) ?? "";
 }
 
 function ingestDate(filename) {
@@ -91,7 +112,7 @@ function collectReferencedFiles(triage) {
 function cmdList(day) {
   for (const f of listTicketFiles()) {
     if (day && ingestDate(f) !== day) continue;
-    const meta = parseTicketMeta(path.join(TICKETS_DIR, f));
+    const meta = parseTicketMeta(resolveTicketFile(f));
     const tag = isBatchIndex(f) ? "index" : meta.kind;
     console.log(
       [ingestDate(f), tag.padEnd(10), meta.feasibility.padEnd(14), meta.package, f].join(" | "),
@@ -110,7 +131,7 @@ function cmdStack(day, asMarkdown) {
     console.log(`| Rank | P | File | Package | Notes |`);
     console.log(`| ---: | --- | --- | --- | --- |`);
     for (const r of filtered) {
-      const meta = parseTicketMeta(path.join(TICKETS_DIR, r.file));
+      const meta = parseTicketMeta(resolveTicketFile(r.file));
       console.log(
         `| ${r.rank} | ${r.priority ?? ""} | \`${r.file}\` | ${meta.package} | ${r.notes ?? ""} |`,
       );
@@ -119,7 +140,7 @@ function cmdStack(day, asMarkdown) {
   }
 
   for (const r of filtered) {
-    const meta = parseTicketMeta(path.join(TICKETS_DIR, r.file));
+    const meta = parseTicketMeta(resolveTicketFile(r.file));
     console.log(
       `${String(r.rank).padStart(3)} ${(r.priority ?? "").padEnd(2)} ${r.file} — ${meta.package} — ${r.notes ?? ""}`,
     );
@@ -133,9 +154,34 @@ function cmdCheck() {
   const errors = [];
 
   for (const f of files) {
-    if (!refs.has(f)) {
+    if (!refs.has(f) && !refs.has(`archive/${f}`)) {
       errors.push(`Unlisted ticket: ${f} (add to triage.yaml stack or backlog)`);
     }
+  }
+
+  const batchIndexes = new Set(
+    (triage.batches ?? []).map((batch) => batch.index).filter(Boolean),
+  );
+  for (const row of triage.done ?? []) {
+    if (!row.file) continue;
+    if (!fs.existsSync(resolveTicketFile(row.file))) {
+      errors.push(`Done entry missing file: ${row.file}`);
+    } else if (
+      !batchIndexes.has(row.file) &&
+      !String(row.file).startsWith("archive/")
+    ) {
+      errors.push(
+        `Done ticket is still in tickets/ (move to tickets/archive/): ${row.file}`,
+      );
+    }
+  }
+
+  const newest = newestIngestDate();
+  const asOfCompact = triage.as_of?.replace(/-/g, "") ?? "";
+  if (newest && asOfCompact && newest > asOfCompact) {
+    errors.push(
+      `as_of ${triage.as_of} is older than ticket date ${newest}. Set as_of to that day.`,
+    );
   }
 
   for (const row of triage.stack ?? []) {

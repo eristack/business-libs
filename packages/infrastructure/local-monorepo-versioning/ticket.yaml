@@ -6,4 +6,4 @@ scope: Private monorepo version.lock.json bump math without Changesets.
 skills:
   - local-monorepo-versioning-core
 subscriptions:
-  - tickets/20261102-112500-suggestion-local-monorepo-versioning-eristack.md
+  - tickets/archive/20261102-112500-suggestion-local-monorepo-versioning-eristack.md
