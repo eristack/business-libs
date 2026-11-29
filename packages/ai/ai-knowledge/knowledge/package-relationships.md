@@ -32,7 +32,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/fraction` | Exact rationals `{ num, den }`, approximate irrationals | Recipe/BOM ratios — **not** tax % (use percent) |
 | `@eristack/uom` | Qty + fixed-ratio conversion | stock-movement, inventory forms (before qups money lines) |
 | `@eristack/timestamp` | Instant vs wall time | data-grid wall filters, fiscal-calendar, SQL adapters |
-| `@eristack/address` | Postal address normalization | App masters (not a document spine requirement) |
+| `@eristack/address` | Postal shape (any alpha-2). Assigned codes: `normalizeAlpha2` from iso-3166 first | App masters |
 | `@eristack/payment-instrument` | Token-safe card display + gateway refs; PAN transient | payment-manager, checkout forms |
 | `@eristack/fiscal-calendar` | Fiscal periods | **Peer:** `@eristack/timestamp` |
 | `@eristack/entity-id` | UUID v7 PK generate/parse | New Drizzle tables; **no** sibling deps |

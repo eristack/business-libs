@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "7baa2bb3fd78b618",
+  "generatedAt": "f272cd68db175d76",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -51,7 +51,7 @@ export const catalog = {
           "id": "address-core",
           "name": "address-core",
           "packageName": "@eristack/address",
-          "description": "@eristack/address normalized PostalAddress with ISO alpha-2 country codes — trim, formatAddressOneLine/Lines, isSameCountry. App owns partner tables; no geocoding.",
+          "description": "@eristack/address normalized PostalAddress — trim, format, any two-letter country. Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress. App owns partner tables; no geocoding.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/address#address-core"
         }

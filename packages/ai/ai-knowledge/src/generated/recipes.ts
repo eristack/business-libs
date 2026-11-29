@@ -1480,7 +1480,7 @@ export const recipes = [
       "billing address format",
       "partner address"
     ],
-    "rationale": "Load @eristack/address#address-core for PostalAddress normalize/format and ISO country codes — app owns partner tables and geocoding.",
+    "rationale": "Load @eristack/address#address-core for postal shape (trim, any two-letter country). Assigned ISO codes: supporting @eristack/iso-3166#iso-3166-core normalizeAlpha2 before normalizeAddress. App owns partner tables and geocoding.",
     "packages": [
       {
         "name": "@eristack/address",
@@ -1488,6 +1488,13 @@ export const recipes = [
           "address-core"
         ],
         "role": "primary"
+      },
+      {
+        "name": "@eristack/iso-3166",
+        "skills": [
+          "iso-3166-core"
+        ],
+        "role": "supporting"
       }
     ]
   },
