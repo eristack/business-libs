@@ -16,7 +16,7 @@ sources:
 
 # @eristack/data-grid — Adapters
 
-Docs: Database (Drizzle), HTTP & UI, Recipes. Headless only — apps inject `db`, `fetch`, headers, and UI.
+Next file is `docs/wiring-production.md` only. Headless — apps inject `db`, `fetch`, headers, and UI.
 
 | Entry | Export |
 | --- | --- |
