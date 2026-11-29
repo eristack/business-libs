@@ -1,5 +1,7 @@
 # Executive summary — full package audit
 
+> **Historical (2026-08-27).** Current snapshot: [2026-11-29-monorepo-health.md](./2026-11-29-monorepo-health.md). The ranked list below is kept so the closed backlog still has its rationale.
+
 One-page for humans. Detail lives in sibling files.
 
 ---

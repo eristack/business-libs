@@ -8,7 +8,7 @@ Scratch space for agents **while** work is in flight. Nothing here is public doc
 | --- | --- | --- | --- |
 | **WIP** | [`wip/<topic>/`](./wip/) | **Ephemeral** — delete after promote | Active implementation: APIs, decisions, migration notes for one change |
 | **Brainstorm** | [`brainstorm/`](./brainstorm/) | Long-lived sandbox | Package **names** and improvement ideas **before** `roadmap/horizon.md` |
-| **Audit** | [`audit/`](./audit/) | Snapshot until refreshed | Point-in-time monorepo health review (2026-08-27 baseline) |
+| **Audit** | [`audit/`](./audit/) | Snapshot until refreshed | Point-in-time monorepo health. Current: [2026-11-29](./audit/2026-11-29-monorepo-health.md). August 2026 baseline stays in the same folder. |
 
 **Not here:** execution priority → [`roadmap/`](../roadmap/) · shipped truth → `packages/<category>/*/docs/` · agent canon → `@eristack/ai-knowledge/knowledge/`
 
@@ -25,7 +25,8 @@ Naming a future @eristack/* package?
   → Human promotes row → roadmap/horizon.md → priorities → packages/
 
 Reviewing monorepo quality / backlog?
-  → audit/executive-summary.md → improvement-backlog.md
+  → audit/2026-11-29-monorepo-health.md
+  → August baseline: audit/executive-summary.md → improvement-backlog.md
   → Do not treat audit as npm/API truth
 
 Planning what we build next?
