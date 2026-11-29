@@ -110,8 +110,6 @@ const [x, y] = Money.of("100.00", "USD").allocateByRatios([1, 2]);
 // 33.33 + 66.67 style splits without drift
 ```
 
-Source: packages/primitive/money/docs/allocate.md
-
 ### HIGH Expect library to fetch FX rates
 
 Wrong:
@@ -137,8 +135,6 @@ Money.of("100", "USD").with(
 
 Your app owns treasury tables / bank feeds / manual rates.
 
-Source: packages/primitive/money/docs/conversion.md
-
 ### CRITICAL Serialize amount as JSON number
 
 Wrong:
@@ -156,9 +152,7 @@ const payload = Money.of("19.99", "USD").toJSON();
 
 Wire format uses a decimal string so transit never corrupts money via binary float.
 
-For **database columns**, load `money-adapters` → `docs/drizzle.md`. For **HTTP**, `docs/rest.md` or `docs/zod.md`.
-
-Source: packages/primitive/money/docs/serialization.md
+SQL columns and HTTP: load `money-adapters` (one file, `docs/wiring-production.md`).
 
 ## See also
 
