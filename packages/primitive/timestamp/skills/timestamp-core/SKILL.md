@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/timestamp'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/primitive/timestamp/docs/getting-started.md'
 ---

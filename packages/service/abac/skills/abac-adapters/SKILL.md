@@ -7,7 +7,6 @@ description: >
 metadata:
   type: adapter
   library: '@eristack/abac'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/service/abac/docs/adapters.md'
 ---

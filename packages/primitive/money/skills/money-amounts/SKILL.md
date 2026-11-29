@@ -9,7 +9,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/money'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/primitive/money/docs/getting-started.md'
 ---

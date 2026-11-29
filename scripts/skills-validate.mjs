@@ -51,6 +51,7 @@ function findSkillFiles(pkgDir) {
 }
 
 const sourceWarnings = [];
+const versionPins = [];
 
 /**
  * One root `intent validate` covers every skill wired in root package.json
@@ -90,13 +91,25 @@ for (const pkg of PACKAGES) {
   const allowFat = readAllowFatSkills(pkgDir);
   for (const skillPath of findSkillFiles(pkgDir)) {
     const count = countSkillSources(skillPath);
+    const rel = path.relative(repoRoot, skillPath);
+    const frontmatter = fs.readFileSync(skillPath, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (frontmatter && /^\s*library_version\s*:/m.test(frontmatter[1])) {
+      versionPins.push(
+        `${rel}: drop metadata.library_version — package version comes from package.json via the catalog`,
+      );
+    }
     if (count > MAX_SOURCES && !allowFat) {
-      const rel = path.relative(repoRoot, skillPath);
       sourceWarnings.push(
         `${rel}: ${count} sources (max ${MAX_SOURCES}) — consolidate docs or set allowFatSkills: true in ticket.yaml`,
       );
     }
   }
+}
+
+if (versionPins.length > 0) {
+  console.error("\nskills-validate: library_version is not a version source\n");
+  for (const warning of versionPins) console.error(`  - ${warning}`);
+  process.exit(1);
 }
 
 if (sourceWarnings.length > 0) {

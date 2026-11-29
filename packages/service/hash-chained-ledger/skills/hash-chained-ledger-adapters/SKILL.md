@@ -6,7 +6,6 @@ description: >
 metadata:
   type: adapter
   library: "@eristack/hash-chained-ledger"
-  library_version: "0.0.0"
 sources:
   - packages/service/hash-chained-ledger/docs/adapters.md
 ---

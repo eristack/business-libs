@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-dev'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/ai/ai-dev/docs/getting-started.md'
 ---

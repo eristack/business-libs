@@ -6,7 +6,6 @@ description: >
 metadata:
   type: adapter
   library: "@eristack/financial-ledger"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/capability/financial-ledger/docs/getting-started.md"
 ---

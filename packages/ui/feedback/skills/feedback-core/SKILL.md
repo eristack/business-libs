@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/feedback"
-  library_version: "0.1.0"
 sources:
   - packages/ui/feedback/docs/getting-started.md
 ---

@@ -10,7 +10,6 @@ description: >
 metadata:
   type: adapter
   library: '@eristack/data-grid'
-  library_version: '0.1.0'
 sources:
   - 'eristack/business-libs:packages/service/data-grid/docs/wiring-production.md'
 ---

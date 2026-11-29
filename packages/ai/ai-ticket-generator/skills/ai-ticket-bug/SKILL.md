@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-ticket-generator'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/ai/ai-ticket-generator/docs/concepts.md'
   - 'eristack/business-libs:packages/ai/ai-ticket-generator/docs/bug-tickets.md'

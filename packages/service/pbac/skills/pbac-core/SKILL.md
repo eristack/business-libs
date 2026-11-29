@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/pbac'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/service/pbac/docs/concepts.md'
   - 'eristack/business-libs:packages/service/pbac/docs/getting-started.md'

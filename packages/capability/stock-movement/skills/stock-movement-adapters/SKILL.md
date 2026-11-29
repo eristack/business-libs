@@ -6,7 +6,6 @@ description: >
 metadata:
   type: adapter
   library: "@eristack/stock-movement"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/capability/stock-movement/docs/getting-started.md"
 ---

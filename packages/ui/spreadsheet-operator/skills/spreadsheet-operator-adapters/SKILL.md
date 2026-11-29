@@ -10,7 +10,6 @@ description: >
 metadata:
   type: adapter
   library: "@eristack/spreadsheet-operator"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/ui/spreadsheet-operator/docs/getting-started.md"
 ---

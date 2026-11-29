@@ -7,7 +7,6 @@ description: >
 metadata:
   type: adapter
   library: '@eristack/qups'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/capability/qups/docs/stores.md'
   - 'eristack/business-libs:packages/capability/qups/src/drizzle/line-columns.ts'

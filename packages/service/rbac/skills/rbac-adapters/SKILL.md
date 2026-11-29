@@ -8,7 +8,6 @@ description: >
 metadata:
   type: adapter
   library: '@eristack/rbac'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/service/rbac/docs/adapters.md'
 ---

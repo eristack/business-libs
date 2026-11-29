@@ -9,14 +9,13 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-knowledge'
-  library_version: '0.1.1'
 sources:
   - 'eristack/business-libs:packages/ai/ai-knowledge/knowledge/dev-conventions.md'
 ---
 
 # Development conventions
 
-Full guide: `knowledge/dev-conventions.md`. Upgrades / Backseat matrix: load `@eristack/ai-knowledge#upgrading-eristack`. Repo Intent index: root `AGENTS.md` (generated via `intent install --map`).
+Full guide: `knowledge/dev-conventions.md`. Upgrades / Backseat matrix: load `@eristack/ai-knowledge#upgrading-eristack`. Repo Intent index: root `AGENTS.md` (`pnpm agents:map`).
 
 ## Package design targets
 

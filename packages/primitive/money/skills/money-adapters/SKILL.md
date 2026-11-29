@@ -9,7 +9,6 @@ description: >
 metadata:
   type: adapter
   library: '@eristack/money'
-  library_version: '0.3.0'
 sources:
   - 'eristack/business-libs:packages/primitive/money/docs/wiring-production.md'
 ---
