@@ -7,7 +7,7 @@
 
 This file is the current audit. Grades below replace the August letter grades for planning.
 
-**Landed in code after this snapshot:** R4 (no `library_version` in skills; catalog version stays `package.json`), R5 (content-hash `generatedAt`), P1 (`apps/web` only in the workspace), R1 (`internal/vitest-config.mjs`), AI-1 (`pnpm agents:map` shortens intent blurbs), Q2+Perf-2 (release `workflow_run` after CI, same turbo cache key). P2 deleted `_ai-docs/wip/new-web` only — `react-domain-fields` and `package-compose-audit` are still unshipped plans. P4 (money/timestamp doc collapse) was not done.
+**Landed in code after this snapshot:** R1, R2 (`internal/tsup-config.mjs`; CLI bundles that need a shebang stay as `defineConfig` arrays), R3 (CI fails if an `intent.skills` package is missing `workspace:*` in root devDependencies), R4, R5, R6 (ledger facade skills point at hash-chained-ledger), P1, P5 (done tickets in `tickets/archive/`, `as_of` must be at least the newest ticket date), AI-1, AI-2 (`pnpm eristack sync agent`), Q1, Q2, Q4, Perf-1, Perf-2. Perf-3 measured and left: `tsc -p tsconfig.build.json` emits `.d.ts`; turbo `typecheck` is `tsc --noEmit`. P2 deleted `_ai-docs/wip/new-web` only. P4 (money/timestamp doc collapse) was not done.
 
 ---
 
