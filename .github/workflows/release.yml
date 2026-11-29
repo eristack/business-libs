@@ -1,11 +1,13 @@
 name: Release
 
+# After CI succeeds on main — same commit, same turbo cache key. A publish does not
+# race the test job. workflow_run only uses the workflow file on the default branch.
 on:
-  push:
-    branches:
-      - main
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
 
-concurrency: ${{ github.workflow }}-${{ github.ref }}
+concurrency: release-${{ github.event.workflow_run.head_sha }}
 
 env:
   TURBO_CACHE_DIR: .turbo/cache
@@ -20,12 +22,18 @@ permissions:
 jobs:
   release:
     name: Version or publish
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
       - name: Setup pnpm
@@ -50,7 +58,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .turbo/cache
-          key: turbo-${{ runner.os }}-${{ github.sha }}
+          key: turbo-${{ runner.os }}-${{ github.event.workflow_run.head_sha }}
           restore-keys: |
             turbo-${{ runner.os }}-
 
@@ -59,7 +67,7 @@ jobs:
         run: pnpm exec turbo run build --output-logs=errors-only --filter='./packages/**'
 
       - name: Pre-publish gate (export map + publish deps)
-        # CI runs in parallel on the same push; this is the last check that owns
+        # CI already passed on this SHA. This is the last check that owns
         # what actually lands on npm: every package.json export resolves to a built
         # dist file and no published package depends on workspace:* at runtime.
         run: pnpm exports:check && pnpm publish:check
