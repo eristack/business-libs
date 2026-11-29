@@ -1,8 +1,9 @@
 ---
 name: address-core
 description: >
-  @eristack/address normalized PostalAddress with ISO alpha-2 country codes — trim,
-  formatAddressOneLine/Lines, isSameCountry. App owns partner tables; no geocoding.
+  @eristack/address normalized PostalAddress — trim, format, any two-letter country.
+  Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress.
+  App owns partner tables; no geocoding.
 metadata:
   author: eristack
   version: "0.1"
@@ -27,7 +28,9 @@ formatAddressOneLine(addr); // "Jl. Sudirman 1, Jakarta, ID"
 2. `postalAddressSchema` from `@eristack/address/zod` on APIs — normalize after parse.
 3. `formatAddressLines` for invoice PDFs; `formatAddressOneLine` for shipping labels.
 4. Tax/freight: `isSameCountry(billTo, shipTo)` — app owns rate tables.
-5. Optional `region` (ISO 3166-2) — validate subdivision in app when required.
+5. Two letters is shape only. Assigned countries: `normalizeAlpha2` from `@eristack/iso-3166`, then `normalizeAddress`.
+6. Optional `region`: `normalizeSubdivisionCode(countryCode, region)` (format + country prefix, not a full subdivision list).
+7. Indonesia numeric admin codes: `@eristack/id-wilayah`, not `region` alone.
 
 ## Exports
 
