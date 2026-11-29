@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "df220a5d204f44a0",
+  "generatedAt": "7baa2bb3fd78b618",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -70,7 +70,7 @@ export const catalog = {
           "id": "ai-dev-core",
           "name": "ai-dev-core",
           "packageName": "@eristack/ai-dev",
-          "description": "@eristack/ai-dev unified monorepo tooling: eristack plan (token-minimal), eristack check profiles (catalog/pr/full = CI), sync docs/knowledge, MCP dev_plan/dev_check. Use before ad-hoc pnpm script chains or reading every check doc.",
+          "description": "@eristack/ai-dev unified monorepo tooling: eristack plan (token-minimal), eristack check profiles (catalog/pr/full = CI), sync docs/knowledge/agent, MCP dev_plan/dev_check. Use before ad-hoc pnpm script chains or reading every check doc.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-dev#ai-dev-core"
         }
@@ -663,7 +663,7 @@ export const catalog = {
           "id": "financial-ledger-adapters",
           "name": "financial-ledger-adapters",
           "packageName": "@eristack/financial-ledger",
-          "description": "@eristack/financial-ledger/drizzle: createHashChainedLedgerTables + createDrizzleLedgerStore for durable GL chains on Postgres (Vercel).",
+          "description": "@eristack/financial-ledger/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the GL post() wiring.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/financial-ledger#financial-ledger-adapters"
         },
@@ -1500,7 +1500,7 @@ export const catalog = {
           "id": "stock-movement-adapters",
           "name": "stock-movement-adapters",
           "packageName": "@eristack/stock-movement",
-          "description": "@eristack/stock-movement/drizzle: re-exports createHashChainedLedgerTables + createDrizzleLedgerStore for Postgres on Vercel. Use as the app default store.",
+          "description": "@eristack/stock-movement/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the stock append() wiring.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/stock-movement#stock-movement-adapters"
         },
@@ -1619,7 +1619,7 @@ export const catalog = {
           "id": "valuations-adapters",
           "name": "valuations-adapters",
           "packageName": "@eristack/valuations",
-          "description": "@eristack/valuations/drizzle: createHashChainedLedgerTables + createDrizzleLedgerStore + createValuationLayerTables + createDrizzleLayerStore. Both stores required for production engines on Postgres (Vercel).",
+          "description": "@eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for the chain contract; this skill is qty + value layer wiring.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/valuations#valuations-adapters"
         },
