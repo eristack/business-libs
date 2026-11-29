@@ -78,6 +78,11 @@ function intentSkillPackages() {
   );
 }
 
+function missingWorkspaceDevDeps(intentPackages) {
+  const devDeps = readJson("package.json").devDependencies ?? {};
+  return [...intentPackages].filter((name) => devDeps[name] !== "workspace:*");
+}
+
 function agentsBlockSkillIds() {
   const agentsPath = path.join(repoRoot, "AGENTS.md");
   const text = fs.readFileSync(agentsPath, "utf8");
@@ -115,6 +120,7 @@ const extraInIntent = [...intentPackages].filter(
   (name) => !packagesWithSkills.has(name),
 );
 
+const missingDevDeps = missingWorkspaceDevDeps(intentPackages);
 const missingInAgents = [...expectedIds].filter((id) => !agentsIds.has(id));
 const extraInAgents = [...agentsIds].filter((id) => !expectedIds.has(id));
 
@@ -124,6 +130,12 @@ if (missingFromIntent.length) {
   ok = false;
   fail(
     `intent.skills missing workspace entries for packages with skills/:\n  ${missingFromIntent.join("\n  ")}`,
+  );
+}
+if (missingDevDeps.length) {
+  ok = false;
+  fail(
+    `intent.skills packages missing from root devDependencies as workspace:*:\n  ${missingDevDeps.join("\n  ")}`,
   );
 }
 if (extraInIntent.length) {
