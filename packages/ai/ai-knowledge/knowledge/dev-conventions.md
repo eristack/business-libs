@@ -126,8 +126,8 @@ Do not document/catalog an export unless it passes `exports:check`.
 | Trigger | Workflow · command | Scope | Speed levers |
 | --- | --- | --- | --- |
 | PR → `main` | `ci.yml` · `pnpm eristack ci --base origin/main` | **Affected**: drift gates first (lockfile, changesets, publish, skills, knowledge, docs, ticket), then turbo build/typecheck/test on `...[origin/main]`, web typecheck/build only when `apps/web` changed, exports, contrast. Switches to **full** when lockfile / root `package.json` / `scripts/check-*` / `ai-dev` change, or PR label `ci:full`. | turbo cache restored from `actions/cache` (`.turbo/cache`, prefix key → last run on any branch); single root `intent validate` |
-| Push → `main` | `ci.yml` · `pnpm eristack ci --full` | **Full** `pr` profile on every merge, ordered: cheap drift gates → one parallel `turbo run build typecheck test` graph → examples, exports, integration coverage | same turbo cache; `@eristack/old-web` excluded (scripts suffixed `:archived`) |
-| Push → `main` | `release.yml` · build → `exports:check && publish:check` → `changesets/action` | Version Packages PR or npm publish | pre-publish gate is the last owner of what lands on npm — CI runs in parallel, not before |
+| Push → `main` | `ci.yml` · `pnpm eristack ci --full` | **Full** `pr` profile on every merge, ordered: cheap drift gates → one parallel `turbo run build typecheck test` graph → examples, exports, integration coverage | turbo cache key is `turbo-$os-$sha` |
+| CI success on `main` | `release.yml` · `workflow_run` after CI | Same commit as the green CI run. Build reuses that turbo cache key, then `exports:check && publish:check` → `changesets/action` | publish does not start while tests are still running |
 | PR touching `skills/` | `check-skills.yml` · `pnpm exec intent validate --github-summary` | Skills only, **workspace-pinned** intent (never `npm i -g`) | — |
 
 Node **22** everywhere (CI, skills, release) — Node 20 is EOL. `timeout-minutes: 15` on CI; `cancel-in-progress` per ref. CI sets `ERISTACK_LOCKFILE_VERIFIED=1` because its Install step already ran `pnpm install --frozen-lockfile`; locally the lockfile check still runs. `typecheck` ignores `*.md`, `docs/`, `skills/`, `knowledge/` in its turbo hash, so docs-only edits hit cache.
@@ -205,7 +205,7 @@ When adding a **new publishable package** under `packages/<category>/<name>/`, c
 | Package docs (source of truth) | `docs/` — getting-started with ≤3-file wiring, `_meta.json` sections; every page starts with frontmatter `title:` + `description:` (`pnpm docs:check` enforces `title`) |
 | Intent skills | `skills/**/SKILL.md` — actionable body; `sources` → **one** canonical guide when possible |
 | Ticket stub | `ticket.yaml` if repo convention requires it |
-| Root wiring | root `package.json`: add `workspace:@eristack/<name>` to `intent.skills` **and** `devDependencies` → `pnpm lockfile:sync` → `pnpm exec intent install --map` regenerates the `AGENTS.md` skills block |
+| Root wiring | root `package.json`: add `workspace:@eristack/<name>` to `intent.skills` **and** `devDependencies` → `pnpm lockfile:sync` → `pnpm agents:map` regenerates the `AGENTS.md` skills block and shortens `for:` blurbs |
 
 ### 2. Agent discoverability (`@eristack/ai-knowledge`)
 
