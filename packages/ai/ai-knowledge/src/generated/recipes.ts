@@ -23,7 +23,7 @@ export const recipes = [
       "amount",
       "amounts"
     ],
-    "rationale": "Use @eristack/money for immutable currency-safe amounts. Never use JS number literals for money — prefer Money.of(\"19.99\", \"USD\").",
+    "rationale": "Use @eristack/money for immutable currency-safe amounts. Never use JS number literals for money — prefer Money.of(\"19.99\", \"USD\"). Load @eristack/money#money-amounts.",
     "packages": [
       {
         "name": "@eristack/money",
@@ -53,7 +53,7 @@ export const recipes = [
       "rounding",
       "serialize money"
     ],
-    "rationale": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize amounts as decimal strings. For SQL columns and HTTP validation load money-adapters (drizzle.md / rest.md / zod.md).",
+    "rationale": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize amounts as decimal strings. For SQL columns and HTTP validation load money-adapters (drizzle.md / rest.md / zod.md). Load @eristack/money#money-ledger.",
     "packages": [
       {
         "name": "@eristack/money",
@@ -77,7 +77,7 @@ export const recipes = [
       "money schema",
       "zod money"
     ],
-    "rationale": "Use @eristack/money/drizzle (docs/drizzle.md) for SQL columns; ./rest or ./zod for wire MoneyJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md.",
+    "rationale": "Use @eristack/money/drizzle (docs/drizzle.md) for SQL columns; ./rest or ./zod for wire MoneyJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/money#money-adapters.",
     "packages": [
       {
         "name": "@eristack/money",
@@ -102,7 +102,7 @@ export const recipes = [
       "occurred_at",
       "business date"
     ],
-    "rationale": "Use @eristack/timestamp instant mode: UTC instant + IANA timezone for local transaction_date labels. Not raw Date or server timezone.",
+    "rationale": "Use @eristack/timestamp instant mode: UTC instant + IANA timezone for local transaction_date labels. Not raw Date or server timezone. Load @eristack/timestamp#timestamp-core.",
     "packages": [
       {
         "name": "@eristack/timestamp",
@@ -127,7 +127,7 @@ export const recipes = [
       "dst",
       "timezone schedule"
     ],
-    "rationale": "Use @eristack/timestamp wall mode for local wall-clock intent (DST-safe). Convert to UTC only via wallToInstantOnce for single occurrences.",
+    "rationale": "Use @eristack/timestamp wall mode for local wall-clock intent (DST-safe). Convert to UTC only via wallToInstantOnce for single occurrences. Load @eristack/timestamp#timestamp-core.",
     "packages": [
       {
         "name": "@eristack/timestamp",
@@ -153,7 +153,7 @@ export const recipes = [
       "zod timestamp",
       "parse postedat"
     ],
-    "rationale": "Use @eristack/timestamp/drizzle (docs/drizzle.md) for instant/wall SQL columns; ./rest or ./zod for TimestampJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md.",
+    "rationale": "Use @eristack/timestamp/drizzle (docs/drizzle.md) for instant/wall SQL columns; ./rest or ./zod for TimestampJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/timestamp#timestamp-adapters.",
     "packages": [
       {
         "name": "@eristack/timestamp",
@@ -191,7 +191,7 @@ export const recipes = [
       "cell patch",
       "spreadsheet cell edit"
     ],
-    "rationale": "Use @eristack/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md.",
+    "rationale": "Use @eristack/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/qups#qups-core.",
     "packages": [
       {
         "name": "@eristack/qups",
@@ -232,7 +232,7 @@ export const recipes = [
       "sign in",
       "sign-in"
     ],
-    "rationale": "Use @eristack/jwt-auth for JWT access + opaque refresh with rotation. Credentials are a child of your app users table — do not invent a second users model.",
+    "rationale": "Use @eristack/jwt-auth for JWT access + opaque refresh with rotation. Credentials are a child of your app users table — do not invent a second users model. Load @eristack/jwt-auth#jwt-auth-core.",
     "packages": [
       {
         "name": "@eristack/jwt-auth",
@@ -257,7 +257,7 @@ export const recipes = [
       "require auth",
       "auth guard"
     ],
-    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells. Prefer examples/* patterns.",
+    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells. Prefer examples/* patterns. Load @eristack/jwt-auth#jwt-auth-adapters.",
     "packages": [
       {
         "name": "@eristack/jwt-auth",
@@ -286,7 +286,7 @@ export const recipes = [
       "period reset",
       "yearly reset"
     ],
-    "rationale": "Use @eristack/doc-number for token patterns ({YYYY}/{SEQ:n}), period resets, and atomic sequence allocation.",
+    "rationale": "Use @eristack/doc-number for token patterns ({YYYY}/{SEQ:n}), period resets, and atomic sequence allocation. Load @eristack/doc-number#doc-number-core.",
     "packages": [
       {
         "name": "@eristack/doc-number",
@@ -309,7 +309,7 @@ export const recipes = [
       "doc number react",
       "format crud"
     ],
-    "rationale": "Drizzle FormatStore/SequenceStore plus REST/Express/Nest/client/React format-config shells. App injects db + createDocNumber instance.",
+    "rationale": "Drizzle FormatStore/SequenceStore plus REST/Express/Nest/client/React format-config shells. App injects db + createDocNumber instance. Load @eristack/doc-number#doc-number-adapters.",
     "packages": [
       {
         "name": "@eristack/doc-number",
@@ -349,7 +349,7 @@ export const recipes = [
       "comparewallvalues",
       "decimal string"
     ],
-    "rationale": "Use @eristack/data-grid for schema-aware list queries. For decimal money columns (unitPrice, amounts as strings) set schema type decimal or money — applyInMemory sort/filter without Number(). Use type number only for true numeric columns (qty counts). Prefer advanced filters and search mode as separate modes. Skip data-grid on tiny household registers (~20 rows) — Query + table only.",
+    "rationale": "Use @eristack/data-grid for schema-aware list queries. For decimal money columns (unitPrice, amounts as strings) set schema type decimal or money — applyInMemory sort/filter without Number(). Use type number only for true numeric columns (qty counts). Prefer advanced filters and search mode as separate modes. Skip data-grid on tiny household registers (~20 rows) — Query + table only. Load @eristack/data-grid#data-grid-core.",
     "packages": [
       {
         "name": "@eristack/data-grid",
@@ -371,7 +371,7 @@ export const recipes = [
       "commerce backend",
       "order management"
     ],
-    "rationale": "Auth + money + numbering without the full document-lines spine: load @eristack/ai-knowledge#package-relationships first, then jwt-auth, money, doc-number, data-grid core skills. For header + QUPS lines use #document-lines-erp instead.",
+    "rationale": "Auth + money + numbering without the full document-lines spine: load @eristack/ai-knowledge#package-relationships first, then jwt-auth, money, doc-number, data-grid core skills. For header + QUPS lines use #document-lines-erp instead. Load @eristack/jwt-auth#jwt-auth-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
@@ -422,7 +422,7 @@ export const recipes = [
       "toast error message",
       "feedback sequence"
     ],
-    "rationale": "Platform seams: @eristack/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError.",
+    "rationale": "Platform seams: @eristack/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/feedback#feedback-core.",
     "packages": [
       {
         "name": "@eristack/feedback",
@@ -455,7 +455,7 @@ export const recipes = [
       "tanstack query invalidate",
       "bumpmany"
     ],
-    "rationale": "Use @eristack/epoch for headless per-scope version counters: bump after mutations, resolveCachePolicy returns use-cache vs refetch for TanStack Query; useEpochInvalidation(scope, queryKey, { exact: true }) binds a detail query without prefix refetch. Drizzle default; client/react/express/backseat adapters. Read docs/getting-started.md only.",
+    "rationale": "Use @eristack/epoch for headless per-scope version counters: bump after mutations, resolveCachePolicy returns use-cache vs refetch for TanStack Query; useEpochInvalidation(scope, queryKey, { exact: true }) binds a detail query without prefix refetch. Drizzle default; client/react/express/backseat adapters. Read docs/getting-started.md only. Load @eristack/epoch#epoch-core.",
     "packages": [
       {
         "name": "@eristack/epoch",
@@ -493,7 +493,7 @@ export const recipes = [
       "partner api tokens",
       "sso login"
     ],
-    "rationale": "Use @eristack/oauth for IdP login — preset drivers (Google, Microsoft, GitHub, Apple, Okta, Auth0, Keycloak, …) in docs/drivers.md — PKCE, Drizzle pending logins, then @eristack/jwt-auth issueTokens. Use /provider for third-party clients. Load oauth-client-core (drivers.md) + oauth-provider-core only when needed.",
+    "rationale": "Use @eristack/oauth for IdP login — preset drivers (Google, Microsoft, GitHub, Apple, Okta, Auth0, Keycloak, …) in docs/drivers.md — PKCE, Drizzle pending logins, then @eristack/jwt-auth issueTokens. Use /provider for third-party clients. Load oauth-client-core (drivers.md) + oauth-provider-core only when needed. Load @eristack/oauth#oauth-client-core.",
     "packages": [
       {
         "name": "@eristack/oauth",
@@ -529,7 +529,7 @@ export const recipes = [
       "notification email",
       "magic link email"
     ],
-    "rationale": "Use @eristack/comms for idempotent outbound messaging — SendGrid/Postmark/Mailgun/Resend email, Twilio/Vonage SMS, Twilio/Meta WhatsApp. Drizzle delivery log; Express send + webhooks. Load comms-core + comms-adapters; docs/vendors.md for driver pick. Pair with jwt-auth for magic-link session minting, not message transport.",
+    "rationale": "Use @eristack/comms for idempotent outbound messaging — SendGrid/Postmark/Mailgun/Resend email, Twilio/Vonage SMS, Twilio/Meta WhatsApp. Drizzle delivery log; Express send + webhooks. Load comms-core + comms-adapters; docs/vendors.md for driver pick. Pair with jwt-auth for magic-link session minting, not message transport. Load @eristack/comms#comms-core.",
     "packages": [
       {
         "name": "@eristack/comms",
@@ -554,7 +554,7 @@ export const recipes = [
       "capture payment",
       "online payment"
     ],
-    "rationale": "Use @eristack/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only.",
+    "rationale": "Use @eristack/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payment-manager#payment-manager-core.",
     "packages": [
       {
         "name": "@eristack/payment-manager",
@@ -593,7 +593,7 @@ export const recipes = [
       "card on file",
       "pci token"
     ],
-    "rationale": "Use @eristack/payment-instrument for token-safe display + gateway refs in Postgres. Never store PAN/CVV. Load payment-instrument-core; pair with payment-manager-core when wiring Stripe/Xendit checkout.",
+    "rationale": "Use @eristack/payment-instrument for token-safe display + gateway refs in Postgres. Never store PAN/CVV. Load payment-instrument-core; pair with payment-manager-core when wiring Stripe/Xendit checkout. Load @eristack/payment-instrument#payment-instrument-core.",
     "packages": [
       {
         "name": "@eristack/payment-instrument",
@@ -618,7 +618,7 @@ export const recipes = [
       "bill of lading port",
       "forwarding port"
     ],
-    "rationale": "Use @eristack/unlocode with @eristack/iso-3166 for five-character locodes on B/L and logistics docs. Load unlocode-core — docs/getting-started.md only.",
+    "rationale": "Use @eristack/unlocode with @eristack/iso-3166 for five-character locodes on B/L and logistics docs. Load unlocode-core — docs/getting-started.md only. Load @eristack/unlocode#unlocode-core.",
     "packages": [
       {
         "name": "@eristack/unlocode",
@@ -650,7 +650,7 @@ export const recipes = [
       "region code",
       "validate country"
     ],
-    "rationale": "Use @eristack/iso-3166 for assigned ISO 3166-1 alpha-2/alpha-3 and ISO 3166-2 subdivision format. Pair with @eristack/address for postal shape. Load iso-3166-core — docs/getting-started.md only.",
+    "rationale": "Use @eristack/iso-3166 for assigned ISO 3166-1 alpha-2/alpha-3 and ISO 3166-2 subdivision format. Pair with @eristack/address for postal shape. Load iso-3166-core — docs/getting-started.md only. Load @eristack/iso-3166#iso-3166-core.",
     "packages": [
       {
         "name": "@eristack/iso-3166",
@@ -679,7 +679,7 @@ export const recipes = [
       "rw rt indonesia",
       "dusun"
     ],
-    "rationale": "Use @eristack/id-wilayah for official 2/4/7/10-digit admin codes, bundled village registry, and English unit kinds through hamlet/community block/neighborhood. Pair with iso-3166 for country ID. Load id-wilayah-core — getting-started only.",
+    "rationale": "Use @eristack/id-wilayah for official 2/4/7/10-digit admin codes, bundled village registry, and English unit kinds through hamlet/community block/neighborhood. Pair with iso-3166 for country ID. Load id-wilayah-core — getting-started only. Load @eristack/id-wilayah#id-wilayah-core.",
     "packages": [
       {
         "name": "@eristack/id-wilayah",
@@ -718,7 +718,7 @@ export const recipes = [
       "content disposition",
       "img src s3"
     ],
-    "rationale": "Use @eristack/file-manager for S3 presigned browser PUT, server uploads, FileRef JSON or fileId on Drizzle rows, and Express /files routes. resolveDownloadUrl(fileId) is inline by default (img/iframe/video); pass downloadFilename only for Save-as attachment. Load file-manager-core then file-manager-adapters — docs/getting-started.md only.",
+    "rationale": "Use @eristack/file-manager for S3 presigned browser PUT, server uploads, FileRef JSON or fileId on Drizzle rows, and Express /files routes. resolveDownloadUrl(fileId) is inline by default (img/iframe/video); pass downloadFilename only for Save-as attachment. Load file-manager-core then file-manager-adapters — docs/getting-started.md only. Load @eristack/file-manager#file-manager-core.",
     "packages": [
       {
         "name": "@eristack/file-manager",
@@ -742,7 +742,7 @@ export const recipes = [
       "which package owns",
       "compose erp stack"
     ],
-    "rationale": "Load @eristack/ai-knowledge#package-relationships and read knowledge/package-relationships.md only — layers, peers, ERP vs HTTP vs ledger stacks, Horizon A bootstrap. Use before wiring many @eristack/* packages or when recipes overlap.",
+    "rationale": "Load @eristack/ai-knowledge#package-relationships and read knowledge/package-relationships.md only — layers, peers, ERP vs HTTP vs ledger stacks, Horizon A bootstrap. Use before wiring many @eristack/* packages or when recipes overlap. Load @eristack/backseat#backseat-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
@@ -771,7 +771,7 @@ export const recipes = [
       "migration guide",
       "semver peer"
     ],
-    "rationale": "Consumer upgrades: load @eristack/ai-knowledge#upgrading-eristack and read knowledge/upgrading.md only (full Backseat matrix, peers, Changesets). pnpm outdated '@eristack/*', site /{slug}/changelog. Do not open per-package docs/backseat.md for upgrade scope.",
+    "rationale": "Consumer upgrades: load @eristack/ai-knowledge#upgrading-eristack and read knowledge/upgrading.md only (full Backseat matrix, peers, Changesets). pnpm outdated '@eristack/*', site /{slug}/changelog. Do not open per-package docs/backseat.md for upgrade scope. Load @eristack/backseat#backseat-core.",
     "packages": [
       {
         "name": "@eristack/backseat",
@@ -801,7 +801,7 @@ export const recipes = [
       "atomic transaction backseat",
       "listroutes"
     ],
-    "rationale": "Browser prototypes: load @eristack/ai-knowledge#upgrading-eristack and read knowledge/upgrading.md §3 only (full spine matrix, bootstrap, peers). @eristack/backseat engine + eleven ./backseat adapters. Optional peer ^0.1.0. Not production — Drizzle + HTTP for real apps. Alpha infra — see repo roadmap/horizon.md.",
+    "rationale": "Browser prototypes: load @eristack/ai-knowledge#upgrading-eristack and read knowledge/upgrading.md §3 only (full spine matrix, bootstrap, peers). @eristack/backseat engine + eleven ./backseat adapters. Optional peer ^0.1.0. Not production — Drizzle + HTTP for real apps. Alpha infra — see repo roadmap/horizon.md. Load @eristack/backseat#backseat-core.",
     "packages": [
       {
         "name": "@eristack/backseat",
@@ -844,7 +844,7 @@ export const recipes = [
       "erp mockup",
       "clickable prototype erp"
     ],
-    "rationale": "Document/cost-sheet ERPs: load @eristack/ai-knowledge#backseat-then-backend and read knowledge/backseat-then-backend.md only. Horizon A — Backseat + qups + money + doc-number + data-grid wall lists + rbac/abac/pbac + epoch. Horizon B — same paths on Drizzle/Express (upgrading-eristack §3). Do not default to stock-movement, valuations, or financial-ledger for job/invoice products.",
+    "rationale": "Document/cost-sheet ERPs: load @eristack/ai-knowledge#backseat-then-backend and read knowledge/backseat-then-backend.md only. Horizon A — Backseat + qups + money + doc-number + data-grid wall lists + rbac/abac/pbac + epoch. Horizon B — same paths on Drizzle/Express (upgrading-eristack §3). Do not default to stock-movement, valuations, or financial-ledger for job/invoice products. Load @eristack/backseat#backseat-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#backseat-then-backend"
     ],
@@ -906,7 +906,7 @@ export const recipes = [
       "routes snapshot mirror",
       "horizon b collection"
     ],
-    "rationale": "defineErpCollection + #collection-declaration-horizon-b + @eristack/backseat/testing mirror smoke. Codegen later.",
+    "rationale": "defineErpCollection + #collection-declaration-horizon-b + @eristack/backseat/testing mirror smoke. Codegen later. Load @eristack/drizzle#drizzle-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#collection-declaration-horizon-b"
     ],
@@ -938,7 +938,7 @@ export const recipes = [
       "drizzle app boot",
       "database url postgres pool"
     ],
-    "rationale": "openDrizzle + @eristack/drizzle/schema spine/columns + #drizzle-app-database. Table packages never open pools.",
+    "rationale": "openDrizzle + @eristack/drizzle/schema spine/columns + #drizzle-app-database. Table packages never open pools. Load @eristack/drizzle#drizzle-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#drizzle-app-database",
       "@eristack/drizzle#drizzle-core"
@@ -996,7 +996,7 @@ export const recipes = [
       "logistics erp",
       "partner master"
     ],
-    "rationale": "Header + QUPS lines products: load @eristack/ai-knowledge#document-lines-erp and read knowledge/document-lines-erp.md only. qups + money + doc-number + data-grid + pbac + backseat — not stock-movement/valuations/financial-ledger. Partner/product masters app-owned — do not invent @eristack/feature-* packages.",
+    "rationale": "Header + QUPS lines products: load @eristack/ai-knowledge#document-lines-erp and read knowledge/document-lines-erp.md only. qups + money + doc-number + data-grid + pbac + backseat — not stock-movement/valuations/financial-ledger. Partner/product masters app-owned — do not invent @eristack/feature-* packages. Load @eristack/qups#qups-line.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#document-lines-erp"
     ],
@@ -1051,7 +1051,7 @@ export const recipes = [
       "write conflict",
       "409 version"
     ],
-    "rationale": "ERP aggregates: load @eristack/ai-knowledge#optimistic-document-version and read knowledge/optimistic-document-version.md. version + expectedVersion on PATCH; 409 CONFLICT_VERSION via @eristack/backseat jsonError — distinct from epoch.",
+    "rationale": "ERP aggregates: load @eristack/ai-knowledge#optimistic-document-version and read knowledge/optimistic-document-version.md. version + expectedVersion on PATCH; 409 CONFLICT_VERSION via @eristack/backseat jsonError — distinct from epoch. Load @eristack/backseat#backseat-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#optimistic-document-version"
     ],
@@ -1078,7 +1078,7 @@ export const recipes = [
       "version conflict",
       "business policy denied"
     ],
-    "rationale": "Unified JSON error canon: CONFLICT_VERSION, POLICY_DENIED, BUSINESS_POLICY_DENIED, STALE_EPOCH. Load @eristack/ai-knowledge#http-errors and knowledge/http-errors.md. Backseat jsonError/versionConflict; Express mapDomainError; distinct from epoch vs document version.",
+    "rationale": "Unified JSON error canon: CONFLICT_VERSION, POLICY_DENIED, BUSINESS_POLICY_DENIED, STALE_EPOCH. Load @eristack/ai-knowledge#http-errors and knowledge/http-errors.md. Backseat jsonError/versionConflict; Express mapDomainError; distinct from epoch vs document version. Load @eristack/backseat#backseat-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#http-errors"
     ],
@@ -1142,7 +1142,7 @@ export const recipes = [
       "vercel logs",
       "log drain"
     ],
-    "rationale": "Use @eristack/logger for JSON-lines server logging with injectable requestId, userId, and tenantId context. Express: createLoggerMiddleware. Nest: LoggerModule.forRoot + LoggingInterceptor. Alpha infra — see repo roadmap/horizon.md.",
+    "rationale": "Use @eristack/logger for JSON-lines server logging with injectable requestId, userId, and tenantId context. Express: createLoggerMiddleware. Nest: LoggerModule.forRoot + LoggingInterceptor. Alpha infra — see repo roadmap/horizon.md. Load @eristack/logger#logger-core.",
     "packages": [
       {
         "name": "@eristack/logger",
@@ -1164,7 +1164,7 @@ export const recipes = [
       "express route table",
       "nest route module"
     ],
-    "rationale": "Use @eristack/rest to define HTTP routes as data, mount on Express or Nest, and emit minimal OpenAPI 3.1 paths. Compose with jwt-auth guards and data-grid list handlers in app modules.",
+    "rationale": "Use @eristack/rest to define HTTP routes as data, mount on Express or Nest, and emit minimal OpenAPI 3.1 paths. Compose with jwt-auth guards and data-grid list handlers in app modules. Load @eristack/rest#rest-core.",
     "packages": [
       {
         "name": "@eristack/rest",
@@ -1198,7 +1198,7 @@ export const recipes = [
       "assignmentpairmatch",
       "document transition"
     ],
-    "rationale": "Use @eristack/rbac for boolean role permissions, @eristack/abac for attribute policies (e.g. max book value), and @eristack/pbac for document software policies (e.g. PO outstanding > 0). Pair with jwt-auth for identity.",
+    "rationale": "Use @eristack/rbac for boolean role permissions, @eristack/abac for attribute policies (e.g. max book value), and @eristack/pbac for document software policies (e.g. PO outstanding > 0). Pair with jwt-auth for identity. Load @eristack/rbac#rbac-core.",
     "packages": [
       {
         "name": "@eristack/rbac",
@@ -1275,7 +1275,7 @@ export const recipes = [
       "document api scaffold",
       "patch /:id/:action"
     ],
-    "rationale": "Use @eristack/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/rest.",
+    "rationale": "Use @eristack/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/rest. Load @eristack/opinion#opinion-core.",
     "packages": [
       {
         "name": "@eristack/opinion",
@@ -1391,7 +1391,7 @@ export const recipes = [
       "journal posting",
       "general ledger cashbook"
     ],
-    "rationale": "Load @eristack/ai-knowledge#ledger-first and read knowledge/ledger-first.md only. financial-ledger + money + timestamp + fiscal-calendar + epoch — not qups or document-lines-erp.",
+    "rationale": "Load @eristack/ai-knowledge#ledger-first and read knowledge/ledger-first.md only. financial-ledger + money + timestamp + fiscal-calendar + epoch — not qups or document-lines-erp. Load @eristack/financial-ledger#financial-ledger-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#ledger-first"
     ],
@@ -1512,7 +1512,7 @@ export const recipes = [
       "goods issue",
       "on hand"
     ],
-    "rationale": "Use @eristack/stock-movement on @eristack/hash-chained-ledger for qty ledgers with composable locations, lots, snapshots, and tamper checks.",
+    "rationale": "Use @eristack/stock-movement on @eristack/hash-chained-ledger for qty ledgers with composable locations, lots, snapshots, and tamper checks. Load @eristack/stock-movement#stock-movement-core.",
     "packages": [
       {
         "name": "@eristack/stock-movement",
@@ -1543,7 +1543,7 @@ export const recipes = [
       "journal entry",
       "financial ledger"
     ],
-    "rationale": "Use @eristack/financial-ledger for accountId+currency hash-chained balances with @eristack/money amounts.",
+    "rationale": "Use @eristack/financial-ledger for accountId+currency hash-chained balances with @eristack/money amounts. Load @eristack/financial-ledger#financial-ledger-core.",
     "packages": [
       {
         "name": "@eristack/financial-ledger",
@@ -1584,7 +1584,7 @@ export const recipes = [
       "costing",
       "cost layers"
     ],
-    "rationale": "Use @eristack/valuations for canon costing methods with qty+value hash-chained ledgers.",
+    "rationale": "Use @eristack/valuations for canon costing methods with qty+value hash-chained ledgers. Load @eristack/valuations#valuations-core.",
     "packages": [
       {
         "name": "@eristack/valuations",
@@ -1616,7 +1616,7 @@ export const recipes = [
       "work order",
       "bill of materials"
     ],
-    "rationale": "No @eristack/feature-* vertical packages — apps own document families. Read @eristack/ai-knowledge#package-relationships (knowledge/package-relationships.md) for the dependency map. Implement header + QUPS lines via #document-lines-erp or #backseat-then-backend — not this recipe alone. Default compose: qups, doc-number, pbac, data-grid, jwt-auth; add stock-movement, financial-ledger, valuations only when inventory or GL is explicitly in scope.",
+    "rationale": "No @eristack/feature-* vertical packages — apps own document families. Read @eristack/ai-knowledge#package-relationships (knowledge/package-relationships.md) for the dependency map. Implement header + QUPS lines via #document-lines-erp or #backseat-then-backend — not this recipe alone. Default compose: qups, doc-number, pbac, data-grid, jwt-auth; add stock-movement, financial-ledger, valuations only when inventory or GL is explicitly in scope. Load @eristack/qups#qups-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
@@ -1672,7 +1672,7 @@ export const recipes = [
       "append-only ledger",
       "immutable log"
     ],
-    "rationale": "Use @eristack/hash-chained-ledger for SHA-256 chained append-only entries. Stock, financial, and valuation packages compose this primitive in production.",
+    "rationale": "Use @eristack/hash-chained-ledger for SHA-256 chained append-only entries. Stock, financial, and valuation packages compose this primitive in production. Load @eristack/hash-chained-ledger#hash-chained-ledger-core.",
     "packages": [
       {
         "name": "@eristack/hash-chained-ledger",
@@ -1696,7 +1696,7 @@ export const recipes = [
       "eristack workflow",
       ".eristack/workflow"
     ],
-    "rationale": "Use @eristack/ai-workflow for local MCP, FTS+vector index, and sprint/backlog folders under .eristack/workflow — complements Intent, does not replace git.",
+    "rationale": "Use @eristack/ai-workflow for local MCP, FTS+vector index, and sprint/backlog folders under .eristack/workflow — complements Intent, does not replace git. Load @eristack/ai-workflow#ai-workflow-core.",
     "packages": [
       {
         "name": "@eristack/ai-workflow",
@@ -1721,7 +1721,7 @@ export const recipes = [
       "check profile",
       "token minimal check"
     ],
-    "rationale": "Use @eristack/ai-dev before chaining scripts: eristack plan --json for minimal next steps, eristack check --profile pr for CI parity, eristack-mcp for dev_plan/dev_check.",
+    "rationale": "Use @eristack/ai-dev before chaining scripts: eristack plan --json for minimal next steps, eristack check --profile pr for CI parity, eristack-mcp for dev_plan/dev_check. Load @eristack/ai-dev#ai-dev-core.",
     "packages": [
       {
         "name": "@eristack/ai-dev",
@@ -1748,7 +1748,7 @@ export const recipes = [
       "suggest a feature",
       "eristack ticket"
     ],
-    "rationale": "Use @eristack/ai-ticket-generator to produce a portable markdown ticket (logs/scenario/fix plan or feasibility-gated suggestion) the user can send to maintainers for an agent fixer-upper. Every package has ticket.yaml.",
+    "rationale": "Use @eristack/ai-ticket-generator to produce a portable markdown ticket (logs/scenario/fix plan or feasibility-gated suggestion) the user can send to maintainers for an agent fixer-upper. Every package has ticket.yaml. Load @eristack/ai-ticket-generator#ai-ticket-bug.",
     "packages": [
       {
         "name": "@eristack/ai-ticket-generator",
@@ -1770,7 +1770,7 @@ export const recipes = [
       "file digest",
       "export integrity"
     ],
-    "rationale": "@eristack/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/file-manager metadata in the app.",
+    "rationale": "@eristack/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/file-manager metadata in the app. Load @eristack/checksum#checksum-core.",
     "packages": [
       {
         "name": "@eristack/checksum",
@@ -1791,7 +1791,7 @@ export const recipes = [
       "fx pair",
       "usd/idr"
     ],
-    "rationale": "@eristack/currency-pair validates ISO codes via @eristack/money — formatPairKey for rate table PKs until fx-table ships.",
+    "rationale": "@eristack/currency-pair validates ISO codes via @eristack/money — formatPairKey for rate table PKs until fx-table ships. Load @eristack/currency-pair#currency-pair-core.",
     "packages": [
       {
         "name": "@eristack/currency-pair",
@@ -1813,7 +1813,7 @@ export const recipes = [
       "depot radius",
       "distance km"
     ],
-    "rationale": "Use @eristack/geo for lat/lng decimal strings and geoDistanceKm. Geocode in the app; postal addresses stay on @eristack/address.",
+    "rationale": "Use @eristack/geo for lat/lng decimal strings and geoDistanceKm. Geocode in the app; postal addresses stay on @eristack/address. Load @eristack/geo#geo-core.",
     "packages": [
       {
         "name": "@eristack/geo",
@@ -1835,7 +1835,7 @@ export const recipes = [
       "cubic volume",
       "package dimensions"
     ],
-    "rationale": "Use @eristack/dimension for length/width/height decimal strings and dimensionVolume. Optional unit label — validate units with @eristack/uom in the app.",
+    "rationale": "Use @eristack/dimension for length/width/height decimal strings and dimensionVolume. Optional unit label — validate units with @eristack/uom in the app. Load @eristack/dimension#dimension-core.",
     "packages": [
       {
         "name": "@eristack/dimension",
@@ -1858,7 +1858,7 @@ export const recipes = [
       "sortable primary key",
       "primary key uuid"
     ],
-    "rationale": "Use @eristack/entity-id for RFC 9562 UUID v7 generate/parse, Drizzle entityIdColumn, and zod entityIdSchema — not ad hoc uuid v4 or serial ids on app-facing tables.",
+    "rationale": "Use @eristack/entity-id for RFC 9562 UUID v7 generate/parse, Drizzle entityIdColumn, and zod entityIdSchema — not ad hoc uuid v4 or serial ids on app-facing tables. Load @eristack/entity-id#entity-id-core.",
     "packages": [
       {
         "name": "@eristack/entity-id",
@@ -1915,7 +1915,7 @@ export const recipes = [
       "gender identity",
       "contact name form"
     ],
-    "rationale": "Use @eristack/person normalizePerson and formatPersonDisplay — app owns person rows.",
+    "rationale": "Use @eristack/person normalizePerson and formatPersonDisplay — app owns person rows. Load @eristack/person#person-core.",
     "packages": [
       {
         "name": "@eristack/person",
@@ -1937,7 +1937,7 @@ export const recipes = [
       "e.164",
       "normalize email"
     ],
-    "rationale": "Chain @eristack/person, phone, email-address, and contact at the API boundary. Handler order in #party-and-platform-compose.",
+    "rationale": "Chain @eristack/person, phone, email-address, and contact at the API boundary. Handler order in #party-and-platform-compose. Load @eristack/contact#contact-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
@@ -1982,7 +1982,7 @@ export const recipes = [
       "b2b api",
       "idempotency store"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — middleware order rate-limit → api-key → idempotency → handler; Drizzle idempotency store in prod (memory tests only).",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — middleware order rate-limit → api-key → idempotency → handler; Drizzle idempotency store in prod (memory tests only). Load @eristack/rate-limit#rate-limit-core.",
     "packages": [
       {
         "name": "@eristack/rate-limit",
@@ -2017,7 +2017,7 @@ export const recipes = [
       "duplicate payment post",
       "idempotency middleware"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — Drizzle store, scoped runScoped, wrapIdempotentHandler; memory store unit tests only.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — Drizzle store, scoped runScoped, wrapIdempotentHandler; memory store unit tests only. Load @eristack/idempotency#idempotency-adapters.",
     "packages": [
       {
         "name": "@eristack/idempotency",
@@ -2037,7 +2037,7 @@ export const recipes = [
       "ledger retry",
       "idempotent append"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — hash-chained-ledger idempotencyKey; stock-movement, financial-ledger, valuations pass keys through.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — hash-chained-ledger idempotencyKey; stock-movement, financial-ledger, valuations pass keys through. Load @eristack/hash-chained-ledger#hash-chained-ledger-core.",
     "packages": [
       {
         "name": "@eristack/hash-chained-ledger",
@@ -2057,7 +2057,7 @@ export const recipes = [
       "reliable email",
       "po confirmation email"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — @eristack/outbox enqueue in TX; comms/payment claim-before-vendor; derived idempotency keys in workers.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — @eristack/outbox enqueue in TX; comms/payment claim-before-vendor; derived idempotency keys in workers. Load @eristack/outbox#outbox-core.",
     "packages": [
       {
         "name": "@eristack/outbox",
@@ -2077,7 +2077,7 @@ export const recipes = [
       "partner b2b key",
       "verify api key"
     ],
-    "rationale": "@eristack/api-key generateApiKey, hashApiKey, verifyApiKey with optional pepper — persist hash in Drizzle; show raw key once.",
+    "rationale": "@eristack/api-key generateApiKey, hashApiKey, verifyApiKey with optional pepper — persist hash in Drizzle; show raw key once. Load @eristack/api-key#api-key-core.",
     "packages": [
       {
         "name": "@eristack/api-key",
@@ -2097,7 +2097,7 @@ export const recipes = [
       "throttle api",
       "too many requests"
     ],
-    "rationale": "@eristack/rate-limit createRateLimiter — memory for tests/dev; Redis at app edge in prod.",
+    "rationale": "@eristack/rate-limit createRateLimiter — memory for tests/dev; Redis at app edge in prod. Load @eristack/rate-limit#rate-limit-core.",
     "packages": [
       {
         "name": "@eristack/rate-limit",
@@ -2117,7 +2117,7 @@ export const recipes = [
       "invoice pdf",
       "pdf render driver"
     ],
-    "rationale": "@eristack/pdf-render createPdfRenderer(driver) — stub for tests; Puppeteer/Playwright in app.",
+    "rationale": "@eristack/pdf-render createPdfRenderer(driver) — stub for tests; Puppeteer/Playwright in app. Load @eristack/pdf-render#pdf-render-core.",
     "packages": [
       {
         "name": "@eristack/pdf-render",
@@ -2178,7 +2178,7 @@ export const recipes = [
       "vat rate",
       "sales tax rate"
     ],
-    "rationale": "@eristack/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/qups line math; @eristack/money Tax ops.",
+    "rationale": "@eristack/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/qups line math; @eristack/money Tax ops. Load @eristack/tax#tax-core.",
     "packages": [
       {
         "name": "@eristack/tax",
@@ -2213,7 +2213,7 @@ export const recipes = [
       "ledger rounding",
       "half even policy"
     ],
-    "rationale": "@eristack/rounding-policy createRoundingPolicyRegistry() → registry.roundingFor({ policyId, currency }) → money.with at post time; pair with tax and qups totals.",
+    "rationale": "@eristack/rounding-policy createRoundingPolicyRegistry() → registry.roundingFor({ policyId, currency }) → money.with at post time; pair with tax and qups totals. Load @eristack/rounding-policy#rounding-policy-core.",
     "packages": [
       {
         "name": "@eristack/rounding-policy",
@@ -2242,7 +2242,7 @@ export const recipes = [
       "render email body",
       "{{var}} email"
     ],
-    "rationale": "@eristack/email-template renderEmailTemplate and extractTemplateKeys — HTML escape for HTML parts; send via @eristack/comms in the app.",
+    "rationale": "@eristack/email-template renderEmailTemplate and extractTemplateKeys — HTML escape for HTML parts; send via @eristack/comms in the app. Load @eristack/email-template#email-template-core.",
     "packages": [
       {
         "name": "@eristack/email-template",
@@ -2263,7 +2263,7 @@ export const recipes = [
       "invoice email pdf",
       "message render pipeline"
     ],
-    "rationale": "App pipeline: email-template → comms send; optional pdf-render attachment. Load @eristack/ai-knowledge#party-and-platform-compose for compose rules.",
+    "rationale": "App pipeline: email-template → comms send; optional pdf-render attachment. Load @eristack/ai-knowledge#party-and-platform-compose for compose rules. Load @eristack/email-template#email-template-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
@@ -2314,7 +2314,7 @@ export const recipes = [
       "excel export",
       "download list excel"
     ],
-    "rationale": "App maps data-grid list rows to string cells, then @eristack/spreadsheet-render driver. Optional @eristack/checksum for file-manager downloads.",
+    "rationale": "App maps data-grid list rows to string cells, then @eristack/spreadsheet-render driver. Optional @eristack/checksum for file-manager downloads. Load @eristack/spreadsheet-render#spreadsheet-render-core.",
     "packages": [
       {
         "name": "@eristack/spreadsheet-render",
@@ -2335,7 +2335,7 @@ export const recipes = [
       "liveness probe",
       "k8s health"
     ],
-    "rationale": "@eristack/health createHealthRegistry + express/nest handlers — app registers Drizzle ping checks.",
+    "rationale": "@eristack/health createHealthRegistry + express/nest handlers — app registers Drizzle ping checks. Load @eristack/health#health-core.",
     "packages": [
       {
         "name": "@eristack/health",
@@ -2357,7 +2357,7 @@ export const recipes = [
       "bump without changesets",
       "product version lock"
     ],
-    "rationale": "@eristack/local-monorepo-versioning planRelease + eristack-version CLI for deploy-only pnpm monorepos. Use Changesets (@eristack/ai-knowledge#dev-conventions) when publishing npm libraries.",
+    "rationale": "@eristack/local-monorepo-versioning planRelease + eristack-version CLI for deploy-only pnpm monorepos. Use Changesets (@eristack/ai-knowledge#dev-conventions) when publishing npm libraries. Load @eristack/local-monorepo-versioning#local-monorepo-versioning-core.",
     "packages": [
       {
         "name": "@eristack/local-monorepo-versioning",
@@ -2377,7 +2377,7 @@ export const recipes = [
       "drizzle migrate monorepo",
       "sqlite test drizzle"
     ],
-    "rationale": "@eristack/drizzle-kit-helpers defineEristackDrizzleConfig and pg/sqlite templates.",
+    "rationale": "@eristack/drizzle-kit-helpers defineEristackDrizzleConfig and pg/sqlite templates. Load @eristack/drizzle-kit-helpers#drizzle-kit-helpers-core.",
     "packages": [
       {
         "name": "@eristack/drizzle-kit-helpers",
@@ -2397,7 +2397,7 @@ export const recipes = [
       "serverless express handler",
       "vercel adapter"
     ],
-    "rationale": "@eristack/vercel-adapters createVercelExpressHandler — pair with @eristack/logger requestId.",
+    "rationale": "@eristack/vercel-adapters createVercelExpressHandler — pair with @eristack/logger requestId. Load @eristack/vercel-adapters#vercel-adapters-core.",
     "packages": [
       {
         "name": "@eristack/vercel-adapters",
@@ -2441,7 +2441,7 @@ export const recipes = [
       "command palette erp",
       "filter builder data grid"
     ],
-    "rationale": "UI stack: form-ui, list-shell, filter-builder, line-grid, spreadsheet-operator, doc-shell, policy-ui, master-detail, command-palette — load package skill getting-started per task.",
+    "rationale": "UI stack: form-ui, list-shell, filter-builder, line-grid, spreadsheet-operator, doc-shell, policy-ui, master-detail, command-palette — load package skill getting-started per task. Load @eristack/form-ui#form-ui-core.",
     "packages": [
       {
         "name": "@eristack/form-ui",
@@ -2493,7 +2493,7 @@ export const recipes = [
     "canonicalSkills": [
       "@eristack/ai-knowledge#ui-package-stack"
     ],
-    "rationale": "One guide: knowledge/ui-package-stack.md — design-system through spreadsheet-operator; headless fields on money/percent/timestamp.",
+    "rationale": "One guide: knowledge/ui-package-stack.md — design-system through spreadsheet-operator; headless fields on money/percent/timestamp. Load @eristack/ai-knowledge#ui-package-stack.",
     "packages": [
       {
         "name": "@eristack/ai-knowledge",

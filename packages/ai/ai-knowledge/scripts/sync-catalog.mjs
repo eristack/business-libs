@@ -209,6 +209,14 @@ function validateRecipes(recipes, catalog, localSkills) {
         }
       }
     }
+    const primary =
+      recipe.packages.find((ref) => ref.role === "primary") ?? recipe.packages[0];
+    const primarySkill = primary?.skills?.[0];
+    if (primarySkill && !String(recipe.rationale).includes(`#${primarySkill}`)) {
+      errors.push(
+        `recipe "${recipe.id}" rationale must name #${primarySkill} (one load target)`,
+      );
+    }
     for (const ref of recipe.canonicalSkills ?? []) {
       if (!skillIds.has(ref)) {
         errors.push(
