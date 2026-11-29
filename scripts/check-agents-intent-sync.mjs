@@ -135,9 +135,20 @@ if (extraInIntent.length) {
 if (missingInAgents.length) {
   ok = false;
   fail(
-    `AGENTS.md intent block missing skill ids (run pnpm exec intent install --map):\n  ${missingInAgents.slice(0, 20).join("\n  ")}${missingInAgents.length > 20 ? `\n  … +${missingInAgents.length - 20} more` : ""}`,
+    `AGENTS.md intent block missing skill ids (run pnpm agents:map):\n  ${missingInAgents.slice(0, 20).join("\n  ")}${missingInAgents.length > 20 ? `\n  … +${missingInAgents.length - 20} more` : ""}`,
   );
 }
+const agentsText = fs.readFileSync(path.join(repoRoot, "AGENTS.md"), "utf8");
+const longFors = [...agentsText.matchAll(/^\s*for: "(.*)"\s*$/gm)].filter(
+  (match) => match[1].length > 200,
+);
+if (longFors.length) {
+  ok = false;
+  fail(
+    `AGENTS.md intent blurbs exceed 200 chars (${longFors.length}). Run: pnpm agents:map`,
+  );
+}
+
 if (extraInAgents.length) {
   ok = false;
   fail(

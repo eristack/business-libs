@@ -138,7 +138,7 @@ CI fails on drift between sources and generated artifacts. Commit these together
 | Any `package.json` dependency section | `pnpm lockfile:sync` → `pnpm-lock.yaml` |
 | Package `docs/*.md` pages added or removed | `pnpm docs:sync` → `docs/_meta.json` |
 | `skills/**/SKILL.md`, `recipes.yaml`, `knowledge/*.md`, package descriptions | `pnpm knowledge:sync` → `packages/ai/ai-knowledge/src/generated/*` |
-| Package with skills added | root `package.json` `intent.skills` + devDependencies, then `pnpm exec intent install --map` → `AGENTS.md` block |
+| Package with skills added | root `package.json` `intent.skills` + devDependencies, then `pnpm agents:map` → `AGENTS.md` block |
 | `package.json` `exports` | `pnpm build && pnpm exports:check` |
 
 Runtime `@eristack/*` dependencies of a published package go in `peerDependencies` (+ `devDependencies` for the workspace), never `dependencies: workspace:*` — `pnpm publish:check` enforces this.
