@@ -2,7 +2,7 @@ packages:
   - "packages/*/*"
   - "internal/*"
   - "examples/*"
-  - "apps/*"
+  - "apps/web"
 
 catalog:
   typescript: ^7.0.0
