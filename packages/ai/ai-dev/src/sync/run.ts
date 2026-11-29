@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import { formatExecError } from "../checks/runner.js";
 
-export type SyncTarget = "docs" | "knowledge" | "deps" | "all";
+export type SyncTarget = "docs" | "knowledge" | "deps" | "agent" | "all";
 
 export function runSync(
   repoRoot: string,
@@ -16,19 +16,27 @@ export function runSync(
         : "node scripts/lockfile-sync.mjs",
     );
   }
-  if (target === "docs" || target === "all") {
+  if (target === "docs" || target === "all" || target === "agent") {
     cmds.push(
       check
         ? "node scripts/docs-check.mjs"
         : "node scripts/docs-sync.mjs",
     );
   }
-  if (target === "knowledge" || target === "all") {
+  if (target === "knowledge" || target === "all" || target === "agent") {
     cmds.push(
       check
         ? "pnpm --filter @eristack/ai-knowledge sync:check"
         : "pnpm --filter @eristack/ai-knowledge sync",
     );
+  }
+  if (target === "agent") {
+    if (check) {
+      cmds.push("node scripts/compact-agents-intent.mjs --check");
+      cmds.push("node scripts/check-agents-intent-sync.mjs --ci");
+    } else {
+      cmds.push("pnpm agents:map");
+    }
   }
 
   const outputs: string[] = [];

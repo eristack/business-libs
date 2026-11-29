@@ -46,6 +46,7 @@ pnpm eristack check --profile catalog
 # Sync catalogs after doc/recipe/skill edits
 pnpm eristack sync knowledge
 pnpm eristack sync docs
+pnpm eristack sync agent          # docs + knowledge + AGENTS.md
 pnpm eristack sync all --check   # verify only
 
 # List packages

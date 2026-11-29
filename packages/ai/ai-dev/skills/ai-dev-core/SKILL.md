@@ -2,7 +2,7 @@
 name: ai-dev-core
 description: >
   @eristack/ai-dev unified monorepo tooling: eristack plan (token-minimal),
-  eristack check profiles (catalog/pr/full = CI), sync docs/knowledge, MCP
+  eristack check profiles (catalog/pr/full = CI), sync docs/knowledge/agent, MCP
   dev_plan/dev_check. Use before ad-hoc pnpm script chains or reading every check doc.
 metadata:
   type: core
@@ -24,7 +24,7 @@ sources:
 5. After **`package.json`** dependency edits: **`pnpm lockfile:sync`** then commit **`pnpm-lock.yaml`** (CI runs `pnpm install --frozen-lockfile` first).
 6. **`pnpm ci:drift`** or **`pnpm ticket:check`** — subset checks only (`ticket:check` bootstraps `@eristack/ai-ticket-generator` build first).
 7. **`pnpm eristack ci --full`** — **main branch CI**: every `pr` check (incl. `debottleneck:check:ci`), ordered cheap drift → one parallel `turbo run build typecheck test` → examples/exports/integration coverage. `check --profile pr` runs the same checks sequentially.
-8. **`pnpm eristack sync knowledge`** / **`docs`** / **`deps`** — when recipes, skills, docs, or lockfile drift.
+8. **`pnpm eristack sync agent`** — docs + knowledge + `AGENTS.md` after skill or doc edits. **`deps`** when the lockfile drifts.
 
 ## Profiles
 
