@@ -24,8 +24,7 @@
     "client",
     "react",
     "recipes",
-    "api-reference",
-    "react-fields"
+    "api-reference"
   ],
   "sections": [
     {
@@ -70,12 +69,6 @@
       "pages": [
         "recipes",
         "api-reference"
-      ]
-    },
-    {
-      "label": "Guides",
-      "pages": [
-        "react-fields"
       ]
     }
   ]

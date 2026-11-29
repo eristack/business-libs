@@ -6,6 +6,8 @@ sidebar_position: 1
 
 # @eristack/timestamp
 
+Agents: [Getting started](./getting-started.md) covers install, instant vs wall, and the production path. [Instant](./instant.md) and [Wall](./wall.md) are the mode references.
+
 Business software constantly mixes two different questions:
 
 1. **When did it happen?** — a fact on the global timeline (`posted_at`, `occurred_at`, GL posting time).

@@ -107,6 +107,10 @@ Display formatting: `formatMoney` from core `@eristack/money`.
 | `parseRoundedAmount(amount, currency)` | Core parse (re-exported from `./react`) |
 | `moneyFormValueSchema` | Zod wire schema re-export |
 
+## Headless amount field
+
+`@eristack/money/react/fields` exports `useMoneyField` — controlled amount strings, blur validation via `submitAmountOnlyFormValue`. Styled input: `@eristack/form-ui` `MoneyInput`.
+
 ## See also
 
 - [Client](./client.md)

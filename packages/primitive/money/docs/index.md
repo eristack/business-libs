@@ -6,6 +6,8 @@ sidebar_position: 1
 
 # @eristack/money
 
+Agents: [Getting started](./getting-started.md) then [Wiring production](./wiring-production.md). The other pages are topic depth (rounding, allocate, FX, adapters).
+
 `@eristack/money` is a TypeScript money library modeled after [JSR 354](https://jcp.org/en/jsr/detail?id=354) (Java Money & Currency), tailored for ERP and business applications.
 
 ## When to use it
