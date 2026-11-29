@@ -1,10 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: ["src/index.ts", "src/zod/index.ts"],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: ["@eristack/timestamp", "zod"],
-});
+export default defineConfig(
+  eristackTsupOptions({
+    entry: ["src/index.ts", "src/zod/index.ts"],
+    external: ["@eristack/timestamp", "zod"],
+  }),
+);

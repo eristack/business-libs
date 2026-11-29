@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: [
+export default defineConfig(
+  eristackTsupOptions({
+    entry: [
     "src/index.ts",
     "src/drizzle/index.ts",
     "src/express/index.ts",
@@ -10,11 +12,7 @@ export default defineConfig({
     "src/zod/index.ts",
     "src/testing/index.ts",
   ],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: [
+    external: [
     "@nestjs/common",
     "@nestjs/core",
     "drizzle-orm",
@@ -25,4 +23,5 @@ export default defineConfig({
     "rxjs",
     "zod",
   ],
-});
+  }),
+);

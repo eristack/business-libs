@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: [
+export default defineConfig(
+  eristackTsupOptions({
+    entry: [
     "src/backseat/index.ts",
     "src/backseat/store/index.ts",
     "src/index.ts",
@@ -14,11 +16,7 @@ export default defineConfig({
     "src/react/index.ts",
     "src/zod/index.ts",
   ],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: [
+    external: [
     "@eristack/entity-id",
     "@eristack/entity-id/drizzle",
     "@eristack/backseat",
@@ -44,4 +42,5 @@ export default defineConfig({
     "rxjs",
     "zod",
   ],
-});
+  }),
+);

@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: [
+export default defineConfig(
+  eristackTsupOptions({
+    entry: [
     "src/index.ts",
     "src/sendgrid/index.ts",
     "src/postmark/index.ts",
@@ -17,11 +19,7 @@ export default defineConfig({
     "src/testing/index.ts",
     "src/zod/index.ts",
   ],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: [
+    external: [
     "@eristack/entity-id",
     "@eristack/entity-id/drizzle",
     "drizzle-orm",
@@ -31,4 +29,5 @@ export default defineConfig({
     "express",
     "zod",
   ],
-});
+  }),
+);

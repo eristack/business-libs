@@ -1,10 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: ["src/index.ts", "src/react/index.ts"],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: ["react", "tailwindcss"],
-});
+export default defineConfig(
+  eristackTsupOptions({
+    entry: ["src/index.ts", "src/react/index.ts"],
+    external: ["react", "tailwindcss"],
+  }),
+);

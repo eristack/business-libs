@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: [
+export default defineConfig(
+  eristackTsupOptions({
+    entry: [
     "src/index.ts",
     "src/client/index.ts",
     "src/provider/index.ts",
@@ -12,11 +14,7 @@ export default defineConfig({
     "src/testing/index.ts",
     "src/zod/index.ts",
   ],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: [
+    external: [
     "drizzle-orm",
     "drizzle-orm/pg-core",
     "drizzle-orm/mysql-core",
@@ -24,4 +22,5 @@ export default defineConfig({
     "express",
     "zod",
   ],
-});
+  }),
+);

@@ -1,7 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: [
+export default defineConfig(
+  eristackTsupOptions({
+    entry: [
     "src/index.ts",
     "src/drizzle/index.ts",
     "src/rest/index.ts",
@@ -12,11 +14,7 @@ export default defineConfig({
     "src/react/index.ts",
     "src/react/fields/index.ts",
   ],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  external: [
+    external: [
     "decimal.js",
     "drizzle-orm",
     "drizzle-orm/pg-core",
@@ -29,4 +27,5 @@ export default defineConfig({
     "@tanstack/react-form",
     "zod",
   ],
-});
+  }),
+);

@@ -1,12 +1,9 @@
 import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
 
-export default defineConfig({
-  entry: ["src/index.ts", "src/node/index.ts", "src/cli.ts"],
-  format: ["esm", "cjs"],
-  dts: false,
-  sourcemap: true,
-  clean: true,
-  banner: {
-    js: "",
-  },
-});
+export default defineConfig(
+  eristackTsupOptions({
+    entry: ["src/index.ts", "src/node/index.ts", "src/cli.ts"],
+    banner: { js: "" },
+  }),
+);
