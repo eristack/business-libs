@@ -7,7 +7,7 @@
 
 This file is the current audit. Grades below replace the August letter grades for planning.
 
-**Landed in code after this snapshot:** R1, R2 (`internal/tsup-config.mjs`; CLI bundles that need a shebang stay as `defineConfig` arrays), R3 (CI fails if an `intent.skills` package is missing `workspace:*` in root devDependencies), R4, R5, R6 (ledger facade skills point at hash-chained-ledger), P1, P5 (done tickets in `tickets/archive/`, `as_of` must be at least the newest ticket date), AI-1, AI-2 (`pnpm eristack sync agent`), Q1, Q2, Q4, Perf-1, Perf-2. Perf-3 measured and left: `tsc -p tsconfig.build.json` emits `.d.ts`; turbo `typecheck` is `tsc --noEmit`. P2 deleted `_ai-docs/wip/new-web` only. P4 (money/timestamp doc collapse) was not done.
+**Landed in code after this snapshot:** R1, R2 (`internal/tsup-config.mjs`; CLI bundles that need a shebang stay as `defineConfig` arrays), R3 (CI fails if an `intent.skills` package is missing `workspace:*` in root devDependencies), R4, R5, R6 (ledger facade skills point at hash-chained-ledger), P1, P5 (done tickets in `tickets/archive/`, `as_of` must be at least the newest ticket date), AI-1, AI-2 (`pnpm eristack sync agent`), Q1, Q2, Q4, Perf-1, Perf-2. Perf-3 measured and left: `tsc -p tsconfig.build.json` emits `.d.ts`; turbo `typecheck` is `tsc --noEmit`. P2 WIP folders are gone: new-web was already shipped; react-domain-fields is `@eristack/form-ui` plus `money/react/fields`; package-compose phase 0–1 is the address/iso-3166 recipe and the qups sibling table. P4 did not merge the deep money/timestamp guides (about 4,900 lines of API). Indexes now point agents at getting-started, and the 10-line `react-fields.md` stub was folded into `docs/react.md`.
 
 ---
 
