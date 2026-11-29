@@ -7,6 +7,8 @@
 
 This file is the current audit. Grades below replace the August letter grades for planning.
 
+**Landed in code after this snapshot:** R4 (no `library_version` in skills; catalog version stays `package.json`), R5 (content-hash `generatedAt`), P1 (`apps/web` only in the workspace), R1 (`internal/vitest-config.mjs`), AI-1 (`pnpm agents:map` shortens intent blurbs), Q2+Perf-2 (release `workflow_run` after CI, same turbo cache key). P2 deleted `_ai-docs/wip/new-web` only — `react-domain-fields` and `package-compose-audit` are still unshipped plans. P4 (money/timestamp doc collapse) was not done.
+
 ---
 
 ## Method
