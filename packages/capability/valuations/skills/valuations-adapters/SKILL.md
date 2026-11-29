@@ -1,9 +1,9 @@
 ---
 name: valuations-adapters
 description: >
-  @eristack/valuations/drizzle: createHashChainedLedgerTables +
-  createDrizzleLedgerStore + createValuationLayerTables + createDrizzleLayerStore.
-  Both stores required for production engines on Postgres (Vercel).
+  @eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds
+  layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters
+  for the chain contract; this skill is qty + value layer wiring.
 metadata:
   type: adapter
   library: "@eristack/valuations"
@@ -12,6 +12,8 @@ sources:
 ---
 
 # Valuations adapters
+
+Chain tables and `createDrizzleLedgerStore` are `@eristack/hash-chained-ledger/drizzle`, re-exported here. Layer tables are valuations-only.
 
 ```ts
 import {

@@ -1,8 +1,9 @@
 ---
 name: stock-movement-adapters
 description: >
-  @eristack/stock-movement/drizzle: re-exports createHashChainedLedgerTables +
-  createDrizzleLedgerStore for Postgres on Vercel. Use as the app default store.
+  @eristack/stock-movement/drizzle re-exports the hash-chained-ledger store.
+  Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that
+  contract; this skill is the stock append() wiring.
 metadata:
   type: adapter
   library: "@eristack/stock-movement"
@@ -11,6 +12,8 @@ sources:
 ---
 
 # Stock movement adapters
+
+Store tables and `createDrizzleLedgerStore` are `@eristack/hash-chained-ledger/drizzle`, re-exported here.
 
 ```ts
 import { createStockMovement } from "@eristack/stock-movement";

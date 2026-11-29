@@ -1,8 +1,9 @@
 ---
 name: financial-ledger-adapters
 description: >
-  @eristack/financial-ledger/drizzle: createHashChainedLedgerTables +
-  createDrizzleLedgerStore for durable GL chains on Postgres (Vercel).
+  @eristack/financial-ledger/drizzle re-exports the hash-chained-ledger store.
+  Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that
+  contract; this skill is the GL post() wiring.
 metadata:
   type: adapter
   library: "@eristack/financial-ledger"
@@ -11,6 +12,8 @@ sources:
 ---
 
 # Financial ledger adapters
+
+Store tables and `createDrizzleLedgerStore` are `@eristack/hash-chained-ledger/drizzle`, re-exported here.
 
 ```ts
 import { createFinancialLedger } from "@eristack/financial-ledger";
