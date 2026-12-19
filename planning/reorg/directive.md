@@ -140,10 +140,31 @@ If `backseat` stays separate from the spine that registers into it, the cycle re
 2. **Fold `backseat` into `@eristack/platform`** as `platform/backseat`. Cycle disappears; backseat is no longer independently versioned.
 3. **Keep as-is** with the ambient/paths stub currently committed. It works but is a workaround.
 
+### 4.4a Distributor principle (owner directive, binding on all stages)
+
+> A consumer who changes nothing must keep working and keep receiving fixes. A consumer who wants to migrate must be able to do so mechanically, without needing to understand how.
+
+This turns "shims" from a courtesy into a designed deliverable. Requirements:
+
+1. **Old names never disappear.** No unpublish. No removal date. Old names stay installable and importable indefinitely.
+2. **Old names keep receiving fixes without being republished.** Each old package becomes a generated thin shim whose only dependency is the new package, and whose entry points re-export the matching subpath (`@eristack/money` -> `@eristack/primitives/money`). Fixes ship in the new package; the shim picks them up through its dependency range.
+   - Shims are **generated** from one mapping table (`old name -> new package/subpath`), never hand-written.
+   - Shim dependency ranges need a deliberate policy. On `0.x`, caret ranges (`^0.1.0`) stop at the next minor, which would silently strand shim users. OPEN: use a wide range (e.g. `>=0.1.0 <1`) and commit to keeping old-name subpath APIs stable inside the compat window, versus republishing shims on every new package minor. Planner leans toward the wide range plus a contract test (item 5), because republishing ~60 shims per release recreates the pain this plan removes.
+3. **No double-instance hazard.** A consumer with both `@eristack/money` (shim) and `@eristack/primitives` installed must resolve to **one** copy of the code. Shims must re-export, never copy. Contract test: `import { Money } from "@eristack/money"` and from `@eristack/primitives/money` are the same object.
+4. **Migration is automatic and optional.**
+   - A codemod rewrites imports and `package.json` entries from old names to new ones, driven by the same mapping table. Idempotent, dry-run by default, safe on partially migrated code.
+   - The shim's `package.json` carries a `deprecated`-style notice, **soft only**: a one-line install-time message pointing at the codemod command. No runtime console noise, no failing builds.
+   - The mapping table also feeds `@eristack/ai-knowledge` (`#upgrading-eristack` skill), so a consumer's AI agent can perform the migration without human research.
+5. **Compatibility is tested, not assumed.** A contract test suite imports every old name and every exported symbol through the shim and asserts it equals the new location. It runs in `pnpm check:all`. A new-package change that would break an old-name import fails CI.
+6. **Shims are frozen artifacts.** They are published once per mapping change, with a one-time human bootstrap publish (token), because trusted publishing cannot be configured for a name that does not exist yet. After that they need republishing only when the mapping changes, so they do **not** add ~60 permanent entries to the release train. Whether they also need trusted-publisher records is OPEN; if they never republish, they may not.
+7. **Breaking changes in new packages respect the compat window.** Removing or reshaping a subpath that has an old-name alias requires a decision record. Otherwise the alias must keep working.
+
+What the principle costs: one mapping table, one generator, one codemod, one contract suite. All small, all mechanical, all well-suited to cheaper workers once specified. Full design is a Stage 3/4 deliverable.
+
 ### 4.5 Costs (explicit, not hidden)
 
 1. **Coupled versioning.** A breaking change in one subpath bumps the whole package. On `0.x` this is mostly cosmetic; Changesets still records per-area notes.
-2. **Migration for existing consumers** (for example Tiga Sekawan). Each old name needs a deprecated shim release re-exporting from the new location, plus `npm deprecate`. Stage 0 must count how many old names the real consumer imports; the shim period scales with it.
+2. **Migration for existing consumers** (for example Tiga Sekawan). Governed by the distributor principle (§4.4a): permanent generated shims, an optional codemod, no forced migration. Stage 0 still counts which old names real consumers import, now to size the contract suite and prioritize codemod cases, not to set a sunset date.
 3. **Intent skills and `AGENTS.md` mapping change.** Skills are currently keyed per package (`@eristack/money#money-amounts`). They become `@eristack/primitives#money-amounts`. `pnpm sync` and the generated block must follow. Low risk, wide blast radius in docs.
 4. **Per-subpath peer discipline.** Every subpath must import only its own optional peers. Needs a lint check in `tooling/checks`.
 5. **Tree-shaking guarantees.** Requires ESM, `"sideEffects": false`, one entry per subpath. Install size grows; runtime size does not.
@@ -210,11 +231,12 @@ The two-stage handover diagram in `source-brainstorm.md` §14 is a good design *
 2. Build target packages **alongside** old ones; old names re-export from new (shim) so both resolve to the same code.
 3. Bootstrap-publish new names; configure trusted publishing on them.
 4. Switch the monorepo's internal imports to new names; keep shims published.
-5. Publish old names as deprecated shims (`npm deprecate "use @eristack/primitives/money"`).
-6. Update Intent skills, recipes, `AGENTS.md`, README table, `sync`.
-7. After one release cycle with no consumer breakage, stop publishing shims (never unpublish).
+5. Generate and publish the frozen shims from the mapping table (§4.4a). Soft install-time notice only; **no `npm deprecate`** that hard-warns, no removal date.
+6. Ship the codemod and the contract suite; wire the suite into `pnpm check:all`.
+7. Update Intent skills, recipes, `AGENTS.md`, README table, `sync`, and the `#upgrading-eristack` skill (mapping table drives it).
+8. Shims are never removed. Revisit only if the contract suite becomes a real maintenance burden, by owner decision.
 
-Acceptance gate for every step: `pnpm check:all` green, `exports` and `publish-deps` checks green, consumer smoke import of at least one old name and one new name.
+Acceptance gate for every step: `pnpm check:all` green, `exports` and `publish-deps` checks green, contract suite green (every old name resolves to the identical object as its new location), and consumer smoke import of at least one old name and one new name.
 
 ---
 
@@ -255,7 +277,8 @@ Read-only. No code or config changes.
 
 ## 12. Open questions for the owner
 
-1. **How many distinct consumers exist today, and how tightly pinned are they?** Determines shim duration and how aggressive consolidation can be.
+1. **Which consumers exist and which old names do they import?** No longer sets a shim end date (shims are permanent, §4.4a). Sizes the contract suite and codemod priorities.
+1a. **Shim range policy:** wide range plus contract tests (leading) vs republishing shims every new-package minor. Needs owner choice at the Stage 2 gate.
 2. **Is independent versioning of any core primitive actually valued?** If `money` must be able to ship a fix without bumping `primitives`, Decision A weakens for that package.
 3. **Is per-dataset packaging acceptable for registries?** Recommended yes, because of `id-wilayah` size.
 4. **Appetite for the backseat cycle resolution: invert (4.4.1) vs fold (4.4.2)?**

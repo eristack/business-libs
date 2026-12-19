@@ -12,7 +12,7 @@ Consumer repos / paths on this machine (absolute paths), e.g. Tiga Sekawan:
 
 ## Goal
 
-For each consumer, list which `@eristack/*` packages and subpaths it imports and which versions it pins, so the planner can size the shim period for consolidation (`directive.md` §4.5.2).
+For each consumer, list which `@eristack/*` packages and subpaths it imports and which versions it pins. Purpose: size the compatibility contract suite and set codemod priorities under the distributor principle (`directive.md` §4.4a). Shims are permanent, so this is **not** about setting a sunset date.
 
 ## Steps (once unblocked)
 
