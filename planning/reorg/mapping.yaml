@@ -506,59 +506,59 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/comms"
-    new: "@eristack/comms/comms"
+    new: "@eristack/messaging/comms"
     status: port
     tiga_used: null
   - old: "@eristack/comms/drizzle"
-    new: "@eristack/comms/comms/drizzle"
+    new: "@eristack/messaging/comms/drizzle"
     status: port
     tiga_used: null
   - old: "@eristack/comms/express"
-    new: "@eristack/comms/comms/express"
+    new: "@eristack/messaging/comms/express"
     status: port
     tiga_used: null
   - old: "@eristack/comms/mailgun"
-    new: "@eristack/comms/comms/mailgun"
+    new: "@eristack/messaging/comms/mailgun"
     status: port
     tiga_used: null
   - old: "@eristack/comms/meta-whatsapp"
-    new: "@eristack/comms/comms/meta-whatsapp"
+    new: "@eristack/messaging/comms/meta-whatsapp"
     status: port
     tiga_used: null
   - old: "@eristack/comms/nest"
-    new: "@eristack/comms/comms/nest"
+    new: "@eristack/messaging/comms/nest"
     status: port
     tiga_used: null
   - old: "@eristack/comms/postmark"
-    new: "@eristack/comms/comms/postmark"
+    new: "@eristack/messaging/comms/postmark"
     status: port
     tiga_used: null
   - old: "@eristack/comms/resend"
-    new: "@eristack/comms/comms/resend"
+    new: "@eristack/messaging/comms/resend"
     status: port
     tiga_used: null
   - old: "@eristack/comms/rest"
-    new: "@eristack/comms/comms/rest"
+    new: "@eristack/messaging/comms/rest"
     status: port
     tiga_used: null
   - old: "@eristack/comms/sendgrid"
-    new: "@eristack/comms/comms/sendgrid"
+    new: "@eristack/messaging/comms/sendgrid"
     status: port
     tiga_used: null
   - old: "@eristack/comms/testing"
-    new: "@eristack/comms/comms/testing"
+    new: "@eristack/messaging/comms/testing"
     status: port
     tiga_used: null
   - old: "@eristack/comms/twilio"
-    new: "@eristack/comms/comms/twilio"
+    new: "@eristack/messaging/comms/twilio"
     status: port
     tiga_used: null
   - old: "@eristack/comms/vonage"
-    new: "@eristack/comms/comms/vonage"
+    new: "@eristack/messaging/comms/vonage"
     status: port
     tiga_used: null
   - old: "@eristack/comms/zod"
-    new: "@eristack/comms/comms/zod"
+    new: "@eristack/messaging/comms/zod"
     status: port
     tiga_used: null
   - old: "@eristack/data-grid"
@@ -606,7 +606,7 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/email-template"
-    new: "@eristack/comms/email-template"
+    new: "@eristack/messaging/email-template"
     status: port
     tiga_used: null
   - old: "@eristack/epoch"
