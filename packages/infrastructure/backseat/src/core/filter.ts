@@ -7,7 +7,10 @@ function queryValue(
   return Array.isArray(value) ? value[0] : value;
 }
 
-/** Parse json-server-style query params into a list filter. */
+/**
+ * Parse json-server-style query params into a list filter.
+ * @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then.
+ */
 export function parseListFilter(
   query?: Record<string, string | string[] | undefined>,
 ): BackseatCollectionFilter {
@@ -47,6 +50,7 @@ function compareValues(a: unknown, b: unknown): number {
   return String(a).localeCompare(String(b));
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export function applyCollectionFilter(
   docs: BackseatDocument[],
   filter?: BackseatCollectionFilter,

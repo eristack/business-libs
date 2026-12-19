@@ -29,6 +29,12 @@ Use it when:
 
 Do **not** use it for production auth, server validation, or deployed persistence.
 
+## Deprecations
+
+- Store/contract root exports (errors, conflict JSON, store ports, list-filter helpers) move to `@eristack/runtime/store` with the group migration; import path unchanged until then.
+- Package adapters move to `@eristack/backseat/modules/<pkg>` with the group migration.
+- Dropped adapters (no replacement; Backseat is a frozen dev tool): `financial-ledger`, `stock-movement`, `valuations`, `payment-manager`.
+
 ## Package exports
 
 | Import | Contents |
