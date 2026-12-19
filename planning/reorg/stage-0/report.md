@@ -63,12 +63,12 @@ The second set carries the vendor SDK peers and is used by fewer consumers. Cand
 
 | ID | Risk | Likelihood | Impact | Mitigation | Owner |
 | --- | --- | --- | --- | --- | --- |
-| R1 | Shim range policy strands `0.x` users or forces ~60 republishes per release | High if unaddressed | High | Wide range + contract suite (directive §4.4a item 2). Owner decision at Stage 2 gate. | Planner / owner |
+| R1 | ~~Shim range policy~~ **Withdrawn 2026-12-19.** Owner: no shims; deprecate old names and migrate consumers once (directive §4.4a). | n/a | n/a | n/a | n/a |
 | R2 | Consolidated tarball size grows (platform ≈ 9.3 MB dist) | Medium | Medium | Split `platform` (2.2). Measure after build; consider stripping sourcemaps and shipping one module format if allowed. | Stage 2 |
 | R3 | Subpath imports leak a peer into the wrong entry point (e.g. `core` code importing React) | Medium | High | Lint rule in `tooling/checks`: each subpath may import only its declared peers. Stage 3. | Stage 3 |
 | R4 | Intent skills / recipes / `AGENTS.md` mapping breaks silently | Medium | Medium | Mapping table drives `sync`; `pnpm check` fails on dangling skill ids. | Stage 4 |
-| R5 | `/backseat` subpaths import `@eristack/backseat/testing` for default stores (a testing entry on a production path) | Low–medium | Low | Record only. Resolve in cycle redesign. | Stage 2 |
-| R6 | Double instance of the same class via shim + new name | Medium | High | Re-export only; identity contract test (§4.4a item 3). | Stage 4 |
+| R5 | `/backseat` subpaths import `@eristack/backseat/testing` for default stores | Low | Low | Moot if backseat is demoted/abandoned (directive §4.4). | Stage 2 |
+| R6 | ~~Double instance via shim~~ **Withdrawn** with shims. A consumer that mixes old and new names during migration can still get two copies; migrate each consumer in one pass. | Low | Medium | Migrate per consumer atomically. | Stage 4 |
 | R7 | New package names need bootstrap publishes (cannot trust-publish a name that does not exist yet) | Certain | Low | One-time human step per new name; list in Stage 4. | Owner |
 | R8 | Consolidation hides a real consumer need for independent versioning of a core primitive | Low–medium | Medium | Open question 2 to owner. | Owner |
 | R9 | Unknown consumer usage (W5 blocked) | Certain until answered | Medium | Owner supplies paths. | Owner |
@@ -82,12 +82,12 @@ The second set carries the vendor SDK peers and is used by fewer consumers. Cand
 
 These should run through the normal backlog, not the reorg program.
 
-## 6. Decisions needed from the owner
+## 6. Owner decisions (updated 2026-12-19)
 
-1. **Provide consumer repo paths** so W5 can run (R9).
-2. **Accept or amend the `platform` split** (2.2), or defer to Stage 2 evidence.
-3. **Shim range policy** (R1): wide range + contract tests, or republish shims each release.
-4. **Cycle direction:** inversion (leading, F5) vs fold backseat into the platform group.
+1. **Consumer sample:** `tiga-sekawan-erp`, W5 running. Resolved.
+2. **`platform` split:** accepted, by responsibility; vendors become subpaths with anti-bloat rules (directive §4.2, §4.2a). Resolved.
+3. **Shims:** not needed; deprecate old names (directive §4.4a). Resolved.
+4. **Backseat:** demote and freeze; abandon if the consumer doesn't use it (directive §4.4). Pending W5's usage answer.
 
 ## 7. Next: Stage 1–2 work orders
 
@@ -97,7 +97,7 @@ Planner issues these after the owner answers 1 and 4. Each gets the same order f
 | --- | --- | --- |
 | W6 | For each package, list public exports per subpath (read `exports` + index files) | `out-W6-exports.md`: the raw material for the mapping table |
 | W7 | Draft `mapping.yaml`: old name → new package/subpath, from W6 and the §4.2/2.2 groups | `mapping.yaml` (reviewed by planner) |
-| W8 | Prototype the shim generator on three packages (`money`, `tax`, `pbac`) in `/tmp`, no repo edits, and run the identity test | `out-W8-shim-spike.md` |
-| W9 | Design check: for each proposed group, list subpath → external peers; flag violations of R3 | `out-W9-peer-matrix.md` |
+| W8 | Spike: take `comms` (all vendor drivers) and show it as one package with one subpath per vendor and one optional SDK peer each. Build in `/tmp`, no repo edits; report dist size per subpath and what a consumer of one vendor actually installs | `out-W8-vendor-subpath-spike.md` |
+| W9 | Design check: for each proposed group, list subpath → external peers; flag violations of the one-SDK-per-subpath rule and the size budget | `out-W9-peer-matrix.md` |
 
-W8 is the key risk burn-down: it proves the distributor principle works mechanically before anything is moved.
+W8 is the key risk burn-down: it tests the anti-bloat design (directive §4.2a) on the heaviest vendor package before anything is moved. W6/W7 start immediately; W8/W9 follow the W5 backseat answer.

@@ -114,16 +114,31 @@ Runtime still matters, but at the **subpath and optional-peer level**, not the p
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `@eristack/primitives`                              | money, percent, fraction, timestamp, uom, dimension, geo, address, phone, email-address, person, contact, checksum, entity-id, currency-pair, business-calendar, fiscal-calendar, payment-instrument                                | Pure TS, same deps (`decimal.js`, optional `zod`), always consumed together | Largest win. Subpaths `primitives/money`, `primitives/money/drizzle`, `primitives/money/react`.       |
 | `@eristack/business`                                | qups, tax, rounding-policy, doc-number, doc-transitions, financial-ledger, stock-movement, valuations, hash-chained-ledger                                                                                                          | Money-driven business logic; consistent peer set (`money`, `drizzle-orm`)   | Fold `primitives` in as a hard dependency, not a peer.                                                |
-| `@eristack/platform`                                | abac, pbac, rbac, jwt-auth, oauth, api-key, epoch, idempotency, outbox, comms, file-manager, payment-manager, health, rate-limit, data-grid, opinion, rest, logger, vercel-adapters, pdf-render, spreadsheet-render, email-template | Server platform; shared peers (`express`, `nest`, `drizzle-orm`)            | Peer set is wide. All server peers optional.                                                          |
+| `@eristack/access` | rbac, abac, pbac, jwt-auth, oauth, api-key | Responsibility: who may do what (identity, roles, policy, tokens) | Express/Nest/React adapters stay as subpaths. |
+| `@eristack/runtime` | rest, opinion, health, logger, vercel-adapters, rate-limit, idempotency, outbox, epoch, data-grid | Responsibility: how a service runs and serves lists (routes, health, logging, replay safety, data versions, list queries) | `data-grid` and `epoch` are borderline; Stage 2 decides. |
+| `@eristack/comms` | comms, email-template | Responsibility: outbound messages. Email, SMS, WhatsApp vendors are **subpaths**, not packages | See 4.2a vendor rule. |
+| `@eristack/payments` | payment-manager | Responsibility: taking payments. Gateways (Stripe, Xendit, …) are **subpaths** | See 4.2a vendor rule. |
+| `@eristack/files` | file-manager, pdf-render, spreadsheet-render | Responsibility: files and rendered documents. S3 is a **subpath** | See 4.2a vendor rule. |
 | `@eristack/drizzle`                                 | drizzle, drizzle-kit-helpers                                                                                                                                                                                                        | App boot and DB tooling; DB-driver peers                                    | May stay one package or fold into `platform/drizzle`. OPEN.                                           |
 | `@eristack/ui`                                      | design-system, form-ui, line-grid, list-shell, filter-builder, doc-shell, master-detail, multitab, command-palette, policy-ui, spreadsheet-operator, feedback                                                                       | React-only, mutually chained already                                        | Tailwind/CSS exports preserved as subpaths.                                                           |
 | `@eristack/registries` (or one package per dataset) | iso-3166, unlocode, id-wilayah                                                                                                                                                                                                      | Datasets, size-driven                                                       | **`id-wilayah` (~8 MB) must not ride along with `primitives`.** Per-dataset packages are safer; OPEN. |
-| `@eristack/backseat`                                | backseat                                                                                                                                                                                                                            | Browser engine, own lifecycle                                               | See 4.4 on the cycle.                                                                                 |
+| `backseat` | backseat | Prototyping tool, **demoted** | See 4.4. Not part of the consolidated spine. |
 | `@eristack/ai-knowledge`                            | ai-knowledge                                                                                                                                                                                                                        | Dev-time knowledge + Intent skills                                          | Stays separate. Not an app dependency.                                                                |
 | `@eristack/ai-ticket-generator`                     | ai-ticket-generator                                                                                                                                                                                                                 | Dev-time CLI                                                                | Stays separate.                                                                                       |
 | `@eristack/local-monorepo-versioning`               | same                                                                                                                                                                                                                                | Standalone tool for consumer monorepos                                      | Stays separate.                                                                                       |
 
 **Layer-name caveat.** `primitives`, `business`, `platform` look like the old layer folders. They are chosen here because in _this_ repo they coincide with real peer-footprint boundaries, not because layers are inherently meaningful. If Stage 2 finds a better cut by measuring consumer imports, use it.
+
+### 4.2a Vendor and anti-bloat rules (owner directive)
+
+Packages split by **responsibility**, never by umbrella context. Each package states its responsibility in one sentence; if it cannot, it is too broad.
+
+1. **One package per responsibility. One subpath per vendor.** Twilio, Vonage, WABA all live as subpaths of `@eristack/comms`; Stripe and Xendit as subpaths of `@eristack/payments`. A new vendor is a new subpath, never a new package.
+2. **The vendor SDK is an optional peer, used by exactly one subpath.** Importing `comms/twilio` must not pull any other vendor's SDK.
+3. **A shared driver port lives in the package root** (`CommsDriver`, `PaymentDriver`). Vendor subpaths only implement it.
+4. **Admission rule:** a vendor subpath is added when a real consumer needs it, not speculatively. Retire vendor subpaths no consumer imports.
+5. **Size budget, enforced in `tooling/checks`:** each consolidated package gets a dist-size ceiling set in Stage 3 from measured numbers. The largest primitive group today is 4.6 MB; no responsibility package may exceed the largest existing group without an owner-approved decision.
+6. **Subpath ceiling:** more than about 8 vendor subpaths in one package triggers a review for a split by sub-responsibility (for example `comms/email` vs `comms/messaging`), not an automatic new package.
 
 ### 4.3 What this removes
 
@@ -132,39 +147,38 @@ Runtime still matters, but at the **subpath and optional-peer level**, not the p
 - The `pnpm-workspace` overrides used to keep workspace-linked optional peers.
 - Most of the "optional peer not installed in CI" class of failure, because the spine becomes one package.
 
-### 4.4 What it does NOT fix by itself: the backseat cycle
+### 4.4 Backseat: demote it, do not carry it into the spine (owner direction)
 
-If `backseat` stays separate from the spine that registers into it, the cycle remains. Three options, for Stage 2 to choose between:
+**Owner intent (stated):** backseat exists to make local prototyping fast while staying easy to mirror to a real backend. Nothing more.
 
-1. **Invert the dependency.** `backseat` exposes a small registration interface (`Backseat`, `registerRoute`); spine packages import _only types_ from it and never the reverse. Seeds in `backseat` that pull in `pbac/backseat` move to the spine. _Cheapest, lowest coupling. Leading candidate._
-2. **Fold `backseat` into `@eristack/platform`** as `platform/backseat`. Cycle disappears; backseat is no longer independently versioned.
-3. **Keep as-is** with the ambient/paths stub currently committed. It works but is a workaround.
+Stage 0 facts (F4, F5, F6): backseat is the sole source of every structural cycle; 14 packages carry `/backseat` and `/backseat/store` subpaths (28 entry points) plus ~10 peers, all to serve that one purpose.
 
-### 4.4a Distributor principle (owner directive, binding on all stages)
+**Decision (RECOMMENDATION, leading):**
 
-> A consumer who changes nothing must keep working and keep receiving fixes. A consumer who wants to migrate must be able to do so mechanically, without needing to understand how.
+1. **Backseat leaves the consolidated spine.** It is a standalone dev tool. Its `/backseat` subpaths are **not ported** into the new groups in the first migration wave.
+2. **Freeze it.** No new `/backseat` subpaths on any package. No new backseat features.
+3. **Check actual use** (W5): if `tiga-sekawan-erp` does not use backseat, abandon it: archive the package and drop the 28 subpaths from the new structure.
+4. **If it is still wanted for prototyping,** the cheaper way to meet the intent is the real thing run locally: the same `@eristack/rest` route table behind Express with SQLite through `@eristack/drizzle` (already the canon test path). That mirrors the real backend by construction, with no second engine to maintain. Evaluate this as the replacement in Stage 2.
 
-This turns "shims" from a courtesy into a designed deliverable. Requirements:
+Effect if adopted: the cycle disappears, ~10 peers and 28 subpaths are not carried over, and the `@eristack/backseat#typecheck` stub workaround is no longer needed once backseat is frozen out of the dependency graph.
 
-1. **Old names never disappear.** No unpublish. No removal date. Old names stay installable and importable indefinitely.
-2. **Old names keep receiving fixes without being republished.** Each old package becomes a generated thin shim whose only dependency is the new package, and whose entry points re-export the matching subpath (`@eristack/money` -> `@eristack/primitives/money`). Fixes ship in the new package; the shim picks them up through its dependency range.
-   - Shims are **generated** from one mapping table (`old name -> new package/subpath`), never hand-written.
-   - Shim dependency ranges need a deliberate policy. On `0.x`, caret ranges (`^0.1.0`) stop at the next minor, which would silently strand shim users. OPEN: use a wide range (e.g. `>=0.1.0 <1`) and commit to keeping old-name subpath APIs stable inside the compat window, versus republishing shims on every new package minor. Planner leans toward the wide range plus a contract test (item 5), because republishing ~60 shims per release recreates the pain this plan removes.
-3. **No double-instance hazard.** A consumer with both `@eristack/money` (shim) and `@eristack/primitives` installed must resolve to **one** copy of the code. Shims must re-export, never copy. Contract test: `import { Money } from "@eristack/money"` and from `@eristack/primitives/money` are the same object.
-4. **Migration is automatic and optional.**
-   - A codemod rewrites imports and `package.json` entries from old names to new ones, driven by the same mapping table. Idempotent, dry-run by default, safe on partially migrated code.
-   - The shim's `package.json` carries a `deprecated`-style notice, **soft only**: a one-line install-time message pointing at the codemod command. No runtime console noise, no failing builds.
-   - The mapping table also feeds `@eristack/ai-knowledge` (`#upgrading-eristack` skill), so a consumer's AI agent can perform the migration without human research.
-5. **Compatibility is tested, not assumed.** A contract test suite imports every old name and every exported symbol through the shim and asserts it equals the new location. It runs in `pnpm check:all`. A new-package change that would break an old-name import fails CI.
-6. **Shims are frozen artifacts.** They are published once per mapping change, with a one-time human bootstrap publish (token), because trusted publishing cannot be configured for a name that does not exist yet. After that they need republishing only when the mapping changes, so they do **not** add ~60 permanent entries to the release train. Whether they also need trusted-publisher records is OPEN; if they never republish, they may not.
-7. **Breaking changes in new packages respect the compat window.** Removing or reshaping a subpath that has an old-name alias requires a decision record. Otherwise the alias must keep working.
+Not chosen: inverting the dependency to keep backseat first-class (still correct and cheap per W3, but it keeps a whole engine alive for a prototyping convenience).
 
-What the principle costs: one mapping table, one generator, one codemod, one contract suite. All small, all mechanical, all well-suited to cheaper workers once specified. Full design is a Stage 3/4 deliverable.
+### 4.4a Migration stance (owner directive: no nonsense)
+
+The priority is the new structure. We are not Laravel or TanStack; we do not owe a long compatibility story.
+
+1. New packages are the only place for new work. Old packages get **no new features**.
+2. At cutover, each old package gets a **final release** that is `npm deprecate`d with a message naming the new package/subpath. Heavy incentive to move, no shims, no codemod, no compatibility test suite, no wide-range shim policy.
+3. **One mapping table** (`old name -> new package/subpath`) is kept, because it is needed anyway to retarget Intent skills, recipes, and `#upgrading-eristack`. An AI agent can migrate a consumer from that table.
+4. Old packages may be removed entirely later. No schedule is promised.
+
+Withdrawn from earlier drafts: generated shims, identity/contract suite, soft install notices, permanent old-name support.
 
 ### 4.5 Costs (explicit, not hidden)
 
 1. **Coupled versioning.** A breaking change in one subpath bumps the whole package. On `0.x` this is mostly cosmetic; Changesets still records per-area notes.
-2. **Migration for existing consumers** (for example Tiga Sekawan). Governed by the distributor principle (§4.4a): permanent generated shims, an optional codemod, no forced migration. Stage 0 still counts which old names real consumers import, now to size the contract suite and prioritize codemod cases, not to set a sunset date.
+2. **Migration for existing consumers** (for example Tiga Sekawan). Per §4.4a: deprecate old names, migrate consumers once from the mapping table. Real consumers are few; no compatibility machinery.
 3. **Intent skills and `AGENTS.md` mapping change.** Skills are currently keyed per package (`@eristack/money#money-amounts`). They become `@eristack/primitives#money-amounts`. `pnpm sync` and the generated block must follow. Low risk, wide blast radius in docs.
 4. **Per-subpath peer discipline.** Every subpath must import only its own optional peers. Needs a lint check in `tooling/checks`.
 5. **Tree-shaking guarantees.** Requires ESM, `"sideEffects": false`, one entry per subpath. Install size grows; runtime size does not.
@@ -228,17 +242,15 @@ The two-stage handover diagram in `source-brainstorm.md` §14 is a good design *
 ## 9. Migration outline (for Stage 4 to detail)
 
 1. Freeze package additions; no new packages during migration.
-2. Build target packages **alongside** old ones; old names re-export from new (shim) so both resolve to the same code.
-3. Bootstrap-publish new names; configure trusted publishing on them.
-4. Switch the monorepo's internal imports to new names; keep shims published.
-5. Generate and publish the frozen shims from the mapping table (§4.4a). Soft install-time notice only; **no `npm deprecate`** that hard-warns, no removal date.
-6. Ship the codemod and the contract suite; wire the suite into `pnpm check:all`.
-7. Update Intent skills, recipes, `AGENTS.md`, README table, `sync`, and the `#upgrading-eristack` skill (mapping table drives it).
-8. Shims are never removed. Revisit only if the contract suite becomes a real maintenance burden, by owner decision.
+2. Build the consolidated packages in the monorepo; old packages stay untouched until cutover.
+3. Bootstrap-publish each new name once (human, token); then configure trusted publishing on the new names only (about a dozen, not seventy).
+4. Switch the monorepo's internal imports and `apps/web` to the new names.
+5. Migrate known consumers (Tiga Sekawan first) using the mapping table.
+6. Final-release and `npm deprecate` each old package with a pointer to the new name.
+7. Update Intent skills, recipes, `AGENTS.md`, README table, `sync`, and `#upgrading-eristack` from the mapping table.
+8. Archive old package directories once nothing in the monorepo references them.
 
-Acceptance gate for every step: `pnpm check:all` green, `exports` and `publish-deps` checks green, contract suite green (every old name resolves to the identical object as its new location), and consumer smoke import of at least one old name and one new name.
-
----
+Acceptance gate for every step: `pnpm check:all` green, `exports` and `publish-deps` checks green, and a smoke import of one subpath per new package from a clean install.
 
 ## 10. Planning sequence (kept from `source-brainstorm.md`, shortened)
 
@@ -277,14 +289,14 @@ Read-only. No code or config changes.
 
 ## 12. Open questions for the owner
 
-1. **Which consumers exist and which old names do they import?** No longer sets a shim end date (shims are permanent, §4.4a). Sizes the contract suite and codemod priorities.
-1a. **Shim range policy:** wide range plus contract tests (leading) vs republishing shims every new-package minor. Needs owner choice at the Stage 2 gate.
-2. **Is independent versioning of any core primitive actually valued?** If `money` must be able to ship a fix without bumping `primitives`, Decision A weakens for that package.
-3. **Is per-dataset packaging acceptable for registries?** Recommended yes, because of `id-wilayah` size.
-4. **Appetite for the backseat cycle resolution: invert (4.4.1) vs fold (4.4.2)?**
-5. **Is a UI source-distribution (shadcn-style) use case real, or hypothetical?** If hypothetical, drop it from the plan.
+Resolved by the owner on 2026-12-19: shims are not needed (§4.4a); backseat is demoted (§4.4); `platform` splits by responsibility with vendors as subpaths (§4.2, §4.2a).
 
----
+Still open:
+
+1. **Does `tiga-sekawan-erp` (or any other live consumer) use backseat?** Decides abandon vs keep-frozen. W5 answers it.
+2. **Is independent versioning of any core primitive actually valued?** If `money` must ship fixes without bumping `primitives`, Decision A weakens for that package.
+3. **Borderline placements:** `data-grid` and `epoch` in `runtime`; `@eristack/drizzle` as its own package or inside `business`.
+4. **Is a UI source-distribution (shadcn-style) use case real, or hypothetical?** If hypothetical, drop it.
 
 ## 13. Governing principle (revised)
 
