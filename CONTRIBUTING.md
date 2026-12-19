@@ -33,7 +33,7 @@ Layers (lower never imports higher): primitive → registries → capability →
 | `pnpm check` | **The gate.** Repo checks → turbo build/typecheck/test on packages affected vs `origin/main` → export maps, ticket subscriptions, integration coverage. PR CI runs exactly this. |
 | `pnpm check:all` | Same on every package (CI on `main`, PR label `ci:full`) |
 | `pnpm check --repo` | Repo checks only — seconds, no build |
-| `pnpm sync` | Regenerate every committed artifact: docs `_meta.json`, ai-knowledge catalog, `AGENTS.md` skill map. `pnpm sync --check` fails on drift. |
+| `pnpm sync` | Regenerate every committed artifact: docs `_meta.json`, README package table, ai-knowledge catalog + `knowledge/` → `docs/` copies, `AGENTS.md` skill map. `pnpm sync --check` fails on drift. |
 | `pnpm test:integration` | Drizzle sqlite integration suites only |
 | `pnpm changeset` | Add a release note |
 | `pnpm --filter @eristack/<name> test` | One package |
@@ -55,7 +55,7 @@ A package change is done when **all** of these land in the same branch:
 1. **Code + tests** on real paths — Drizzle integration test when a store changes (`tests/drizzle.integration.test.ts`, `describe.skipIf(!canUseBetterSqlite())`, helpers from `@internal/test-harness`). No trivial tests.
 2. **Package docs** — `packages/<layer>/<name>/docs/` is the source of truth; every page has `title:` + `description:` frontmatter.
 3. **Intent skill** — `skills/**/SKILL.md` updated when APIs/defaults/guidance change. Frontmatter keys: `name`, `description`, `metadata`, `sources` (no `library_version`).
-4. **ai-knowledge** — `packages/ai/ai-knowledge/knowledge/recipes.yaml` row when the capability should be found by product language (rationale names the skill: `Load @eristack/<pkg>#<skill>.`); cross-cutting facts go in **one** `knowledge/<topic>.md`, not per-package stubs.
+4. **ai-knowledge** — `packages/ai/ai-knowledge/knowledge/recipes.yaml` row when the capability should be found by product language (rationale names the skill: `Load @eristack/<pkg>#<skill>.`); cross-cutting facts go in **one** `knowledge/<topic>.md`, not per-package stubs (edit only `knowledge/`; the `docs/` copy is generated).
 5. **`pnpm sync`** run and its output committed.
 6. **Changeset** for user-facing behavior (§ Releases). Docs/CI-only changes need none.
 7. **Exports** — every `package.json` export has a tsup entry; `pnpm check` verifies dist resolves. Unit tests import `../src/…`, never `@eristack/<pkg>/<subpath>` (Vitest re-bundles `dist/` chunks and flakes on CI).
