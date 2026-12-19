@@ -1314,81 +1314,41 @@ const outbox = createOutbox(createMemoryOutboxStore())`,
     },
   },
   {
-    slug: "jwt-auth",
-    name: "@eristack/jwt-auth",
-    title: "JWT Auth",
+    slug: "access",
+    name: "@eristack/access",
+    title: "Access",
     category: "service" as const,
-    directory: "packages/service/jwt-auth",
-    href: "/jwt-auth",
-    docsHref: "/docs/jwt-auth",
-    tagline: "JWT access + opaque refresh — credentials as a child of your users.",
+    directory: "packages/groups/access",
+    href: "/access",
+    docsHref: "/docs/access",
+    tagline: "RBAC, ABAC, PBAC, JWT, OAuth, and API keys — import by subpath only.",
     description:
-      "JWT access + opaque refresh tokens, credentials as a child of your users, Drizzle / REST / Express / Nest / React adapters.",
+      "Group package: `@eristack/access/rbac`, `/abac`, `/pbac`, `/jwt-auth`, `/oauth` (+ `/oauth/provider`), and `/api-key`. Identity and authorization subpaths; no root export.",
     status: "alpha" as const,
-    install: "pnpm add @eristack/jwt-auth",
+    install: "pnpm add @eristack/access",
     highlights: [
       {
-        title: "You own users",
-        body: "Credentials hang off subject ids. No stolen users table, no UI chrome.",
+        title: "Policy stack",
+        body: "RBAC who may try · ABAC attribute ceilings · PBAC document law.",
       },
       {
-        title: "Refresh rotation",
-        body: "Opaque refresh tokens with revoke and rotation shaped for production apps.",
+        title: "JWT + OAuth",
+        body: "Credentials as child of your users; OAuth consumer/provider with IdP drivers.",
       },
       {
-        title: "Layered adapters",
-        body: "Core → Drizzle → REST → Express/Nest → client/React. Import only what you mount.",
+        title: "Subpaths only",
+        body: "Express/Nest/React/Drizzle adapters per member — import what you mount.",
       },
     ],
     sample: {
-      filename: "login.ts",
+      filename: "access-rbac.ts",
       language: "ts",
-      code: `import { createJwtAuth } from "@eristack/jwt-auth"
+      code: `import { createRbac } from "@eristack/access/rbac"
+import { createRbacTables, createDrizzleRbacStore } from "@eristack/access/rbac/drizzle"
 
-const auth = createJwtAuth({ credentials, refreshTokens, secrets })
-const session = await auth.login({ username, password })`,
-    },
-  },
-  {
-    slug: "oauth",
-    name: "@eristack/oauth",
-    title: "OAuth",
-    category: "service" as const,
-    directory: "packages/service/oauth",
-    href: "/oauth",
-    docsHref: "/docs/oauth",
-    tagline: "17+ IdP drivers — Google, Microsoft, GitHub, Apple — plus your API as authorization server.",
-    description:
-      "OAuth2 consumer with preset drivers (Google, Entra ID, GitHub, Apple, LinkedIn, Okta, Auth0, Keycloak, Slack, Discord, …), PKCE, Drizzle pending logins, GET|POST callbacks. Provider mode for partner API tokens. Hand off to jwt-auth for app sessions.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/oauth",
-    highlights: [
-      {
-        title: "Two roles, one package",
-        body: "/client for IdP login; /provider for partner API tokens — not jwt-auth refresh rows.",
-      },
-      {
-        title: "jwt-auth handoff",
-        body: "completeLogin → upsert user → issueTokens. IdP tokens stay separate from ERP JWTs.",
-      },
-      {
-        title: "Express + Drizzle",
-        body: "Consumer routes per provider; provider POST /token with PKCE.",
-      },
-    ],
-    sample: {
-      filename: "oauth-login.ts",
-      language: "ts",
-      code: `import { createOAuthConsumer } from "@eristack/oauth"
-import { createGoogleOAuthDriver } from "@eristack/oauth/client"
-import { createOAuthConsumerRouter } from "@eristack/oauth/express"
-
-const consumer = createOAuthConsumer({
-  drivers: { google: createGoogleOAuthDriver({ clientId, clientSecret }) },
-  pendingStore,
-  allowedRedirectUris: [redirectUri],
-})
-app.use("/oauth", createOAuthConsumerRouter({ consumer, onCallback }))`,
+const tables = createRbacTables("pgsql")
+const rbac = createRbac({ store: createDrizzleRbacStore({ db, tables }) })
+await rbac.can(userId, "orders.create")`,
     },
   },
   {
@@ -1434,46 +1394,6 @@ await hub.send({ channel: "email", vendor: "sendgrid", idempotencyKey, to, subje
     },
   },
   {
-    slug: "rbac",
-    name: "@eristack/rbac",
-    title: "RBAC",
-    category: "service" as const,
-    directory: "packages/service/rbac",
-    href: "/rbac",
-    docsHref: "/docs/rbac",
-    tagline: "Roles and boolean permissions on your subjects.",
-    description:
-      "Role-based access control: subjects get roles, roles grant named permissions, every check is true or false. App owns users; RBAC hangs off subject like jwt-auth credentials.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/rbac",
-    highlights: [
-      {
-        title: "Boolean only",
-        body: "can / authorize — either the subject has orders.create or they do not.",
-      },
-      {
-        title: "Child of users",
-        body: "Assign roles by subject (your user id). No stolen users table.",
-      },
-      {
-        title: "Thin shells",
-        body: "Drizzle tables, Express/Nest require-permission, React useCan.",
-      },
-    ],
-    sample: {
-      filename: "rbac.ts",
-      language: "ts",
-      code: `import { createRbac } from "@eristack/rbac"
-import { createRbacTables, createDrizzleRbacStore } from "@eristack/rbac/drizzle"
-
-const tables = createRbacTables("pgsql")
-const rbac = createRbac({ store: createDrizzleRbacStore({ db, tables }) })
-await rbac.definePermission({ name: "orders.create" })
-await rbac.assignRole({ subject: userId, role: "clerk" })
-await rbac.can(userId, "orders.create")`,
-    },
-  },
-  {
     slug: "rate-limit",
     name: "@eristack/rate-limit",
     title: "Rate limit",
@@ -1498,114 +1418,6 @@ await rbac.can(userId, "orders.create")`,
 
 const limiter = createRateLimiter({ windowMs: 60_000, max: 100 })
 limiter.check(clientIp)`,
-    },
-  },
-  {
-    slug: "abac",
-    name: "@eristack/abac",
-    title: "ABAC",
-    category: "service" as const,
-    directory: "packages/service/abac",
-    href: "/abac",
-    docsHref: "/docs/abac",
-    tagline: "Attribute policies — algorithms that return true or false.",
-    description:
-      "Attribute-based access control: register policy functions over subject/resource/environment attributes. Use for per-user limits (e.g. goods receipt book value ≤ max).",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/abac",
-    highlights: [
-      {
-        title: "Policy = function",
-        body: "Attributes in, allow/deny out — beyond static role membership.",
-      },
-      {
-        title: "Helpers for limits",
-        body: "attrs.subjectLimitAtLeastResource and friends cover majority cases.",
-      },
-      {
-        title: "Stack with RBAC",
-        body: "RBAC decides who may try; ABAC applies their attribute ceiling.",
-      },
-    ],
-    sample: {
-      filename: "abac.ts",
-      language: "ts",
-      code: `import { createAbac, attrs } from "@eristack/abac"
-
-const abac = createAbac()
-abac.registerPolicy({
-  id: "goods-receipt.book-value-limit",
-  evaluate: attrs.subjectLimitAtLeastResource({
-    subjectPath: "subject.attrs.maxBookValueMinor",
-    resourcePath: "resource.attrs.bookValueMinor",
-  }),
-})`,
-    },
-  },
-  {
-    slug: "api-key",
-    name: "@eristack/api-key",
-    title: "API key",
-    category: "service" as const,
-    directory: "packages/service/api-key",
-    href: "/api-key",
-    docsHref: "/docs/api-key",
-    tagline: "Generate, hash, and verify partner API keys.",
-    description:
-      "generateApiKey, hashApiKey, and timing-safe verifyApiKey with optional pepper. Wave 13 C3 — persist hashes in Drizzle; recipe platform-api-guard.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/api-key",
-    highlights: [
-      { title: "Show once", body: "Return raw key once; store hash + keyId in SQL." },
-      { title: "Pepper", body: "Optional server pepper mixed into SHA-256." },
-      { title: "B2B stack", body: "After rate-limit, before idempotency middleware." },
-    ],
-    sample: {
-      filename: "api-key.ts",
-      language: "ts",
-      code: `import { generateApiKey, hashApiKey, verifyApiKey } from "@eristack/api-key"
-
-const { key } = generateApiKey()
-verifyApiKey(key, hashApiKey(key, pepper), pepper)`,
-    },
-  },
-  {
-    slug: "pbac",
-    name: "@eristack/pbac",
-    title: "PBAC",
-    category: "service" as const,
-    directory: "packages/service/pbac",
-    href: "/pbac",
-    docsHref: "/docs/pbac",
-    tagline: "Software policies over business documents.",
-    description:
-      "Policy-based access control for document laws that usually are not per-user — e.g. cannot post goods receipt when PO outstanding ≤ 0.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/pbac",
-    highlights: [
-      {
-        title: "Document first",
-        body: "Rules about PO/invoice state — same for every actor.",
-      },
-      {
-        title: "409 not 403",
-        body: "HTTP adapters signal business conflict vs personal forbid.",
-      },
-      {
-        title: "Completes the stack",
-        body: "RBAC who · ABAC limits · PBAC document law.",
-      },
-    ],
-    sample: {
-      filename: "pbac.ts",
-      language: "ts",
-      code: `import { createPbac, documents } from "@eristack/pbac"
-
-const pbac = createPbac()
-pbac.registerPolicy({
-  id: "job.can-submit",
-  evaluate: documents.positiveAmount("totalMinor"),
-})`,
     },
   },
   {
@@ -2304,6 +2116,7 @@ export const supportTiers = [
     cta: { label: "Book a consult", href: "mailto:partners@eristack.dev" },
   },
 ] as const;
+
 
 
 

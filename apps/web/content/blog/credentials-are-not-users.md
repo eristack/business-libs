@@ -7,7 +7,7 @@ author: Eristack
 
 Apps already have a `users` table: display names, tenants, roles, billing IDs. Auth libraries that invent another `users` table create a second source of truth.
 
-`@eristack/jwt-auth` stores login material in **`jwt_auth_credentials`**, keyed by `subject` — your existing user id.
+`@eristack/access/jwt-auth` stores login material in **`jwt_auth_credentials`**, keyed by `subject` — your existing user id.
 
 ## The flow
 
@@ -20,3 +20,4 @@ SSO and magic-link flows skip credentials entirely and call `issueTokens` after 
 ## Why it matters
 
 Credentials become a **capability** attached to a person, not the person themselves. Disable a login without deleting the user. Swap password auth for SSO later without rewriting identity.
+
