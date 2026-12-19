@@ -36,10 +36,7 @@ export default defineConfig(
       "epoch/express/index": "src/epoch/express/index.ts",
       "epoch/nest/index": "src/epoch/nest/index.ts",
       "epoch/client/index": "src/epoch/client/index.ts",
-      "epoch/react/index": "src/epoch/react/index.ts",
-      "epoch/backseat/index": "src/epoch/backseat/index.ts",
-      "epoch/backseat/store/index": "src/epoch/backseat/store/index.ts",
-      "epoch/testing/index": "src/epoch/testing/index.ts",
+      "epoch/react/index": "src/epoch/react/index.ts",      "epoch/testing/index": "src/epoch/testing/index.ts",
       "epoch/zod/index": "src/epoch/zod/index.ts",
       "epoch/logger/index": "src/epoch/logger/index.ts",
       "data-grid/index": "src/data-grid/index.ts",
@@ -48,10 +45,7 @@ export default defineConfig(
       "data-grid/express/index": "src/data-grid/express/index.ts",
       "data-grid/nest/index": "src/data-grid/nest/index.ts",
       "data-grid/client/index": "src/data-grid/client/index.ts",
-      "data-grid/react/index": "src/data-grid/react/index.ts",
-      "data-grid/backseat/index": "src/data-grid/backseat/index.ts",
-      "data-grid/backseat/store/index": "src/data-grid/backseat/store/index.ts",
-      "data-grid/testing/index": "src/data-grid/testing/index.ts",
+      "data-grid/react/index": "src/data-grid/react/index.ts",      "data-grid/testing/index": "src/data-grid/testing/index.ts",
       "data-grid/zod/index": "src/data-grid/zod/index.ts"
 },
     external: [

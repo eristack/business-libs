@@ -19,7 +19,7 @@ Nine members, one install. Import by subpath; there is no root export.
 | `@eristack/runtime/epoch` | Epoch cache versioning |
 | `@eristack/runtime/data-grid` | List/filter/sort/page grids |
 
-Temporary `data-grid/backseat`, `epoch/backseat` (+ `/store`) until `@eristack/backseat/modules/*` (Pending 4b).
+Data-grid and epoch backseat adapters are on `@eristack/backseat/modules/*`.
 
 ## Member docs
 

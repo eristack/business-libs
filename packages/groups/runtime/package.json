@@ -280,26 +280,6 @@
         "default": "./dist/epoch/react/index.cjs"
       }
     },
-    "./epoch/backseat": {
-      "import": {
-        "types": "./dist/epoch/backseat/index.d.ts",
-        "default": "./dist/epoch/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/epoch/backseat/index.d.ts",
-        "default": "./dist/epoch/backseat/index.cjs"
-      }
-    },
-    "./epoch/backseat/store": {
-      "import": {
-        "types": "./dist/epoch/backseat/store/index.d.ts",
-        "default": "./dist/epoch/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/epoch/backseat/store/index.d.ts",
-        "default": "./dist/epoch/backseat/store/index.cjs"
-      }
-    },
     "./epoch/testing": {
       "import": {
         "types": "./dist/epoch/testing/index.d.ts",
@@ -398,26 +378,6 @@
       "require": {
         "types": "./dist/data-grid/react/index.d.ts",
         "default": "./dist/data-grid/react/index.cjs"
-      }
-    },
-    "./data-grid/backseat": {
-      "import": {
-        "types": "./dist/data-grid/backseat/index.d.ts",
-        "default": "./dist/data-grid/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/data-grid/backseat/index.d.ts",
-        "default": "./dist/data-grid/backseat/index.cjs"
-      }
-    },
-    "./data-grid/backseat/store": {
-      "import": {
-        "types": "./dist/data-grid/backseat/store/index.d.ts",
-        "default": "./dist/data-grid/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/data-grid/backseat/store/index.d.ts",
-        "default": "./dist/data-grid/backseat/store/index.cjs"
       }
     },
     "./data-grid/testing": {
