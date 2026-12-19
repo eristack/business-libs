@@ -47,7 +47,7 @@ Every recipe/skill/docs change should support the four targets in `knowledge/age
 3. **Reliable** — Drizzle/DB default in guidance; no demo stores as production path
 4. **Clear boundaries** — export registries/helpers; consumers must not reinvent parallel lists or coercion logic
 
-See `.cursor/rules/eristack-package-targets.mdc`.
+See `CONTRIBUTING.md` § Package design rules.
 
 ## Token-efficient documentation (hard rule)
 
@@ -61,7 +61,7 @@ See `.cursor/rules/eristack-package-targets.mdc`.
 
 If your recipe rationale says “see each package’s doc”, rewrite it to name the **single canonical load command** instead.
 
-See `.cursor/rules/docs-depth-tokens.mdc`.
+See `CONTRIBUTING.md` § Definition of done.
 
 ## Releasing `@eristack/ai-knowledge`
 

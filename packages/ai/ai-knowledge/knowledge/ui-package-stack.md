@@ -39,7 +39,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | Headless field subpaths ship as **patch** on money / percent / timestamp | `useMoneyField` is on `@eristack/money/react/fields` (money `docs/react.md`). Styled inputs: `@eristack/form-ui`. |
 | Changelogs | `https://eristack.dev/{slug}/changelog` after publish |
 
-Monorepo contributors: see `scripts/changeset-sync-after-main.md` when rebasing onto a Version Packages merge — drop consumed changesets, keep **new** ones only.
+Monorepo contributors: see `CONTRIBUTING.md` § Releases when rebasing onto a Version Packages merge — drop consumed changesets, keep **new** ones only.
 
 ---
 
