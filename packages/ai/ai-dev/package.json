@@ -57,7 +57,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup && tsc -p tsconfig.build.json && node ../../../scripts/chmod-bins.mjs dist/cli.js dist/mcp.js",
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../../tooling/lib/chmod-bins.mjs dist/cli.js dist/mcp.js",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

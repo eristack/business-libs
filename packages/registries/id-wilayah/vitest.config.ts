@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { eristackTest } from "../../../internal/vitest-config.mjs";
+import { eristackTest } from "../../../tooling/config/vitest.mjs";
 
 export default defineConfig({ test: eristackTest({
   // Gunzip + ~92k row parse/build exceeds default 5s on CI runners.

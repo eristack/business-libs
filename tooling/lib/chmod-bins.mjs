@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Shared post-build chmod for CLI bins. Usage:
- *   node scripts/chmod-bins.mjs path/to/cli.js [more...]
+ *   node tooling/lib/chmod-bins.mjs path/to/cli.js [more...]
  */
 import fs from "node:fs";
 

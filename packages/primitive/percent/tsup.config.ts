@@ -1,5 +1,5 @@
 import { defineConfig } from "tsup";
-import { eristackTsupOptions } from "../../../internal/tsup-config.mjs";
+import { eristackTsupOptions } from "../../../tooling/config/tsup.mjs";
 
 export default defineConfig(
   eristackTsupOptions({
