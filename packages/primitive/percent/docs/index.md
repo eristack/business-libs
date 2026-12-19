@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # @eristack/percent
 
-`@eristack/percent` stores **rates and ratios as decimal strings** — `"0.11"` for 11%, basis points `"1100"` for 11.00% — so tax, discount, and markup math never touches JS float literals. Complements `@eristack/money` (amounts) and `@eristack/qups` (line calculators).
+`@eristack/percent` stores **rates and ratios as decimal strings** — `"0.11"` for 11%, basis points `"1100"` for 11.00% — so tax, discount, and markup math never touches JS float literals. Complements `@eristack/money` (amounts) and `@eristack/business/qups` (line calculators).
 
 ## When to use it
 
@@ -38,3 +38,4 @@ Use this package when you need:
 - [Gotchas](./gotchas.md) — double-scaling, negative rates, money rounding order
 - [Recipes](./recipes.md) — tax line, stacked discount, QUPS modifier
 - [API reference](./api-reference.md) — exports cheat-sheet
+

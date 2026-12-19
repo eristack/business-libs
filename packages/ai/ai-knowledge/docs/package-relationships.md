@@ -42,7 +42,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/fiscal-calendar` | Fiscal periods | **Peer:** `@eristack/timestamp` |
 | `@eristack/entity-id` | UUID v7 PK generate/parse | New Drizzle tables; **no** sibling deps |
 
-**percent vs qups vs money:** Line modifiers and tax on documents use `@eristack/qups` + `@eristack/money` (`Discount.ofPercent`, etc.). Use `@eristack/percent` for standalone rate fields (VAT %, bps in config) — not for duplicating qups line math.
+**percent vs qups vs money:** Line modifiers and tax on documents use `@eristack/business/qups` + `@eristack/money` (`Discount.ofPercent`, etc.). Use `@eristack/percent` for standalone rate fields (VAT %, bps in config) — not for duplicating qups line math.
 
 **fraction vs percent:** Use `@eristack/fraction` when the domain is exact rational parts (`1/3` cup, 2:1 mix). Use `@eristack/percent` for rate fields stored as decimal ratios or bps. Irrationals are approximated with an explicit `maxDenominator`, not stored exactly.
 
@@ -50,12 +50,12 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 
 | Package | Depends on | Notes |
 | --- | --- | --- |
-| `@eristack/qups` | money | QUPS 2-of-3; `calculateLine` / `patchLine` |
-| `@eristack/doc-number` | (optional peers: data-grid, timestamp) | Sequences + format tokens |
-| `@eristack/doc-transitions` | **peer:** pbac | Preset status graphs → `documents.transitions()` |
-| `@eristack/stock-movement` | hash-chained-ledger | Qty ledger |
-| `@eristack/financial-ledger` | hash-chained-ledger, money | Account + currency GL |
-| `@eristack/valuations` | stock-movement, financial-ledger, hash-chained-ledger | FIFO/LIFO/… — **both** ledger stores in prod |
+| `@eristack/business/qups` | money | QUPS 2-of-3; `calculateLine` / `patchLine` |
+| `@eristack/business/doc-number` | (optional peers: data-grid, timestamp) | Sequences + format tokens |
+| `@eristack/business/doc-transitions` | **peer:** pbac | Preset status graphs → `documents.transitions()` |
+| `@eristack/business/stock-movement` | hash-chained-ledger | Qty ledger |
+| `@eristack/business/financial-ledger` | hash-chained-ledger, money | Account + currency GL |
+| `@eristack/business/valuations` | stock-movement, financial-ledger, hash-chained-ledger | FIFO/LIFO/… — **both** ledger stores in prod |
 
 ### Service (policies, auth, lists, HTTP opinion)
 
@@ -69,8 +69,8 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/runtime/epoch` | — | Cache version scopes |
 | `@eristack/files/file-manager` | **peer:** backseat, AWS S3 SDK | Uploads + `FileRef`; `resolveDownloadUrl` inline by default — `{ downloadFilename }` for attachment only |
 | `@eristack/payments/payment-manager` | money | Intents + webhooks; **companion:** payment-instrument for saved cards |
-| `@eristack/hash-chained-ledger` | drizzle default | Primitive for stock/financial/valuations |
-| `@eristack/opinion` | **peers:** rest, pbac, data-grid, doc-transitions | ERP document REST **canon** (not generic REST) |
+| `@eristack/business/hash-chained-ledger` | drizzle default | Primitive for stock/financial/valuations |
+| `@eristack/business/opinion` | **peers:** rest, pbac, data-grid, doc-transitions | ERP document REST **canon** (not generic REST) |
 
 ### Infrastructure
 
@@ -92,12 +92,12 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Job / cost sheet / invoice **with lines** | `@eristack/ai-knowledge#document-lines-erp` | qups, pbac, doc-number, data-grid skills |
 | Clickable ERP mock → real API | `@eristack/ai-knowledge#backseat-then-backend` | Same spine; upgrading §3 for peers |
 | “Which modules for an ERP?” | `@eristack/ai-knowledge#package-relationships` (this file) | *recipe* `compose-spine` lists defaults — **not** a second implementation guide |
-| Auth + money + numbering only (no lines spine) | `@eristack/access#jwt-auth-core` | `@eristack/money#money-amounts`, `@eristack/doc-number#doc-number-core` (*recipe* `erp-app-core`) |
+| Auth + money + numbering only (no lines spine) | `@eristack/access#jwt-auth-core` | `@eristack/money#money-amounts`, `@eristack/business#doc-number-core` (*recipe* `erp-app-core`) |
 | Party / platform API / tax / posting | `@eristack/ai-knowledge#party-and-platform-compose` | Shipped packages listed in § Wave 13 below |
 | Attachments / S3 / presigned upload | `@eristack/files#file-manager-core` | `#file-manager-adapters`; jwt guard in app (*recipe* `file-upload-s3`) |
 | Stripe / Xendit / payment intents | `@eristack/payments#payment-manager-core` | `#payment-manager-adapters`; `@eristack/payment-instrument#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
 | Generic REST / OpenAPI shell | `@eristack/runtime/rest#rest-core` | **Not** opinion (*recipe* `declarative-rest-routes`) |
-| PATCH `/:id/:action`, document route map | `@eristack/opinion#opinion-core` | `@eristack/runtime/rest#rest-core`, `@eristack/doc-transitions#doc-transitions-core` (*recipe* `opinion-http`) |
+| PATCH `/:id/:action`, document route map | `@eristack/business#opinion-core` | `@eristack/runtime/rest#rest-core`, `@eristack/business#doc-transitions-core` (*recipe* `opinion-http`) |
 | Inventory / GL / valuation | Dedicated recipes | **Do not** pull into document-lines products by default |
 | ERP **list / doc React UI** | `@eristack/ai-knowledge#ui-package-stack` | data-grid + qups skills when wiring filters or lines |
 | Drizzle boot + collection manifests | `@eristack/ai-knowledge#drizzle-app-database` | `@eristack/ai-knowledge#collection-declaration-horizon-b` |
@@ -129,9 +129,9 @@ Canonical compose guide: `knowledge/ui-package-stack.md` · Recipes: `erp-ui-des
 ```text
 @eristack/runtime/rest          — mount, OpenAPI, framework adapters
         ↑
-@eristack/opinion       — document list/grid/CRUD/PATCH action map
+@eristack/business/opinion       — document list/grid/CRUD/PATCH action map
         ↑
-@eristack/doc-transitions + @eristack/access/pbac  — allowed status actions
+@eristack/business/doc-transitions + @eristack/access/pbac  — allowed status actions
         ↑
 @eristack/runtime/data-grid     — list query parse + drizzle/backseat list
 ```
@@ -154,7 +154,7 @@ await registerHorizonDocumentSpine(api, {
 });
 ```
 
-Peers for `./seeds` spine helper: `@eristack/access/jwt-auth`, `@eristack/runtime/epoch`, `@eristack/files/file-manager`, `@eristack/access/pbac`, `@eristack/qups`, `@eristack/doc-transitions`, `@eristack/runtime/data-grid` (install what you register). See `knowledge/backseat-then-backend.md` for full matrix.
+Peers for `./seeds` spine helper: `@eristack/access/jwt-auth`, `@eristack/runtime/epoch`, `@eristack/files/file-manager`, `@eristack/access/pbac`, `@eristack/business/qups`, `@eristack/business/doc-transitions`, `@eristack/runtime/data-grid` (install what you register). See `knowledge/backseat-then-backend.md` for full matrix.
 
 ## Optional vs required edges
 
@@ -169,10 +169,10 @@ Peers for `./seeds` spine helper: `@eristack/access/jwt-auth`, `@eristack/runtim
 ## Ledger tower
 
 ```text
-@eristack/hash-chained-ledger
-    ├── @eristack/stock-movement
-    ├── @eristack/financial-ledger (+ money)
-    └── @eristack/valuations (+ stock + financial stores)
+@eristack/business/hash-chained-ledger
+    ├── @eristack/business/stock-movement
+    ├── @eristack/business/financial-ledger (+ money)
+    └── @eristack/business/valuations (+ stock + financial stores)
 ```
 
 ## Wave 13 (shipped — compose at app boundary)

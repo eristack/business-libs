@@ -27,7 +27,7 @@ const display = convertUom(onHand, userPreferredUom);
 ## QUPS line with alternate UOM
 
 ```ts
-import { calculateLine } from "@eristack/qups";
+import { calculateLine } from "@eristack/business/qups";
 import { convertUom, uomQty } from "@eristack/uom";
 
 const qtyInEach = convertUom(uomQty(line.qty, line.uom), "ea");
@@ -42,3 +42,4 @@ assertKnownUom(qty.unit);
 const normalized = convertUom(qty, warehouse.defaultUom);
 await db.insert(stockMovements).values({ qty: normalized.amount, uom: normalized.unit });
 ```
+

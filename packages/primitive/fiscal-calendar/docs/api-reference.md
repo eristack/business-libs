@@ -45,7 +45,8 @@ Uses `@eristack/timestamp`:
 | Package | Role |
 | --- | --- |
 | `@eristack/timestamp` | Wall posting dates |
-| `@eristack/doc-transitions` | `lockGraph` for period close HTTP |
-| `@eristack/financial-ledger` | GL post after period guard |
+| `@eristack/business/doc-transitions` | `lockGraph` for period close HTTP |
+| `@eristack/business/financial-ledger` | GL post after period guard |
 | `@eristack/access/pbac` | Authorize lock/unlock transitions |
+
 

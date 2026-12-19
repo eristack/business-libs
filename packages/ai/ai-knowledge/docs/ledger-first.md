@@ -5,7 +5,7 @@ description: Canonical guide for personal finance and cashbook products that pos
 
 # Ledger-first apps (cashbook / household GL)
 
-**Canonical guide** for personal finance and cashbook products that post journals to `@eristack/financial-ledger` — not document-with-lines ERP. Load: `@eristack/ai-knowledge#ledger-first`.
+**Canonical guide** for personal finance and cashbook products that post journals to `@eristack/business/financial-ledger` — not document-with-lines ERP. Load: `@eristack/ai-knowledge#ledger-first`.
 
 ## When to use
 
@@ -18,12 +18,12 @@ description: Canonical guide for personal finance and cashbook products that pos
 
 - Job/cost sheet/commercial invoice with QUPS lines → `#document-lines-erp` instead
 - Warehouse FIFO/LIFO → add stock/valuations only when goals say inventory
-- `@eristack/qups` as the spine — ledger apps do not start from line pricing calculators
+- `@eristack/business/qups` as the spine — ledger apps do not start from line pricing calculators
 
 ## Spine load order
 
 1. `@eristack/ai-knowledge#ledger-first` (this file)
-2. `@eristack/financial-ledger#financial-ledger-core` + `/drizzle` for production store
+2. `@eristack/business#financial-ledger-core` + `/drizzle` for production store
 3. `@eristack/money#money-ledger` — round at boundaries, allocate splits
 4. `@eristack/timestamp#timestamp-core` — wall value dates + `asInstant()` on writes
 5. `@eristack/fiscal-calendar#fiscal-calendar-core` — `findPeriodForDate` / `assertPeriodOpen`
@@ -32,9 +32,9 @@ description: Canonical guide for personal finance and cashbook products that pos
 
 ## Masters vs documents
 
-**Masters** (accounts, categories, instruments, partners in a cashbook) are app-owned CRUD + epoch bump — not `@eristack/access/pbac` document graphs or `@eristack/opinion` PATCH `/:id/:action` workflows.
+**Masters** (accounts, categories, instruments, partners in a cashbook) are app-owned CRUD + epoch bump — not `@eristack/access/pbac` document graphs or `@eristack/business/opinion` PATCH `/:id/:action` workflows.
 
-Reserve `@eristack/doc-transitions` / `@eristack/access/pbac` for true documents (invoices, journals as documents if you model them that way).
+Reserve `@eristack/business/doc-transitions` / `@eristack/access/pbac` for true documents (invoices, journals as documents if you model them that way).
 
 ## TanStack Query + epoch
 

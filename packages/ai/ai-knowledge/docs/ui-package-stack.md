@@ -5,7 +5,7 @@ description: Canonical map for styled React in packages/ui/ — list pages, docu
 
 # ERP UI package stack
 
-Canonical map for **styled React** in `packages/ui/` — list pages, document shells, line grids, and domain inputs. Headless domain math stays in `@eristack/qups`, `@eristack/runtime/data-grid`, `@eristack/ui/multitab`, etc.
+Canonical map for **styled React** in `packages/ui/` — list pages, document shells, line grids, and domain inputs. Headless domain math stays in `@eristack/business/qups`, `@eristack/runtime/data-grid`, `@eristack/ui/multitab`, etc.
 
 Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-system`, `erp-ui-shell`, `erp-list-and-doc-screens`
 
@@ -144,7 +144,7 @@ Register `useCommandPalette()` at app root; style dialog with Erista token class
 | command-palette | `react` | design-system tokens in CSS |
 
 - String-first: form state matches API (`MoneyJSON`, wall `YYYY-MM-DD`, QUPS line strings).
-- QUPS math lives in `@eristack/qups` only — UI calls `patchLine` via `line-grid` hooks.
+- QUPS math lives in `@eristack/business/qups` only — UI calls `patchLine` via `line-grid` hooks.
 
 ---
 

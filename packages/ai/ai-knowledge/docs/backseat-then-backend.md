@@ -33,9 +33,9 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | --- | --- |
 | Engine | `@eristack/backseat` IndexedDB + `registerRoute` / `store.atomic()` / `listRoutes()` / `jsonError()` |
 | Auth | `@eristack/access/jwt-auth/backseat` — see jwt-auth dual-target |
-| Lines / pricing | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
+| Lines / pricing | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
 | Money / dates | `@eristack/money`, `@eristack/timestamp` (wall mode — never `Date` for ETD/due) |
-| Numbers | `@eristack/doc-number` (`timezone` on yearly formats) |
+| Numbers | `@eristack/business/doc-number` (`timezone` on yearly formats) |
 | Lists | `@eristack/runtime/data-grid/backseat` — `executeBackseatList` + `type: wall` |
 | Access | `@eristack/access/rbac`, `@eristack/access/abac` (`attrs.assignmentPairMatch`), `@eristack/access/pbac` |
 | Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
@@ -46,9 +46,9 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 
 1. `@eristack/ai-knowledge#backseat-then-backend` (this file)
 2. `@eristack/backseat#backseat-core`
-3. `@eristack/qups#qups-line`
+3. `@eristack/business#qups-line`
 4. `@eristack/money#money-amounts` + `#money-ledger`
-5. `@eristack/doc-number#doc-number-core`
+5. `@eristack/business#doc-number-core`
 6. `@eristack/runtime/data-grid#data-grid-core`
 7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
 8. `@eristack/timestamp#timestamp-core`, `@eristack/runtime/epoch#epoch-core`
@@ -82,7 +82,7 @@ await registerHorizonDocumentSpine(api, {
 await api.store.importSnapshot(loadHorizonASeedV1());
 ```
 
-Install optional peers you register (`@eristack/access/pbac`, `@eristack/runtime/epoch`, `@eristack/qups`, `@eristack/access/jwt-auth`, `@eristack/doc-number`, `@eristack/runtime/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
+Install optional peers you register (`@eristack/access/pbac`, `@eristack/runtime/epoch`, `@eristack/business/qups`, `@eristack/access/jwt-auth`, `@eristack/business/doc-number`, `@eristack/runtime/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
 
 ---
 
@@ -216,7 +216,7 @@ Document seed ids in README so agents replay PATCH demos consistently.
 Production wiring guides (copy-paste end-to-end):
 
 - `@eristack/access/jwt-auth` → `docs/wiring-production.md`
-- `@eristack/doc-number` → `docs/wiring-production.md`
+- `@eristack/business/doc-number` → `docs/wiring-production.md`
 - `@eristack/money` → `docs/wiring-production.md`
 - `@eristack/runtime/data-grid` → `docs/wiring-production.md`
 
@@ -296,7 +296,7 @@ A single “bootstrap all ERP tables” export is **not** shipped yet — compos
 
 For job/cost-sheet/invoice products, **do not** default to:
 
-- `@eristack/stock-movement`, `@eristack/valuations`, `@eristack/financial-ledger`
+- `@eristack/business/stock-movement`, `@eristack/business/valuations`, `@eristack/business/financial-ledger`
 - Vertical `@eristack/feature-*` packages — apps compose the spine
 
 Add inventory/GL only when product goals explicitly include warehouse or accounting.

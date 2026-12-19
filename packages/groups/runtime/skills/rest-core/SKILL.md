@@ -49,5 +49,6 @@ const doc = mergeOpenApiDocuments(toOpenApiDocument(api.routes, { title, version
 
 - Expect wildcards, optional segments, HEAD/OPTIONS routing, streaming, or non-JSON bodies.
 - Put auth/rate-limit inside handlers — framework middleware before the mount.
-- Hand-write ERP document routes — `@eristack/opinion` generates them on this router.
+- Hand-write ERP document routes — `@eristack/business/opinion` generates them on this router.
+
 

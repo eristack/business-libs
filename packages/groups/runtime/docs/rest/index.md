@@ -68,7 +68,7 @@ export const openapi = toOpenApiDocument(api.routes, { title: "Orders API", vers
 
 ## Works with
 
-- `@eristack/opinion` — the ERP route table (`options`, list, CRUD, `PATCH /:id/:action`) is built on this router.
+- `@eristack/business/opinion` — the ERP route table (`options`, list, CRUD, `PATCH /:id/:action`) is built on this router.
 - `@eristack/access/jwt-auth` — `createExpressRequireAuth({ jwtAuth })` middleware before `mountExpressRest`; or mount its own router alongside.
 - `@eristack/runtime/data-grid` — call `createDataGridListAction` inside a handler and return its result as `body`.
 - `@eristack/runtime/idempotency` — wrap `POST` handlers at the framework layer (`wrapIdempotentHandler`) or check inside the handler.
@@ -82,6 +82,7 @@ export const openapi = toOpenApiDocument(api.routes, { title: "Orders API", vers
 ## Next
 
 - [Getting started](./getting-started.md) — route table with Zod, Express 5 vs 4 mounts, Nest module, auth ordering, testing via `dispatch`, OpenAPI merge with package docs, and matching rules.
+
 
 
 

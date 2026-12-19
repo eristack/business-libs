@@ -193,7 +193,7 @@ export async function createOrder(db: AppDb, input: { customerId: string; idempo
 // isUniqueViolation: sqlite code SQLITE_CONSTRAINT_UNIQUE; postgres code "23505".
 ```
 
-Use `@eristack/doc-number` instead of the `ORD-<id>` placeholder for real document numbers.
+Use `@eristack/business/doc-number` instead of the `ORD-<id>` placeholder for real document numbers.
 
 ## Nest variant
 
@@ -278,13 +278,14 @@ List screens serialize grid state with `@eristack/runtime/data-grid` search-para
 
 ## Before a backend exists
 
-Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-then-backend`), then swap the base URL. Document totals in Backseat handlers still go through `@eristack/qups` / `@eristack/money` — never `Number(line.total)` sums.
+Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-then-backend`), then swap the base URL. Document totals in Backseat handlers still go through `@eristack/business/qups` / `@eristack/money` — never `Number(line.total)` sums.
 
 ## Tests
 
 - Persistence: boot the real schema on SQLite (`bootAppDatabase(":memory:")` with `APP_DB_DIALECT=sqlite`) and exercise the store-backed routes with `supertest` or direct handler calls.
 - Idempotency: send the same `Idempotency-Key` twice → one row, same body; two keys racing → one row via UNIQUE.
 - Do not swap in `/testing` memory stores for the production path test.
+
 
 
 

@@ -217,7 +217,7 @@
     "@eristack/money": "^0.3.0",
     "@eristack/percent": "^0.1.0",
     "@eristack/access": "^0.1.0",
-    "@eristack/qups": "^0.3.0",
+    "@eristack/business": "^0.1.0",
     "@eristack/timestamp": "^0.1.0",
     "@tanstack/react-query": "^5.0.0",
     "@tanstack/react-router": "^1.0.0",
@@ -237,7 +237,7 @@
     "@eristack/access": {
       "optional": true
     },
-    "@eristack/qups": {
+    "@eristack/business": {
       "optional": true
     },
     "@eristack/timestamp": {
@@ -261,7 +261,7 @@
     "@eristack/money": "workspace:*",
     "@eristack/percent": "workspace:*",
     "@eristack/access": "workspace:*",
-    "@eristack/qups": "workspace:*",
+    "@eristack/business": "workspace:*",
     "@eristack/timestamp": "workspace:*",
     "@tanstack/intent": "^0.3.6",
     "@tanstack/react-query": "catalog:",

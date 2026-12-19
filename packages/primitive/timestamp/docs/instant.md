@@ -89,7 +89,7 @@ type LocalParts = {
 };
 ```
 
-Use when building custom formatters or entity-local period keys (without changing `@eristack/doc-number` UTC defaults).
+Use when building custom formatters or entity-local period keys (without changing `@eristack/business/doc-number` UTC defaults).
 
 ### Display — `formatInstant(ts, options?)`
 
@@ -113,7 +113,7 @@ If legal requires the user to **pick** a transaction date independent of post ti
 
 ### Ledger `occurred_at`
 
-`@eristack/financial-ledger` today stores ISO strings in hash payloads. Migration path:
+`@eristack/business/financial-ledger` today stores ISO strings in hash payloads. Migration path:
 
 1. Store instant JSON or normalized UTC string in hash (unchanged string sort order if ISO UTC).
 2. Add optional `occurred_timezone` on app SQL rows for reporting.
@@ -151,3 +151,4 @@ Rules:
 - [Wall mode](./wall.md) — schedules
 - [Serialization](./serialization.md) — wire rules
 - [Gotchas](./gotchas.md) — DST confusion with instant mode
+

@@ -29,5 +29,6 @@ Every verified webhook appends an immutable event row (`payment_manager_gateway_
 
 ## Boundaries
 
-- **App owns:** customers, invoices, saved `PersistablePaymentInstrument` from `@eristack/payment-instrument`, GL posting via `@eristack/financial-ledger`.
+- **App owns:** customers, invoices, saved `PersistablePaymentInstrument` from `@eristack/payment-instrument`, GL posting via `@eristack/business/financial-ledger`.
 - **Library owns:** intent lifecycle orchestration, webhook verification hooks, HTTP route shapes.
+

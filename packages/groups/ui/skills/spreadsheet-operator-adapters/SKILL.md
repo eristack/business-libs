@@ -67,6 +67,7 @@ const grid = useMemo<GridDescriptor>(
 
 - Nest unrelated inputs inside a `SpreadsheetTable` — keys typed there are treated as grid keys.
 - Put two providers with simultaneously active grids on one page.
-- Compute totals in `onCommit`; hand the string to `@eristack/ui/line-grid` `applyPatch` / `@eristack/qups` `patchLine`.
+- Compute totals in `onCommit`; hand the string to `@eristack/ui/line-grid` `applyPatch` / `@eristack/business/qups` `patchLine`.
+
 
 

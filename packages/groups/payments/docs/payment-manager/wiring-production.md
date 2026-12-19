@@ -35,7 +35,7 @@ const paymentManager = createPaymentManager({
 await db.update(invoices).set({ paymentIntentId: intent.id }).where(eq(invoices.id, invoiceId));
 ```
 
-On webhook `succeeded`, post to `@eristack/financial-ledger` in **your** transaction — the library does not post GL entries.
+On webhook `succeeded`, post to `@eristack/business/financial-ledger` in **your** transaction — the library does not post GL entries.
 
 ## 4. HTTP
 
@@ -44,4 +44,5 @@ Mount `createPaymentManagerRouter` behind auth for intent APIs. Webhooks are **u
 ## 5. Saved cards
 
 When charging a saved method, pass PSP `payment_method` ids from `@eristack/payment-instrument` `GatewayPaymentMethodRef` in your service layer when extending drivers (app-specific metadata) — never persist PAN in Postgres.
+
 

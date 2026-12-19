@@ -155,7 +155,7 @@ api.registerAction("dashboard.summary", async ({ backseat, store }) => {
 
 ## Multi-collection posting (prototype)
 
-Simulate GR posting without real `@eristack/stock-movement` yet:
+Simulate GR posting without real `@eristack/business/stock-movement` yet:
 
 ```ts
 api.registerRoute({
@@ -247,3 +247,4 @@ Thrown `BackseatError` subclasses work inside handlers wrapped by `registerRoute
 - [API reference](./api-reference.md) — types and hook list
 - [Devtools](./devtools.md) — fixture data for testing controllers
 - [Graduation](./graduation.md) — moving logic to real backend
+

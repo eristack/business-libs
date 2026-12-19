@@ -62,7 +62,7 @@ Both render fragments — no wrapper element, no class names.
 
 - `@eristack/access/rbac/react` — `useCan({ rbac, subject, permission })` → `{ allowed, loading }`.
 - `@eristack/access/pbac/react` — `useBusinessPolicy({ pbac, policyId, input })` → `{ allowed, loading, reason }`; pass `reason` into `fallback`.
-- `@eristack/opinion` — `PATCH /:id/:action` returns 409 `POLICY_DENIED` / `BUSINESS_POLICY_DENIED` if the UI was stale; still handle it.
+- `@eristack/business/opinion` — `PATCH /:id/:action` returns 409 `POLICY_DENIED` / `BUSINESS_POLICY_DENIED` if the UI was stale; still handle it.
 - `@eristack/ui/doc-shell` — gates live in `DocActionBar`.
 
 ## For agents
@@ -73,5 +73,6 @@ Both render fragments — no wrapper element, no class names.
 ## Next
 
 - [Getting started](./getting-started.md) — hooks → gates, loading state, server-driven `allowedActions`, and why hidden ≠ forbidden.
+
 
 

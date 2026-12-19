@@ -63,7 +63,7 @@ Use open periods for:
 
 ## Pair with doc-transitions lockGraph
 
-`@eristack/doc-transitions` `lockGraph` models **reversible** lock transitions for HTTP/API:
+`@eristack/business/doc-transitions` `lockGraph` models **reversible** lock transitions for HTTP/API:
 
 | lockGraph status | Typical fiscal mapping |
 | --- | --- |
@@ -71,7 +71,7 @@ Use open periods for:
 | `locked` | `status: "closed"` |
 
 ```ts
-import { lockGraph, registerTransitionGraph } from "@eristack/doc-transitions";
+import { lockGraph, registerTransitionGraph } from "@eristack/business/doc-transitions";
 
 registerTransitionGraph(pbac, { entityKey: "fiscal-period", graph: lockGraph });
 // PATCH /fiscal-periods/:id/lock   → handler sets status closed in DB
@@ -100,4 +100,5 @@ Rare and policy-heavy. `lockGraph` allows `unlock` → set `status: "open"` in h
 ## Gaps between periods
 
 If a posting date falls in a gap (no period covers that wall date), `findPeriodForDate` returns `undefined`. Treat as configuration error — do not post. Seed contiguous periods per fiscal year in migrations.
+
 

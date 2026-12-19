@@ -1,0 +1,102 @@
+---
+name: doc-number-adapters
+description: >
+  @eristack/doc-number adapters: drizzle FormatStore + SequenceStore
+  (doc_number_formats / doc_number_sequences), rest format CRUD + preview,
+  express createDocNumberRouter, nest DocNumberModule, client createDocNumberClient,
+  react DocNumberProvider / useDocNumberFormats. Use when persisting formats
+  or wiring format-configuration HTTP/frontend shells; app injects db + docNumber.
+metadata:
+  type: adapter
+  library: '@eristack/business/doc-number'
+sources:
+  - 'eristack/business-libs:packages/capability/doc-number/docs/wiring-production.md'
+---
+
+# @eristack/doc-number — Adapters
+
+Package never opens DB connections or invents API base URLs. App injects `db`,
+tables, `docNumber`, and client `baseUrl` / `getHeaders`.
+
+## Drizzle
+
+Default tables: `doc_number_formats`, `doc_number_sequences`.
+
+```ts
+import { createDocNumber } from "@eristack/business/doc-number";
+import {
+  createDocNumberFormatTable,
+  createDocNumberSequenceTable,
+  createDrizzleFormatStore,
+  createDrizzleSequenceStore,
+} from "@eristack/business/doc-number/drizzle";
+
+const docNumber = createDocNumber({
+  formats: createDrizzleFormatStore({ dialect: "pgsql", db, table: formatTable }),
+  sequences: createDrizzleSequenceStore({ dialect: "pgsql", db, table: sequenceTable }),
+});
+```
+
+## Format configuration HTTP
+
+Headless REST for settings UIs (not document allocation). Mount behind your auth.
+
+| Method | Path | Action |
+| --- | --- | --- |
+| GET | `/formats?entityKey=` | list |
+| GET | `/formats/active?entityKey=` | active |
+| GET | `/formats/:id` | by id |
+| POST | `/formats` | create |
+| PATCH | `/formats/:id` | update |
+| POST | `/preview` | preview pattern |
+
+```ts
+// Express
+import { createDocNumberRouter } from "@eristack/business/doc-number/express";
+app.use("/doc-number", requireAdmin, createDocNumberRouter({ docNumber }));
+
+// Nest
+import { DocNumberModule } from "@eristack/business/doc-number/nest";
+DocNumberModule.registerAsync({
+  inject: [DRIZZLE],
+  useFactory: (db) => ({ docNumber: createDocNumber({ … }) }),
+});
+```
+
+Activating a format deactivates siblings for the same `entityKey`.
+
+## Client + React
+
+```ts
+import { createDocNumberClient } from "@eristack/business/doc-number/client";
+import {
+  DocNumberProvider,
+  useDocNumberFormats,
+  createFormatFormOptions,
+} from "@eristack/business/doc-number/react";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { useForm } from "@tanstack/react-form";
+
+// /client = HTTP only (also the base for future Vue/Svelte adapters)
+const client = createDocNumberClient({
+  baseUrl: () => appConfig.apiUrl,
+  getHeaders: () => ({ Authorization: `Bearer ${token}` }),
+});
+
+function Settings() {
+  // TanStack Query under the hood — app owns QueryClientProvider
+  const { formats, active, createFormat } = useDocNumberFormats("invoice");
+
+  const form = useForm({
+    ...createFormatFormOptions({
+      entityKey: "invoice",
+      onSubmit: async (value) => {
+        await createFormat(value);
+      },
+    }),
+  });
+}
+```
+
+`/react` wraps `/client` with TanStack Query mutations/queries and optional Form option factories — no UI widgets.
+

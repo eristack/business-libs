@@ -101,11 +101,12 @@ const calendar = createFiscalCalendar(body);
 1. Store `FiscalCalendarDefinition` (or per-year rows) in Drizzle — app owns migrations and period close UI.
 2. Load calendar at request time or cache per company; call `createFiscalCalendar` once after load to validate structure.
 3. On journal/invoice post: `wallOf(postingDateLocal + "T00:00:00", calendar.timezone)` → `findPeriodForDate` → `assertPeriodOpen`.
-4. Period **close** HTTP action: `@eristack/doc-transitions` `lockGraph` on a `fiscal-period` entity; handler sets `status: "closed"` in DB. See [Periods & status](./periods-and-status.md).
+4. Period **close** HTTP action: `@eristack/business/doc-transitions` `lockGraph` on a `fiscal-period` entity; handler sets `status: "closed"` in DB. See [Periods & status](./periods-and-status.md).
 
 ## Next
 
 - [Concepts](./concepts.md) — FiscalDate and wall boundaries
 - [Periods & status](./periods-and-status.md) — close workflow with lockGraph
 - [Recipes](./recipes.md) — posting guard and admin close
+
 

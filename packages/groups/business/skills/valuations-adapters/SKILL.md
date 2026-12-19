@@ -1,0 +1,55 @@
+---
+name: valuations-adapters
+description: >
+  @eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds
+  layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters
+  for the chain contract; this skill is qty + value layer wiring.
+metadata:
+  type: adapter
+  library: "@eristack/business/valuations"
+sources:
+  - "eristack/business-libs:packages/capability/valuations/docs/getting-started.md"
+---
+
+# Valuations adapters
+
+Chain tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here. Layer tables are valuations-only.
+
+```ts
+import {
+  createDrizzleLedgerStore,
+  createDrizzleLayerStore,
+  createHashChainedLedgerTables,
+  createValuationLayerTables,
+} from "@eristack/business/valuations/drizzle";
+
+const tables = createHashChainedLedgerTables("pgsql");
+const layerTable = createValuationLayerTables("pgsql");
+
+const ledgerStore = createDrizzleLedgerStore({ db, tables });
+const layers = createDrizzleLayerStore({ db, table: layerTable });
+```
+
+Need **both** entry/snapshot tables and the layer table — layers alone are not
+enough for audit verify.
+
+```ts
+import { createValuationEngine } from "@eristack/business/valuations";
+
+const engine = createValuationEngine({
+  method: "fifo",
+  ledgerStore,
+  layerStore: layers,
+});
+
+await engine.receive({
+  key: { productId: "sku-1", currency: "USD" },
+  qty: "10",
+  unitCost: "12.50",
+});
+```
+
+Layer rows: shared `currency` (ISO code) + `unitCostAmount` numeric column
+(`unit_cost_amount` SQL) via `@eristack/money/drizzle`. Core `CostLayer.unitCost`
+remains a decimal string amount.
+

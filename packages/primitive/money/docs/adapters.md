@@ -63,13 +63,13 @@ pnpm add @tanstack/react-form  # ./react (optional)
 
 ## Hash-chained ledgers
 
-`@eristack/financial-ledger`, `@eristack/valuations` value chains, and `@eristack/hash-chained-ledger` store amounts as **decimal strings in the hash**. Do not migrate those columns to SQL `numeric` or split currency out of the payload — chains would break.
+`@eristack/business/financial-ledger`, `@eristack/business/valuations` value chains, and `@eristack/business/hash-chained-ledger` store amounts as **decimal strings in the hash**. Do not migrate those columns to SQL `numeric` or split currency out of the payload — chains would break.
 
 | Package | Hashed strings | Typed read / app SQL |
 | --- | --- | --- |
-| `@eristack/financial-ledger` | `post()` → decimal text | `hydrateLedgerEntry` → `Money` |
-| `@eristack/valuations` | Value chain | Layers: `unitCostAmount` + `currency` via [Drizzle](./drizzle.md) |
-| `@eristack/qups` | N/A | [qupsLineColumns](/docs/qups/stores) — shared `currency` + `*_amount` |
+| `@eristack/business/financial-ledger` | `post()` → decimal text | `hydrateLedgerEntry` → `Money` |
+| `@eristack/business/valuations` | Value chain | Layers: `unitCostAmount` + `currency` via [Drizzle](./drizzle.md) |
+| `@eristack/business/qups` | N/A | [qupsLineColumns](/docs/qups/stores) — shared `currency` + `*_amount` |
 
 ## Corruption rules (all adapters)
 
@@ -78,3 +78,4 @@ pnpm add @tanstack/react-form  # ./react (optional)
 3. ERP lines: one shared `currency` + amount-only columns.
 4. Round with `Rounding.currencyDefault()` before SQL pack and ledger post.
 5. Hash-chained payloads stay decimal text forever.
+

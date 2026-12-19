@@ -16,11 +16,11 @@ Use this package when you need:
 - Block GL posting when a period is **closed**
 - List open periods for date pickers and admin close workflows
 - Validate calendar JSON from Drizzle/API with Zod 4 schemas
-- Pair period **close** with `@eristack/doc-transitions` `lockGraph` for HTTP transitions
+- Pair period **close** with `@eristack/business/doc-transitions` `lockGraph` for HTTP transitions
 
 ## What it is not
 
-- **Not a GL engine** — journal posting stays in `@eristack/financial-ledger`; this package gates **when** dates are allowed
+- **Not a GL engine** — journal posting stays in `@eristack/business/financial-ledger`; this package gates **when** dates are allowed
 - **Not calendar generation** — you define years and periods (12× monthly, 4-4-5, etc.) in app data; the library validates and queries
 - **Not instant/UTC facts** — posting dates are **wall** local dates in the calendar timezone
 
@@ -40,3 +40,4 @@ Use this package when you need:
 - [Gotchas](./gotchas.md) — timezone mismatch, gaps, status vs lockGraph
 - [Recipes](./recipes.md) — journal post guard, period close, list open periods
 - [API reference](./api-reference.md) — exports cheat-sheet
+

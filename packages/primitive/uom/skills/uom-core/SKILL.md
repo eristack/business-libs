@@ -24,7 +24,7 @@ convertUom(uomQty("1.5", "kg"), "g"); // { amount: "1500", unit: "g" }
 
 1. Store amount + unit as strings in Drizzle — no silent `Number()`.
 2. `registerUomDefinitions` at bootstrap for app-specific units (box, pallet).
-3. `convertUom` at receive/issue boundaries; QUPS keeps line math in `@eristack/qups`.
+3. `convertUom` at receive/issue boundaries; QUPS keeps line math in `@eristack/business/qups`.
 4. Validate API JSON with `@eristack/uom/zod` — then `convertUom` for catalog errors.
 5. Cross-dimension (kg → L) is **app density** — uom throws; do not hack around it.
 
@@ -35,5 +35,6 @@ convertUom(uomQty("1.5", "kg"), "g"); // { amount: "1500", unit: "g" }
 ## Do not
 
 - Use JS number literals for amounts
-- Replace `@eristack/qups` line calculator
+- Replace `@eristack/business/qups` line calculator
 - Expect BPM or dimensional analysis beyond fixed ratios
+

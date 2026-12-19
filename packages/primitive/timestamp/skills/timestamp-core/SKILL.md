@@ -77,8 +77,9 @@ import { parseTimestamp, timestampToJSON, validateTimestampJSON } from "@eristac
 - `Date.getHours()` / server TZ for business dates.
 - Store recurring "9am Paris" as fixed UTC.
 - Mix modes without `kind` discriminant.
-- Change `@eristack/doc-number` UTC policy — adjust `at` in app if needed.
+- Change `@eristack/business/doc-number` UTC policy — adjust `at` in app if needed.
 
 ## Adapters
 
 SQL/HTTP: `@eristack/timestamp#timestamp-adapters` → `docs/adapters.md` (subpaths ship after core).
+

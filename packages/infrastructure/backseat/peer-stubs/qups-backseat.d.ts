@@ -1,4 +1,4 @@
-declare module "@eristack/qups/backseat" {
+declare module "@eristack/business/qups/backseat" {
   export function registerQupsBackseat(
     api: unknown,
     options: { basePath: string },

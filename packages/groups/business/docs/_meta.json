@@ -1,0 +1,14 @@
+{
+  "title": "business",
+  "pages": [
+    "index"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "index"
+      ]
+    }
+  ]
+}

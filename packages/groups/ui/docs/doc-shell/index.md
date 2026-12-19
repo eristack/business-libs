@@ -57,8 +57,8 @@ Every root element also carries `data-component="doc-shell" | "doc-header" | "do
 
 - `@eristack/ui/line-grid` — QUPS lines in the body.
 - `@eristack/ui/policy-ui` — wrap action buttons in `BusinessPolicyGate` / `Can`.
-- `@eristack/doc-number` — `peekNext` for the header title on create.
-- `@eristack/doc-transitions` + `@eristack/opinion` — the actions call `PATCH /:id/:action`.
+- `@eristack/business/doc-number` — `peekNext` for the header title on create.
+- `@eristack/business/doc-transitions` + `@eristack/business/opinion` — the actions call `PATCH /:id/:action`.
 - `@eristack/ui/multitab` — `DocShell` is the content of one tab panel.
 
 ## For agents
@@ -69,4 +69,5 @@ Every root element also carries `data-component="doc-shell" | "doc-header" | "do
 ## Next
 
 - [Getting started](./getting-started.md) — full invoice route with header fields, gates, lines, multitab, and the minimal CSS.
+
 

@@ -121,7 +121,7 @@ await registerHorizonDocumentSpine(api, {
 });
 ```
 
-Install the optional peers you use (`@eristack/access/pbac`, `@eristack/runtime/epoch`, `@eristack/qups`, `@eristack/access/jwt-auth`). Full map: `@eristack/ai-knowledge#package-relationships`.
+Install the optional peers you use (`@eristack/access/pbac`, `@eristack/runtime/epoch`, `@eristack/business/qups`, `@eristack/access/jwt-auth`). Full map: `@eristack/ai-knowledge#package-relationships`.
 
 ## 3 · Register custom controllers
 
@@ -286,5 +286,6 @@ Never call `createIndexedDbBackseatStore()` in unit tests — IndexedDB is unava
 - [Devtools](./devtools.md) — insert fixtures without code changes
 - [Graduation](./graduation.md) — hand off to real backend + Drizzle
 - [API reference](./api-reference.md) — full type surface
+
 
 

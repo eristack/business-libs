@@ -21,7 +21,7 @@ This page is the package API. The **architecture** — which layer dedupes what,
 
 - Preventing duplicate **rows** by business identity (same PO number twice) — a domain `UNIQUE(tenant_id, idempotency_key)` on the table; the guard is the HTTP layer, the constraint is the truth.
 - Async side effects (send email once per invoice) — `@eristack/runtime/outbox` with derived keys.
-- Ledger appends — `@eristack/hash-chained-ledger` has `idempotencyKey` on `append`.
+- Ledger appends — `@eristack/business/hash-chained-ledger` has `idempotencyKey` on `append`.
 - Cache invalidation — `@eristack/runtime/epoch`.
 
 ## Install
@@ -114,5 +114,6 @@ another caller sees pending → waits up to the lease (poll waitPollMs) → retu
 ## Next
 
 - [Getting started](./getting-started.md) — migrations, Express + Nest wiring with tenant scope, the client side, leases on serverless, and cleanup.
+
 
 

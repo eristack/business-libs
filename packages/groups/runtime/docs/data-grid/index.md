@@ -55,7 +55,7 @@ applyInMemory   executeDrizzleList(source, columns, …)
 ## Already used by the stack
 
 - [`@eristack/access/jwt-auth`](/docs/jwt-auth) — `listSessions(subject, query?)`
-- [`@eristack/doc-number`](/docs/doc-number) — `listFormats(entityKey, query?)`
+- [`@eristack/business/doc-number`](/docs/doc-number) — `listFormats(entityKey, query?)`
 
 Both return `DataGridResult`. Your domain lists should look the same.
 
@@ -69,5 +69,6 @@ Both return `DataGridResult`. Your domain lists should look the same.
 - [HTTP & UI adapters](./http-and-ui.md) — Express, Nest, client, React draft/commit
 - [Edge cases](./edge-cases.md) — mode mixing, invalid ops, empty pages
 - [Recipes](./recipes.md) — end-to-end patterns
+
 
 

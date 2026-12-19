@@ -191,10 +191,10 @@ export const recipes = [
       "cell patch",
       "spreadsheet cell edit"
     ],
-    "rationale": "Use @eristack/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/qups#qups-core.",
+    "rationale": "Use @eristack/business/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/business#qups-core.",
     "packages": [
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-core",
           "qups-line",
@@ -286,10 +286,10 @@ export const recipes = [
       "period reset",
       "yearly reset"
     ],
-    "rationale": "Use @eristack/doc-number for token patterns ({YYYY}/{SEQ:n}), period resets, and atomic sequence allocation. Load @eristack/doc-number#doc-number-core.",
+    "rationale": "Use @eristack/business/doc-number for token patterns ({YYYY}/{SEQ:n}), period resets, and atomic sequence allocation. Load @eristack/business#doc-number-core.",
     "packages": [
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core"
         ],
@@ -309,10 +309,10 @@ export const recipes = [
       "doc number react",
       "format crud"
     ],
-    "rationale": "Drizzle FormatStore/SequenceStore plus REST/Express/Nest/client/React format-config shells. App injects db + createDocNumber instance. Load @eristack/doc-number#doc-number-adapters.",
+    "rationale": "Drizzle FormatStore/SequenceStore plus REST/Express/Nest/client/React format-config shells. App injects db + createDocNumber instance. Load @eristack/business#doc-number-adapters.",
     "packages": [
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-adapters",
           "doc-number-core"
@@ -393,7 +393,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core",
           "doc-number-adapters"
@@ -818,7 +818,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-adapters"
         ],
@@ -857,7 +857,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-line"
         ],
@@ -1046,13 +1046,13 @@ export const recipes = [
       "logistics erp",
       "partner master"
     ],
-    "rationale": "Header + QUPS lines products: load @eristack/ai-knowledge#document-lines-erp and read knowledge/document-lines-erp.md only. qups + money + doc-number + data-grid + pbac + backseat — not stock-movement/valuations/financial-ledger. Partner/product masters app-owned — do not invent @eristack/feature-* packages. Load @eristack/qups#qups-line.",
+    "rationale": "Header + QUPS lines products: load @eristack/ai-knowledge#document-lines-erp and read knowledge/document-lines-erp.md only. qups + money + doc-number + data-grid + pbac + backseat — not stock-movement/valuations/financial-ledger. Partner/product masters app-owned — do not invent @eristack/feature-* packages. Load @eristack/business#qups-line.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#document-lines-erp"
     ],
     "packages": [
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-line"
         ],
@@ -1066,7 +1066,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core"
         ],
@@ -1296,10 +1296,10 @@ export const recipes = [
       "publicationgraph",
       "journalgraph"
     ],
-    "rationale": "Load @eristack/doc-transitions#doc-transitions-core for preset status graphs wired to @eristack/access/pbac documents.transitions() — not copy-paste tables.",
+    "rationale": "Load @eristack/business#doc-transitions-core for preset status graphs wired to @eristack/access/pbac documents.transitions() — not copy-paste tables.",
     "packages": [
       {
-        "name": "@eristack/doc-transitions",
+        "name": "@eristack/business",
         "skills": [
           "doc-transitions-core"
         ],
@@ -1325,10 +1325,10 @@ export const recipes = [
       "document api scaffold",
       "patch /:id/:action"
     ],
-    "rationale": "Use @eristack/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/runtime/rest. Load @eristack/opinion#opinion-core.",
+    "rationale": "Use @eristack/business/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/runtime/rest. Load @eristack/business#opinion-core.",
     "packages": [
       {
-        "name": "@eristack/opinion",
+        "name": "@eristack/business",
         "skills": [
           "opinion-core"
         ],
@@ -1342,7 +1342,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-transitions",
+        "name": "@eristack/business",
         "skills": [
           "doc-transitions-core"
         ],
@@ -1441,13 +1441,13 @@ export const recipes = [
       "journal posting",
       "general ledger cashbook"
     ],
-    "rationale": "Load @eristack/ai-knowledge#ledger-first and read knowledge/ledger-first.md only. financial-ledger + money + timestamp + fiscal-calendar + epoch — not qups or document-lines-erp. Load @eristack/financial-ledger#financial-ledger-core.",
+    "rationale": "Load @eristack/ai-knowledge#ledger-first and read knowledge/ledger-first.md only. financial-ledger + money + timestamp + fiscal-calendar + epoch — not qups or document-lines-erp. Load @eristack/business#financial-ledger-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#ledger-first"
     ],
     "packages": [
       {
-        "name": "@eristack/financial-ledger",
+        "name": "@eristack/business",
         "skills": [
           "financial-ledger-core"
         ],
@@ -1511,7 +1511,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-transitions",
+        "name": "@eristack/business",
         "skills": [
           "doc-transitions-core"
         ],
@@ -1562,10 +1562,10 @@ export const recipes = [
       "goods issue",
       "on hand"
     ],
-    "rationale": "Use @eristack/stock-movement on @eristack/hash-chained-ledger for qty ledgers with composable locations, lots, snapshots, and tamper checks. Load @eristack/stock-movement#stock-movement-core.",
+    "rationale": "Use @eristack/business/stock-movement on @eristack/business/hash-chained-ledger for qty ledgers with composable locations, lots, snapshots, and tamper checks. Load @eristack/business#stock-movement-core.",
     "packages": [
       {
-        "name": "@eristack/stock-movement",
+        "name": "@eristack/business",
         "skills": [
           "stock-movement-core",
           "stock-movement-adapters"
@@ -1573,7 +1573,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -1593,10 +1593,10 @@ export const recipes = [
       "journal entry",
       "financial ledger"
     ],
-    "rationale": "Use @eristack/financial-ledger for accountId+currency hash-chained balances with @eristack/money amounts. Load @eristack/financial-ledger#financial-ledger-core.",
+    "rationale": "Use @eristack/business/financial-ledger for accountId+currency hash-chained balances with @eristack/money amounts. Load @eristack/business#financial-ledger-core.",
     "packages": [
       {
-        "name": "@eristack/financial-ledger",
+        "name": "@eristack/business",
         "skills": [
           "financial-ledger-core",
           "financial-ledger-adapters"
@@ -1604,7 +1604,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -1634,10 +1634,10 @@ export const recipes = [
       "costing",
       "cost layers"
     ],
-    "rationale": "Use @eristack/valuations for canon costing methods with qty+value hash-chained ledgers. Load @eristack/valuations#valuations-core.",
+    "rationale": "Use @eristack/business/valuations for canon costing methods with qty+value hash-chained ledgers. Load @eristack/business#valuations-core.",
     "packages": [
       {
-        "name": "@eristack/valuations",
+        "name": "@eristack/business",
         "skills": [
           "valuations-core",
           "valuations-adapters"
@@ -1645,7 +1645,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -1666,13 +1666,13 @@ export const recipes = [
       "work order",
       "bill of materials"
     ],
-    "rationale": "No @eristack/feature-* vertical packages — apps own document families. Read @eristack/ai-knowledge#package-relationships (knowledge/package-relationships.md) for the dependency map. Implement header + QUPS lines via #document-lines-erp or #backseat-then-backend — not this recipe alone. Default compose: qups, doc-number, pbac, data-grid, jwt-auth; add stock-movement, financial-ledger, valuations only when inventory or GL is explicitly in scope. Load @eristack/qups#qups-core.",
+    "rationale": "No @eristack/feature-* vertical packages — apps own document families. Read @eristack/ai-knowledge#package-relationships (knowledge/package-relationships.md) for the dependency map. Implement header + QUPS lines via #document-lines-erp or #backseat-then-backend — not this recipe alone. Default compose: qups, doc-number, pbac, data-grid, jwt-auth; add stock-movement, financial-ledger, valuations only when inventory or GL is explicitly in scope. Load @eristack/business#qups-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
     "packages": [
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-core",
           "qups-line"
@@ -1687,7 +1687,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core"
         ],
@@ -1722,10 +1722,10 @@ export const recipes = [
       "append-only ledger",
       "immutable log"
     ],
-    "rationale": "Use @eristack/hash-chained-ledger for SHA-256 chained append-only entries. Stock, financial, and valuation packages compose this primitive in production. Load @eristack/hash-chained-ledger#hash-chained-ledger-core.",
+    "rationale": "Use @eristack/business/hash-chained-ledger for SHA-256 chained append-only entries. Stock, financial, and valuation packages compose this primitive in production. Load @eristack/business#hash-chained-ledger-core.",
     "packages": [
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -2038,10 +2038,10 @@ export const recipes = [
       "ledger retry",
       "idempotent append"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — hash-chained-ledger idempotencyKey; stock-movement, financial-ledger, valuations pass keys through. Load @eristack/hash-chained-ledger#hash-chained-ledger-core.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — hash-chained-ledger idempotencyKey; stock-movement, financial-ledger, valuations pass keys through. Load @eristack/business#hash-chained-ledger-core.",
     "packages": [
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -2179,17 +2179,17 @@ export const recipes = [
       "vat rate",
       "sales tax rate"
     ],
-    "rationale": "@eristack/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/qups line math; @eristack/money Tax ops. Load @eristack/tax#tax-core.",
+    "rationale": "@eristack/business/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/business/qups line math; @eristack/money Tax ops. Load @eristack/business#tax-core.",
     "packages": [
       {
-        "name": "@eristack/tax",
+        "name": "@eristack/business",
         "skills": [
           "tax-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-line"
         ],
@@ -2214,10 +2214,10 @@ export const recipes = [
       "ledger rounding",
       "half even policy"
     ],
-    "rationale": "@eristack/rounding-policy createRoundingPolicyRegistry() → registry.roundingFor({ policyId, currency }) → money.with at post time; pair with tax and qups totals. Load @eristack/rounding-policy#rounding-policy-core.",
+    "rationale": "@eristack/business/rounding-policy createRoundingPolicyRegistry() → registry.roundingFor({ policyId, currency }) → money.with at post time; pair with tax and qups totals. Load @eristack/business#rounding-policy-core.",
     "packages": [
       {
-        "name": "@eristack/rounding-policy",
+        "name": "@eristack/business",
         "skills": [
           "rounding-policy-core"
         ],

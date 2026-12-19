@@ -32,11 +32,12 @@ export default defineConfig(
     "@eristack/runtime/epoch/backseat",
     "@eristack/access/pbac",
     "@eristack/access/pbac/backseat",
-    "@eristack/qups/backseat",
+    "@eristack/business/qups/backseat",
     "express",
     "@nestjs/common",
   ],
   }),
 );
+
 
 

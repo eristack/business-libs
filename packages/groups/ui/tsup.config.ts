@@ -28,7 +28,7 @@ export default defineConfig(
       "@eristack/money/react",
       "@eristack/percent",
       "@eristack/access/pbac",
-      "@eristack/qups",
+      "@eristack/business/qups",
       "@eristack/access/rbac",
       "@eristack/timestamp",
       "@tanstack/react-query",

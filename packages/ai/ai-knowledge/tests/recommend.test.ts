@@ -38,7 +38,7 @@ describe("recommend", () => {
     );
     expect(packageNames.has("@eristack/money")).toBe(true);
     expect(packageNames.has("@eristack/access")).toBe(true);
-    expect(packageNames.has("@eristack/doc-number")).toBe(true);
+    expect(packageNames.has("@eristack/business")).toBe(true);
     expect(result.fallbackNote).toBeNull();
   });
 
@@ -164,7 +164,7 @@ describe("loadPlan", () => {
     const keys = plan.steps.map((step) => `${step.packageName}#${step.skillId}`);
     expect(keys).toContain("@eristack/ai-knowledge#document-lines-erp");
     expect(keys.indexOf("@eristack/ai-knowledge#document-lines-erp")).toBeLessThan(
-      keys.indexOf("@eristack/qups#qups-line"),
+      keys.indexOf("@eristack/business#qups-line"),
     );
   });
 
@@ -208,7 +208,11 @@ describe("recommend disambiguation", () => {
     const result = recommend(["general ledger posting"]);
     expect(
       result.matches.some((m) =>
-        m.recipe.packages.some((p) => p.name === "@eristack/financial-ledger"),
+        m.recipe.packages.some(
+          (p) =>
+            p.name === "@eristack/business" &&
+            p.skills.includes("financial-ledger-core"),
+        ),
       ),
     ).toBe(true);
   });
@@ -239,7 +243,11 @@ describe("recommend disambiguation", () => {
     const result = recommend(["inventory transfer"]);
     expect(
       result.matches.some((m) =>
-        m.recipe.packages.some((p) => p.name === "@eristack/stock-movement"),
+        m.recipe.packages.some(
+          (p) =>
+            p.name === "@eristack/business" &&
+            p.skills.includes("stock-movement-core"),
+        ),
       ),
     ).toBe(true);
   });
@@ -248,7 +256,11 @@ describe("recommend disambiguation", () => {
     const baseline = recommend(["lot", "freight"]);
     expect(
       baseline.matches.some((m) =>
-        m.recipe.packages.some((p) => p.name === "@eristack/stock-movement"),
+        m.recipe.packages.some(
+          (p) =>
+            p.name === "@eristack/business" &&
+            p.skills.includes("stock-movement-core"),
+        ),
       ),
     ).toBe(true);
 
@@ -257,12 +269,16 @@ describe("recommend disambiguation", () => {
     });
     expect(
       result.matches.some((m) =>
-        m.recipe.packages.some((p) => p.name === "@eristack/stock-movement"),
+        m.recipe.packages.some(
+          (p) =>
+            p.name === "@eristack/business" &&
+            p.skills.includes("stock-movement-core"),
+        ),
       ),
     ).toBe(false);
     expect(result.productNote).toBeTruthy();
     const plan = loadPlan(result);
-    expect(plan.suppressedPackages).toContain("@eristack/stock-movement");
+    expect(plan.suppressedPackages).toContain("@eristack/business");
   });
 
   it("routes household ledger to ledger-first recipe", () => {
@@ -293,4 +309,5 @@ describe("recipes", () => {
     }
   });
 });
+
 

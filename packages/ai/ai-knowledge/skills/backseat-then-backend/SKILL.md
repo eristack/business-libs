@@ -28,9 +28,9 @@ pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#backseat-then-backe
 0. `@eristack/ai-knowledge#package-relationships` when composing many packages
 1. `backseat-then-backend` (this)
 2. `@eristack/backseat#backseat-core`
-3. `@eristack/qups#qups-line`
+3. `@eristack/business#qups-line`
 4. `@eristack/money#money-amounts`, `#money-ledger`
-5. `@eristack/doc-number#doc-number-core`
+5. `@eristack/business#doc-number-core`
 6. `@eristack/runtime#data-grid-core`
 7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
 8. `@eristack/timestamp#timestamp-core`, `@eristack/runtime#epoch-core`

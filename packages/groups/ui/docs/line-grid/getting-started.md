@@ -5,7 +5,7 @@ description: Build an invoice lines editor with useLineGridRecalc + LineGrid —
 
 # Getting started
 
-Line math is **only** in `@eristack/qups` — this package calls `patchLine` via `useLineGridRecalc`. Document spine: `@eristack/ai-knowledge#document-lines-erp`.
+Line math is **only** in `@eristack/business/qups` — this package calls `patchLine` via `useLineGridRecalc`. Document spine: `@eristack/ai-knowledge#document-lines-erp`.
 
 ## Install
 
@@ -73,7 +73,7 @@ Pass the same `truth` string as QUPS: `"quantity+unitPrice"` (default for catalo
 `useLineGridRecalc` holds **one** line. For a document, keep an array of `CalculateLineInput` in the form and derive lines with `calculateLine` directly, or render one hook per row:
 
 ```tsx
-import { calculateLine, patchLine, type CalculatedLine, type PatchLineInput } from "@eristack/qups";
+import { calculateLine, patchLine, type CalculatedLine, type PatchLineInput } from "@eristack/business/qups";
 import { Money } from "@eristack/money";
 
 const [lines, setLines] = useState<CalculatedLine[]>(() => initial.map(calculateLine));
@@ -123,7 +123,7 @@ On submit, send the raw inputs (`truth`, `quantity`, `unitPrice`, `taxRatePercen
 
 ```ts
 // POST /invoices — same strings, same function
-import { calculateLine, withQupsColumns } from "@eristack/qups";
+import { calculateLine, withQupsColumns } from "@eristack/business/qups";
 
 const calc = calculateLine(body.lines[0]);           // throws on bad truth/inputs → 400
 await db.insert(invoiceLines).values(withQupsColumns({ invoiceId, lineNo: 1 }, calc));
@@ -167,4 +167,5 @@ expect(result.current.line.subtotal).toBe("30");     // unpadded decimal string
 ## Exports
 
 `LineGrid`, `useLineGridRecalc` + `LineGridColumn`, `LineGridProps`.
+
 

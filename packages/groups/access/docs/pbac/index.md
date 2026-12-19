@@ -77,5 +77,6 @@ const decision = await pbac.check("purchase-order.can-receive", {
 
 - [`@eristack/access/rbac`](/docs/rbac) — who may attempt
 - [`@eristack/access/abac`](/docs/abac) — attribute limits
-- [`@eristack/qups`](/docs/qups) — line math when posting documents
+- [`@eristack/business/qups`](/docs/qups) — line math when posting documents
+
 

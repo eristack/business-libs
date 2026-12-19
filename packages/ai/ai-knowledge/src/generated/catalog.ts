@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "189738b47f59ce04",
+  "generatedAt": "6744f2603d1395f5",
   "packages": [
     {
       "name": "@eristack/access",
@@ -222,6 +222,189 @@ export const catalog = {
       ]
     },
     {
+      "name": "@eristack/business",
+      "version": "0.1.0",
+      "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
+      "slug": "business",
+      "adapters": [
+        "doc-number",
+        "doc-number/backseat",
+        "doc-number/backseat/store",
+        "doc-number/client",
+        "doc-number/drizzle",
+        "doc-number/express",
+        "doc-number/nest",
+        "doc-number/react",
+        "doc-number/rest",
+        "doc-number/testing",
+        "doc-number/zod",
+        "doc-transitions",
+        "financial-ledger",
+        "financial-ledger/drizzle",
+        "financial-ledger/testing",
+        "hash-chained-ledger",
+        "hash-chained-ledger/backseat",
+        "hash-chained-ledger/backseat/store",
+        "hash-chained-ledger/drizzle",
+        "hash-chained-ledger/testing",
+        "opinion",
+        "opinion/express",
+        "opinion/nest",
+        "opinion/openapi",
+        "qups",
+        "qups/backseat",
+        "qups/backseat/store",
+        "qups/drizzle",
+        "qups/testing",
+        "rounding-policy",
+        "stock-movement",
+        "stock-movement/drizzle",
+        "stock-movement/testing",
+        "tax",
+        "valuations",
+        "valuations/drizzle",
+        "valuations/testing"
+      ],
+      "skills": [
+        {
+          "id": "doc-number-adapters",
+          "name": "doc-number-adapters",
+          "packageName": "@eristack/business",
+          "description": "@eristack/doc-number adapters: drizzle FormatStore + SequenceStore (doc_number_formats / doc_number_sequences), rest format CRUD + preview, express createDocNumberRouter, nest DocNumberModule, client createDocNumberClient, react DocNumberProvider / useDocNumberFormats. Use when persisting formats or wiring format-configuration HTTP/frontend shells; app injects db + docNumber.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#doc-number-adapters"
+        },
+        {
+          "id": "doc-number-core",
+          "name": "doc-number-core",
+          "packageName": "@eristack/business",
+          "description": "Pure @eristack/doc-number: token patterns ({YYYY}/{YY}/{MM}/{DD}/{SEQ:n}), formatDocumentNumber, parseDocumentNumber, createDocNumber, registerFormat, updateFormat, listFormats, getFormatById, next, peekNext, preview, ResetPeriod, FormatStore, SequenceStore, Incrementer, memory stores. Use for document numbers without HTTP or Drizzle.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#doc-number-core"
+        },
+        {
+          "id": "doc-transitions-core",
+          "name": "doc-transitions-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/doc-transitions preset status graphs (publication, decision, journal, lock, outstanding) for pbac documents.transitions(). Use instead of copy-paste status tables when wiring ERP document PATCH actions.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#doc-transitions-core"
+        },
+        {
+          "id": "financial-ledger-adapters",
+          "name": "financial-ledger-adapters",
+          "packageName": "@eristack/business",
+          "description": "@eristack/financial-ledger/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the GL post() wiring.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#financial-ledger-adapters"
+        },
+        {
+          "id": "financial-ledger-core",
+          "name": "financial-ledger-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/financial-ledger: createFinancialLedger post/list/snapshot/verify by accountId+currency with @eristack/money. Default store is Drizzle — memory is tests only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#financial-ledger-core"
+        },
+        {
+          "id": "hash-chained-ledger-adapters",
+          "name": "hash-chained-ledger-adapters",
+          "packageName": "@eristack/business",
+          "description": "@eristack/hash-chained-ledger/drizzle: createHashChainedLedgerTables + createDrizzleLedgerStore. Use for durable chains on Postgres (Vercel).",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#hash-chained-ledger-adapters"
+        },
+        {
+          "id": "hash-chained-ledger-core",
+          "name": "hash-chained-ledger-core",
+          "packageName": "@eristack/business",
+          "description": "Pure @eristack/hash-chained-ledger: createHashChainedLedger with Drizzle store by default, append/snapshot/verify, balance equation, SHA-256 chain. Memory store is unit tests only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#hash-chained-ledger-core"
+        },
+        {
+          "id": "opinion-core",
+          "name": "opinion-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/opinion ERP HTTP route table on @eristack/rest: options, data-grid, CRUD, PATCH /:id/:action for pbac/doc-transitions. Use when scaffolding document APIs instead of inventing paths per app.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#opinion-core"
+        },
+        {
+          "id": "qups-adapters",
+          "name": "qups-adapters",
+          "packageName": "@eristack/business",
+          "description": "Optional @eristack/qups/drizzle: qupsLineColumns injected into app detail tables; withQupsColumns from calculateLine for inserts. Profile/line stores only if you need a field catalog — everyday form/BE math uses calculateLine.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#qups-adapters"
+        },
+        {
+          "id": "qups-core",
+          "name": "qups-core",
+          "packageName": "@eristack/business",
+          "description": "Pure @eristack/qups business calculator: calculateLine / patchLine (plain strings for TanStack Form + BE), Qups 2-of-3 SoT, QUPS_TRUTH_MODES, isQupsTruthMode, PricingLine, modifiers, tax. Prefer calculateLine over inventing float qty/price math in UI or SQL.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#qups-core"
+        },
+        {
+          "id": "qups-line",
+          "name": "qups-line",
+          "packageName": "@eristack/business",
+          "description": "@eristack/qups calculateLine/patchLine/withQupsColumns for form recalculation and BE insert; PricingLine when you already have Money. Use for invoice/order lines in the business layer — not float math in React.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#qups-line"
+        },
+        {
+          "id": "rounding-policy-core",
+          "name": "rounding-policy-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/rounding-policy createRoundingPolicyRegistry → roundingFor({ policyId, currency }) resolves named company rounding rules (invoice, tax, payroll) with per-currency overrides to @eristack/money Rounding operators. Use to round once at posting instead of scale/mode literals in services. Math stays in money; qups/tax outputs are unrounded until this is applied.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#rounding-policy-core"
+        },
+        {
+          "id": "stock-movement-adapters",
+          "name": "stock-movement-adapters",
+          "packageName": "@eristack/business",
+          "description": "@eristack/stock-movement/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the stock append() wiring.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#stock-movement-adapters"
+        },
+        {
+          "id": "stock-movement-core",
+          "name": "stock-movement-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/stock-movement: locationIdFromParts, createStockMovement append/snapshot/verify on hash-chained qty ledger (lotId, optional ownerId). Default store is Drizzle — never createMemoryLedgerStore in apps.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#stock-movement-core"
+        },
+        {
+          "id": "tax-core",
+          "name": "tax-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/tax createTaxRegistry → resolveTaxRate({ code, asOf }) for effective-dated schedules, or buildTaxCatalog / resolveTaxRateFromCatalog / listTaxCodesForPick for flat app masters; applyTaxToAmount(net, rate) returns the unrounded TAX PORTION via @eristack/money Tax.onExclusive. Snapshot the resolved rate on the line. Jurisdiction rules and rounding stay outside.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#tax-core"
+        },
+        {
+          "id": "valuations-adapters",
+          "name": "valuations-adapters",
+          "packageName": "@eristack/business",
+          "description": "@eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for the chain contract; this skill is qty + value layer wiring.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#valuations-adapters"
+        },
+        {
+          "id": "valuations-core",
+          "name": "valuations-core",
+          "packageName": "@eristack/business",
+          "description": "@eristack/valuations: FIFO/LIFO/FEFO/HIFO/LOFO/movingAverage/weightedAverage/ standardCost/specificIdentification with dual qty/value hash chains. Default stores are Drizzle ledger + Drizzle layers — memory is tests only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#valuations-core"
+        }
+      ]
+    },
+    {
       "name": "@eristack/business-calendar",
       "version": "0.1.0",
       "description": "Business days and holidays on YYYY-MM-DD wall dates — no timestamp import in core",
@@ -309,59 +492,6 @@ export const catalog = {
           "description": "@eristack/dimension Dimension { length, width, height, unit? } positive decimal strings: normalizeDimension (trim, positive finite, canonical toFixed, unit label trimmed, DimensionParseError code DIMENSION_PARSE_ERROR), dimensionVolume (L×W×H HALF_UP to scale default 6, padded), formatDimension \"L × W × H unit\", zod dimensionSchema. Use for SKU packaging levels, parcel/pallet dims, volumetric weight, bin fit; unit conversion via @eristack/uom in the app. Drizzle numeric columns.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/dimension#dimension-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/doc-number",
-      "version": "0.3.7",
-      "description": "Document number format, parse, and sequence primitives for Eristack",
-      "slug": "doc-number",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "rest",
-        "testing",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "doc-number-adapters",
-          "name": "doc-number-adapters",
-          "packageName": "@eristack/doc-number",
-          "description": "@eristack/doc-number adapters: drizzle FormatStore + SequenceStore (doc_number_formats / doc_number_sequences), rest format CRUD + preview, express createDocNumberRouter, nest DocNumberModule, client createDocNumberClient, react DocNumberProvider / useDocNumberFormats. Use when persisting formats or wiring format-configuration HTTP/frontend shells; app injects db + docNumber.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/doc-number#doc-number-adapters"
-        },
-        {
-          "id": "doc-number-core",
-          "name": "doc-number-core",
-          "packageName": "@eristack/doc-number",
-          "description": "Pure @eristack/doc-number: token patterns ({YYYY}/{YY}/{MM}/{DD}/{SEQ:n}), formatDocumentNumber, parseDocumentNumber, createDocNumber, registerFormat, updateFormat, listFormats, getFormatById, next, peekNext, preview, ResetPeriod, FormatStore, SequenceStore, Incrementer, memory stores. Use for document numbers without HTTP or Drizzle.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/doc-number#doc-number-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/doc-transitions",
-      "version": "0.1.1",
-      "description": "Preset ERP document status graphs for @eristack/pbac documents.transitions()",
-      "slug": "doc-transitions",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "doc-transitions-core",
-          "name": "doc-transitions-core",
-          "packageName": "@eristack/doc-transitions",
-          "description": "@eristack/doc-transitions preset status graphs (publication, decision, journal, lock, outstanding) for pbac documents.transitions(). Use instead of copy-paste status tables when wiring ERP document PATCH actions.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/doc-transitions#doc-transitions-core"
         }
       ]
     },
@@ -489,36 +619,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/financial-ledger",
-      "version": "0.2.7",
-      "description": "Accounting ledger on hash-chained-ledger keyed by accountId, amounts via @eristack/money",
-      "slug": "financial-ledger",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "drizzle",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "financial-ledger-adapters",
-          "name": "financial-ledger-adapters",
-          "packageName": "@eristack/financial-ledger",
-          "description": "@eristack/financial-ledger/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the GL post() wiring.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/financial-ledger#financial-ledger-adapters"
-        },
-        {
-          "id": "financial-ledger-core",
-          "name": "financial-ledger-core",
-          "packageName": "@eristack/financial-ledger",
-          "description": "@eristack/financial-ledger: createFinancialLedger post/list/snapshot/verify by accountId+currency with @eristack/money. Default store is Drizzle — memory is tests only.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/financial-ledger#financial-ledger-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/fiscal-calendar",
       "version": "0.1.2",
       "description": "Fiscal years and periods with open/closed flags — wall-date boundaries on @eristack/timestamp",
@@ -572,36 +672,6 @@ export const catalog = {
           "description": "@eristack/geo GeoPoint { latitude, longitude } decimal strings: normalizeGeoPoint (trim, range check lat ±90 / lng ±180, canonical toFixed, GeoParseError code GEO_PARSE_ERROR), geoDistanceKm (haversine, R=6371, HALF_UP to scale default 3, zero-padded), formatGeoPoint \"lat, lng\", zod geoPointSchema. Use for depot/site coordinates and radius checks; geocoding, routing, and PostGIS stay in the app. Drizzle numeric(10,7) not double.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/geo#geo-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/hash-chained-ledger",
-      "version": "0.1.6",
-      "description": "Append-only hash-chained ledger primitive: opening/in/out/adjustment/closing, type refs, chain verify and tamper detection",
-      "slug": "hash-chained-ledger",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "drizzle",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "hash-chained-ledger-adapters",
-          "name": "hash-chained-ledger-adapters",
-          "packageName": "@eristack/hash-chained-ledger",
-          "description": "@eristack/hash-chained-ledger/drizzle: createHashChainedLedgerTables + createDrizzleLedgerStore. Use for durable chains on Postgres (Vercel).",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/hash-chained-ledger#hash-chained-ledger-adapters"
-        },
-        {
-          "id": "hash-chained-ledger-core",
-          "name": "hash-chained-ledger-core",
-          "packageName": "@eristack/hash-chained-ledger",
-          "description": "Pure @eristack/hash-chained-ledger: createHashChainedLedger with Drizzle store by default, append/snapshot/verify, balance equation, SHA-256 chain. Memory store is unit tests only.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/hash-chained-ledger#hash-chained-ledger-core"
         }
       ]
     },
@@ -755,27 +825,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/opinion",
-      "version": "0.1.1",
-      "description": "Opinionated ERP HTTP route table: document CRUD + PATCH /:id/:action transitions",
-      "slug": "opinion",
-      "adapters": [
-        "express",
-        "nest",
-        "openapi"
-      ],
-      "skills": [
-        {
-          "id": "opinion-core",
-          "name": "opinion-core",
-          "packageName": "@eristack/opinion",
-          "description": "@eristack/opinion ERP HTTP route table on @eristack/rest: options, data-grid, CRUD, PATCH /:id/:action for pbac/doc-transitions. Use when scaffolding document APIs instead of inventing paths per app.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/opinion#opinion-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/payment-instrument",
       "version": "0.1.0",
       "description": "Token-safe payment card value types — display + gateway refs, PAN transient only, PCI-minded guards",
@@ -887,61 +936,6 @@ export const catalog = {
           "description": "@eristack/phone normalizeE164, isValidE164, e164PhoneSchema, branded E164Phone — strict \"+CC…\" normalization at the API boundary for contacts and @eristack/messaging/comms SMS/WhatsApp. No country inference or libphonenumber; national-number forms add the dial code in the app/UI.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/phone#phone-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/qups",
-      "version": "0.3.7",
-      "description": "Quantity / unit price / subtotal (QUPS) with 2-of-3 sources of truth, plus modifiers and tax — business line pricing on @eristack/money",
-      "slug": "qups",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "drizzle",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "qups-adapters",
-          "name": "qups-adapters",
-          "packageName": "@eristack/qups",
-          "description": "Optional @eristack/qups/drizzle: qupsLineColumns injected into app detail tables; withQupsColumns from calculateLine for inserts. Profile/line stores only if you need a field catalog — everyday form/BE math uses calculateLine.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qups#qups-adapters"
-        },
-        {
-          "id": "qups-core",
-          "name": "qups-core",
-          "packageName": "@eristack/qups",
-          "description": "Pure @eristack/qups business calculator: calculateLine / patchLine (plain strings for TanStack Form + BE), Qups 2-of-3 SoT, QUPS_TRUTH_MODES, isQupsTruthMode, PricingLine, modifiers, tax. Prefer calculateLine over inventing float qty/price math in UI or SQL.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qups#qups-core"
-        },
-        {
-          "id": "qups-line",
-          "name": "qups-line",
-          "packageName": "@eristack/qups",
-          "description": "@eristack/qups calculateLine/patchLine/withQupsColumns for form recalculation and BE insert; PricingLine when you already have Money. Use for invoice/order lines in the business layer — not float math in React.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qups#qups-line"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/rounding-policy",
-      "version": "0.1.0",
-      "description": "Named rounding profiles that resolve to @eristack/money Rounding operators",
-      "slug": "rounding-policy",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "rounding-policy-core",
-          "name": "rounding-policy-core",
-          "packageName": "@eristack/rounding-policy",
-          "description": "@eristack/rounding-policy createRoundingPolicyRegistry → roundingFor({ policyId, currency }) resolves named company rounding rules (invoice, tax, payroll) with per-currency overrides to @eristack/money Rounding operators. Use to round once at posting instead of scale/mode literals in services. Math stays in money; qups/tax outputs are unrounded until this is applied.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rounding-policy#rounding-policy-core"
         }
       ]
     },
@@ -1097,53 +1091,6 @@ export const catalog = {
           "description": "@eristack/vercel-adapters createVercelExpressHandler(app) as the single Vercel Node function default export + defaultVercelDeployNotes (60s maxDuration, ~4.5MB body, singleton/lazy-pool cold-start rules). Use when deploying an Express + Drizzle Eristack API to Vercel: one rewrite to the function, module-scope app and pool, outbox via cron route, uploads via presigned S3. No Vercel SDK.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#vercel-adapters-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/stock-movement",
-      "version": "0.1.5",
-      "description": "Inventory quantity ledger on hash-chained-ledger: locationId, lotId, composable locations, snapshots, tamper checks",
-      "slug": "stock-movement",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "drizzle",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "stock-movement-adapters",
-          "name": "stock-movement-adapters",
-          "packageName": "@eristack/stock-movement",
-          "description": "@eristack/stock-movement/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the stock append() wiring.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/stock-movement#stock-movement-adapters"
-        },
-        {
-          "id": "stock-movement-core",
-          "name": "stock-movement-core",
-          "packageName": "@eristack/stock-movement",
-          "description": "@eristack/stock-movement: locationIdFromParts, createStockMovement append/snapshot/verify on hash-chained qty ledger (lotId, optional ownerId). Default store is Drizzle — never createMemoryLedgerStore in apps.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/stock-movement#stock-movement-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/tax",
-      "version": "0.1.1",
-      "description": "Tax code registry and effective-dated rates — math via @eristack/money Tax ops",
-      "slug": "tax",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "tax-core",
-          "name": "tax-core",
-          "packageName": "@eristack/tax",
-          "description": "@eristack/tax createTaxRegistry → resolveTaxRate({ code, asOf }) for effective-dated schedules, or buildTaxCatalog / resolveTaxRateFromCatalog / listTaxCodesForPick for flat app masters; applyTaxToAmount(net, rate) returns the unrounded TAX PORTION via @eristack/money Tax.onExclusive. Snapshot the resolved rate on the line. Jurisdiction rules and rounding stay outside.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/tax#tax-core"
         }
       ]
     },
@@ -1348,36 +1295,6 @@ export const catalog = {
           "description": "@eristack/uom fixed-ratio unit conversion with string decimal amounts — kg/g/L/pcs and custom units. Use for inventory qty before qups or stock-movement, not float math.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/uom#uom-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/valuations",
-      "version": "0.2.6",
-      "description": "Product/lot cost valuation: FIFO, LIFO, FEFO, moving/weighted average, standard cost, specific ID, HIFO/LOFO — with hash-chained cost ledger",
-      "slug": "valuations",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "drizzle",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "valuations-adapters",
-          "name": "valuations-adapters",
-          "packageName": "@eristack/valuations",
-          "description": "@eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for the chain contract; this skill is qty + value layer wiring.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/valuations#valuations-adapters"
-        },
-        {
-          "id": "valuations-core",
-          "name": "valuations-core",
-          "packageName": "@eristack/valuations",
-          "description": "@eristack/valuations: FIFO/LIFO/FEFO/HIFO/LOFO/movingAverage/weightedAverage/ standardCost/specificIdentification with dual qty/value hash chains. Default stores are Drizzle ledger + Drizzle layers — memory is tests only.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/valuations#valuations-core"
         }
       ]
     }

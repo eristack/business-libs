@@ -17,7 +17,7 @@ Copy-paste patterns for common ERP fields. Each recipe states **mode**, **storag
 | Transaction date (user-picked date) | wall | `local` @ start of day + zone | `formatWall` |
 | Due date / pay by | wall | wall JSON | local date in UI |
 | Appointment start | wall | wall JSON | local datetime |
-| Sequence / doc number date tokens | N/A | `@eristack/doc-number` UTC | pass adjusted `at` if needed |
+| Sequence / doc number date tokens | N/A | `@eristack/business/doc-number` UTC | pass adjusted `at` if needed |
 
 ## Recipe: Invoice posted + transaction date
 
@@ -94,7 +94,7 @@ const fireAt = wallToInstantOnce(due);
 
 ## Recipe: GL posting time
 
-Align with `@eristack/financial-ledger` today (ISO in hash) + zone on SQL:
+Align with `@eristack/business/financial-ledger` today (ISO in hash) + zone on SQL:
 
 ```ts
 const occurred = instantOf(input.occurredAt, entityTimezone);
@@ -183,3 +183,4 @@ onSubmit: ({ value }) => {
 - [Getting started](./getting-started.md)
 - [Instant mode](./instant.md)
 - [Wall mode](./wall.md)
+

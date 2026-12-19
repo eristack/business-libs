@@ -25,7 +25,7 @@ function assertPostingAllowed(
 }
 ```
 
-Call before `@eristack/financial-ledger` post in the same transaction.
+Call before `@eristack/business/financial-ledger` post in the same transaction.
 
 ## Invoice posting date
 
@@ -39,7 +39,7 @@ assertPeriodOpen(period!);
 ## Period close with lockGraph
 
 ```ts
-import { lockGraph, registerTransitionGraph } from "@eristack/doc-transitions";
+import { lockGraph, registerTransitionGraph } from "@eristack/business/doc-transitions";
 import { createPbac } from "@eristack/access/pbac";
 
 registerTransitionGraph(pbac, { entityKey: "fiscal-period", graph: lockGraph });
@@ -98,4 +98,5 @@ const def = fiscalCalendarSchema.parse(body);
 const calendar = createFiscalCalendar(def);
 await db.insert(fiscalCalendars).values({ id: def.id, payload: def });
 ```
+
 

@@ -1,14 +1,7 @@
 [
-  "a|@eristack/hash-chained-ledger|@internal/test-harness",
-  "a|@eristack/hash-chained-ledger|better-sqlite3",
+  "a|@eristack/backseat|@eristack/business",
   "b|@eristack/backseat|@eristack/entity-id",
-  "b|@eristack/doc-number|@eristack/entity-id",
-  "b|@eristack/doc-number|@eristack/timestamp",
-  "b|@eristack/drizzle|@eristack/doc-number",
   "b|@eristack/drizzle|@eristack/entity-id",
-  "b|@eristack/financial-ledger|@eristack/money",
   "b|@eristack/fiscal-calendar|@eristack/timestamp",
-  "b|@eristack/hash-chained-ledger|@eristack/entity-id",
-  "b|@eristack/qups|@eristack/entity-id",
-  "c|groups|access,backseat,business,runtime"
+  "c|groups|access,backseat,runtime"
 ]

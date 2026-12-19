@@ -91,7 +91,7 @@ That is instant mode input, not wall.
 
 ## 11. doc-number UTC is intentional
 
-`@eristack/doc-number` `{YYYY}` tokens use UTC. Do not "fix" doc-number — adjust `at` in app layer if entity-local buckets are required. See [Recipes](./recipes.md#recipe-doc-number-with-entity-local-period-intent).
+`@eristack/business/doc-number` `{YYYY}` tokens use UTC. Do not "fix" doc-number — adjust `at` in app layer if entity-local buckets are required. See [Recipes](./recipes.md#recipe-doc-number-with-entity-local-period-intent).
 
 ## 12. Hash-chained ledger strings
 
@@ -111,3 +111,4 @@ Financial/stock ledgers hash ISO strings. Changing hash format requires migratio
 - [Wall mode](./wall.md)
 - [Timezone](./timezone.md)
 - [Serialization](./serialization.md)
+

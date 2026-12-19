@@ -20,7 +20,7 @@ Use this package when you need:
 ## What it is not
 
 - **Not dimensional analysis** — no automatic density (kg ↔ L) without app rules
-- **Not QUPS** — line pricing math stays in `@eristack/qups`; uom converts qty fields only
+- **Not QUPS** — line pricing math stays in `@eristack/business/qups`; uom converts qty fields only
 - **Not persistence** — Drizzle columns are app-owned; store amount + unit as strings
 
 ## Subpaths
@@ -40,3 +40,4 @@ Use this package when you need:
 - [Gotchas](./gotchas.md) — cross-dimension, negative qty, unknown codes
 - [Recipes](./recipes.md) — PO receive, stock on hand, qups line qty
 - [API reference](./api-reference.md) — exports cheat-sheet
+

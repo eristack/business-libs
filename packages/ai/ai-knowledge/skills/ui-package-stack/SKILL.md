@@ -31,10 +31,11 @@ sources:
 
 ## Do not
 
-- Put QUPS math in UI packages — call `@eristack/qups` from `line-grid` only.
+- Put QUPS math in UI packages — call `@eristack/business/qups` from `line-grid` only.
 - Ship `@eristack/feature-*` screens from this stack.
 - Duplicate filter JSON parsers — use `@eristack/runtime/data-grid` parse/serialize.
 
 See **knowledge/ui-package-stack.md** for ship order, peer table, and end-to-end wiring.
+
 
 

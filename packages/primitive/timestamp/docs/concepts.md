@@ -102,7 +102,7 @@ Full map: [Adapters](./adapters.md).
 | One-time UTC for "9am Paris" recurring | DST shifts local time next season |
 | `timestamptz` alone for "local midnight due" | DB stores instant; user meant calendar |
 
-## `@eristack/doc-number` (unchanged)
+## `@eristack/business/doc-number` (unchanged)
 
 Doc-number period keys stay **UTC**. Derive entity-local buckets with `toLocalDateString` / `toLocalParts`, then pass an adjusted `Date` or instant to `next({ at })` when you intentionally align sequences.
 
@@ -112,3 +112,4 @@ Doc-number period keys stay **UTC**. Derive entity-local buckets with `toLocalDa
 - [Wall mode](./wall.md)
 - [Recipes](./recipes.md)
 - [Gotchas](./gotchas.md)
+

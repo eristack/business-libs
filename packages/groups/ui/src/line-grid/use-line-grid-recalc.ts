@@ -4,7 +4,7 @@ import {
   type CalculateLineInput,
   type CalculatedLine,
   type PatchLineInput,
-} from "@eristack/qups";
+} from "@eristack/business/qups";
 import { useCallback, useState } from "react";
 
 export function useLineGridRecalc(initial: CalculateLineInput) {
@@ -20,3 +20,4 @@ export function useLineGridRecalc(initial: CalculateLineInput) {
 
   return { line, applyPatch, recalculate };
 }
+

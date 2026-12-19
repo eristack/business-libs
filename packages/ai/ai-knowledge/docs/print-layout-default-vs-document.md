@@ -58,7 +58,7 @@ Print PDF/HTML worker reads resolved mask + line data; do not re-fetch company d
 
 1. Nullable document mask means “follow company default” — not an empty object unless empty is intentional.
 2. Saving a mask on a draft freezes that invoice; changing company default does not rewrite frozen rows.
-3. Use `@eristack/tax` catalog helpers for which tax codes appear on print totals.
+3. Use `@eristack/business/tax` catalog helpers for which tax codes appear on print totals.
 4. Money display uses `formatMoney` + app locale string (`A2` — no second formatter package).
 
 ---

@@ -15,7 +15,7 @@ Three small, dependency-free functions for the one job every ERP eventually need
 
 ## Not for
 
-- Hash-chained audit trails — use `@eristack/hash-chained-ledger` (it uses SHA-256 internally, you do not wire it yourself).
+- Hash-chained audit trails — use `@eristack/business/hash-chained-ledger` (it uses SHA-256 internally, you do not wire it yourself).
 - Password hashing — SHA-256 is not a password KDF; use argon2/bcrypt in `@eristack/access/jwt-auth` credentials.
 - API key hashing — `@eristack/access/api-key` already peppers and verifies.
 - Browsers — `sha256Hex` uses `node:crypto`; this package is server-side.
@@ -63,6 +63,7 @@ normalizeChecksumHex(claimed);   // "9f86d0…" for storage
 ## Next
 
 - [Getting started](./getting-started.md) — persist digests in Drizzle and verify on download.
+
 
 
 

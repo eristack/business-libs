@@ -128,7 +128,7 @@ Output is `openapi: "3.1.0"` with `paths[path][method] = { summary, tags, operat
 1. Keep handlers thin: validate → call a service → return `{ status, body }`. No Drizzle in handlers.
 2. Auth, logging, rate-limit, idempotency as framework middleware **before** the mount.
 3. Domain errors → the 409 envelope from `@eristack/ai-knowledge#http-errors` (`createMapDomainError` in your error middleware).
-4. Prefer `@eristack/opinion` for ERP documents — it generates this route table for you.
+4. Prefer `@eristack/business/opinion` for ERP documents — it generates this route table for you.
 
 ## Gotchas
 
@@ -143,5 +143,6 @@ Output is `openapi: "3.1.0"` with `paths[path][method] = { summary, tags, operat
 `@eristack/runtime/rest`: `defineRoutes`, `createRestRouter`, `toOpenApiDocument`, `mergeOpenApiDocuments`, types.
 `@eristack/runtime/rest/express`: `createExpressRestMiddleware`, `mountExpressRest`, `createExpressRestRouter`.
 `@eristack/runtime/rest/nest`: `RestModule`, `RestDispatchController`, `REST_ROUTER`, `REST_BASE_PATH`.
+
 
 

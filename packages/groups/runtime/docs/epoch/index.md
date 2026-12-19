@@ -23,7 +23,7 @@ After a mutation, should the client **keep cached list/detail data** or **refetc
 | Entity revision / row version per record | App column + optimistic locking |
 | HTTP ETag middleware | App middleware composing `epoch.assertFresh` |
 | Audit log | App tables |
-| Document sequence numbers | `@eristack/doc-number` |
+| Document sequence numbers | `@eristack/business/doc-number` |
 
 ## Exports
 
@@ -39,4 +39,5 @@ After a mutation, should the client **keep cached list/detail data** or **refetc
 | `@eristack/runtime/epoch/backseat` | Browser prototype registration |
 
 Full wiring: [Getting started](./getting-started.md).
+
 

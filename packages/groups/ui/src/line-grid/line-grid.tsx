@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CalculatedLine } from "@eristack/qups";
+import type { CalculatedLine } from "@eristack/business/qups";
 
 export type LineGridColumn = {
   id: string;
@@ -34,3 +34,4 @@ export function LineGrid({ line, columns, renderCell }: LineGridProps) {
     </table>
   );
 }
+

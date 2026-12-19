@@ -17,8 +17,8 @@ Recipes live in `knowledge/recipes.yaml`. Sync embeds them into `src/generated/r
 | `money-ledger` | 20 | `@eristack/money` | invoice, allocate, fx, rounding |
 | `jwt-auth-sessions` | 10 | `@eristack/access/jwt-auth` | login, jwt, session, password |
 | `jwt-auth-adapters` | 30 | `@eristack/access/jwt-auth` | auth express, auth nest, auth react |
-| `doc-number-documents` | 10 | `@eristack/doc-number` | document number, invoice number, SEQ |
-| `doc-number-adapters` | 30 | `@eristack/doc-number` | doc-number drizzle, format config |
+| `doc-number-documents` | 10 | `@eristack/business/doc-number` | document number, invoice number, SEQ |
+| `doc-number-adapters` | 30 | `@eristack/business/doc-number` | doc-number drizzle, format config |
 | `data-grid-lists` | 10 | `@eristack/runtime/data-grid` | data grid, filter list, pagination |
 | `backseat-then-backend` | 7 | backseat, qups, data-grid | mockup then backend, job order, cost sheet |
 | `document-lines-erp` | 7 | qups, pbac, doc-number | forwarding, freight, document with lines |
@@ -69,5 +69,6 @@ Then:
 pnpm sync
 pnpm sync --check
 ```
+
 
 

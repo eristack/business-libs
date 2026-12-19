@@ -55,7 +55,7 @@ Load jwt-auth-core then jwt-auth-adapters.
 
 ```text
 Add sequential <invoice|order|…> numbers with yearly reset.
-- Use @eristack/doc-number token patterns and next()/peekNext().
+- Use @eristack/business/doc-number token patterns and next()/peekNext().
 - Persist formats/sequences with the Drizzle adapters if we need DB.
 Load doc-number-core (and doc-number-adapters if persisting).
 ```

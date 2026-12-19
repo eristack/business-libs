@@ -16,7 +16,7 @@ These four targets apply to **contributors shipping libraries** and **agents wir
 **Examples of “don’t make consumers reinvent”:**
 
 - Truth modes, field types, wire codecs, form validators → **library exports**
-- Money/QUPS line math → **`@eristack/money` / `@eristack/qups`**, not float helpers in the app
+- Money/QUPS line math → **`@eristack/money` / `@eristack/business/qups`**, not float helpers in the app
 - List filter/sort on decimal columns → **`type: "decimal"` / `"money"`** in data-grid schema, not `Number()` in the app
 
 Contributor copy: business-libs `CONTRIBUTING.md` § Package design rules.
@@ -87,3 +87,4 @@ Agents may **commit locally** in small auditable slices (`CONTRIBUTING.md` § Co
 ## 8. Releases (batch, not per iteration)
 
 Changesets accumulate on the branch; **npm versions ship when maintainers merge the Version Packages PR** — not after every agent iteration. Stabilization work still adds or updates `.changeset/*.md` when user-facing package behavior changes, but expect **one release cut** for the whole batch.
+

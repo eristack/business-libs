@@ -15,10 +15,10 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 
 | Concern | Package |
 | --- | --- |
-| Lines / GP | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
+| Lines / GP | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
 | Grid keyboard | `@eristack/ui/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
 | Money / FX | `@eristack/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
-| Document numbers | `@eristack/doc-number` — `{YYYY}` + optional `scope` per branch |
+| Document numbers | `@eristack/business/doc-number` — `{YYYY}` + optional `scope` per branch |
 | Lists | `@eristack/runtime/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
 | Status rules | `@eristack/access/pbac` — `documents.transitions()` |
 | Access | `@eristack/access/rbac` + `@eristack/access/abac` (`assignmentPairMatch`) |
@@ -27,7 +27,7 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 | Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` + `expectedVersion` on PATCH |
 
-**Do not default:** `@eristack/stock-movement`, `@eristack/valuations`, `@eristack/financial-ledger` unless inventory/accounting is in scope.
+**Do not default:** `@eristack/business/stock-movement`, `@eristack/business/valuations`, `@eristack/business/financial-ledger` unless inventory/accounting is in scope.
 
 ---
 
@@ -281,4 +281,4 @@ Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tab
 - [backseat-then-backend](./backseat-then-backend.md) — Horizon A → B
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` / 409
 - [http-errors](./http-errors.md) — unified error envelope
-- `@eristack/qups#qups-line`, `@eristack/access#pbac-core`
+- `@eristack/business#qups-line`, `@eristack/access#pbac-core`

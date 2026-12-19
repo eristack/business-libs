@@ -6,7 +6,7 @@ sidebar_position: 14
 
 # Drizzle adapter
 
-`@eristack/money/drizzle` injects money columns into **app-owned** tables (same idea as `@eristack/qups/drizzle` `qupsLineColumns`).
+`@eristack/money/drizzle` injects money columns into **app-owned** tables (same idea as `@eristack/business/qups/drizzle` `qupsLineColumns`).
 
 ```bash
 pnpm add @eristack/money drizzle-orm
@@ -192,3 +192,4 @@ See [@eristack/qups stores](/docs/qups/stores). Mid-migration: `moneyNamingPrese
 | `moneyGridFields` | data-grid filter/sort keys |
 
 Wire JSON for APIs: [REST](./rest.md) · [Zod](./zod.md).
+

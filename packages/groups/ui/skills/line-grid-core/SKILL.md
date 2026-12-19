@@ -18,7 +18,7 @@ sources:
 
 # @eristack/line-grid
 
-React over `@eristack/qups`; math never lives here.
+React over `@eristack/business/qups`; math never lives here.
 
 ```tsx
 const { line, applyPatch } = useLineGridRecalc({ truth: "quantity+unitPrice", currency: "SGD", quantity: "1", unitPrice: "10.00", taxRatePercent: "9", taxMode: "exclusive" });
@@ -44,4 +44,5 @@ const { line, applyPatch } = useLineGridRecalc({ truth: "quantity+unitPrice", cu
 - Compute qty × price or tax in JSX/SQL.
 - Reference `line.lineTotal` — use `subtotal`, `net`, `total`.
 - Add arrow-key navigation here (`@eristack/ui/spreadsheet-operator`).
+
 

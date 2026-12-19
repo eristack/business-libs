@@ -78,15 +78,15 @@ export function normalizePartyInput(body: PartyInput) {
 | 5 | `currency-pair` | Validate FX pair keys (rates: app or future fx-table) |
 | 6 | `rounding-policy` | Company policy → `@eristack/money` `Rounding` |
 | 7 | `tax` | Resolve rate by code + date → money Tax ops |
-| 8 | `@eristack/qups` | Line extension; app passes resolved rate strings |
+| 8 | `@eristack/business/qups` | Line extension; app passes resolved rate strings |
 
 ```ts
 import { Money } from "@eristack/money";
 import { wallOf } from "@eristack/timestamp";
 import { assertPeriodOpen, requirePeriodForDate } from "@eristack/fiscal-calendar";
 import { createBusinessCalendar } from "@eristack/business-calendar";
-import { createRoundingPolicyRegistry } from "@eristack/rounding-policy";
-import { createTaxRegistry } from "@eristack/tax";
+import { createRoundingPolicyRegistry } from "@eristack/business/rounding-policy";
+import { createTaxRegistry } from "@eristack/business/tax";
 
 // Build once at the compose root (rows come from app-owned tables).
 const businessCal = createBusinessCalendar({ weekendDays: [0, 6], holidays: holidayRows });
@@ -108,7 +108,7 @@ const tax = taxUnrounded.with(
 
 `applyTaxToAmount(base: Money, ratePercent: string)` returns the **unrounded tax portion**; apply the rounding policy once at the ledger boundary. For flat app masters without effective dates, use the top-level `buildTaxCatalog` / `resolveTaxRateFromCatalog` instead of the registry.
 
-**Do not duplicate:** money rounding math, qups line tax application, or Avalara-style engines in `@eristack/tax` v0.
+**Do not duplicate:** money rounding math, qups line tax application, or Avalara-style engines in `@eristack/business/tax` v0.
 
 ---
 

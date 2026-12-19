@@ -31,8 +31,9 @@ Browser PSP.js → your API stores toPersistable() → charge via payment-manage
 | Need | Package |
 | --- | --- |
 | Charge intents + webhooks | [`@eristack/payments/payment-manager`](/docs/payments/payment-manager/getting-started) |
-| Line totals on invoices | [`@eristack/money`](/docs/money) + [`@eristack/qups`](/docs/qups) |
+| Line totals on invoices | [`@eristack/money`](/docs/money) + [`@eristack/business/qups`](/docs/qups) |
 | PAN rejection middleware | `createRejectRawPanMiddleware` on Express before payment routes |
 
 Next: [Getting started](./getting-started.md) · [Security & PCI scope](./security.md)
+
 

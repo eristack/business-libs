@@ -77,6 +77,7 @@ const body = persistablePaymentInstrumentSchema.parse(req.body);
 | --- | --- |
 | Saved card rows | **payment-instrument** (this package) |
 | Charge invoice, webhooks, intent history | [@eristack/payments/payment-manager](/docs/payments/payment-manager/getting-started) |
-| Money on invoice lines | `@eristack/money` + `@eristack/qups` |
+| Money on invoice lines | `@eristack/money` + `@eristack/business/qups` |
 
 See [Security & PCI scope](./security.md).
+

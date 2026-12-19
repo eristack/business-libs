@@ -45,6 +45,9 @@ importers:
       '@eristack/backseat':
         specifier: workspace:*
         version: link:packages/infrastructure/backseat
+      '@eristack/business':
+        specifier: workspace:*
+        version: link:packages/groups/business
       '@eristack/business-calendar':
         specifier: workspace:*
         version: link:packages/primitive/business-calendar
@@ -60,12 +63,6 @@ importers:
       '@eristack/dimension':
         specifier: workspace:*
         version: link:packages/primitive/dimension
-      '@eristack/doc-number':
-        specifier: workspace:*
-        version: link:packages/capability/doc-number
-      '@eristack/doc-transitions':
-        specifier: workspace:*
-        version: link:packages/capability/doc-transitions
       '@eristack/drizzle':
         specifier: workspace:*
         version: link:packages/groups/drizzle
@@ -78,9 +75,6 @@ importers:
       '@eristack/files':
         specifier: workspace:*
         version: link:packages/groups/files
-      '@eristack/financial-ledger':
-        specifier: workspace:*
-        version: link:packages/capability/financial-ledger
       '@eristack/fiscal-calendar':
         specifier: workspace:*
         version: link:packages/primitive/fiscal-calendar
@@ -90,9 +84,6 @@ importers:
       '@eristack/geo':
         specifier: workspace:*
         version: link:packages/primitive/geo
-      '@eristack/hash-chained-ledger':
-        specifier: workspace:*
-        version: link:packages/service/hash-chained-ledger
       '@eristack/id-wilayah':
         specifier: workspace:*
         version: link:packages/registries/id-wilayah
@@ -108,9 +99,6 @@ importers:
       '@eristack/money':
         specifier: workspace:*
         version: link:packages/primitive/money
-      '@eristack/opinion':
-        specifier: workspace:*
-        version: link:packages/service/opinion
       '@eristack/payment-instrument':
         specifier: workspace:*
         version: link:packages/primitive/payment-instrument
@@ -126,21 +114,9 @@ importers:
       '@eristack/phone':
         specifier: workspace:*
         version: link:packages/primitive/phone
-      '@eristack/qups':
-        specifier: workspace:*
-        version: link:packages/capability/qups
-      '@eristack/rounding-policy':
-        specifier: workspace:*
-        version: link:packages/capability/rounding-policy
       '@eristack/runtime':
         specifier: workspace:*
         version: link:packages/groups/runtime
-      '@eristack/stock-movement':
-        specifier: workspace:*
-        version: link:packages/capability/stock-movement
-      '@eristack/tax':
-        specifier: workspace:*
-        version: link:packages/capability/tax
       '@eristack/timestamp':
         specifier: workspace:*
         version: link:packages/primitive/timestamp
@@ -153,9 +129,6 @@ importers:
       '@eristack/uom':
         specifier: workspace:*
         version: link:packages/primitive/uom
-      '@eristack/valuations':
-        specifier: workspace:*
-        version: link:packages/capability/valuations
       '@tanstack/intent':
         specifier: ^0.3.6
         version: 0.3.6
@@ -291,308 +264,6 @@ importers:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
-  packages/capability/doc-number:
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@eristack/timestamp':
-        specifier: workspace:*
-        version: link:../../primitive/timestamp
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@nestjs/common':
-        specifier: ^11.0.12
-        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/core':
-        specifier: ^11.0.12
-        version: 11.1.29(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.29)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@tanstack/react-form':
-        specifier: 'catalog:'
-        version: 1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@tanstack/react-query':
-        specifier: 'catalog:'
-        version: 5.101.4(react@19.2.8)
-      '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
-      '@types/express':
-        specifier: ^5.0.1
-        version: 5.0.6
-      '@types/react':
-        specifier: ^19.0.12
-        version: 19.2.18
-      better-sqlite3:
-        specifier: ^11.10.0
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.41.0
-        version: 0.41.0(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express:
-        specifier: ^5.1.0
-        version: 5.2.1
-      react:
-        specifier: ^19.0.0
-        version: 19.2.8
-      reflect-metadata:
-        specifier: ^0.2.2
-        version: 0.2.2
-      rxjs:
-        specifier: ^7.8.2
-        version: 7.8.2
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/capability/doc-transitions:
-    devDependencies:
-      '@eristack/access':
-        specifier: workspace:*
-        version: link:../../groups/access
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/capability/financial-ledger:
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/hash-chained-ledger':
-        specifier: workspace:*
-        version: link:../../service/hash-chained-ledger
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      better-sqlite3:
-        specifier: ^11.10.0
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/capability/qups:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/capability/rounding-policy:
-    devDependencies:
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/capability/stock-movement:
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/hash-chained-ledger':
-        specifier: workspace:*
-        version: link:../../service/hash-chained-ledger
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      better-sqlite3:
-        specifier: ^11.10.0
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/capability/tax:
-    devDependencies:
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/capability/valuations:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/hash-chained-ledger':
-        specifier: workspace:*
-        version: link:../../service/hash-chained-ledger
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      better-sqlite3:
-        specifier: ^11.10.0
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
   packages/groups/access:
     dependencies:
       '@noble/hashes':
@@ -678,6 +349,97 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
 
+  packages/groups/business:
+    dependencies:
+      decimal.js:
+        specifier: ^10.6.0
+        version: 10.6.0
+    devDependencies:
+      '@eristack/access':
+        specifier: workspace:*
+        version: link:../access
+      '@eristack/backseat':
+        specifier: workspace:*
+        version: link:../../infrastructure/backseat
+      '@eristack/entity-id':
+        specifier: workspace:*
+        version: link:../../primitive/entity-id
+      '@eristack/money':
+        specifier: workspace:*
+        version: link:../../primitive/money
+      '@eristack/runtime':
+        specifier: workspace:*
+        version: link:../runtime
+      '@eristack/timestamp':
+        specifier: workspace:*
+        version: link:../../primitive/timestamp
+      '@internal/test-harness':
+        specifier: workspace:*
+        version: link:../../../tooling/test-harness
+      '@nestjs/common':
+        specifier: ^11.0.12
+        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: ^11.0.12
+        version: 11.1.29(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.29)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@tanstack/intent':
+        specifier: ^0.3.6
+        version: 0.3.6
+      '@tanstack/react-form':
+        specifier: 'catalog:'
+        version: 1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@tanstack/react-query':
+        specifier: 'catalog:'
+        version: 5.101.4(react@19.2.8)
+      '@types/better-sqlite3':
+        specifier: ^7.6.13
+        version: 7.6.13
+      '@types/express':
+        specifier: ^5.0.1
+        version: 5.0.6
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      '@types/react':
+        specifier: ^19.0.12
+        version: 19.2.18
+      '@types/supertest':
+        specifier: ^6.0.3
+        version: 6.0.3
+      better-sqlite3:
+        specifier: ^11.10.0
+        version: 11.10.0
+      drizzle-orm:
+        specifier: ^0.44.0
+        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
+      express:
+        specifier: ^5.1.0
+        version: 5.2.1
+      react:
+        specifier: ^19.0.0
+        version: 19.2.8
+      reflect-metadata:
+        specifier: ^0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      supertest:
+        specifier: ^7.1.0
+        version: 7.2.2
+      tsup:
+        specifier: 'catalog:'
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+
   packages/groups/drizzle:
     devDependencies:
       '@eristack/access':
@@ -686,9 +448,9 @@ importers:
       '@eristack/backseat':
         specifier: workspace:*
         version: link:../../infrastructure/backseat
-      '@eristack/doc-number':
+      '@eristack/business':
         specifier: workspace:*
-        version: link:../../capability/doc-number
+        version: link:../business
       '@eristack/entity-id':
         specifier: workspace:*
         version: link:../../primitive/entity-id
@@ -993,15 +755,15 @@ importers:
       '@eristack/access':
         specifier: workspace:*
         version: link:../access
+      '@eristack/business':
+        specifier: workspace:*
+        version: link:../business
       '@eristack/money':
         specifier: workspace:*
         version: link:../../primitive/money
       '@eristack/percent':
         specifier: workspace:*
         version: link:../../primitive/percent
-      '@eristack/qups':
-        specifier: workspace:*
-        version: link:../../capability/qups
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../runtime
@@ -1044,9 +806,6 @@ importers:
       '@eristack/access':
         specifier: workspace:*
         version: link:../../groups/access
-      '@eristack/qups':
-        specifier: ^0.3.0
-        version: 0.3.7(@eristack/backseat@0.1.12)(@eristack/entity-id@packages+primitive+entity-id)(@eristack/money@0.3.7(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-form@1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../../groups/runtime
@@ -1629,82 +1388,6 @@ importers:
         specifier: ^4.0.0
         version: 4.4.3
 
-  packages/service/hash-chained-ledger:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      better-sqlite3:
-        specifier: ^11.10.0
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/service/opinion:
-    devDependencies:
-      '@eristack/access':
-        specifier: workspace:*
-        version: link:../../groups/access
-      '@eristack/runtime':
-        specifier: workspace:*
-        version: link:../../groups/runtime
-      '@nestjs/common':
-        specifier: ^11.0.0
-        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/express':
-        specifier: ^5.0.0
-        version: 5.0.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      express:
-        specifier: ^5.1.0
-        version: 5.2.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
   tooling/test-harness:
     devDependencies:
       '@types/better-sqlite3':
@@ -1976,78 +1659,6 @@ packages:
 
   '@emnapi/wasi-threads@1.2.1':
     resolution: {integrity: sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==}
-
-  '@eristack/backseat@0.1.12':
-    resolution: {integrity: sha512-Shb20ot5tisq1DVEUWqtFsfI4drQr0LIojWXW7QJHzSuyB8AUBwpdvvXQ7rer+kHrZ1ubvbTjmjKsM1ApWK3KA==}
-    peerDependencies:
-      '@eristack/entity-id': ^0.1.0
-      '@eristack/epoch': ^0.1.0
-      '@eristack/jwt-auth': ^0.4.0
-      '@eristack/pbac': ^0.2.0
-      '@eristack/qups': ^0.3.0
-      '@nestjs/common': ^10.0.0 || ^11.0.0
-      '@tanstack/react-query': ^5.0.0
-      drizzle-orm: ^0.44.0
-      express: ^4.0.0 || ^5.0.0
-      react: ^18.0.0 || ^19.0.0
-      zod: ^3.0.0 || ^4.0.0
-    peerDependenciesMeta:
-      '@eristack/epoch':
-        optional: true
-      '@eristack/jwt-auth':
-        optional: true
-      '@eristack/pbac':
-        optional: true
-      '@eristack/qups':
-        optional: true
-      '@nestjs/common':
-        optional: true
-      '@tanstack/react-query':
-        optional: true
-      drizzle-orm:
-        optional: true
-      express:
-        optional: true
-      react:
-        optional: true
-      zod:
-        optional: true
-
-  '@eristack/money@0.3.7':
-    resolution: {integrity: sha512-R/vNwt6iFfPRKl8pSrpwm1k0MhZIawqp3uLwdVh6CAbcfOTGgkRQezb8U+b3RDm6FHf5+3MN/5bnRMLA8Fmhqw==}
-    peerDependencies:
-      '@nestjs/common': ^10.0.0 || ^11.0.0
-      '@tanstack/react-form': ^1.23.8
-      drizzle-orm: ^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0
-      express: ^4.0.0 || ^5.0.0
-      react: ^18.0.0 || ^19.0.0
-      zod: ^4.0.0
-    peerDependenciesMeta:
-      '@nestjs/common':
-        optional: true
-      '@tanstack/react-form':
-        optional: true
-      drizzle-orm:
-        optional: true
-      express:
-        optional: true
-      react:
-        optional: true
-      zod:
-        optional: true
-
-  '@eristack/qups@0.3.7':
-    resolution: {integrity: sha512-07Pupy5ofwqIUCvStrA2XMyNX/xis5q0oBjr/sMBdScIc4BJ5Wpsoo+GrwgX3sSvfWEloNyWtphCOMC0T024lg==}
-    peerDependencies:
-      '@eristack/backseat': ^0.1.0
-      '@eristack/entity-id': ^0.1.0
-      '@eristack/money': ^0.3.0
-      drizzle-orm: ^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0
-    peerDependenciesMeta:
-      '@eristack/backseat':
-        optional: true
-      drizzle-orm:
-        optional: true
 
   '@esbuild/aix-ppc64@0.27.7':
     resolution: {integrity: sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==}
@@ -7133,39 +6744,6 @@ snapshots:
     dependencies:
       tslib: 2.8.1
     optional: true
-
-  '@eristack/backseat@0.1.12(@eristack/entity-id@packages+primitive+entity-id)(@eristack/qups@0.3.7)(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-query@5.101.4(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3)':
-    dependencies:
-      '@eristack/entity-id': link:packages/primitive/entity-id
-    optionalDependencies:
-      '@eristack/qups': 0.3.7(@eristack/backseat@0.1.12)(@eristack/entity-id@packages+primitive+entity-id)(@eristack/money@0.3.7(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-form@1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))
-      '@nestjs/common': 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/react-query': 5.101.4(react@19.2.8)
-      drizzle-orm: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express: 5.2.1
-      react: 19.2.8
-      zod: 4.4.3
-    optional: true
-
-  '@eristack/money@0.3.7(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-form@1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3)':
-    dependencies:
-      decimal.js: 10.6.0
-    optionalDependencies:
-      '@nestjs/common': 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/react-form': 1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      drizzle-orm: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express: 5.2.1
-      react: 19.2.8
-      zod: 4.4.3
-
-  '@eristack/qups@0.3.7(@eristack/backseat@0.1.12)(@eristack/entity-id@packages+primitive+entity-id)(@eristack/money@0.3.7(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-form@1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))':
-    dependencies:
-      '@eristack/entity-id': link:packages/primitive/entity-id
-      '@eristack/money': 0.3.7(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-form@1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3)
-      decimal.js: 10.6.0
-    optionalDependencies:
-      '@eristack/backseat': 0.1.12(@eristack/entity-id@packages+primitive+entity-id)(@eristack/qups@0.3.7)(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@tanstack/react-query@5.101.4(react@19.2.8))(drizzle-orm@0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1))(express@5.2.1)(react@19.2.8)(zod@4.4.3)
-      drizzle-orm: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
 
   '@esbuild/aix-ppc64@0.27.7':
     optional: true

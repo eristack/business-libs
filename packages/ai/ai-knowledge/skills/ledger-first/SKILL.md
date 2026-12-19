@@ -14,8 +14,9 @@ sources:
 
 Read `knowledge/ledger-first.md` only.
 
-- Start from GL + journals — not `@eristack/qups` or `#document-lines-erp`.
+- Start from GL + journals — not `@eristack/business/qups` or `#document-lines-erp`.
 - Masters (accounts, categories) = CRUD + epoch — not opinion PATCH actions or pbac on every PATCH.
 - Bootstrap fiscal periods: `createCalendarYearCalendar`.
 - Express 5: `mountExpressRest` from `@eristack/runtime/rest/express`.
+
 

@@ -59,4 +59,5 @@ const body = entityIdSchema.parse(req.body.parentId);
 
 1. Default PK with `entityIdColumn` + `.primaryKey()`.
 2. `parseEntityId` on every foreign key string from HTTP/JSON.
-3. Do not use serial integers for public document ids — use `@eristack/doc-number` for display numbers.
+3. Do not use serial integers for public document ids — use `@eristack/business/doc-number` for display numbers.
+

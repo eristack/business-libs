@@ -5,7 +5,7 @@ description: A single-line QUPS editor table and a recalculation hook that call 
 
 # @eristack/line-grid
 
-Invoice, quotation, and job lines are one **`CalculatedLine`** each: `quantity`, `unitPrice`, `subtotal` (two of them are truth, the third derived), plus discounts/surcharges, `net`, `taxAmount`, `total`. `@eristack/qups` owns that math as pure string functions. `@eristack/ui/line-grid` is the thin React layer over it:
+Invoice, quotation, and job lines are one **`CalculatedLine`** each: `quantity`, `unitPrice`, `subtotal` (two of them are truth, the third derived), plus discounts/surcharges, `net`, `taxAmount`, `total`. `@eristack/business/qups` owns that math as pure string functions. `@eristack/ui/line-grid` is the thin React layer over it:
 
 - `useLineGridRecalc(initial)` — keeps one `CalculatedLine` in state and exposes `applyPatch(patch)` → `patchLine` and `recalculate(input)` → `calculateLine`.
 - `LineGrid` — a `<table>` with a header row and **one** body row, rendering each column through your `renderCell(columnId, line)`.
@@ -59,11 +59,11 @@ const { line, applyPatch } = useLineGridRecalc({ truth: "quantity+unitPrice", cu
 | `LineGrid` | `({ line, columns: { id, header }[], renderCell(columnId, line) }) => <table class="erista-line-grid">` | One `<tr>` in `<tbody>`; you decide what each cell shows. |
 | `LineGridColumn`, `LineGridProps` | types | |
 
-`CalculateLineInput` / `PatchLineInput` / `CalculatedLine` come from `@eristack/qups`. Key fields on `CalculatedLine`: `truth`, `currency`, `quantity`, `unitPrice`, `subtotal`, `discountTotal`, `surchargeTotal`, `net`, `taxRatePercent`, `taxMode`, `taxAmount`, `total`, `modifiers`, `columns` (Drizzle-ready values for `withQupsColumns`). There is no `lineTotal` — use `total` (after tax) or `net` (before tax).
+`CalculateLineInput` / `PatchLineInput` / `CalculatedLine` come from `@eristack/business/qups`. Key fields on `CalculatedLine`: `truth`, `currency`, `quantity`, `unitPrice`, `subtotal`, `discountTotal`, `surchargeTotal`, `net`, `taxRatePercent`, `taxMode`, `taxAmount`, `total`, `modifiers`, `columns` (Drizzle-ready values for `withQupsColumns`). There is no `lineTotal` — use `total` (after tax) or `net` (before tax).
 
 ## Works with
 
-- `@eristack/qups` — truth modes `quantity+unitPrice` | `quantity+subtotal` | `unitPrice+subtotal`; `withQupsColumns` on the server insert.
+- `@eristack/business/qups` — truth modes `quantity+unitPrice` | `quantity+subtotal` | `unitPrice+subtotal`; `withQupsColumns` on the server insert.
 - `@eristack/ui/form-ui` — `MoneyInput` for `unitPrice`/`subtotal`, `PercentInput` for `taxRatePercent` and percent modifiers.
 - `@eristack/ui/doc-shell` — lines live in the body slot.
 - `@eristack/ui/spreadsheet-operator` — arrow keys / active cell across many lines.
@@ -77,4 +77,5 @@ const { line, applyPatch } = useLineGridRecalc({ truth: "quantity+unitPrice", cu
 ## Next
 
 - [Getting started](./getting-started.md) — multi-line document state, truth-mode switching, modifiers and tax cells, TanStack Form integration, server insert parity, and CSS.
+
 

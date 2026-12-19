@@ -58,7 +58,7 @@ import { FormField, MoneyInput, PercentInput, TimestampWallInput } from "@erista
 
 - `@tanstack/react-form` — `field.state.value` ↔ `amount`/`value`; `field.handleChange` ↔ `onAmountChange`/`onValueChange`.
 - `@eristack/money/zod`, `@eristack/percent`, `@eristack/timestamp/zod` — validate the same strings server-side.
-- `@eristack/qups` — `patchLine({ unitPrice })` with the string from `MoneyInput`.
+- `@eristack/business/qups` — `patchLine({ unitPrice })` with the string from `MoneyInput`.
 - `@eristack/ui/line-grid` — cells; `@eristack/ui/filter-builder` — value editors.
 - `@eristack/ui/design-system` — density tokens for field spacing.
 
@@ -70,4 +70,5 @@ import { FormField, MoneyInput, PercentInput, TimestampWallInput } from "@erista
 ## Next
 
 - [Getting started](./getting-started.md) — TanStack Form wiring, validators, currency switching, blur-normalisation edge cases, shadcn styling, and testing.
+
 

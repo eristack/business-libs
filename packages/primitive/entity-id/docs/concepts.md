@@ -22,6 +22,7 @@ description: normalizeEntityId / parseEntityId enforce both.
 
 ## Boundaries
 
-- **Not** display document numbers — `@eristack/doc-number`
+- **Not** display document numbers — `@eristack/business/doc-number`
 - **Not** ULID/CUID — UUID v7 only in v0
 - **Not** multi-tenant encoding — app adds `tenantId` columns
+

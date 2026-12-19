@@ -22,7 +22,7 @@ Load **once**: `knowledge/package-relationships.md`.
 | Backseat mock → Drizzle API | `@eristack/ai-knowledge#backseat-then-backend` |
 | Which packages to install | This skill, then `loadPlan()` |
 | Generic REST shell | `@eristack/runtime#rest-core` — not opinion |
-| ERP PATCH actions | `@eristack/opinion#opinion-core` |
+| ERP PATCH actions | `@eristack/business#opinion-core` |
 
 ## Rules
 

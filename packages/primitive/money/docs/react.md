@@ -67,7 +67,7 @@ Returns `{ onChange, onSubmit }` validators compatible with TanStack Form field 
 
 ## QUPS alignment
 
-`@eristack/qups` `calculateLine` uses flat strings (`currency`, `unitPrice`, `subtotal`) — same convention. You can bind QUPS calculated fields directly without putting `Money` in form state.
+`@eristack/business/qups` `calculateLine` uses flat strings (`currency`, `unitPrice`, `subtotal`) — same convention. You can bind QUPS calculated fields directly without putting `Money` in form state.
 
 When the row has **one shared `currency`** and amount-only fields (typical QUPS / ERP lines), use amount-only helpers instead of nested `MoneyJSON`:
 
@@ -116,4 +116,5 @@ Display formatting: `formatMoney` from core `@eristack/money`.
 - [Client](./client.md)
 - [Serialization](./serialization.md)
 - [@eristack/qups form & backend](/docs/qups/form-and-be)
+
 

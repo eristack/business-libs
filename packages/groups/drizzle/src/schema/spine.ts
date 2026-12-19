@@ -3,7 +3,7 @@ import type { BackseatDocumentTables } from "@eristack/runtime/store/drizzle";
 import {
   createDocNumberFormatTable,
   createDocNumberSequenceTable,
-} from "@eristack/doc-number/drizzle";
+} from "@eristack/business/doc-number/drizzle";
 import { createEpochTables, type EpochTables } from "@eristack/runtime/epoch/drizzle";
 import {
   createCredentialsTable,
@@ -77,5 +77,6 @@ export function createEristackSpineTables(
     ...(backseat ? { backseatDocuments: backseat.documents } : {}),
   } as EristackSpineTables;
 }
+
 
 

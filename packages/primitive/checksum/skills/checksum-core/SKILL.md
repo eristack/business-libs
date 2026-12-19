@@ -35,7 +35,8 @@ normalizeChecksumHex(clientHex);                 // throws ChecksumParseError (c
 ## Do not
 
 - Use for passwords (`@eristack/access/jwt-auth` credentials) or API keys (`@eristack/access/api-key` peppers already).
-- Hand-roll chain hashing — `@eristack/hash-chained-ledger` owns that.
+- Hand-roll chain hashing — `@eristack/business/hash-chained-ledger` owns that.
 - Import in browser bundles (`node:crypto`).
+
 
 

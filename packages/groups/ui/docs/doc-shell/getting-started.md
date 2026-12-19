@@ -103,8 +103,8 @@ v0 ships **no stylesheet**. A starting point using design-system tokens (HSL tri
 
 ## Production path
 
-1. Doc number from `@eristack/doc-number` `peekNext` for the title on create; `next` on save.
-2. Status/actions gated with `@eristack/ui/policy-ui` + pbac; transitions via `@eristack/opinion` `PATCH /:id/:action`.
+1. Doc number from `@eristack/business/doc-number` `peekNext` for the title on create; `next` on save.
+2. Status/actions gated with `@eristack/ui/policy-ui` + pbac; transitions via `@eristack/business/opinion` `PATCH /:id/:action`.
 3. Lines in the body via `@eristack/ui/line-grid`.
 4. Optimistic lock: send `expectedVersion`, render a 409 `CONFLICT_VERSION` banner above the body (`@eristack/ai-knowledge#optimistic-document-version`).
 
@@ -124,5 +124,6 @@ expect(screen.getByText("INV-1").closest("[data-component='doc-header']")).toBeT
 ## Exports
 
 `DocShell`, `DocHeader`, `DocActionBar`, `DocDetailHeading` + matching `*Props` types.
+
 
 

@@ -1,0 +1,512 @@
+{
+  "name": "@eristack/business",
+  "version": "0.1.0",
+  "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/business"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/business",
+  "type": "module",
+  "exports": {
+    "./doc-number": {
+      "import": {
+        "types": "./dist/doc-number/index.d.ts",
+        "default": "./dist/doc-number/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/index.d.ts",
+        "default": "./dist/doc-number/index.cjs"
+      }
+    },
+    "./doc-number/drizzle": {
+      "import": {
+        "types": "./dist/doc-number/drizzle/index.d.ts",
+        "default": "./dist/doc-number/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/drizzle/index.d.ts",
+        "default": "./dist/doc-number/drizzle/index.cjs"
+      }
+    },
+    "./doc-number/rest": {
+      "import": {
+        "types": "./dist/doc-number/rest/index.d.ts",
+        "default": "./dist/doc-number/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/rest/index.d.ts",
+        "default": "./dist/doc-number/rest/index.cjs"
+      }
+    },
+    "./doc-number/express": {
+      "import": {
+        "types": "./dist/doc-number/express/index.d.ts",
+        "default": "./dist/doc-number/express/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/express/index.d.ts",
+        "default": "./dist/doc-number/express/index.cjs"
+      }
+    },
+    "./doc-number/nest": {
+      "import": {
+        "types": "./dist/doc-number/nest/index.d.ts",
+        "default": "./dist/doc-number/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/nest/index.d.ts",
+        "default": "./dist/doc-number/nest/index.cjs"
+      }
+    },
+    "./doc-number/client": {
+      "import": {
+        "types": "./dist/doc-number/client/index.d.ts",
+        "default": "./dist/doc-number/client/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/client/index.d.ts",
+        "default": "./dist/doc-number/client/index.cjs"
+      }
+    },
+    "./doc-number/react": {
+      "import": {
+        "types": "./dist/doc-number/react/index.d.ts",
+        "default": "./dist/doc-number/react/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/react/index.d.ts",
+        "default": "./dist/doc-number/react/index.cjs"
+      }
+    },
+    "./doc-number/testing": {
+      "import": {
+        "types": "./dist/doc-number/testing/index.d.ts",
+        "default": "./dist/doc-number/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/testing/index.d.ts",
+        "default": "./dist/doc-number/testing/index.cjs"
+      }
+    },
+    "./doc-number/zod": {
+      "import": {
+        "types": "./dist/doc-number/zod/index.d.ts",
+        "default": "./dist/doc-number/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/zod/index.d.ts",
+        "default": "./dist/doc-number/zod/index.cjs"
+      }
+    },
+    "./doc-number/backseat": {
+      "import": {
+        "types": "./dist/doc-number/backseat/index.d.ts",
+        "default": "./dist/doc-number/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/backseat/index.d.ts",
+        "default": "./dist/doc-number/backseat/index.cjs"
+      }
+    },
+    "./doc-number/backseat/store": {
+      "import": {
+        "types": "./dist/doc-number/backseat/store/index.d.ts",
+        "default": "./dist/doc-number/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/backseat/store/index.d.ts",
+        "default": "./dist/doc-number/backseat/store/index.cjs"
+      }
+    },
+    "./doc-transitions": {
+      "import": {
+        "types": "./dist/doc-transitions/index.d.ts",
+        "default": "./dist/doc-transitions/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-transitions/index.d.ts",
+        "default": "./dist/doc-transitions/index.cjs"
+      }
+    },
+    "./financial-ledger": {
+      "import": {
+        "types": "./dist/financial-ledger/index.d.ts",
+        "default": "./dist/financial-ledger/index.js"
+      },
+      "require": {
+        "types": "./dist/financial-ledger/index.d.ts",
+        "default": "./dist/financial-ledger/index.cjs"
+      }
+    },
+    "./financial-ledger/drizzle": {
+      "import": {
+        "types": "./dist/financial-ledger/drizzle/index.d.ts",
+        "default": "./dist/financial-ledger/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/financial-ledger/drizzle/index.d.ts",
+        "default": "./dist/financial-ledger/drizzle/index.cjs"
+      }
+    },
+    "./financial-ledger/testing": {
+      "import": {
+        "types": "./dist/financial-ledger/testing/index.d.ts",
+        "default": "./dist/financial-ledger/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/financial-ledger/testing/index.d.ts",
+        "default": "./dist/financial-ledger/testing/index.cjs"
+      }
+    },
+    "./qups": {
+      "import": {
+        "types": "./dist/qups/index.d.ts",
+        "default": "./dist/qups/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/index.d.ts",
+        "default": "./dist/qups/index.cjs"
+      }
+    },
+    "./qups/drizzle": {
+      "import": {
+        "types": "./dist/qups/drizzle/index.d.ts",
+        "default": "./dist/qups/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/drizzle/index.d.ts",
+        "default": "./dist/qups/drizzle/index.cjs"
+      }
+    },
+    "./qups/testing": {
+      "import": {
+        "types": "./dist/qups/testing/index.d.ts",
+        "default": "./dist/qups/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/testing/index.d.ts",
+        "default": "./dist/qups/testing/index.cjs"
+      }
+    },
+    "./qups/backseat": {
+      "import": {
+        "types": "./dist/qups/backseat/index.d.ts",
+        "default": "./dist/qups/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/backseat/index.d.ts",
+        "default": "./dist/qups/backseat/index.cjs"
+      }
+    },
+    "./qups/backseat/store": {
+      "import": {
+        "types": "./dist/qups/backseat/store/index.d.ts",
+        "default": "./dist/qups/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/backseat/store/index.d.ts",
+        "default": "./dist/qups/backseat/store/index.cjs"
+      }
+    },
+    "./rounding-policy": {
+      "import": {
+        "types": "./dist/rounding-policy/index.d.ts",
+        "default": "./dist/rounding-policy/index.js"
+      },
+      "require": {
+        "types": "./dist/rounding-policy/index.d.ts",
+        "default": "./dist/rounding-policy/index.cjs"
+      }
+    },
+    "./stock-movement": {
+      "import": {
+        "types": "./dist/stock-movement/index.d.ts",
+        "default": "./dist/stock-movement/index.js"
+      },
+      "require": {
+        "types": "./dist/stock-movement/index.d.ts",
+        "default": "./dist/stock-movement/index.cjs"
+      }
+    },
+    "./stock-movement/drizzle": {
+      "import": {
+        "types": "./dist/stock-movement/drizzle/index.d.ts",
+        "default": "./dist/stock-movement/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/stock-movement/drizzle/index.d.ts",
+        "default": "./dist/stock-movement/drizzle/index.cjs"
+      }
+    },
+    "./stock-movement/testing": {
+      "import": {
+        "types": "./dist/stock-movement/testing/index.d.ts",
+        "default": "./dist/stock-movement/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/stock-movement/testing/index.d.ts",
+        "default": "./dist/stock-movement/testing/index.cjs"
+      }
+    },
+    "./tax": {
+      "import": {
+        "types": "./dist/tax/index.d.ts",
+        "default": "./dist/tax/index.js"
+      },
+      "require": {
+        "types": "./dist/tax/index.d.ts",
+        "default": "./dist/tax/index.cjs"
+      }
+    },
+    "./valuations": {
+      "import": {
+        "types": "./dist/valuations/index.d.ts",
+        "default": "./dist/valuations/index.js"
+      },
+      "require": {
+        "types": "./dist/valuations/index.d.ts",
+        "default": "./dist/valuations/index.cjs"
+      }
+    },
+    "./valuations/drizzle": {
+      "import": {
+        "types": "./dist/valuations/drizzle/index.d.ts",
+        "default": "./dist/valuations/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/valuations/drizzle/index.d.ts",
+        "default": "./dist/valuations/drizzle/index.cjs"
+      }
+    },
+    "./valuations/testing": {
+      "import": {
+        "types": "./dist/valuations/testing/index.d.ts",
+        "default": "./dist/valuations/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/valuations/testing/index.d.ts",
+        "default": "./dist/valuations/testing/index.cjs"
+      }
+    },
+    "./hash-chained-ledger": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/index.d.ts",
+        "default": "./dist/hash-chained-ledger/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/index.d.ts",
+        "default": "./dist/hash-chained-ledger/index.cjs"
+      }
+    },
+    "./hash-chained-ledger/drizzle": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/drizzle/index.d.ts",
+        "default": "./dist/hash-chained-ledger/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/drizzle/index.d.ts",
+        "default": "./dist/hash-chained-ledger/drizzle/index.cjs"
+      }
+    },
+    "./hash-chained-ledger/testing": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/testing/index.d.ts",
+        "default": "./dist/hash-chained-ledger/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/testing/index.d.ts",
+        "default": "./dist/hash-chained-ledger/testing/index.cjs"
+      }
+    },
+    "./hash-chained-ledger/backseat": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/backseat/index.d.ts",
+        "default": "./dist/hash-chained-ledger/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/backseat/index.d.ts",
+        "default": "./dist/hash-chained-ledger/backseat/index.cjs"
+      }
+    },
+    "./hash-chained-ledger/backseat/store": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/backseat/store/index.d.ts",
+        "default": "./dist/hash-chained-ledger/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/backseat/store/index.d.ts",
+        "default": "./dist/hash-chained-ledger/backseat/store/index.cjs"
+      }
+    },
+    "./opinion": {
+      "import": {
+        "types": "./dist/opinion/index.d.ts",
+        "default": "./dist/opinion/index.js"
+      },
+      "require": {
+        "types": "./dist/opinion/index.d.ts",
+        "default": "./dist/opinion/index.cjs"
+      }
+    },
+    "./opinion/express": {
+      "import": {
+        "types": "./dist/opinion/express/index.d.ts",
+        "default": "./dist/opinion/express/index.js"
+      },
+      "require": {
+        "types": "./dist/opinion/express/index.d.ts",
+        "default": "./dist/opinion/express/index.cjs"
+      }
+    },
+    "./opinion/openapi": {
+      "import": {
+        "types": "./dist/opinion/openapi/index.d.ts",
+        "default": "./dist/opinion/openapi/index.js"
+      },
+      "require": {
+        "types": "./dist/opinion/openapi/index.d.ts",
+        "default": "./dist/opinion/openapi/index.cjs"
+      }
+    },
+    "./opinion/nest": {
+      "import": {
+        "types": "./dist/opinion/nest/index.d.ts",
+        "default": "./dist/opinion/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/opinion/nest/index.d.ts",
+        "default": "./dist/opinion/nest/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "erp",
+    "qups",
+    "ledger",
+    "doc-number",
+    "eristack"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
+  "peerDependencies": {
+    "@eristack/access": "^0.1.0",
+    "@eristack/backseat": "^0.1.0",
+    "@internal/test-harness": "^0.0.0",
+    "@eristack/entity-id": "^0.1.0",
+    "@eristack/money": "^0.3.0",
+    "better-sqlite3": "^9.0.0 || ^10.0.0 || ^11.0.0",
+    "@eristack/runtime": "^0.1.0",
+    "@eristack/timestamp": "^0.1.0",
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@eristack/access": {
+      "optional": true
+    },
+    "@eristack/backseat": {
+      "optional": true
+    },
+    "@eristack/entity-id": {
+      "optional": true
+    },
+    "@eristack/money": {
+      "optional": true
+    },
+    "@internal/test-harness": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    },
+    "@eristack/runtime": {
+      "optional": true
+    },
+    "@eristack/timestamp": {
+      "optional": true
+    },
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "@tanstack/react-form": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eristack/access": "workspace:*",
+    "@eristack/backseat": "workspace:*",
+    "@eristack/entity-id": "workspace:*",
+    "@eristack/money": "workspace:*",
+    "@eristack/runtime": "workspace:*",
+    "@eristack/timestamp": "workspace:*",
+    "@internal/test-harness": "workspace:*",
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@tanstack/intent": "^0.3.6",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.0.12",
+    "@types/supertest": "^6.0.3",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.44.0",
+    "express": "^5.1.0",
+    "react": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.1.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "zod": "^4.4.3"
+  },
+  "license": "MIT"
+}

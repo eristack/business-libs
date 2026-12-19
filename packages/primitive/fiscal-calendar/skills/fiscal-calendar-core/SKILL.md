@@ -43,7 +43,7 @@ Map `PeriodMissingError` / `PERIOD_MISSING_CODE` in Express via `@eristack/runti
 1. Store calendar definition in Drizzle — app seeds periods (monthly, 4-4-5, etc.) or use `createCalendarYearCalendar` for cashbook bootstrap.
 2. `createFiscalCalendar` on load — catches overlapping periods per fiscal year.
 3. Posting guard: `wallOf(localDate + "T00:00:00", calendar.timezone)` → `findPeriodForDate` → `assertPeriodOpen` before GL post.
-4. Period close HTTP: `@eristack/doc-transitions` `lockGraph` + handler sets `status: "closed"` — map `locked`/`unlocked` to `closed`/`open`.
+4. Period close HTTP: `@eristack/business/doc-transitions` `lockGraph` + handler sets `status: "closed"` — map `locked`/`unlocked` to `closed`/`open`.
 5. Validate API JSON with `@eristack/fiscal-calendar/zod` — then `createFiscalCalendar`.
 
 ## Exports
@@ -55,5 +55,6 @@ Map `PeriodMissingError` / `PERIOD_MISSING_CODE` in Express via `@eristack/runti
 - Use raw `Date` timezone math — `@eristack/timestamp` wall mode only
 - Confuse `lockGraph` statuses with `PeriodStatus` strings
 - Expect auto-generated 12-month calendars — app owns period rows
-- Replace `@eristack/financial-ledger` — this package gates dates only
+- Replace `@eristack/business/financial-ledger` — this package gates dates only
+
 

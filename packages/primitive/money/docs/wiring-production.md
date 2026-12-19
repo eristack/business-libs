@@ -192,7 +192,7 @@ Grid compares decimal strings — do not `Number()` money columns. Typed compare
 
 ## 7. QUPS integration
 
-Line math defers to `@eristack/qups` for 2-of-3 pricing; money supplies `Money` operators inside qups. Persist qups columns via `@eristack/qups/drizzle` — amounts still string-first.
+Line math defers to `@eristack/business/qups` for 2-of-3 pricing; money supplies `Money` operators inside qups. Persist qups columns via `@eristack/business/qups/drizzle` — amounts still string-first.
 
 ---
 
@@ -225,3 +225,4 @@ No `@eristack/money/testing` subpath yet — use drizzle sqlite in package tests
 - [Drizzle](./drizzle.md) — field modes
 - [REST](./rest.md) / [Zod](./zod.md) — wire validation
 - [Advanced arithmetic](./advanced-arithmetic.md) — tax, allocate, FX
+

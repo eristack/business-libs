@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { calculateLine, patchLine } from "@eristack/qups";
+import { calculateLine, patchLine } from "@eristack/business/qups";
 import { LineGrid } from "../../src/line-grid/line-grid.js";
 
 describe("line-grid", () => {
@@ -33,3 +33,4 @@ describe("line-grid", () => {
     expect(html).toContain("Qty");
   });
 });
+

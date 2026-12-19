@@ -1,0 +1,29 @@
+package: "@eristack/business"
+title: business
+maintainers:
+  - support@eristack.dev
+scope: >
+  ERP business layer: QUPS line pricing, tax schedules, rounding policies, document
+  numbers, doc transition presets, hash-chained ledgers, financial/stock/valuation
+  engines, and the opinionated ERP HTTP route table (opinion).
+outOfScope: >
+  Auth/RBAC (access), generic REST runtime (runtime), UI chrome (ui), app-owned
+  domain tables and migrations.
+skills:
+  - qups-core
+  - qups-adapters
+  - qups-line
+  - tax-core
+  - rounding-policy-core
+  - doc-number-core
+  - doc-number-adapters
+  - doc-transitions-core
+  - hash-chained-ledger-core
+  - hash-chained-ledger-adapters
+  - financial-ledger-core
+  - financial-ledger-adapters
+  - stock-movement-core
+  - stock-movement-adapters
+  - valuations-core
+  - valuations-adapters
+  - opinion-core

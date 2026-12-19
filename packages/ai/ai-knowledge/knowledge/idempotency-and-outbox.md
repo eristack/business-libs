@@ -44,13 +44,13 @@ Memory store: **tests only**.
 
 ## Ledger append dedup
 
-Implemented in `@eristack/hash-chained-ledger` — optional `idempotencyKey` on `append`.
+Implemented in `@eristack/business/hash-chained-ledger` — optional `idempotencyKey` on `append`.
 
 | Package | Pass keys |
 | --- | --- |
-| `@eristack/stock-movement` | `idempotencyKey` on `append` |
-| `@eristack/financial-ledger` | `idempotencyKey` on `post` |
-| `@eristack/valuations` | `operationId` → `${op}:qty` / `${op}:value` |
+| `@eristack/business/stock-movement` | `idempotencyKey` on `append` |
+| `@eristack/business/financial-ledger` | `idempotencyKey` on `post` |
+| `@eristack/business/valuations` | `operationId` → `${op}:qty` / `${op}:value` |
 
 Drizzle: `UNIQUE(chain_id, idempotency_key)`.
 
@@ -76,6 +76,7 @@ await comms.send({ ..., idempotencyKey: `outbox:${message.id}` });
 - `idempotency-http-replay` — HTTP store + adapters
 - `ledger-idempotent-append` — HCL + stock/financial/valuations
 - `reliable-side-effects-outbox` — outbox + comms/payment
+
 
 
 

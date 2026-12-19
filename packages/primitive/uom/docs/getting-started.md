@@ -47,10 +47,11 @@ const body = uomQuantitySchema.parse(req.body.qty);
 
 1. Store `amount` + `unit` as text columns in Drizzle (or numeric decimal + text unit).
 2. Convert at boundaries (PO receive, pick list) with `convertUom`.
-3. Keep QUPS line math in `@eristack/qups` — uom only normalizes qty UOM.
+3. Keep QUPS line math in `@eristack/business/qups` — uom only normalizes qty UOM.
 
 ## Next
 
 - [Catalog & dimensions](./catalog-and-dimensions.md) — built-in units
 - [Conversion](./conversion.md) — errors and rounding
 - [Recipes](./recipes.md) — receive flow, stock on hand
+

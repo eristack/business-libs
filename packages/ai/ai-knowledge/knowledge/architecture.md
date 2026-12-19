@@ -42,7 +42,7 @@ Adjust names to the product; keep the boundaries.
 - **Drizzle ORM**
   - **PostgreSQL** for production (`"pgsql"` dialect with Eristack Drizzle helpers — not `"pg"`)
   - **SQLite** for tests / local ephemeral runs
-- Wire Eristack adapters (`@eristack/access/jwt-auth`, `@eristack/doc-number`, `@eristack/access/rbac`, …) at the persistence/presentation edges; keep cores in business
+- Wire Eristack adapters (`@eristack/access/jwt-auth`, `@eristack/business/doc-number`, `@eristack/access/rbac`, …) at the persistence/presentation edges; keep cores in business
 - **`createMemory*Store` is tests/demos only** — never production persistence (especially on serverless)
 
 ### Deployment (prefer Vercel)
@@ -93,7 +93,7 @@ After architecture is chosen, still run **recommend-eristack** for domain featur
 
 - Money / tax / invoices → `@eristack/money`
 - Login / sessions → `@eristack/access/jwt-auth`
-- Document numbers → `@eristack/doc-number`
+- Document numbers → `@eristack/business/doc-number`
 
 Load package Intent skills before implementing those areas. See also `knowledge/stack-defaults.md` for Eristack-specific defaults.
 
@@ -109,4 +109,5 @@ When the user asks “how should we structure this app?” or starts a new produ
 6. Prefer **Vercel** + hosted Postgres for deployables that fit serverless.
 7. Frontend = Vite + React + Tailwind + shadcn + TanStack Router (file-based) + Query + Form + Zustand.
 8. Then map features → `@eristack/*` via `recommend-eristack`.
+
 

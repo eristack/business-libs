@@ -31,7 +31,7 @@ id: entityIdColumn("pgsql", "id").primaryKey(),
 2. All `@eristack/*/drizzle` shipped tables use `entityIdColumn` on surrogate `id` — match in app-owned tables.
 3. `parseEntityId` on every FK string from JSON before insert.
 4. `@eristack/entity-id/zod` on HTTP bodies for id fields.
-5. Display numbers still use `@eristack/doc-number` — entity id is internal PK.
+5. Display numbers still use `@eristack/business/doc-number` — entity id is internal PK.
 6. Multi-package Wave 13: `#party-and-platform-compose` — do not add sibling primitive deps.
 
 ## Do not
@@ -39,3 +39,4 @@ id: entityIdColumn("pgsql", "id").primaryKey(),
 - Accept UUID v4 on new APIs when standardizing v7
 - Use floats or numbers for ids in JSON
 - Duplicate v7 bit layout in the app — use this package
+

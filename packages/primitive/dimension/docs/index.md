@@ -58,7 +58,7 @@ formatDimension(box);               // "60 × 40 × 30 cm"
 ## Works with
 
 - `@eristack/uom` — validate `unit` against your unit master and convert sides before comparing dimensions in different units.
-- `@eristack/stock-movement` / product tables — store the normalised triple + `unit` on packaging rows.
+- `@eristack/business/stock-movement` / product tables — store the normalised triple + `unit` on packaging rows.
 - `@eristack/geo` — route distance × freight volume for rate cards, composed in the app.
 - `@eristack/money` — volumetric price = `Money.of(rate).multiply(volume)` in the app.
 
@@ -70,3 +70,4 @@ formatDimension(box);               // "60 × 40 × 30 cm"
 ## Next
 
 - [Getting started](./getting-started.md) — Drizzle columns, Zod handling, volumetric weight with uom conversion, fit checks, and multi-level packaging.
+

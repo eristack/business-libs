@@ -35,7 +35,7 @@ export async function registerHorizonDocumentSpine(
 ): Promise<HorizonDocumentSpineResult> {
   const { registerPbacBackseat } = await import("@eristack/access/pbac/backseat");
   const { registerEpochBackseat } = await import("@eristack/runtime/epoch/backseat");
-  const { registerQupsBackseat } = await import("@eristack/qups/backseat");
+  const { registerQupsBackseat } = await import("@eristack/business/qups/backseat");
 
   const paths = {
     pbac: options.basePath?.pbac ?? "/pbac",
@@ -65,5 +65,6 @@ export async function registerHorizonDocumentSpine(
 
   return { epoch };
 }
+
 
 
