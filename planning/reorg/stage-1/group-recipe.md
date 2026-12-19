@@ -123,4 +123,4 @@ Remove leftover `packages/<layer>/<member>/` dirs (`rm -rf` if only `node_module
 - [ ] No tracked files under old member package dirs; no stray tracked metadata
 - [ ] `rg '@eristack/(old-member)\b'` clean outside `planning/`, `archive/`, `CHANGELOG.md`, codemod tests, intentional prose listed in `out-P*.md`
 - [ ] `packages/groups/<group>/dist/` satisfies all `exports`
-- [ ] `group-recipe.md` updated if new gotcha found
+- [ ] `group-recipe.md` updated if new gotcha found- (planner, access) Run `pnpm install` as the LAST step after every `package.json` edit, then confirm `pnpm install --frozen-lockfile` prints no "doesn't match" line. CI fails on a stale lockfile even when `pnpm check` passes locally.

@@ -985,6 +985,9 @@ importers:
 
   packages/infrastructure/backseat:
     dependencies:
+      '@eristack/access':
+        specifier: workspace:*
+        version: link:../../groups/access
       '@eristack/epoch':
         specifier: workspace:*
         version: link:../../service/epoch
@@ -992,9 +995,6 @@ importers:
         specifier: workspace:*
         version: link:../../capability/qups
     devDependencies:
-      '@eristack/access':
-        specifier: workspace:*
-        version: link:../../groups/access
       '@eristack/entity-id':
         specifier: workspace:*
         version: link:../../primitive/entity-id
