@@ -27,7 +27,7 @@ tanstackIntent:
     for: "defineErpCollection manifests in @eristack/drizzle/schema, CollectionDocumentStore port, createDrizzleBackseatStore JSON path vs normalized row mappers, routesSnapshot mirror CI via"
   - id: "@eristack/ai-knowledge#dev-conventions"
     run: "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#dev-conventions"
-    for: "Eristack development conventions: GitHub Flow, Changesets for user-facing package changes, core vs adapter boundaries, examples-first wiring, package docs as source of truth, HARD RULE"
+    for: "Eristack app conventions for consumers: four design targets, core vs adapter subpaths, app-owned ids and child resources, Drizzle-tested persistence, peer ^0.y.0 upgrades, local-monorepo-versioning"
   - id: "@eristack/ai-knowledge#document-lines-erp"
     run: "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#document-lines-erp"
     for: "Document-with-lines ERP spine: header + QUPS lines + doc-number + pbac + data-grid + backseat — not stock/GL."

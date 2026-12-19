@@ -58,7 +58,7 @@ A package change is done when **all** of these land in the same branch:
 4. **ai-knowledge** — `packages/ai/ai-knowledge/knowledge/recipes.yaml` row when the capability should be found by product language (rationale names the skill: `Load @eristack/<pkg>#<skill>.`); cross-cutting facts go in **one** `knowledge/<topic>.md`, not per-package stubs.
 5. **`pnpm sync`** run and its output committed.
 6. **Changeset** for user-facing behavior (§ Releases). Docs/CI-only changes need none.
-7. **Exports** — every `package.json` export has a tsup entry; `pnpm check` verifies dist resolves.
+7. **Exports** — every `package.json` export has a tsup entry; `pnpm check` verifies dist resolves. Unit tests import `../src/…`, never `@eristack/<pkg>/<subpath>` (Vitest re-bundles `dist/` chunks and flakes on CI).
 
 Stale ai-knowledge after an API/docs change is unfinished work.
 

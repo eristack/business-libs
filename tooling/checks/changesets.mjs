@@ -182,7 +182,7 @@ function main() {
         }
 
         errors.push(
-          `${file}: "${pkgName}": ${bump} on ${current} would ship ${detail} — use patch for routine 0.1.x features (see dev-conventions § Changesets on 0.x)`,
+          `${file}: "${pkgName}": ${bump} on ${current} would ship ${detail} — use patch for routine 0.1.x features (see CONTRIBUTING.md § Releases)`,
         );
       }
     }
