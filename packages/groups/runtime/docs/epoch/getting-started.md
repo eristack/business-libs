@@ -151,7 +151,7 @@ epoch.bump(scope)  → clients eventually see refetch
 
 ```ts
 import { createBackseat } from "@eristack/backseat";
-import { createIndexedDbEpochStores, registerEpochBackseat } from "@eristack/runtime/epoch/backseat/store";
+import { createIndexedDbEpochStores, registerEpochBackseat } from "@eristack/backseat/modules/epoch/store";
 import { createEpoch } from "@eristack/runtime/epoch";
 
 const { backseatStore, epochStore } = createIndexedDbEpochStores({ dbName: "my-erp" });

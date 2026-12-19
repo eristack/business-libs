@@ -3,7 +3,7 @@ title: Backseat adapter
 description: Package-unique defaults — full Backseat matrix in ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/runtime/epoch/backseat` moves to `@eristack/backseat/modules/epoch` with the group migration; it keeps working until then.
+> **Deprecated path.** `@eristack/backseat/modules/epoch` moves to `@eristack/backseat/modules/epoch` with the group migration; it keeps working until then.
 
 # Backseat adapter
 
@@ -11,7 +11,7 @@ description: Package-unique defaults — full Backseat matrix in ai-knowledge up
 
 | This package | Value |
 | --- | --- |
-| Imports | `@eristack/runtime/epoch/backseat`, `@eristack/runtime/epoch/backseat/store` |
+| Imports | `@eristack/backseat/modules/epoch`, `@eristack/backseat/modules/epoch/store` |
 | Factories | `createBackseatEpochStores()` / `createIndexedDbEpochStores({ dbName })` |
 | Register | `registerEpochBackseat(api, { epoch?, basePath?, defaultIncrement? })` |
 | Default `basePath` | `/epoch` |

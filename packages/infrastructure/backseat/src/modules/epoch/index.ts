@@ -1,5 +1,5 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
 import { createBackseatEpochStore } from "./epoch-store.js";
 
 /**

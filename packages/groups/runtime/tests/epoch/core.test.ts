@@ -62,7 +62,7 @@ describe("createEpoch", () => {
 
 describe("package entrypoints (source)", () => {
   it("loads backseat from src (dist export map checked by pnpm check)", async () => {
-    const mod = await import("../../src/epoch/backseat/index.js");
+    const mod = await import("../../../../infrastructure/backseat/src/modules/epoch/index.js");
     expect(mod.registerEpochBackseat).toBeTypeOf("function");
     expect(mod.createBackseatEpochStores).toBeTypeOf("function");
   });

@@ -1,6 +1,6 @@
-import type { BackseatStore } from "@eristack/backseat";
-import type { BumpEpochInput, EpochScope, EpochStore, EpochValue } from "../core/types.js";
-import { StaleEpochError } from "../core/errors.js";
+import type { BackseatStore } from "../../core/types.js";
+import type { BumpEpochInput, EpochScope, EpochStore, EpochValue } from "@eristack/runtime/epoch";
+import { StaleEpochError } from "@eristack/runtime/epoch";
 import { EPOCH_COLLECTIONS, counterDocId } from "./collections.js";
 
 type CounterDoc = {

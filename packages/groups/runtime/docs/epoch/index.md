@@ -36,7 +36,7 @@ After a mutation, should the client **keep cached list/detail data** or **refetc
 | `@eristack/runtime/epoch/nest` | `EpochModule.forRoot` |
 | `@eristack/runtime/epoch/client` | `createEpochClient` |
 | `@eristack/runtime/epoch/react` | `useEpochCachePolicy`, `useEpochCurrent`, `useEpochInvalidation` |
-| `@eristack/runtime/epoch/backseat` | Browser prototype registration |
+| `@eristack/backseat/modules/epoch` | Browser prototype registration |
 
 Full wiring: [Getting started](./getting-started.md).
 

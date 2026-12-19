@@ -1,4 +1,4 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
 import { createBackseatEpochStore } from "../epoch-store.js";
 
 export type CreateIndexedDbEpochStoresOptions = {

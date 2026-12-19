@@ -1,8 +1,8 @@
-import { normalizeBasePath, registerRestLikeRoutes } from "@eristack/backseat/adapters";
-import type { Backseat } from "@eristack/backseat";
-import { createEpoch } from "../core/create-epoch.js";
-import type { Epoch, EpochConfig } from "../core/types.js";
-import { createRestEpochActions } from "../rest/index.js";
+import { normalizeBasePath, registerRestLikeRoutes } from "../../adapters/index.js";
+import type { Backseat } from "../../core/types.js";
+import { createEpoch } from "@eristack/runtime/epoch";
+import type { Epoch, EpochConfig } from "@eristack/runtime/epoch";
+import { createRestEpochActions } from "@eristack/runtime/epoch/rest";
 import { createBackseatEpochStore } from "./epoch-store.js";
 import { createEpochRestRoutes } from "./epoch-routes.js";
 
