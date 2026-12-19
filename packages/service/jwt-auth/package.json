@@ -122,6 +122,16 @@
         "types": "./dist/zod/index.d.ts",
         "default": "./dist/zod/index.cjs"
       }
+    },
+    "./session-grid": {
+      "import": {
+        "types": "./dist/session-grid/index.d.ts",
+        "default": "./dist/session-grid/index.js"
+      },
+      "require": {
+        "types": "./dist/session-grid/index.d.ts",
+        "default": "./dist/session-grid/index.cjs"
+      }
     }
   },
   "files": [

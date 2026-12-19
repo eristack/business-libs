@@ -87,6 +87,36 @@ describe("createJwtAuth", () => {
     );
   });
 
+  it("listActiveSessions returns only active sessions for the subject", async () => {
+    const auth = createAuth();
+    expect(await auth.listActiveSessions("user-1")).toEqual([]);
+    const a = await auth.issueTokens({ subject: "user-1" });
+    const b = await auth.issueTokens({ subject: "user-1" });
+    await auth.issueTokens({ subject: "user-2" });
+
+    const active = await auth.listActiveSessions("user-1");
+    expect(active.map((s) => s.id).sort()).toEqual([a.sessionId, b.sessionId].sort());
+
+    await auth.revokeSession({ sessionId: a.sessionId, subject: "user-1" });
+    const after = await auth.listActiveSessions("user-1");
+    expect(after.map((s) => s.id)).toEqual([b.sessionId]);
+
+    await expect(auth.listActiveSessions("")).rejects.toThrow("subject is required");
+  });
+
+  it("listSessions still filters and sorts as before", async () => {
+    const auth = createAuth();
+    const a = await auth.issueTokens({ subject: "user-1" });
+    await auth.issueTokens({ subject: "user-1" });
+    const result = await auth.listSessions("user-1", {
+      sorts: [{ field: "id", dir: "asc" }],
+    });
+    const ids = result.items.map((s) => s.id);
+    expect(ids).toEqual([...ids].sort());
+    expect(ids).toContain(a.sessionId);
+    expect(result.items).toHaveLength(2);
+  });
+
   it("lists active sessions and revokes by session id", async () => {
     const auth = createAuth();
     const a = await auth.issueTokens({ subject: "user-1" });

@@ -91,6 +91,7 @@ export interface JwtAuthClient {
   refresh(): Promise<TokenPairResponse>;
   logout(): Promise<void>;
   logoutAll(): Promise<void>;
+  /** @deprecated Moves to @eristack/jwt-auth/session-grid with the group migration. */
   listSessions(
     query?: DataGridQueryInput,
   ): Promise<DataGridResult<AuthSessionResponse>>;
@@ -329,6 +330,7 @@ export function createJwtAuthClient(config: JwtAuthClientConfig): JwtAuthClient 
       }
     },
 
+    /** @deprecated Moves to @eristack/jwt-auth/session-grid with the group migration. */
     async listSessions(query) {
       const accessToken = await client.ensureAccessToken();
       if (!accessToken) {

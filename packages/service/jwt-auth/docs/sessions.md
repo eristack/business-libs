@@ -27,6 +27,18 @@ That is the entire shape. No token, no hash, no claims, no IP address, no user a
 
 The package intentionally captures no device metadata. Recording IP or user agent requires a request context that core does not have — and storing it has privacy implications you should opt into consciously. If you want it, add columns to your own copy of the table and join on `familyId` in your handler.
 
+## `listActiveSessions` and `/session-grid`
+
+`auth.listActiveSessions(subject)` returns plain `AuthSession[]` (no data-grid dependency, unfiltered, newest first as the store returns). For filter/sort/paginate use the server helper:
+
+```ts
+import { listSessionsGrid, sessionDataGridSchema } from "@eristack/jwt-auth/session-grid";
+
+const result = await listSessionsGrid(auth, userId, { page: 1, pageSize: 5 });
+```
+
+`auth.listSessions`, `client.listSessions` and `useAuthSessions` are **deprecated** (still working) and move to `/session-grid` with the group migration (`@eristack/access/jwt-auth/session-grid`). Only `/session-grid` is the new importer of `@eristack/data-grid`.
+
 ## Listing sessions
 
 ```ts

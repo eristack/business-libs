@@ -15,6 +15,7 @@ export default defineConfig(
     "src/client/index.ts",
     "src/react/index.ts",
     "src/zod/index.ts",
+    "src/session-grid/index.ts",
   ],
     external: [
     "@eristack/entity-id",

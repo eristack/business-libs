@@ -119,6 +119,10 @@ function Profile() {
 
 App mounts `QueryClientProvider`. Package ships no form UI.
 
+### Sessions grid (`/session-grid`)
+
+`auth.listActiveSessions(subject)` → `AuthSession[]` (core, no data-grid). `listSessionsGrid(auth, subject, query?)` from `@eristack/jwt-auth/session-grid` applies the data-grid query. `auth.listSessions`, `client.listSessions`, `useAuthSessions` are `@deprecated` (still work; move to `/session-grid` with the group migration).
+
 ### Dual-target client (Horizon A → B)
 
 One `createJwtAuthClient` — change `baseUrl` only. Backseat: `registerJwtAuthBackseat(api, { basePath: "/auth" })` → `/api/auth/login`. Express: `app.use("/auth", createJwtAuthRouter(...))` → `/auth/login`. Keep `refreshTokenTransport` identical. Full parity table: `docs/dual-target.md`.
