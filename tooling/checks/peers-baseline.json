@@ -3,7 +3,6 @@
   "a|@eristack/hash-chained-ledger|@internal/test-harness",
   "a|@eristack/hash-chained-ledger|better-sqlite3",
   "b|@eristack/backseat|@eristack/entity-id",
-  "b|@eristack/comms|@eristack/entity-id",
   "b|@eristack/data-grid|@eristack/money",
   "b|@eristack/doc-number|@eristack/data-grid",
   "b|@eristack/doc-number|@eristack/entity-id",
