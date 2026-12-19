@@ -45,3 +45,7 @@ Push, trusted-publishing setup per package (about 12 after consolidation, plus b
 W10-W13 reviewed and folded in: decisions D13-D17 in `directive.md`; `mapping.yaml` updated (backseat adapters -> `@eristack/backseat/modules/<pkg>`, 4 dropped). The execution plan is `migration-plan.md` (Steps 0-9). **Next action: owner polish pass, then Step 1 (cheap wins).** Do not start Step 5 before Steps 2-4.
 
 Update: Step 4 split into 4a (non-breaking, before the final old release GATE) and 4b (breaking, after). Steps 1-4a ship as the last old-structure release, tagged `old-structure-final`.
+
+## Update (Steps 1-4a done, 2026-12-19)
+Done and committed on `mikevar/dev` (merged with main): S1 cheap wins, S2 tooling (peers/size/mapping checks), S3 jwt-auth `./session-grid` (additive), S4a deprecations (14 packages + backseat root). `pnpm check` green. Backseat adapters target renamed to `@eristack/backseat/modules/<pkg>`.
+**Next: GATE (human).** Push the branch, PR to main, confirm npm token/trusted publishing, merge, merge the Version Packages PR, verify all publishes, tag `old-structure-final`. Only then Step 4b and Step 5 (breaking, new structure). Worker outputs: `stage-1/out-S*.md`. Open nit: W13 says 24 A names but its table has 23 (B4 annotated 23); verify before Step 5.
