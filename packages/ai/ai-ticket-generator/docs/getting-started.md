@@ -153,7 +153,7 @@ Decision tree: `@eristack/ai-knowledge#ai-toolbox` → `knowledge/ai-toolbox-dec
 
 ## Private / monorepo-only packages
 
-`eristack-ticket check` validates **publishable** `@eristack/*` packages only. Private app code, `examples/*`, and `internal/*` do **not** need `ticket.yaml`. File consumer bugs against the nearest published package via `@eristack/ai-ticket-generator#ai-ticket-bug`.
+`eristack-ticket check` validates **publishable** `@eristack/*` packages only. Private app code and `tooling/*` do **not** need `ticket.yaml`. File consumer bugs against the nearest published package via `@eristack/ai-ticket-generator#ai-ticket-bug`.
 
 ## Feasibility rubric (suggestions)
 

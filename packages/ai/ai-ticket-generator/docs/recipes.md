@@ -38,7 +38,7 @@ pnpm eristack-ticket suggest \
   --api "commitSearchOnBlur?: boolean" \
   --sketch "Extend useDataGridController options" \
   --sketch "Document in http-and-ui.md" \
-  --sketch "Cover in examples/react"
+  --sketch "Cover in the app-wiring guide"
 ```
 
 If feasibility is `unlikely`, stop — do not open a half-implemented PR.
