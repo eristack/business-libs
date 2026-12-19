@@ -1,5 +1,11 @@
 # @eristack/pbac
 
+## 0.2.4
+
+### Patch Changes
+
+- 301e021: Deprecate the /backseat subpath(s); they move with the group migration.
+
 ## 0.2.3
 
 ### Patch Changes

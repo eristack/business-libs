@@ -1,5 +1,12 @@
 # @eristack/payment-manager
 
+## 0.1.3
+
+### Patch Changes
+
+- 301e021: Deprecate the /backseat subpath(s); they move with the group migration.
+- 2dd8e5c: Drop `stripe` peer — apps inject the Stripe SDK client into `createStripePaymentDriver`.
+
 ## 0.1.2
 
 ### Patch Changes

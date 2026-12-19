@@ -4,11 +4,11 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "cfbbef64e6b0ad02",
+  "generatedAt": "c2a98e8ee329a71b",
   "packages": [
     {
       "name": "@eristack/abac",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "description": "Attribute-based access control for Eristack: policy functions over subject/resource/environment attributes",
       "slug": "abac",
       "adapters": [
@@ -101,7 +101,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/backseat",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
@@ -258,7 +258,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/data-grid",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "description": "Dynamic list query primitives: multi-field filters, search mode, multi-sort, offset/cursor pagination for Eristack services and capabilities",
       "slug": "data-grid",
       "adapters": [
@@ -333,7 +333,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/doc-number",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "description": "Document number format, parse, and sequence primitives for Eristack",
       "slug": "doc-number",
       "adapters": [
@@ -495,7 +495,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/epoch",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Headless data-version epochs for cache invalidation: compare client epoch vs server, bump on mutation, Drizzle default",
       "slug": "epoch",
       "adapters": [
@@ -551,7 +551,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/file-manager",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Headless file uploads: S3 presigned PUT/GET (inline view by default; optional attachment filename), server uploads, FileRef for Drizzle columns, REST/Express/React dev tools",
       "slug": "file-manager",
       "adapters": [
@@ -605,7 +605,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/financial-ledger",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "description": "Accounting ledger on hash-chained-ledger keyed by accountId, amounts via @eristack/money",
       "slug": "financial-ledger",
       "adapters": [
@@ -709,7 +709,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/hash-chained-ledger",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Append-only hash-chained ledger primitive: opening/in/out/adjustment/closing, type refs, chain verify and tamper detection",
       "slug": "hash-chained-ledger",
       "adapters": [
@@ -830,7 +830,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/jwt-auth",
-      "version": "0.4.7",
+      "version": "0.4.8",
       "description": "Canonical JWT access + refresh-token auth primitives for Eristack",
       "slug": "jwt-auth",
       "adapters": [
@@ -1113,7 +1113,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/payment-manager",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
       "slug": "payment-manager",
       "adapters": [
@@ -1150,7 +1150,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/pbac",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "description": "Policy-based (software) access control for Eristack: business document rules that return true or false",
       "slug": "pbac",
       "adapters": [
@@ -1274,7 +1274,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/qups",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "description": "Quantity / unit price / subtotal (QUPS) with 2-of-3 sources of truth, plus modifiers and tax — business line pricing on @eristack/money",
       "slug": "qups",
       "adapters": [
@@ -1329,7 +1329,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/rbac",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "description": "Role-based access control for Eristack: subjects, roles, and boolean permissions",
       "slug": "rbac",
       "adapters": [
@@ -1443,7 +1443,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/stock-movement",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Inventory quantity ledger on hash-chained-ledger: locationId, lotId, composable locations, snapshots, tamper checks",
       "slug": "stock-movement",
       "adapters": [
@@ -1562,7 +1562,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/valuations",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "description": "Product/lot cost valuation: FIFO, LIFO, FEFO, moving/weighted average, standard cost, specific ID, HIFO/LOFO — with hash-chained cost ledger",
       "slug": "valuations",
       "adapters": [

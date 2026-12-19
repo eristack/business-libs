@@ -1,5 +1,11 @@
 # @eristack/qups
 
+## 0.3.7
+
+### Patch Changes
+
+- 6c01885: Deprecate the /backseat subpath(s); they move with the group migration.
+
 ## 0.3.6
 
 ### Patch Changes
