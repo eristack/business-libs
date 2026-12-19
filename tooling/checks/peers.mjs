@@ -205,6 +205,8 @@ function buildGroups(rows, packageNames) {
     if (r.status !== "port" || !r.new) continue;
     const seg = r.new.replace(/^@eristack\//, "").split("/")[0];
     const pkg = oldPackage(r.old);
+    // backseat survives as its own package (part B); its moved part-A subpaths do not make it part of runtime.
+    if (pkg === "@eristack/backseat") continue;
     if (!groupsOf.has(pkg)) groupsOf.set(pkg, new Set());
     groupsOf.get(pkg).add(seg);
   }
