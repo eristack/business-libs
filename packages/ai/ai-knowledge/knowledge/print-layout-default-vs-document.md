@@ -43,7 +43,7 @@ Tax codes and locale follow the same rule: company default for new documents; sn
 ## HTTP (typical)
 
 - `GET/PATCH /settings/ar-print` — company default (masters screen).
-- `GET/PATCH /invoices/:id/print-settings` — document override; PATCH may bump `expectedVersion` like any other document slice (`@eristack/backseat/client` `patchDocumentWithExpectedVersion`).
+- `GET/PATCH /invoices/:id/print-settings` — document override; PATCH may bump `expectedVersion` like any other document slice (`@eristack/runtime/store/client` `patchDocumentWithExpectedVersion`).
 
 Print PDF/HTML worker reads resolved mask + line data; do not re-fetch company default alone for a document that already frozen a mask.
 
@@ -62,3 +62,4 @@ Print PDF/HTML worker reads resolved mask + line data; do not re-fetch company d
 
 - [document-lines-erp](./document-lines-erp.md) — invoice/cost-sheet spine
 - [optimistic-document-version](./optimistic-document-version.md) — PATCH print-settings with `expectedVersion`
+

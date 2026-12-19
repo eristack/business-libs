@@ -10,7 +10,7 @@ export type AssignmentScopeDoc = {
 
 /**
  * List prefilter for `executeBackseatList` — same semantics as SQL
- * {@link assignmentScopeWhere} in `@eristack/data-grid/drizzle`.
+ * {@link assignmentScopeWhere} in `@eristack/runtime/data-grid/drizzle`.
  * Empty assignments ⇒ no rows (security default).
  */
 export function assignmentScopePrefilter(
@@ -28,3 +28,4 @@ export function assignmentScopePrefilter(
     options,
   );
 }
+

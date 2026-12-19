@@ -1,4 +1,4 @@
-import { asDate } from "@eristack/backseat/adapters";
+import { asDate } from "@eristack/runtime/store/adapters";
 import type { BackseatStore } from "@eristack/backseat";
 import type { FormatRecord, FormatStore, ResetPeriod } from "../core/types.js";
 import { DOC_NUMBER_COLLECTIONS } from "./collections.js";
@@ -69,3 +69,4 @@ export function createBackseatFormatStore(
     },
   };
 }
+

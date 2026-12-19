@@ -23,7 +23,7 @@ Everything else is an optional peer, installed only if you use that entry:
 | `@eristack/doc-number/nest` | `@nestjs/common`, `@nestjs/core` |
 | `@eristack/doc-number/react` | `react`, `@tanstack/react-query` (`@tanstack/react-form` for the form helper) |
 
-`@eristack/data-grid` is a regular dependency — it powers `listFormats`.
+`@eristack/runtime/data-grid` is a regular dependency — it powers `listFormats`.
 
 ## Step 1 — Format and parse, no state
 
@@ -104,7 +104,7 @@ await docNumber.peekNext({ entityKey: "invoice" });
 
 ## Step 4 — Inspect the formats
 
-`listFormats` returns the same `{ items, pageInfo, query }` envelope every list in the stack returns, courtesy of [`@eristack/data-grid`](/docs/data-grid):
+`listFormats` returns the same `{ items, pageInfo, query }` envelope every list in the stack returns, courtesy of [`@eristack/runtime/data-grid`](/docs/data-grid):
 
 ```ts
 const page = await docNumber.listFormats("invoice");
@@ -191,3 +191,4 @@ If the transaction rolls back, the allocated integer is gone — that is a burnt
 ```ts
 import { registerFormatBodySchema, updateFormatBodySchema } from "@eristack/doc-number/zod";
 ```
+

@@ -30,5 +30,6 @@ await runFeedbackSequence({
 });
 ```
 
-Errors: `createErrorCatalog` from `@eristack/backseat/express` — `#http-errors`.
+Errors: `createErrorCatalog` from `@eristack/runtime/store/express` — `#http-errors`.
+
 

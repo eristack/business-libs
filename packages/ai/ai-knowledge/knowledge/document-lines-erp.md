@@ -14,12 +14,12 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 | Grid keyboard | `@eristack/ui/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
 | Money / FX | `@eristack/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
 | Document numbers | `@eristack/doc-number` — `{YYYY}` + optional `scope` per branch |
-| Lists | `@eristack/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
+| Lists | `@eristack/runtime/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
 | Status rules | `@eristack/access/pbac` — `documents.transitions()` |
 | Access | `@eristack/access/rbac` + `@eristack/access/abac` (`assignmentPairMatch`) |
 | Mock API | `@eristack/backseat` — `atomic()`, `listRoutes()`, `jsonError()` |
 | Dates | `@eristack/timestamp` — wall mode for ETD/due; instant for posted_at |
-| Cache | `@eristack/epoch` — `bumpMany` after writes |
+| Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` + `expectedVersion` on PATCH |
 
 **Do not default:** `@eristack/stock-movement`, `@eristack/valuations`, `@eristack/financial-ledger` unless inventory/accounting is in scope.
@@ -159,7 +159,7 @@ Epoch bumps **after** atomic — separate store.
 ## List with wall ETD + ABAC scope
 
 ```ts
-import { executeBackseatList } from "@eristack/data-grid/backseat";
+import { executeBackseatList } from "@eristack/runtime/data-grid/backseat";
 import { matchesAssignmentPair } from "@eristack/access/abac";
 
 const result = await executeBackseatList({
@@ -277,6 +277,7 @@ Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tab
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` / 409
 - [http-errors](./http-errors.md) — unified error envelope
 - `@eristack/qups#qups-line`, `@eristack/access#pbac-core`
+
 
 
 

@@ -162,7 +162,7 @@
   },
   "peerDependencies": {
     "@eristack/entity-id": "^0.1.0",
-    "@eristack/epoch": "^0.1.0",
+    "@eristack/runtime": "^0.1.0",
     "@eristack/access": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
     "drizzle-orm": "^0.44.0",
@@ -173,7 +173,7 @@
     "react": "^18.0.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
-    "@eristack/epoch": {
+    "@eristack/runtime": {
       "optional": true
     },
     "@eristack/access": {
@@ -223,4 +223,5 @@
   },
   "license": "MIT"
 }
+
 

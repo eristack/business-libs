@@ -36,9 +36,9 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Lines / pricing | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
 | Money / dates | `@eristack/money`, `@eristack/timestamp` (wall mode — never `Date` for ETD/due) |
 | Numbers | `@eristack/doc-number` (`timezone` on yearly formats) |
-| Lists | `@eristack/data-grid/backseat` — `executeBackseatList` + `type: wall` |
+| Lists | `@eristack/runtime/data-grid/backseat` — `executeBackseatList` + `type: wall` |
 | Access | `@eristack/access/rbac`, `@eristack/access/abac` (`attrs.assignmentPairMatch`), `@eristack/access/pbac` |
-| Cache | `@eristack/epoch` — `bumpMany` after writes |
+| Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` on aggregates — `versionConflict()` on PATCH |
 | Workspace | `@eristack/ui/multitab` (optional) |
 
@@ -49,9 +49,9 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 3. `@eristack/qups#qups-line`
 4. `@eristack/money#money-amounts` + `#money-ledger`
 5. `@eristack/doc-number#doc-number-core`
-6. `@eristack/data-grid#data-grid-core`
+6. `@eristack/runtime/data-grid#data-grid-core`
 7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
-8. `@eristack/timestamp#timestamp-core`, `@eristack/epoch#epoch-core`
+8. `@eristack/timestamp#timestamp-core`, `@eristack/runtime/epoch#epoch-core`
 9. `@eristack/ai-knowledge#optimistic-document-version`, `#http-errors`
 
 ### Bootstrap sketch
@@ -82,7 +82,7 @@ await registerHorizonDocumentSpine(api, {
 await api.store.importSnapshot(loadHorizonASeedV1());
 ```
 
-Install optional peers you register (`@eristack/access/pbac`, `@eristack/epoch`, `@eristack/qups`, `@eristack/access/jwt-auth`, `@eristack/doc-number`, `@eristack/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
+Install optional peers you register (`@eristack/access/pbac`, `@eristack/runtime/epoch`, `@eristack/qups`, `@eristack/access/jwt-auth`, `@eristack/doc-number`, `@eristack/runtime/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
 
 ---
 
@@ -207,7 +207,7 @@ Document seed ids in README so agents replay PATCH demos consistently.
 
 | Horizon A | Horizon B |
 | --- | --- |
-| `createIndexedDbBackseatStore` | `createDrizzleBackseatStore` (`@eristack/backseat/drizzle`) + `bootWorkshopServer` (`@eristack/backseat/workshop`) |
+| `createIndexedDbBackseatStore` | `createDrizzleBackseatStore` (`@eristack/runtime/store/drizzle`) + `bootWorkshopServer` (`@eristack/backseat/workshop`) |
 | `register*Backseat(api)` | `create*Router` / Nest modules |
 | `executeBackseatList` | `executeDrizzleList` |
 | `withQupsFields` | `withQupsColumns` + migrations |
@@ -218,7 +218,7 @@ Production wiring guides (copy-paste end-to-end):
 - `@eristack/access/jwt-auth` → `docs/wiring-production.md`
 - `@eristack/doc-number` → `docs/wiring-production.md`
 - `@eristack/money` → `docs/wiring-production.md`
-- `@eristack/data-grid` → `docs/wiring-production.md`
+- `@eristack/runtime/data-grid` → `docs/wiring-production.md`
 
 Load `@eristack/ai-knowledge#upgrading-eristack` for adapter matrix and semver.
 
@@ -232,7 +232,7 @@ Use this when Express proxies the same routes as Backseat (a **workshop mirror**
 
 | Layer | Horizon A | Horizon B (phase 1) |
 | --- | --- | --- |
-| Canonical JSON docs | IndexedDB collections | `backseat_documents` (or app table) via `@eristack/backseat/drizzle` |
+| Canonical JSON docs | IndexedDB collections | `backseat_documents` (or app table) via `@eristack/runtime/store/drizzle` |
 | Register / grid rows | `executeBackseatList` + in-memory joins | Denormalized `*_register_rows` + `executeDrizzleList` |
 | Scope | `assignmentScopePrefilter` on prefilter | `assignmentScopeWhere` AND grid `where` |
 
@@ -265,13 +265,13 @@ const [baseline, candidate] = process.argv.slice(2).map((p) => parseRoutesSnapsh
 assertRoutesSnapshotsEqual(baseline, candidate); // throws with the route diff
 ```
 
-Load `@eristack/backseat/drizzle` + `@eristack/backseat/workshop` for server boot; `@eristack/backseat/testing` for snapshot diff and grid envelope asserts.
+Load `@eristack/runtime/store/drizzle` + `@eristack/backseat/workshop` for server boot; `@eristack/backseat/testing` for snapshot diff and grid envelope asserts.
 
 ### Domain document store port
 
-Hexagonal use cases should depend on **`CollectionDocumentStore`** (alias `DocumentStore`) — same methods as `BackseatStore` list/get/create/update/delete/`atomic`. Import types from `@eristack/backseat` or `@eristack/backseat/ports`; wire `createDrizzleBackseatStore` / IndexedDB as adapters. Do not fork `TransactionalStore` shapes in app domain.
+Hexagonal use cases should depend on **`CollectionDocumentStore`** (alias `DocumentStore`) — same methods as `BackseatStore` list/get/create/update/delete/`atomic`. Import types from `@eristack/backseat` or `@eristack/runtime/store`; wire `createDrizzleBackseatStore` / IndexedDB as adapters. Do not fork `TransactionalStore` shapes in app domain.
 
-Dual-target React transport: `createWorkshopClient` from `@eristack/backseat/client` (`mode: 'backseat' | 'express'`).
+Dual-target React transport: `createWorkshopClient` from `@eristack/runtime/store/client` (`mode: 'backseat' | 'express'`).
 
 ### Drizzle app spine bundle (maintainer ADR)
 

@@ -1,4 +1,4 @@
-import { asDate, asNullableDate } from "@eristack/backseat/adapters";
+import { asDate, asNullableDate } from "@eristack/runtime/store/adapters";
 import type { BackseatStore } from "@eristack/backseat";
 import type { RefreshTokenRecord, RefreshTokenStore } from "../core/types.js";
 import { JWT_AUTH_COLLECTIONS } from "./collections.js";
@@ -120,3 +120,4 @@ export function createBackseatRefreshTokenStore(
     },
   };
 }
+

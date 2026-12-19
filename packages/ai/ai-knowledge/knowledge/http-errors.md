@@ -29,7 +29,7 @@ Every `@eristack/*` adapter that returns structured errors uses the same top-lev
 | **409** | `CONFLICT_VERSION` | Optimistic document version mismatch | App PATCH + Backseat `versionConflict` |
 | **409** | `POLICY_DENIED` | ABAC attribute policy deny | abac express (`PolicyDeniedError`) |
 | **409** | `BUSINESS_POLICY_DENIED` | Document software policy deny | pbac express (`createRequireBusinessPolicy`) |
-| **409** | `STALE_EPOCH` | Client epoch ≠ server epoch on bump | `@eristack/epoch` `StaleEpochError` |
+| **409** | `STALE_EPOCH` | Client epoch ≠ server epoch on bump | `@eristack/runtime/epoch` `StaleEpochError` |
 | **500** | `INTERNAL_ERROR` | Unhandled exception | Catch-all mappers |
 
 **409 is overloaded on purpose.** Clients must branch on `error.code`, not status alone.
@@ -87,7 +87,7 @@ Show `reason` in the UI toast — do not retry blindly.
 
 ### 3. `STALE_EPOCH` — TanStack Query cache freshness
 
-The client held a list/detail query while another tab or user bumped the data-version counter. `@eristack/epoch` returns:
+The client held a list/detail query while another tab or user bumped the data-version counter. `@eristack/runtime/epoch` returns:
 
 ```json
 {
@@ -110,7 +110,7 @@ Response may include header `X-Epoch-Current: 5`. Client should **refetch** (inv
 
 ## Backseat helpers (Horizon A mock API)
 
-Import from `@eristack/backseat` or `@eristack/backseat/adapters`:
+Import from `@eristack/backseat` or `@eristack/runtime/store/adapters`:
 
 ```ts
 import {
@@ -134,7 +134,7 @@ return versionConflict("Job was modified by another user");
 throw new BackseatVersionConflictError("Job was modified");
 ```
 
-Register helpers (`@eristack/backseat/adapters`):
+Register helpers (`@eristack/runtime/store/adapters`):
 
 ```ts
 import {
@@ -142,7 +142,7 @@ import {
   validationError,
   normalizeBasePath,
   registerMountedRoutes,
-} from "@eristack/backseat/adapters";
+} from "@eristack/runtime/store/adapters";
 
 return policyDenied("Cannot post while locked");
 return validationError("expectedVersion is required");
@@ -171,14 +171,14 @@ Map **library** throws before they become generic 500s or wrong codes (e.g. Temp
 
 ## Express unified error mapper (Horizon B)
 
-Use **`@eristack/backseat/express`** — same envelope as Backseat handlers when you swap IndexedDB for Drizzle:
+Use **`@eristack/runtime/store/express`** — same envelope as Backseat handlers when you swap IndexedDB for Drizzle:
 
 ```ts
 import {
   createMapDomainError,
   createAsyncHandler,
   resolveDomainError,
-} from "@eristack/backseat/express";
+} from "@eristack/runtime/store/express";
 
 const mapDomainError = createMapDomainError({
   map: (err) =>
@@ -202,7 +202,7 @@ Built-in mappings (by `error.name` / fields — peers optional at install time):
 Register business codes once for HTTP mapping **and** client disposition (`toast`, `not-found`, `login`, `refetch-document`):
 
 ```ts
-import { createErrorCatalog, createMapDomainError } from "@eristack/backseat/express";
+import { createErrorCatalog, createMapDomainError } from "@eristack/runtime/store/express";
 
 export const appErrors = createErrorCatalog([
   {
@@ -223,7 +223,7 @@ const resolved = appErrors.resolveFromJsonBody(await res.json());
 
 Thrown errors with a string `code` field map through `catalog.mapThrown` (including `VALIDATION*` → 400 and `*LOCKED*` patterns). Extend this table — do not add a second mapper per app.
 
-Nest: `createDomainErrorExceptionFilter()` from `@eristack/backseat/nest` (global filter) or `toDomainHttpException(err)` for manual throws.
+Nest: `createDomainErrorExceptionFilter()` from `@eristack/runtime/store/nest` (global filter) or `toDomainHttpException(err)` for manual throws.
 
 ### PATCH handler with version + PBAC + epoch bump
 
@@ -325,12 +325,12 @@ if (updated.length === 0) {
 
 ---
 
-## `@eristack/epoch` REST mapping
+## `@eristack/runtime/epoch` REST mapping
 
 `createRestEpochActions` already maps `StaleEpochError`:
 
 ```ts
-import { toEpochErrorResponse } from "@eristack/epoch/rest";
+import { toEpochErrorResponse } from "@eristack/runtime/epoch/rest";
 
 try {
   await epoch.bump("orders", { expected: clientEpoch });
@@ -363,6 +363,7 @@ Use `resolveCachePolicy(scope, clientEpoch)` on read paths when you want **200**
 - [document-lines-erp](./document-lines-erp.md) — PATCH sequences on job/cost sheet
 - [backseat-then-backend](./backseat-then-backend.md) — Horizon A → B with same envelopes
 - `@eristack/backseat` — `jsonError`, `versionConflict`, register helpers
-- `@eristack/epoch` — `StaleEpochError`, `bumpMany`, cache policy
+- `@eristack/runtime/epoch` — `StaleEpochError`, `bumpMany`, cache policy
 - `@eristack/access/pbac` — `BUSINESS_POLICY_DENIED` on Express
+
 

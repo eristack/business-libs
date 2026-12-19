@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import type { RestRouter } from "@eristack/rest";
+import type { RestRouter } from "@eristack/runtime/rest";
 import { mountOpinionRouter } from "../express/index.js";
 import type { INestApplication } from "@nestjs/common";
 
@@ -39,3 +39,4 @@ export class OpinionModule {
     );
   }
 }
+

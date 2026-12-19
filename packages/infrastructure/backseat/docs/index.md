@@ -43,7 +43,7 @@ Do **not** use it for production auth, server validation, or deployed persistenc
 | `@eristack/backseat/store` | `createIndexedDbBackseatStore` — **browser prototype default** |
 | `@eristack/backseat/react` | Provider, Query hooks, `<BackseatDevtools />` |
 | `@eristack/backseat/seeds` | `createErpDemoBackseat()`, `registerErpDemoControllers()`, `createErpDemoSnapshot()` |
-| `@eristack/backseat/adapters` | `registerRestLikeRoutes`, `asDate`, `asNullableDate`, `toRestLikeRequest` — **required by spine `./backseat` packages** |
+| `@eristack/runtime/store/adapters` | `registerRestLikeRoutes`, `asDate`, `asNullableDate`, `toRestLikeRequest` — **required by spine `./backseat` packages** |
 
 ## Mental model
 
@@ -181,3 +181,4 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 ```
 
 See [Getting started](./getting-started.md) for the full file layout and [Controllers](./controllers.md) for document workflow examples.
+

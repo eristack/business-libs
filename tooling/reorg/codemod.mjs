@@ -58,7 +58,10 @@ function replacementsForGroup(rows, group) {
   }
   for (const r of rows) {
     if (r.status === "dropped" || !r.old || !r.new) continue;
-    if (r.new.startsWith(`${prefix}/`) || r.new === prefix) {
+    if (
+      (r.status === "port" || r.status === "backseat-adapter") &&
+      (r.new.startsWith(`${prefix}/`) || r.new === prefix)
+    ) {
       pairs.push({ old: r.old, neu: r.new });
       continue;
     }

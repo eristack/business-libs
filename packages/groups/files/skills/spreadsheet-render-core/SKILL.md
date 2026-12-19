@@ -31,15 +31,16 @@ const { bytes, contentType } = await r.renderWorkbook(wb, "csv");   // text/csv;
 
 ## Checklist
 
-1. Export route reuses the screen's `@eristack/data-grid` query with a large `pageSize`; map items → `string[][]`.
+1. Export route reuses the screen's `@eristack/runtime/data-grid` query with a large `pageSize`; map items → `string[][]`.
 2. Money cells = `money.amount` / `amountString()` — never `Number()`; IDs keep leading zeros.
 3. Driver module: `format === "csv"` → stub; `"xlsx"` → ExcelJS (`ws.columns` from `SpreadsheetColumn`, `addRow(record)`), export one `spreadsheet` renderer.
 4. `Content-Disposition: attachment; filename="x.csv|xlsx"`; consider `\uFEFF` BOM for Windows Excel.
-5. > ~20k rows → `@eristack/outbox` worker → `@eristack/files/file-manager` upload + `@eristack/checksum` → presigned link.
+5. > ~20k rows → `@eristack/runtime/outbox` worker → `@eristack/files/file-manager` upload + `@eristack/checksum` → presigned link.
 
 ## Do not
 
 - Ship stub `"xlsx"` output (`PK-stub-xlsx:` marker, not a file).
 - Expect multi-sheet CSV, formulas, styles, or merged cells in the model — driver concerns.
 - Parse spreadsheets here — SheetJS in app.
+
 

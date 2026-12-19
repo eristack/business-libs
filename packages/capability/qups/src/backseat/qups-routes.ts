@@ -1,4 +1,4 @@
-import { requireParam } from "@eristack/backseat/adapters";
+import { requireParam } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
 import { calculateLine, patchLine } from "../core/calculate.js";
 import type { QupsApi } from "../core/create-qups.js";
@@ -43,3 +43,4 @@ export function createQupsRoutes(qups: QupsApi) {
     handler: (ctx: BackseatHandlerContext) => Promise<BackseatResponse>;
   }>;
 }
+

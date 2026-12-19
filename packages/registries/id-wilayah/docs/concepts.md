@@ -45,7 +45,7 @@ Every kind has English metadata in `ID_ADMIN_UNIT_KIND_META`:
 | --- | --- | --- |
 | Validate official digit lengths | `normalizeAdminDivisionCode` | — |
 | Resolve name/kind for a known code | `createAdminDivisionRegistry` or `/bundled` | — |
-| Which rows appear in pickers | — | Drizzle masters + `@eristack/data-grid` |
+| Which rows appear in pickers | — | Drizzle masters + `@eristack/runtime/data-grid` |
 | Deactivated divisions | — | `deactivatedAt` on app rows; keep stored code on old documents |
 | Sub-village (hamlet / RW / RT) | `subVillageBundledRow`, `formatSubVillageLocalCode` | Your tables; merge rows into `createAdminDivisionRegistry` |
 | Production refresh | Re-run `pnpm sync:data` when publishing a dataset bump | Optional DB import from same JSON |
@@ -88,3 +88,4 @@ Do not hot-link external URLs at runtime in ERP production — pin the package v
 | Country `ID` validation | `@eristack/iso-3166` |
 | Postal line shape | `@eristack/address` |
 | UN/LOCODE ports | `@eristack/unlocode` |
+

@@ -7,7 +7,7 @@ description: "Use @eristack/rest / adapter jsonError envelopes — see @eristack
 
 ## Unified JSON errors
 
-Use `@eristack/rest` / adapter `jsonError` envelopes — see `@eristack/ai-knowledge#http-errors`.
+Use `@eristack/runtime/rest` / adapter `jsonError` envelopes — see `@eristack/ai-knowledge#http-errors`.
 
 | Code | When |
 | --- | --- |
@@ -19,7 +19,7 @@ Use `@eristack/rest` / adapter `jsonError` envelopes — see `@eristack/ai-knowl
 Transition handler example:
 
 ```ts
-import { jsonError } from "@eristack/rest"; // or express helper
+import { jsonError } from "@eristack/runtime/rest"; // or express helper
 
 if (!row) {
   return { status: 404, body: jsonError("NOT_FOUND", "Invoice not found") };
@@ -41,18 +41,18 @@ Include `version` in read responses. Require `If-Match` or body `version` on mut
 After successful transition or create:
 
 ```ts
-import { createEpoch } from "@eristack/epoch";
+import { createEpoch } from "@eristack/runtime/epoch";
 
 await epoch.bump({ scope: "invoices" });
 ```
 
-List/read handlers call `epoch.resolveCachePolicy` — TanStack Query client uses `@eristack/epoch/react` `useEpochCachePolicy`.
+List/read handlers call `epoch.resolveCachePolicy` — TanStack Query client uses `@eristack/runtime/epoch/react` `useEpochCachePolicy`.
 
 Stale list after transition usually means missing epoch bump, not wrong route map.
 
 ## Logging stale epoch (optional)
 
-`@eristack/epoch` supports `withEpochStaleLogging` for debugging cache mismatches in development.
+`@eristack/runtime/epoch` supports `withEpochStaleLogging` for debugging cache mismatches in development.
 
 ## 204 vs 200 on transition
 
@@ -60,3 +60,4 @@ Stale list after transition usually means missing epoch bump, not wrong route ma
 - **`200`** with updated row — when client needs fresh status without second GET
 
 Pick one convention per app; document in OpenAPI.
+

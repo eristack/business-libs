@@ -2,7 +2,7 @@ import {
   createDataGrid,
   type DataGridQueryInput,
   type DataGridResult,
-} from "@eristack/data-grid";
+} from "@eristack/runtime/data-grid";
 import { sessionDataGridSchema } from "../core/session-grid.js";
 import type { AuthSession, JwtAuth } from "../core/types.js";
 
@@ -20,3 +20,4 @@ export async function listSessionsGrid(
   const sessions = await jwtAuth.listActiveSessions(subject);
   return createDataGrid(sessionDataGridSchema).applyInMemory(sessions, query);
 }
+

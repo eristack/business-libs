@@ -9,7 +9,7 @@ import {
   serializeQuery,
   type DataGridQueryInput,
   type DataGridResult,
-} from "@eristack/data-grid";
+} from "@eristack/runtime/data-grid";
 import { formatDataGridSchema } from "../core/format-grid.js";
 
 export type MaybeAsync<T> = T | Promise<T>;
@@ -169,3 +169,4 @@ export function createDocNumberClient(
     },
   };
 }
+

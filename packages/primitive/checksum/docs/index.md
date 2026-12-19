@@ -52,7 +52,7 @@ normalizeChecksumHex(claimed);   // "9f86d0…" for storage
 ## Works with
 
 - `@eristack/files/file-manager` — store `sha256Hex(bytes)` in the app's file table beside the `FileRef`.
-- `@eristack/idempotency` — request-body hashing is built in there; do not duplicate.
+- `@eristack/runtime/idempotency` — request-body hashing is built in there; do not duplicate.
 - `@eristack/messaging/comms` webhooks — vendor signature schemes are HMAC; use `node:crypto` HMAC, then `checksumEquals` for the compare.
 
 ## For agents
@@ -63,6 +63,7 @@ normalizeChecksumHex(claimed);   // "9f86d0…" for storage
 ## Next
 
 - [Getting started](./getting-started.md) — persist digests in Drizzle and verify on download.
+
 
 
 

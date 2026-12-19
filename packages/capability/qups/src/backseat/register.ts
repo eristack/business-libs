@@ -1,4 +1,4 @@
-import { registerMountedRoutes } from "@eristack/backseat/adapters";
+import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { calculateLine } from "../core/calculate.js";
 import { createQups, type CreateQupsOptions, type QupsApi } from "../core/create-qups.js";
@@ -41,3 +41,4 @@ export {
   createBackseatPricingProfileStore,
 } from "./stores.js";
 export { QUPS_COLLECTIONS } from "./collections.js";
+

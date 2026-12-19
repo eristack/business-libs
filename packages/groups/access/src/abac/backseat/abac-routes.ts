@@ -1,4 +1,4 @@
-import { requireParam } from "@eristack/backseat/adapters";
+import { requireParam } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
 import type { Abac, AbacContext } from "../core/types.js";
 
@@ -38,3 +38,4 @@ export function createAbacRoutes(abac: Abac) {
     handler: (ctx: BackseatHandlerContext) => Promise<BackseatResponse>;
   }>;
 }
+

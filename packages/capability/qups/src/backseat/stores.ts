@@ -1,4 +1,4 @@
-import { asDate } from "@eristack/backseat/adapters";
+import { asDate } from "@eristack/runtime/store/adapters";
 import type { BackseatStore } from "@eristack/backseat";
 import type { ModifierKind } from "../core/modifier.js";
 import type { QupsTruthMode } from "../core/qups.js";
@@ -204,3 +204,4 @@ export function createBackseatPricingLineStore(
     },
   };
 }
+

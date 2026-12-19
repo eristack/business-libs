@@ -14,7 +14,7 @@ Browser prototypes use IndexedDB (`@eristack/backseat/store`). **Express mirrors
 import {
   createBackseatDocumentTables,
   createDrizzleBackseatStore,
-} from "@eristack/backseat/drizzle";
+} from "@eristack/runtime/store/drizzle";
 import { bootWorkshopServer } from "@eristack/backseat/workshop";
 ```
 
@@ -108,10 +108,10 @@ Other helpers on `@eristack/backseat/testing`: `assertDataGridEnvelope`, `isSafe
 
 ## Express error envelope
 
-Workshop proxies should not copy-paste mappers — use `@eristack/backseat/express`:
+Workshop proxies should not copy-paste mappers — use `@eristack/runtime/store/express`:
 
 ```ts
-import { createAsyncHandler } from "@eristack/backseat/express";
+import { createAsyncHandler } from "@eristack/runtime/store/express";
 
 const asyncHandler = createAsyncHandler();
 app.all("/api/*", asyncHandler(async (req, res) => {
@@ -126,3 +126,4 @@ Load `@eristack/ai-knowledge#http-errors` for status/code table and client handl
 
 - [Graduation](./graduation.md) — Horizon A → B checklist
 - `@eristack/ai-knowledge#backseat-then-backend` — canonical derive-backend guide
+

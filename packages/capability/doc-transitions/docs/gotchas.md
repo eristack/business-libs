@@ -19,7 +19,7 @@ Some actions may patch lines without changing status — those belong on a **dif
 
 ## Multiple concurrent transitions
 
-Use optimistic locking (`version` column) and return `CONFLICT_VERSION` from `@eristack/rest` jsonError — transitions do not replace row versioning.
+Use optimistic locking (`version` column) and return `CONFLICT_VERSION` from `@eristack/runtime/rest` jsonError — transitions do not replace row versioning.
 
 ## Renaming actions after ship
 
@@ -32,3 +32,4 @@ No subprocesses, timers, or role swimlanes — use app workflow tables if you ne
 ## Status field vs display label
 
 Store machine values (`unposted`) in SQL; format labels in UI. Do not use display strings as PBAC table keys.
+

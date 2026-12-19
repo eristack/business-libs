@@ -13,4 +13,5 @@ sources:
 
 Load **one file**: `knowledge/idempotency-and-outbox.md`.
 
-Four layers: client key → `@eristack/idempotency` → domain UNIQUE → `@eristack/outbox`. Ledger dedup lives in `@eristack/hash-chained-ledger` (`idempotencyKey` on append).
+Four layers: client key → `@eristack/runtime/idempotency` → domain UNIQUE → `@eristack/runtime/outbox`. Ledger dedup lives in `@eristack/hash-chained-ledger` (`idempotencyKey` on append).
+

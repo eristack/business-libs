@@ -5,7 +5,7 @@ description: Install openDrizzle, resolve sqlite vs Postgres from env, run diale
 
 # Getting started
 
-Pair with `@eristack/drizzle/kit-helpers` for drizzle-kit configs and `@eristack/health` for readiness probes. Full composition root: `@eristack/ai-knowledge#app-wiring`.
+Pair with `@eristack/drizzle/kit-helpers` for drizzle-kit configs and `@eristack/runtime/health` for readiness probes. Full composition root: `@eristack/ai-knowledge#app-wiring`.
 
 ## Install
 
@@ -48,7 +48,7 @@ Defaults: sqlite file `data/app.sqlite` under `process.cwd()`, pool `max: 5`, `i
 ### Health
 
 ```ts
-import { registerCheck } from "@eristack/health";
+import { registerCheck } from "@eristack/runtime/health";
 
 registerCheck("database", async () => {
   const { location, dialect } = await databasePromise;
@@ -62,11 +62,12 @@ registerCheck("database", async () => {
 
 ## Do not
 
-- Call `openDrizzle` from `@eristack/access/jwt-auth`, `@eristack/epoch`, or other table packages.
+- Call `openDrizzle` from `@eristack/access/jwt-auth`, `@eristack/runtime/epoch`, or other table packages.
 - Open a second pool inside adapters — inject `db` from the app compose root.
 
 ## Exports
 
 `openDrizzle`, `resolveAppDbDialect`, `redactDatabaseLocation`, and related option/result types.
+
 
 

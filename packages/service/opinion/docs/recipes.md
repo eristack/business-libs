@@ -11,7 +11,7 @@ description: See OpenAPI compose — merge invoice + PO + doc-number format rout
 import { createDocumentRoutes, createOpinionRouter } from "@eristack/opinion";
 import { mountOpinionRouter } from "@eristack/opinion/express";
 import { publicationGraph, registerTransitionGraph, transitionPolicyId } from "@eristack/doc-transitions";
-import { executeDrizzleList } from "@eristack/data-grid/drizzle";
+import { executeDrizzleList } from "@eristack/runtime/data-grid/drizzle";
 
 registerTransitionGraph(pbac, { entityKey: "invoice", graph: publicationGraph });
 
@@ -56,3 +56,4 @@ createDocumentRoutes({
 ## Horizon A Backseat
 
 Register same paths on `@eristack/backseat` with in-memory handlers; swap to Drizzle handlers without changing client SDK paths.
+

@@ -19,7 +19,7 @@ export const erpCollections = erpCollectionManifests([
 ]);
 ```
 
-- **JSON blob path (workshop):** omit `row` — use `createDrizzleBackseatStore` + `backseat_documents` (`@eristack/backseat/drizzle`).
+- **JSON blob path (workshop):** omit `row` — use `createDrizzleBackseatStore` + `backseat_documents` (`@eristack/runtime/store/drizzle`).
 - **Normalized tables:** implement `row.toRow` / `row.fromRow`; keep migrations in app `schema.ts` using `dialectText`, `dialectJsonMap`, etc.
 - **Domain port:** depend on `CollectionDocumentStore` from `@eristack/backseat` (same as `BackseatStore` pick).
 
@@ -78,8 +78,8 @@ CI fails when Express drops a Backseat route or list shape drifts — not when h
 ## What ships later
 
 - SQL DDL + dual-dialect migrations from manifests.
-- Shared list projection wiring to `@eristack/data-grid`.
-- Idempotent create flag → `@eristack/idempotency` + domain UNIQUE.
+- Shared list projection wiring to `@eristack/runtime/data-grid`.
+- Idempotent create flag → `@eristack/runtime/idempotency` + domain UNIQUE.
 
 Until then, manifests + manual mappers + mirror smoke are the supported path.
 
@@ -87,3 +87,4 @@ Until then, manifests + manual mappers + mirror smoke are the supported path.
 
 - Open a second Drizzle pool inside generated code — inject `db` from `openDrizzle`.
 - Start codegen before B3 column helpers are in the app schema.
+

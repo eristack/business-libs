@@ -60,11 +60,11 @@ import {
   writeTicketFile,
 } from "@eristack/ai-ticket-generator";
 
-const pkgDir = findPackageDir(repoRoot, "@eristack/data-grid");
+const pkgDir = findPackageDir(repoRoot, "@eristack/runtime/data-grid");
 const sub = loadSubscription(pkgDir);
 
 const input = {
-  package: "@eristack/data-grid",
+  package: "@eristack/runtime/data-grid",
   title: "Commit-on-blur helper",
   summary: "…",
   userStory: "…",
@@ -111,3 +111,4 @@ Redirect those to consumer-app code or a different package rather than forcing a
 - [Subscription](./subscription.md) — keep scope accurate
 - [Workflow](./workflow.md)
 - [Recipes](./recipes.md)
+

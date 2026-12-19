@@ -349,10 +349,10 @@ export const recipes = [
       "comparewallvalues",
       "decimal string"
     ],
-    "rationale": "Use @eristack/data-grid for schema-aware list queries. For decimal money columns (unitPrice, amounts as strings) set schema type decimal or money — applyInMemory sort/filter without Number(). Use type number only for true numeric columns (qty counts). Prefer advanced filters and search mode as separate modes. Skip data-grid on tiny household registers (~20 rows) — Query + table only. Load @eristack/data-grid#data-grid-core.",
+    "rationale": "Use @eristack/runtime/data-grid for schema-aware list queries. For decimal money columns (unitPrice, amounts as strings) set schema type decimal or money — applyInMemory sort/filter without Number(). Use type number only for true numeric columns (qty counts). Prefer advanced filters and search mode as separate modes. Skip data-grid on tiny household registers (~20 rows) — Query + table only. Load @eristack/runtime#data-grid-core.",
     "packages": [
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core",
           "data-grid-adapters"
@@ -401,7 +401,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
@@ -455,10 +455,10 @@ export const recipes = [
       "tanstack query invalidate",
       "bumpmany"
     ],
-    "rationale": "Use @eristack/epoch for headless per-scope version counters: bump after mutations, resolveCachePolicy returns use-cache vs refetch for TanStack Query; useEpochInvalidation(scope, queryKey, { exact: true }) binds a detail query without prefix refetch. Drizzle default; client/react/express/backseat adapters. Read docs/getting-started.md only. Load @eristack/epoch#epoch-core.",
+    "rationale": "Use @eristack/runtime/epoch for headless per-scope version counters: bump after mutations, resolveCachePolicy returns use-cache vs refetch for TanStack Query; useEpochInvalidation(scope, queryKey, { exact: true }) binds a detail query without prefix refetch. Drizzle default; client/react/express/backseat adapters. Read docs/getting-started.md only. Load @eristack/runtime#epoch-core.",
     "packages": [
       {
-        "name": "@eristack/epoch",
+        "name": "@eristack/runtime",
         "skills": [
           "epoch-core",
           "epoch-adapters"
@@ -864,7 +864,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
@@ -968,14 +968,14 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-adapters"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/idempotency",
+        "name": "@eristack/runtime",
         "skills": [
           "idempotency-adapters"
         ],
@@ -1073,7 +1073,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
@@ -1141,7 +1141,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/epoch",
+        "name": "@eristack/runtime",
         "skills": [
           "epoch-core"
         ],
@@ -1192,10 +1192,10 @@ export const recipes = [
       "vercel logs",
       "log drain"
     ],
-    "rationale": "Use @eristack/logger for JSON-lines server logging with injectable requestId, userId, and tenantId context. Express: createLoggerMiddleware. Nest: LoggerModule.forRoot + LoggingInterceptor. Alpha infra — see repo planning/ideas.md. Load @eristack/logger#logger-core.",
+    "rationale": "Use @eristack/runtime/logger for JSON-lines server logging with injectable requestId, userId, and tenantId context. Express: createLoggerMiddleware. Nest: LoggerModule.forRoot + LoggingInterceptor. Alpha infra — see repo planning/ideas.md. Load @eristack/runtime#logger-core.",
     "packages": [
       {
-        "name": "@eristack/logger",
+        "name": "@eristack/runtime",
         "skills": [
           "logger-core"
         ],
@@ -1214,10 +1214,10 @@ export const recipes = [
       "express route table",
       "nest route module"
     ],
-    "rationale": "Use @eristack/rest to define HTTP routes as data, mount on Express or Nest, and emit minimal OpenAPI 3.1 paths. Compose with jwt-auth guards and data-grid list handlers in app modules. Load @eristack/rest#rest-core.",
+    "rationale": "Use @eristack/runtime/rest to define HTTP routes as data, mount on Express or Nest, and emit minimal OpenAPI 3.1 paths. Compose with jwt-auth guards and data-grid list handlers in app modules. Load @eristack/runtime#rest-core.",
     "packages": [
       {
-        "name": "@eristack/rest",
+        "name": "@eristack/runtime",
         "skills": [
           "rest-core"
         ],
@@ -1325,7 +1325,7 @@ export const recipes = [
       "document api scaffold",
       "patch /:id/:action"
     ],
-    "rationale": "Use @eristack/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/rest. Load @eristack/opinion#opinion-core.",
+    "rationale": "Use @eristack/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/runtime/rest. Load @eristack/opinion#opinion-core.",
     "packages": [
       {
         "name": "@eristack/opinion",
@@ -1335,7 +1335,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/rest",
+        "name": "@eristack/runtime",
         "skills": [
           "rest-core"
         ],
@@ -1475,7 +1475,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/epoch",
+        "name": "@eristack/runtime",
         "skills": [
           "epoch-core"
         ],
@@ -1694,7 +1694,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
@@ -1983,10 +1983,10 @@ export const recipes = [
       "b2b api",
       "idempotency store"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — middleware order rate-limit → api-key → idempotency → handler; Drizzle idempotency store in prod (memory tests only). Load @eristack/rate-limit#rate-limit-core.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — middleware order rate-limit → api-key → idempotency → handler; Drizzle idempotency store in prod (memory tests only). Load @eristack/runtime#rate-limit-core.",
     "packages": [
       {
-        "name": "@eristack/rate-limit",
+        "name": "@eristack/runtime",
         "skills": [
           "rate-limit-core"
         ],
@@ -2000,7 +2000,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/idempotency",
+        "name": "@eristack/runtime",
         "skills": [
           "idempotency-core"
         ],
@@ -2018,10 +2018,10 @@ export const recipes = [
       "duplicate payment post",
       "idempotency middleware"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — Drizzle store, scoped runScoped, wrapIdempotentHandler; memory store unit tests only. Load @eristack/idempotency#idempotency-adapters.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — Drizzle store, scoped runScoped, wrapIdempotentHandler; memory store unit tests only. Load @eristack/runtime#idempotency-adapters.",
     "packages": [
       {
-        "name": "@eristack/idempotency",
+        "name": "@eristack/runtime",
         "skills": [
           "idempotency-adapters"
         ],
@@ -2058,10 +2058,10 @@ export const recipes = [
       "reliable email",
       "po confirmation email"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — @eristack/outbox enqueue in TX; comms/payment claim-before-vendor; derived idempotency keys in workers. Load @eristack/outbox#outbox-core.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — @eristack/runtime/outbox enqueue in TX; comms/payment claim-before-vendor; derived idempotency keys in workers. Load @eristack/runtime#outbox-core.",
     "packages": [
       {
-        "name": "@eristack/outbox",
+        "name": "@eristack/runtime",
         "skills": [
           "outbox-core"
         ],
@@ -2098,10 +2098,10 @@ export const recipes = [
       "throttle api",
       "too many requests"
     ],
-    "rationale": "@eristack/rate-limit createRateLimiter — memory for tests/dev; Redis at app edge in prod. Load @eristack/rate-limit#rate-limit-core.",
+    "rationale": "@eristack/runtime/rate-limit createRateLimiter — memory for tests/dev; Redis at app edge in prod. Load @eristack/runtime#rate-limit-core.",
     "packages": [
       {
-        "name": "@eristack/rate-limit",
+        "name": "@eristack/runtime",
         "skills": [
           "rate-limit-core"
         ],
@@ -2336,10 +2336,10 @@ export const recipes = [
       "liveness probe",
       "k8s health"
     ],
-    "rationale": "@eristack/health createHealthRegistry + express/nest handlers — app registers Drizzle ping checks. Load @eristack/health#health-core.",
+    "rationale": "@eristack/runtime/health createHealthRegistry + express/nest handlers — app registers Drizzle ping checks. Load @eristack/runtime#health-core.",
     "packages": [
       {
-        "name": "@eristack/health",
+        "name": "@eristack/runtime",
         "skills": [
           "health-core"
         ],
@@ -2398,10 +2398,10 @@ export const recipes = [
       "serverless express handler",
       "vercel adapter"
     ],
-    "rationale": "@eristack/vercel-adapters createVercelExpressHandler — pair with @eristack/logger requestId. Load @eristack/vercel-adapters#vercel-adapters-core.",
+    "rationale": "@eristack/runtime/vercel-adapters createVercelExpressHandler — pair with @eristack/runtime/logger requestId. Load @eristack/runtime#vercel-adapters-core.",
     "packages": [
       {
-        "name": "@eristack/vercel-adapters",
+        "name": "@eristack/runtime",
         "skills": [
           "vercel-adapters-core"
         ],

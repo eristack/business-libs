@@ -15,7 +15,7 @@ export default defineConfig(
     "@eristack/entity-id/drizzle",
     "@eristack/backseat",
     "@eristack/backseat/store",
-    "@eristack/backseat/adapters",
+    "@eristack/runtime/store/adapters",
     "@eristack/money",
     "decimal.js",
     "drizzle-orm",
@@ -25,3 +25,4 @@ export default defineConfig(
   ],
   }),
 );
+

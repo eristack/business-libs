@@ -41,8 +41,8 @@ export function createListFormatsAction(config: RestDocNumberConfig) {
   ): Promise<RestResponse<
     | {
         items: FormatBody[];
-        pageInfo: import("@eristack/data-grid").PageInfo;
-        query: import("@eristack/data-grid").DataGridQuery;
+        pageInfo: import("@eristack/runtime/data-grid").PageInfo;
+        query: import("@eristack/runtime/data-grid").DataGridQuery;
       }
     | RestErrorBody
   >> => {
@@ -307,3 +307,4 @@ export function createRestActions(config: RestDocNumberConfig) {
     preview: createPreviewAction(config),
   };
 }
+

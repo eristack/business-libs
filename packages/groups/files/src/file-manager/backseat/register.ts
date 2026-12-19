@@ -1,4 +1,4 @@
-import { normalizeBasePath, registerRestLikeRoutes } from "@eristack/backseat/adapters";
+import { normalizeBasePath, registerRestLikeRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createMemoryStorageDriver } from "../core/memory-driver.js";
 import { createFileManager } from "../core/create-file-manager.js";
@@ -42,3 +42,4 @@ export function registerFileManagerBackseat(
 export { createBackseatFileRecordStore } from "./file-record-store.js";
 export { FILE_MANAGER_COLLECTIONS } from "./collections.js";
 export { createFileManagerRestRoutes } from "./file-routes.js";
+

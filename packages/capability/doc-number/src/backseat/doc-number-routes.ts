@@ -1,7 +1,7 @@
 import {
   joinRoutePath,
   registerRestLikeRoutes,
-} from "@eristack/backseat/adapters";
+} from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createRestActions } from "../rest/index.js";
 
@@ -55,3 +55,4 @@ export function registerDocNumberRestRoutes(
     },
   ]);
 }
+

@@ -32,7 +32,7 @@ verifyApiKey(presented, row.hash, PEPPER);              // boolean; false on bad
 1. Table `api_keys(key_id unique, hash, partner_id, tenant_id, label, created_at, last_used_at, revoked_at)` — no `key` column.
 2. `API_KEY_PEPPER` from env/secret manager; rotate by verify-old → re-hash-new.
 3. Express middleware: same 401 for unknown keyId and bad secret; skip when `revoked_at` set; set `req.partner`.
-4. Route chain: `@eristack/rate-limit` (IP) → `requireApiKey` → `@eristack/idempotency` `wrapIdempotentHandler` scoped by partner → handler. Recipe `platform-api-guard`.
+4. Route chain: `@eristack/runtime/rate-limit` (IP) → `requireApiKey` → `@eristack/runtime/idempotency` `wrapIdempotentHandler` scoped by partner → handler. Recipe `platform-api-guard`.
 5. Authorization via `@eristack/access/rbac` subject `apikey:<keyId>`; log `keyId` only.
 
 ## Do not
@@ -41,4 +41,5 @@ verifyApiKey(presented, row.hash, PEPPER);              // boolean; false on bad
 - Put keys in URLs or logs.
 - Compare hashes with `===` — always `verifyApiKey`.
 - Delete key rows on revoke — timestamp them.
+
 

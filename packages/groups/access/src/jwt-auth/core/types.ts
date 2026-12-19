@@ -129,13 +129,13 @@ export interface JwtAuth {
    */
   listActiveSessions(subject: string): Promise<AuthSession[]>;
   /**
-   * Active sessions (refresh tips) for a subject — `@eristack/data-grid` result.
+   * Active sessions (refresh tips) for a subject — `@eristack/runtime/data-grid` result.
    * @deprecated Use listActiveSessions plus @eristack/jwt-auth/session-grid. Removed with the group migration.
    */
   listSessions(
     subject: string,
-    query?: import("@eristack/data-grid").DataGridQueryInput,
-  ): Promise<import("@eristack/data-grid").DataGridResult<AuthSession>>;
+    query?: import("@eristack/runtime/data-grid").DataGridQueryInput,
+  ): Promise<import("@eristack/runtime/data-grid").DataGridResult<AuthSession>>;
   /**
    * Revoke a session by record id. `subject` must own the session.
    * Revokes the entire refresh family (device/session).
@@ -172,3 +172,4 @@ export interface JwtAuthConfig {
   /** Extra claims always merged into access tokens. */
   defaultClaims?: JwtClaims;
 }
+

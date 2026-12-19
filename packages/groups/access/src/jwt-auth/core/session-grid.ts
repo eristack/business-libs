@@ -1,4 +1,4 @@
-import type { DataGridSchema } from "@eristack/data-grid";
+import type { DataGridSchema } from "@eristack/runtime/data-grid";
 
 /** Schema for `listSessions` / sessions grid endpoints. */
 export const sessionDataGridSchema = {
@@ -26,3 +26,4 @@ export const sessionDataGridSchema = {
   defaultMode: "advanced",
   defaultPageMode: "offset",
 } as const satisfies DataGridSchema;
+

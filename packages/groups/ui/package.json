@@ -213,7 +213,7 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@eristack/data-grid": "^0.2.0",
+    "@eristack/runtime": "^0.1.0",
     "@eristack/money": "^0.3.0",
     "@eristack/percent": "^0.1.0",
     "@eristack/access": "^0.1.0",
@@ -225,7 +225,7 @@
     "tailwindcss": "^3.0.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
-    "@eristack/data-grid": {
+    "@eristack/runtime": {
       "optional": true
     },
     "@eristack/money": {
@@ -257,7 +257,7 @@
     }
   },
   "devDependencies": {
-    "@eristack/data-grid": "workspace:*",
+    "@eristack/runtime": "workspace:*",
     "@eristack/money": "workspace:*",
     "@eristack/percent": "workspace:*",
     "@eristack/access": "workspace:*",

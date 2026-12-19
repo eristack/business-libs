@@ -1,7 +1,7 @@
 import {
   businessPolicyDenied,
   requireParam,
-} from "@eristack/backseat/adapters";
+} from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
 import { BusinessPolicyDeniedError } from "../core/errors.js";
 import type { Pbac, PbacInput } from "../core/types.js";
@@ -43,3 +43,4 @@ export function createPbacRoutes(pbac: Pbac) {
     handler: (ctx: BackseatHandlerContext) => Promise<BackseatResponse>;
   }>;
 }
+

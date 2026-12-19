@@ -13,7 +13,7 @@ sidebar_position: 1
 Use this package when you need:
 
 - A predictable REST map across invoices, orders, journals, and masters
-- Declarative routes on `@eristack/rest` with optional Express/Nest mount helpers
+- Declarative routes on `@eristack/runtime/rest` with optional Express/Nest mount helpers
 - OpenAPI fragments for document resources (`documentRoutesOpenApiDocument`)
 - Transition endpoints that match `@eristack/doc-transitions` action names
 
@@ -23,7 +23,7 @@ Use this package when you need:
 - **Partial implementation** — omit roles you have not built yet (`createDocumentRoutes` skips missing handlers)
 - **String-first JSON** — money, qty, dates use `@eristack/money`, `@eristack/uom`, `@eristack/timestamp`
 - **Lists use data-grid** — list handler returns `{ items, pageInfo, query }`
-- **OpenAPI composition** — merge with doc-number, pbac, and app routes via `@eristack/rest`
+- **OpenAPI composition** — merge with doc-number, pbac, and app routes via `@eristack/runtime/rest`
 
 ## Subpaths
 
@@ -45,3 +45,4 @@ Use this package when you need:
 - [Gotchas](./gotchas.md) — PUT vs PATCH, partial routers, policy order
 - [Recipes](./recipes.md) — invoice API, composed OpenAPI, Backseat prototype
 - [API reference](./api-reference.md) — exports cheat-sheet
+

@@ -64,7 +64,7 @@ formatPersonSortable(ada);                     // "Lovelace, Ada"
 - `@eristack/contact` — channels reference the person row; `formatPersonDisplay` for the contact label.
 - `@eristack/phone`, `@eristack/email-address` — separate columns/tables, composed in the same handler.
 - `@eristack/entity-id` — `entityIdColumn` PK for `persons`.
-- `@eristack/data-grid` — sort by `family_name, given_name` columns, not by a formatted string.
+- `@eristack/runtime/data-grid` — sort by `family_name, given_name` columns, not by a formatted string.
 
 ## For agents
 
@@ -74,3 +74,4 @@ formatPersonSortable(ada);                     // "Lovelace, Ada"
 ## Next
 
 - [Getting started](./getting-started.md) — Drizzle table with CHECK on gender, Zod at the boundary, party handler composing person + phone + email, display/sort in lists, and gotchas.
+

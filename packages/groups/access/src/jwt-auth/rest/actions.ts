@@ -324,8 +324,8 @@ export function createListSessionsAction(config: RestAuthConfig) {
     RestResponse<
       | {
           items: AuthSessionBody[];
-          pageInfo: import("@eristack/data-grid").PageInfo;
-          query: import("@eristack/data-grid").DataGridQuery;
+          pageInfo: import("@eristack/runtime/data-grid").PageInfo;
+          query: import("@eristack/runtime/data-grid").DataGridQuery;
         }
       | ReturnType<typeof toErrorResponse>["body"]
     >
@@ -435,3 +435,4 @@ export function createRestActions(config: RestAuthConfig) {
     revokeSession: createRevokeSessionAction(config),
   };
 }
+

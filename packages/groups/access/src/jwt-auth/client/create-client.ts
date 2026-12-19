@@ -10,7 +10,7 @@ import {
   serializeQuery,
   type DataGridQueryInput,
   type DataGridResult,
-} from "@eristack/data-grid";
+} from "@eristack/runtime/data-grid";
 import { sessionDataGridSchema } from "../core/session-grid.js";
 
 export type AuthStatus = "unknown" | "authenticated" | "anonymous";
@@ -439,3 +439,4 @@ export function createJwtAuthClient(config: JwtAuthClientConfig): JwtAuthClient 
 
   return client;
 }
+

@@ -90,7 +90,7 @@ listFormats(
 ): Promise<DataGridResult<FormatRecord>>
 ```
 
-The implementation is one line of intent: load every record for the key from the store, then hand it to [`@eristack/data-grid`](/docs/data-grid).
+The implementation is one line of intent: load every record for the key from the store, then hand it to [`@eristack/runtime/data-grid`](/docs/data-grid).
 
 ```ts
 createDataGrid(formatDataGridSchema).applyInMemory(rows, query);
@@ -184,3 +184,4 @@ Wiring, bodies, status codes, and the React hooks are in [HTTP & UI adapters](./
 - [HTTP & UI adapters](./http-and-ui.md) — expose this API to a settings screen
 - [Stores & Drizzle](./stores.md) — where the records live
 - [Data Grid docs](/docs/data-grid) — the full query language
+

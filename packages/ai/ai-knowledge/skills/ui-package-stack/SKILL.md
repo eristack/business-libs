@@ -20,7 +20,7 @@ sources:
 
 1. `@eristack/ui/design-system` — import `./tokens.css`, wrap app in `DensityProvider` from `./react`.
 2. Domain fields — headless hooks first; `form-ui` for styled inputs.
-3. Lists — `@eristack/ui/list-shell` + `@eristack/data-grid/react` query sync.
+3. Lists — `@eristack/ui/list-shell` + `@eristack/runtime/data-grid/react` query sync.
 4. Docs — `@eristack/ui/doc-shell` + `@eristack/ui/line-grid` for QUPS lines; `@eristack/ui/spreadsheet-operator` for keyboard/active-grid (not xlsx).
 5. Actions — `@eristack/ui/policy-ui` with rbac/pbac checks from the app.
 
@@ -33,7 +33,8 @@ sources:
 
 - Put QUPS math in UI packages — call `@eristack/qups` from `line-grid` only.
 - Ship `@eristack/feature-*` screens from this stack.
-- Duplicate filter JSON parsers — use `@eristack/data-grid` parse/serialize.
+- Duplicate filter JSON parsers — use `@eristack/runtime/data-grid` parse/serialize.
 
 See **knowledge/ui-package-stack.md** for ship order, peer table, and end-to-end wiring.
+
 

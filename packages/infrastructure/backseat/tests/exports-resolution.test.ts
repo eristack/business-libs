@@ -18,3 +18,4 @@ describe("@eristack/backseat package exports", () => {
     expect(mod.createIndexedDbBackseatStore).toBeTypeOf("function");
   });
 });
+

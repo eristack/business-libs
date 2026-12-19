@@ -46,7 +46,7 @@ export async function roundingRegistryFor(tenantId: string) {
 }
 ```
 
-Cache per tenant and invalidate on admin save (`@eristack/epoch` scope `rounding-policies` if you already use it).
+Cache per tenant and invalidate on admin save (`@eristack/runtime/epoch` scope `rounding-policies` if you already use it).
 
 ## Round once, at the boundary
 
@@ -119,3 +119,4 @@ it("unknown policy throws", () => {
   expect(() => policies.roundingFor({ policyId: "nope" })).toThrow(RoundingPolicyNotFoundError);
 });
 ```
+

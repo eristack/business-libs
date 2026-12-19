@@ -19,8 +19,8 @@ Eristack tables take the dialect as an argument, so keep the dialect in one plac
 
 ```ts
 // src/db/schema.ts
-import { createIdempotencyTables } from "@eristack/idempotency/drizzle";
-import { createOutboxTables } from "@eristack/outbox/drizzle";
+import { createIdempotencyTables } from "@eristack/runtime/idempotency/drizzle";
+import { createOutboxTables } from "@eristack/runtime/outbox/drizzle";
 import { createRbacTables } from "@eristack/access/rbac/drizzle";
 import { entityIdColumn } from "@eristack/entity-id/drizzle";
 import { pgTable, text } from "drizzle-orm/pg-core";
@@ -140,5 +140,6 @@ it("reads the URL from env", () => {
   expect(eristackTestSqliteConfig("./schema.ts").out).toBe("./drizzle/sqlite");
 });
 ```
+
 
 

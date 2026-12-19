@@ -25,7 +25,7 @@ Includes paths for each role in `DOCUMENT_ROUTE_SPECS` under `basePath`.
 ```ts
 import { documentRoutesOpenApiDocument } from "@eristack/opinion/openapi";
 import { docNumberFormatOpenApiDocument } from "@eristack/doc-number/rest";
-import { mergeOpenApiDocuments } from "@eristack/rest";
+import { mergeOpenApiDocuments } from "@eristack/runtime/rest";
 
 export const openApi = mergeOpenApiDocuments(
   {
@@ -53,8 +53,9 @@ Mount merged document on `/openapi.json` in Express or Nest alongside handlers â
 
 1. One `documentRoutesOpenApiDocument` call per opinion `basePath`
 2. Merge format/config routes from `@eristack/doc-number/rest`
-3. Add app-specific masters manually or via `@eristack/rest` route defs
+3. Add app-specific masters manually or via `@eristack/runtime/rest` route defs
 4. Regenerate client types in the app from merged spec (your codegen tool of choice)
 
 OpenAPI is the supported typed-client path â€” no separate RPC layer in eristack.
+
 

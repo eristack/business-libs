@@ -36,7 +36,7 @@ Constants: `DOCUMENT_ROUTE_SPECS` in core export.
 
 ## List query string
 
-Align with `@eristack/data-grid` serialized search params (filters, sort, page). Client helpers: `@eristack/data-grid/client`.
+Align with `@eristack/runtime/data-grid` serialized search params (filters, sort, page). Client helpers: `@eristack/runtime/data-grid/client`.
 
 ## Options response (app-defined)
 
@@ -61,3 +61,4 @@ Same route map for both. Masters may omit `transition` role or use a minimal gra
 ## Versioning
 
 Use row `version` or `updatedAt` epoch on `PUT`/`PATCH`/`DELETE`. On mismatch return `409 CONFLICT_VERSION` — see [Errors & epoch](./errors-and-epoch.md).
+

@@ -1,4 +1,4 @@
-import { joinRoutePath } from "@eristack/backseat/adapters";
+import { joinRoutePath } from "@eristack/runtime/store/adapters";
 import { createRestActions } from "../rest/index.js";
 
 type JwtAuthActions = ReturnType<typeof createRestActions>;
@@ -28,3 +28,4 @@ export function createJwtAuthRestRoutes(
     { method: "DELETE" as const, path: joinRoutePath(base, paths.revokeSession), name: "jwt-auth.revoke-session", handler: (req: Parameters<JwtAuthActions["revokeSession"]>[0]) => actions.revokeSession(req) },
   ];
 }
+

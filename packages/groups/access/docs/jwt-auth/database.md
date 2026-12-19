@@ -28,7 +28,7 @@ import {
 
 Supported dialects: `"pgsql"` | `"mysql"` | `"sqlite"`.
 
-> **The Postgres dialect is `"pgsql"`, not `"pg"` or `"postgres"`.** An unknown value throws at table-creation time. The same three names are used across every Eristack package, including [`@eristack/data-grid`](/docs/data-grid).
+> **The Postgres dialect is `"pgsql"`, not `"pg"` or `"postgres"`.** An unknown value throws at table-creation time. The same three names are used across every Eristack package, including [`@eristack/runtime/data-grid`](/docs/data-grid).
 
 Dialect-specific factories are exported when you prefer explicit types over the overloaded helper:
 
@@ -265,4 +265,5 @@ const store = createDrizzleRefreshTokenStore({ dialect: "sqlite", db, table });
 - [Sessions](./sessions.md) — what `listSessions` reads from these rows
 - [Recipes](./recipes.md) — full wiring, including Nest `registerAsync`
 - [Security](./security.md) — retention, revocation, secrets
+
 

@@ -8,12 +8,12 @@ const STACK_PACKAGE_MAP: Array<{ pattern: RegExp; packageName: string }> = [
   { pattern: /packages\/capability\/stock-movement\//, packageName: "@eristack/stock-movement" },
   { pattern: /packages\/capability\/financial-ledger\//, packageName: "@eristack/financial-ledger" },
   { pattern: /packages\/capability\/valuations\//, packageName: "@eristack/valuations" },
-  { pattern: /packages\/service\/data-grid\//, packageName: "@eristack/data-grid" },
+  { pattern: /packages\/service\/data-grid\//, packageName: "@eristack/runtime/data-grid" },
   { pattern: /packages\/service\/jwt-auth\//, packageName: "@eristack/access/jwt-auth" },
   { pattern: /packages\/service\/rbac\//, packageName: "@eristack/access/rbac" },
   { pattern: /packages\/service\/abac\//, packageName: "@eristack/access/abac" },
   { pattern: /packages\/service\/pbac\//, packageName: "@eristack/access/pbac" },
-  { pattern: /packages\/service\/epoch\//, packageName: "@eristack/epoch" },
+  { pattern: /packages\/service\/epoch\//, packageName: "@eristack/runtime/epoch" },
   { pattern: /packages\/service\/hash-chained-ledger\//, packageName: "@eristack/hash-chained-ledger" },
   { pattern: /packages\/infrastructure\/backseat\//, packageName: "@eristack/backseat" },
   { pattern: /packages\/ui\/multitab\//, packageName: "@eristack/ui/multitab" },
@@ -31,5 +31,6 @@ export function suggestPackageFromStackTrace(text: string): string | null {
   }
   return null;
 }
+
 
 

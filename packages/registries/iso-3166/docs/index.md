@@ -33,6 +33,7 @@ description: Assigned ISO 3166-1/2 country and subdivision codes — validate, n
 | --- | --- |
 | Port / locode fields | [`@eristack/unlocode`](/docs/unlocode/getting-started) (peer: iso-3166) |
 | Address formatting | [`@eristack/address`](/docs/address) — use iso-3166 when codes must be **assigned** |
-| List filters on country | [`@eristack/data-grid`](/docs/data-grid) + your master tables |
+| List filters on country | [`@eristack/runtime/data-grid`](/docs/data-grid) + your master tables |
 
 Next: [Getting started](./getting-started.md) · [Concepts](./concepts.md)
+

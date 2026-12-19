@@ -13,7 +13,7 @@ export default defineConfig(
     external: [
     "@eristack/backseat",
     "@eristack/backseat/store",
-    "@eristack/backseat/adapters",
+    "@eristack/runtime/store/adapters",
     "@eristack/hash-chained-ledger",
     "@eristack/hash-chained-ledger/backseat",
     "drizzle-orm",
@@ -23,3 +23,4 @@ export default defineConfig(
   ],
   }),
 );
+

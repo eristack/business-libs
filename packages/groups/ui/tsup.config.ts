@@ -23,7 +23,7 @@ export default defineConfig(
       "spreadsheet-operator/react/index": "src/spreadsheet-operator/react/index.ts",
     },
     external: [
-      "@eristack/data-grid",
+      "@eristack/runtime/data-grid",
       "@eristack/money",
       "@eristack/money/react",
       "@eristack/percent",

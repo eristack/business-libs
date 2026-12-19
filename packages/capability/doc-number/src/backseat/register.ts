@@ -1,4 +1,4 @@
-import { normalizeBasePath } from "@eristack/backseat/adapters";
+import { normalizeBasePath } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createRestActions, type RestDocNumberConfig } from "../rest/index.js";
 import { registerDocNumberRestRoutes } from "./doc-number-routes.js";
@@ -33,3 +33,4 @@ export function registerDocNumberBackseat(
 export { createBackseatFormatStore } from "./format-store.js";
 export { createBackseatSequenceStore } from "./sequence-store.js";
 export { DOC_NUMBER_COLLECTIONS, sequenceDocId } from "./collections.js";
+

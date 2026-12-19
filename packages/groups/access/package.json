@@ -498,7 +498,7 @@
     "@eristack/backseat": "^0.1.0",
     "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
     "@eristack/entity-id": "^0.1.0",
-    "@eristack/data-grid": "^0.2.0",
+    "@eristack/runtime": "^0.1.0",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
     "zod": "^4.0.0"
@@ -525,7 +525,7 @@
     "@eristack/entity-id": {
       "optional": true
     },
-    "@eristack/data-grid": {
+    "@eristack/runtime": {
       "optional": true
     },
     "@tanstack/react-form": {
@@ -562,7 +562,8 @@
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
     "zod": "^4.4.3",
-    "@eristack/data-grid": "workspace:*",
+    "@eristack/runtime": "workspace:*",
     "@eristack/entity-id": "workspace:*"
   }
 }
+

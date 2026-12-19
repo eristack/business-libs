@@ -33,7 +33,7 @@ renderEmailTemplate(tpl.text, vars);                                   // raw fo
 1. Table `email_templates(tenant_id, message_type, locale, subject, html, text)` unique per triple.
 2. Export a `MESSAGE_VARS[messageType]` contract; on save, reject `extractTemplateKeys(...)` keys not in it (they would render blank).
 3. Build `vars` as **display strings**: `formatMoney` from `@eristack/money`, dates in recipient zone/locale, absolute URLs.
-4. Render in the `@eristack/outbox` handler at send time; pass `msg.idempotencyKey` to `@eristack/messaging/comms` `send`.
+4. Render in the `@eristack/runtime/outbox` handler at send time; pass `msg.idempotencyKey` to `@eristack/messaging/comms` `send`.
 5. `escapeHtml: true` only for `html`; never for `text`/`subject`.
 
 ## Do not
@@ -41,4 +41,5 @@ renderEmailTemplate(tpl.text, vars);                                   // raw fo
 - Expect conditionals, loops, filters, or nested paths — precompute text in the app.
 - Pass raw numbers/Money/Date objects in `vars` — strings only.
 - Send from here — `@eristack/messaging/comms`.
+
 

@@ -36,7 +36,7 @@ const cal = createCalendarYearCalendar({
 });
 ```
 
-Map `PeriodMissingError` / `PERIOD_MISSING_CODE` in Express via `@eristack/backseat/express` or app mapper.
+Map `PeriodMissingError` / `PERIOD_MISSING_CODE` in Express via `@eristack/runtime/store/express` or app mapper.
 
 ## Checklist
 
@@ -56,3 +56,4 @@ Map `PeriodMissingError` / `PERIOD_MISSING_CODE` in Express via `@eristack/backs
 - Confuse `lockGraph` statuses with `PeriodStatus` strings
 - Expect auto-generated 12-month calendars — app owns period rows
 - Replace `@eristack/financial-ledger` — this package gates dates only
+

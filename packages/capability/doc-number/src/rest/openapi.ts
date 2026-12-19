@@ -3,7 +3,7 @@ import {
   type OpenApiDocument,
   type OpenApiEmitOptions,
   type RestRouteDef,
-} from "@eristack/rest";
+} from "@eristack/runtime/rest";
 
 const STUB = async (): Promise<{ status: number }> => ({ status: 501 });
 
@@ -84,3 +84,4 @@ export function docNumberFormatOpenApiDocument(
     version: version ?? "0.0.0",
   });
 }
+

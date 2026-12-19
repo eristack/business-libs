@@ -37,7 +37,7 @@ abac.registerPolicy({
 
 // Pure helpers for executeBackseatList prefilter + Drizzle scope SQL
 import { assignmentScopePrefilter, matchesAssignmentPair } from "@eristack/access/abac";
-import { assignmentScopeWhere } from "@eristack/data-grid/drizzle";
+import { assignmentScopeWhere } from "@eristack/runtime/data-grid/drizzle";
 
 assignmentScopePrefilter(user.assignments, doc); // empty assignments ⇒ false
 matchesAssignmentPair(user.assignments, doc.branchId, doc.trade);
@@ -47,4 +47,5 @@ matchesAssignmentPair(user.assignments, doc.branchId, doc.trade);
 ## Money in ABAC attrs
 
 Use **integer minor units** (`bookValueMinor`) or **decimal strings** in attrs — never JS `number` literals for currency. Compare with `@eristack/money` at policy boundaries if you need same-currency arithmetic; ABAC itself only sees plain attrs on `subject` / `resource`.
+
 

@@ -15,7 +15,7 @@ Every business app eventually needs the same five things: sign a user in, hand t
 - **Access tokens** — HS256 JWTs signed with your secret, short TTL (default `15m`), stateless verification
 - **Refresh tokens** — opaque random secrets, long TTL (default `30d`), stored as SHA-256 hashes, rotated on every use, with **family-wide revocation on reuse**
 - **Optional credentials** — username + password hashed with scrypt, in a table that is a *child* of your users
-- **Sessions** — active refresh tips per user, listable through [`@eristack/data-grid`](/docs/data-grid), revocable by id
+- **Sessions** — active refresh tips per user, listable through [`@eristack/runtime/data-grid`](/docs/data-grid), revocable by id
 - **Headless adapters** — Drizzle stores, framework-free REST actions, Express router, Nest module, browser client, React hooks
 
 ## What it is not
@@ -108,5 +108,6 @@ const rotated = await auth.refresh(tokens.refreshToken);
 
 ## Related packages
 
-- [`@eristack/data-grid`](/docs/data-grid) — `listSessions` returns a `DataGridResult`, so device lists filter, sort, and paginate like every other list in your product.
+- [`@eristack/runtime/data-grid`](/docs/data-grid) — `listSessions` returns a `DataGridResult`, so device lists filter, sort, and paginate like every other list in your product.
+
 

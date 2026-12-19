@@ -5,7 +5,7 @@ description: Bind FilterChipBar and FilterSheet to the @eristack/data-grid contr
 
 # Getting started
 
-Filter **state and JSON** come from `@eristack/data-grid` — this package is presentational chrome only. It does not fetch, evaluate filters, or trap focus. The app supplies editors (`@eristack/ui/form-ui`) and CSS.
+Filter **state and JSON** come from `@eristack/runtime/data-grid` — this package is presentational chrome only. It does not fetch, evaluate filters, or trap focus. The app supplies editors (`@eristack/ui/form-ui`) and CSS.
 
 ## Install
 
@@ -35,7 +35,7 @@ Peers: `data-grid@^0.2.0`, `form-ui@^0.1.0`.
 
 ```tsx
 import { useState } from "react";
-import { useDataGridList } from "@eristack/data-grid/react";
+import { useDataGridList } from "@eristack/runtime/data-grid/react";
 import { FilterChipBar, FilterSheet } from "@eristack/ui/filter-builder";
 import { MoneyInput, TimestampWallInput } from "@eristack/ui/form-ui";
 
@@ -138,4 +138,5 @@ Only the **committed** `query` goes to the URL; drafts in the sheet never touch 
 ## Exports
 
 `FilterChipBar`, `FilterSheet` + `FilterChipBarProps`, `FilterSheetProps`.
+
 

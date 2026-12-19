@@ -18,7 +18,7 @@ Partners integrating with your ERP (a 3PL posting shipment updates, a marketplac
 - Human login, sessions, refresh tokens — `@eristack/access/jwt-auth`.
 - Third-party OAuth clients (authorization codes, scopes, consent) — `@eristack/access/oauth/provider`.
 - Authorizing what the caller may do — attach the key row to a subject and use `@eristack/access/rbac` / `@eristack/access/pbac`.
-- Rate limiting or replay protection — `@eristack/rate-limit`, `@eristack/idempotency` (same guard chain, see below).
+- Rate limiting or replay protection — `@eristack/runtime/rate-limit`, `@eristack/runtime/idempotency` (same guard chain, see below).
 
 ## Install
 
@@ -69,10 +69,10 @@ Rate-limit first (cheap, protects the hash step from abuse), then authenticate, 
 
 ## Works with
 
-- `@eristack/rate-limit` — key the limiter by `keyId` (after auth) or IP (before).
-- `@eristack/idempotency` — scope the idempotency key by partner: `{ tenantId: row.partnerId, scope: "POST /partner/shipments" }`.
+- `@eristack/runtime/rate-limit` — key the limiter by `keyId` (after auth) or IP (before).
+- `@eristack/runtime/idempotency` — scope the idempotency key by partner: `{ tenantId: row.partnerId, scope: "POST /partner/shipments" }`.
 - `@eristack/access/rbac` — `assignRole(subjectId = "apikey:" + keyId, "partner-3pl")`.
-- `@eristack/logger` — log `keyId`, never `key`.
+- `@eristack/runtime/logger` — log `keyId`, never `key`.
 
 ## For agents
 
@@ -82,4 +82,5 @@ Rate-limit first (cheap, protects the hash step from abuse), then authenticate, 
 ## Next
 
 - [Getting started](./getting-started.md) — Drizzle table, Express middleware, rotation and revocation, and the admin mint flow.
+
 

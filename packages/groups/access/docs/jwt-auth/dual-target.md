@@ -92,7 +92,7 @@ export default defineConfig({
 | `authClient.login(...)` | `POST /auth/login` |
 | `fetch("/api/jobs")` | `GET /api/jobs` |
 
-Use `@eristack/backseat/client` `createWorkshopClient` when the app also flips `VITE_API_MODE` between Backseat and Express.
+Use `@eristack/runtime/store/client` `createWorkshopClient` when the app also flips `VITE_API_MODE` between Backseat and Express.
 
 ## Express wiring (Horizon B)
 
@@ -132,4 +132,5 @@ TanStack Query data hooks should call `await client.ensureAccessToken()` (or use
 - [Backseat adapter](./backseat.md) — store factories
 - [HTTP adapters](./http.md) — REST semantics
 - `@eristack/ai-knowledge#backseat-then-backend` — Horizon A/B overview
+
 

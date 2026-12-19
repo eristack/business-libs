@@ -58,7 +58,7 @@ normalizeCurrencyPair("USD", "XXX"); // throws CurrencyPairParseError "Unknown c
 ## Works with
 
 - `@eristack/money` — after you fetch the rate for `formatPairKey(pair)`, convert with `Conversion.of({ base, term: quote, factor: rate })`.
-- `@eristack/data-grid` — a pair key column filters/sorts as a plain string.
+- `@eristack/runtime/data-grid` — a pair key column filters/sorts as a plain string.
 
 ## For agents
 
@@ -68,3 +68,4 @@ normalizeCurrencyPair("USD", "XXX"); // throws CurrencyPairParseError "Unknown c
 ## Next
 
 - [Getting started](./getting-started.md) — an FX rate table keyed by pair, with Zod-validated query params.
+

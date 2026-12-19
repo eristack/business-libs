@@ -1,4 +1,4 @@
-import { validationError } from "@eristack/backseat/adapters";
+import { validationError } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
 import type { StockMovement, StockMovementInput } from "../core/create-stock-movement.js";
 
@@ -37,3 +37,4 @@ export function createStockMovementRoutes(movement: StockMovement) {
     handler: (ctx: BackseatHandlerContext) => Promise<BackseatResponse>;
   }>;
 }
+

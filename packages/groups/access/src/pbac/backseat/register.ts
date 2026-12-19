@@ -1,4 +1,4 @@
-import { registerMountedRoutes } from "@eristack/backseat/adapters";
+import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createPbac } from "../core/create-pbac.js";
 import type { Pbac, PbacInput } from "../core/types.js";
@@ -31,3 +31,4 @@ export function registerPbacBackseat(
 
   return pbac;
 }
+

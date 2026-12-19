@@ -56,12 +56,12 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 
 | Package | Depends on | Notes |
 | --- | --- | --- |
-| `@eristack/data-grid` | **peer:** money; **optional peer:** timestamp | Wall filters need timestamp |
+| `@eristack/runtime/data-grid` | **peer:** money; **optional peer:** timestamp | Wall filters need timestamp |
 | `@eristack/access/jwt-auth` | — | Credentials child of app users |
 | `@eristack/access/oauth` | jwt-auth (handoff) | OAuth2 client (17+ IdP drivers) + provider AS; sessions via `issueTokens` |
 | `@eristack/messaging/comms` | — | Email/SMS/WhatsApp vendor drivers; pairs with jwt-auth for magic-link content |
 | `@eristack/access/rbac` / `@eristack/access/abac` / `@eristack/access/pbac` | — | Boolean roles vs attrs vs document policies |
-| `@eristack/epoch` | — | Cache version scopes |
+| `@eristack/runtime/epoch` | — | Cache version scopes |
 | `@eristack/files/file-manager` | **peer:** backseat, AWS S3 SDK | Uploads + `FileRef`; `resolveDownloadUrl` inline by default — `{ downloadFilename }` for attachment only |
 | `@eristack/payments/payment-manager` | money | Intents + webhooks; **companion:** payment-instrument for saved cards |
 | `@eristack/hash-chained-ledger` | drizzle default | Primitive for stock/financial/valuations |
@@ -71,12 +71,12 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 
 | Package | Role |
 | --- | --- |
-| `@eristack/rest` | Declarative routes + OpenAPI shell |
+| `@eristack/runtime/rest` | Declarative routes + OpenAPI shell |
 | `@eristack/backseat` | In-browser mock REST (Horizon A) |
 | `@eristack/drizzle` | App `openDrizzle` boot + `/schema` spine/columns + collection manifests |
 | `@eristack/drizzle/kit-helpers` | drizzle-kit pg/sqlite config fragments (dev) |
 | `@eristack/local-monorepo-versioning` | Private monorepo `version.lock.json` bump math (not Changesets) |
-| `@eristack/logger` | JSON-lines logging |
+| `@eristack/runtime/logger` | JSON-lines logging |
 
 ## Which recipe / skill first?
 
@@ -91,8 +91,8 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Party / platform API / tax / posting | `@eristack/ai-knowledge#party-and-platform-compose` | Shipped packages listed in § Wave 13 below |
 | Attachments / S3 / presigned upload | `@eristack/files#file-manager-core` | `#file-manager-adapters`; jwt guard in app (*recipe* `file-upload-s3`) |
 | Stripe / Xendit / payment intents | `@eristack/payments#payment-manager-core` | `#payment-manager-adapters`; `@eristack/payment-instrument#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
-| Generic REST / OpenAPI shell | `@eristack/rest#rest-core` | **Not** opinion (*recipe* `declarative-rest-routes`) |
-| PATCH `/:id/:action`, document route map | `@eristack/opinion#opinion-core` | `@eristack/rest#rest-core`, `@eristack/doc-transitions#doc-transitions-core` (*recipe* `opinion-http`) |
+| Generic REST / OpenAPI shell | `@eristack/runtime/rest#rest-core` | **Not** opinion (*recipe* `declarative-rest-routes`) |
+| PATCH `/:id/:action`, document route map | `@eristack/opinion#opinion-core` | `@eristack/runtime/rest#rest-core`, `@eristack/doc-transitions#doc-transitions-core` (*recipe* `opinion-http`) |
 | Inventory / GL / valuation | Dedicated recipes | **Do not** pull into document-lines products by default |
 | ERP **list / doc React UI** | `@eristack/ai-knowledge#ui-package-stack` | data-grid + qups skills when wiring filters or lines |
 | Drizzle boot + collection manifests | `@eristack/ai-knowledge#drizzle-app-database` | `@eristack/ai-knowledge#collection-declaration-horizon-b` |
@@ -122,13 +122,13 @@ Canonical compose guide: `knowledge/ui-package-stack.md` · Recipes: `erp-ui-des
 ## HTTP stack (ERP documents)
 
 ```text
-@eristack/rest          — mount, OpenAPI, framework adapters
+@eristack/runtime/rest          — mount, OpenAPI, framework adapters
         ↑
 @eristack/opinion       — document list/grid/CRUD/PATCH action map
         ↑
 @eristack/doc-transitions + @eristack/access/pbac  — allowed status actions
         ↑
-@eristack/data-grid     — list query parse + drizzle/backseat list
+@eristack/runtime/data-grid     — list query parse + drizzle/backseat list
 ```
 
 Production: Drizzle + Express/Nest adapters on each package. Horizon A: `@eristack/backseat` + `./backseat` registers on each package.
@@ -149,7 +149,7 @@ await registerHorizonDocumentSpine(api, {
 });
 ```
 
-Peers for `./seeds` spine helper: `@eristack/access/jwt-auth`, `@eristack/epoch`, `@eristack/files/file-manager`, `@eristack/access/pbac`, `@eristack/qups`, `@eristack/doc-transitions`, `@eristack/data-grid` (install what you register). See `knowledge/backseat-then-backend.md` for full matrix.
+Peers for `./seeds` spine helper: `@eristack/access/jwt-auth`, `@eristack/runtime/epoch`, `@eristack/files/file-manager`, `@eristack/access/pbac`, `@eristack/qups`, `@eristack/doc-transitions`, `@eristack/runtime/data-grid` (install what you register). See `knowledge/backseat-then-backend.md` for full matrix.
 
 ## Optional vs required edges
 
@@ -195,6 +195,7 @@ Horizon catalog: `planning/ideas.md`.
 4. Horizon A wiring: `registerHorizonDocumentSpine` (`#backseat-then-backend`) — not a separate register order per package in app code.
 5. After graph changes in the monorepo, run `pnpm check --repo` (zero recipe-trigger overlap budget).
 6. After **Version Packages** merges on `main`, follow business-libs `CONTRIBUTING.md` § Releases — do not keep consumed `.changeset/*.md` files on long-lived branches.
+
 
 
 

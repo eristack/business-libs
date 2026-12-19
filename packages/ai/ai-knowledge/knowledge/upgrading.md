@@ -69,7 +69,7 @@ Several packages export memory stores and sqlite helpers on **`./testing`** — 
 | `@eristack/qups/testing` | memory profile + line stores |
 | `@eristack/doc-number/testing` | memory format + sequence stores |
 | `@eristack/access/rbac/testing` | memory RBAC store |
-| `@eristack/epoch/testing` | memory epoch store |
+| `@eristack/runtime/epoch/testing` | memory epoch store |
 | `@eristack/files/file-manager/testing` | memory storage driver + file record store |
 | `@eristack/valuations/testing` | memory layer helpers |
 | `@eristack/financial-ledger/testing` | memory ledger re-exports |
@@ -77,7 +77,7 @@ Several packages export memory stores and sqlite helpers on **`./testing`** — 
 | `@eristack/backseat/testing` | `createMemoryBackseatStore` |
 | `@eristack/access/abac/testing` | `createAbac`, policy fixture harness |
 | `@eristack/access/pbac/testing` | `createPbac`, transition table validators |
-| `@eristack/data-grid/testing` | `executeInMemoryList` (Vitest list helper) |
+| `@eristack/runtime/data-grid/testing` | `executeInMemoryList` (Vitest list helper) |
 
 Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package exports stay production-facing — migration from deep test imports is incremental (D-006).
 
@@ -89,8 +89,8 @@ Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package
 | `@eristack/timestamp/zod` | instant/wall JSON schemas |
 | `@eristack/access/jwt-auth/zod` | login/register/refresh bodies |
 | `@eristack/doc-number/zod` | register/update format bodies |
-| `@eristack/data-grid/zod` | search params + saved view JSON |
-| `@eristack/epoch/zod` | scope, bump body, cache-policy query |
+| `@eristack/runtime/data-grid/zod` | search params + saved view JSON |
+| `@eristack/runtime/epoch/zod` | scope, bump body, cache-policy query |
 
 Optional peer **`zod@^4`** — import `./zod` only when validating HTTP/forms.
 
@@ -107,7 +107,7 @@ The **UI layer** publishes as group package `@eristack/ui` **`0.1.0`** — impor
 | In-browser spreadsheet keys | `@eristack/ui/spreadsheet-operator` (not `spreadsheet-render`) |
 
 ```bash
-pnpm add @eristack/ui@^0.1.0 @eristack/data-grid@^0.2.0 @eristack/qups@^0.3.0 @tanstack/react-query@^5 react
+pnpm add @eristack/ui@^0.1.0 @eristack/runtime/data-grid@^0.2.0 @eristack/qups@^0.3.0 @tanstack/react-query@^5 react
 ```
 
 | Gotcha | Fix |
@@ -128,7 +128,7 @@ Changelog: `https://eristack.dev/ui/changelog`. Pending release: `.changeset/ui-
 | `@eristack/<pkg>/backseat` | Memory store factories (tests) + `register*Backseat(api)` |
 | `@eristack/<pkg>/backseat/store` | `createIndexedDb*…()` for browser prototypes |
 
-Shared REST bridge: `@eristack/backseat/adapters` (`registerRestLikeRoutes`, date JSON helpers).
+Shared REST bridge: `@eristack/runtime/store/adapters` (`registerRestLikeRoutes`, date JSON helpers).
 
 ### 3.1 Engine exports (`@eristack/backseat`)
 
@@ -138,7 +138,7 @@ Shared REST bridge: `@eristack/backseat/adapters` (`registerRestLikeRoutes`, dat
 | `@eristack/backseat/testing` | `createMemoryBackseatStore` — Vitest only |
 | `@eristack/backseat/store` | `createIndexedDbBackseatStore({ dbName })` — **browser default** |
 | `@eristack/backseat/react` | `BackseatProvider`, `BackseatDevtools`, Query hooks |
-| `@eristack/backseat/adapters` | `registerRestLikeRoutes`, `toRestLikeRequest` |
+| `@eristack/runtime/store/adapters` | `registerRestLikeRoutes`, `toRestLikeRequest` |
 | `@eristack/backseat/seeds` | `createErpDemoSnapshot()` |
 
 Minimal engine:
@@ -178,11 +178,11 @@ Use **one shared** `dbName` across `createIndexedDb*…()` calls so all packages
 | `@eristack/financial-ledger` | `createBackseatFinancialLedgerStores()` → `{ backseatStore, ledger, financialLedger }` | `createIndexedDbFinancialLedgerStores({ dbName })` | `registerFinancialLedgerBackseat` | `/financial-ledger` | `financialLedger` or built from ledger store, + optional `basePath` |
 | `@eristack/valuations` | `createBackseatValuationsStores()` → `{ backseatStore, ledger, layers }` | `createIndexedDbValuationsStores({ dbName })` | `registerValuationsBackseat` | `/valuations` | **`method`** (FIFO/LIFO/…), optional `engine`, + optional `basePath` |
 | `@eristack/hash-chained-ledger` | `createBackseatHashChainedLedgerStores()` → `{ backseatStore, ledger }` | `createIndexedDbHashChainedLedgerStores({ dbName })` | `registerHashChainedLedgerBackseat` | `/ledger` | optional `ledger` config, + optional `basePath` |
-| `@eristack/data-grid` | `createBackseatDataGridContext()` → `{ backseatStore }` | `createIndexedDbDataGridContext({ dbName })` | `registerDataGridBackseat` / `registerDataGridBackseatRoute` | per route | `{ routes: [{ path, name, loader }] }` — grid has no dedicated store |
+| `@eristack/runtime/data-grid` | `createBackseatDataGridContext()` → `{ backseatStore }` | `createIndexedDbDataGridContext({ dbName })` | `registerDataGridBackseat` / `registerDataGridBackseatRoute` | per route | `{ routes: [{ path, name, loader }] }` — grid has no dedicated store |
 | `@eristack/access/rbac` | `createBackseatRbacStores()` → `{ backseatStore, rbac }` | `createIndexedDbRbacStores({ dbName })` | `registerRbacBackseat` | `/rbac` | `RbacConfig` fields or prebuilt `rbac`, + optional `basePath` |
 | `@eristack/access/abac` | `createBackseatAbacContext()` → `{ backseatStore }` | `createIndexedDbAbacContext({ dbName })` | `registerAbacBackseat` | `/abac` | `abac` instance (policies are code-registered), + optional `basePath` |
 | `@eristack/access/pbac` | `createBackseatPbacContext()` → `{ backseatStore }` | `createIndexedDbPbacContext({ dbName })` | `registerPbacBackseat` | `/pbac` | `pbac` instance, + optional `basePath` |
-| `@eristack/epoch` | `createBackseatEpochStores()` → `{ backseatStore, epochStore }` | `createIndexedDbEpochStores({ dbName })` | `registerEpochBackseat` | `/epoch` | optional prebuilt `epoch`, + optional `basePath` |
+| `@eristack/runtime/epoch` | `createBackseatEpochStores()` → `{ backseatStore, epochStore }` | `createIndexedDbEpochStores({ dbName })` | `registerEpochBackseat` | `/epoch` | optional prebuilt `epoch`, + optional `basePath` |
 | `@eristack/files/file-manager` | `createBackseatFileManagerStores()` → `{ backseatStore, fileManager, driver }` | `createIndexedDbFileManagerStores({ dbName })` | `registerFileManagerBackseat` | `/files` | optional prebuilt `fileManager`, + optional `basePath`, `maxPresignBytes` |
 
 **IndexedDB collection prefixes (debugging in Devtools):**
@@ -273,7 +273,7 @@ registerJwtAuthBackseat(api, {
 });
 ```
 
-Routes registered via `@eristack/backseat/adapters` REST bridge (same shapes as `@eristack/access/jwt-auth/rest`).
+Routes registered via `@eristack/runtime/store/adapters` REST bridge (same shapes as `@eristack/access/jwt-auth/rest`).
 
 ### 3.5 doc-number Backseat detail
 
@@ -301,7 +301,7 @@ No persistence store — registers list routes that run your loader + `createDat
 import {
   registerDataGridBackseatRoute,
   registerDataGridBackseat,
-} from "@eristack/data-grid/backseat";
+} from "@eristack/runtime/data-grid/backseat";
 
 registerDataGridBackseatRoute(api, {
   path: "/api/orders",
@@ -410,6 +410,7 @@ When shipping cross-package features:
 - [ ] Bump `package.json` ranges; fix peers if using `/backseat`
 - [ ] Load per-package skill **only** for production adapter edits
 - [ ] Do **not** glob-read `**/docs/backseat.md` across the monorepo
+
 
 
 

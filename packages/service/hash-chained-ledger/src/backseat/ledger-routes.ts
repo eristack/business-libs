@@ -1,4 +1,4 @@
-import { requireParam } from "@eristack/backseat/adapters";
+import { requireParam } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
 import type { HashChainedLedger } from "../core/types.js";
 
@@ -86,3 +86,4 @@ export function createHashChainedLedgerRoutes(ledger: HashChainedLedger) {
     handler: (ctx: BackseatHandlerContext) => Promise<BackseatResponse>;
   }>;
 }
+

@@ -1,5 +1,5 @@
-import { createRestRouter } from "@eristack/rest";
-import type { RestHandler, RestRouteDef, RestRouter } from "@eristack/rest";
+import { createRestRouter } from "@eristack/runtime/rest";
+import type { RestHandler, RestRouteDef, RestRouter } from "@eristack/runtime/rest";
 
 export type DocumentRouteRole =
   | "options"
@@ -110,3 +110,4 @@ export function createOpinionRouter(
 ): RestRouter {
   return createRestRouter(options.routes);
 }
+

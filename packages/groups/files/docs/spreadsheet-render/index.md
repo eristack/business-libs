@@ -76,10 +76,10 @@ new TextDecoder().decode(bytes);
 
 ## Works with
 
-- `@eristack/data-grid` — run the same `DataGridQuery` the screen uses with a large page size, map items to rows, export. Filters and sorts match what the user sees.
+- `@eristack/runtime/data-grid` — run the same `DataGridQuery` the screen uses with a large page size, map items to rows, export. Filters and sorts match what the user sees.
 - `@eristack/money` — `amount.amountString()` into cells; `formatMoney` only if the export is for humans not re-import.
 - `@eristack/files/file-manager` + `@eristack/checksum` — store large exports, hand out presigned URLs, keep a digest.
-- `@eristack/outbox` — exports over a few thousand rows belong in a worker.
+- `@eristack/runtime/outbox` — exports over a few thousand rows belong in a worker.
 - `@eristack/files/pdf-render` — same driver pattern.
 
 ## For agents
@@ -90,4 +90,5 @@ new TextDecoder().decode(bytes);
 ## Next
 
 - [Getting started](./getting-started.md) — ExcelJS driver, data-grid export route, multi-sheet workbooks, streaming large exports.
+
 

@@ -62,7 +62,7 @@ Placeholder grammar: `\{\{\s*([\w.]+)\s*\}\}`. Dots are just characters — `inv
 - `@eristack/messaging/comms` — `commsHub.send({ channel: "email", to, subject: renderEmailTemplate(subjectTpl, vars), html, text })`.
 - `@eristack/money` — format amounts with `formatMoney` **before** putting them in `vars`; templates never see raw numbers.
 - `@eristack/timestamp` — format dates in the recipient's zone first, same reason.
-- `@eristack/outbox` — enqueue `{ templateId, vars }` in the domain transaction; the worker renders + sends.
+- `@eristack/runtime/outbox` — enqueue `{ templateId, vars }` in the domain transaction; the worker renders + sends.
 
 ## For agents
 
@@ -72,4 +72,5 @@ Placeholder grammar: `\{\{\s*([\w.]+)\s*\}\}`. Dots are just characters — `inv
 ## Next
 
 - [Getting started](./getting-started.md) — template table, variable contracts per message type, HTML vs text rendering, and the outbox worker.
+
 

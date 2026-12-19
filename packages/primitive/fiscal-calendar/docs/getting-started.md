@@ -32,7 +32,7 @@ const calendar = createCalendarYearCalendar({
 });
 ```
 
-Map `PeriodMissingError` (`PERIOD_MISSING_CODE`) in Express via `@eristack/backseat/express` or your app mapper.
+Map `PeriodMissingError` (`PERIOD_MISSING_CODE`) in Express via `@eristack/runtime/store/express` or your app mapper.
 
 ## Minimal calendar
 
@@ -108,3 +108,4 @@ const calendar = createFiscalCalendar(body);
 - [Concepts](./concepts.md) — FiscalDate and wall boundaries
 - [Periods & status](./periods-and-status.md) — close workflow with lockGraph
 - [Recipes](./recipes.md) — posting guard and admin close
+

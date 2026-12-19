@@ -28,7 +28,7 @@ const { db, dialect, location, close } = await openDrizzle({
 
 1. Compose `@eristack/*/drizzle` tables in app `schema.ts`; pass that object as `schema`.
 2. Two migration folders when you support sqlite tests + Postgres prod (`@eristack/drizzle/kit-helpers`).
-3. Register `location` + `dialect` on `@eristack/health` readiness — never log raw `DATABASE_URL`.
+3. Register `location` + `dialect` on `@eristack/runtime/health` readiness — never log raw `DATABASE_URL`.
 4. Inject `db` into jwt-auth stores, data-grid `executeDrizzleList`, domain services — no package opens its own pool.
 
 ## Schema subpath
@@ -42,4 +42,5 @@ const spine = createEristackSpineTables({ dialect: "sqlite", backseatDocuments: 
 
 - Use inside published `@eristack/*` drizzle table modules.
 - Start B4 collection codegen before the app schema uses `@eristack/drizzle/schema`.
+
 

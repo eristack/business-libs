@@ -7,7 +7,7 @@ description: Presentational list page layout — toolbar, query state banner, bo
 
 Every ERP list page has a title row with actions, a strip for loading / error / empty state, and the table. `@eristack/ui/list-shell` names those three regions (`ListPageLayout` slots), gives the toolbar a leading/trailing split (`ListToolbar`), and turns TanStack Query flags into one accessible banner (`QueryStateBanner`). Nothing else: no fetching, no filter parsing, no table.
 
-Pair it with `@eristack/data-grid/react` `useDataGridList` for data and `@eristack/ui/filter-builder` for filter chrome.
+Pair it with `@eristack/runtime/data-grid/react` `useDataGridList` for data and `@eristack/ui/filter-builder` for filter chrome.
 
 ## Use it when
 
@@ -19,7 +19,7 @@ Pair it with `@eristack/data-grid/react` `useDataGridList` for data and `@erista
 
 - Document pages — `@eristack/ui/doc-shell`.
 - The table itself — bring shadcn `DataTable`, TanStack Table, or plain `<table>`.
-- Data fetching, filters, sorting, pagination — `@eristack/data-grid`.
+- Data fetching, filters, sorting, pagination — `@eristack/runtime/data-grid`.
 - Export buttons' implementation — `@eristack/files/spreadsheet-render` in the app.
 
 ## Install
@@ -33,7 +33,7 @@ Peers: `@eristack/design-system ^0.1.0`, `@eristack/data-grid ^0.2.0`, `@tanstac
 ## 30-second example
 
 ```tsx
-import { useDataGridList } from "@eristack/data-grid/react";
+import { useDataGridList } from "@eristack/runtime/data-grid/react";
 import { ListPageLayout, ListToolbar, QueryStateBanner } from "@eristack/ui/list-shell";
 
 const list = useDataGridList<Partner>({ schema: partnerSchema, client: partnerClient });
@@ -58,7 +58,7 @@ All roots carry `data-component` for tests.
 
 ## Works with
 
-- `@eristack/data-grid/react` — `useDataGridList` returns `items`, `pageInfo`, `isLoading`, `isError`, `error`, plus the controller (`setPage`, `sortBy`, filter draft).
+- `@eristack/runtime/data-grid/react` — `useDataGridList` returns `items`, `pageInfo`, `isLoading`, `isError`, `error`, plus the controller (`setPage`, `sortBy`, filter draft).
 - `@eristack/ui/filter-builder` — `FilterChipBar` as the first child of the body.
 - `@eristack/ui/master-detail` — a `ListPageLayout` as `master`.
 - `@eristack/ui/policy-ui` — gate the trailing "New" action.
@@ -72,5 +72,6 @@ All roots carry `data-component` for tests.
 ## Next
 
 - [Getting started](./getting-started.md) — list route with data-grid client, Router search sync, pagination and sort controls in the toolbar, empty-state CTA, and the CSS you own.
+
 
 

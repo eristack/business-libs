@@ -51,9 +51,9 @@ export default defineConfig(
     },
     external: [
           "@eristack/backseat",
-          "@eristack/backseat/adapters",
+          "@eristack/runtime/store/adapters",
           "@eristack/backseat/store",
-          "@eristack/data-grid",
+          "@eristack/runtime/data-grid",
           "@eristack/entity-id",
           "@eristack/entity-id/drizzle",
           "@nestjs/common",
@@ -77,3 +77,4 @@ export default defineConfig(
     ],
   }),
 );
+

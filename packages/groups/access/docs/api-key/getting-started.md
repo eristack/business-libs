@@ -89,8 +89,8 @@ Return the same 401 for "unknown keyId" and "wrong secret" — do not tell attac
 ## The guard chain
 
 ```ts
-import { createRateLimiter } from "@eristack/rate-limit";
-import { wrapIdempotentHandler } from "@eristack/idempotency/express";
+import { createRateLimiter } from "@eristack/runtime/rate-limit";
+import { wrapIdempotentHandler } from "@eristack/runtime/idempotency/express";
 
 const limiter = createRateLimiter({ windowMs: 60_000, max: 600 });
 
@@ -149,4 +149,5 @@ it("round-trips with pepper", () => {
   expect(verifyApiKey(key, "zz", "pepper")).toBe(false); // malformed hex → false, no throw
 });
 ```
+
 

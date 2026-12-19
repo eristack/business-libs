@@ -22,7 +22,7 @@ export const databasePromise = openDrizzle({
 Returns `{ db, dialect, location, close }`:
 
 - **dialect** — `sqlite` | `pgsql` from `APP_DB_DIALECT`, else Postgres URL heuristic, else sqlite.
-- **location** — sqlite file path or **redacted** Postgres URL (safe for `@eristack/health`).
+- **location** — sqlite file path or **redacted** Postgres URL (safe for `@eristack/runtime/health`).
 - **Drivers** — lazy `better-sqlite3` / `pg` so Postgres deploys do not load the SQLite native module.
 
 Pool defaults: `max: 5`, `idleTimeoutMs: 30_000`. Pass `migrate: false` in tests when you do not need migrator I/O.

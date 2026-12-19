@@ -4,8 +4,8 @@ import {
   useQueryClient,
   type QueryKey,
 } from "@tanstack/react-query";
-import type { DataGridQueryInput } from "@eristack/data-grid";
-import { createDataGrid, serializeQuery } from "@eristack/data-grid";
+import type { DataGridQueryInput } from "@eristack/runtime/data-grid";
+import { createDataGrid, serializeQuery } from "@eristack/runtime/data-grid";
 import { formatDataGridSchema } from "../core/format-grid.js";
 import type {
   CreateFormatBody,
@@ -158,3 +158,4 @@ export function createFormatFormOptions(options: {
     },
   };
 }
+

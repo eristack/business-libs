@@ -23,7 +23,7 @@ export default defineConfig(
       "@eristack/entity-id",
       "@eristack/entity-id/drizzle",
       "@eristack/backseat",
-      "@eristack/backseat/adapters",
+      "@eristack/runtime/store/adapters",
       "@eristack/backseat/store",
       "@aws-sdk/client-s3",
       "@aws-sdk/s3-request-presigner",

@@ -2,7 +2,7 @@ import {
   toOpenApiDocument,
   type OpenApiDocument,
   type OpenApiEmitOptions,
-} from "@eristack/rest";
+} from "@eristack/runtime/rest";
 import { openApiPolicyRegistryExtensions } from "@eristack/access/pbac";
 import type { PolicyRegistryOpenApi } from "@eristack/access/pbac";
 import {
@@ -52,4 +52,5 @@ export function documentRoutesOpenApiDocument(
     ...openApiPolicyRegistryExtensions(options.policyRegistry),
   };
 }
+
 

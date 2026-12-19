@@ -34,9 +34,9 @@ const ERISTACK_PEER_RANGE = /^\^0\.\d+\.\d+/;
 
 /** Audit D-003–D-005 — adapter packages must declare these @eristack peers. */
 const REQUIRED_ERISTACK_PEERS = {
-  "@eristack/jwt-auth": ["@eristack/data-grid"],
-  "@eristack/data-grid": ["@eristack/timestamp"],
-  "@eristack/doc-number": ["@eristack/data-grid", "@eristack/timestamp"],
+  "@eristack/access": ["@eristack/runtime"],
+  "@eristack/runtime": ["@eristack/timestamp", "@eristack/money"],
+  "@eristack/doc-number": ["@eristack/runtime", "@eristack/timestamp"],
 };
 
 const errors = [];

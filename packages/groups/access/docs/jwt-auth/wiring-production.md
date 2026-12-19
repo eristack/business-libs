@@ -251,7 +251,7 @@ Horizon A → B: only change `VITE_API_URL` — paths stay `/auth/login`, etc.
 
 ## 6. Sessions list (data-grid)
 
-`listSessions` returns `{ items, pageInfo, query }` — wire with `@eristack/data-grid` on the client or expose via your own route. See [Sessions](./sessions.md).
+`listSessions` returns `{ items, pageInfo, query }` — wire with `@eristack/runtime/data-grid` on the client or expose via your own route. See [Sessions](./sessions.md).
 
 ---
 
@@ -300,4 +300,5 @@ React client unchanged — point `baseUrl` at Backseat shim until Express is rea
 - [Database](./database.md) — column reference
 - [HTTP adapters](./http.md) — full route table
 - [Client & React](./client-and-react.md) — hooks and TanStack Form
+
 

@@ -1,7 +1,7 @@
 import {
   normalizeBasePath,
   registerRestLikeRoutes,
-} from "@eristack/backseat/adapters";
+} from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createRestActions, type RestAuthConfig } from "../rest/index.js";
 import { createJwtAuthRestRoutes } from "./jwt-routes.js";
@@ -48,3 +48,4 @@ export function registerJwtAuthBackseat(
 export { createBackseatCredentialStore } from "./credential-store.js";
 export { createBackseatRefreshTokenStore } from "./refresh-token-store.js";
 export { JWT_AUTH_COLLECTIONS } from "./collections.js";
+

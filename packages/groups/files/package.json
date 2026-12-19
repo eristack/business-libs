@@ -180,6 +180,7 @@
   },
   "peerDependencies": {
     "@eristack/backseat": "^0.1.0",
+    "@eristack/runtime": "^0.1.0",
     "@eristack/entity-id": "^0.1.0",
     "@aws-sdk/client-s3": "^3.0.0",
     "@aws-sdk/s3-request-presigner": "^3.0.0",
@@ -193,6 +194,9 @@
   },
   "peerDependenciesMeta": {
     "@eristack/backseat": {
+      "optional": true
+    },
+    "@eristack/runtime": {
       "optional": true
     },
     "@eristack/entity-id": {
@@ -228,6 +232,7 @@
   },
   "devDependencies": {
     "@eristack/backseat": "workspace:*",
+    "@eristack/runtime": "workspace:*",
     "@eristack/entity-id": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@aws-sdk/client-s3": "^3.893.0",

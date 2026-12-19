@@ -3,7 +3,7 @@ import {
   createDataGrid,
   type DataGridQueryInput,
   type DataGridResult,
-} from "@eristack/data-grid";
+} from "@eristack/runtime/data-grid";
 import { generateId, generateOpaqueToken, hashToken } from "./crypto.js";
 import { addMs, durationToMs } from "./duration.js";
 import {
@@ -356,3 +356,4 @@ export function createJwtAuth(config: JwtAuthConfig): JwtAuth {
     changePassword,
   };
 }
+

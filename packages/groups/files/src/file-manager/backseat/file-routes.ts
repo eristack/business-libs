@@ -1,4 +1,4 @@
-import { joinRoutePath, type RestLikeRequest } from "@eristack/backseat/adapters";
+import { joinRoutePath, type RestLikeRequest } from "@eristack/runtime/store/adapters";
 import type { createRestFileManagerActions } from "../rest/actions.js";
 import type { RestRequest } from "../rest/types.js";
 
@@ -65,3 +65,4 @@ export function createFileManagerRestRoutes(
     },
   ];
 }
+

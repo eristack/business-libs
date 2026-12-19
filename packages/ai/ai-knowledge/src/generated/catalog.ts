@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "a1953cf1bffdb405",
+  "generatedAt": "189738b47f59ce04",
   "packages": [
     {
       "name": "@eristack/access",
@@ -294,42 +294,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/data-grid",
-      "version": "0.2.8",
-      "description": "Dynamic list query primitives: multi-field filters, search mode, multi-sort, offset/cursor pagination for Eristack services and capabilities",
-      "slug": "data-grid",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "rest",
-        "testing",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "data-grid-adapters",
-          "name": "data-grid-adapters",
-          "packageName": "@eristack/data-grid",
-          "description": "@eristack/data-grid adapters: drizzle executeDrizzleList + columnsFromSource (app owns joins/aggregates; library runs filter/sort/count/page), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList. Use when wiring list HTTP/SQL/UI shells.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/data-grid#data-grid-adapters"
-        },
-        {
-          "id": "data-grid-core",
-          "name": "data-grid-core",
-          "packageName": "@eristack/data-grid",
-          "description": "Pure @eristack/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts), decimal/money field types for string amount sort/filter without Number(), toSearch/fromSearch, advanced vs search modes, filter ops, multi-sort, offset/cursor pagination, applyInMemory. Use for dynamic list queries without HTTP or Drizzle.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/data-grid#data-grid-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/dimension",
       "version": "0.1.0",
       "description": "L×W×H dimension triple as decimal strings — cubic volume, optional unit label",
@@ -465,43 +429,6 @@ export const catalog = {
           "description": "@eristack/entity-id UUID v7 generate/parse/compare, entityIdToDate, Drizzle entityIdColumn, zod entityIdSchema — sortable PKs for new ERP tables. Wave 13 E1; no sibling deps.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/entity-id#entity-id-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/epoch",
-      "version": "0.1.6",
-      "description": "Headless data-version epochs for cache invalidation: compare client epoch vs server, bump on mutation, Drizzle default",
-      "slug": "epoch",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "client",
-        "drizzle",
-        "express",
-        "logger",
-        "nest",
-        "react",
-        "rest",
-        "testing",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "epoch-adapters",
-          "name": "epoch-adapters",
-          "packageName": "@eristack/epoch",
-          "description": "Wire @eristack/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
-          "type": "adapters",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/epoch#epoch-adapters"
-        },
-        {
-          "id": "epoch-core",
-          "name": "epoch-core",
-          "packageName": "@eristack/epoch",
-          "description": "@eristack/epoch headless data-version counters: current/bump per scope, compareEpochs use-cache vs refetch, resolveCachePolicy, StaleEpochError. Drizzle default; memory store tests only.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/epoch#epoch-core"
         }
       ]
     },
@@ -679,26 +606,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/health",
-      "version": "0.1.0",
-      "description": "Liveness and readiness health check registry with Express and Nest mount helpers",
-      "slug": "health",
-      "adapters": [
-        "express",
-        "nest"
-      ],
-      "skills": [
-        {
-          "id": "health-core",
-          "name": "health-core",
-          "packageName": "@eristack/health",
-          "description": "@eristack/health createHealthRegistry + registerCheck(name, fn) → runLiveness / runReadiness with per-check durationMs; aggregateStatus maps ok→200, degraded→503. Express createHealthRouter {liveness, readiness}; Nest HealthModule.forRoot + HEALTH_REGISTRY. Use for /health and /ready probes (Postgres, outbox lag, S3). Checks must be wrapped so they never throw or hang; they run sequentially.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/health#health-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/id-wilayah",
       "version": "0.1.0",
       "description": "Indonesia official admin division codes — provinces through villages, unit kinds through hamlet, community block, and neighborhood",
@@ -715,38 +622,6 @@ export const catalog = {
           "description": "@eristack/id-wilayah Indonesia official admin division codes (2/4/7/10 digits), bundled registry through villages, unit kinds through hamlet/community block/neighborhood. Use for Indonesian ERP address masters, KTP-style hierarchy pickers, and validating ministry numeric codes — not geocoding or postal validation alone.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/id-wilayah#id-wilayah-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/idempotency",
-      "version": "0.1.1",
-      "description": "Idempotency-Key guard with Drizzle store, scoped keys, lease, Express/Nest/client adapters",
-      "slug": "idempotency",
-      "adapters": [
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "testing",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "idempotency-adapters",
-          "name": "idempotency-adapters",
-          "packageName": "@eristack/idempotency",
-          "description": "@eristack/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore (production store), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200 / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the guard into HTTP and the browser; no header means the handler runs unguarded.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/idempotency#idempotency-adapters"
-        },
-        {
-          "id": "idempotency-core",
-          "name": "idempotency-core",
-          "packageName": "@eristack/idempotency",
-          "description": "@eristack/idempotency createIdempotencyGuard({ store, defaultLeaseMs, waitOnPending }) → run(key, fn) / runScoped({ scope: { tenantId, scope }, key, requestHash, fn }): atomic claim with lease, run once, replay stored result, 409 IDEMPOTENCY_REQUEST_MISMATCH on different body, IDEMPOTENCY_CONFLICT while pending. Pair with domain UNIQUE(tenant_id, idempotency_key). Drizzle store is production; memory store tests only. Architecture: #idempotency-and-outbox.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/idempotency#idempotency-core"
         }
       ]
     },
@@ -785,26 +660,6 @@ export const catalog = {
           "description": "@eristack/local-monorepo-versioning planRelease + version.lock.json schema for private pnpm monorepos without Changesets: root advances one step at the batch's largest bump level, independent package semver, releases[] audit trail, validateLock, Node load/save/apply, eristack-version CLI bump/apply/manifest/validate. Not for npm-published @eristack library repos.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/local-monorepo-versioning#local-monorepo-versioning-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/logger",
-      "version": "0.1.1",
-      "description": "JSON-lines structured logger with request context and Express/Nest adapters",
-      "slug": "logger",
-      "adapters": [
-        "express",
-        "nest"
-      ],
-      "skills": [
-        {
-          "id": "logger-core",
-          "name": "logger-core",
-          "packageName": "@eristack/logger",
-          "description": "@eristack/logger JSON-lines logger: createLogger({ name, level default info, context, sink }) → debug/info/warn(msg, data), error(msg, err, data), child(context); record { level, message, timestamp, name, context, data, error{name,message,stack} }. Express createLoggerMiddleware ({ logger, requestIdHeader x-request-id, resolveContext }) + getRequestLogger(req) logs request.start/finish with status+durationMs; Nest LoggerModule.forRoot + LoggingInterceptor (APP_INTERCEPTOR) adds request.error. Sink defaults console.log or __ERISTACK_LOGGER_SINK__. Server-only; no redaction/transport.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/logger#logger-core"
         }
       ]
     },
@@ -917,25 +772,6 @@ export const catalog = {
           "description": "@eristack/opinion ERP HTTP route table on @eristack/rest: options, data-grid, CRUD, PATCH /:id/:action for pbac/doc-transitions. Use when scaffolding document APIs instead of inventing paths per app.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/opinion#opinion-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/outbox",
-      "version": "0.1.1",
-      "description": "Transactional outbox enqueue + Drizzle worker batch for reliable comms and payment side effects",
-      "slug": "outbox",
-      "adapters": [
-        "drizzle"
-      ],
-      "skills": [
-        {
-          "id": "outbox-core",
-          "name": "outbox-core",
-          "packageName": "@eristack/outbox",
-          "description": "@eristack/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType, aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep; one worker per table. Drizzle store production, memory store tests only.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/outbox#outbox-core"
         }
       ]
     },
@@ -1093,43 +929,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/rate-limit",
-      "version": "0.1.0",
-      "description": "Fixed-window in-memory rate limiter — Redis adapter in app or later package",
-      "slug": "rate-limit",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "rate-limit-core",
-          "name": "rate-limit-core",
-          "packageName": "@eristack/rate-limit",
-          "description": "@eristack/rate-limit createRateLimiter({ windowMs, max }).check(key, nowMs?) → { allowed, limit, remaining, resetAt } — fixed-window, in-process limiter for single-instance APIs, dev, and tests; first guard on partner routes before @eristack/api-key. Per-process counters: implement the same RateLimiter contract over Redis for multi-instance production.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rate-limit#rate-limit-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/rest",
-      "version": "0.1.3",
-      "description": "Declarative REST route definitions with Express and Nest mounting and OpenAPI 3.1 emit",
-      "slug": "rest",
-      "adapters": [
-        "express",
-        "nest"
-      ],
-      "skills": [
-        {
-          "id": "rest-core",
-          "name": "rest-core",
-          "packageName": "@eristack/rest",
-          "description": "@eristack/rest declarative route table: defineRoutes([{ method, path \"/orders/:id\", handler(ctx { params, query, body, headers }) → { status, body?, headers? }, summary, tags }]) → router.dispatch() for tests; mountExpressRest / createExpressRestMiddleware (Express 5, unmatched → next) / createExpressRestRouter (Express 4); RestModule.forRoutes (Nest catch-all, 404 JSON); toOpenApiDocument + mergeOpenApiDocuments (3.1 paths only). First-match, :param only, no middleware — auth/logging/idempotency mount before it. Prefer @eristack/opinion for ERP docs.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rest#rest-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/rounding-policy",
       "version": "0.1.0",
       "description": "Named rounding profiles that resolve to @eristack/money Rounding operators",
@@ -1143,6 +942,161 @@ export const catalog = {
           "description": "@eristack/rounding-policy createRoundingPolicyRegistry → roundingFor({ policyId, currency }) resolves named company rounding rules (invoice, tax, payroll) with per-currency overrides to @eristack/money Rounding operators. Use to round once at posting instead of scale/mode literals in services. Math stays in money; qups/tax outputs are unrounded until this is applied.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rounding-policy#rounding-policy-core"
+        }
+      ]
+    },
+    {
+      "name": "@eristack/runtime",
+      "version": "0.1.0",
+      "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
+      "slug": "runtime",
+      "adapters": [
+        "data-grid",
+        "data-grid/backseat",
+        "data-grid/backseat/store",
+        "data-grid/client",
+        "data-grid/drizzle",
+        "data-grid/express",
+        "data-grid/nest",
+        "data-grid/react",
+        "data-grid/rest",
+        "data-grid/testing",
+        "data-grid/zod",
+        "epoch",
+        "epoch/backseat",
+        "epoch/backseat/store",
+        "epoch/client",
+        "epoch/drizzle",
+        "epoch/express",
+        "epoch/logger",
+        "epoch/nest",
+        "epoch/react",
+        "epoch/rest",
+        "epoch/testing",
+        "epoch/zod",
+        "health",
+        "health/express",
+        "health/nest",
+        "idempotency",
+        "idempotency/client",
+        "idempotency/drizzle",
+        "idempotency/express",
+        "idempotency/nest",
+        "idempotency/testing",
+        "idempotency/zod",
+        "logger",
+        "logger/express",
+        "logger/nest",
+        "outbox",
+        "outbox/drizzle",
+        "rate-limit",
+        "rest",
+        "rest/express",
+        "rest/nest",
+        "store",
+        "store/adapters",
+        "store/client",
+        "store/drizzle",
+        "store/express",
+        "store/nest",
+        "vercel-adapters"
+      ],
+      "skills": [
+        {
+          "id": "data-grid-adapters",
+          "name": "data-grid-adapters",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/data-grid adapters: drizzle executeDrizzleList + columnsFromSource (app owns joins/aggregates; library runs filter/sort/count/page), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList. Use when wiring list HTTP/SQL/UI shells.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-adapters"
+        },
+        {
+          "id": "data-grid-core",
+          "name": "data-grid-core",
+          "packageName": "@eristack/runtime",
+          "description": "Pure @eristack/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts), decimal/money field types for string amount sort/filter without Number(), toSearch/fromSearch, advanced vs search modes, filter ops, multi-sort, offset/cursor pagination, applyInMemory. Use for dynamic list queries without HTTP or Drizzle.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-core"
+        },
+        {
+          "id": "epoch-adapters",
+          "name": "epoch-adapters",
+          "packageName": "@eristack/runtime",
+          "description": "Wire @eristack/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
+          "type": "adapters",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#epoch-adapters"
+        },
+        {
+          "id": "epoch-core",
+          "name": "epoch-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/epoch headless data-version counters: current/bump per scope, compareEpochs use-cache vs refetch, resolveCachePolicy, StaleEpochError. Drizzle default; memory store tests only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#epoch-core"
+        },
+        {
+          "id": "health-core",
+          "name": "health-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/health createHealthRegistry + registerCheck(name, fn) → runLiveness / runReadiness with per-check durationMs; aggregateStatus maps ok→200, degraded→503. Express createHealthRouter {liveness, readiness}; Nest HealthModule.forRoot + HEALTH_REGISTRY. Use for /health and /ready probes (Postgres, outbox lag, S3). Checks must be wrapped so they never throw or hang; they run sequentially.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#health-core"
+        },
+        {
+          "id": "idempotency-adapters",
+          "name": "idempotency-adapters",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore (production store), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200 / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the guard into HTTP and the browser; no header means the handler runs unguarded.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#idempotency-adapters"
+        },
+        {
+          "id": "idempotency-core",
+          "name": "idempotency-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/idempotency createIdempotencyGuard({ store, defaultLeaseMs, waitOnPending }) → run(key, fn) / runScoped({ scope: { tenantId, scope }, key, requestHash, fn }): atomic claim with lease, run once, replay stored result, 409 IDEMPOTENCY_REQUEST_MISMATCH on different body, IDEMPOTENCY_CONFLICT while pending. Pair with domain UNIQUE(tenant_id, idempotency_key). Drizzle store is production; memory store tests only. Architecture: #idempotency-and-outbox.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#idempotency-core"
+        },
+        {
+          "id": "logger-core",
+          "name": "logger-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/logger JSON-lines logger: createLogger({ name, level default info, context, sink }) → debug/info/warn(msg, data), error(msg, err, data), child(context); record { level, message, timestamp, name, context, data, error{name,message,stack} }. Express createLoggerMiddleware ({ logger, requestIdHeader x-request-id, resolveContext }) + getRequestLogger(req) logs request.start/finish with status+durationMs; Nest LoggerModule.forRoot + LoggingInterceptor (APP_INTERCEPTOR) adds request.error. Sink defaults console.log or __ERISTACK_LOGGER_SINK__. Server-only; no redaction/transport.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#logger-core"
+        },
+        {
+          "id": "outbox-core",
+          "name": "outbox-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType, aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep; one worker per table. Drizzle store production, memory store tests only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#outbox-core"
+        },
+        {
+          "id": "rate-limit-core",
+          "name": "rate-limit-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/rate-limit createRateLimiter({ windowMs, max }).check(key, nowMs?) → { allowed, limit, remaining, resetAt } — fixed-window, in-process limiter for single-instance APIs, dev, and tests; first guard on partner routes before @eristack/api-key. Per-process counters: implement the same RateLimiter contract over Redis for multi-instance production.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#rate-limit-core"
+        },
+        {
+          "id": "rest-core",
+          "name": "rest-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/rest declarative route table: defineRoutes([{ method, path \"/orders/:id\", handler(ctx { params, query, body, headers }) → { status, body?, headers? }, summary, tags }]) → router.dispatch() for tests; mountExpressRest / createExpressRestMiddleware (Express 5, unmatched → next) / createExpressRestRouter (Express 4); RestModule.forRoutes (Nest catch-all, 404 JSON); toOpenApiDocument + mergeOpenApiDocuments (3.1 paths only). First-match, :param only, no middleware — auth/logging/idempotency mount before it. Prefer @eristack/opinion for ERP docs.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#rest-core"
+        },
+        {
+          "id": "vercel-adapters-core",
+          "name": "vercel-adapters-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/vercel-adapters createVercelExpressHandler(app) as the single Vercel Node function default export + defaultVercelDeployNotes (60s maxDuration, ~4.5MB body, singleton/lazy-pool cold-start rules). Use when deploying an Express + Drizzle Eristack API to Vercel: one rewrite to the function, module-scope app and pool, outbox via cron route, uploads via presigned S3. No Vercel SDK.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#vercel-adapters-core"
         }
       ]
     },
@@ -1424,23 +1378,6 @@ export const catalog = {
           "description": "@eristack/valuations: FIFO/LIFO/FEFO/HIFO/LOFO/movingAverage/weightedAverage/ standardCost/specificIdentification with dual qty/value hash chains. Default stores are Drizzle ledger + Drizzle layers — memory is tests only.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/valuations#valuations-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/vercel-adapters",
-      "version": "0.1.0",
-      "description": "Serverless-friendly Express entry helpers for Vercel — no Vercel SDK in core",
-      "slug": "vercel-adapters",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "vercel-adapters-core",
-          "name": "vercel-adapters-core",
-          "packageName": "@eristack/vercel-adapters",
-          "description": "@eristack/vercel-adapters createVercelExpressHandler(app) as the single Vercel Node function default export + defaultVercelDeployNotes (60s maxDuration, ~4.5MB body, singleton/lazy-pool cold-start rules). Use when deploying an Express + Drizzle Eristack API to Vercel: one rewrite to the function, module-scope app and pool, outbox via cron route, uploads via presigned S3. No Vercel SDK.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/vercel-adapters#vercel-adapters-core"
         }
       ]
     }

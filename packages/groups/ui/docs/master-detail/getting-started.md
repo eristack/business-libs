@@ -32,7 +32,7 @@ Rows need `{ id, deactivatedAt? }`. Active rows have `deactivatedAt == null`.
 ```tsx
 import { MasterDetailLayout } from "@eristack/ui/master-detail";
 import { ListPageLayout, ListToolbar, QueryStateBanner } from "@eristack/ui/list-shell";
-import { useDataGridList } from "@eristack/data-grid/react";
+import { useDataGridList } from "@eristack/runtime/data-grid/react";
 import { useQuery } from "@tanstack/react-query";
 
 // route search: { selected?: string, ...dataGridSearch }
@@ -128,4 +128,5 @@ The component has no `className` prop in v0; wrap it in a `div` with `has-select
 ## Exports
 
 `MasterDetailLayout` + `MasterDetailLayoutProps`.
+
 

@@ -35,7 +35,7 @@ app.use(express.json());
 app.use("/api", mountOpinionRouter({ router: opinion, basePath: "/api" }));
 ```
 
-`mountOpinionRouter` dispatches to `@eristack/rest` router — same pattern as other eristack Express mounts.
+`mountOpinionRouter` dispatches to `@eristack/runtime/rest` router — same pattern as other eristack Express mounts.
 
 ## Nest
 
@@ -71,7 +71,8 @@ Add `create`, `transition`, `delete` when policies and Drizzle writes are ready 
 
 ## Peer dependencies
 
-- `@eristack/rest` — required (router factory)
+- `@eristack/runtime/rest` — required (router factory)
 - `express` — optional peer for `/express` and `/nest` subpaths
 
 Core `@eristack/opinion` import has no Express/Nest dependency.
+

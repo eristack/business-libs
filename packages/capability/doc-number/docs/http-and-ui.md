@@ -376,10 +376,11 @@ Error:
 { "error": { "code": "INVALID_PATTERN", "message": "Pattern must include exactly one SEQ token" } }
 ```
 
-The list envelope is identical to every other list in the stack — see [`@eristack/data-grid`](/docs/data-grid). Learn it once, reuse it everywhere.
+The list envelope is identical to every other list in the stack — see [`@eristack/runtime/data-grid`](/docs/data-grid). Learn it once, reuse it everywhere.
 
 ## Next steps
 
 - [Formats & listing](./formats-and-listing.md) — the schema behind `GET /formats`
 - [Recipes](./recipes.md) — a full admin settings screen
 - [API reference](./api-reference.md) — every export by entry point
+

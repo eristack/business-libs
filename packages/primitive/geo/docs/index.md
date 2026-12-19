@@ -59,7 +59,7 @@ formatGeoPoint(jakarta);                                                       /
 
 - `@eristack/address` — postal fields; store `GeoPoint` beside the address row after geocoding.
 - `@eristack/dimension` / `@eristack/uom` — freight volume + route distance compose in the app for rate cards.
-- `@eristack/data-grid` — filter by `latitude`/`longitude` as `decimal` field types; radius filters happen in SQL.
+- `@eristack/runtime/data-grid` — filter by `latitude`/`longitude` as `decimal` field types; radius filters happen in SQL.
 - Drizzle — `numeric(10, 7)` columns or `text`; map to/from strings, never `double precision`.
 
 ## For agents
@@ -70,3 +70,4 @@ formatGeoPoint(jakarta);                                                       /
 ## Next
 
 - [Getting started](./getting-started.md) — Drizzle columns, Zod error handling, depot radius search (app-level and SQL), precision guidance, and the geocoding boundary.
+

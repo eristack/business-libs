@@ -1,7 +1,7 @@
 import {
   normalizeBasePath,
   registerMountedRoutes,
-} from "@eristack/backseat/adapters";
+} from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createHashChainedLedger } from "../core/create-ledger.js";
 import type {
@@ -43,3 +43,4 @@ export function registerHashChainedLedgerBackseat(
 export { createBackseatLedgerStore } from "./ledger-store.js";
 export { HASH_CHAINED_LEDGER_COLLECTIONS } from "./collections.js";
 export type { CreateBackseatLedgerStoreOptions } from "./ledger-store.js";
+

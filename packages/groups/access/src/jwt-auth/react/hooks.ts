@@ -4,8 +4,8 @@ import {
   useQueryClient,
   type QueryKey,
 } from "@tanstack/react-query";
-import type { DataGridQueryInput } from "@eristack/data-grid";
-import { createDataGrid, serializeQuery } from "@eristack/data-grid";
+import type { DataGridQueryInput } from "@eristack/runtime/data-grid";
+import { createDataGrid, serializeQuery } from "@eristack/runtime/data-grid";
 import { sessionDataGridSchema } from "../core/session-grid.js";
 import type { AuthSessionResponse } from "../client/create-client.js";
 import { useJwtAuthContext } from "./context.js";
@@ -160,3 +160,4 @@ export function createChangePasswordFormOptions(options: {
 }
 
 export type { AuthSessionResponse };
+

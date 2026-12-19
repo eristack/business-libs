@@ -19,7 +19,7 @@ It owns **which grid is active**, **which cell is active**, and **whether that c
 ## Not for
 
 - xlsx / csv download — `@eristack/files/spreadsheet-render`.
-- Remote list queries, filters, sorting, paging — `@eristack/data-grid`.
+- Remote list queries, filters, sorting, paging — `@eristack/runtime/data-grid`.
 - QUPS quantity / price / subtotal math — `@eristack/qups` via `@eristack/ui/line-grid`.
 - Row virtualization, undo/redo, multi-cell drag selection, clipboard ranges, formulas, a Select/combobox implementation, persistence. The app (or a later package) owns these.
 
@@ -124,5 +124,6 @@ Recipes: `spreadsheet-keyboard-operator`, `erp-ui-shell`. Canonical UI guide: `@
 ## Next
 
 - [Getting started](./getting-started.md) — state machine table, config, commit → QUPS, custom editors, div grids, styling, gotchas, testing.
+
 
 

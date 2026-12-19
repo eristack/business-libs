@@ -21,7 +21,7 @@ export type RegisterHorizonDocumentSpineOptions = {
 };
 
 export type HorizonDocumentSpineResult = {
-  /** `registerEpochBackseat()` return from `@eristack/epoch/backseat`. */
+  /** `registerEpochBackseat()` return from `@eristack/runtime/epoch/backseat`. */
   epoch: unknown;
 };
 
@@ -34,7 +34,7 @@ export async function registerHorizonDocumentSpine(
   options: RegisterHorizonDocumentSpineOptions,
 ): Promise<HorizonDocumentSpineResult> {
   const { registerPbacBackseat } = await import("@eristack/access/pbac/backseat");
-  const { registerEpochBackseat } = await import("@eristack/epoch/backseat");
+  const { registerEpochBackseat } = await import("@eristack/runtime/epoch/backseat");
   const { registerQupsBackseat } = await import("@eristack/qups/backseat");
 
   const paths = {
@@ -65,4 +65,5 @@ export async function registerHorizonDocumentSpine(
 
   return { epoch };
 }
+
 

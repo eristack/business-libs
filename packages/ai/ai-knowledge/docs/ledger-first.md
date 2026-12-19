@@ -27,7 +27,7 @@ description: Canonical guide for personal finance and cashbook products that pos
 3. `@eristack/money#money-ledger` — round at boundaries, allocate splits
 4. `@eristack/timestamp#timestamp-core` — wall value dates + `asInstant()` on writes
 5. `@eristack/fiscal-calendar#fiscal-calendar-core` — `findPeriodForDate` / `assertPeriodOpen`
-6. `@eristack/epoch#epoch-core` — one epoch key per aggregate (accounts, transactions); bump after writes
+6. `@eristack/runtime/epoch#epoch-core` — one epoch key per aggregate (accounts, transactions); bump after writes
 7. `@eristack/access/jwt-auth` + `@eristack/access/rbac` when the app has login
 
 ## Masters vs documents
@@ -44,7 +44,7 @@ Reserve `@eristack/doc-transitions` / `@eristack/access/pbac` for true documents
 
 ## Express 5 + REST
 
-Mount `@eristack/rest` with `mountExpressRest(app, { router, mountPath: "/api" })` — dispatch middleware, not splat `*`. See `@eristack/rest/express`.
+Mount `@eristack/runtime/rest` with `mountExpressRest(app, { router, mountPath: "/api" })` — dispatch middleware, not splat `*`. See `@eristack/runtime/rest/express`.
 
 ## JWT + Vite dev
 

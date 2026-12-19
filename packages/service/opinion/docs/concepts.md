@@ -38,7 +38,7 @@ Each canonical path maps to a **role**:
 
 ## Handler contract
 
-Handlers are `@eristack/rest` `RestHandler` functions — return `{ status, body?, headers? }`. Use string-first JSON for money (`@eristack/money`), quantities (`@eristack/uom`), timestamps (`@eristack/timestamp`).
+Handlers are `@eristack/runtime/rest` `RestHandler` functions — return `{ status, body?, headers? }`. Use string-first JSON for money (`@eristack/money`), quantities (`@eristack/uom`), timestamps (`@eristack/timestamp`).
 
 ## Transitions and PBAC
 
@@ -46,11 +46,12 @@ Handlers are `@eristack/rest` `RestHandler` functions — return `{ status, body
 
 ## Lists and epoch
 
-List handler should use `@eristack/data-grid` parse/execute and return:
+List handler should use `@eristack/runtime/data-grid` parse/execute and return:
 
 ```json
 { "items": [], "pageInfo": {}, "query": {} }
 ```
 
-Wire `@eristack/epoch` cache policy on read/list responses for TanStack Query — see [Errors & epoch](./errors-and-epoch.md).
+Wire `@eristack/runtime/epoch` cache policy on read/list responses for TanStack Query — see [Errors & epoch](./errors-and-epoch.md).
+
 

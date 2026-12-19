@@ -49,7 +49,7 @@ See [advanced arithmetic](./advanced-arithmetic.md) for totals, percentages, and
 
 ## Decimal strings (lists and filters)
 
-For `@eristack/data-grid` decimal/money columns and custom filters, compare and parse operands without `Number()`:
+For `@eristack/runtime/data-grid` decimal/money columns and custom filters, compare and parse operands without `Number()`:
 
 ```ts
 import { compareDecimalStrings, parseDecimalFilter } from "@eristack/money";
@@ -69,3 +69,4 @@ parseDecimalFilter("1000.00"); // rejects JSON numbers
 > Load `@eristack/money#money-amounts` before wiring prices — construct with strings, never JS `number` literals for currency amounts. The docs skill strip above copies the Intent command.
 
 Continue with [Concepts](./concepts.md).
+

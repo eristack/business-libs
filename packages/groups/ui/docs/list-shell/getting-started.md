@@ -5,7 +5,7 @@ description: A complete list route — data-grid client + useDataGridList, ListP
 
 # Getting started
 
-Compose with `@eristack/data-grid/react` — this package does not parse filters or fetch rows. Stack: `@eristack/ai-knowledge#ui-package-stack`.
+Compose with `@eristack/runtime/data-grid/react` — this package does not parse filters or fetch rows. Stack: `@eristack/ai-knowledge#ui-package-stack`.
 
 ## Install
 
@@ -19,8 +19,8 @@ Peers: `design-system@^0.1.0`, `data-grid@^0.2.0`, `@tanstack/react-query@^5`.
 
 ```ts
 // partners.grid.ts — same schema object the API validates with
-import type { DataGridSchema } from "@eristack/data-grid";
-import { createDataGridClient } from "@eristack/data-grid/client";
+import type { DataGridSchema } from "@eristack/runtime/data-grid";
+import { createDataGridClient } from "@eristack/runtime/data-grid/client";
 
 export const partnerSchema: DataGridSchema = {
   fields: [
@@ -39,8 +39,8 @@ export const partnerClient = createDataGridClient<Partner>({ schema: partnerSche
 ## 2. The page
 
 ```tsx
-import { useDataGridList } from "@eristack/data-grid/react";
-import { fromSearch, toSearch } from "@eristack/data-grid";
+import { useDataGridList } from "@eristack/runtime/data-grid/react";
+import { fromSearch, toSearch } from "@eristack/runtime/data-grid";
 import { ListPageLayout, ListToolbar, QueryStateBanner } from "@eristack/ui/list-shell";
 import { FilterChipBar } from "@eristack/ui/filter-builder";
 
@@ -103,7 +103,7 @@ function PartnersPage() {
 
 ## 3. Server side (once)
 
-Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/data-grid` with the **same** `partnerSchema`. Nest: `DataGridModule` + `ParseDataGridPipe`. See `@eristack/data-grid#data-grid-adapters`.
+Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/runtime/data-grid` with the **same** `partnerSchema`. Nest: `DataGridModule` + `ParseDataGridPipe`. See `@eristack/data-grid#data-grid-adapters`.
 
 ## Minimal CSS (you own it)
 
@@ -134,5 +134,6 @@ Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/data-
 ## Exports
 
 `ListPageLayout`, `ListToolbar`, `QueryStateBanner` + their `*Props` types.
+
 
 

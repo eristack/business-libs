@@ -61,7 +61,7 @@ export const toPerson = (r: typeof persons.$inferSelect): Person => ({
 });
 ```
 
-Structured columns (not JSON) so `ORDER BY family_name, given_name` and `WHERE family_name ILIKE` work in `@eristack/data-grid`.
+Structured columns (not JSON) so `ORDER BY family_name, given_name` and `WHERE family_name ILIKE` work in `@eristack/runtime/data-grid`.
 
 ## Zod at the API boundary
 
@@ -162,3 +162,4 @@ it("normalises and formats", () => {
 | `@eristack/entity-id` | Person row PK |
 
 Party normalize handler: `#party-and-platform-compose`.
+

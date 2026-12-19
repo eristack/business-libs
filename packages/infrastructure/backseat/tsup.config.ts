@@ -29,7 +29,7 @@ export default defineConfig(
     "@tanstack/react-query",
     "@eristack/access/jwt-auth",
     "@eristack/access/jwt-auth/backseat",
-    "@eristack/epoch/backseat",
+    "@eristack/runtime/epoch/backseat",
     "@eristack/access/pbac",
     "@eristack/access/pbac/backseat",
     "@eristack/qups/backseat",
@@ -38,4 +38,5 @@ export default defineConfig(
   ],
   }),
 );
+
 

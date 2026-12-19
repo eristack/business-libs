@@ -15,7 +15,7 @@ export default defineConfig(
     "@eristack/entity-id/drizzle",
     "@eristack/backseat",
     "@eristack/backseat/store",
-    "@eristack/backseat/adapters",
+    "@eristack/runtime/store/adapters",
     "@eristack/hash-chained-ledger",
     "@eristack/hash-chained-ledger/backseat",
     "@eristack/money",
@@ -26,3 +26,4 @@ export default defineConfig(
   ],
   }),
 );
+

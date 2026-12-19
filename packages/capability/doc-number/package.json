@@ -149,7 +149,7 @@
   },
   "peerDependencies": {
     "@eristack/entity-id": "^0.1.0",
-    "@eristack/data-grid": "^0.2.0",
+    "@eristack/runtime": "^0.1.0",
     "@eristack/timestamp": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0",
@@ -186,6 +186,9 @@
     "@eristack/backseat": {
       "optional": true
     },
+    "@eristack/runtime": {
+      "optional": true
+    },
     "zod": {
       "optional": true
     }
@@ -208,8 +211,7 @@
     "vitest": "^4.1.10",
     "@eristack/backseat": "workspace:*",
     "@eristack/entity-id": "workspace:*",
-    "@eristack/data-grid": "workspace:*",
-    "@eristack/rest": "workspace:*",
+    "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@eristack/timestamp": "workspace:*",
     "@types/better-sqlite3": "^7.6.13",
@@ -218,3 +220,4 @@
   },
   "license": "MIT"
 }
+

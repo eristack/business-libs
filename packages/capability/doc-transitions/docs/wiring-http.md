@@ -13,7 +13,7 @@ Status mutations use **`PATCH /:id/:action`** — not ambiguous `PUT` body flags
 2. Handler loads row from Drizzle
 3. `pbac.authorize(transitionPolicyId("invoice", "publication"), { action: "submit", document: row })`
 4. Handler updates `status` (and optional audit fields) in a transaction
-5. Optional: `@eristack/epoch` bump for list cache invalidation
+5. Optional: `@eristack/runtime/epoch` bump for list cache invalidation
 6. Return `204` or `200` with updated row
 
 ## Express skeleton
@@ -75,4 +75,5 @@ Expose allowed actions for the current status via `GET /options` or embed in rea
 Register the same routes on `@eristack/backseat` for Horizon A demos; graduate handlers to Express + Drizzle without changing action names.
 
 See `@eristack/opinion` [Route map](../opinion/route-map.md) for the full HTTP table.
+
 

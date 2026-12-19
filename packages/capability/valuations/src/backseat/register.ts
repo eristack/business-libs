@@ -1,4 +1,4 @@
-import { registerMountedRoutes } from "@eristack/backseat/adapters";
+import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "@eristack/backseat";
 import { createBackseatLedgerStore } from "@eristack/hash-chained-ledger/backseat";
 import {
@@ -42,3 +42,4 @@ export function registerValuationsBackseat(
 export { createBackseatLayerStore } from "./layer-store.js";
 export { createBackseatLedgerStore } from "@eristack/hash-chained-ledger/backseat";
 export { VALUATIONS_COLLECTIONS, layerDocId } from "./collections.js";
+

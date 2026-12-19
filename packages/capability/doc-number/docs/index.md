@@ -68,7 +68,7 @@ DocNumberResult
 - **Round-tripping** — `parseDocumentNumber` recovers the sequence and date parts from a rendered value
 - **Pluggable storage** — memory stores for tests, Drizzle stores for `pgsql` / `mysql` / `sqlite`, or your own
 - **A pluggable allocator** — swap in Redis `INCR` through `incrementer` without touching the rest
-- **Format listing on the standard envelope** — `listFormats` returns a `DataGridResult` from [`@eristack/data-grid`](/docs/data-grid)
+- **Format listing on the standard envelope** — `listFormats` returns a `DataGridResult` from [`@eristack/runtime/data-grid`](/docs/data-grid)
 - **Headless settings adapters** — REST / Express / Nest / client / React, with no auth and no UI opinions
 
 ## Design decisions
@@ -110,4 +110,5 @@ The package never opens a database connection, reads `process.env`, or invents a
 - [HTTP & UI adapters](./http-and-ui.md) — REST, Express, Nest, client, React
 - [Recipes](./recipes.md) — monthly invoices, tenants, Redis, admin screens
 - [API reference](./api-reference.md) — every export
+
 

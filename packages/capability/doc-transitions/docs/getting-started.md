@@ -63,11 +63,12 @@ Expose transitions as **`PATCH /:id/:action`** via `@eristack/opinion`. Action n
 1. Drizzle table with `status` text column (or custom field — set `statusField` on graph).
 2. `registerTransitionGraph` at app bootstrap.
 3. Authorize in transition handler; update row in transaction.
-4. Optional `@eristack/epoch` bump after successful transition.
+4. Optional `@eristack/runtime/epoch` bump after successful transition.
 
 ## Next
 
 - [Concepts](./concepts.md) — graphs, terminal rows, policy ids
 - [Wiring PBAC](./wiring-pbac.md) — custom graphs, tests
 - [Recipes](./recipes.md) — invoice, journal, period lock
+
 

@@ -5,7 +5,7 @@ description: Canonical map for styled React in packages/ui/ — list pages, docu
 
 # ERP UI package stack
 
-Canonical map for **styled React** in `packages/ui/` — list pages, document shells, line grids, and domain inputs. Headless domain math stays in `@eristack/qups`, `@eristack/data-grid`, `@eristack/ui/multitab`, etc.
+Canonical map for **styled React** in `packages/ui/` — list pages, document shells, line grids, and domain inputs. Headless domain math stays in `@eristack/qups`, `@eristack/runtime/data-grid`, `@eristack/ui/multitab`, etc.
 
 Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-system`, `erp-ui-shell`, `erp-list-and-doc-screens`
 
@@ -76,7 +76,7 @@ Tailwind: `presets: [tailwindPreset]` from `@eristack/ui/design-system`. Apps ru
 ### 2. List screen
 
 ```tsx
-import { useDataGridList } from "@eristack/data-grid/react";
+import { useDataGridList } from "@eristack/runtime/data-grid/react";
 import { ListPageLayout, ListToolbar, QueryStateBanner } from "@eristack/ui/list-shell";
 import { FilterChipBar } from "@eristack/ui/filter-builder";
 

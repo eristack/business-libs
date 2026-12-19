@@ -37,7 +37,7 @@ import { listSessionsGrid, sessionDataGridSchema } from "@eristack/access/jwt-au
 const result = await listSessionsGrid(auth, userId, { page: 1, pageSize: 5 });
 ```
 
-`auth.listSessions`, `client.listSessions` and `useAuthSessions` are **deprecated** (still working) and move to `/session-grid` with the group migration (`@eristack/access/jwt-auth/session-grid`). Only `/session-grid` is the new importer of `@eristack/data-grid`.
+`auth.listSessions`, `client.listSessions` and `useAuthSessions` are **deprecated** (still working) and move to `/session-grid` with the group migration (`@eristack/access/jwt-auth/session-grid`). Only `/session-grid` is the new importer of `@eristack/runtime/data-grid`.
 
 ## Listing sessions
 
@@ -240,5 +240,6 @@ Keep expired-but-recent rows if you want an audit trail of rotation; drop them a
 - [HTTP adapters](./http.md) — the sessions routes in context
 - [Client & React](./client-and-react.md) — hooks and cache invalidation
 - [Recipes](./recipes.md#recipe-a-devices-screen) — a full devices screen
-- [`@eristack/data-grid`](/docs/data-grid) — the query and result contract
+- [`@eristack/runtime/data-grid`](/docs/data-grid) — the query and result contract
+
 

@@ -55,7 +55,7 @@ pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
 | `"user login with refresh sessions"` | `@eristack/access/jwt-auth` |
 | `"invoice line tax and payment split"` | `@eristack/money` (ledger + amounts) |
 | `"sequential invoice numbers monthly reset"` | `@eristack/doc-number` |
-| `"filterable order list with pagination"` | `@eristack/data-grid` |
+| `"filterable order list with pagination"` | `@eristack/runtime/data-grid` |
 | `"quantum flux capacitor"` | no match → `fallbackNote`; build in app code |
 
 ## Next
@@ -64,4 +64,5 @@ pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
 - [Recommend API](./recommend.md) — scoring details
 - [Recipes](./recipes.md) — full trigger table
 - [Skills](./skills.md) — load order
+
 

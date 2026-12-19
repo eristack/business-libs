@@ -63,7 +63,7 @@ Optional top-bar signal: `createProgressObserver()` and set `{ fetching, mutatin
 Register codes once; map throws in Express and classify JSON in the browser:
 
 ```ts
-import { createErrorCatalog, createMapDomainError } from "@eristack/backseat/express";
+import { createErrorCatalog, createMapDomainError } from "@eristack/runtime/store/express";
 
 export const appErrors = createErrorCatalog([
   {
@@ -89,4 +89,5 @@ Built-in disposition defaults cover `NOT_FOUND`, `UNAUTHENTICATED`, `CONFLICT_VE
 
 - Ship a single mandatory dialog style — tokens and layout stay in the app.
 - Retry `CONFLICT_VERSION` PATCHs without refetching — use disposition `refetch-document`.
+
 

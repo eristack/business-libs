@@ -20,10 +20,10 @@ export default defineConfig(
     "@eristack/entity-id",
     "@eristack/entity-id/drizzle",
     "@eristack/backseat",
-    "@eristack/rest",
+    "@eristack/runtime/rest",
     "@eristack/backseat/store",
-    "@eristack/backseat/adapters",
-    "@eristack/data-grid",
+    "@eristack/runtime/store/adapters",
+    "@eristack/runtime/data-grid",
     "@eristack/timestamp",
     "drizzle-orm",
     "drizzle-orm/pg-core",
@@ -41,3 +41,4 @@ export default defineConfig(
   ],
   }),
 );
+

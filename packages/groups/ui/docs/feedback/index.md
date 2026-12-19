@@ -7,7 +7,7 @@ description: Headless busy lock and confirm-run-success sequencing for ERP shell
 
 Headless **busy counter** and **action sequence** helpers. The app paints the lock dialog, top progress bar, confirm modal, and toasts.
 
-Pair HTTP error disposition with `@eristack/backseat/express` `createErrorCatalog` (see `@eristack/ai-knowledge#http-errors`).
+Pair HTTP error disposition with `@eristack/runtime/store/express` `createErrorCatalog` (see `@eristack/ai-knowledge#http-errors`).
 
 | Subpath | Use |
 | --- | --- |
@@ -15,4 +15,5 @@ Pair HTTP error disposition with `@eristack/backseat/express` `createErrorCatalo
 | `@eristack/ui/feedback/react` | `BusyProvider`, `useBusyState`, `useBusyHandle` |
 
 Getting started: [getting-started](./getting-started.md).
+
 

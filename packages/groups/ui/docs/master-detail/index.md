@@ -51,7 +51,7 @@ const [selectedId, setSelectedId] = useState<string | null>(null);
 ## Works with
 
 - `@eristack/ui/list-shell` — `ListPageLayout` as the master pane.
-- `@eristack/data-grid/react` — the list data; keep `selectedId` in Router search for deep links.
+- `@eristack/runtime/data-grid/react` — the list data; keep `selectedId` in Router search for deep links.
 - `@tanstack/react-query` — `useQuery(["partner", selectedId])` in the detail pane.
 - `@eristack/ui/form-ui` — inputs in the detail form.
 
@@ -63,4 +63,5 @@ const [selectedId, setSelectedId] = useState<string | null>(null);
 ## Next
 
 - [Getting started](./getting-started.md) — selection in the URL, detail query, keyboard navigation, mobile collapse CSS, and picker-dialog usage.
+
 

@@ -1,4 +1,4 @@
-import { validationError } from "@eristack/backseat/adapters";
+import { validationError } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
 import type { FinancialLedger, FinancialPostInput } from "../core/create-financial-ledger.js";
 
@@ -33,3 +33,4 @@ export function createFinancialLedgerRoutes(ledger: FinancialLedger) {
     handler: (ctx: BackseatHandlerContext) => Promise<BackseatResponse>;
   }>;
 }
+

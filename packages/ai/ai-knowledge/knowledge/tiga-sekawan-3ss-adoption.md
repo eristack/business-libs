@@ -22,14 +22,14 @@ All rows **A1–B11** and **B3** (step 1 + 2) shipped in `@eristack/*` with chan
 | A6 FX period | `resolveQuotePerBaseForWallDate` + `convertAtQuotePerBase` | `@eristack/money` |
 | A7 print layout | Company singleton + nullable per-invoice mask — `#print-layout-default` | ai-knowledge recipe |
 | B1 busy | `createBusy` / `BusyProvider` — keep sky bar + lock UI in app | `@eristack/ui/feedback` |
-| B2 errors | `createErrorCatalog` + mapHandlerError; toast reads catalog sentence | `@eristack/backseat/express` + `#http-errors` |
+| B2 errors | `createErrorCatalog` + mapHandlerError; toast reads catalog sentence | `@eristack/runtime/store/express` + `#http-errors` |
 | B3 database | `openDrizzle` + `createEristackSpineTables` / column helpers | `@eristack/drizzle` |
 | B4 collections | `defineErpCollection` manifests → Backseat + row mappers — see `#collection-declaration-horizon-b` | `@eristack/drizzle/schema` |
 | B5 feedback sequence | `runFeedbackSequence` after confirm | `@eristack/ui/feedback` |
-| B6 save client | `patchDocumentWithExpectedVersion` / `#optimistic-document-version` | `@eristack/backseat/client` |
+| B6 save client | `patchDocumentWithExpectedVersion` / `#optimistic-document-version` | `@eristack/runtime/store/client` |
 | B7 wall dates | `readWallDateField` / `formatPostedAt` | `@eristack/timestamp/react` |
 | B8 picker | `pickerMasters(rows, currentId)` on tax/bank/charge lists | `@eristack/ui/master-detail` |
-| B9 epoch | `useEpochInvalidation(scope, key, { exact: true })` on detail queries | `@eristack/epoch/react` |
+| B9 epoch | `useEpochInvalidation(scope, key, { exact: true })` on detail queries | `@eristack/runtime/epoch/react` |
 | B10 refresh | `createRefreshCoordinator` on jwt-auth client | `@eristack/access/jwt-auth/client` |
 | B11 typeahead | `SearchableSelect` for party/job/bank pickers | `@eristack/ui/form-ui` |
 
@@ -58,5 +58,6 @@ All rows **A1–B11** and **B3** (step 1 + 2) shipped in `@eristack/*` with chan
 
 - Move job/invoice/partner types into Eristack.
 - Add `@eristack/feature-*` packages for this adoption pass.
+
 
 

@@ -58,8 +58,8 @@ app.use("/api", mountOpinionRouter({ router: opinion, basePath: "/api" }));
 
 - Money, qty, dates: string-first types from `@eristack/money`, `@eristack/uom`, `@eristack/timestamp`.
 - Status changes: **`PATCH /:id/:action` only** — not ambiguous `PUT`.
-- Lists: wire `@eristack/data-grid` on the `list` handler; expose epoch via `@eristack/epoch`.
-- Errors: unified JSON envelopes (`jsonError`, `CONFLICT_VERSION`) from `@eristack/rest` adapters.
+- Lists: wire `@eristack/runtime/data-grid` on the `list` handler; expose epoch via `@eristack/runtime/epoch`.
+- Errors: unified JSON envelopes (`jsonError`, `CONFLICT_VERSION`) from `@eristack/runtime/rest` adapters.
 - Typed clients: compose OpenAPI with `@eristack/opinion/openapi` + `mergeOpenApiDocuments`.
 
 ## Nest
@@ -75,7 +75,7 @@ OpinionModule.mount(app, { router: opinion, basePath: "/api/invoices" });
 ```ts
 import { documentRoutesOpenApiDocument } from "@eristack/opinion/openapi";
 import { docNumberFormatOpenApiDocument } from "@eristack/doc-number/rest";
-import { mergeOpenApiDocuments } from "@eristack/rest";
+import { mergeOpenApiDocuments } from "@eristack/runtime/rest";
 
 const spec = mergeOpenApiDocuments(
   documentRoutesOpenApiDocument({ basePath: "/invoices" }),
@@ -88,4 +88,5 @@ const spec = mergeOpenApiDocuments(
 - [Route map](./route-map.md) — full path/param rules
 - [OpenAPI compose](./openapi-compose.md) — multi-resource specs
 - [Errors & epoch](./errors-and-epoch.md) — versioning and cache policy
+
 

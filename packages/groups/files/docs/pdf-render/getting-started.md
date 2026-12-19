@@ -109,7 +109,7 @@ const handlers = {
 };
 ```
 
-Enqueue `"pdf.invoice"` in the same transaction that posts the invoice (`@eristack/outbox`), so a crash between posting and rendering leaves a pending message, not a missing PDF.
+Enqueue `"pdf.invoice"` in the same transaction that posts the invoice (`@eristack/runtime/outbox`), so a crash between posting and rendering leaves a pending message, not a missing PDF.
 
 ## Express download route
 
@@ -161,4 +161,5 @@ it("stub is deterministic and typed", async () => {
   expect(new TextDecoder().decode(out.bytes)).toBe("%PDF-stub:INV-1\n<h1>INV-1</h1>");
 });
 ```
+
 

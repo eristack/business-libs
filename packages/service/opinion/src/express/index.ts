@@ -1,6 +1,6 @@
 import type { Router } from "express";
-import { createExpressRestRouter } from "@eristack/rest/express";
-import type { RestRouter } from "@eristack/rest";
+import { createExpressRestRouter } from "@eristack/runtime/rest/express";
+import type { RestRouter } from "@eristack/runtime/rest";
 
 export type MountOpinionRouterOptions = {
   router: RestRouter;
@@ -15,3 +15,4 @@ export function mountOpinionRouter(options: MountOpinionRouterOptions): Router {
     basePath: options.basePath,
   });
 }
+

@@ -21,7 +21,7 @@ Load **once**: `knowledge/package-relationships.md`.
 | Document with QUPS lines | `@eristack/ai-knowledge#document-lines-erp` |
 | Backseat mock → Drizzle API | `@eristack/ai-knowledge#backseat-then-backend` |
 | Which packages to install | This skill, then `loadPlan()` |
-| Generic REST shell | `@eristack/rest#rest-core` — not opinion |
+| Generic REST shell | `@eristack/runtime#rest-core` — not opinion |
 | ERP PATCH actions | `@eristack/opinion#opinion-core` |
 
 ## Rules

@@ -1,4 +1,4 @@
-import type { DataGridSchema } from "@eristack/data-grid";
+import type { DataGridSchema } from "@eristack/runtime/data-grid";
 
 /** Schema for `listFormats` / formats grid endpoints. */
 export const formatDataGridSchema = {
@@ -48,3 +48,4 @@ export const formatDataGridSchema = {
   defaultMode: "advanced",
   defaultPageMode: "offset",
 } as const satisfies DataGridSchema;
+

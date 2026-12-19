@@ -69,13 +69,13 @@ describe("suggestion tickets", () => {
 
   it("marks additive asks as possible and fills rationale", () => {
     const input = {
-      package: "@eristack/data-grid",
+      package: "@eristack/runtime/data-grid",
       title: "Export filter DSL helpers",
       summary: "Public helper to stringify filter rows for tests",
       proposedApi: "export function formatFilterRow(row)",
     };
     const assessment = assessFeasibility(input, {
-      package: "@eristack/data-grid",
+      package: "@eristack/runtime/data-grid",
       scope: "List query parse/serialize and adapters",
       skills: ["data-grid-core"],
     });
@@ -105,3 +105,4 @@ describe("subscriptions", () => {
     expect(result.checked).toBeGreaterThanOrEqual(6);
   });
 });
+
