@@ -1,5 +1,4 @@
 [
   "b|@eristack/backseat|@eristack/primitives",
-  "b|@eristack/drizzle|@eristack/primitives",
-  "c|groups|access,backseat,business,files,runtime"
+  "b|@eristack/drizzle|@eristack/primitives"
 ]

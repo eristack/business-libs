@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 /** Waived entries (package -> export keys). Review in planning/reorg/stage-1/out-S2.md. */
 const WAIVERS = {
   "@eristack/ai-knowledge": ["."],
+  // qups line calculator: ~41 KB of pure logic (imports already external); splitting would change the public entry.
+  "@eristack/business": ["./qups"],
 };
 
 const WARN_KB = 12;
