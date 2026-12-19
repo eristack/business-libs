@@ -1,9 +1,5 @@
-import type { BackseatStore } from "@eristack/backseat";
-import type {
-  PermissionDef,
-  RbacStore,
-  RoleDef,
-} from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import type { PermissionDef, RbacStore, RoleDef,  } from "@eristack/access/rbac";
 import {
   RBAC_COLLECTIONS,
   subjectPermissionId,

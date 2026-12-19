@@ -1,6 +1,6 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import type { RbacStore } from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
+import type { RbacStore } from "@eristack/access/rbac";
 import { createBackseatRbacStore } from "./rbac-store.js";
 
 /**

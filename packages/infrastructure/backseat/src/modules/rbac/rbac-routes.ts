@@ -1,6 +1,6 @@
-import { validationError } from "@eristack/runtime/store/adapters";
-import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
-import type { PermissionName, Rbac } from "../core/types.js";
+import { validationError } from "../../adapters/index.js";
+import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
+import type { PermissionName, Rbac } from "@eristack/access/rbac";
 
 export function createRbacRoutes(rbac: Rbac) {
   return [

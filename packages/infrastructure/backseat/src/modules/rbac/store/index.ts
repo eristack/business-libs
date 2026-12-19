@@ -1,5 +1,5 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
-import type { RbacStore } from "../../core/types.js";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
+import type { RbacStore } from "@eristack/access/rbac";
 import { createBackseatRbacStore } from "../rbac-store.js";
 
 export type CreateIndexedDbRbacStoresOptions = {
