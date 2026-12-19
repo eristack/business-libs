@@ -305,9 +305,6 @@ importers:
       '@eristack/access':
         specifier: workspace:*
         version: link:../access
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
       '@eristack/primitives':
         specifier: workspace:*
         version: link:../primitives
