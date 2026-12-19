@@ -100,26 +100,6 @@
         "default": "./dist/doc-number/zod/index.cjs"
       }
     },
-    "./doc-number/backseat": {
-      "import": {
-        "types": "./dist/doc-number/backseat/index.d.ts",
-        "default": "./dist/doc-number/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/doc-number/backseat/index.d.ts",
-        "default": "./dist/doc-number/backseat/index.cjs"
-      }
-    },
-    "./doc-number/backseat/store": {
-      "import": {
-        "types": "./dist/doc-number/backseat/store/index.d.ts",
-        "default": "./dist/doc-number/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/doc-number/backseat/store/index.d.ts",
-        "default": "./dist/doc-number/backseat/store/index.cjs"
-      }
-    },
     "./doc-transitions": {
       "import": {
         "types": "./dist/doc-transitions/index.d.ts",
@@ -372,7 +352,6 @@
   },
   "peerDependencies": {
     "@eristack/access": "^0.1.0",
-    "@eristack/backseat": "^0.1.0",
     "@internal/test-harness": "^0.0.0",
     "better-sqlite3": "^9.0.0 || ^10.0.0 || ^11.0.0",
     "@eristack/runtime": "^0.1.0",
@@ -388,9 +367,6 @@
   },
   "peerDependenciesMeta": {
     "@eristack/access": {
-      "optional": true
-    },
-    "@eristack/backseat": {
       "optional": true
     },
     "@internal/test-harness": {
@@ -432,7 +408,6 @@
   },
   "devDependencies": {
     "@eristack/access": "workspace:*",
-    "@eristack/backseat": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@nestjs/common": "^11.0.12",

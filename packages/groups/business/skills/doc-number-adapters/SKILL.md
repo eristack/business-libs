@@ -100,3 +100,17 @@ function Settings() {
 
 `/react` wraps `/client` with TanStack Query mutations/queries and optional Form option factories — no UI widgets.
 
+## Backseat (Horizon A)
+
+```ts
+import {
+  createBackseatDocNumberStores,
+  registerDocNumberBackseat,
+} from "@eristack/backseat/modules/doc-number";
+import { createIndexedDbDocNumberStores } from "@eristack/backseat/modules/doc-number/store";
+
+registerDocNumberBackseat(api, { docNumber, basePath: "/doc-number" });
+```
+
+Full spine defaults: `@eristack/backseat` docs `modules/doc-number.md` and `@eristack/ai-knowledge#upgrading-eristack` §3.
+

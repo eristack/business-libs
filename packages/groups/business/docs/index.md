@@ -20,8 +20,6 @@ Ten members, one install. Import by subpath; there is no root export.
 | `./valuations` | FIFO/LIFO/FEFO and layered valuation |
 | `./opinion` | ERP REST route table over PBAC + data-grid |
 
-Temporary `./doc-number/backseat` (+ `/store`) remains until Stage 4b; QUPS and hash-chained ledger backseat adapters live on `@eristack/backseat/modules/*`.
-
 ## Member docs
 
 - [QUPS](./qups/index.md) · [Tax](./tax/index.md) · [Rounding policy](./rounding-policy/index.md)

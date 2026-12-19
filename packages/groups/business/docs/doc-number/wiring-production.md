@@ -27,7 +27,6 @@ pnpm add @eristack/data-grid   # regular dependency of doc-number (listFormats)
 | `@eristack/business/doc-number/express` | `express` |
 | `@eristack/business/doc-number/nest` | `@nestjs/common`, `@nestjs/core` |
 | `@eristack/business/doc-number/react` | `react`, `@tanstack/react-query` |
-| `@eristack/business/doc-number/backseat` | `@eristack/backseat` |
 
 Dialect: **`"pgsql"`** in production.
 
@@ -249,7 +248,7 @@ Target: sqlite Drizzle integration test proving concurrent `next()` does not dup
 ## 9. Horizon A (Backseat)
 
 ```ts
-import { registerDocNumberBackseat } from "@eristack/business/doc-number/backseat";
+import { registerDocNumberBackseat } from "@eristack/backseat/modules/doc-number";
 
 registerDocNumberBackseat(api, { docNumber, basePath: "/doc-number" });
 ```

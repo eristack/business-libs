@@ -11,8 +11,7 @@
     "stores",
     "http-and-ui",
     "recipes",
-    "api-reference",
-    "backseat"
+    "api-reference"
   ],
   "sections": [
     {
@@ -39,12 +38,6 @@
       "pages": [
         "recipes",
         "api-reference"
-      ]
-    },
-    {
-      "label": "Adapters",
-      "pages": [
-        "backseat"
       ]
     }
   ]

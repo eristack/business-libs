@@ -13,8 +13,6 @@ export default defineConfig(
       "doc-number/react/index": "src/doc-number/react/index.ts",
       "doc-number/testing/index": "src/doc-number/testing/index.ts",
       "doc-number/zod/index": "src/doc-number/zod/index.ts",
-      "doc-number/backseat/index": "src/doc-number/backseat/index.ts",
-      "doc-number/backseat/store/index": "src/doc-number/backseat/store/index.ts",
       "doc-transitions/index": "src/doc-transitions/index.ts",
       "financial-ledger/index": "src/financial-ledger/index.ts",
       "financial-ledger/drizzle/index": "src/financial-ledger/drizzle/index.ts",
@@ -39,8 +37,6 @@ export default defineConfig(
     external: [
       "@eristack/access",
       "@eristack/access/pbac",
-      "@eristack/backseat",
-      "@eristack/backseat/store",
       "@eristack/primitives/entity-id",
       "@eristack/primitives/entity-id/drizzle",
       "@eristack/primitives/money",
