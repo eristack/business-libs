@@ -1,6 +1,6 @@
 ---
 title: React adapter
-description: "@eristack/timestamp/react — TanStack Form helpers for TimestampJSON fields"
+description: "@eristack/primitives/timestamp/react — TanStack Form helpers for TimestampJSON fields"
 sidebar_position: 17
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 17
 `@eristack/primitives/timestamp/react` keeps **TimestampJSON** in TanStack Form state and parses to typed `Timestamp` on submit.
 
 ```bash
-pnpm add @eristack/timestamp @tanstack/react-form
+pnpm add @eristack/primitives @tanstack/react-form
 ```
 
 ```ts

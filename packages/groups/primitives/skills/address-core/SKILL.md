@@ -1,7 +1,7 @@
 ---
 name: address-core
 description: >
-  @eristack/address normalized PostalAddress — trim, format, any two-letter country.
+  @eristack/primitives/address normalized PostalAddress — trim, format, any two-letter country.
   Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress.
   App owns partner tables; no geocoding.
 metadata:
@@ -11,7 +11,7 @@ sources:
   - packages/groups/primitives/address/docs/index.md
 ---
 
-# @eristack/address
+# @eristack/primitives/address
 
 String-first **postal addresses** — trim on normalize, **ISO 3166-1 alpha-2** country codes uppercased.
 

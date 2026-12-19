@@ -1,6 +1,6 @@
 ---
 title: Gotchas
-description: "@eristack/money percentOf(money, \"7\") means 7 percent points. @eristack/percent stores ratio 0.07. Convert explicitly."
+description: "@eristack/primitives/money percentOf(money, \"7\") means 7 percent points. @eristack/primitives/percent stores ratio 0.07. Convert explicitly."
 ---
 
 # Gotchas

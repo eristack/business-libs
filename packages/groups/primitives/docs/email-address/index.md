@@ -3,7 +3,7 @@ title: Overview
 description: Normalize email addresses to lower-case local@domain once at the API boundary so contact lookups, uniqueness, and dedup are plain string compares.
 ---
 
-# @eristack/email-address
+# @eristack/primitives/email-address
 
 One canonical string per mailbox. `normalizeEmail` trims and lower-cases so `" User@Example.COM "` and `"user@example.com"` become the same row, the same unique-index hit, and the same contact channel.
 
@@ -26,8 +26,8 @@ This is **shape normalization**, not deliverability: no MX lookups, no disposabl
 ## Install
 
 ```bash
-pnpm add @eristack/email-address
-pnpm add zod            # only for @eristack/email-address/zod
+pnpm add @eristack/primitives
+pnpm add zod            # only for @eristack/primitives
 ```
 
 ## 30-second example
@@ -63,7 +63,7 @@ Validation rule: `^[^\s@]+@[^\s@]+\.[^\s@]+$` after trimming — one `@`, no whi
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/email-address#email-address-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/email-address#email-address-core`
 - Recipe: `party-contact-normalize`.
 
 ## Next

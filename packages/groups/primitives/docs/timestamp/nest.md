@@ -1,15 +1,15 @@
 ---
 title: Nest adapter
-description: "@eristack/timestamp/nest — ParseTimestampPipe for @Body parameters"
+description: "@eristack/primitives/timestamp/nest — ParseTimestampPipe for @Body parameters"
 sidebar_position: 15
 ---
 
 # Nest adapter
 
-`@eristack/primitives/timestamp/nest` provides a pipe that delegates to [@eristack/timestamp/rest](./rest.md).
+`@eristack/primitives/timestamp/nest` provides a pipe that delegates to [@eristack/primitives/timestamp/rest](./rest.md).
 
 ```bash
-pnpm add @eristack/timestamp @nestjs/common
+pnpm add @eristack/primitives @nestjs/common
 ```
 
 ```ts

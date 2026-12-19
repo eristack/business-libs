@@ -47,7 +47,7 @@ Each `FiscalCalendarDefinition` has one `timezone`. Companies in different zones
 
 `fiscalCalendarSchema` does not detect overlapping periods. Always run `createFiscalCalendar` after parse when loading production definitions.
 
-## Not a substitute for @eristack/timestamp on documents
+## Not a substitute for @eristack/primitives/timestamp on documents
 
 Invoice `transaction_date` may still use timestamp instant/wall types elsewhere — fiscal lookup needs a **wall date in calendar timezone** aligned with GL posting date policy.
 

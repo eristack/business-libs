@@ -1,6 +1,6 @@
 ---
 title: Client adapter
-description: "@eristack/money/client — revive MoneyJSON to Money after HTTP fetch"
+description: "@eristack/primitives/money/client — revive MoneyJSON to Money after HTTP fetch"
 sidebar_position: 19
 ---
 

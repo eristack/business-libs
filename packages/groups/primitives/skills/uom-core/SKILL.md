@@ -1,7 +1,7 @@
 ---
 name: uom-core
 description: >
-  @eristack/uom fixed-ratio unit conversion with string decimal amounts — kg/g/L/pcs
+  @eristack/primitives/uom fixed-ratio unit conversion with string decimal amounts — kg/g/L/pcs
   and custom units. Use for inventory qty before qups or stock-movement, not float math.
 metadata:
   author: eristack
@@ -10,7 +10,7 @@ sources:
   - packages/groups/primitives/uom/docs/index.md
 ---
 
-# @eristack/uom
+# @eristack/primitives/uom
 
 String-first `{ amount, unit }` quantities with **fixed-ratio conversion** within mass/volume/count/length.
 

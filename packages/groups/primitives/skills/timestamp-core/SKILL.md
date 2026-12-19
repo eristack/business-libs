@@ -1,7 +1,7 @@
 ---
 name: timestamp-core
 description: >
-  Business timestamps with @eristack/timestamp: instant mode (UTC facts + IANA zone
+  Business timestamps with @eristack/primitives/timestamp: instant mode (UTC facts + IANA zone
   for local dates) and wall mode (local intent, DST-safe schedules). Use for
   transaction_date, posted_at, due_at, appointments — not raw Date timezone math.
 metadata:
@@ -11,7 +11,7 @@ sources:
   - 'eristack/business-libs:packages/groups/primitives/timestamp/docs/getting-started.md'
 ---
 
-# @eristack/timestamp — Core
+# @eristack/primitives/timestamp — Core
 
 This skill is the implementation. Topic pages are optional edge cases, not a required second load.
 
@@ -81,6 +81,6 @@ import { parseTimestamp, timestampToJSON, validateTimestampJSON } from "@eristac
 
 ## Adapters
 
-SQL/HTTP: `@eristack/timestamp#timestamp-adapters` → `docs/adapters.md` (subpaths ship after core).
+SQL/HTTP: `@eristack/primitives/timestamp#timestamp-adapters` → `docs/adapters.md` (subpaths ship after core).
 
 

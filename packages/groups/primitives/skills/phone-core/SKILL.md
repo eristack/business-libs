@@ -1,7 +1,7 @@
 ---
 name: phone-core
 description: >
-  @eristack/phone normalizeE164, isValidE164, e164PhoneSchema, branded E164Phone —
+  @eristack/primitives/phone normalizeE164, isValidE164, e164PhoneSchema, branded E164Phone —
   strict "+CC…" normalization at the API boundary for contacts and @eristack/messaging/comms SMS/WhatsApp.
   No country inference or libphonenumber; national-number forms add the dial code in the app/UI.
 metadata:
@@ -13,7 +13,7 @@ sources:
   - packages/groups/primitives/phone/docs/getting-started.md
 ---
 
-# @eristack/phone
+# @eristack/primitives/phone
 
 One gate for every phone string: strip `( ) . -` and spaces, require `+`, validate `^\+[1-9]\d{1,14}$`.
 

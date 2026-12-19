@@ -8,7 +8,7 @@ description: Compose phone, email, and contact at the request handler, persist C
 ## Install
 
 ```bash
-pnpm add @eristack/contact @eristack/phone @eristack/email-address zod
+pnpm add @eristack/primitives zod
 ```
 
 ## The handler composes; the primitives stay independent

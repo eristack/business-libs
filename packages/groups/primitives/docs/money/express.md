@@ -1,15 +1,15 @@
 ---
 title: Express adapter
-description: "@eristack/money/express — readMoney and sendMoney for Express routes"
+description: "@eristack/primitives/money/express — readMoney and sendMoney for Express routes"
 sidebar_position: 17
 ---
 
 # Express adapter
 
-`@eristack/primitives/money/express` wraps [@eristack/money/rest](./rest.md) for Express handlers. No router, no `MoneyModule`.
+`@eristack/primitives/money/express` wraps [@eristack/primitives/money/rest](./rest.md) for Express handlers. No router, no `MoneyModule`.
 
 ```bash
-pnpm add @eristack/money express
+pnpm add @eristack/primitives express
 ```
 
 ```ts

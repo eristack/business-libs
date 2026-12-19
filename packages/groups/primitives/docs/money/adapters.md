@@ -22,7 +22,7 @@ Wire rules: [serialization](./serialization.md). Core math: [getting started](./
 ## Subpath map
 
 ```text
-@eristack/money                         core — Money, round, allocate, FX, moneyToJSON
+@eristack/primitives/money                         core — Money, round, allocate, FX, moneyToJSON
         │
         ├── /drizzle                    SQL columns, pack/unpack, naming config
         ├── /rest                       parseMoneyJSON / serializeMoney (no router)
@@ -38,7 +38,7 @@ Core never imports Drizzle, Express, Nest, React, or Zod. `/express` and `/nest`
 ## Install peers
 
 ```bash
-pnpm add @eristack/money
+pnpm add @eristack/primitives
 # Only what you wire:
 pnpm add drizzle-orm          # ./drizzle
 pnpm add zod@^4             # ./zod

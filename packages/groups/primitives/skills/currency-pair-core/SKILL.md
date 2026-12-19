@@ -1,7 +1,7 @@
 ---
 name: currency-pair-core
 description: >
-  @eristack/currency-pair normalizeCurrencyPair, formatPairKey ("USD/IDR"), invertPair,
+  @eristack/primitives/currency-pair normalizeCurrencyPair, formatPairKey ("USD/IDR"), invertPair,
   currencyPairSchema — validate base/quote against the money registry and key FX rate
   tables canonically. No rates or conversion here (that is @eristack/primitives/money Conversion).
 metadata:
@@ -13,7 +13,7 @@ sources:
   - packages/groups/primitives/currency-pair/docs/getting-started.md
 ---
 
-# @eristack/currency-pair
+# @eristack/primitives/currency-pair
 
 Two different, registered ISO codes → one canonical key. Rates live in an app table keyed by that string.
 

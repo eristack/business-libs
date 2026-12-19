@@ -6,7 +6,7 @@ description: "Pass optional { sqlName: \"partner_id\" } when the property name d
 # Drizzle
 
 ```bash
-pnpm add @eristack/entity-id drizzle-orm
+pnpm add @eristack/primitives drizzle-orm
 ```
 
 ## `entityIdColumn`

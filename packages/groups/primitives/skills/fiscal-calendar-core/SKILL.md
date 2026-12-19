@@ -1,7 +1,7 @@
 ---
 name: fiscal-calendar-core
 description: >
-  @eristack/fiscal-calendar fiscal years and open/closed periods on @eristack/timestamp
+  @eristack/primitives/fiscal-calendar fiscal years and open/closed periods on @eristack/primitives/timestamp
   wall dates — findPeriodForDate, assertPeriodOpen, listPeriods. Pair with doc-transitions
   lockGraph for period close.
 metadata:
@@ -11,7 +11,7 @@ sources:
   - packages/groups/primitives/fiscal-calendar/docs/index.md
 ---
 
-# @eristack/fiscal-calendar
+# @eristack/primitives/fiscal-calendar
 
 Fiscal **years and posting periods** with `open` | `closed` status on **wall local dates** (`YYYY-MM-DD`) in an IANA timezone.
 

@@ -1,7 +1,7 @@
 ---
 name: email-address-core
 description: >
-  @eristack/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema —
+  @eristack/primitives/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema —
   lower-case local@domain normalization at the API boundary so uniqueness and contact lookups
   are plain string compares. Not SMTP (@eristack/messaging/comms) or templates (@eristack/messaging/email-template).
 metadata:
@@ -13,7 +13,7 @@ sources:
   - packages/groups/primitives/email-address/docs/getting-started.md
 ---
 
-# @eristack/email-address
+# @eristack/primitives/email-address
 
 Every path into an `email` column goes through one function; then a plain `UNIQUE(tenant_id, email)` index is the guarantee.
 

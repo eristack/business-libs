@@ -10,7 +10,7 @@ Convert quantities with string decimals — no float literals.
 ## Install
 
 ```bash
-pnpm add @eristack/uom
+pnpm add @eristack/primitives
 ```
 
 ## First conversion

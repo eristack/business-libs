@@ -8,7 +8,7 @@ description: Persist tokens after PSP tokenization, transient CardPan, Express P
 ## Install
 
 ```bash
-pnpm add @eristack/payment-instrument
+pnpm add @eristack/primitives
 ```
 
 Optional adapters:

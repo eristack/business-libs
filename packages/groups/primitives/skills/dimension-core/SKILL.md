@@ -1,12 +1,12 @@
 ---
 name: dimension-core
 description: >
-  @eristack/dimension Dimension { length, width, height, unit? } positive decimal strings:
+  @eristack/primitives/dimension Dimension { length, width, height, unit? } positive decimal strings:
   normalizeDimension (trim, positive finite, canonical toFixed, unit label trimmed,
   DimensionParseError code DIMENSION_PARSE_ERROR), dimensionVolume (L×W×H HALF_UP to scale
   default 6, padded), formatDimension "L × W × H unit", zod dimensionSchema. Use for SKU
   packaging levels, parcel/pallet dims, volumetric weight, bin fit; unit conversion via
-  @eristack/uom in the app. Drizzle numeric columns.
+  @eristack/primitives/uom in the app. Drizzle numeric columns.
 metadata:
   author: eristack
   version: "0.1"
@@ -16,7 +16,7 @@ sources:
   - packages/groups/primitives/dimension/docs/getting-started.md
 ---
 
-# @eristack/dimension
+# @eristack/primitives/dimension
 
 Three sides + a label; volume with explicit scale.
 

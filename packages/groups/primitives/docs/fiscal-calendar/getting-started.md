@@ -10,7 +10,7 @@ Define a fiscal calendar, resolve posting dates to periods, and guard closed per
 ## Install
 
 ```bash
-pnpm add @eristack/fiscal-calendar @eristack/timestamp
+pnpm add @eristack/primitives
 ```
 
 ## Calendar-year bootstrap (cashbook)

@@ -4,7 +4,7 @@ description: Fiscal years and periods with open/closed flags on wall dates
 sidebar_position: 1
 ---
 
-# @eristack/fiscal-calendar
+# @eristack/primitives/fiscal-calendar
 
 `@eristack/primitives/fiscal-calendar` models **fiscal years and posting periods** with **open/closed** status. Period boundaries are **wall local dates** (`YYYY-MM-DD`) interpreted in an IANA timezone via `@eristack/primitives/timestamp` — no raw `Date` timezone math.
 
@@ -27,7 +27,7 @@ Use this package when you need:
 ## Subpaths
 
 ```text
-@eristack/fiscal-calendar              core — createFiscalCalendar, findPeriodForDate, assertPeriodOpen
+@eristack/primitives/fiscal-calendar              core — createFiscalCalendar, findPeriodForDate, assertPeriodOpen
         └── /zod                       fiscalCalendarSchema, fiscalPeriodSchema (peer zod ^4)
 ```
 

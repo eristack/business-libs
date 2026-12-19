@@ -27,7 +27,7 @@ This library **does not** make your app PCI compliant. It encodes Eristack defau
 
 ## Agent checklist
 
-1. Load `@eristack/payment-instrument#payment-instrument-core` before modeling card columns.
+1. Load `@eristack/primitives/payment-instrument#payment-instrument-core` before modeling card columns.
 2. Load `@eristack/payments#payment-manager-core` before Stripe/Xendit wiring.
 3. Never suggest storing PAN in Drizzle schemas or API examples.
 

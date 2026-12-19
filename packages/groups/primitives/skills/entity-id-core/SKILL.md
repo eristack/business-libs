@@ -1,7 +1,7 @@
 ---
 name: entity-id-core
 description: >
-  @eristack/entity-id UUID v7 generate/parse/compare, entityIdToDate, Drizzle entityIdColumn,
+  @eristack/primitives/entity-id UUID v7 generate/parse/compare, entityIdToDate, Drizzle entityIdColumn,
   zod entityIdSchema — sortable PKs for new ERP tables. Wave 13 E1; no sibling deps.
 metadata:
   author: eristack
@@ -10,7 +10,7 @@ sources:
   - packages/groups/primitives/entity-id/docs/getting-started.md
 ---
 
-# @eristack/entity-id
+# @eristack/primitives/entity-id
 
 **UUID v7** primary keys — time-sortable, strict parse (version 7 only).
 

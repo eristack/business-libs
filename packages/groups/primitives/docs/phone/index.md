@@ -3,7 +3,7 @@ title: Overview
 description: Normalize phone numbers to strict E.164 ("+14155550100") at the API boundary — no country inference, no libphonenumber.
 ---
 
-# @eristack/phone
+# @eristack/primitives/phone
 
 Phone numbers arrive as `"+1 (415) 555-0100"`, `"+62 812-3456-7890"`, `"+44 20 7946 0958"`. `normalizeE164` strips the formatting and returns one canonical `"+14155550100"` — or throws. Store that; compare that; send that to `@eristack/messaging/comms`.
 
@@ -25,8 +25,8 @@ The package is deliberately strict and tiny: a **`+` is required**, so it never 
 ## Install
 
 ```bash
-pnpm add @eristack/phone
-pnpm add zod            # only for @eristack/phone/zod
+pnpm add @eristack/primitives
+pnpm add zod            # only for @eristack/primitives
 ```
 
 ## 30-second example
@@ -62,7 +62,7 @@ Accepted regex after cleanup: `^\+[1-9]\d{1,14}$` (ITU-T E.164).
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/phone#phone-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/phone#phone-core`
 - Recipe: `party-contact-normalize`.
 
 ## Next

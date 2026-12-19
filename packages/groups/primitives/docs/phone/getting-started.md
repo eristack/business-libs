@@ -8,7 +8,7 @@ description: Wire E.164 normalization into request schemas and Drizzle columns, 
 ## Install
 
 ```bash
-pnpm add @eristack/phone zod
+pnpm add @eristack/primitives zod
 ```
 
 ## Boundary wiring

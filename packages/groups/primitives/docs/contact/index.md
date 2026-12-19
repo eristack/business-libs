@@ -3,7 +3,7 @@ title: Overview
 description: Normalize a party's contact channels — roles, one primary, at least one reachable field — as a plain JSON value the app stores on its own partner/customer rows.
 ---
 
-# @eristack/contact
+# @eristack/primitives/contact
 
 A party (customer, supplier, employee) has **channels**: "billing → ops@acme.com", "shipping → +6281…", "technical → person 0192…". `@eristack/primitives/contact` validates that list and answers the one question every screen asks: *who do I contact first?*
 
@@ -25,7 +25,7 @@ It is a value type, not a table. The app persists `ContactList` as JSON (or expl
 ## Install
 
 ```bash
-pnpm add @eristack/contact
+pnpm add @eristack/primitives
 ```
 
 No peers, no sibling imports — compose with the other party primitives at your request handler.
@@ -67,7 +67,7 @@ CONTACT_ROLES;        // ["general","billing","shipping","technical","sales","ot
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/contact#contact-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/contact#contact-core`
 - Recipe: `party-contact-normalize`; canonical composition guide `@eristack/ai-knowledge#party-and-platform-compose`.
 
 ## Next

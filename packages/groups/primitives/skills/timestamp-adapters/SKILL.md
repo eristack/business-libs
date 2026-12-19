@@ -1,7 +1,7 @@
 ---
 name: timestamp-adapters
 description: >
-  @eristack/timestamp adapters (mirror money): Drizzle SQL columns, REST wire codec,
+  @eristack/primitives/timestamp adapters (mirror money): Drizzle SQL columns, REST wire codec,
   Zod 4, Express/Nest HTTP, client revive, React form helpers. Use when persisting
   instants or wall times in SQL or validating API bodies.
 metadata:
@@ -11,7 +11,7 @@ sources:
   - 'eristack/business-libs:packages/groups/primitives/timestamp/docs/adapters.md'
 ---
 
-# @eristack/timestamp — Adapters
+# @eristack/primitives/timestamp — Adapters
 
 Hub: `packages/groups/primitives/timestamp/docs/adapters.md`.
 

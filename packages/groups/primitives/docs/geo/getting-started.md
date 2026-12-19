@@ -8,7 +8,7 @@ description: Store GeoPoints in Drizzle, validate with geoPointSchema, run neare
 ## Install
 
 ```bash
-pnpm add @eristack/geo
+pnpm add @eristack/primitives
 ```
 
 ## Normalise at every write
@@ -110,7 +110,7 @@ Then re-rank the shortlist in TypeScript with `geoDistanceKm` for the display va
 
 ```ts
 // app service — provider-specific
-const { lat, lng } = await mapbox.geocode(formatAddressOneLine(address));   // @eristack/address
+const { lat, lng } = await mapbox.geocode(formatAddressOneLine(address));   // @eristack/primitives/address
 const point = normalizeGeoPoint({ latitude: String(lat), longitude: String(lng) });
 ```
 

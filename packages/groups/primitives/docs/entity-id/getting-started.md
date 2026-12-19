@@ -8,7 +8,7 @@ description: "Optional peers: drizzle-orm, zod."
 ## Install
 
 ```bash
-pnpm add @eristack/entity-id
+pnpm add @eristack/primitives
 ```
 
 Optional peers: `drizzle-orm`, `zod`.

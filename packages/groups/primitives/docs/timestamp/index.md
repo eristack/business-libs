@@ -4,7 +4,7 @@ description: UTC instants for facts, wall-clock for schedules — IANA timezones
 sidebar_position: 1
 ---
 
-# @eristack/timestamp
+# @eristack/primitives/timestamp
 
 Agents: [Getting started](./getting-started.md) covers install, instant vs wall, and the production path. [Instant](./instant.md) and [Wall](./wall.md) are the mode references.
 
@@ -29,7 +29,7 @@ Core uses [**Temporal**](https://tc39.es/proposal-temporal/) (`@js-temporal/poly
 ## Install
 
 ```bash
-pnpm add @eristack/timestamp
+pnpm add @eristack/primitives
 ```
 
 ## Thirty-second example

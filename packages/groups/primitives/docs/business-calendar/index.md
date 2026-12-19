@@ -3,7 +3,7 @@ title: Overview
 description: Business-day math on YYYY-MM-DD wall dates — weekends, holidays, next/add business days — with no time zones and no Date objects leaking into your domain.
 ---
 
-# @eristack/business-calendar
+# @eristack/primitives/business-calendar
 
 "Net 30 business days", "deliver next working day", "posting date must be a business day" — all of it is date arithmetic over a **set of non-working days**. This package does exactly that on plain `YYYY-MM-DD` strings.
 
@@ -25,8 +25,8 @@ Wall dates on purpose: a due date of `2026-10-05` is the same in Jakarta and New
 ## Install
 
 ```bash
-pnpm add @eristack/business-calendar
-pnpm add zod            # only for @eristack/business-calendar/zod
+pnpm add @eristack/primitives
+pnpm add zod            # only for @eristack/primitives
 ```
 
 ## 30-second example
@@ -69,7 +69,7 @@ cal.addBusinessDays("2026-01-05", -1);  // "2026-01-02" — negative walks backw
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/business-calendar#business-calendar-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/business-calendar#business-calendar-core`
 - Recipe: `posting-date-guard`.
 
 ## Next

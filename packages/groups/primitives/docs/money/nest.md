@@ -1,15 +1,15 @@
 ---
 title: Nest adapter
-description: "@eristack/money/nest — ParseMoneyPipe for @Body parameters"
+description: "@eristack/primitives/money/nest — ParseMoneyPipe for @Body parameters"
 sidebar_position: 18
 ---
 
 # Nest adapter
 
-`@eristack/primitives/money/nest` provides a pipe that parses `@Body` parameters through [@eristack/money/rest](./rest.md). No module, no guard, no controller.
+`@eristack/primitives/money/nest` provides a pipe that parses `@Body` parameters through [@eristack/primitives/money/rest](./rest.md). No module, no guard, no controller.
 
 ```bash
-pnpm add @eristack/money @nestjs/common
+pnpm add @eristack/primitives @nestjs/common
 ```
 
 ```ts

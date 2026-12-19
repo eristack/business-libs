@@ -26,7 +26,7 @@ parsePercent({ kind: "percent", value: "11" });
 parsePercent({ kind: "ratio", value: "0.11" });
 ```
 
-## vs @eristack/money percent helpers
+## vs @eristack/primitives/money percent helpers
 
 | Use | Package |
 | --- | --- |

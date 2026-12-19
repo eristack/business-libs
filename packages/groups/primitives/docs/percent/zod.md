@@ -8,7 +8,7 @@ description: Peer zod ^4.
 Peer `zod ^4`.
 
 ```bash
-pnpm add @eristack/percent @eristack/percent/zod zod
+pnpm add @eristack/primitives zod
 ```
 
 ```ts

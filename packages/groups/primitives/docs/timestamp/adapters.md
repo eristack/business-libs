@@ -1,6 +1,6 @@
 ---
 title: Adapters overview
-description: Subpath exports mirroring @eristack/money — wire JSON vs SQL vs HTTP
+description: Subpath exports mirroring @eristack/primitives/money — wire JSON vs SQL vs HTTP
 sidebar_position: 10
 ---
 
@@ -22,7 +22,7 @@ Wire rules: [Serialization](./serialization.md). Mode choice: [Recipes](./recipe
 ## Subpath map
 
 ```text
-@eristack/timestamp                         core — instantOf, wallOf, parse, compare
+@eristack/primitives/timestamp                         core — instantOf, wallOf, parse, compare
         │
         ├── /drizzle                        instantField, wallField, pack/unpack
         ├── /rest                           parseTimestampJSON / serializeTimestamp
@@ -42,7 +42,7 @@ Import spine (hard rules):
 ## Install peers
 
 ```bash
-pnpm add @eristack/timestamp
+pnpm add @eristack/primitives
 # Only what you wire:
 pnpm add drizzle-orm          # ./drizzle
 pnpm add zod@^4               # ./zod

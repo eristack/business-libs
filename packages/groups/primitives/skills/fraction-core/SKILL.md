@@ -1,7 +1,7 @@
 ---
 name: fraction-core
 description: >
-  @eristack/fraction exact rationals as reduced num/den strings — parse n/d and mixed numbers,
+  @eristack/primitives/fraction exact rationals as reduced num/den strings — parse n/d and mixed numbers,
   exact arithmetic, approximateFraction for irrationals/decimals with max denominator. Not float math.
 metadata:
   author: eristack
@@ -10,7 +10,7 @@ sources:
   - packages/groups/primitives/fraction/docs/index.md
 ---
 
-# @eristack/fraction
+# @eristack/primitives/fraction
 
 Store **rationals** as `{ num, den }` integer strings in lowest terms. Irrationals (√2, π) are **not** exact — use `approximateFraction` or `convergentFraction` with an explicit `maxDenominator`.
 

@@ -1,7 +1,7 @@
 ---
 name: percent-core
 description: >
-  @eristack/percent ratio strings, basis points, percentOf/plus/minus for tax and
+  @eristack/primitives/percent ratio strings, basis points, percentOf/plus/minus for tax and
   discounts without float literals. Use before @eristack/primitives/money rounding at boundaries.
 metadata:
   author: eristack
@@ -10,7 +10,7 @@ sources:
   - packages/groups/primitives/percent/docs/index.md
 ---
 
-# @eristack/percent
+# @eristack/primitives/percent
 
 Rates as **decimal ratio strings** — `"0.11"` for 11%, basis points `"1100"`.
 

@@ -8,7 +8,7 @@ description: Hash uploads and exports, store the digest with the row, and verify
 ## Install
 
 ```bash
-pnpm add @eristack/checksum
+pnpm add @eristack/primitives
 ```
 
 No peers. Node ≥ 20 (`node:crypto`).
@@ -25,7 +25,7 @@ import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 // App-owned table — the library never owns your files table.
 export const attachments = pgTable("attachments", {
   id: entityIdColumn("pgsql", "id").primaryKey(),
-  fileRefJson: text("file_ref_json").notNull(),   // @eristack/file-manager FileRef
+  fileRefJson: text("file_ref_json").notNull(),   // @eristack/files/file-manager FileRef
   sha256: text("sha256").notNull(),               // from sha256Hex
 });
 

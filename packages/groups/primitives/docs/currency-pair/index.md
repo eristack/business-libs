@@ -3,7 +3,7 @@ title: Overview
 description: Validate base/quote currency pairs against the money registry and produce canonical "USD/IDR" keys — no rates.
 ---
 
-# @eristack/currency-pair
+# @eristack/primitives/currency-pair
 
 A `CurrencyPair` is `{ base, quote }` — two **different**, **known** ISO 4217 codes. This package makes sure of that and gives you one canonical string key (`"USD/IDR"`) so FX rate tables, caches, and API params never disagree on casing, order, or spelling.
 
@@ -24,12 +24,12 @@ It deliberately knows **nothing about rates**. Rates are app data (a Drizzle tab
 ## Install
 
 ```bash
-pnpm add @eristack/currency-pair @eristack/money
+pnpm add @eristack/primitives
 # optional wire validation
 pnpm add zod
 ```
 
-Peers: `@eristack/money ^0.3.0` (currency registry), `zod ^4` only for `@eristack/primitives/currency-pair/zod`.
+Peers: `@eristack/primitives/money ^0.3.0` (currency registry), `zod ^4` only for `@eristack/primitives/currency-pair/zod`.
 
 ## 30-second example
 
@@ -62,7 +62,7 @@ normalizeCurrencyPair("USD", "XXX"); // throws CurrencyPairParseError "Unknown c
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/currency-pair#currency-pair-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/currency-pair#currency-pair-core`
 - Recipe: `currency-pair-fx-key`.
 
 ## Next

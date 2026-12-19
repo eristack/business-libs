@@ -1,6 +1,6 @@
 ---
 title: Recipes
-description: Call before @eristack/financial-ledger post in the same transaction.
+description: Call before @eristack/business/financial-ledger post in the same transaction.
 ---
 
 # Recipes

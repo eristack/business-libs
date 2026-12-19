@@ -1,6 +1,6 @@
 ---
 title: API reference
-description: Public exports cheat-sheet for @eristack/money
+description: Public exports cheat-sheet for @eristack/primitives/money
 sidebar_position: 15
 ---
 

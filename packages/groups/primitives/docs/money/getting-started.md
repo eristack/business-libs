@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install @eristack/money and create your first monetary amount
+description: Install @eristack/primitives/money and create your first monetary amount
 sidebar_position: 2
 ---
 
@@ -9,9 +9,9 @@ sidebar_position: 2
 ## Install
 
 ```bash
-pnpm add @eristack/money
-# or: npm install @eristack/money
-# or: yarn add @eristack/money
+pnpm add @eristack/primitives
+# or: npm install @eristack/primitives
+# or: yarn add @eristack/primitives
 ```
 
 ## First amount
@@ -66,7 +66,7 @@ parseDecimalFilter("1000.00"); // rejects JSON numbers
 4. **Adapters:** [overview](./adapters.md) → [Drizzle](./drizzle.md) (SQL) · [REST](./rest.md) / [Zod](./zod.md) (wire) · [Express](./express.md) / [Nest](./nest.md) · [Client](./client.md) / [React](./react.md)
 
 > [!AGENT]
-> Load `@eristack/money#money-amounts` before wiring prices — construct with strings, never JS `number` literals for currency amounts. The docs skill strip above copies the Intent command.
+> Load `@eristack/primitives/money#money-amounts` before wiring prices — construct with strings, never JS `number` literals for currency amounts. The docs skill strip above copies the Intent command.
 
 Continue with [Concepts](./concepts.md).
 

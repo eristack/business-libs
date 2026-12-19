@@ -8,16 +8,16 @@ sidebar_position: 3
 
 Complete path from string-first amounts in domain code to Postgres columns, API JSON, Express validation, and React forms. **Never use JS number literals for currency.**
 
-Skills: `@eristack/money#money-amounts`, `@eristack/money#money-ledger`.
+Skills: `@eristack/primitives/money#money-amounts`, `@eristack/primitives/money#money-ledger`.
 
 ---
 
 ## Install and peers
 
 ```bash
-pnpm add @eristack/money
+pnpm add @eristack/primitives
 pnpm add drizzle-orm postgres   # when persisting
-pnpm add zod                     # optional: @eristack/money/zod
+pnpm add zod                     # optional: @eristack/primitives
 pnpm add express                 # optional: HTTP helpers
 ```
 

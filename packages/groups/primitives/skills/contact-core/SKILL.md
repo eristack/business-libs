@@ -1,9 +1,9 @@
 ---
 name: contact-core
 description: >
-  @eristack/contact normalizeContactList, primaryContact, CONTACT_ROLES — validate a party's
+  @eristack/primitives/contact normalizeContactList, primaryContact, CONTACT_ROLES — validate a party's
   contact channels (role, personId/phone/email, one isPrimary max) as a JSON value on app-owned
-  partner rows. Normalize phone/email upstream with @eristack/phone / @eristack/email-address.
+  partner rows. Normalize phone/email upstream with @eristack/primitives/phone / @eristack/primitives/email-address.
 metadata:
   author: eristack
   version: "0.1"
@@ -13,7 +13,7 @@ sources:
   - packages/groups/primitives/contact/docs/getting-started.md
 ---
 
-# @eristack/contact
+# @eristack/primitives/contact
 
 Value type for "how do we reach this party". App owns the partner table; this validates the channel list and picks the primary.
 

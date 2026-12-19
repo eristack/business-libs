@@ -3,7 +3,7 @@ title: Payment instrument
 description: Token-safe card display and gateway refs — PAN transient only, PCI-minded guards.
 ---
 
-# @eristack/payment-instrument
+# @eristack/primitives/payment-instrument
 
 Primitive **payment instrument** values — credit/debit **display** and **gateway tokens**, not primary account numbers.
 

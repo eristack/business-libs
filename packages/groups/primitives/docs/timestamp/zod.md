@@ -1,6 +1,6 @@
 ---
 title: Zod adapter
-description: "@eristack/timestamp/zod — Zod 4 schemas for TimestampJSON and parsed Timestamp"
+description: "@eristack/primitives/timestamp/zod — Zod 4 schemas for TimestampJSON and parsed Timestamp"
 sidebar_position: 13
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 13
 `@eristack/primitives/timestamp/zod` ships Zod **4** schemas (peer `zod ^4.0.0`). Schemas call core `validateTimestampJSON` so REST and Zod cannot drift.
 
 ```bash
-pnpm add @eristack/timestamp zod@^4
+pnpm add @eristack/primitives zod@^4
 ```
 
 ```ts

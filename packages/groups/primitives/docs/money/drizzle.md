@@ -1,6 +1,6 @@
 ---
 title: Drizzle adapter
-description: "@eristack/money/drizzle — SQL columns, pack/unpack, naming config"
+description: "@eristack/primitives/money/drizzle — SQL columns, pack/unpack, naming config"
 sidebar_position: 14
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 14
 `@eristack/primitives/money/drizzle` injects money columns into **app-owned** tables (same idea as `@eristack/business/qups/drizzle` `qupsLineColumns`).
 
 ```bash
-pnpm add @eristack/money drizzle-orm
+pnpm add @eristack/primitives drizzle-orm
 ```
 
 ```ts
@@ -174,7 +174,7 @@ Logical names are domain words (`unitPrice`, `tax`) — the helper adds `_amount
 | `unit_price` TEXT | `unit_price_amount` NUMERIC |
 | `subtotal` TEXT | `subtotal_amount` NUMERIC |
 
-See [@eristack/qups stores](/docs/qups/stores). Mid-migration: `moneyNamingPresets.legacyQups`.
+See [@eristack/business/qups stores](/docs/qups/stores). Mid-migration: `moneyNamingPresets.legacyQups`.
 
 ## Export reference
 

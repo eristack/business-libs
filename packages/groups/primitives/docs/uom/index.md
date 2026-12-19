@@ -4,7 +4,7 @@ description: Unit-of-measure quantities with fixed-ratio conversion
 sidebar_position: 1
 ---
 
-# @eristack/uom
+# @eristack/primitives/uom
 
 `@eristack/primitives/uom` models **inventory and line quantities** as decimal strings plus a unit code, with **fixed-ratio conversion** within a dimension (mass, volume, count, length). No silent `Number()` — amounts stay strings end-to-end like `@eristack/primitives/money`.
 
@@ -26,7 +26,7 @@ Use this package when you need:
 ## Subpaths
 
 ```text
-@eristack/uom                        core — uomQty, convertUom, catalog
+@eristack/primitives/uom                        core — uomQty, convertUom, catalog
         └── /zod                     uomQuantitySchema (peer zod ^4)
 ```
 

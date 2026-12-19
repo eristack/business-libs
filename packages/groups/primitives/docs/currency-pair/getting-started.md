@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Key an FX rate table by canonical pair, validate API params with Zod, and hand the rate to @eristack/money for conversion.
+description: Key an FX rate table by canonical pair, validate API params with Zod, and hand the rate to @eristack/primitives/money for conversion.
 ---
 
 # Getting started
@@ -8,7 +8,7 @@ description: Key an FX rate table by canonical pair, validate API params with Zo
 ## Install
 
 ```bash
-pnpm add @eristack/currency-pair @eristack/money zod
+pnpm add @eristack/primitives zod
 ```
 
 ## The rate table is yours; the key is ours

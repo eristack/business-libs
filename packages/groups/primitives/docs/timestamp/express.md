@@ -1,15 +1,15 @@
 ---
 title: Express adapter
-description: "@eristack/timestamp/express — readTimestamp and sendTimestamp for Express routes"
+description: "@eristack/primitives/timestamp/express — readTimestamp and sendTimestamp for Express routes"
 sidebar_position: 14
 ---
 
 # Express adapter
 
-`@eristack/primitives/timestamp/express` wraps [@eristack/timestamp/rest](./rest.md). No router or middleware factory.
+`@eristack/primitives/timestamp/express` wraps [@eristack/primitives/timestamp/rest](./rest.md). No router or middleware factory.
 
 ```bash
-pnpm add @eristack/timestamp express
+pnpm add @eristack/primitives express
 ```
 
 ```ts

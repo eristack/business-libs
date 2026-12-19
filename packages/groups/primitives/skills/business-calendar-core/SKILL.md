@@ -1,10 +1,10 @@
 ---
 name: business-calendar-core
 description: >
-  @eristack/business-calendar createBusinessCalendar → isBusinessDay / nextBusinessDay /
+  @eristack/primitives/business-calendar createBusinessCalendar → isBusinessDay / nextBusinessDay /
   addBusinessDays on YYYY-MM-DD wall dates, plus normalizeWallDate/addWallDays. Use for
   due dates, SLA deadlines, and posting-date guards; holidays come from an app table.
-  Not instants (@eristack/timestamp) or fiscal periods (@eristack/fiscal-calendar).
+  Not instants (@eristack/primitives/timestamp) or fiscal periods (@eristack/primitives/fiscal-calendar).
 metadata:
   author: eristack
   version: "0.1"
@@ -14,7 +14,7 @@ sources:
   - packages/groups/primitives/business-calendar/docs/getting-started.md
 ---
 
-# @eristack/business-calendar
+# @eristack/primitives/business-calendar
 
 Pure wall-date arithmetic over a set of non-working days. Same answer in browser, API, and SQL because there is no zone.
 

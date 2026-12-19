@@ -1,7 +1,7 @@
 ---
 name: person-core
 description: >
-  @eristack/person Person { name { given, family, middle?, prefix?, suffix? }, gender?, genderOther? }:
+  @eristack/primitives/person Person { name { given, family, middle?, prefix?, suffix? }, gender?, genderOther? }:
   normalizePerson / normalizePersonName (trim, required given+family, genderOther iff gender
   "other", PersonParseError code PERSON_PARSE), GENDER_IDENTITIES [unknown, woman, man, non_binary,
   prefer_not_to_say, other], normalizeGenderIdentity ("Non-Binary" → non_binary), formatPersonDisplay
@@ -17,7 +17,7 @@ sources:
   - packages/groups/primitives/person/docs/getting-started.md
 ---
 
-# @eristack/person
+# @eristack/primitives/person
 
 Structured name + canonical gender; format at read time.
 

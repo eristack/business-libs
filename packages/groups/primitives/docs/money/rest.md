@@ -1,6 +1,6 @@
 ---
 title: REST adapter
-description: "@eristack/money/rest — parse and serialize MoneyJSON at HTTP boundaries"
+description: "@eristack/primitives/money/rest — parse and serialize MoneyJSON at HTTP boundaries"
 sidebar_position: 15
 ---
 

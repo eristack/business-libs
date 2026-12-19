@@ -3,7 +3,7 @@ title: Overview
 description: Exact rational numbers as reduced fractions — integer string numerators and denominators, BigInt normalization, no JS float literals.
 ---
 
-# @eristack/fraction
+# @eristack/primitives/fraction
 
 Exact **rational** numbers as reduced fractions — integer string numerators and denominators, BigInt normalization, no JS float literals.
 
@@ -14,7 +14,7 @@ Use when recipes, yields, allocations, or BOM ratios must stay exact (`1/3 + 1/6
 ## Install
 
 ```bash
-pnpm add @eristack/fraction
+pnpm add @eristack/primitives
 ```
 
 ## Quick example

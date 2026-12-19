@@ -8,7 +8,7 @@ description: Peer dependency zod ^4.
 Peer dependency `zod ^4`.
 
 ```bash
-pnpm add @eristack/uom @eristack/uom/zod zod
+pnpm add @eristack/primitives zod
 ```
 
 ## Schemas

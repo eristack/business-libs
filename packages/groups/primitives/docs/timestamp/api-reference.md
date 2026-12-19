@@ -1,6 +1,6 @@
 ---
 title: API reference
-description: Complete core export reference for @eristack/timestamp
+description: Complete core export reference for @eristack/primitives/timestamp
 sidebar_position: 11
 ---
 

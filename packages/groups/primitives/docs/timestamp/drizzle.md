@@ -1,6 +1,6 @@
 ---
 title: Drizzle adapter
-description: "@eristack/timestamp/drizzle — SQL columns, pack/unpack for instant and wall"
+description: "@eristack/primitives/timestamp/drizzle — SQL columns, pack/unpack for instant and wall"
 sidebar_position: 11
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 11
 `@eristack/primitives/timestamp/drizzle` injects timestamp columns into **app-owned** tables (same pattern as `@eristack/primitives/money/drizzle`).
 
 ```bash
-pnpm add @eristack/timestamp drizzle-orm
+pnpm add @eristack/primitives drizzle-orm
 ```
 
 ```ts

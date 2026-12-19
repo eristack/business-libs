@@ -10,7 +10,7 @@ Normalize postal addresses and format for labels or print.
 ## Install
 
 ```bash
-pnpm add @eristack/address
+pnpm add @eristack/primitives
 ```
 
 ## Normalize and format

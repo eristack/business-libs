@@ -1,6 +1,6 @@
 ---
 title: REST adapter
-description: "@eristack/timestamp/rest — parse and serialize TimestampJSON at HTTP boundaries"
+description: "@eristack/primitives/timestamp/rest — parse and serialize TimestampJSON at HTTP boundaries"
 sidebar_position: 12
 ---
 

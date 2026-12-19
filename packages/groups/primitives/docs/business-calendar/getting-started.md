@@ -8,7 +8,7 @@ description: Load holidays from a tenant table, build one calendar per request, 
 ## Install
 
 ```bash
-pnpm add @eristack/business-calendar zod
+pnpm add @eristack/primitives zod
 ```
 
 ## Holidays are data; the calendar is a function of that data
@@ -78,7 +78,7 @@ async function assertPostable(tenantId: string, postingDate: string) {
   if (!cal.isBusinessDay(postingDate)) {
     throw new BusinessPolicyDenied("POSTING_DATE_NOT_BUSINESS_DAY", { postingDate });
   }
-  // @eristack/fiscal-calendar — same YYYY-MM-DD string, wrapped as a wall clock
+  // @eristack/primitives/fiscal-calendar — same YYYY-MM-DD string, wrapped as a wall clock
   const period = findPeriodForDate(fiscal, wallOf(`${postingDate}T00:00:00`, tenantZone));
   if (!period) throw new BusinessPolicyDenied("NO_FISCAL_PERIOD", { postingDate });
   assertPeriodOpen(period);

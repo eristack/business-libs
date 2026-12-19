@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: Period start and end are inclusive wall dates. No Date objects in the domain model — same string-first style as @eristack/money amounts.
+description: Period start and end are inclusive wall dates. No Date objects in the domain model — same string-first style as @eristack/primitives/money amounts.
 ---
 
 # Concepts
@@ -42,7 +42,7 @@ type FiscalCalendarDefinition = {
 
 One calendar per company (or per ledger book). All period lookups require a `WallClock` in **the same timezone** as the calendar.
 
-## Wall dates from @eristack/timestamp
+## Wall dates from @eristack/primitives/timestamp
 
 Posting dates in ERP are usually **wall intent** (user picks "2026-01-15" in company timezone):
 

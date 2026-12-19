@@ -1,6 +1,6 @@
 ---
 title: Client adapter
-description: "@eristack/timestamp/client — revive TimestampJSON after fetch"
+description: "@eristack/primitives/timestamp/client — revive TimestampJSON after fetch"
 sidebar_position: 16
 ---
 
@@ -37,5 +37,5 @@ const row = reviveTimestampFields(json, ["postedAt", "dueAt"]);
 
 `isTimestampJSON(value)` — shallow `{ kind, instant|local, timezone }` check before revive.
 
-Use [@eristack/timestamp/react](./react.md) for TanStack Form field state; use `/client` in non-React apps and shared fetch utilities.
+Use [@eristack/primitives/timestamp/react](./react.md) for TanStack Form field state; use `/client` in non-React apps and shared fetch utilities.
 

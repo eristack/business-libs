@@ -1,10 +1,10 @@
 ---
-title: @eristack/money
+title: @eristack/primitives/money
 description: JSR 354–inspired money primitives for ERP and business software
 sidebar_position: 1
 ---
 
-# @eristack/money
+# @eristack/primitives/money
 
 Agents: [Getting started](./getting-started.md) then [Wiring production](./wiring-production.md). The other pages are topic depth (rounding, allocate, FX, adapters).
 
@@ -35,7 +35,7 @@ Use this package when you need:
 Core stays framework-free. Optional exports map wire JSON, SQL columns, and form state:
 
 ```text
-@eristack/money                      core — Money, round, allocate, FX
+@eristack/primitives/money                      core — Money, round, allocate, FX
         ├── /drizzle                 SQL columns + pack/unpack
         ├── /rest                    parseMoneyJSON / serializeMoney
         ├── /zod                     Zod 4 schemas (peer zod ^4)

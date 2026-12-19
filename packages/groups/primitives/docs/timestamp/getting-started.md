@@ -11,7 +11,7 @@ Complete first integration path for `@eristack/primitives/timestamp`. Read [Conc
 ## Install
 
 ```bash
-pnpm add @eristack/timestamp
+pnpm add @eristack/primitives
 ```
 
 No peer dependencies for core.

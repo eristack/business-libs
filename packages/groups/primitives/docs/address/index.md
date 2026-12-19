@@ -4,7 +4,7 @@ description: Normalized postal addresses with ISO country codes
 sidebar_position: 1
 ---
 
-# @eristack/address
+# @eristack/primitives/address
 
 `@eristack/primitives/address` models **postal addresses** for ERP partners, ship-to, bill-to, and print layouts. Fields are **strings** — trim on normalize, **ISO 3166-1 alpha-2** country codes uppercased. No geocoding, no float math.
 
@@ -26,7 +26,7 @@ Use this package when you need:
 ## Subpaths
 
 ```text
-@eristack/address                      core — normalizeAddress, formatAddressOneLine, formatAddressLines
+@eristack/primitives/address                      core — normalizeAddress, formatAddressOneLine, formatAddressLines
         └── /zod                       postalAddressSchema (peer zod ^4)
 ```
 

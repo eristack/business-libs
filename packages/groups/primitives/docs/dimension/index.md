@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: Length × width × height as positive decimal strings with an optional unit label — normalise once, compute cubic volume at an explicit scale, format for display, validate with Zod. Unit conversion stays in @eristack/uom.
+description: Length × width × height as positive decimal strings with an optional unit label — normalise once, compute cubic volume at an explicit scale, format for display, validate with Zod. Unit conversion stays in @eristack/primitives/uom.
 ---
 
-# @eristack/dimension
+# @eristack/primitives/dimension
 
 Carton sizes, pallet footprints, product packaging, and shipment parcels are all an L×W×H triple. Stored as floats they multiply into `72000.00000000001`; stored as three unrelated columns they get mixed units. `@eristack/primitives/dimension` fixes the **shape**: a `Dimension` is three positive decimal strings plus an optional `unit` label, normalised once, with volume computed in `decimal.js` and rounded to a scale you choose.
 
@@ -24,8 +24,8 @@ It deliberately does **not** convert units or validate the label — that is `@e
 ## Install
 
 ```bash
-pnpm add @eristack/dimension
-pnpm add zod        # only for @eristack/dimension/zod
+pnpm add @eristack/primitives
+pnpm add zod        # only for @eristack/primitives
 ```
 
 No `@eristack/*` peers.
@@ -64,7 +64,7 @@ formatDimension(box);               // "60 × 40 × 30 cm"
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/dimension#dimension-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/dimension#dimension-core`
 - Recipe: `dimension-logistics`. Measure composition: `@eristack/ai-knowledge#party-and-platform-compose`.
 
 ## Next

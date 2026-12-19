@@ -1,7 +1,7 @@
 ---
 name: geo-core
 description: >
-  @eristack/geo GeoPoint { latitude, longitude } decimal strings: normalizeGeoPoint (trim, range
+  @eristack/primitives/geo GeoPoint { latitude, longitude } decimal strings: normalizeGeoPoint (trim, range
   check lat ±90 / lng ±180, canonical toFixed, GeoParseError code GEO_PARSE_ERROR), geoDistanceKm
   (haversine, R=6371, HALF_UP to scale default 3, zero-padded), formatGeoPoint "lat, lng",
   zod geoPointSchema. Use for depot/site coordinates and radius checks; geocoding, routing, and
@@ -15,7 +15,7 @@ sources:
   - packages/groups/primitives/geo/docs/getting-started.md
 ---
 
-# @eristack/geo
+# @eristack/primitives/geo
 
 Strings in, strings out, explicit rounding.
 

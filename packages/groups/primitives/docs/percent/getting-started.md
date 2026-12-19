@@ -10,7 +10,7 @@ Parse and apply tax/discount rates without float literals.
 ## Install
 
 ```bash
-pnpm add @eristack/percent
+pnpm add @eristack/primitives
 ```
 
 ## Parse rates

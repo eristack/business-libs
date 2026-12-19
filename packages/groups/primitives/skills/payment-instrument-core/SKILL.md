@@ -1,7 +1,7 @@
 ---
 name: payment-instrument-core
 description: >
-  @eristack/payment-instrument token-safe card/debit display + gateway refs.
+  @eristack/primitives/payment-instrument token-safe card/debit display + gateway refs.
   CardPan is transient; toPersistable for Drizzle. Use before payment-manager
   or when modeling saved payment methods — never store PAN/CVV in SQL.
 metadata:

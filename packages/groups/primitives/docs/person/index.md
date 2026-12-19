@@ -3,7 +3,7 @@ title: Overview
 description: Structured person names (given/family/middle/prefix/suffix) and an optional gender identity enum, normalised once and formatted for display or sorting — the party primitive for contacts and employees, not an HRIS.
 ---
 
-# @eristack/person
+# @eristack/primitives/person
 
 Partner contacts, employees, drivers, signatories — every ERP stores people, and every ERP eventually regrets storing them as one `full_name` column. `@eristack/primitives/person` fixes the **shape**: a `Person` is a structured `PersonName` (given/family required, middle/prefix/suffix optional) plus an optional `gender` from a small canonical enum with an `other` free-text escape hatch. `normalizePerson` trims and validates once; `formatPersonDisplay` and `formatPersonSortable` render the two orders you actually need.
 
@@ -25,8 +25,8 @@ No sibling imports: phone, email, and address are separate primitives composed a
 ## Install
 
 ```bash
-pnpm add @eristack/person
-pnpm add zod        # only for @eristack/person/zod (peer ^4)
+pnpm add @eristack/primitives
+pnpm add zod        # only for @eristack/primitives (peer ^4)
 ```
 
 No `@eristack/*` peers.
@@ -68,7 +68,7 @@ formatPersonSortable(ada);                     // "Lovelace, Ada"
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/person#person-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/person#person-core`
 - Recipes: `person-normalize`, `party-contact-normalize`. Composition guide: `@eristack/ai-knowledge#party-and-platform-compose`.
 
 ## Next

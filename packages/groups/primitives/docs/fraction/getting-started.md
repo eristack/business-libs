@@ -7,7 +7,7 @@ title: Getting started
 ## Install
 
 ```bash
-pnpm add @eristack/fraction
+pnpm add @eristack/primitives
 ```
 
 ## Parse exact rationals

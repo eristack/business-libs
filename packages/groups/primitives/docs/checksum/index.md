@@ -3,7 +3,7 @@ title: Overview
 description: SHA-256 hex digests, normalization, and constant-time comparison for file refs, exports, and webhook signatures.
 ---
 
-# @eristack/checksum
+# @eristack/primitives/checksum
 
 Three small, dependency-free functions for the one job every ERP eventually needs: **prove two byte streams are the same**. Hash with SHA-256, normalize whatever hex a client or vendor sent you, and compare without leaking timing.
 
@@ -23,7 +23,7 @@ Three small, dependency-free functions for the one job every ERP eventually need
 ## Install
 
 ```bash
-pnpm add @eristack/checksum
+pnpm add @eristack/primitives
 ```
 
 ## 30-second example
@@ -57,7 +57,7 @@ normalizeChecksumHex(claimed);   // "9f86d0…" for storage
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/checksum#checksum-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/checksum#checksum-core`
 - Recipe: `checksum-export-integrity` (`recommend("checksum")` from `@eristack/ai-knowledge`).
 
 ## Next

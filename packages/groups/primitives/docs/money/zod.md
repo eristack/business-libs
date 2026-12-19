@@ -1,6 +1,6 @@
 ---
 title: Zod adapter
-description: "@eristack/money/zod — Zod 4 schemas for MoneyJSON and Money"
+description: "@eristack/primitives/money/zod — Zod 4 schemas for MoneyJSON and Money"
 sidebar_position: 16
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 16
 `@eristack/primitives/money/zod` provides Zod **4** schemas for wire validation and domain parsing. Optional peer: **`zod: ^4.0.0` only** — no Zod 3 support.
 
 ```bash
-pnpm add @eristack/money zod@^4
+pnpm add @eristack/primitives zod@^4
 ```
 
 ```ts

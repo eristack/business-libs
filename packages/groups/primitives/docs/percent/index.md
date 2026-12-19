@@ -4,7 +4,7 @@ description: Percent and basis-point ratios as strings for tax and discounts
 sidebar_position: 1
 ---
 
-# @eristack/percent
+# @eristack/primitives/percent
 
 `@eristack/primitives/percent` stores **rates and ratios as decimal strings** — `"0.11"` for 11%, basis points `"1100"` for 11.00% — so tax, discount, and markup math never touches JS float literals. Complements `@eristack/primitives/money` (amounts) and `@eristack/business/qups` (line calculators).
 
@@ -17,14 +17,14 @@ Use this package when you need:
 - Serializable `{ ratio }` JSON for API contracts
 - Zod 4 validation for percent fields
 
-## Relationship to @eristack/money
+## Relationship to @eristack/primitives/money
 
 `@eristack/primitives/money` includes `percentOf` on `Money` for **currency-safe** totals after you know the rate. Use `@eristack/primitives/percent` when the rate itself is the domain value (tax codes, tier tables, QUPS modifiers) and you want a dedicated ratio type.
 
 ## Subpaths
 
 ```text
-@eristack/percent                    core — parsePercent, fromBasisPoints, percentOf
+@eristack/primitives/percent                    core — parsePercent, fromBasisPoints, percentOf
         └── /zod                     percentSchema (peer zod ^4)
 ```
 

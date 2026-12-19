@@ -8,7 +8,7 @@ description: Normalize once in the request schema, store the canonical string, a
 ## Install
 
 ```bash
-pnpm add @eristack/email-address zod
+pnpm add @eristack/primitives zod
 ```
 
 ## Normalize at the boundary, never in the database

@@ -8,7 +8,7 @@ description: Persist Person in Drizzle (structured columns + gender CHECK), vali
 ## Install
 
 ```bash
-pnpm add @eristack/person
+pnpm add @eristack/primitives
 ```
 
 ## Normalise at the boundary
@@ -72,8 +72,8 @@ import { PersonParseError } from "@eristack/primitives/person";
 
 const createContactBody = z.object({
   person: personSchema,              // → normalised Person
-  email: emailAddressSchema.optional(),   // @eristack/email-address/zod
-  phone: e164PhoneSchema.optional(),      // @eristack/phone/zod
+  email: emailAddressSchema.optional(),   // @eristack/primitives/email-address/zod
+  phone: e164PhoneSchema.optional(),      // @eristack/primitives/phone/zod
 });
 
 try {

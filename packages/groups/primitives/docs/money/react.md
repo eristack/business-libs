@@ -1,6 +1,6 @@
 ---
 title: React adapter
-description: "@eristack/money/react — TanStack Form money field helpers"
+description: "@eristack/primitives/money/react — TanStack Form money field helpers"
 sidebar_position: 20
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 20
 `@eristack/primitives/money/react` helpers for **TanStack Form** (and similar) when field values must stay plain `{ currency, amount }` strings — not `Money` class instances.
 
 ```bash
-pnpm add @eristack/money @tanstack/react-form
+pnpm add @eristack/primitives @tanstack/react-form
 ```
 
 ```ts
@@ -115,7 +115,7 @@ Display formatting: `formatMoney` from core `@eristack/primitives/money`.
 
 - [Client](./client.md)
 - [Serialization](./serialization.md)
-- [@eristack/qups form & backend](/docs/qups/form-and-be)
+- [@eristack/business/qups form & backend](/docs/qups/form-and-be)
 
 
 

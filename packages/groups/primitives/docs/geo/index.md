@@ -3,7 +3,7 @@ title: Overview
 description: Latitude/longitude as canonical decimal strings — range-checked normalisation, haversine great-circle distance in km with configurable scale, display formatting, and a Zod schema. No geocoding, no maps.
 ---
 
-# @eristack/geo
+# @eristack/primitives/geo
 
 Warehouses, delivery points, branches, and service areas carry a coordinate. Stored as JS numbers those coordinates drift (`103.81980000000001`), lose trailing precision, and get compared with `===` unpredictably. `@eristack/primitives/geo` keeps a `GeoPoint` as **two decimal strings**, validates the ranges once at the boundary, and gives you the one computation an ERP actually needs from coordinates — great-circle distance — done in `decimal.js` and rounded explicitly.
 
@@ -24,8 +24,8 @@ Geocoding (address → coordinates), routing, and map rendering are provider con
 ## Install
 
 ```bash
-pnpm add @eristack/geo
-pnpm add zod        # only for @eristack/geo/zod
+pnpm add @eristack/primitives
+pnpm add zod        # only for @eristack/primitives
 ```
 
 No `@eristack/*` peers.
@@ -64,7 +64,7 @@ formatGeoPoint(jakarta);                                                       /
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/geo#geo-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/primitives/geo#geo-core`
 - Recipe: `geo-distance-logistics`.
 
 ## Next

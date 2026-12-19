@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Persist Dimension triples in Drizzle, validate with dimensionSchema, compute volumetric weight with a carrier divisor, convert units through @eristack/uom, and run bin fit checks — all with decimal strings.
+description: Persist Dimension triples in Drizzle, validate with dimensionSchema, compute volumetric weight with a carrier divisor, convert units through @eristack/primitives/uom, and run bin fit checks — all with decimal strings.
 ---
 
 # Getting started
@@ -8,7 +8,7 @@ description: Persist Dimension triples in Drizzle, validate with dimensionSchema
 ## Install
 
 ```bash
-pnpm add @eristack/dimension
+pnpm add @eristack/primitives
 ```
 
 ## Normalise at the boundary
@@ -76,7 +76,7 @@ const chargeableKg = Decimal.max(volumetricKg, actualKg).toFixed(2);
 
 The divisor is a carrier/contract rule — keep it in the app's rate table, not in the primitive.
 
-## Units via @eristack/uom
+## Units via @eristack/primitives/uom
 
 Compare or sum dimensions given in different units by converting the **sides** first:
 

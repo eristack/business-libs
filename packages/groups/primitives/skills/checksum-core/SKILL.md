@@ -1,7 +1,7 @@
 ---
 name: checksum-core
 description: >
-  @eristack/checksum sha256Hex, normalizeChecksumHex, checksumEquals — SHA-256
+  @eristack/primitives/checksum sha256Hex, normalizeChecksumHex, checksumEquals — SHA-256
   digests for file refs and exports with constant-time compare. Use when storing
   or verifying a checksum; not for password/API-key hashing or hash-chained ledgers.
 metadata:
@@ -13,7 +13,7 @@ sources:
   - packages/groups/primitives/checksum/docs/getting-started.md
 ---
 
-# @eristack/checksum
+# @eristack/primitives/checksum
 
 Server-side SHA-256 helpers. Hash bytes once when they enter the system, store the hex on the app-owned row, verify with a constant-time compare.
 
