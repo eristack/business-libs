@@ -48,3 +48,10 @@ items:
     status: open
     title: Rebuild apps/web on a new pipeline
     notes: Planned by maintainer; scope not set. apps/web stays the shipped site until then.
+
+  - id: examples-restart
+    kind: chore
+    priority: 4
+    status: open
+    title: Start one runnable reference app from the app-wiring guide
+    notes: examples/ was deleted (patterns salvaged into @eristack/ai-knowledge#app-wiring). Rebuild only when a real consumer shape is settled; CI must build it.

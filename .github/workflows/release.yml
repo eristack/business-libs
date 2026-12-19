@@ -63,7 +63,7 @@ jobs:
             turbo-${{ runner.os }}-
 
       - name: Build publishable packages
-        # Only packages/* reach npm; the private site and examples are built by ci.yml.
+        # Only packages/* reach npm; the private site is built by ci.yml.
         run: pnpm exec turbo run build --output-logs=errors-only --filter='./packages/**'
 
       - name: Pre-publish gate (export map + publish deps)
