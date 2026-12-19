@@ -3,7 +3,7 @@ title: Overview
 description: Transactional outbox — enqueue side-effect messages in the same database transaction as the domain write, then a worker delivers them to comms, payments, PDFs with idempotent keys. Drizzle store for pgsql/mysql/sqlite; memory store for tests.
 ---
 
-# @eristack/outbox
+# @eristack/runtime/outbox
 
 "Post the invoice, then email the customer" fails in two ways: the email goes out but the transaction rolls back (customer billed for nothing), or the transaction commits and the process dies before the email (customer never billed). The **transactional outbox** fixes both: write the *intent to email* as a row **inside the same transaction** as the invoice; a worker reads pending rows after commit and performs the side effect. If the worker crashes, the row is still there.
 
@@ -26,10 +26,10 @@ Architecture across layers (HTTP idempotency → domain UNIQUE → outbox) is on
 ## Install
 
 ```bash
-pnpm add @eristack/outbox @eristack/entity-id drizzle-orm
+pnpm add @eristack/runtime @eristack/primitives drizzle-orm
 ```
 
-Peers: `@eristack/entity-id ^0.1.0` (UUID v7 ids), `drizzle-orm ^0.39–0.44` for `./drizzle`.
+Peers: `@eristack/primitives/entity-id ^0.1.0` (UUID v7 ids), `drizzle-orm ^0.39–0.44` for `./drizzle`.
 
 ## 30-second example
 
@@ -97,7 +97,7 @@ const processed = await outbox.processBatch(50, {
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/outbox#outbox-core`; architecture `@eristack/ai-knowledge#idempotency-and-outbox`.
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/outbox#outbox-core`; architecture `@eristack/ai-knowledge#idempotency-and-outbox`.
 - Recipe: `reliable-side-effects-outbox`.
 
 ## Next

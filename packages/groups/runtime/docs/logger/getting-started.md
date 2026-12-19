@@ -8,7 +8,7 @@ description: Wire JSON-lines logging in Express (middleware + error handler) and
 ## Install
 
 ```bash
-pnpm add @eristack/logger
+pnpm add @eristack/runtime
 ```
 
 ## Core

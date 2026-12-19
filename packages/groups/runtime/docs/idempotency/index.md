@@ -3,7 +3,7 @@ title: Overview
 description: Idempotency-Key guard for HTTP and domain operations — claim a scoped key with a lease, run once, replay the stored result, reject reuse with a different body — with Drizzle store and Express/Nest/client adapters.
 ---
 
-# @eristack/idempotency
+# @eristack/runtime/idempotency
 
 Clients retry. Serverless functions time out and rerun. Users double-click "Create PO". `@eristack/runtime/idempotency` makes the second attempt **return the first result** instead of creating a second order.
 
@@ -27,7 +27,7 @@ This page is the package API. The **architecture** — which layer dedupes what,
 ## Install
 
 ```bash
-pnpm add @eristack/idempotency
+pnpm add @eristack/runtime
 pnpm add drizzle-orm        # ./drizzle
 pnpm add express            # ./express
 pnpm add @nestjs/common rxjs # ./nest
@@ -108,7 +108,7 @@ another caller sees pending → waits up to the lease (poll waitPollMs) → retu
 
 ## For agents
 
-- Skills: `pnpm dlx @tanstack/intent@latest load @eristack/idempotency#idempotency-core` (guard) · `#idempotency-adapters` (Drizzle/Express/Nest/client). Architecture: `@eristack/ai-knowledge#idempotency-and-outbox`.
+- Skills: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/idempotency#idempotency-core` (guard) · `#idempotency-adapters` (Drizzle/Express/Nest/client). Architecture: `@eristack/ai-knowledge#idempotency-and-outbox`.
 - Recipes: `idempotency-http-replay`, `platform-api-guard`.
 
 ## Next

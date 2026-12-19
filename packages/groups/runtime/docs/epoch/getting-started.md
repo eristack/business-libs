@@ -10,11 +10,11 @@ description: End-to-end epoch wiring — core, Drizzle, HTTP, React Query, Backs
 ## Install
 
 ```bash
-pnpm add @eristack/epoch
+pnpm add @eristack/runtime
 # production persistence:
-pnpm add @eristack/epoch drizzle-orm
+pnpm add @eristack/runtime drizzle-orm
 # optional shells:
-pnpm add @eristack/epoch express @eristack/epoch/react @tanstack/react-query
+pnpm add @eristack/runtime express @tanstack/react-query
 ```
 
 ## Core (server or shared)

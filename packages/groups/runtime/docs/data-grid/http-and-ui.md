@@ -11,7 +11,7 @@ All adapters are **headless**. They parse queries, shape JSON, and call your loa
 ## Layering
 
 ```text
-@eristack/data-grid                 core
+@eristack/runtime/data-grid                 core
         │
         ├── /drizzle                SQL helpers + executeDrizzleList
         ├── /rest                   framework-free HTTP helpers

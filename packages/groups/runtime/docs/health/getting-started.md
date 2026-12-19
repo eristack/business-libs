@@ -8,7 +8,7 @@ description: A production check set (Postgres, outbox lag, S3), timeouts around 
 ## Install
 
 ```bash
-pnpm add @eristack/health express
+pnpm add @eristack/runtime express
 ```
 
 ## A realistic check set

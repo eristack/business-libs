@@ -1,7 +1,7 @@
 ---
 name: idempotency-core
 description: >
-  @eristack/idempotency createIdempotencyGuard({ store, defaultLeaseMs, waitOnPending }) →
+  @eristack/runtime/idempotency createIdempotencyGuard({ store, defaultLeaseMs, waitOnPending }) →
   run(key, fn) / runScoped({ scope: { tenantId, scope }, key, requestHash, fn }): atomic claim
   with lease, run once, replay stored result, 409 IDEMPOTENCY_REQUEST_MISMATCH on different body,
   IDEMPOTENCY_CONFLICT while pending. Pair with domain UNIQUE(tenant_id, idempotency_key).
@@ -15,7 +15,7 @@ sources:
   - packages/service/idempotency/docs/getting-started.md
 ---
 
-# @eristack/idempotency (core)
+# @eristack/runtime/idempotency (core)
 
 One guard per app. HTTP adapters (`./express`, `./nest`, `./client`) are thin wrappers over `runScoped` — see `#idempotency-adapters`.
 

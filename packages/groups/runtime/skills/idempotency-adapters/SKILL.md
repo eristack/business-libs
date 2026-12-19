@@ -1,7 +1,7 @@
 ---
 name: idempotency-adapters
 description: >
-  @eristack/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore
+  @eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore
   (production store), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200
   / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client
   createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the
@@ -15,7 +15,7 @@ sources:
   - packages/service/idempotency/docs/getting-started.md
 ---
 
-# @eristack/idempotency adapters
+# @eristack/runtime/idempotency adapters
 
 ```ts
 // Express

@@ -1,7 +1,7 @@
 ---
 name: logger-core
 description: >
-  @eristack/logger JSON-lines logger: createLogger({ name, level default info, context, sink }) →
+  @eristack/runtime/logger JSON-lines logger: createLogger({ name, level default info, context, sink }) →
   debug/info/warn(msg, data), error(msg, err, data), child(context); record { level, message,
   timestamp, name, context, data, error{name,message,stack} }. Express createLoggerMiddleware
   ({ logger, requestIdHeader x-request-id, resolveContext }) + getRequestLogger(req) logs
@@ -17,7 +17,7 @@ sources:
   - packages/infrastructure/logger/docs/getting-started.md
 ---
 
-# @eristack/logger
+# @eristack/runtime/logger
 
 One JSON object per line; context via `child`.
 

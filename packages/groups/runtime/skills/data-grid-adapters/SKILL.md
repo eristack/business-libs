@@ -1,7 +1,7 @@
 ---
 name: data-grid-adapters
 description: >
-  @eristack/data-grid adapters: drizzle executeDrizzleList + columnsFromSource
+  @eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource
   (app owns joins/aggregates; library runs filter/sort/count/page), buildDrizzleQuery,
   rest createDataGridListAction + {items,pageInfo,query}, express middleware,
   nest DataGridModule + ParseDataGridPipe, client createDataGridClient,
@@ -14,7 +14,7 @@ sources:
   - 'eristack/business-libs:packages/service/data-grid/docs/wiring-production.md'
 ---
 
-# @eristack/data-grid — Adapters
+# @eristack/runtime/data-grid — Adapters
 
 Next file is `docs/wiring-production.md` only. Headless — apps inject `db`, `fetch`, headers, and UI.
 

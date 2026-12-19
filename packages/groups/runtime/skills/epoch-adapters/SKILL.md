@@ -1,7 +1,7 @@
 ---
 name: epoch-adapters
 description: >
-  Wire @eristack/epoch: Drizzle createEpochTables/createDrizzleEpochStore,
+  Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore,
   Express createEpochRouter, Nest EpochModule, createEpochClient,
   useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.
 metadata:

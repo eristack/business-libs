@@ -1,7 +1,7 @@
 ---
 name: epoch-core
 description: >
-  @eristack/epoch headless data-version counters: current/bump per scope,
+  @eristack/runtime/epoch headless data-version counters: current/bump per scope,
   compareEpochs use-cache vs refetch, resolveCachePolicy, StaleEpochError.
   Drizzle default; memory store tests only.
 metadata:

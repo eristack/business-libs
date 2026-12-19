@@ -4,7 +4,7 @@ description: Schema-aware list queries for filters, search, sort, and pagination
 sidebar_position: 1
 ---
 
-# @eristack/data-grid
+# @eristack/runtime/data-grid
 
 Almost every business screen is a list: orders, sessions, formats, invoices. Those lists need the same four capabilities — **filter**, **search**, **sort**, and **paginate** — whether the data lives in memory or in SQL, and whether the UI is a React table or a plain `curl`.
 

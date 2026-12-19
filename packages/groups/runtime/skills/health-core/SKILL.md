@@ -1,7 +1,7 @@
 ---
 name: health-core
 description: >
-  @eristack/health createHealthRegistry + registerCheck(name, fn) → runLiveness / runReadiness
+  @eristack/runtime/health createHealthRegistry + registerCheck(name, fn) → runLiveness / runReadiness
   with per-check durationMs; aggregateStatus maps ok→200, degraded→503. Express
   createHealthRouter {liveness, readiness}; Nest HealthModule.forRoot + HEALTH_REGISTRY.
   Use for /health and /ready probes (Postgres, outbox lag, S3). Checks must be wrapped so
@@ -15,7 +15,7 @@ sources:
   - packages/service/health/docs/getting-started.md
 ---
 
-# @eristack/health
+# @eristack/runtime/health
 
 Registry of named dependency checks + framework mounts. Liveness is always ok; readiness is the aggregate.
 

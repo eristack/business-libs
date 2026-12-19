@@ -8,7 +8,7 @@ description: Project layout for an Express + Drizzle ERP API on Vercel — modul
 ## Install
 
 ```bash
-pnpm add @eristack/vercel-adapters express
+pnpm add @eristack/runtime express
 ```
 
 ## Layout
@@ -87,7 +87,7 @@ export default createVercelExpressHandler(app);
 
 ```ts
 app.post("/api/internal/outbox/run", requireCronSecret, async (_req, res) => {
-  const n = await runOutboxOnce(50);                    // @eristack/outbox processBatch
+  const n = await runOutboxOnce(50);                    // @eristack/runtime/outbox processBatch
   res.json({ processed: n });
 });
 

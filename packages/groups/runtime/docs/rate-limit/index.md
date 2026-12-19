@@ -3,7 +3,7 @@ title: Overview
 description: Fixed-window, in-process rate limiter with a one-method API — check(key) → { allowed, remaining, resetAt } — for single-instance APIs, dev, and as the contract a Redis adapter implements.
 ---
 
-# @eristack/rate-limit
+# @eristack/runtime/rate-limit
 
 `createRateLimiter({ windowMs, max })` returns an object with one method. Call `check(key)` per request; it tells you whether to proceed and what to put in the `X-RateLimit-*` headers. Counters live in a `Map` in the current process.
 
@@ -24,7 +24,7 @@ That last sentence is the whole scope decision: this is the **right default for 
 ## Install
 
 ```bash
-pnpm add @eristack/rate-limit
+pnpm add @eristack/runtime
 ```
 
 No peers.
@@ -66,7 +66,7 @@ Fixed window anchored at the **first request** for a key: the first `check("k")`
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/rate-limit#rate-limit-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/rate-limit#rate-limit-core`
 - Recipes: `rate-limit-edge`, `platform-api-guard`.
 
 ## Next

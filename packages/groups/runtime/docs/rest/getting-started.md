@@ -8,7 +8,7 @@ description: Define a typed route table with Zod bodies, mount it on Express 5 (
 ## Install
 
 ```bash
-pnpm add @eristack/rest express        # or @nestjs/common
+pnpm add @eristack/runtime express        # or @nestjs/common
 ```
 
 ## 1. Route table (framework-free)

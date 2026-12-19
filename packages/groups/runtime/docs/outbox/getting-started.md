@@ -10,7 +10,7 @@ Layer responsibilities (HTTP key vs domain UNIQUE vs outbox) are in `@eristack/a
 ## Install
 
 ```bash
-pnpm add @eristack/outbox @eristack/entity-id drizzle-orm
+pnpm add @eristack/runtime @eristack/primitives drizzle-orm
 ```
 
 ## 1. Tables

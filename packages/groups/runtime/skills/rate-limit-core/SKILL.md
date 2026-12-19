@@ -1,9 +1,9 @@
 ---
 name: rate-limit-core
 description: >
-  @eristack/rate-limit createRateLimiter({ windowMs, max }).check(key, nowMs?) → { allowed,
+  @eristack/runtime/rate-limit createRateLimiter({ windowMs, max }).check(key, nowMs?) → { allowed,
   limit, remaining, resetAt } — fixed-window, in-process limiter for single-instance APIs,
-  dev, and tests; first guard on partner routes before @eristack/api-key. Per-process counters:
+  dev, and tests; first guard on partner routes before @eristack/access/api-key. Per-process counters:
   implement the same RateLimiter contract over Redis for multi-instance production.
 metadata:
   author: eristack
@@ -14,7 +14,7 @@ sources:
   - packages/service/rate-limit/docs/getting-started.md
 ---
 
-# @eristack/rate-limit
+# @eristack/runtime/rate-limit
 
 One limiter per policy; one `check()` per request; you write the headers.
 

@@ -8,7 +8,7 @@ description: Express middleware with X-RateLimit headers, per-IP and per-API-key
 ## Install
 
 ```bash
-pnpm add @eristack/rate-limit
+pnpm add @eristack/runtime
 ```
 
 ## Express middleware
@@ -41,7 +41,7 @@ const perIp = createRateLimiter({ windowMs: 60_000, max: 60 });
 const perKey = createRateLimiter({ windowMs: 60_000, max: 1_000 });
 
 app.use("/partner", rateLimit(perIp, (req) => `ip:${req.ip}`));            // before api-key
-app.use("/partner", requireApiKey);                                        // @eristack/api-key
+app.use("/partner", requireApiKey);                                        // @eristack/access/api-key
 app.use("/partner", rateLimit(perKey, (req) => `key:${req.partner.keyId}`)); // after api-key
 ```
 

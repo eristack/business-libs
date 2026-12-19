@@ -3,7 +3,7 @@ title: Overview
 description: Headless data-version epochs for cache invalidation (use-cache vs refetch)
 ---
 
-# @eristack/epoch
+# @eristack/runtime/epoch
 
 **Headless data-version counters** — separate from your domain APIs and from TanStack Query itself.
 

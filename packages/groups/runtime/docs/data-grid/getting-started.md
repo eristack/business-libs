@@ -11,7 +11,7 @@ This guide takes you from install to a working list endpoint. By the end you wil
 ## Installation
 
 ```bash
-pnpm add @eristack/data-grid
+pnpm add @eristack/runtime
 ```
 
 For SQL lists, also use Drizzle in your app (the adapter does not open connections):

@@ -1,7 +1,7 @@
 ---
 name: vercel-adapters-core
 description: >
-  @eristack/vercel-adapters createVercelExpressHandler(app) as the single Vercel Node function
+  @eristack/runtime/vercel-adapters createVercelExpressHandler(app) as the single Vercel Node function
   default export + defaultVercelDeployNotes (60s maxDuration, ~4.5MB body, singleton/lazy-pool
   cold-start rules). Use when deploying an Express + Drizzle Eristack API to Vercel: one rewrite
   to the function, module-scope app and pool, outbox via cron route, uploads via presigned S3. No Vercel SDK.
@@ -14,7 +14,7 @@ sources:
   - packages/infrastructure/vercel-adapters/docs/getting-started.md
 ---
 
-# @eristack/vercel-adapters
+# @eristack/runtime/vercel-adapters
 
 The wrapper is a type assertion; the discipline is the deliverable.
 

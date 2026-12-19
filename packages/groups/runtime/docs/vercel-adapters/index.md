@@ -3,7 +3,7 @@ title: Overview
 description: Run an Express app as a Vercel Node function — a typed handler wrapper plus the deployment notes (durations, body limits, cold starts, singletons) that stop serverless ERP APIs from misbehaving.
 ---
 
-# @eristack/vercel-adapters
+# @eristack/runtime/vercel-adapters
 
 Express apps built on the Eristack spine (`@eristack/runtime/rest`, `@eristack/access/jwt-auth`, `@eristack/runtime/data-grid`, …) deploy to Vercel as **one Node function** that receives every request. The adapter is tiny — an Express app already *is* a `(req, res)` handler — so the value of this package is mostly **agreement**: one export shape every Eristack app uses, and the deployment facts (`defaultVercelDeployNotes`) encoded next to it rather than rediscovered per project.
 
@@ -24,7 +24,7 @@ No Vercel SDK is imported. The wrapper is a type assertion; the notes are data.
 ## Install
 
 ```bash
-pnpm add @eristack/vercel-adapters express
+pnpm add @eristack/runtime express
 ```
 
 Peer: `express ^4 || ^5`.
@@ -68,7 +68,7 @@ Every path is rewritten to the single function; Express does the routing.
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/vercel-adapters#vercel-adapters-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/vercel-adapters#vercel-adapters-core`
 - Recipe: `vercel-express-deploy`.
 
 ## Next

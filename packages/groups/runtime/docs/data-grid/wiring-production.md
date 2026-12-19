@@ -8,16 +8,16 @@ sidebar_position: 3
 
 Complete path from schema definition to Drizzle SQL list endpoint and React URL-synced query. The schema is an **allow-list** — unknown filter fields fail at parse time.
 
-Skills: `@eristack/data-grid#data-grid-adapters` · Composition root: `@eristack/ai-knowledge#app-wiring`.
+Skills: `@eristack/runtime/data-grid#data-grid-adapters` · Composition root: `@eristack/ai-knowledge#app-wiring`.
 
 ---
 
 ## Install and peers
 
 ```bash
-pnpm add @eristack/data-grid
+pnpm add @eristack/runtime
 pnpm add drizzle-orm postgres
-pnpm add @eristack/timestamp   # when using type: "wall" columns
+pnpm add @eristack/primitives   # when using type: "wall" columns
 pnpm add express react @tanstack/react-query @tanstack/react-router
 ```
 

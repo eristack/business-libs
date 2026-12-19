@@ -1,7 +1,7 @@
 ---
 name: data-grid-core
 description: >
-  Pure @eristack/data-grid: createDataGrid, parse/serialize JSON search params
+  Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params
   (TanStack Router–aligned filters/sorts), decimal/money field types for string
   amount sort/filter without Number(), toSearch/fromSearch, advanced vs search
   modes, filter ops, multi-sort, offset/cursor pagination, applyInMemory.
@@ -13,7 +13,7 @@ sources:
   - 'eristack/business-libs:packages/service/data-grid/docs/getting-started.md'
 ---
 
-# @eristack/data-grid — Core
+# @eristack/runtime/data-grid — Core
 
 Docs: Introduction, Getting started, Concepts, Querying, URL & Router.
 

@@ -3,7 +3,7 @@ title: Overview
 description: Liveness and readiness endpoints for Kubernetes, Vercel, and load balancers — register named checks (database, queue, S3), get one aggregate status with the right HTTP code.
 ---
 
-# @eristack/health
+# @eristack/runtime/health
 
 Every deployment target asks two questions: *is the process alive?* (`/health`) and *can it serve traffic?* (`/ready`). The first is trivial; the second means "run my dependency checks and give me a 200 or a 503". `@eristack/runtime/health` is the registry that holds those checks and the two Express handlers / one Nest module that expose them.
 
@@ -22,10 +22,10 @@ Every deployment target asks two questions: *is the process alive?* (`/health`) 
 ## Install
 
 ```bash
-pnpm add @eristack/health
+pnpm add @eristack/runtime
 # plus the framework you mount into
-pnpm add express          # for @eristack/health/express
-pnpm add @nestjs/common   # for @eristack/health/nest
+pnpm add express          # for @eristack/runtime
+pnpm add @nestjs/common   # for @eristack/runtime
 ```
 
 Peers (optional, per subpath): `express ^4 || ^5`, `@nestjs/common ^10 || ^11`.
@@ -101,7 +101,7 @@ Readiness body:
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/health#health-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/health#health-core`
 - Recipe: `health-readiness`.
 
 ## Next

@@ -10,7 +10,7 @@ Architecture and layer responsibilities live in `@eristack/ai-knowledge#idempote
 ## Install
 
 ```bash
-pnpm add @eristack/idempotency drizzle-orm express
+pnpm add @eristack/runtime drizzle-orm express
 ```
 
 ## 1. Tables and migration

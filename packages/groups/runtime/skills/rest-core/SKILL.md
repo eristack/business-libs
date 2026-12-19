@@ -1,12 +1,12 @@
 ---
 name: rest-core
 description: >
-  @eristack/rest declarative route table: defineRoutes([{ method, path "/orders/:id", handler(ctx
+  @eristack/runtime/rest declarative route table: defineRoutes([{ method, path "/orders/:id", handler(ctx
   { params, query, body, headers }) → { status, body?, headers? }, summary, tags }]) →
   router.dispatch() for tests; mountExpressRest / createExpressRestMiddleware (Express 5, unmatched
   → next) / createExpressRestRouter (Express 4); RestModule.forRoutes (Nest catch-all, 404 JSON);
   toOpenApiDocument + mergeOpenApiDocuments (3.1 paths only). First-match, :param only, no
-  middleware — auth/logging/idempotency mount before it. Prefer @eristack/opinion for ERP docs.
+  middleware — auth/logging/idempotency mount before it. Prefer @eristack/business/opinion for ERP docs.
 metadata:
   author: eristack
   version: "0.1"
@@ -16,7 +16,7 @@ sources:
   - packages/infrastructure/rest/docs/getting-started.md
 ---
 
-# @eristack/rest
+# @eristack/runtime/rest
 
 Routes are data; handlers return responses.
 

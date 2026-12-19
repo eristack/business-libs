@@ -3,7 +3,7 @@ title: Overview
 description: Declarative REST routes as data — one route table dispatched on Express 4/5 or NestJS, handlers that return { status, body, headers } instead of touching req/res, and minimal OpenAPI 3.1 emit + merge for codegen.
 ---
 
-# @eristack/rest
+# @eristack/runtime/rest
 
 Eristack packages (`jwt-auth`, `data-grid`, `opinion`, `doc-number`, …) all need HTTP routes, and every app needs them on *its* framework. `@eristack/runtime/rest` makes a route table a plain array of `{ method, path, handler }` where the handler receives a framework-free context (`params`, `query`, `body`, `headers`) and **returns** a response object. The same table mounts on Express 4, Express 5, or Nest, is unit-testable without a server (`router.dispatch(...)`), and emits an OpenAPI 3.1 skeleton for client codegen.
 
@@ -24,8 +24,8 @@ It is a small router: `:param` segments, first-match ordering, trailing-slash no
 ## Install
 
 ```bash
-pnpm add @eristack/rest express            # Express
-pnpm add @eristack/rest @nestjs/common     # Nest
+pnpm add @eristack/runtime express            # Express
+pnpm add @eristack/runtime @nestjs/common     # Nest
 ```
 
 Peers: `express ^4 || ^5` **or** `@nestjs/common ^10 || ^11` (only the one you mount on).
@@ -76,7 +76,7 @@ export const openapi = toOpenApiDocument(api.routes, { title: "Orders API", vers
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/rest#rest-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/rest#rest-core`
 - Recipes: `declarative-rest-routes`, `opinion-http`.
 
 ## Next

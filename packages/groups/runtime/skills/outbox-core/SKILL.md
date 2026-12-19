@@ -1,7 +1,7 @@
 ---
 name: outbox-core
 description: >
-  @eristack/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType,
+  @eristack/runtime/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType,
   aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle
   store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with
   outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep;
@@ -15,7 +15,7 @@ sources:
   - packages/service/outbox/docs/getting-started.md
 ---
 
-# @eristack/outbox
+# @eristack/runtime/outbox
 
 Side effects become rows in the same transaction; a worker delivers them at-least-once with dedup keys.
 

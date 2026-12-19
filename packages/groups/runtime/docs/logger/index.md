@@ -3,7 +3,7 @@ title: Overview
 description: JSON-lines structured logger for Eristack APIs — createLogger with levels, child context (requestId/userId/tenantId), error normalisation, pluggable sink, plus Express middleware and a Nest interceptor that emit request.start/finish with durations.
 ---
 
-# @eristack/logger
+# @eristack/runtime/logger
 
 Platform log drains (Vercel, Datadog, Loki) want **one JSON object per line** with stable keys. `@eristack/runtime/logger` is a dependency-free logger that emits exactly that — `{ level, message, timestamp, name, context, data, error }` — and attaches per-request context so every line inside a request carries `requestId` (and `userId` / `tenantId` when you resolve them). The Express middleware and Nest interceptor log `request.start` / `request.finish` with `status` and `durationMs`, and echo the request id back in `x-request-id`.
 
@@ -24,7 +24,7 @@ No transports, no formatting, no sampling. Point the sink at stdout (default) or
 ## Install
 
 ```bash
-pnpm add @eristack/logger
+pnpm add @eristack/runtime
 pnpm add express               # for /express
 pnpm add @nestjs/common rxjs   # for /nest
 ```
@@ -85,7 +85,7 @@ app.post("/orders", async (req, res) => {
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/logger#logger-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/runtime/logger#logger-core`
 - Recipes: `structured-logging`, `vercel-express-deploy`.
 
 ## Next
