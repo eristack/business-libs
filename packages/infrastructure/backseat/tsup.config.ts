@@ -9,6 +9,7 @@ const modules = [
   "qups",
   "hash-chained-ledger",
   "data-grid",
+  "doc-number",
   "epoch",
   "file-manager",
 ] as const;
@@ -47,6 +48,9 @@ export default defineConfig(
       "@eristack/access/jwt-auth",
       "@eristack/access/jwt-auth/rest",
       "@eristack/business",
+      "@eristack/business/doc-number",
+      "@eristack/business/doc-number/rest",
+      "@eristack/business/doc-number/testing",
       "@eristack/business/qups",
       "@eristack/business/hash-chained-ledger",
       "@eristack/runtime",

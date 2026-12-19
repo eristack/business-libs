@@ -273,6 +273,26 @@
         "default": "./dist/modules/data-grid/store/index.cjs"
       }
     },
+    "./modules/doc-number": {
+      "import": {
+        "types": "./dist/modules/doc-number/index.d.ts",
+        "default": "./dist/modules/doc-number/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/doc-number/index.d.ts",
+        "default": "./dist/modules/doc-number/index.cjs"
+      }
+    },
+    "./modules/doc-number/store": {
+      "import": {
+        "types": "./dist/modules/doc-number/store/index.d.ts",
+        "default": "./dist/modules/doc-number/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/doc-number/store/index.d.ts",
+        "default": "./dist/modules/doc-number/store/index.cjs"
+      }
+    },
     "./modules/epoch": {
       "import": {
         "types": "./dist/modules/epoch/index.d.ts",
