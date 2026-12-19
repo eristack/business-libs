@@ -14,11 +14,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/doc-number/backseat"
-    new: "@eristack/backseat/adapters/doc-number"
+    new: "@eristack/backseat/modules/doc-number"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/doc-number/backseat/store"
-    new: "@eristack/backseat/adapters/doc-number/store"
+    new: "@eristack/backseat/modules/doc-number/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/doc-number/client"
@@ -82,11 +82,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/qups/backseat"
-    new: "@eristack/backseat/adapters/qups"
+    new: "@eristack/backseat/modules/qups"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/qups/backseat/store"
-    new: "@eristack/backseat/adapters/qups/store"
+    new: "@eristack/backseat/modules/qups/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/qups/drizzle"
@@ -478,11 +478,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/abac/backseat"
-    new: "@eristack/backseat/adapters/abac"
+    new: "@eristack/backseat/modules/abac"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/abac/backseat/store"
-    new: "@eristack/backseat/adapters/abac/store"
+    new: "@eristack/backseat/modules/abac/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/abac/express"
@@ -566,11 +566,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/data-grid/backseat"
-    new: "@eristack/backseat/adapters/data-grid"
+    new: "@eristack/backseat/modules/data-grid"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/data-grid/backseat/store"
-    new: "@eristack/backseat/adapters/data-grid/store"
+    new: "@eristack/backseat/modules/data-grid/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/data-grid/client"
@@ -614,11 +614,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/epoch/backseat"
-    new: "@eristack/backseat/adapters/epoch"
+    new: "@eristack/backseat/modules/epoch"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/epoch/backseat/store"
-    new: "@eristack/backseat/adapters/epoch/store"
+    new: "@eristack/backseat/modules/epoch/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/epoch/client"
@@ -662,11 +662,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/file-manager/backseat"
-    new: "@eristack/backseat/adapters/file-manager"
+    new: "@eristack/backseat/modules/file-manager"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/file-manager/backseat/store"
-    new: "@eristack/backseat/adapters/file-manager/store"
+    new: "@eristack/backseat/modules/file-manager/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/file-manager/client"
@@ -710,11 +710,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/hash-chained-ledger/backseat"
-    new: "@eristack/backseat/adapters/hash-chained-ledger"
+    new: "@eristack/backseat/modules/hash-chained-ledger"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/backseat/store"
-    new: "@eristack/backseat/adapters/hash-chained-ledger/store"
+    new: "@eristack/backseat/modules/hash-chained-ledger/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/drizzle"
@@ -770,11 +770,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/jwt-auth/backseat"
-    new: "@eristack/backseat/adapters/jwt-auth"
+    new: "@eristack/backseat/modules/jwt-auth"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/jwt-auth/backseat/store"
-    new: "@eristack/backseat/adapters/jwt-auth/store"
+    new: "@eristack/backseat/modules/jwt-auth/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/jwt-auth/client"
@@ -926,11 +926,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/pbac/backseat"
-    new: "@eristack/backseat/adapters/pbac"
+    new: "@eristack/backseat/modules/pbac"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/pbac/backseat/store"
-    new: "@eristack/backseat/adapters/pbac/store"
+    new: "@eristack/backseat/modules/pbac/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/pbac/express"
@@ -962,11 +962,11 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/rbac/backseat"
-    new: "@eristack/backseat/adapters/rbac"
+    new: "@eristack/backseat/modules/rbac"
     status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/rbac/backseat/store"
-    new: "@eristack/backseat/adapters/rbac/store"
+    new: "@eristack/backseat/modules/rbac/store"
     status: backseat-adapter
     tiga_used: no
   - old: "@eristack/rbac/drizzle"
