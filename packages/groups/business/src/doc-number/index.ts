@@ -19,6 +19,7 @@ export {
   ParseMismatchError,
 } from "./core/errors.js";
 
+export { normalizeScope } from "./core/scope.js";
 export { parsePattern, padSequence } from "./core/tokens.js";
 export type { TokenNode } from "./core/tokens.js";
 export { periodKeyFor, datePartsFor, datePartsUtc } from "./core/period.js";
