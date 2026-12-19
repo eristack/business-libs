@@ -2551,7 +2551,7 @@ export default createVercelExpressHandler(app)`,
       },
       {
         title: "Synced catalog",
-        body: "pnpm knowledge:sync keeps versions, adapters, and Intent skills from rotting.",
+        body: "pnpm sync keeps versions, adapters, and Intent skills from rotting.",
       },
       {
         title: "Architecture canon",
@@ -2591,7 +2591,7 @@ const plan = loadPlan(result)`,
       },
       {
         title: "Mandatory subscription",
-        body: "Every package ships ticket.yaml — pnpm ticket:check enforces it.",
+        body: "Every package ships ticket.yaml — pnpm exec eristack-ticket check enforces it.",
       },
     ],
     sample: {

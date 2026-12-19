@@ -118,7 +118,7 @@ function humanizeSlug(slug: string): string {
     .join(" ");
 }
 
-/** Frontmatter `title` is the contract (enforced by `pnpm docs:check`); the rest are safety nets. */
+/** Frontmatter `title` is the contract (enforced by `pnpm sync --check`); the rest are safety nets. */
 function resolveDocTitle(
   packageSlug: string,
   slug: string,

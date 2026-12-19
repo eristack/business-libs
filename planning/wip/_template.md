@@ -37,5 +37,5 @@ APIs, tables, routes, or pages that will need real docs.
 
 - [ ] Package docs updated (source of truth)
 - [ ] Intent skills updated
-- [ ] `recipes.yaml` + `pnpm knowledge:sync` + `pnpm knowledge:check`
+- [ ] `recipes.yaml` + `pnpm sync`
 - [ ] User confirmed finished → delete `wip/<topic>/`
