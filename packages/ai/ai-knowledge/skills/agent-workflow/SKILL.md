@@ -42,5 +42,5 @@ When bumping `@eristack/*`: load `upgrading-eristack`, read **`knowledge/upgradi
 Skip this section when building an app.
 
 - **HARD RULE — docs + ai-knowledge every iteration:** same change set updates package `docs/`, Intent `skills/`, `recipes.yaml` when product-discoverable, then `pnpm knowledge:sync` + `pnpm knowledge:check`. `pnpm exports:check` when exports change.
-- **Docs while implementing:** WIP → `_ai-docs/wip/<topic>/`; finished → promote to `packages/<category>/*/docs`, sync ai-knowledge, delete the WIP folder. Package docs are source of truth; the website renders them.
+- **Docs while implementing:** WIP → `planning/wip/<topic>/`; finished → promote to `packages/<category>/*/docs`, sync ai-knowledge, delete the WIP folder. Package docs are source of truth; the website renders them.
 - **Version control:** humans own push/PRs; agents follow the repo's commit rules.

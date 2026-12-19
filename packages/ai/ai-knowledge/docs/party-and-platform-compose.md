@@ -7,7 +7,7 @@ description: One guide for multi-package pipelines approved in Wave 13 — party
 
 One guide for **multi-package pipelines** approved in Wave 13 — party normalizers, measures, finance posting, API edge guards, and outbound render/export. Packages **collaborate through shared string contracts**; they do **not** require sibling `@eristack/*` dependencies in core.
 
-Load: `@eristack/ai-knowledge#party-and-platform-compose` · Dependency map: [package-relationships](./package-relationships.md) · WIP detail: `roadmap/horizon.md` + `_ai-docs/wip/wave13-party-platform/`
+Load: `@eristack/ai-knowledge#party-and-platform-compose` · Dependency map: [package-relationships](./package-relationships.md)
 
 **Ship rule:** implement **one npm package per PR** with tests, docs, skill, recipe row, and `pnpm knowledge:sync`.
 

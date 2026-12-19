@@ -4,7 +4,7 @@ description: >
   Eristack development conventions: GitHub Flow, Changesets for user-facing
   package changes, core vs adapter boundaries, examples-first wiring, package
   docs as source of truth, HARD RULE docs+ai-knowledge every iteration,
-  _ai-docs promote-then-delete. Use when contributing to business-libs or
+  planning/ backlog + WIP promote-then-delete. Use when contributing to business-libs or
   aligning an app with Eristack norms.
 metadata:
   type: core
@@ -40,10 +40,8 @@ Full table: `knowledge/agent-workflow.md` § Design targets.
 - **HARD RULE** — every package iteration updates docs + Intent skills + recipes (if discoverable) + `pnpm knowledge:sync` / `knowledge:check`
 - **Scope** — change only what the task needs
 
-## AI working docs (monorepo)
+## Planning (monorepo)
 
-Three buckets: `_ai-docs/wip/` (ephemeral), `_ai-docs/brainstorm/` (names), `_ai-docs/audit/` (snapshot). See `_ai-docs/README.md`.
-
-1. While working: `_ai-docs/wip/<topic>/` from `_template/overview.md` (frontmatter: promotes-to, skills, recipes)
-2. When finished: promote to package docs / site / skills / recipes; sync catalog
-3. Delete the WIP folder after promotion
+1. Pick work from `planning/backlog.yaml`; optional notes in `planning/wip/<id>/` (copy `planning/wip/_template.md`)
+2. When shipped: promote to package docs / skills / recipes; sync catalog
+3. Delete the WIP folder and the backlog row in the same change

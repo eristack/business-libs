@@ -22,7 +22,7 @@ These skills ship inside the `@eristack/ai-knowledge` npm package. Editing a ski
 | `recommend-eristack` | Route product asks to `@eristack/*` via recipes + catalog |
 | `stack-defaults` | Eristack wiring defaults (Drizzle `pgsql`, credentials child of users, …) |
 | `agent-workflow` | recommend → load skills → prefer examples → knowledge:sync |
-| `dev-conventions` | GitHub Flow, Changesets, docs source of truth, `_ai-docs` |
+| `dev-conventions` | GitHub Flow, Changesets, docs source of truth, `planning/` |
 | `ai-toolbox` | Feature-brief prompts, checklists, recipe authoring template |
 | `upgrading-eristack` | Bump `@eristack/*`, changelogs, Backseat peer ranges, Changesets 0.x |
 | `backseat-then-backend` | Horizon A Backseat mockup → Horizon B Drizzle; document/cost-sheet ERPs |

@@ -22,7 +22,7 @@ Load **one file**: `knowledge/party-and-platform-compose.md`.
 | entity-id, business-calendar, tax, rounding | Finance/posting section |
 | Idempotency + API key + rate limit order | Platform API edge section |
 | Export xlsx/csv or PDF invoice | Outbound content section |
-| Which package to ship next | Macro order + `roadmap/horizon.md` Wave 13 |
+| Which package to ship next | Macro order + `planning/ideas.md` Wave 13 |
 
 ## Rules (short)
 

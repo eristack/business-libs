@@ -188,7 +188,7 @@ Approved and **shipped** 2026-09-27. Load `#party-and-platform-compose` for hand
 | C | email-template, idempotency, api-key, rate-limit, pdf-render, spreadsheet-render | platform-api-guard, email-template-render |
 | G | health, drizzle-kit-helpers, vercel-adapters | health-readiness, vercel-express-handler |
 
-Horizon catalog: `roadmap/horizon.md`.
+Horizon catalog: `planning/ideas.md`.
 
 ---
 

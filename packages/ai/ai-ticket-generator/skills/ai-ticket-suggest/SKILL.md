@@ -36,9 +36,8 @@ Use `assessFeasibility(input, loadSubscription(pkgDir))`.
 2. Restate the user story + proposed behavior/API.
 3. Run feasibility; explain the rationale to the user.
 4. If `possible` / `partial`, write an implementation sketch (files, APIs, tests).
-5. In **business-libs** maintainers: after writing under `tickets/`, register the file in
-   `tickets/triage.yaml` and run `pnpm ticket:triage check`. Ingest date = filename prefix
-   `YYYYMMDD` (same calendar day can use different time suffixes).
+5. **business-libs maintainers:** copy the file to `planning/items/`, add a
+   `planning/backlog.yaml` row (`kind: suggestion`, `detail: items/<id>.md`), run `pnpm check:planning`.
 6. Emit the ticket file:
 
 ```bash

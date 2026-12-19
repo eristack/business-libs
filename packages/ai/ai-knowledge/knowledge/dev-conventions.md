@@ -27,13 +27,13 @@ Supporting norms:
 | `packages/service/jwt-auth` | `@eristack/jwt-auth` (service) |
 | `packages/infrastructure/backseat` | `@eristack/backseat` (infrastructure; browser mock REST + IndexedDB) |
 | `packages/ui/multitab` | `@eristack/multitab` (UI; tab workspace + TanStack search per tab) |
-| `packages/features/` | **Under construction** — future `@eristack/feature-*`; see `roadmap/features.md` |
+| `packages/features/` | **Under construction** — future `@eristack/feature-*`; see `planning/roadmap.md` |
 | `packages/ai/ai-knowledge` | `@eristack/ai-knowledge` (AI; this pack) |
 | `packages/ai/ai-workflow` | `@eristack/ai-workflow` (AI) |
-| `roadmap/` | Living priority stack for future packages |
+| `planning/` | Roadmap, `backlog.yaml` work queue, package ideas, WIP notes |
 | `examples/*` | Private runnable demos (not published) |
 | `apps/web` | Public site; renders `packages/<category>/*/docs` by category |
-| `_ai-docs/` | WIP (`wip/`), brainstorm, audit — see `_ai-docs/README.md` |
+| `archive/` | Read-only history (finished programs, audits, closed tickets) |
 | `_artifacts/` | Domain maps / skill specs |
 | `.changeset/` | Pending release notes |
 
@@ -172,17 +172,9 @@ Agents are the primary audience. **In-depth** does not mean **many files**.
 
 Per-package docs: full detail for **that package’s production adapters**; for monorepo-wide Backseat wiring, **redirect** to upgrading §3 with a small delta table only. See `.cursor/rules/docs-depth-tokens.mdc`.
 
-## AI working docs (`_ai-docs/`)
+## Planning and WIP notes (`planning/`)
 
-Three buckets — see repo `_ai-docs/README.md`:
-
-| Bucket | Path | Rule |
-| --- | --- | --- |
-| WIP | `_ai-docs/wip/<topic>/` | Ephemeral; delete after promote |
-| Brainstorm | `_ai-docs/brainstorm/` | Package names before `roadmap/horizon.md` |
-| Audit | `_ai-docs/audit/` | Point-in-time quality snapshot |
-
-While implementing: WIP notes good enough to draft public docs (include skill/recipe impact). When finished: promote to package docs / site / skills / recipes; sync catalog; **delete** the WIP folder.
+Work queue: `planning/backlog.yaml` (see `planning/README.md`). While an item is in flight, notes may live in `planning/wip/<id>/` (copy `planning/wip/_template.md`); they must be good enough to draft public docs and list skill/recipe impact. When the item ships: promote into package docs / skills / recipes, sync the catalog, delete the WIP folder and the backlog row.
 
 ## Drizzle integration tests (Sprint A)
 
