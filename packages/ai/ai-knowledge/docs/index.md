@@ -53,4 +53,4 @@ Product ask ("need login + invoice totals")
 | [Authoring](./authoring.md) | Add a recipe or skill |
 | [Architecture](./architecture.md) | Canon app stack |
 | [Skills](./skills.md) | Load order for agents |
-| [Catalog sync](./sync.md) | `knowledge:sync` / CI |
+| [Catalog sync](./sync.md) | `pnpm sync` / CI |

@@ -48,7 +48,7 @@ export const localSkills = [
     "id": "dev-conventions",
     "name": "dev-conventions",
     "packageName": "@eristack/ai-knowledge",
-    "description": "Eristack development conventions: GitHub Flow, Changesets for user-facing package changes, core vs adapter boundaries, examples-first wiring, package docs as source of truth, HARD RULE docs+ai-knowledge every iteration, planning/ backlog + WIP promote-then-delete. Use when contributing to business-libs or aligning an app with Eristack norms.",
+    "description": "Eristack app conventions for consumers: four design targets, core vs adapter subpaths, app-owned ids and child resources, Drizzle-tested persistence, peer ^0.y.0 upgrades, local-monorepo-versioning for private monorepos, ai-ticket-generator for upstream issues. Contributors to business-libs read CONTRIBUTING.md instead.",
     "type": "core",
     "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#dev-conventions"
   },

@@ -1,6 +1,6 @@
 ---
 title: Catalog sync
-description: knowledge:sync, generated files, and CI knowledge:check
+description: pnpm sync, generated files, and the CI drift check
 sidebar_position: 8
 ---
 
@@ -39,7 +39,7 @@ In this monorepo, **docs and ai-knowledge ship together**. Any non-trivial packa
 3. Update `knowledge/recipes.yaml` when product language should discover the change
 4. Run `pnpm sync` and keep `pnpm sync --check` green
 
-Do not finish with fresh docs and a stale catalog. Cursor rule: `.cursor/rules/ai-knowledge-sync.mdc`.
+Do not finish with fresh docs and a stale catalog.
 
 Also sync when you:
 
@@ -52,7 +52,7 @@ Also sync when you:
 
 | Symptom | Fix |
 | --- | --- |
-| `knowledge:check` fails in CI | Run `knowledge:sync` and commit generated files |
+| `pnpm sync --check` fails in CI | Run `pnpm sync` and commit generated files |
 | Recipe references unknown package/skill | Fix YAML ids to match catalog |
 | Stale recommend-eristack catalog | Sync after skill edits |
 

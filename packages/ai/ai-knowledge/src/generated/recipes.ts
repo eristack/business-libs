@@ -2308,7 +2308,7 @@ export const recipes = [
       "bump without changesets",
       "product version lock"
     ],
-    "rationale": "@eristack/local-monorepo-versioning planRelease + eristack-version CLI for deploy-only pnpm monorepos. Use Changesets (@eristack/ai-knowledge#dev-conventions) when publishing npm libraries. Load @eristack/local-monorepo-versioning#local-monorepo-versioning-core.",
+    "rationale": "@eristack/local-monorepo-versioning planRelease + eristack-version CLI for deploy-only pnpm monorepos. Use Changesets only when publishing npm libraries. Load @eristack/local-monorepo-versioning#local-monorepo-versioning-core.",
     "packages": [
       {
         "name": "@eristack/local-monorepo-versioning",

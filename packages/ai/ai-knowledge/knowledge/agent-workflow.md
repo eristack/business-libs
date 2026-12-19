@@ -10,7 +10,7 @@ These four targets apply to **contributors shipping libraries** and **agents wir
 | --- | --- | --- |
 | **Cheap (tokens)** | Agent finishes integration in **≤3 files** | One canonical guide; getting-started with copy-paste blocks; recipes → one `load` command; export registries/helpers instead of copy-paste lists |
 | **Predictable** | Same inputs → same outputs in core, forms, and API | String-first domain values; no silent coercion; one obvious entrypoint; defaults and edge cases in docs/skills |
-| **Reliable** | Production ERP behavior, not demo glue | Real-path tests; Drizzle/DB as default in skills; memory stores **tests only**; round at boundaries; `exports:check` green |
+| **Reliable** | Production ERP behavior, not demo glue | Real-path tests; Drizzle/DB as default in skills; memory stores **tests only**; round at boundaries; `pnpm check` green (export maps) |
 | **Clear boundaries** | App does not reinvent library work | Core vs adapters; recommend before inventing; export what consumers would duplicate; app owns UX + domain tables |
 
 **Examples of “don’t make consumers reinvent”:**
@@ -19,7 +19,7 @@ These four targets apply to **contributors shipping libraries** and **agents wir
 - Money/QUPS line math → **`@eristack/money` / `@eristack/qups`**, not float helpers in the app
 - List filter/sort on decimal columns → **`type: "decimal"` / `"money"`** in data-grid schema, not `Number()` in the app
 
-Cursor rule: `.cursor/rules/eristack-package-targets.mdc`.
+Contributor copy: business-libs `CONTRIBUTING.md` § Package design rules.
 
 ## 1. Architecture, then recommend, before inventing
 
@@ -88,7 +88,7 @@ When the user asks to **upgrade**, **bump**, or **what changed** in `@eristack/*
 
 ## 7. Version control ownership
 
-Agents may **commit locally** in small auditable slices (`.cursor/rules/git-iteration-commits.mdc`); **humans push** and open PRs. Do not force-push or merge without explicit human request.
+Agents may **commit locally** in small auditable slices (`CONTRIBUTING.md` § Commits); **humans push** and open PRs. Do not force-push or merge without explicit human request.
 
 ## 8. Releases (batch, not per iteration)
 
