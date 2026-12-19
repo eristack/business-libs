@@ -22,7 +22,7 @@ Decisions in force (owner-approved or planner-decided, owner may override in a p
 Key artifact: `stage-0/out-W7-mapping.yaml` (265 rows old->new, statuses port/unchanged/usage-gated/planner-assigned-*). 19 `usage-gated` `/backseat` subpaths are not used by Tiga: drop candidates.
 
 ## Next steps (in order)
-1. **Stage 2 work orders** (planner writes, workers run):
+1. Stage 2 DONE (W10-W13, D13-D17). See migration-plan.md.
    - Final subpath names + resolve the `PLANNER-SPLIT` backseat root (Stage 3 naming).
    - Size budgets in `tooling/checks`; drop-or-keep decision for the 19 unused `/backseat` subpaths.
    - Peer lint: per-subpath peers; `react` peer accepted on roots if optional (D11).
@@ -40,3 +40,6 @@ Push, trusted-publishing setup per package (about 12 after consolidation, plus b
 
 ## Repo rules reminder
 `pnpm check` green before done; `pnpm sync` after docs/skills/recipes edits; one package per changeset, `patch` on 0.x; commits `type(scope): message`; `pnpm install` only with full permissions; never read `archive/` or `packages/ai/ai-knowledge/src/generated/*`.
+
+## Update (end of Stage 2)
+W10-W13 reviewed and folded in: decisions D13-D17 in `directive.md`; `stage-0/out-W7-mapping.yaml` updated (backseat adapters -> `@eristack/backseat/adapters/<pkg>`, 4 dropped). The execution plan is `migration-plan.md` (Steps 0-9). **Next action: owner polish pass, then Step 1 (cheap wins).** Do not start Step 5 before Steps 2-4.

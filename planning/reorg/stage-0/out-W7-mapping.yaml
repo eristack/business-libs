@@ -14,12 +14,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/doc-number/backseat"
-    new: "@eristack/business/doc-number/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/doc-number"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/doc-number/backseat/store"
-    new: "@eristack/business/doc-number/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/doc-number/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/doc-number/client"
     new: "@eristack/business/doc-number/client"
@@ -62,12 +62,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/financial-ledger/backseat"
-    new: "@eristack/business/financial-ledger/backseat"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/financial-ledger/backseat/store"
-    new: "@eristack/business/financial-ledger/backseat/store"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/financial-ledger/drizzle"
     new: "@eristack/business/financial-ledger/drizzle"
@@ -82,12 +82,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/qups/backseat"
-    new: "@eristack/business/qups/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/qups"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/qups/backseat/store"
-    new: "@eristack/business/qups/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/qups/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/qups/drizzle"
     new: "@eristack/business/qups/drizzle"
@@ -106,12 +106,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/stock-movement/backseat"
-    new: "@eristack/business/stock-movement/backseat"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/stock-movement/backseat/store"
-    new: "@eristack/business/stock-movement/backseat/store"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/stock-movement/drizzle"
     new: "@eristack/business/stock-movement/drizzle"
@@ -130,12 +130,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/valuations/backseat"
-    new: "@eristack/business/valuations/backseat"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/valuations/backseat/store"
-    new: "@eristack/business/valuations/backseat/store"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/valuations/drizzle"
     new: "@eristack/business/valuations/drizzle"
@@ -478,12 +478,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/abac/backseat"
-    new: "@eristack/access/abac/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/abac"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/abac/backseat/store"
-    new: "@eristack/access/abac/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/abac/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/abac/express"
     new: "@eristack/access/abac/express"
@@ -566,12 +566,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/data-grid/backseat"
-    new: "@eristack/runtime/data-grid/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/data-grid"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/data-grid/backseat/store"
-    new: "@eristack/runtime/data-grid/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/data-grid/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/data-grid/client"
     new: "@eristack/runtime/data-grid/client"
@@ -614,12 +614,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/epoch/backseat"
-    new: "@eristack/runtime/epoch/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/epoch"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/epoch/backseat/store"
-    new: "@eristack/runtime/epoch/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/epoch/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/epoch/client"
     new: "@eristack/runtime/epoch/client"
@@ -662,12 +662,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/file-manager/backseat"
-    new: "@eristack/files/file-manager/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/file-manager"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/file-manager/backseat/store"
-    new: "@eristack/files/file-manager/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/file-manager/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/file-manager/client"
     new: "@eristack/files/file-manager/client"
@@ -710,12 +710,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/hash-chained-ledger/backseat"
-    new: "@eristack/business/hash-chained-ledger/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/hash-chained-ledger"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/backseat/store"
-    new: "@eristack/business/hash-chained-ledger/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/hash-chained-ledger/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/drizzle"
     new: "@eristack/business/hash-chained-ledger/drizzle"
@@ -770,12 +770,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/jwt-auth/backseat"
-    new: "@eristack/access/jwt-auth/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/jwt-auth"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/jwt-auth/backseat/store"
-    new: "@eristack/access/jwt-auth/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/jwt-auth/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/jwt-auth/client"
     new: "@eristack/access/jwt-auth/client"
@@ -874,8 +874,8 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/payment-manager/backseat"
-    new: "@eristack/payments/payment-manager/backseat"
-    status: usage-gated
+    new: null
+    status: dropped
     tiga_used: no
   - old: "@eristack/payment-manager/client"
     new: "@eristack/payments/payment-manager/client"
@@ -922,12 +922,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/pbac/backseat"
-    new: "@eristack/access/pbac/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/pbac"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/pbac/backseat/store"
-    new: "@eristack/access/pbac/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/pbac/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/pbac/express"
     new: "@eristack/access/pbac/express"
@@ -958,12 +958,12 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/rbac/backseat"
-    new: "@eristack/access/rbac/backseat"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/rbac"
+    status: backseat-adapter
     tiga_used: yes
   - old: "@eristack/rbac/backseat/store"
-    new: "@eristack/access/rbac/backseat/store"
-    status: usage-gated
+    new: "@eristack/backseat/adapters/rbac/store"
+    status: backseat-adapter
     tiga_used: no
   - old: "@eristack/rbac/drizzle"
     new: "@eristack/access/rbac/drizzle"
