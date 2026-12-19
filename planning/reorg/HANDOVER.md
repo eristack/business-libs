@@ -1,0 +1,42 @@
+# Handover: reorg program (read this first)
+
+**Branch:** `mikevar/dev` (local commits only; owner pushes). **Role split:** a planner (smart model) writes meticulous work orders; cheaper workers execute them. The planner reviews outputs against acceptance criteria and never trusts a worker's summary without spot-checking.
+
+## Read order
+1. `README.md` (rules binding every worker: Stage 0 read-only on code, one output file, no install/commit/push, label FACT/INFERENCE, problems go under `## Blockers`).
+2. `directive.md` (the live plan; decision log §12 is D1 to D12).
+3. `stage-0/report.md` (facts, risks), then the `stage-0/out-*` files on demand.
+
+## Where we are
+Stage 0 (recon) is **done**: W1-W9 all reviewed and folded into the directive. Nothing in `packages/` has been changed by the reorg yet.
+
+Decisions in force (owner-approved or planner-decided, owner may override in a polish phase before execution):
+- About 12 packages; every current package survives as a **subpath**. Consume by subpath only, no root barrel.
+- Groups: primitives, business (incl. `opinion`), access, runtime (incl. backseat part A at `runtime/store`), comms, payments, files, ui, drizzle, registries (names unchanged), standalone (backseat part B, ai-knowledge, ai-ticket-generator, local-monorepo-versioning).
+- Group graph must stay acyclic: primitives <- runtime <- access <- business <- drizzle, ui above (D10).
+- Backseat: A kept (ports, drizzle, adapters, client, express, nest), B frozen dev tool (D12). Root's 56 names split in Stage 3.
+- No shims; deprecate old names at cutover; one mapping table. No registry/CLI/second lockfile (parked, §7).
+- Vendors: one package per responsibility, one subpath per vendor, prefer no SDK (§4.2a). Vendor drivers are tiny (about 15 KB for all of comms); size lives in adapters and `/backseat` subpaths.
+- Do not touch `../tiga-sekawan-erp` (reference only).
+
+Key artifact: `stage-0/out-W7-mapping.yaml` (265 rows old->new, statuses port/unchanged/usage-gated/planner-assigned-*). 19 `usage-gated` `/backseat` subpaths are not used by Tiga: drop candidates.
+
+## Next steps (in order)
+1. **Stage 2 work orders** (planner writes, workers run):
+   - Final subpath names + resolve the `PLANNER-SPLIT` backseat root (Stage 3 naming).
+   - Size budgets in `tooling/checks`; drop-or-keep decision for the 19 unused `/backseat` subpaths.
+   - Peer lint: per-subpath peers; `react` peer accepted on roots if optional (D11).
+   - `jwt-auth`: make `zod` optional or document; check if `jwt-auth` can drop its `data-grid` import from non-session paths (would decouple access from runtime).
+2. Migration plan (Stage 4): build new group packages, keep old ones until final release, then `npm deprecate`.
+3. Owner polish pass on business-level decisions, then execution.
+
+## Independent cheap wins (not part of the reorg)
+- Remove 5 unused backseat peers (abac, rbac, timestamp, data-grid, doc-transitions); needs a changeset for `@eristack/backseat`.
+- Remove the unused `stripe` peer from `payment-manager`.
+- Add `workflow_dispatch` to `.github/workflows/release.yml`; add a CONTRIBUTING note that green CI is not a release.
+
+## Human-only
+Push, trusted-publishing setup per package (about 12 after consolidation, plus bootstrap publish for new names), `npm deprecate` at cutover, GitHub issue for the percent bug, create `bug`/`enhancement` labels.
+
+## Repo rules reminder
+`pnpm check` green before done; `pnpm sync` after docs/skills/recipes edits; one package per changeset, `patch` on 0.x; commits `type(scope): message`; `pnpm install` only with full permissions; never read `archive/` or `packages/ai/ai-knowledge/src/generated/*`.
