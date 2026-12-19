@@ -4,7 +4,7 @@ description: Attribute policies that return true or false
 sidebar_position: 1
 ---
 
-# @eristack/abac
+# @eristack/access/abac
 
 Roles answer “is this person a clerk?” Attribute policies answer “is this clerk allowed to post **this** goods receipt for **5M** at **warehouse W**?” The second question needs numbers and scopes, not another role name.
 
@@ -34,7 +34,7 @@ Roles answer “is this person a clerk?” Attribute policies answer “is this 
 ## Layers
 
 ```text
-@eristack/abac                     core — createAbac / registerPolicy / evaluate
+@eristack/access/abac                     core — createAbac / registerPolicy / evaluate
         ├── /express               createRequirePolicy
         ├── /nest                  AbacModule + AbacGuard + @RequirePolicy
         └── /react                 usePolicy

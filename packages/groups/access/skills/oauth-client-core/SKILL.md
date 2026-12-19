@@ -1,7 +1,7 @@
 ---
 name: oauth-client-core
 description: >
-  @eristack/oauth consumer: createOAuthConsumer, PKCE, 17+ IdP drivers (Google, Microsoft,
+  @eristack/access/oauth consumer: createOAuthConsumer, PKCE, 17+ IdP drivers (Google, Microsoft,
   GitHub, Apple, Okta, …), Drizzle pending store. End at jwt-auth.issueTokens.
 metadata:
   type: core

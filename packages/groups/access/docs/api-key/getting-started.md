@@ -8,7 +8,7 @@ description: App-owned api_keys table, Express authentication middleware, admin 
 ## Install
 
 ```bash
-pnpm add @eristack/api-key @eristack/rate-limit @eristack/idempotency
+pnpm add @eristack/access @eristack/runtime
 ```
 
 ## Table (app-owned)

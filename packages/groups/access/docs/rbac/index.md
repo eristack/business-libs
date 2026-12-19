@@ -4,7 +4,7 @@ description: Boolean role-based permissions for Eristack services
 sidebar_position: 1
 ---
 
-# @eristack/rbac
+# @eristack/access/rbac
 
 Every business API eventually asks: may **this user** perform **this action**? The answer is a boolean. Roles and permission names are how you package that answer without sprinkling string checks through controllers.
 
@@ -39,7 +39,7 @@ Always **true or false**. No attributes, no document state — that is [`@erista
 ## Layers
 
 ```text
-@eristack/rbac                      core — createRbac: define / assign / can / authorize
+@eristack/access/rbac                      core — createRbac: define / assign / can / authorize
         │
         ├── /drizzle                createRbacTables + createDrizzleRbacStore
         ├── /express                createRequirePermission (+ any)

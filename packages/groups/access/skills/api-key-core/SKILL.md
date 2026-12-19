@@ -1,10 +1,10 @@
 ---
 name: api-key-core
 description: >
-  @eristack/api-key generateApiKey (prefix_secret + public keyId), hashApiKey (peppered SHA-256),
+  @eristack/access/api-key generateApiKey (prefix_secret + public keyId), hashApiKey (peppered SHA-256),
   verifyApiKey (constant-time, never throws) — partner/B2B machine credentials for /partner routes.
   App owns the api_keys table (keyId + hash, never the key). Guard order: rate-limit → api-key →
-  idempotency. Not human login (@eristack/jwt-auth) or OAuth clients (@eristack/oauth/provider).
+  idempotency. Not human login (@eristack/access/jwt-auth) or OAuth clients (@eristack/access/oauth/provider).
 metadata:
   author: eristack
   version: "0.1"
@@ -14,7 +14,7 @@ sources:
   - packages/groups/access/docs/api-key/docs/getting-started.md
 ---
 
-# @eristack/api-key
+# @eristack/access/api-key
 
 Three functions; the app owns storage, partner linkage, permissions, and revocation.
 

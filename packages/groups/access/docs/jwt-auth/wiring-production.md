@@ -8,14 +8,14 @@ sidebar_position: 3
 
 Complete path from install to logged-in React client against Postgres. **Memory stores are tests only** — never ship `createMemory*Store` to Vercel or multi-instance servers.
 
-Skill: `@eristack/jwt-auth#jwt-auth-adapters` · Composition root: `@eristack/ai-knowledge#app-wiring`.
+Skill: `@eristack/access/jwt-auth#jwt-auth-adapters` · Composition root: `@eristack/ai-knowledge#app-wiring`.
 
 ---
 
 ## Install and peers
 
 ```bash
-pnpm add @eristack/jwt-auth jose
+pnpm add @eristack/access jose
 pnpm add drizzle-orm postgres   # production default: pgsql dialect
 # dev/test only:
 pnpm add -D better-sqlite3      # sqlite dialect for local Vitest

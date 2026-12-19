@@ -1,7 +1,7 @@
 ---
 name: abac-core
 description: >
-  Pure @eristack/abac: createAbac, registerPolicy, evaluate/authorize, attrs
+  Pure @eristack/access/abac: createAbac, registerPolicy, evaluate/authorize, attrs
   helpers — attribute-based policies (algorithms with arguments → boolean). Use
   for per-user limits and scopes (e.g. max book value) beyond boolean RBAC.
 metadata:

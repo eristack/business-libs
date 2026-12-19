@@ -8,7 +8,7 @@ description: Multi-IdP login with PKCE, Express, Drizzle, jwt-auth issueTokens.
 ## Install
 
 ```bash
-pnpm add @eristack/oauth @eristack/jwt-auth drizzle-orm
+pnpm add @eristack/access drizzle-orm
 pnpm add express   # optional /express peer
 ```
 

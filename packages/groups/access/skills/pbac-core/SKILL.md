@@ -1,7 +1,7 @@
 ---
 name: pbac-core
 description: >
-  Pure @eristack/pbac: createPbac, registerPolicy, check/authorize, documents
+  Pure @eristack/access/pbac: createPbac, registerPolicy, check/authorize, documents
   helpers — software/business policies over document state (usually not
   per-user). Use for rules like PO outstanding must be > 0 before goods receipt.
 metadata:

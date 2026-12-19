@@ -1,7 +1,7 @@
 ---
 name: oauth-provider-core
 description: >
-  @eristack/oauth/provider: registerClient, authorization codes, PKCE token exchange,
+  @eristack/access/oauth/provider: registerClient, authorization codes, PKCE token exchange,
   opaque access tokens for partner APIs — user must already be logged in via jwt-auth.
 metadata:
   type: core

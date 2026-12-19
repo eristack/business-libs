@@ -3,7 +3,7 @@ title: Overview
 description: Generate partner API keys, store only a peppered SHA-256 hash, and verify in constant time — the B2B credential for machine-to-machine routes that jwt-auth does not cover.
 ---
 
-# @eristack/api-key
+# @eristack/access/api-key
 
 Partners integrating with your ERP (a 3PL posting shipment updates, a marketplace pulling stock) do not log in with a username and password. They present a long-lived secret on every request. `@eristack/access/api-key` handles the three operations that secret needs — **generate**, **hash for storage**, **verify** — and nothing else. Your app owns the `api_keys` table, the partner it belongs to, and what the key is allowed to do.
 
@@ -23,7 +23,7 @@ Partners integrating with your ERP (a 3PL posting shipment updates, a marketplac
 ## Install
 
 ```bash
-pnpm add @eristack/api-key
+pnpm add @eristack/access
 ```
 
 No peers. Node ≥ 20 (`node:crypto`).
@@ -76,7 +76,7 @@ Rate-limit first (cheap, protects the hash step from abuse), then authenticate, 
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/api-key#api-key-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/access/api-key#api-key-core`
 - Recipes: `api-key-partner-auth`, `platform-api-guard`.
 
 ## Next

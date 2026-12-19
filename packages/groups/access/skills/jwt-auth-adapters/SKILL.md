@@ -1,7 +1,7 @@
 ---
 name: jwt-auth-adapters
 description: >
-  @eristack/jwt-auth adapters: drizzle pgsql/mysql/sqlite RefreshTokenStore +
+  @eristack/access/jwt-auth adapters: drizzle pgsql/mysql/sqlite RefreshTokenStore +
   CredentialStore (jwt_auth_credentials child of users), headless rest login/
   sessions, express createJwtAuthRouter, nest JwtAuthModule JwtAuthGuard, client
   createJwtAuthClient login, react JwtAuthProvider useJwtAuth. Use when wiring
@@ -13,7 +13,7 @@ sources:
   - 'eristack/business-libs:packages/groups/access/docs/jwt-auth/docs/wiring-production.md'
 ---
 
-# @eristack/jwt-auth — Adapters
+# @eristack/access/jwt-auth — Adapters
 
 Layered adapters over the pure core. Import subpaths; do not reimplement refresh/login logic in Express/Nest/React.
 

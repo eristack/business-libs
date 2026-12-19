@@ -3,7 +3,7 @@ title: OAuth
 description: OAuth2 client drivers (Google, Microsoft, GitHub, …) and authorization-server provider.
 ---
 
-# @eristack/oauth
+# @eristack/access/oauth
 
 One package, **two roles** — do not mix them with `@eristack/access/jwt-auth` refresh tokens.
 

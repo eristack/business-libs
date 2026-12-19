@@ -11,7 +11,7 @@ From `pnpm add` to a complete define → assign → `can` / `authorize` loop. Th
 ## Installation
 
 ```bash
-pnpm add @eristack/rbac
+pnpm add @eristack/access
 ```
 
 | Entry | Peer |

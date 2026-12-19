@@ -11,7 +11,7 @@ All adapters are headless. They check permissions; they never open a database co
 ## Layering
 
 ```text
-@eristack/rbac                 core
+@eristack/access/rbac                 core
         │
         ├── /drizzle           tables + store
         ├── /express           middleware

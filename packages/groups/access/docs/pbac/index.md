@@ -4,7 +4,7 @@ description: Software policies over business documents
 sidebar_position: 1
 ---
 
-# @eristack/pbac
+# @eristack/access/pbac
 
 Some rules are the same for every user: you cannot receive against a purchase order whose outstanding is ≤ 0; you cannot edit a locked invoice; you cannot approve a cancelled quote. Those are **software / business policies** over **document state**, not roles or personal limits.
 
@@ -33,7 +33,7 @@ Some rules are the same for every user: you cannot receive against a purchase or
 ## Layers
 
 ```text
-@eristack/pbac                     core — createPbac / registerPolicy / check
+@eristack/access/pbac                     core — createPbac / registerPolicy / check
         ├── /express               createRequireBusinessPolicy (409)
         ├── /nest                  PbacModule + PbacGuard
         └── /react                 useBusinessPolicy

@@ -1,7 +1,7 @@
 ---
 name: abac-adapters
 description: >
-  @eristack/abac adapters: express createRequirePolicy, nest AbacModule +
+  @eristack/access/abac adapters: express createRequirePolicy, nest AbacModule +
   AbacGuard + RequirePolicy + AbacContextFactory, react usePolicy. Use when
   wiring attribute policy checks into HTTP/UI shells.
 metadata:

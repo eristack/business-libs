@@ -1,7 +1,7 @@
 ---
 name: pbac-adapters
 description: >
-  @eristack/pbac adapters: express createRequireBusinessPolicy (409 on deny),
+  @eristack/access/pbac adapters: express createRequireBusinessPolicy (409 on deny),
   nest PbacModule + PbacGuard + RequireBusinessPolicy, react useBusinessPolicy.
   Use when wiring document software policies into HTTP/UI shells.
 metadata:

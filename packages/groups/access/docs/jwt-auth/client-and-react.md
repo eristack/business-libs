@@ -9,7 +9,7 @@ sidebar_position: 9
 The frontend layers mirror the backend ones: `/client` is a framework-agnostic HTTP and token state machine, and `/react` is a thin binding over it. Neither ships UI, and `/react` never calls `fetch` itself.
 
 ```text
-@eristack/jwt-auth/client        baseUrl + storage + fetch → token state machine
+@eristack/access/jwt-auth/client        baseUrl + storage + fetch → token state machine
         │
         └── /react               provider, hooks, TanStack Query + Form helpers
 ```

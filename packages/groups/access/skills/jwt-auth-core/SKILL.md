@@ -1,7 +1,7 @@
 ---
 name: jwt-auth-core
 description: >
-  Pure @eristack/jwt-auth token + credentials lifecycle: createJwtAuth,
+  Pure @eristack/access/jwt-auth token + credentials lifecycle: createJwtAuth,
   registerCredentials, login, changePassword, issueTokens, verifyAccessToken,
   refresh rotation, revoke, CredentialStore, RefreshTokenStore, opaque refresh
   hashes, family reuse detection. Use when implementing JWT access + refresh
@@ -13,7 +13,7 @@ sources:
   - 'eristack/business-libs:packages/groups/access/docs/jwt-auth/docs/getting-started.md'
 ---
 
-# @eristack/jwt-auth — Core Token Lifecycle
+# @eristack/access/jwt-auth — Core Token Lifecycle
 
 Business-only auth primitives. No HTTP, Drizzle, Express, Nest, or React in this entry.
 

@@ -4,7 +4,7 @@ description: JWT access tokens, rotating opaque refresh tokens, and optional use
 sidebar_position: 1
 ---
 
-# @eristack/jwt-auth
+# @eristack/access/jwt-auth
 
 Every business app eventually needs the same five things: sign a user in, hand the frontend a short-lived token, keep that session alive without asking for the password again, show the user their active devices, and kill a session on demand. Most codebases grow that logic by accident — a `jsonwebtoken` call in a controller, a `sessions` table with a plaintext token column, a refresh endpoint nobody wrote tests for.
 
@@ -34,7 +34,7 @@ Every business app eventually needs the same five things: sign a user in, hand t
 ## Layers
 
 ```text
-@eristack/jwt-auth                      core — pure business logic
+@eristack/access/jwt-auth                      core — pure business logic
         │                               createJwtAuth: issue / verify / refresh
         │                               revoke / sessions / credentials
         │

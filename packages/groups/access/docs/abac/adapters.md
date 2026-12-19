@@ -9,7 +9,7 @@ sidebar_position: 7
 Headless shells: build an `AbacContext`, call `authorize` / `evaluate`, map deny to HTTP. No attribute database, no UI kit.
 
 ```text
-@eristack/abac                 core — createAbac / registerPolicy / evaluate
+@eristack/access/abac                 core — createAbac / registerPolicy / evaluate
         ├── /express           createRequirePolicy → 403 POLICY_DENIED
         ├── /nest              AbacModule + AbacGuard + @RequirePolicy
         └── /react             usePolicy → { allowed, loading, reason }

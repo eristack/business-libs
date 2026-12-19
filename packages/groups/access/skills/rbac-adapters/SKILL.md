@@ -1,7 +1,7 @@
 ---
 name: rbac-adapters
 description: >
-  @eristack/rbac adapters: drizzle createRbacTables + createDrizzleRbacStore
+  @eristack/access/rbac adapters: drizzle createRbacTables + createDrizzleRbacStore
   (pgsql/mysql/sqlite), express createRequirePermission, nest RbacModule +
   RbacGuard + RequirePermission, react useCan. Use when wiring RBAC persistence
   or HTTP/UI shells.

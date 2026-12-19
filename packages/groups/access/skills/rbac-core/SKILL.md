@@ -1,7 +1,7 @@
 ---
 name: rbac-core
 description: >
-  Pure @eristack/rbac: createRbac, definePermission, defineRole, assignRole,
+  Pure @eristack/access/rbac: createRbac, definePermission, defineRole, assignRole,
   grantPermission, can/canAny/canAll/authorize — boolean role-based permissions
   hanging off app subjects. Use for who-can-do-what without attributes or
   document policies.

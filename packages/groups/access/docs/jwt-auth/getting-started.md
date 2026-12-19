@@ -15,7 +15,7 @@ Swap in Drizzle and routes ([HTTP adapters](./http.md)) once the flow makes sens
 ## Installation
 
 ```bash
-pnpm add @eristack/jwt-auth
+pnpm add @eristack/access
 ```
 
 The core needs nothing else. Optional peers are pulled in only by the entry point you import:

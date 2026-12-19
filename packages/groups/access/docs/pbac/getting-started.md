@@ -9,7 +9,7 @@ sidebar_position: 2
 ## Installation
 
 ```bash
-pnpm add @eristack/pbac
+pnpm add @eristack/access
 ```
 
 | Entry | Peer |

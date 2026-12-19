@@ -11,13 +11,13 @@ Eristack splits access into three packages so each gate stays small and testable
 ```text
 May this subject attempt the action at all?
   │
-  ├─ yes/no by role / permission name ──────────────► @eristack/rbac  (403)
+  ├─ yes/no by role / permission name ──────────────► @eristack/access/rbac  (403)
   │
   └─ yes, but only under personal limits / scopes
         │
-        ├─ numbers, lists, departments on the actor ─► @eristack/abac  (403)
+        ├─ numbers, lists, departments on the actor ─► @eristack/access/abac  (403)
         │
-        └─ document state forbids the op for everyone ► @eristack/pbac  (409)
+        └─ document state forbids the op for everyone ► @eristack/access/pbac  (409)
 ```
 
 ## One-line tests
