@@ -69,7 +69,7 @@ For suggestions:
 ## `ticket:check` in CI
 
 ```bash
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 Fails the build when any publishable package is missing or has an invalid `ticket.yaml`. Run locally after adding a package:
@@ -77,7 +77,7 @@ Fails the build when any publishable package is missing or has an invalid `ticke
 ```bash
 pnpm eristack-ticket subscribe --package @eristack/new-pkg
 # edit scope / skills
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 ## Directory conventions

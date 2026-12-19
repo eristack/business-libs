@@ -12,7 +12,7 @@ Every publishable `@eristack` package must include a root `ticket.yaml`. CI
 enforces this via:
 
 ```bash
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 ## Quick start

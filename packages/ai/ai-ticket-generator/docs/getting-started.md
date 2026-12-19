@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Getting started
 
-`@eristack/ai-ticket-generator` produces **portable markdown tickets** (`.eristack/tickets/<id>.md`) for bugs and feature suggestions, with feasibility gates for suggestions. Every publishable `@eristack/*` package must ship **`ticket.yaml`** — CI enforces it via `pnpm ticket:check`.
+`@eristack/ai-ticket-generator` produces **portable markdown tickets** (`.eristack/tickets/<id>.md`) for bugs and feature suggestions, with feasibility gates for suggestions. Every publishable `@eristack/*` package must ship **`ticket.yaml`** — CI enforces it via `pnpm exec eristack-ticket check`.
 
 ---
 
@@ -23,7 +23,7 @@ Monorepo maintainers:
 
 ```bash
 pnpm add -D @eristack/ai-ticket-generator   # optional: library API
-pnpm ticket:check                            # root script
+pnpm exec eristack-ticket check                 # every publishable package has ticket.yaml
 pnpm eristack-ticket --help                  # CLI alias
 ```
 
@@ -60,7 +60,7 @@ Bootstrap a new package subscription:
 ```bash
 pnpm eristack-ticket subscribe --package @eristack/new-pkg
 # edit scope / skills / maintainers
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 See [Subscription](./subscription.md) for validation rules.

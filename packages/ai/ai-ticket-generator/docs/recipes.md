@@ -64,7 +64,7 @@ If feasibility is `unlikely`, stop — do not open a half-implemented PR.
 ```bash
 pnpm eristack-ticket subscribe --package @eristack/my-new-pkg
 # edit packages/.../my-new-pkg/ticket.yaml scope + skills
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 ## Recipe: library embed in a support bot

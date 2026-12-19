@@ -50,7 +50,7 @@ Agents must not auto-email maintainers unless the user asks.
 - `maintainers` show who receives files
 - `package` must match `package.json` `name`
 
-CI runs `pnpm ticket:check` so new packages cannot skip the loop. Details in [Subscription](./subscription.md).
+CI runs `pnpm exec eristack-ticket check` so new packages cannot skip the loop. Details in [Subscription](./subscription.md).
 
 ## Validation
 

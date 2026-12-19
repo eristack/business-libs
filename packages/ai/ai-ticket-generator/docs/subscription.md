@@ -12,7 +12,7 @@ Every publishable package under `packages/<category>/<name>/` **must** have:
 packages/<category>/<name>/ticket.yaml
 ```
 
-Without it, generators cannot know scope, skills, or owners — and suggestion feasibility becomes guesswork. CI enforces the contract with `pnpm ticket:check`.
+Without it, generators cannot know scope, skills, or owners — and suggestion feasibility becomes guesswork. CI enforces the contract with `pnpm exec eristack-ticket check`.
 
 ## Shape
 
@@ -49,7 +49,7 @@ pnpm eristack-ticket subscribe --all
 pnpm eristack-ticket subscribe --package @eristack/money
 
 # CI / local check
-pnpm ticket:check
+pnpm exec eristack-ticket check
 # same as: pnpm eristack-ticket check
 ```
 
