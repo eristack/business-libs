@@ -99,6 +99,35 @@ for (const pkg of packages) {
 
 const newSpecs = new Set(rows.filter((r) => r.new).map((r) => r.new));
 
+/** @param {string} old */
+function memberRootFromOld(old) {
+  const parts = old.split("/");
+  if (parts.length < 2) return null;
+  return `${parts[0]}/${parts[1]}`;
+}
+
+/** @param {string} memberRoot e.g. @eristack/file-manager */
+function groupPrefixForMemberRoot(memberRoot) {
+  const row = rows.find((r) => r.status === "port" && r.old === memberRoot);
+  if (!row?.new) return null;
+  const p = row.new.split("/");
+  return `${p[0]}/${p[1]}`;
+}
+
+/** Temporary group export while backseat modules stay on Pending 4b. */
+function temporaryBackseatExport(row) {
+  if (row.status !== "backseat-adapter") return null;
+  const memberRoot = memberRootFromOld(row.old);
+  if (!memberRoot) return null;
+  const groupPrefix = groupPrefixForMemberRoot(memberRoot);
+  if (!groupPrefix) return null;
+  return `${groupPrefix}/${row.old.slice("@eristack/".length)}`;
+}
+
+const temporaryBackseatExports = new Set(
+  rows.map((r) => temporaryBackseatExport(r)).filter(Boolean),
+);
+
 const seenOld = new Map();
 const seenNew = new Map();
 for (const r of rows) {
@@ -114,7 +143,13 @@ for (const r of rows) {
   if (!current.has(r.old)) {
     const migrated = r.status === "port" && r.new && current.has(r.new);
     const dropped = r.status === "dropped";
-    if (!migrated && !dropped) errors.push(`${where}: old ${r.old} is not a current export`);
+    const backseatTemp =
+      r.status === "backseat-adapter" &&
+      temporaryBackseatExport(r) &&
+      current.has(temporaryBackseatExport(r));
+    if (!migrated && !dropped && !backseatTemp) {
+      errors.push(`${where}: old ${r.old} is not a current export`);
+    }
   }
   // (4) status
   if (!STATUSES.has(r.status)) errors.push(`${where}: ${r.old} has invalid status ${JSON.stringify(r.status)}`);
@@ -128,6 +163,7 @@ for (const r of rows) {
 }
 // (2) every current export is mapped (as old or as a port target)
 for (const spec of [...current].sort()) {
+  if (temporaryBackseatExports.has(spec)) continue;
   if (!seenOld.has(spec) && !newSpecs.has(spec)) {
     errors.push(`current export ${spec} has no mapping row`);
   }

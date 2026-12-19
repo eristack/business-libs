@@ -13,7 +13,6 @@
   "b|@eristack/drizzle|@eristack/jwt-auth",
   "b|@eristack/drizzle|@eristack/rbac",
   "b|@eristack/feedback|react",
-  "b|@eristack/file-manager|@eristack/entity-id",
   "b|@eristack/financial-ledger|@eristack/money",
   "b|@eristack/fiscal-calendar|@eristack/timestamp",
   "b|@eristack/hash-chained-ledger|@eristack/entity-id",

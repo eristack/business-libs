@@ -86,7 +86,7 @@ const query = useDataGridList({ basePath: "/api/partners", columns });
 </ListPageLayout>
 ```
 
-Export CSV/XLSX at the **app** boundary via `@eristack/spreadsheet-render` — not inside list-shell.
+Export CSV/XLSX at the **app** boundary via `@eristack/files/spreadsheet-render` — not inside list-shell.
 
 ### 3. Document with QUPS lines
 
@@ -181,5 +181,6 @@ Each UI library has `packages/ui/<name>/docs/getting-started.md` — install lin
 - Cost-sheet dual grids, invoice pickers, and header strips need the same keymap without QUPS columns.
 - `@eristack/line-grid` composes the operator later; v0.1 documents the contract (`commit` → `patchLine`).
 - Stay table-agnostic (descriptor + `(row, col)`). Native text cells first; Select implements `SpreadsheetCellEditor`.
-- Name collision: `@eristack/spreadsheet-render` is **xlsx/csv export only**.
+- Name collision: `@eristack/files/spreadsheet-render` is **xlsx/csv export only**.
+
 

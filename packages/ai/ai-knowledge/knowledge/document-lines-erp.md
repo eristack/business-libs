@@ -265,7 +265,7 @@ Package-specific production guides:
 Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tables.
 
 - Add nullable `attachmentFileId` (uuid) or `attachmentFileRef` (jsonb `FileRef` v1) on your header table.
-- Upload via `@eristack/file-manager` presign flow; persist returned `FileRef` on save.
+- Upload via `@eristack/files/file-manager` presign flow; persist returned `FileRef` on save.
 - **Preview:** `resolveDownloadUrl(fileId)` (no options) — safe for `<img src>`. **Download:** `{ downloadFilename }` or `GET /files/:id/download-url?downloadFilename=` — do not default attachment on every URL.
 - Horizon A: `registerFileManagerBackseat` + same `dbName` as jwt-auth/doc-number IndexedDB factories.
 
@@ -277,3 +277,4 @@ Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tab
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` / 409
 - [http-errors](./http-errors.md) — unified error envelope
 - `@eristack/qups#qups-line`, `@eristack/pbac#pbac-core`
+

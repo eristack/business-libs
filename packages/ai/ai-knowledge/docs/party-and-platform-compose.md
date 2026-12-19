@@ -131,7 +131,7 @@ Shared header constants export from each package (`Idempotency-Key`, `Authorizat
 | --- | --- |
 | Email | person/address formatters → `email-template.render` → `@eristack/messaging/comms` |
 | PDF | HTML template → `email-template` → `pdf-render` driver (app or adapter) |
-| Spreadsheet export | App list → string row DTOs → `spreadsheet-render` → download or `@eristack/file-manager` |
+| Spreadsheet export | App list → string row DTOs → `spreadsheet-render` → download or `@eristack/files/file-manager` |
 | Import (inverse) | `@eristack/import-job` (horizon) — share column keys with export DTOs only |
 
 Template vars: `Record<string, string>` — format money/timestamp JSON **before** render.

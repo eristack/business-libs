@@ -9,7 +9,7 @@ Three small, dependency-free functions for the one job every ERP eventually need
 
 ## Use it when
 
-- Storing a digest next to an uploaded file (`@eristack/file-manager` `FileRef`) or a generated export (`@eristack/spreadsheet-render`, `@eristack/pdf-render`) so re-downloads can be verified.
+- Storing a digest next to an uploaded file (`@eristack/files/file-manager` `FileRef`) or a generated export (`@eristack/files/spreadsheet-render`, `@eristack/files/pdf-render`) so re-downloads can be verified.
 - Verifying a checksum a partner sent alongside a payload, where the hex may be upper-case or padded with whitespace.
 - Comparing secrets or signature digests where `===` would leak timing.
 
@@ -51,7 +51,7 @@ normalizeChecksumHex(claimed);   // "9f86d0…" for storage
 
 ## Works with
 
-- `@eristack/file-manager` — store `sha256Hex(bytes)` in the app's file table beside the `FileRef`.
+- `@eristack/files/file-manager` — store `sha256Hex(bytes)` in the app's file table beside the `FileRef`.
 - `@eristack/idempotency` — request-body hashing is built in there; do not duplicate.
 - `@eristack/messaging/comms` webhooks — vendor signature schemes are HMAC; use `node:crypto` HMAC, then `checksumEquals` for the compare.
 
@@ -63,4 +63,5 @@ normalizeChecksumHex(claimed);   // "9f86d0…" for storage
 ## Next
 
 - [Getting started](./getting-started.md) — persist digests in Drizzle and verify on download.
+
 

@@ -718,10 +718,10 @@ export const recipes = [
       "content disposition",
       "img src s3"
     ],
-    "rationale": "Use @eristack/file-manager for S3 presigned browser PUT, server uploads, FileRef JSON or fileId on Drizzle rows, and Express /files routes. resolveDownloadUrl(fileId) is inline by default (img/iframe/video); pass downloadFilename only for Save-as attachment. Load file-manager-core then file-manager-adapters — docs/getting-started.md only. Load @eristack/file-manager#file-manager-core.",
+    "rationale": "Use @eristack/files/file-manager for S3 presigned browser PUT, server uploads, FileRef JSON or fileId on Drizzle rows, and Express /files routes. resolveDownloadUrl(fileId) is inline by default (img/iframe/video); pass downloadFilename only for Save-as attachment. Load file-manager-core then file-manager-adapters — docs/getting-started.md only. Load @eristack/files#file-manager-core.",
     "packages": [
       {
-        "name": "@eristack/file-manager",
+        "name": "@eristack/files",
         "skills": [
           "file-manager-core",
           "file-manager-adapters"
@@ -1777,7 +1777,7 @@ export const recipes = [
       "file digest",
       "export integrity"
     ],
-    "rationale": "@eristack/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/file-manager metadata in the app. Load @eristack/checksum#checksum-core.",
+    "rationale": "@eristack/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/files/file-manager metadata in the app. Load @eristack/checksum#checksum-core.",
     "packages": [
       {
         "name": "@eristack/checksum",
@@ -2124,10 +2124,10 @@ export const recipes = [
       "invoice pdf",
       "pdf render driver"
     ],
-    "rationale": "@eristack/pdf-render createPdfRenderer(driver) — stub for tests; Puppeteer/Playwright in app. Load @eristack/pdf-render#pdf-render-core.",
+    "rationale": "@eristack/files/pdf-render createPdfRenderer(driver) — stub for tests; Puppeteer/Playwright in app. Load @eristack/files#pdf-render-core.",
     "packages": [
       {
-        "name": "@eristack/pdf-render",
+        "name": "@eristack/files",
         "skills": [
           "pdf-render-core"
         ],
@@ -2321,10 +2321,10 @@ export const recipes = [
       "excel export",
       "download list excel"
     ],
-    "rationale": "App maps data-grid list rows to string cells, then @eristack/spreadsheet-render driver. Optional @eristack/checksum for file-manager downloads. Load @eristack/spreadsheet-render#spreadsheet-render-core.",
+    "rationale": "App maps data-grid list rows to string cells, then @eristack/files/spreadsheet-render driver. Optional @eristack/checksum for file-manager downloads. Load @eristack/files#spreadsheet-render-core.",
     "packages": [
       {
-        "name": "@eristack/spreadsheet-render",
+        "name": "@eristack/files",
         "skills": [
           "spreadsheet-render-core"
         ],

@@ -14,7 +14,7 @@ One guide for duplicate POSTs, serverless races, ledger retries, and async side 
 3. **Domain** — app `UNIQUE (tenant_id, idempotency_key)` on create (PO, …).
 4. **Async** — `@eristack/outbox` in the same TX; workers call comms/payment with derived keys.
 
-**Uploads:** `@eristack/file-manager` optional `clientUploadId` per namespace — `UNIQUE(namespace, client_upload_id)` so presign/complete retries return the same `fileId`.
+**Uploads:** `@eristack/files/file-manager` optional `clientUploadId` per namespace — `UNIQUE(namespace, client_upload_id)` so presign/complete retries return the same `fileId`.
 
 **Horizon A:** ERP demo Backseat seed exposes `POST /purchase-orders` with body `idempotencyKey` (collection scan dedup). Drizzle guard + domain UNIQUE + client fetch end to end: `#app-wiring`.
 

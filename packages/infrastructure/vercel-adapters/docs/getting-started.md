@@ -81,7 +81,7 @@ export default createVercelExpressHandler(app);
 ```
 
 - `maxDuration` 60 s matches `defaultVercelDeployNotes.maxDurationSeconds`; Hobby caps lower, Pro allows more. Anything that might run longer (PDF batch, large export) goes through the outbox and a cron, not a request.
-- Request body limit is ~4.5 MB on Hobby (`defaultVercelDeployNotes.bodySizeLimit`). File uploads must use `@eristack/file-manager` presigned PUT straight to S3 — never through the function.
+- Request body limit is ~4.5 MB on Hobby (`defaultVercelDeployNotes.bodySizeLimit`). File uploads must use `@eristack/files/file-manager` presigned PUT straight to S3 — never through the function.
 
 ## Outbox worker as a cron route
 
@@ -143,3 +143,4 @@ it("handler is the app", async () => {
   await request(app).get("/health").expect(200);
 });
 ```
+

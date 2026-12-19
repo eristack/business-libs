@@ -58,7 +58,8 @@ op.subscribe((state, effects) => { /* commit → read editor value → patchLine
 ## Do not
 
 - Re-implement arrow/Tab/Enter logic in the app or inside `@eristack/line-grid`.
-- Use this for xlsx/csv (`@eristack/spreadsheet-render`) or server list queries (`@eristack/data-grid`).
+- Use this for xlsx/csv (`@eristack/files/spreadsheet-render`) or server list queries (`@eristack/data-grid`).
 - Expect values, undo/redo, drag selection, clipboard ranges, or virtualization here.
 
 React: load `#spreadsheet-operator-adapters`.
+

@@ -95,7 +95,7 @@ Readiness body:
 ## Works with
 
 - `@eristack/outbox` — a lag check (`pending` count, oldest `createdAt`) is the most useful readiness signal in an ERP.
-- `@eristack/file-manager` — `HEAD` the bucket in a check.
+- `@eristack/files/file-manager` — `HEAD` the bucket in a check.
 - `@eristack/vercel-adapters` — mount `/health` on the wrapped Express app; Vercel has no probe, but uptime monitors do.
 - `@eristack/logger` — log a warn with the failing check names when readiness flips to degraded.
 
@@ -107,3 +107,4 @@ Readiness body:
 ## Next
 
 - [Getting started](./getting-started.md) — production check set, timeouts, Nest 503 mapping, and probe configuration.
+

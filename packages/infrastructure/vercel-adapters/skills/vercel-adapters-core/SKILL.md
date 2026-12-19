@@ -37,7 +37,7 @@ export default createVercelExpressHandler(app);
 2. `app.set("trust proxy", 1)`; `express.json({ limit: "4mb" })` under the platform cap.
 3. `@eristack/health` `/health` + `/ready` mounted before auth; external uptime monitor (no Vercel probes).
 4. `@eristack/outbox` worker = `POST /api/internal/outbox/run` guarded by `CRON_SECRET`, scheduled in `vercel.json` crons.
-5. Uploads → `@eristack/file-manager` presigned PUT, never through the function.
+5. Uploads → `@eristack/files/file-manager` presigned PUT, never through the function.
 6. Lazy-import heavy libs (Puppeteer, ExcelJS) or move to a worker; keep cold start lean.
 
 ## Do not
@@ -46,3 +46,4 @@ export default createVercelExpressHandler(app);
 - Rely on in-memory state across instances (`@eristack/rate-limit` counters are per instance).
 - Do work after `res.end()` — enqueue instead.
 - Use Edge runtime or expect WebSockets/SSE.
+

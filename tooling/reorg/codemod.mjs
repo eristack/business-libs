@@ -50,10 +50,27 @@ function parseMapping(file) {
 function replacementsForGroup(rows, group) {
   const prefix = `@eristack/${group}`;
   const pairs = [];
+  const groupMembers = new Set();
+  for (const r of rows) {
+    if (r.status === "port" && r.new?.startsWith(`${prefix}/`)) {
+      groupMembers.add(r.new.slice(prefix.length + 1).split("/")[0]);
+    }
+  }
   for (const r of rows) {
     if (r.status === "dropped" || !r.old || !r.new) continue;
-    if (!r.new.startsWith(`${prefix}/`) && r.new !== prefix) continue;
-    pairs.push({ old: r.old, neu: r.new });
+    if (r.new.startsWith(`${prefix}/`) || r.new === prefix) {
+      pairs.push({ old: r.old, neu: r.new });
+      continue;
+    }
+    if (r.status === "backseat-adapter" && r.old.startsWith("@eristack/")) {
+      const member = r.old.split("/")[1];
+      if (groupMembers.has(member)) {
+        pairs.push({
+          old: r.old,
+          neu: `${prefix}/${r.old.slice("@eristack/".length)}`,
+        });
+      }
+    }
   }
   pairs.sort((a, b) => b.old.length - a.old.length);
   return pairs;

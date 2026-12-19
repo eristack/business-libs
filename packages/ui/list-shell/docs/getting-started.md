@@ -120,7 +120,7 @@ Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/data-
 1. Express/Nest list route with `createDataGridListAction` or Drizzle `executeDrizzleList` — same schema object as the client.
 2. Router search params ↔ `fromSearch` / `toSearch` (committed query only).
 3. Optional `@eristack/filter-builder` above the table.
-4. Export via `@eristack/spreadsheet-render` in the app — not in list-shell.
+4. Export via `@eristack/files/spreadsheet-render` in the app — not in list-shell.
 5. Gate "New" and row actions with `@eristack/policy-ui`.
 
 ## Gotchas
@@ -134,3 +134,4 @@ Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/data-
 ## Exports
 
 `ListPageLayout`, `ListToolbar`, `QueryStateBanner` + their `*Props` types.
+

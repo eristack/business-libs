@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "527e67c7505985bf",
+  "generatedAt": "6c7c029a0fd1bc95",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -494,39 +494,58 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/file-manager",
-      "version": "0.1.4",
-      "description": "Headless file uploads: S3 presigned PUT/GET (inline view by default; optional attachment filename), server uploads, FileRef for Drizzle columns, REST/Express/React dev tools",
-      "slug": "file-manager",
+      "name": "@eristack/files",
+      "version": "0.1.0",
+      "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
+      "slug": "files",
       "adapters": [
-        "backseat",
-        "backseat/store",
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "rest",
-        "s3",
-        "testing",
-        "zod"
+        "file-manager",
+        "file-manager/backseat",
+        "file-manager/backseat/store",
+        "file-manager/client",
+        "file-manager/drizzle",
+        "file-manager/express",
+        "file-manager/nest",
+        "file-manager/react",
+        "file-manager/rest",
+        "file-manager/s3",
+        "file-manager/testing",
+        "file-manager/zod",
+        "pdf-render",
+        "spreadsheet-render"
       ],
       "skills": [
         {
           "id": "file-manager-adapters",
           "name": "file-manager-adapters",
-          "packageName": "@eristack/file-manager",
-          "description": "@eristack/file-manager adapters: drizzle tables/store, REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
+          "packageName": "@eristack/files",
+          "description": "@eristack/files/file-manager adapters: drizzle tables/store, REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
           "type": "adapters",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/file-manager#file-manager-adapters"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#file-manager-adapters"
         },
         {
           "id": "file-manager-core",
           "name": "file-manager-core",
-          "packageName": "@eristack/file-manager",
-          "description": "Pure @eristack/file-manager: createFileManager, FileRef JSON for DB columns, presigned upload sessions, server uploadFromServer, resolveDownloadUrl (inline GET by default; pass downloadFilename for S3 attachment disposition), buildObjectKey. S3 via @eristack/file-manager/s3. Memory driver tests only.",
+          "packageName": "@eristack/files",
+          "description": "Pure @eristack/files/file-manager: createFileManager, FileRef JSON for DB columns, presigned upload sessions, server uploadFromServer, resolveDownloadUrl (inline GET by default; pass downloadFilename for S3 attachment disposition), buildObjectKey. S3 via @eristack/files/file-manager/s3. Memory driver tests only.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/file-manager#file-manager-core"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#file-manager-core"
+        },
+        {
+          "id": "pdf-render-core",
+          "name": "pdf-render-core",
+          "packageName": "@eristack/files",
+          "description": "@eristack/files/pdf-render createPdfRenderer(driver).render({ html, title? }) → { bytes, contentType } behind a PdfRenderDriver seam; createStubPdfDriver for tests/Backseat (not a valid PDF). App owns the engine (Puppeteer singleton or Gotenberg HTTP). Use for invoice/delivery-note PDFs rendered in an @eristack/outbox worker and stored via @eristack/files/file-manager.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#pdf-render-core"
+        },
+        {
+          "id": "spreadsheet-render-core",
+          "name": "spreadsheet-render-core",
+          "packageName": "@eristack/files",
+          "description": "@eristack/files/spreadsheet-render workbookFromRows(sheet, columns, string[][]) → SpreadsheetWorkbook; createSpreadsheetRenderer(driver).renderWorkbook(wb, \"csv\" | \"xlsx\") → { bytes, contentType }. Stub driver emits real RFC 4180 CSV (xlsx is a marker); wrap ExcelJS/SheetJS behind the same SpreadsheetRenderDriver for .xlsx. Use for data-grid \"Export\" and report downloads; cells stay strings (money amounts, IDs). Output only — not import, not PDF.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#spreadsheet-render-core"
         }
       ]
     },
@@ -1174,23 +1193,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/pdf-render",
-      "version": "0.1.0",
-      "description": "HTML to PDF driver interface — Puppeteer/Playwright stays in the app or optional adapter",
-      "slug": "pdf-render",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "pdf-render-core",
-          "name": "pdf-render-core",
-          "packageName": "@eristack/pdf-render",
-          "description": "@eristack/pdf-render createPdfRenderer(driver).render({ html, title? }) → { bytes, contentType } behind a PdfRenderDriver seam; createStubPdfDriver for tests/Backseat (not a valid PDF). App owns the engine (Puppeteer singleton or Gotenberg HTTP). Use for invoice/delivery-note PDFs rendered in an @eristack/outbox worker and stored via @eristack/file-manager.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/pdf-render#pdf-render-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/percent",
       "version": "0.1.3",
       "description": "Percent and basis-point ratios as strings — tax, discount, markup without float literals",
@@ -1414,23 +1416,6 @@ export const catalog = {
           "description": "@eristack/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config) with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }), dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel, getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down, type-to-edit, arrows in edit move the caret. Use for in-browser grids with one active grid per scope; commit → qups patchLine in the app. Not xlsx export (spreadsheet-render) and not HTTP lists (data-grid).",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/spreadsheet-operator#spreadsheet-operator-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/spreadsheet-render",
-      "version": "0.1.0",
-      "description": "Declarative workbook model and xlsx/csv render drivers — ExcelJS/SheetJS in app or adapter",
-      "slug": "spreadsheet-render",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "spreadsheet-render-core",
-          "name": "spreadsheet-render-core",
-          "packageName": "@eristack/spreadsheet-render",
-          "description": "@eristack/spreadsheet-render workbookFromRows(sheet, columns, string[][]) → SpreadsheetWorkbook; createSpreadsheetRenderer(driver).renderWorkbook(wb, \"csv\" | \"xlsx\") → { bytes, contentType }. Stub driver emits real RFC 4180 CSV (xlsx is a marker); wrap ExcelJS/SheetJS behind the same SpreadsheetRenderDriver for .xlsx. Use for data-grid \"Export\" and report downloads; cells stay strings (money amounts, IDs). Output only — not import, not PDF.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/spreadsheet-render#spreadsheet-render-core"
         }
       ]
     },

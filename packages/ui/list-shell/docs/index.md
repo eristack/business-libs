@@ -20,7 +20,7 @@ Pair it with `@eristack/data-grid/react` `useDataGridList` for data and `@erista
 - Document pages — `@eristack/doc-shell`.
 - The table itself — bring shadcn `DataTable`, TanStack Table, or plain `<table>`.
 - Data fetching, filters, sorting, pagination — `@eristack/data-grid`.
-- Export buttons' implementation — `@eristack/spreadsheet-render` in the app.
+- Export buttons' implementation — `@eristack/files/spreadsheet-render` in the app.
 
 ## Install
 
@@ -72,3 +72,4 @@ All roots carry `data-component` for tests.
 ## Next
 
 - [Getting started](./getting-started.md) — list route with data-grid client, Router search sync, pagination and sort controls in the toolbar, empty-state CTA, and the CSS you own.
+

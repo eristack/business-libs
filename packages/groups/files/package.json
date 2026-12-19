@@ -1,0 +1,254 @@
+{
+  "name": "@eristack/files",
+  "version": "0.1.0",
+  "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/files"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/files",
+  "type": "module",
+  "exports": {
+    "./file-manager": {
+      "import": {
+        "types": "./dist/file-manager/index.d.ts",
+        "default": "./dist/file-manager/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/index.d.ts",
+        "default": "./dist/file-manager/index.cjs"
+      }
+    },
+    "./file-manager/s3": {
+      "import": {
+        "types": "./dist/file-manager/s3/index.d.ts",
+        "default": "./dist/file-manager/s3/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/s3/index.d.ts",
+        "default": "./dist/file-manager/s3/index.cjs"
+      }
+    },
+    "./file-manager/drizzle": {
+      "import": {
+        "types": "./dist/file-manager/drizzle/index.d.ts",
+        "default": "./dist/file-manager/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/drizzle/index.d.ts",
+        "default": "./dist/file-manager/drizzle/index.cjs"
+      }
+    },
+    "./file-manager/rest": {
+      "import": {
+        "types": "./dist/file-manager/rest/index.d.ts",
+        "default": "./dist/file-manager/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/rest/index.d.ts",
+        "default": "./dist/file-manager/rest/index.cjs"
+      }
+    },
+    "./file-manager/express": {
+      "import": {
+        "types": "./dist/file-manager/express/index.d.ts",
+        "default": "./dist/file-manager/express/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/express/index.d.ts",
+        "default": "./dist/file-manager/express/index.cjs"
+      }
+    },
+    "./file-manager/nest": {
+      "import": {
+        "types": "./dist/file-manager/nest/index.d.ts",
+        "default": "./dist/file-manager/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/nest/index.d.ts",
+        "default": "./dist/file-manager/nest/index.cjs"
+      }
+    },
+    "./file-manager/client": {
+      "import": {
+        "types": "./dist/file-manager/client/index.d.ts",
+        "default": "./dist/file-manager/client/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/client/index.d.ts",
+        "default": "./dist/file-manager/client/index.cjs"
+      }
+    },
+    "./file-manager/react": {
+      "import": {
+        "types": "./dist/file-manager/react/index.d.ts",
+        "default": "./dist/file-manager/react/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/react/index.d.ts",
+        "default": "./dist/file-manager/react/index.cjs"
+      }
+    },
+    "./file-manager/zod": {
+      "import": {
+        "types": "./dist/file-manager/zod/index.d.ts",
+        "default": "./dist/file-manager/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/zod/index.d.ts",
+        "default": "./dist/file-manager/zod/index.cjs"
+      }
+    },
+    "./file-manager/testing": {
+      "import": {
+        "types": "./dist/file-manager/testing/index.d.ts",
+        "default": "./dist/file-manager/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/testing/index.d.ts",
+        "default": "./dist/file-manager/testing/index.cjs"
+      }
+    },
+    "./file-manager/backseat": {
+      "import": {
+        "types": "./dist/file-manager/backseat/index.d.ts",
+        "default": "./dist/file-manager/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/backseat/index.d.ts",
+        "default": "./dist/file-manager/backseat/index.cjs"
+      }
+    },
+    "./file-manager/backseat/store": {
+      "import": {
+        "types": "./dist/file-manager/backseat/store/index.d.ts",
+        "default": "./dist/file-manager/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/backseat/store/index.d.ts",
+        "default": "./dist/file-manager/backseat/store/index.cjs"
+      }
+    },
+    "./pdf-render": {
+      "import": {
+        "types": "./dist/pdf-render/index.d.ts",
+        "default": "./dist/pdf-render/index.js"
+      },
+      "require": {
+        "types": "./dist/pdf-render/index.d.ts",
+        "default": "./dist/pdf-render/index.cjs"
+      }
+    },
+    "./spreadsheet-render": {
+      "import": {
+        "types": "./dist/spreadsheet-render/index.d.ts",
+        "default": "./dist/spreadsheet-render/index.js"
+      },
+      "require": {
+        "types": "./dist/spreadsheet-render/index.d.ts",
+        "default": "./dist/spreadsheet-render/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "file",
+    "s3",
+    "pdf",
+    "spreadsheet",
+    "xlsx",
+    "eristack"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@eristack/backseat": "^0.1.0",
+    "@eristack/entity-id": "^0.1.0",
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@eristack/backseat": {
+      "optional": true
+    },
+    "@eristack/entity-id": {
+      "optional": true
+    },
+    "@aws-sdk/client-s3": {
+      "optional": true
+    },
+    "@aws-sdk/s3-request-presigner": {
+      "optional": true
+    },
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eristack/backseat": "workspace:*",
+    "@eristack/entity-id": "workspace:*",
+    "@internal/test-harness": "workspace:*",
+    "@aws-sdk/client-s3": "^3.893.0",
+    "@aws-sdk/s3-request-presigner": "^3.893.0",
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@tanstack/react-query": "^5.90.2",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.0.12",
+    "@types/supertest": "^6.0.3",
+    "drizzle-orm": "^0.44.0",
+    "express": "^5.1.0",
+    "react": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.1.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "zod": "^4.4.3"
+  },
+  "license": "MIT"
+}

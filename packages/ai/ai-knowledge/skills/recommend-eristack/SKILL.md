@@ -51,14 +51,14 @@ const docPlan = loadPlan(docLines); // plan.suppressedPackages when filtered
 - Money amounts → `@eristack/money` (never JS number money).
 - Login / JWT / refresh → `@eristack/jwt-auth` (credentials child of app users).
 - Invoice/document sequences → `@eristack/doc-number`.
-- Private file preview / `<img src>` → `@eristack/file-manager` `resolveDownloadUrl(fileId)` **without** `downloadFilename` (inline GET). Save-as → pass `{ downloadFilename }` — never default attachment on every presigned URL.
+- Private file preview / `<img src>` → `@eristack/files/file-manager` `resolveDownloadUrl(fileId)` **without** `downloadFilename` (inline GET). Save-as → pass `{ downloadFilename }` — never default attachment on every presigned URL.
 - Deep API how-to lives in **package** skills — this skill only routes.
 
 ## Live package catalog
 
 <!-- catalog:start -->
 
-**68 sibling packages**, **92 Intent skills** — machine-readable catalog: `getCatalog()` / `listPackages()` from `@eristack/ai-knowledge` (run `pnpm sync` after package skill changes). Do not paste the full table here — use `recommend()` / `loadPlan()`.
+**66 sibling packages**, **92 Intent skills** — machine-readable catalog: `getCatalog()` / `listPackages()` from `@eristack/ai-knowledge` (run `pnpm sync` after package skill changes). Do not paste the full table here — use `recommend()` / `loadPlan()`.
 
 Load `@eristack/ai-knowledge#recommend-eristack` then `loadPlan(goals)` — canonical ERP guides merge via `canonicalSkills` on recipes.
 
@@ -80,3 +80,4 @@ When scaffolding a new app or choosing structure, load architecture first:
 pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#architecture-recommend
 pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#stack-defaults
 ```
+

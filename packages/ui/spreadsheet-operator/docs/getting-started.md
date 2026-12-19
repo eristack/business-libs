@@ -268,7 +268,7 @@ No CSS ships. Hook on data attributes:
 2. Memoize `GridDescriptor`; return `kind: "display"` for derived QUPS columns and `kind: "readonly"` when the document is locked.
 3. `onCommit` → `applyPatch` / `patchLine` → save strings with `expectedVersion`; the server recomputes with the same `calculateLine`.
 4. Cell editors from `@eristack/form-ui`; table chrome and columns from `@eristack/line-grid` or your own table.
-5. Export with `@eristack/spreadsheet-render` — a different package.
+5. Export with `@eristack/files/spreadsheet-render` — a different package.
 
 
 ## Gotchas
@@ -307,3 +307,4 @@ expect(getNextEditableAddress(op.getGrid("g")!, { row: 1, col: 1 }, "next")).toE
 **Core (`@eristack/spreadsheet-operator`):** `createSpreadsheetOperator`, `reduceOperator`, `keyEventToAction`, `resolveConfig`, `getNextEditableAddress`, `moveActiveAddress`, `tabActiveAddress`, `listNavigableAddresses`, `isNavigable`, `isEditable`, `isKind`, `kindAt`, `sameAddress`, `addressKey`, `cellKey`, `inBounds`, `clampAddress`, `compareRaster`, `DEFAULT_NAVIGABLE_KINDS`, `DEFAULT_EDITABLE_KINDS`; types `GridDescriptor`, `CellDescriptor`, `CellAddress`, `CellNavKind`, `SpreadsheetOperator`, `SpreadsheetOperatorConfig`, `SpreadsheetOperatorState`, `OperatorAction`, `OperatorEffect`, `OperatorKeyEvent`, `SpreadsheetCommitEvent`, `WrapPolicy`, `EnterMove`, `ArrowInEdit`, `MoveDirection`, `TabDirection`, `NavDirection`.
 
 **React (`@eristack/spreadsheet-operator/react`):** `SpreadsheetScopeProvider`, `SpreadsheetTable`, `SpreadsheetNavCell`, `SpreadsheetTextCell`, `SpreadsheetGridIdProvider`, `useSpreadsheetGrid`, `useSpreadsheetCellEditor`, `useSpreadsheetScope`, `useSpreadsheetGridId`, `isKeyTargetOutsideActiveGrid`, `isPointerTargetOutsideGrids`; types `SpreadsheetCellEditor`, `SpreadsheetScopeApi`, `SpreadsheetScopeProviderProps`, `SpreadsheetTableProps`, `SpreadsheetNavCellProps`, `SpreadsheetTextCellProps`, `SpreadsheetGridIdProviderProps`, `UseSpreadsheetGridResult`, `UseSpreadsheetCellEditorOptions`, `KeyTargetLike`.
+

@@ -17,7 +17,7 @@ It is a small router: `:param` segments, first-match ordering, trailing-slash no
 
 ## Not for
 
-- Streaming, file uploads, WebSockets — use the framework directly; presigned uploads via `@eristack/file-manager`.
+- Streaming, file uploads, WebSockets — use the framework directly; presigned uploads via `@eristack/files/file-manager`.
 - Middleware ordering (auth, rate limit) — mount those with the framework **before** the REST mount.
 - Full OpenAPI schemas — `toOpenApiDocument` emits paths/operations only; add components in the app or a future `/zod` adapter.
 
@@ -82,3 +82,4 @@ export const openapi = toOpenApiDocument(api.routes, { title: "Orders API", vers
 ## Next
 
 - [Getting started](./getting-started.md) — route table with Zod, Express 5 vs 4 mounts, Nest module, auth ordering, testing via `dispatch`, OpenAPI merge with package docs, and matching rules.
+

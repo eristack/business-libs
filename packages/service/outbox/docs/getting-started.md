@@ -94,7 +94,7 @@ const handlers = {
       idempotencyKey: `outbox:${msg.id}`,           // vendor-level dedup on redelivery
     });
   },
-  "pdf.invoice": async (msg) => { /* @eristack/pdf-render → @eristack/file-manager */ },
+  "pdf.invoice": async (msg) => { /* @eristack/files/pdf-render → @eristack/files/file-manager */ },
 };
 
 export async function runOutboxOnce(limit = 50) {

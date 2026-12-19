@@ -109,9 +109,9 @@ importers:
       '@eristack/feedback':
         specifier: workspace:*
         version: link:packages/ui/feedback
-      '@eristack/file-manager':
+      '@eristack/files':
         specifier: workspace:*
-        version: link:packages/service/file-manager
+        version: link:packages/groups/files
       '@eristack/filter-builder':
         specifier: workspace:*
         version: link:packages/ui/filter-builder
@@ -190,9 +190,6 @@ importers:
       '@eristack/pbac':
         specifier: workspace:*
         version: link:packages/service/pbac
-      '@eristack/pdf-render':
-        specifier: workspace:*
-        version: link:packages/service/pdf-render
       '@eristack/percent':
         specifier: workspace:*
         version: link:packages/primitive/percent
@@ -223,9 +220,6 @@ importers:
       '@eristack/spreadsheet-operator':
         specifier: workspace:*
         version: link:packages/ui/spreadsheet-operator
-      '@eristack/spreadsheet-render':
-        specifier: workspace:*
-        version: link:packages/service/spreadsheet-render
       '@eristack/stock-movement':
         specifier: workspace:*
         version: link:packages/capability/stock-movement
@@ -355,7 +349,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
       yaml:
         specifier: ^2.8.0
         version: 2.9.0
@@ -675,6 +669,75 @@ importers:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
+  packages/groups/files:
+    devDependencies:
+      '@aws-sdk/client-s3':
+        specifier: ^3.893.0
+        version: 3.1141.0
+      '@aws-sdk/s3-request-presigner':
+        specifier: ^3.893.0
+        version: 3.1141.0
+      '@eristack/backseat':
+        specifier: workspace:*
+        version: link:../../infrastructure/backseat
+      '@eristack/entity-id':
+        specifier: workspace:*
+        version: link:../../primitive/entity-id
+      '@internal/test-harness':
+        specifier: workspace:*
+        version: link:../../../tooling/test-harness
+      '@nestjs/common':
+        specifier: ^11.0.12
+        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: ^11.0.12
+        version: 11.1.29(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.29)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@tanstack/react-query':
+        specifier: ^5.90.2
+        version: 5.101.4(react@19.2.8)
+      '@types/express':
+        specifier: ^5.0.1
+        version: 5.0.6
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      '@types/react':
+        specifier: ^19.0.12
+        version: 19.2.18
+      '@types/supertest':
+        specifier: ^6.0.3
+        version: 6.0.3
+      drizzle-orm:
+        specifier: ^0.44.0
+        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
+      express:
+        specifier: ^5.1.0
+        version: 5.2.1
+      react:
+        specifier: ^19.0.0
+        version: 19.2.8
+      reflect-metadata:
+        specifier: ^0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: ^7.8.2
+        version: 7.8.2
+      supertest:
+        specifier: ^7.1.0
+        version: 7.2.2
+      tsup:
+        specifier: 'catalog:'
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+
   packages/groups/messaging:
     devDependencies:
       '@eristack/entity-id':
@@ -781,7 +844,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -1724,78 +1787,6 @@ importers:
         specifier: ^4.0.0
         version: 4.4.3
 
-  packages/service/file-manager:
-    devDependencies:
-      '@aws-sdk/client-s3':
-        specifier: ^3.893.0
-        version: 3.1141.0
-      '@aws-sdk/s3-request-presigner':
-        specifier: ^3.893.0
-        version: 3.1141.0
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@nestjs/common':
-        specifier: ^11.0.12
-        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/core':
-        specifier: ^11.0.12
-        version: 11.1.29(@nestjs/common@11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.29)(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@tanstack/react-query':
-        specifier: ^5.90.2
-        version: 5.101.4(react@19.2.8)
-      '@types/express':
-        specifier: ^5.0.1
-        version: 5.0.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      '@types/react':
-        specifier: ^19.0.12
-        version: 19.2.18
-      '@types/supertest':
-        specifier: ^6.0.3
-        version: 6.0.3
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express:
-        specifier: ^5.1.0
-        version: 5.2.1
-      react:
-        specifier: ^19.0.0
-        version: 19.2.8
-      reflect-metadata:
-        specifier: ^0.2.2
-        version: 0.2.2
-      rxjs:
-        specifier: ^7.8.2
-        version: 7.8.2
-      supertest:
-        specifier: ^7.1.0
-        version: 7.2.2
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.4.3
-        version: 4.4.3
-
   packages/service/hash-chained-ledger:
     dependencies:
       decimal.js:
@@ -2140,24 +2131,6 @@ importers:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
-  packages/service/pdf-render:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
   packages/service/rate-limit:
     devDependencies:
       '@tanstack/intent':
@@ -2223,24 +2196,6 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/service/spreadsheet-render:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
       tsup:
         specifier: 'catalog:'
         version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
@@ -3838,7 +3793,9 @@ packages:
   '@smithy/core@3.35.0':
     resolution: {integrity: sha512-zRMhfkByhT2snNdr1si24vJitU6Cr9ix2MikUfWmkAgp4jrNP0GcKSP5YvwQ+TlI8AZXER5QOGJn3JsVtSD9/A==}
     engines: {node: '>=18.0.0'}
-    deprecated: Deprecated due to a bug in custom logger data redaction. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}

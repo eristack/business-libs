@@ -27,7 +27,7 @@ normalizeChecksumHex(clientHex);                 // throws ChecksumParseError (c
 
 ## Checklist
 
-1. Compute `sha256Hex` at upload/export time; persist beside the `@eristack/file-manager` `FileRef` in the app's table.
+1. Compute `sha256Hex` at upload/export time; persist beside the `@eristack/files/file-manager` `FileRef` in the app's table.
 2. Normalize client-supplied hex with `normalizeChecksumHex` **before** insert so later equality is a plain SQL compare.
 3. Compare with `checksumEquals`, never `===`.
 4. Map `ChecksumParseError` to HTTP 400 by `code`.
@@ -37,3 +37,4 @@ normalizeChecksumHex(clientHex);                 // throws ChecksumParseError (c
 - Use for passwords (`@eristack/jwt-auth` credentials) or API keys (`@eristack/api-key` peppers already).
 - Hand-roll chain hashing — `@eristack/hash-chained-ledger` owns that.
 - Import in browser bundles (`node:crypto`).
+

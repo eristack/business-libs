@@ -126,7 +126,7 @@ Shared header constants export from each package (`Idempotency-Key`, `Authorizat
 | --- | --- |
 | Email | person/address formatters → `email-template.render` → `@eristack/messaging/comms` |
 | PDF | HTML template → `email-template` → `pdf-render` driver (app or adapter) |
-| Spreadsheet export | App list → string row DTOs → `spreadsheet-render` → download or `@eristack/file-manager` |
+| Spreadsheet export | App list → string row DTOs → `spreadsheet-render` → download or `@eristack/files/file-manager` |
 | Import (inverse) | `@eristack/import-job` (horizon) — share column keys with export DTOs only |
 
 Template vars: `Record<string, string>` — format money/timestamp JSON **before** render.
@@ -186,4 +186,5 @@ Until each package ships, recipes route to **`@eristack/ai-knowledge#party-and-p
 | pdf-render imports email-template | App passes rendered HTML |
 | spreadsheet-render imports data-grid | App builds `SpreadsheetWorkbook` |
 | Required peer web across Wave 13 | Optional peers for adapters only |
+
 
