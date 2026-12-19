@@ -1,5 +1,7 @@
 # @eristack/data-grid
 
+> **Deprecated.** This package has moved to `@eristack/runtime/data-grid`. This is the last release of `@eristack/data-grid`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Schema-aware list queries for Eristack services and capabilities: multi-field filters, separate search mode, multi-sort, offset/cursor pagination.
 
 ## Install

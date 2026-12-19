@@ -1,5 +1,7 @@
 # @eristack/qups
 
+> **Deprecated.** This package has moved to `@eristack/business/qups`. This is the last release of `@eristack/qups`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Business-layer line pricing: **quantity · unit price · subtotal** (2-of-3 SoT),
 modifiers, and tax — same calculator in TanStack Form and on the BE.
 

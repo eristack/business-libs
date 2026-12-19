@@ -1,5 +1,7 @@
 # @eristack/rest
 
+> **Deprecated.** This package has moved to `@eristack/runtime/rest`. This is the last release of `@eristack/rest`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 **Declarative REST routes as data** — dispatch core, Express router, Nest module, OpenAPI 3.1 emit.
 
 ```ts

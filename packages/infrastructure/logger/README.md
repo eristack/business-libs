@@ -1,5 +1,7 @@
 # @eristack/logger
 
+> **Deprecated.** This package has moved to `@eristack/runtime/logger`. This is the last release of `@eristack/logger`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 **JSON-lines structured logging** for Node services — request context, levels, Express middleware, Nest interceptor.
 
 ## Install

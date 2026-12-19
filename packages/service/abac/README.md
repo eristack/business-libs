@@ -1,5 +1,7 @@
 # @eristack/abac
 
+> **Deprecated.** This package has moved to `@eristack/access/abac`. This is the last release of `@eristack/abac`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Attribute-based access control: **policies are algorithms** over subject /
 resource / environment attributes that return **true or false**.
 

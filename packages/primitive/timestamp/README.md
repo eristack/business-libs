@@ -1,5 +1,7 @@
 # @eristack/timestamp
 
+> **Deprecated.** This package has moved to `@eristack/primitives/timestamp`. This is the last release of `@eristack/timestamp`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Business time primitives: **instant** mode (UTC facts) and **wall** mode (local intent, DST-safe).
 
 - `@js-temporal/polyfill` in core — not raw `Date` math for zones

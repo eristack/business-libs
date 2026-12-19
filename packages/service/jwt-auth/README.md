@@ -1,5 +1,7 @@
 # @eristack/jwt-auth
 
+> **Deprecated.** This package has moved to `@eristack/access/jwt-auth`. This is the last release of `@eristack/jwt-auth`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Canonical JWT access-token + opaque refresh-token primitives for ERP and business apps.
 
 - Pure core (no HTTP, no DB, no framework)

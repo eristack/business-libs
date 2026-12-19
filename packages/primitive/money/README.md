@@ -1,5 +1,7 @@
 # @eristack/money
 
+> **Deprecated.** This package has moved to `@eristack/primitives/money`. This is the last release of `@eristack/money`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 JSR 354–inspired money primitives for ERP and business software.
 
 - Immutable `Money` amounts with strict currency checks
