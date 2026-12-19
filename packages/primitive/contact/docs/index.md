@@ -62,7 +62,7 @@ CONTACT_ROLES;        // ["general","billing","shipping","technical","sales","ot
 ## Works with
 
 - `@eristack/phone` → `channel.phone`, `@eristack/email-address` → `channel.email`, `@eristack/person` → `channel.personId`.
-- `@eristack/comms` — `primaryContact(list).email` / `.phone` is the `to`.
+- `@eristack/messaging/comms` — `primaryContact(list).email` / `.phone` is the `to`.
 - `@eristack/address` — postal addresses are a sibling value on the same party row, not a channel.
 
 ## For agents
@@ -73,3 +73,4 @@ CONTACT_ROLES;        // ["general","billing","shipping","technical","sales","ot
 ## Next
 
 - [Getting started](./getting-started.md) — full partner handler composing phone/email/contact, JSON vs table persistence, and Zod.
+

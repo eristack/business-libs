@@ -1,20 +1,20 @@
 ---
 name: comms-adapters
 description: >
-  @eristack/comms/express createCommsRouter — POST /send, GET /messages/:id,
+  @eristack/messaging/comms/express createCommsRouter — POST /send, GET /messages/:id,
   POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.
 metadata:
   type: adapters
-  library: "@eristack/comms"
+  library: "@eristack/messaging/comms"
 sources:
-  - "eristack/business-libs:packages/service/comms/docs/webhooks.md"
+  - "eristack/business-libs:packages/groups/messaging/docs/comms/webhooks.md"
 ---
 
 # Comms adapters
 
 ```ts
 import express from "express";
-import { createCommsRouter } from "@eristack/comms/express";
+import { createCommsRouter } from "@eristack/messaging/comms/express";
 
 app.use(express.json());
 app.use(
@@ -29,3 +29,4 @@ app.use("/comms", createCommsRouter({ hub }));
 ```
 
 Require jwt-auth (or internal service auth) on `/comms/send` only.
+

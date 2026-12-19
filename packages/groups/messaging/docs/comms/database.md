@@ -6,7 +6,7 @@ description: Drizzle tables for messages and delivery events.
 # Database
 
 ```ts
-import { createCommsTables } from "@eristack/comms/drizzle";
+import { createCommsTables } from "@eristack/messaging/comms/drizzle";
 
 const tables = createCommsTables("pgsql", "comms");
 ```
@@ -20,4 +20,5 @@ Store: `createDrizzleCommsStore({ db, tables })`.
 
 Message statuses: `queued`, `sent`, `delivered`, `failed`, `bounced`.
 
-Unit tests: `@eristack/comms/testing` memory store. SQL path: `tests/drizzle.integration.test.ts` (integration profile).
+Unit tests: `@eristack/messaging/comms/testing` memory store. SQL path: `tests/drizzle.integration.test.ts` (integration profile).
+

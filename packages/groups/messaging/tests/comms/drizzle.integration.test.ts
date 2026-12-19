@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { generateEntityId } from "@eristack/entity-id";
 import { canUseBetterSqlite, createTestSqliteDb, execSql } from "@internal/test-harness";
-import { createCommsTables, createDrizzleCommsStore } from "../src/drizzle/index.js";
+import { createCommsTables, createDrizzleCommsStore } from "../../src/comms/drizzle/index.js";
 
 const DDL = [
   `CREATE TABLE comms_messages (

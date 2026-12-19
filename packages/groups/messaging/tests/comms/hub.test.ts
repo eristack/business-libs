@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createCommsHub } from "../src/core/create-comms-hub.js";
+import { createCommsHub } from "../../src/comms/core/create-comms-hub.js";
 import {
   createMemoryCommsDriver,
   createMemoryCommsStore,
-} from "../src/testing/index.js";
-import { CommsIdempotencyConflictError } from "../src/core/errors.js";
+} from "../../src/comms/testing/index.js";
+import { CommsIdempotencyConflictError } from "../../src/comms/core/errors.js";
 
 describe("createCommsHub", () => {
   it("send + idempotency", async () => {

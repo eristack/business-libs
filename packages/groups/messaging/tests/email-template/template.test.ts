@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { extractTemplateKeys, renderEmailTemplate } from "../src/index.js";
+import { extractTemplateKeys, renderEmailTemplate } from "../../src/email-template/index.js";
 
 describe("extractTemplateKeys", () => {
   it("collects unique keys in sorted order", () => {

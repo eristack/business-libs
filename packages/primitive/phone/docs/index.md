@@ -5,7 +5,7 @@ description: Normalize phone numbers to strict E.164 ("+14155550100") at the API
 
 # @eristack/phone
 
-Phone numbers arrive as `"+1 (415) 555-0100"`, `"+62 812-3456-7890"`, `"+44 20 7946 0958"`. `normalizeE164` strips the formatting and returns one canonical `"+14155550100"` — or throws. Store that; compare that; send that to `@eristack/comms`.
+Phone numbers arrive as `"+1 (415) 555-0100"`, `"+62 812-3456-7890"`, `"+44 20 7946 0958"`. `normalizeE164` strips the formatting and returns one canonical `"+14155550100"` — or throws. Store that; compare that; send that to `@eristack/messaging/comms`.
 
 The package is deliberately strict and tiny: a **`+` is required**, so it never guesses a country. If your form collects national numbers, the app (or a UI library) adds the country code first.
 
@@ -14,7 +14,7 @@ The package is deliberately strict and tiny: a **`+` is required**, so it never 
 - Persisting a phone on a party, user, or `@eristack/contact` channel.
 - Deduplicating contacts — canonical strings make `UNIQUE` and `=` work.
 - Validating request bodies (`e164PhoneSchema` from `./zod`).
-- Preparing a `to` number for `@eristack/comms` SMS/WhatsApp (both need E.164).
+- Preparing a `to` number for `@eristack/messaging/comms` SMS/WhatsApp (both need E.164).
 
 ## Not for
 
@@ -57,7 +57,7 @@ Accepted regex after cleanup: `^\+[1-9]\d{1,14}$` (ITU-T E.164).
 ## Works with
 
 - `@eristack/contact` — `ContactChannel.phone` expects this string.
-- `@eristack/comms` — SMS/WhatsApp `to` must be E.164; normalize before `send`.
+- `@eristack/messaging/comms` — SMS/WhatsApp `to` must be E.164; normalize before `send`.
 - `@eristack/person`, `@eristack/email-address` — compose at the handler (`#party-and-platform-compose`).
 
 ## For agents
@@ -68,3 +68,4 @@ Accepted regex after cleanup: `^\+[1-9]\d{1,14}$` (ITU-T E.164).
 ## Next
 
 - [Getting started](./getting-started.md) — Zod wiring, Drizzle column, national-number forms, and the branded type.
+

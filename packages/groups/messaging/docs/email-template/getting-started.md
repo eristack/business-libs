@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Store tenant templates, declare the variable contract per message type, validate on save with extractTemplateKeys, and render HTML + text in an outbox worker that hands off to @eristack/comms.
+description: Store tenant templates, declare the variable contract per message type, validate on save with extractTemplateKeys, and render HTML + text in an outbox worker that hands off to @eristack/messaging/comms.
 ---
 
 # Getting started
@@ -8,7 +8,7 @@ description: Store tenant templates, declare the variable contract per message t
 ## Install
 
 ```bash
-pnpm add @eristack/email-template @eristack/comms @eristack/money
+pnpm add @eristack/messaging/email-template @eristack/messaging/comms @eristack/money
 ```
 
 ## Template table (app-owned)
@@ -48,7 +48,7 @@ export const MESSAGE_VARS = {
 ## Validate on save
 
 ```ts
-import { extractTemplateKeys } from "@eristack/email-template";
+import { extractTemplateKeys } from "@eristack/messaging/email-template";
 
 app.put("/settings/email-templates/:messageType", async (req, res) => {
   const allowed = new Set(MESSAGE_VARS[req.params.messageType] ?? []);
@@ -92,7 +92,7 @@ function invoiceIssuedVars(invoice: Invoice, customer: Customer, company: Compan
 Enqueue the *intent* in the same transaction as the domain change; render at send time so template edits apply to queued messages:
 
 ```ts
-import { renderEmailTemplate } from "@eristack/email-template";
+import { renderEmailTemplate } from "@eristack/messaging/email-template";
 
 const handlers = {
   "email.invoice.issued": async (msg) => {
@@ -127,7 +127,7 @@ await outbox.processBatch(50, handlers);
 ## Testing
 
 ```ts
-import { renderEmailTemplate, extractTemplateKeys } from "@eristack/email-template";
+import { renderEmailTemplate, extractTemplateKeys } from "@eristack/messaging/email-template";
 import { expect, it } from "vitest";
 
 it("escapes values only in html mode", () => {
@@ -141,3 +141,4 @@ it("lists keys once, sorted, and blanks missing ones", () => {
   expect(renderEmailTemplate("Hi {{who}}!", {})).toBe("Hi !");
 });
 ```
+

@@ -67,9 +67,6 @@ importers:
       '@eristack/command-palette':
         specifier: workspace:*
         version: link:packages/ui/command-palette
-      '@eristack/comms':
-        specifier: workspace:*
-        version: link:packages/service/comms
       '@eristack/contact':
         specifier: workspace:*
         version: link:packages/primitive/contact
@@ -103,9 +100,6 @@ importers:
       '@eristack/email-address':
         specifier: workspace:*
         version: link:packages/primitive/email-address
-      '@eristack/email-template':
-        specifier: workspace:*
-        version: link:packages/service/email-template
       '@eristack/entity-id':
         specifier: workspace:*
         version: link:packages/primitive/entity-id
@@ -169,6 +163,9 @@ importers:
       '@eristack/master-detail':
         specifier: workspace:*
         version: link:packages/ui/master-detail
+      '@eristack/messaging':
+        specifier: workspace:*
+        version: link:packages/groups/messaging
       '@eristack/money':
         specifier: workspace:*
         version: link:packages/primitive/money
@@ -358,7 +355,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
       yaml:
         specifier: ^2.8.0
         version: 2.9.0
@@ -677,6 +674,54 @@ importers:
       vitest:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+
+  packages/groups/messaging:
+    devDependencies:
+      '@eristack/entity-id':
+        specifier: workspace:*
+        version: link:../../primitive/entity-id
+      '@internal/test-harness':
+        specifier: workspace:*
+        version: link:../../../tooling/test-harness
+      '@tanstack/intent':
+        specifier: ^0.3.6
+        version: 0.3.6
+      '@types/better-sqlite3':
+        specifier: ^7.6.13
+        version: 7.6.13
+      '@types/express':
+        specifier: ^5.0.1
+        version: 5.0.6
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      '@types/supertest':
+        specifier: ^6.0.3
+        version: 6.0.3
+      better-sqlite3:
+        specifier: ^11.10.0
+        version: 11.10.0
+      drizzle-orm:
+        specifier: ^0.44.0
+        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
+      express:
+        specifier: ^5.1.0
+        version: 5.2.1
+      supertest:
+        specifier: ^7.1.0
+        version: 7.2.2
+      tsup:
+        specifier: 'catalog:'
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
 
   packages/infrastructure/backseat:
     dependencies:
@@ -1484,51 +1529,6 @@ importers:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
-  packages/service/comms:
-    devDependencies:
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@internal/test-harness':
-        specifier: workspace:*
-        version: link:../../../tooling/test-harness
-      '@types/better-sqlite3':
-        specifier: ^7.6.13
-        version: 7.6.13
-      '@types/express':
-        specifier: ^5.0.1
-        version: 5.0.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      '@types/supertest':
-        specifier: ^6.0.3
-        version: 6.0.3
-      better-sqlite3:
-        specifier: ^11.10.0
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express:
-        specifier: ^5.1.0
-        version: 5.2.1
-      supertest:
-        specifier: ^7.1.0
-        version: 7.2.2
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.4.3
-        version: 4.4.3
-
   packages/service/data-grid:
     devDependencies:
       '@eristack/backseat':
@@ -1597,24 +1597,6 @@ importers:
       zod:
         specifier: ^4.0.0
         version: 4.4.3
-
-  packages/service/email-template:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
   packages/service/epoch:
     devDependencies:

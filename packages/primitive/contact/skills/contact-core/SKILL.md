@@ -36,10 +36,11 @@ primaryContact(list);     // isPrimary channel, else channels[0]
 1. Zod: `role: z.enum(CONTACT_ROLES)`, `phone: e164PhoneSchema`, `email: emailAddressSchema` — never a parallel role list.
 2. Call `normalizeContactList` in the handler; map `ContactParseError` → 400.
 3. Persist as `jsonb` on the party row (default) or explode to `party_contacts` rows with a partial unique index on `is_primary`.
-4. Outbound (`@eristack/comms`): `primaryContact(list).email ?? .phone`; role-specific picks (`billing`) are a one-line `find` in the app.
+4. Outbound (`@eristack/messaging/comms`): `primaryContact(list).email ?? .phone`; role-specific picks (`billing`) are a one-line `find` in the app.
 
 ## Do not
 
 - Import phone/email normalizers inside contact — compose at the boundary (`#party-and-platform-compose`).
 - Put postal addresses here (`@eristack/address`) or person names (`@eristack/person`).
 - Expect dedup of identical channels — app rule.
+

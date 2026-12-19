@@ -7,7 +7,7 @@ description: Transactional outbox — enqueue side-effect messages in the same d
 
 "Post the invoice, then email the customer" fails in two ways: the email goes out but the transaction rolls back (customer billed for nothing), or the transaction commits and the process dies before the email (customer never billed). The **transactional outbox** fixes both: write the *intent to email* as a row **inside the same transaction** as the invoice; a worker reads pending rows after commit and performs the side effect. If the worker crashes, the row is still there.
 
-`@eristack/outbox` is that table, the enqueue call, and the batch processor. Handlers are yours; they call `@eristack/comms`, `@eristack/payment-manager`, `@eristack/pdf-render`, webhooks — anything that must happen *exactly because* a domain change committed.
+`@eristack/outbox` is that table, the enqueue call, and the batch processor. Handlers are yours; they call `@eristack/messaging/comms`, `@eristack/payment-manager`, `@eristack/pdf-render`, webhooks — anything that must happen *exactly because* a domain change committed.
 
 Architecture across layers (HTTP idempotency → domain UNIQUE → outbox) is one canonical guide: `@eristack/ai-knowledge#idempotency-and-outbox`.
 
@@ -91,8 +91,8 @@ const processed = await outbox.processBatch(50, {
 ## Works with
 
 - `@eristack/idempotency` — HTTP key dedupes the request; the outbox key (`invoice-${id}-issued-email`) dedupes the side effect. Different keys, different layers.
-- `@eristack/comms` / `@eristack/payment-manager` — pass `idempotencyKey: \`outbox:${msg.id}\`` so vendor calls are safe on redelivery.
-- `@eristack/email-template`, `@eristack/pdf-render`, `@eristack/spreadsheet-render` — render inside handlers, not inside the request.
+- `@eristack/messaging/comms` / `@eristack/payment-manager` — pass `idempotencyKey: \`outbox:${msg.id}\`` so vendor calls are safe on redelivery.
+- `@eristack/messaging/email-template`, `@eristack/pdf-render`, `@eristack/spreadsheet-render` — render inside handlers, not inside the request.
 - `@eristack/health` — a "pending older than 5 min" check is the best readiness signal for the worker.
 
 ## For agents
@@ -103,3 +103,4 @@ const processed = await outbox.processBatch(50, {
 ## Next
 
 - [Getting started](./getting-started.md) — migrations, same-TX enqueue helper, worker loop, retry/stuck sweeps, single-worker constraint, admin view.
+

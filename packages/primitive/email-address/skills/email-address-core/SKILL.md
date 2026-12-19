@@ -3,7 +3,7 @@ name: email-address-core
 description: >
   @eristack/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema —
   lower-case local@domain normalization at the API boundary so uniqueness and contact lookups
-  are plain string compares. Not SMTP (@eristack/comms) or templates (@eristack/email-template).
+  are plain string compares. Not SMTP (@eristack/messaging/comms) or templates (@eristack/messaging/email-template).
 metadata:
   author: eristack
   version: "0.1"
@@ -37,6 +37,7 @@ z.object({ email: emailAddressSchema }); // transforms → handler receives cano
 
 ## Do not
 
-- Send mail here (`@eristack/comms`) or render templates (`@eristack/email-template`).
+- Send mail here (`@eristack/messaging/comms`) or render templates (`@eristack/messaging/email-template`).
 - Expect RFC 5322 quoted locals, IDN/punycode, or deliverability checks.
 - Store un-normalized input anywhere that participates in equality.
+

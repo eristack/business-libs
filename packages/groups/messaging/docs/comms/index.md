@@ -3,22 +3,22 @@ title: Comms
 description: Transactional email, SMS, and WhatsApp — SendGrid, Twilio, Postmark, and more.
 ---
 
-# @eristack/comms
+# @eristack/messaging/comms
 
 Headless **outbound messaging** for ERP apps: one hub, many vendor drivers, idempotent sends, append-only delivery events in SQL.
 
 | Entry | Role |
 | --- | --- |
-| `@eristack/comms` | `createCommsHub`, `COMMS_PRESET_VENDOR_CATALOG` |
-| `@eristack/comms/sendgrid` | Email |
-| `@eristack/comms/postmark` | Email |
-| `@eristack/comms/mailgun` | Email |
-| `@eristack/comms/resend` | Email |
-| `@eristack/comms/twilio` | SMS + WhatsApp |
-| `@eristack/comms/vonage` | SMS |
-| `@eristack/comms/meta-whatsapp` | WhatsApp Cloud API |
-| `@eristack/comms/drizzle` | Messages + delivery events |
-| `@eristack/comms/express` | `POST /send`, webhooks |
+| `@eristack/messaging/comms` | `createCommsHub`, `COMMS_PRESET_VENDOR_CATALOG` |
+| `@eristack/messaging/comms/sendgrid` | Email |
+| `@eristack/messaging/comms/postmark` | Email |
+| `@eristack/messaging/comms/mailgun` | Email |
+| `@eristack/messaging/comms/resend` | Email |
+| `@eristack/messaging/comms/twilio` | SMS + WhatsApp |
+| `@eristack/messaging/comms/vonage` | SMS |
+| `@eristack/messaging/comms/meta-whatsapp` | WhatsApp Cloud API |
+| `@eristack/messaging/comms/drizzle` | Messages + delivery events |
+| `@eristack/messaging/comms/express` | `POST /send`, webhooks |
 
 **Not** jwt-auth, **not** a template UI — your app owns copy, locale, and when to send.
 
@@ -38,3 +38,4 @@ Headless **outbound messaging** for ERP apps: one hub, many vendor drivers, idem
 | [Vendors](./vendors.md) | Pick SendGrid vs Twilio vs Meta |
 | [Webhooks](./webhooks.md) | Delivery status callbacks |
 | [Database](./database.md) | Drizzle tables |
+

@@ -18,8 +18,8 @@ This is **shape normalization**, not deliverability: no MX lookups, no disposabl
 
 ## Not for
 
-- Sending mail — `@eristack/comms`.
-- Rendering templates — `@eristack/email-template`.
+- Sending mail — `@eristack/messaging/comms`.
+- Rendering templates — `@eristack/messaging/email-template`.
 - Verifying a mailbox exists — that is a confirmation-email flow in the app.
 - Preserving the original casing of the local part (technically case-sensitive per RFC; in practice every provider folds it — this package folds it too).
 
@@ -69,3 +69,4 @@ Validation rule: `^[^\s@]+@[^\s@]+\.[^\s@]+$` after trimming — one `@`, no whi
 ## Next
 
 - [Getting started](./getting-started.md) — boundary wiring with Zod, Drizzle uniqueness, and a duplicate-partner check.
+

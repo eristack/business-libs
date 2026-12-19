@@ -1,0 +1,14 @@
+{
+  "title": "@eristack/messaging",
+  "pages": [
+    "index"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "index"
+      ]
+    }
+  ]
+}

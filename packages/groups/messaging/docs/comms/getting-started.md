@@ -8,17 +8,17 @@ description: createCommsHub, SendGrid + Twilio drivers, Drizzle store, Express s
 ## Install
 
 ```bash
-pnpm add @eristack/comms drizzle-orm
+pnpm add @eristack/messaging/comms drizzle-orm
 pnpm add express   # optional /express peer
 ```
 
 ## 1. Hub + drivers
 
 ```ts
-import { createCommsHub } from "@eristack/comms";
-import { createSendGridEmailDriver } from "@eristack/comms/sendgrid";
-import { createTwilioDriver } from "@eristack/comms/twilio";
-import { createDrizzleCommsStore, createCommsTables } from "@eristack/comms/drizzle";
+import { createCommsHub } from "@eristack/messaging/comms";
+import { createSendGridEmailDriver } from "@eristack/messaging/comms/sendgrid";
+import { createTwilioDriver } from "@eristack/messaging/comms/twilio";
+import { createDrizzleCommsStore, createCommsTables } from "@eristack/messaging/comms/drizzle";
 
 const tables = createCommsTables("pgsql");
 
@@ -66,7 +66,7 @@ Repeating the same `vendor` + `idempotencyKey` with the same payload returns the
 ## 3. Express
 
 ```ts
-import { createCommsRouter } from "@eristack/comms/express";
+import { createCommsRouter } from "@eristack/messaging/comms/express";
 
 app.use(express.json());
 app.use("/comms", createCommsRouter({ hub }));
@@ -97,3 +97,4 @@ await hub.send({
 Gate magic-link acceptance in **your** route — see [jwt-auth security](/docs/jwt-auth/security).
 
 Next: [Vendors](./vendors.md) · [Webhooks](./webhooks.md)
+

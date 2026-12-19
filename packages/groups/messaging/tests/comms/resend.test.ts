@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createResendEmailDriver } from "../src/resend/driver.js";
+import { createResendEmailDriver } from "../../src/comms/resend/driver.js";
 
 describe("createResendEmailDriver", () => {
   it("returns provider id from Resend JSON", async () => {

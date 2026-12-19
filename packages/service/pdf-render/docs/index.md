@@ -69,7 +69,7 @@ const { bytes, contentType } = await pdfProd.render({ html: invoiceHtml, title: 
 - `@eristack/file-manager` — `uploadFromServer({ originalName, mimeType, body: bytes })` and store the returned `StoredFile.id`/`ref` on the document row.
 - `@eristack/checksum` — `sha256Hex(bytes)` beside the ref for later integrity checks.
 - `@eristack/outbox` — render in a worker (`"pdf.invoice"` handler), not in the request that posts the invoice.
-- `@eristack/comms` — attach the bytes to the email in the same worker.
+- `@eristack/messaging/comms` — attach the bytes to the email in the same worker.
 - `@eristack/spreadsheet-render` — same driver pattern for xlsx/csv.
 
 ## For agents
@@ -80,3 +80,4 @@ const { bytes, contentType } = await pdfProd.render({ html: invoiceHtml, title: 
 ## Next
 
 - [Getting started](./getting-started.md) — production drivers (Puppeteer singleton, Gotenberg HTTP), Express download route, outbox worker, print CSS.
+

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSendGridEmailDriver } from "../src/sendgrid/driver.js";
+import { createSendGridEmailDriver } from "../../src/comms/sendgrid/driver.js";
 
 describe("createSendGridEmailDriver", () => {
   it("returns sent on 202", async () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createCommsHub } from "../src/index.js";
-import { createMemoryCommsStore } from "../src/testing/index.js";
-import type { CommsDriver } from "../src/core/types.js";
+import { createCommsHub } from "../../src/comms/index.js";
+import { createMemoryCommsStore } from "../../src/comms/testing/index.js";
+import type { CommsDriver } from "../../src/comms/core/types.js";
 
 describe("comms idempotency race", () => {
   it("calls vendor send once for parallel duplicate keys", async () => {

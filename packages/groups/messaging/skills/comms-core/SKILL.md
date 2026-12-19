@@ -1,13 +1,13 @@
 ---
 name: comms-core
 description: >
-  @eristack/comms createCommsHub — idempotent email/SMS/WhatsApp sends, vendor drivers,
+  @eristack/messaging/comms createCommsHub — idempotent email/SMS/WhatsApp sends, vendor drivers,
   delivery log. Email: SendGrid, Postmark, Mailgun, Resend. Drizzle default; memory drivers tests only.
 metadata:
   type: core
-  library: "@eristack/comms"
+  library: "@eristack/messaging/comms"
 sources:
-  - "eristack/business-libs:packages/service/comms/docs/getting-started.md"
+  - "eristack/business-libs:packages/groups/messaging/docs/comms/getting-started.md"
 ---
 
 # Comms core
@@ -22,9 +22,9 @@ sources:
 ## Minimal wiring
 
 ```ts
-import { createCommsHub } from "@eristack/comms";
-import { createSendGridEmailDriver } from "@eristack/comms/sendgrid";
-import { createDrizzleCommsStore, createCommsTables } from "@eristack/comms/drizzle";
+import { createCommsHub } from "@eristack/messaging/comms";
+import { createSendGridEmailDriver } from "@eristack/messaging/comms/sendgrid";
+import { createDrizzleCommsStore, createCommsTables } from "@eristack/messaging/comms/drizzle";
 
 const hub = createCommsHub({
   store: createDrizzleCommsStore({ db, tables: createCommsTables("pgsql") }),
@@ -44,3 +44,4 @@ await hub.send({
 ```
 
 Load `comms-adapters` for Express webhooks.
+

@@ -146,7 +146,7 @@ It is a table — expose it with `@eristack/data-grid`: filter by `status`, `mes
 
 ## Gotchas
 
-- **Handlers must be idempotent**; delivery is at-least-once. Always pass a stable `idempotencyKey` to `@eristack/comms` / `@eristack/payment-manager`.
+- **Handlers must be idempotent**; delivery is at-least-once. Always pass a stable `idempotencyKey` to `@eristack/messaging/comms` / `@eristack/payment-manager`.
 - **`failed` is terminal** until your sweep resets it. Without the sweep, a transient SMTP error means the email never goes out.
 - `attempts` counts **claims**, incremented in `claimBatch` — it is already `1` during the first handler run.
 - Unknown `messageType` → `failed` with `No handler for …`. Deploy handlers before enabling producers of a new type.
@@ -175,3 +175,4 @@ it("dedupes on key and processes once", async () => {
 ```
 
 For the Drizzle store, an in-memory SQLite `db` with `createOutboxTables("sqlite")` exercises the unique-violation path.
+

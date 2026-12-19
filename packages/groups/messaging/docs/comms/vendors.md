@@ -9,18 +9,18 @@ Import factories from subpaths — no SDK peer required (HTTP via `fetch`).
 
 | Vendor key | Channels | Import | Factory |
 | --- | --- | --- | --- |
-| `sendgrid` | email | `@eristack/comms/sendgrid` | `createSendGridEmailDriver` |
-| `postmark` | email | `@eristack/comms/postmark` | `createPostmarkEmailDriver` |
-| `mailgun` | email | `@eristack/comms/mailgun` | `createMailgunEmailDriver` |
-| `resend` | email | `@eristack/comms/resend` | `createResendEmailDriver` |
-| `twilio` | sms, whatsapp | `@eristack/comms/twilio` | `createTwilioDriver` |
-| `vonage` | sms | `@eristack/comms/vonage` | `createVonageSmsDriver` |
-| `meta_whatsapp` | whatsapp | `@eristack/comms/meta-whatsapp` | `createMetaWhatsAppDriver` |
+| `sendgrid` | email | `@eristack/messaging/comms/sendgrid` | `createSendGridEmailDriver` |
+| `postmark` | email | `@eristack/messaging/comms/postmark` | `createPostmarkEmailDriver` |
+| `mailgun` | email | `@eristack/messaging/comms/mailgun` | `createMailgunEmailDriver` |
+| `resend` | email | `@eristack/messaging/comms/resend` | `createResendEmailDriver` |
+| `twilio` | sms, whatsapp | `@eristack/messaging/comms/twilio` | `createTwilioDriver` |
+| `vonage` | sms | `@eristack/messaging/comms/vonage` | `createVonageSmsDriver` |
+| `meta_whatsapp` | whatsapp | `@eristack/messaging/comms/meta-whatsapp` | `createMetaWhatsAppDriver` |
 
 Registry for agents and UI:
 
 ```ts
-import { COMMS_PRESET_VENDOR_CATALOG } from "@eristack/comms";
+import { COMMS_PRESET_VENDOR_CATALOG } from "@eristack/messaging/comms";
 ```
 
 ## SendGrid (email)
@@ -55,7 +55,7 @@ createMailgunEmailDriver({
 ## Resend (email)
 
 ```ts
-import { createResendEmailDriver } from "@eristack/comms/resend";
+import { createResendEmailDriver } from "@eristack/messaging/comms/resend";
 
 createResendEmailDriver({
   apiKey: process.env.RESEND_API_KEY!,
@@ -108,8 +108,9 @@ createMetaWhatsAppDriver({
 
 ## Tests only
 
-`createMemoryCommsDriver` from `@eristack/comms/testing` — never production default.
+`createMemoryCommsDriver` from `@eristack/messaging/comms/testing` — never production default.
 
 ## Adding a vendor
 
 Implement `CommsDriver`: `vendor`, `channels`, `send`, optional `verifyWebhook` / `parseWebhook`. Register on `createCommsHub({ drivers: { myvendor: driver } })`.
+
