@@ -205,14 +205,9 @@ export default function GetStartedPage() {
             <Link href="/docs" className="btn btn-ghost">
               Docs hub
             </Link>
-            <a
-              href={`${siteConfig.github}/tree/main/examples`}
-              className="btn btn-ghost"
-              target="_blank"
-              rel="noreferrer"
-            >
-              examples/ on GitHub
-            </a>
+            <Link href="/docs/ai-knowledge/app-wiring" className="btn btn-ghost">
+              App wiring guide
+            </Link>
           </div>
         </div>
       </section>
