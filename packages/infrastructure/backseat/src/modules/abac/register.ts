@@ -1,7 +1,7 @@
-import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
-import type { Backseat } from "@eristack/backseat";
-import { createAbac } from "../core/create-abac.js";
-import type { Abac, AbacContext } from "../core/types.js";
+import { registerMountedRoutes } from "../../adapters/index.js";
+import type { Backseat } from "../../core/types.js";
+import { createAbac } from "@eristack/access/abac";
+import type { Abac, AbacContext } from "@eristack/access/abac";
 import { createAbacRoutes } from "./abac-routes.js";
 
 export type RegisterAbacBackseatOptions = {

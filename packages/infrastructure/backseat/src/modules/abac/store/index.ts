@@ -1,4 +1,4 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
 
 export type CreateIndexedDbAbacContextOptions = {
   dbName?: string;

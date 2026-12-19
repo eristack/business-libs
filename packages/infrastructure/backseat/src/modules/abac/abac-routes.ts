@@ -1,6 +1,6 @@
-import { requireParam } from "@eristack/runtime/store/adapters";
-import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
-import type { Abac, AbacContext } from "../core/types.js";
+import { requireParam } from "../../adapters/index.js";
+import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
+import type { Abac, AbacContext } from "@eristack/access/abac";
 
 export function createAbacRoutes(abac: Abac) {
   const withPolicy = (
