@@ -164,7 +164,7 @@ Epoch bumps **after** atomic — separate store.
 ## List with wall ETD + ABAC scope
 
 ```ts
-import { executeBackseatList } from "@eristack/runtime/data-grid/backseat";
+import { executeBackseatList } from "@eristack/backseat/modules/data-grid";
 import { matchesAssignmentPair } from "@eristack/access/abac";
 
 const result = await executeBackseatList({

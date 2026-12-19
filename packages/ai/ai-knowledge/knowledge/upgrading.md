@@ -207,9 +207,9 @@ Single IndexedDB database (`dbName` must match across factories), jwt-auth + doc
 import { createBackseat } from "@eristack/backseat";
 import { createJwtAuth } from "@eristack/access/jwt-auth";
 import { createDocNumber } from "@eristack/business/doc-number";
-import { createIndexedDbJwtAuthStores } from "@eristack/access/jwt-auth/backseat/store";
+import { createIndexedDbJwtAuthStores } from "@eristack/backseat/modules/jwt-auth/store";
 import { createIndexedDbDocNumberStores } from "@eristack/business/doc-number/backseat/store";
-import { registerJwtAuthBackseat } from "@eristack/access/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
 import { registerDocNumberBackseat } from "@eristack/business/doc-number/backseat";
 
 const dbName = "my-erp";
@@ -256,7 +256,7 @@ export { jwtAuth, docNumber };
 ### 3.4 jwt-auth Backseat detail
 
 ```ts
-import { registerJwtAuthBackseat } from "@eristack/access/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
 
 registerJwtAuthBackseat(api, {
   credentials,
@@ -301,7 +301,7 @@ No persistence store — registers list routes that run your loader + `createDat
 import {
   registerDataGridBackseatRoute,
   registerDataGridBackseat,
-} from "@eristack/runtime/data-grid/backseat";
+} from "@eristack/backseat/modules/data-grid";
 
 registerDataGridBackseatRoute(api, {
   path: "/api/orders",

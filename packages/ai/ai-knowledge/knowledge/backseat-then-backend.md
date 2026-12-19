@@ -27,11 +27,11 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Layer | Packages |
 | --- | --- |
 | Engine | `@eristack/backseat` IndexedDB + `registerRoute` / `store.atomic()` / `listRoutes()` / `jsonError()` |
-| Auth | `@eristack/access/jwt-auth/backseat` — see jwt-auth dual-target |
+| Auth | `@eristack/backseat/modules/jwt-auth` — see jwt-auth dual-target |
 | Lines / pricing | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
 | Money / dates | `@eristack/primitives/money`, `@eristack/primitives/timestamp` (wall mode — never `Date` for ETD/due) |
 | Numbers | `@eristack/business/doc-number` (`timezone` on yearly formats) |
-| Lists | `@eristack/runtime/data-grid/backseat` — `executeBackseatList` + `type: wall` |
+| Lists | `@eristack/backseat/modules/data-grid` — `executeBackseatList` + `type: wall` |
 | Access | `@eristack/access/rbac`, `@eristack/access/abac` (`attrs.assignmentPairMatch`), `@eristack/access/pbac` |
 | Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` on aggregates — `versionConflict()` on PATCH |
