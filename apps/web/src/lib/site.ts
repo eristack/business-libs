@@ -2325,41 +2325,11 @@ pnpm exec eristack-version manifest --out version.manifest.json`,
     },
   },
   {
-    slug: "drizzle-kit-helpers",
-    name: "@eristack/drizzle-kit-helpers",
-    title: "Drizzle kit helpers",
-    category: "infrastructure" as const,
-    directory: "packages/infrastructure/drizzle-kit-helpers",
-    href: "/drizzle-kit-helpers",
-    docsHref: "/docs/drizzle-kit-helpers",
-    tagline: "Shared drizzle-kit config snippets for consumer monorepos.",
-    description:
-      "defineEristackDrizzleConfig, eristackProdPostgresConfig, eristackTestSqliteConfig. Wave 13 G2 — no runtime schema deps.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/drizzle-kit-helpers -D",
-    highlights: [
-      { title: "pg + sqlite", body: "Prod Postgres vs test SQLite templates." },
-      { title: "Env keys", body: "DATABASE_URL / SQLITE_URL conventions." },
-      { title: "DX only", body: "Config fragments — app owns schemas." },
-    ],
-    sample: {
-      filename: "drizzle.config.ts",
-      language: "ts",
-      code: `import { defineConfig } from "drizzle-kit"
-import { eristackProdPostgresConfig } from "@eristack/drizzle-kit-helpers"
-
-export default defineConfig({
-  ...eristackProdPostgresConfig("./src/db/schema.ts"),
-  dbCredentials: { url: process.env.DATABASE_URL! },
-})`,
-    },
-  },
-  {
     slug: "drizzle",
     name: "@eristack/drizzle",
     title: "Drizzle app boot",
     category: "infrastructure" as const,
-    directory: "packages/infrastructure/drizzle",
+    directory: "packages/groups/drizzle",
     href: "/drizzle",
     docsHref: "/docs/drizzle",
     tagline: "openDrizzle — one app-owned sqlite or Postgres handle.",
@@ -2370,7 +2340,7 @@ export default defineConfig({
     highlights: [
       { title: "App-owned pool", body: "Compose root calls openDrizzle once." },
       { title: "Dual dialect", body: "Separate migration folders per sqlite/pgsql." },
-      { title: "Health-safe", body: "redactDatabaseLocation for readiness probes." },
+      { title: "Kit helpers", body: "`@eristack/drizzle/kit-helpers` pg/sqlite drizzle-kit templates." },
     ],
     sample: {
       filename: "database.ts",
