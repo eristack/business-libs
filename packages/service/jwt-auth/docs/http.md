@@ -18,7 +18,7 @@ core (createJwtAuth)
 
 ## Route table
 
-Paths below are shown as mounted in the examples: Express at `app.use("/auth", …)`, Nest's built-in controller at the fixed `auth` prefix.
+Paths below assume the usual mounts: Express at `app.use("/auth", …)`, Nest's built-in controller at the fixed `auth` prefix.
 
 | Method | Path | Action | Auth required | Body | Success |
 | --- | --- | --- | --- | --- | --- |
@@ -348,7 +348,7 @@ curl -s -X DELETE "http://localhost:3001/auth/sessions/$SESSION_ID" \
   -H "Authorization: Bearer $ACCESS"
 ```
 
-`examples/express` boots exactly this surface on SQLite with a seeded `demo` / `password123` user; `examples/nestjs` shows the same via `registerAsync`.
+`@eristack/ai-knowledge#app-wiring` boots this surface in Express and in Nest (`registerAsync`).
 
 ## Next steps
 

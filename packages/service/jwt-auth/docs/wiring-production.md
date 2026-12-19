@@ -8,7 +8,7 @@ sidebar_position: 3
 
 Complete path from install to logged-in React client against Postgres. **Memory stores are tests only** — never ship `createMemory*Store` to Vercel or multi-instance servers.
 
-Skill: `@eristack/jwt-auth#jwt-auth-adapters` · Runnable reference: `examples/express`, `examples/react`.
+Skill: `@eristack/jwt-auth#jwt-auth-adapters` · Composition root: `@eristack/ai-knowledge#app-wiring`.
 
 ---
 
@@ -268,7 +268,7 @@ import {
 
 Package tests use memory stores for speed. **Do not** import memory stores in `src/server.ts` or Nest `AppModule`.
 
-Integration tests: sqlite Drizzle + `dialect: "sqlite"` mirrors production query paths — see `examples/express`.
+Integration tests: sqlite Drizzle + `dialect: "sqlite"` mirrors production query paths.
 
 ---
 

@@ -296,14 +296,9 @@ try {
 
 The client reads storage in a fire-and-forget initializer, so it is browser-shaped by nature. On the server, use `createMemoryTokenStorage()` and an injected `fetch` per request, and never share one client across requests — that would leak one user's tokens into another's render. In most SSR setups it is simpler to keep auth entirely client-side and forward cookies for server-rendered data fetches.
 
-## Runnable example
+## Whole-app wiring
 
-`examples/react` puts all of this together against `examples/express`: `createJwtAuthClient` with `localStorage`, `JwtAuthProvider`, a login form, a "signed in" panel showing the current `sessionId`, a session list with per-device revoke, and a data-grid orders panel that authenticates through `ensureAccessToken`.
-
-```bash
-pnpm --filter @eristack/example-express dev
-pnpm --filter @eristack/example-react dev
-```
+`@eristack/ai-knowledge#app-wiring` puts the client next to its Express server: `createJwtAuthClient` with `localStorage`, `JwtAuthProvider`, and an idempotent create that authenticates through `ensureAccessToken`.
 
 ## Next steps
 

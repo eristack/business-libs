@@ -137,7 +137,7 @@ Already-revoked sessions resolve silently, so double-clicking a "Revoke" button 
 | `revokeSession({ sessionId, subject })` | the whole family that session belongs to |
 | `revokeAllForSubject(subject)` | every family for that user |
 
-Revoking your own current session is allowed and is exactly what "Revoke & sign out" does in `examples/react`: the row disappears, the next refresh fails, and the client falls back to the login screen. Note that the current access token remains valid until it expires — revocation is a refresh-side operation. Clear local tokens client-side so the UI does not linger in a signed-in state.
+Revoking your own current session is allowed and is what a "Revoke & sign out" button does: the row disappears, the next refresh fails, and the client falls back to the login screen. Note that the current access token remains valid until it expires — revocation is a refresh-side operation. Clear local tokens client-side so the UI does not linger in a signed-in state.
 
 ## Over HTTP
 
