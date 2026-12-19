@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "5365dbad627efe0f",
+  "generatedAt": "527e67c7505985bf",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -1105,39 +1105,39 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/payment-manager",
-      "version": "0.1.3",
+      "name": "@eristack/payments",
+      "version": "0.1.0",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
-      "slug": "payment-manager",
+      "slug": "payments",
       "adapters": [
-        "backseat",
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "rest",
-        "stripe",
-        "testing",
-        "xendit",
-        "zod"
+        "payment-manager",
+        "payment-manager/client",
+        "payment-manager/drizzle",
+        "payment-manager/express",
+        "payment-manager/nest",
+        "payment-manager/react",
+        "payment-manager/rest",
+        "payment-manager/stripe",
+        "payment-manager/testing",
+        "payment-manager/xendit",
+        "payment-manager/zod"
       ],
       "skills": [
         {
           "id": "payment-manager-adapters",
           "name": "payment-manager-adapters",
-          "packageName": "@eristack/payment-manager",
-          "description": "@eristack/payment-manager adapters: drizzle tables/store, express createPaymentManagerRouter, stripe/xendit drivers, client, react hooks, backseat.",
+          "packageName": "@eristack/payments",
+          "description": "@eristack/payments/payment-manager adapters: drizzle tables/store, express createPaymentManagerRouter, stripe/xendit drivers, client, react hooks.",
           "type": "adapters",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payment-manager#payment-manager-adapters"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payments#payment-manager-adapters"
         },
         {
           "id": "payment-manager-core",
           "name": "payment-manager-core",
-          "packageName": "@eristack/payment-manager",
-          "description": "Pure @eristack/payment-manager: createPaymentManager, PaymentDriver, idempotency, webhook handleWebhook, Money JSON amounts. Memory driver tests only.",
+          "packageName": "@eristack/payments",
+          "description": "Pure @eristack/payments/payment-manager: createPaymentManager, PaymentDriver, idempotency, webhook handleWebhook, Money JSON amounts. Memory driver tests only.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payment-manager#payment-manager-core"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payments#payment-manager-core"
         }
       ]
     },

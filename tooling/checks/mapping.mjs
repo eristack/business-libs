@@ -113,7 +113,8 @@ for (const r of rows) {
   // (1) exists today, or port row whose new export is already live (group migrated in-repo)
   if (!current.has(r.old)) {
     const migrated = r.status === "port" && r.new && current.has(r.new);
-    if (!migrated) errors.push(`${where}: old ${r.old} is not a current export`);
+    const dropped = r.status === "dropped";
+    if (!migrated && !dropped) errors.push(`${where}: old ${r.old} is not a current export`);
   }
   // (4) status
   if (!STATUSES.has(r.status)) errors.push(`${where}: ${r.old} has invalid status ${JSON.stringify(r.status)}`);

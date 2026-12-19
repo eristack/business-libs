@@ -21,7 +21,6 @@
   "b|@eristack/jwt-auth|@eristack/entity-id",
   "b|@eristack/opinion|@eristack/pbac",
   "b|@eristack/outbox|@eristack/entity-id",
-  "b|@eristack/payment-manager|@eristack/entity-id",
   "b|@eristack/qups|@eristack/entity-id",
   "c|groups|access,backseat,business,runtime",
   "d|@eristack/command-palette|react",

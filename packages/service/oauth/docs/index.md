@@ -45,5 +45,6 @@ User already logged in via jwt-auth → consent → authorization code → `POST
 | --- | --- |
 | App JWT + refresh after login | [`@eristack/jwt-auth`](/docs/jwt-auth/getting-started) |
 | Magic-link / OTP **delivery** | [`@eristack/messaging/comms`](/docs/comms/getting-started) (email/SMS — not login) |
-| Checkout after authenticated user | [`@eristack/payment-manager`](/docs/payment-manager/getting-started) |
+| Checkout after authenticated user | [`@eristack/payments/payment-manager`](/docs/payments/payment-manager/getting-started) |
+
 

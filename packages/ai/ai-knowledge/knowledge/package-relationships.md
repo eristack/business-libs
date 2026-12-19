@@ -63,7 +63,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/rbac` / `@eristack/abac` / `@eristack/pbac` | — | Boolean roles vs attrs vs document policies |
 | `@eristack/epoch` | — | Cache version scopes |
 | `@eristack/file-manager` | **peer:** backseat, AWS S3 SDK | Uploads + `FileRef`; `resolveDownloadUrl` inline by default — `{ downloadFilename }` for attachment only |
-| `@eristack/payment-manager` | money; **peer:** stripe, backseat | Intents + webhooks; **companion:** payment-instrument for saved cards |
+| `@eristack/payments/payment-manager` | money | Intents + webhooks; **companion:** payment-instrument for saved cards |
 | `@eristack/hash-chained-ledger` | drizzle default | Primitive for stock/financial/valuations |
 | `@eristack/opinion` | **peers:** rest, pbac, data-grid, doc-transitions | ERP document REST **canon** (not generic REST) |
 
@@ -90,7 +90,7 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Auth + money + numbering only (no lines spine) | `@eristack/jwt-auth#jwt-auth-core` | `@eristack/money#money-amounts`, `@eristack/doc-number#doc-number-core` (*recipe* `erp-app-core`) |
 | Party / platform API / tax / posting | `@eristack/ai-knowledge#party-and-platform-compose` | Shipped packages listed in § Wave 13 below |
 | Attachments / S3 / presigned upload | `@eristack/file-manager#file-manager-core` | `#file-manager-adapters`; jwt guard in app (*recipe* `file-upload-s3`) |
-| Stripe / Xendit / payment intents | `@eristack/payment-manager#payment-manager-core` | `#payment-manager-adapters`; `@eristack/payment-instrument#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
+| Stripe / Xendit / payment intents | `@eristack/payments#payment-manager-core` | `#payment-manager-adapters`; `@eristack/payment-instrument#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
 | Generic REST / OpenAPI shell | `@eristack/rest#rest-core` | **Not** opinion (*recipe* `declarative-rest-routes`) |
 | PATCH `/:id/:action`, document route map | `@eristack/opinion#opinion-core` | `@eristack/rest#rest-core`, `@eristack/doc-transitions#doc-transitions-core` (*recipe* `opinion-http`) |
 | Inventory / GL / valuation | Dedicated recipes | **Do not** pull into document-lines products by default |
@@ -195,4 +195,5 @@ Horizon catalog: `planning/ideas.md`.
 4. Horizon A wiring: `registerHorizonDocumentSpine` (`#backseat-then-backend`) — not a separate register order per package in app code.
 5. After graph changes in the monorepo, run `pnpm check --repo` (zero recipe-trigger overlap budget).
 6. After **Version Packages** merges on `main`, follow business-libs `CONTRIBUTING.md` § Releases — do not keep consumed `.changeset/*.md` files on long-lived branches.
+
 

@@ -71,12 +71,12 @@ import { persistablePaymentInstrumentSchema } from "@eristack/payment-instrument
 const body = persistablePaymentInstrumentSchema.parse(req.body);
 ```
 
-## 5. With @eristack/payment-manager
+## 5. With @eristack/payments/payment-manager
 
 | Concern | Package |
 | --- | --- |
 | Saved card rows | **payment-instrument** (this package) |
-| Charge invoice, webhooks, intent history | [@eristack/payment-manager](/docs/payment-manager/getting-started) |
+| Charge invoice, webhooks, intent history | [@eristack/payments/payment-manager](/docs/payments/payment-manager/getting-started) |
 | Money on invoice lines | `@eristack/money` + `@eristack/qups` |
 
 See [Security & PCI scope](./security.md).

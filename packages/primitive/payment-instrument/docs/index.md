@@ -10,7 +10,7 @@ Primitive **payment instrument** values — credit/debit **display** and **gatew
 ## Hard rules
 
 - **Never persist PAN or CVV** through this library — `CardPan` is transient; `toPersistable()` only returns token + display.
-- **Checkout and webhooks** — `@eristack/payment-manager` owns intents, PSP drivers, and gateway event history; this package models what may live in Postgres after tokenization.
+- **Checkout and webhooks** — `@eristack/payments/payment-manager` owns intents, PSP drivers, and gateway event history; this package models what may live in Postgres after tokenization.
 
 ## Exports
 
@@ -30,8 +30,9 @@ Browser PSP.js → your API stores toPersistable() → charge via payment-manage
 
 | Need | Package |
 | --- | --- |
-| Charge intents + webhooks | [`@eristack/payment-manager`](/docs/payment-manager/getting-started) |
+| Charge intents + webhooks | [`@eristack/payments/payment-manager`](/docs/payments/payment-manager/getting-started) |
 | Line totals on invoices | [`@eristack/money`](/docs/money) + [`@eristack/qups`](/docs/qups) |
 | PAN rejection middleware | `createRejectRawPanMiddleware` on Express before payment routes |
 
 Next: [Getting started](./getting-started.md) · [Security & PCI scope](./security.md)
+

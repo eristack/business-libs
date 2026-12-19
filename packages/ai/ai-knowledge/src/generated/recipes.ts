@@ -554,10 +554,10 @@ export const recipes = [
       "capture payment",
       "online payment"
     ],
-    "rationale": "Use @eristack/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payment-manager#payment-manager-core.",
+    "rationale": "Use @eristack/payments/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payments#payment-manager-core.",
     "packages": [
       {
-        "name": "@eristack/payment-manager",
+        "name": "@eristack/payments",
         "skills": [
           "payment-manager-core",
           "payment-manager-adapters"
