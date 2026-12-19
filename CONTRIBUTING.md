@@ -124,3 +124,7 @@ feature/* ──PR──► main ──► Version Packages PR ──merge──
 | Release published | `check-skills.yml`: `intent stale` review PR |
 
 Node 22. Turbo cache is restored across runs; `typecheck` ignores docs/skills/knowledge so docs-only edits hit cache.
+
+## Reporting bugs and ideas
+
+Open a **[GitHub issue](https://github.com/eristack/business-libs/issues)**. Generate the body with `@eristack/ai-ticket-generator` (`pnpm eristack-ticket bug` or `suggest` with `--github-only`) and run the printed `gh issue create` command — see [GitHub issues](./packages/ai/ai-ticket-generator/docs/github-issues.md). Fixing PRs should reference the issue (`Fixes #…`).

@@ -7,7 +7,7 @@ Everything about **what to build next** lives here. Shipped truth lives in packa
 | [`roadmap.md`](./roadmap.md) | Principles, layers, Features gate, what we are not doing |
 | [`backlog.yaml`](./backlog.yaml) | **The** work queue — bugs, suggestions, packages, improvements |
 | [`ideas.md`](./ideas.md) | Unpromoted `@eristack/*` package candidates |
-| `items/` | Long-form detail for a backlog item (consumer tickets land here) |
+| `items/` | Optional long-form notes for an internal backlog row (not a duplicate of GitHub issues) |
 | `wip/<topic>/` | Scratch notes while an item is in progress — deleted when it ships |
 
 ## Work loop (human or agent)
@@ -21,7 +21,8 @@ Everything about **what to build next** lives here. Shipped truth lives in packa
 
 | Source | Do |
 | --- | --- |
-| Consumer ticket from `@eristack/ai-ticket-generator` (`.eristack/tickets/*.md`) | Copy into `items/`, add a backlog row with `detail: items/<file>.md` |
+| Bug or suggestion against `@eristack/*` | **[GitHub issue](https://github.com/eristack/business-libs/issues)** — body from `@eristack/ai-ticket-generator` (`--github-only` + `gh issue create`). Fix with `Fixes #n` in the PR. |
+| Multi-PR / internal program | Optional `backlog.yaml` row with `issue: <number>` and/or `detail: items/…` |
 | Package idea | Row in `ideas.md`; promote to `backlog.yaml` with `kind: package` when scheduled |
 | Audit finding | Backlog row directly — no separate audit folder |
 

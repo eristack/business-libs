@@ -25,6 +25,9 @@ for (const [i, item] of items.entries()) {
   if (!STATUSES.has(item.status)) errors.push(`${at}: status must be one of ${[...STATUSES].join(", ")}`);
   if (!Number.isInteger(item.priority) || item.priority < 1) errors.push(`${at}: priority must be an integer ≥ 1`);
   if (!item.title) errors.push(`${at}: title is required`);
+  if (item.issue != null && (!Number.isInteger(item.issue) || item.issue < 1)) {
+    errors.push(`${at}: issue must be a positive integer when set`);
+  }
   if (item.detail) {
     details.add(path.normalize(item.detail));
     if (!fs.existsSync(path.join(planningDir, item.detail))) errors.push(`${at}: detail ${item.detail} not found`);

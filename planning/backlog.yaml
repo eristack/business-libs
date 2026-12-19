@@ -1,7 +1,8 @@
 # Single work queue for this repo. Agents pick the first `open` item by priority.
 # Statuses: open | in-progress | done. Done items move to archive/ (or are deleted) in the commit that ships them.
 # kind: bug | suggestion | package | improvement | chore
-# detail: optional path under planning/items/ for anything longer than notes.
+# detail: optional path under planning/items/ for internal notes.
+# issue: optional GitHub issue number when tracking multi-PR work (consumer reports start as issues, not backlog rows).
 # Validate: pnpm check --repo
 
 items:
