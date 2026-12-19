@@ -31,7 +31,7 @@ Do **not** use it for production auth, server validation, or deployed persistenc
 
 ## Deprecations
 
-- Store/contract root exports (errors, conflict JSON, store ports, list-filter helpers) move to `@eristack/runtime/store` with the group migration; import path unchanged until then.
+- Store contract (errors, conflict JSON, store ports, list-filter helpers, drizzle/express/nest/client/adapters) lives in `@eristack/runtime/store`; `@eristack/backseat` root and legacy subpaths re-export with `@deprecated` until a later release.
 - Package adapters move to `@eristack/backseat/modules/<pkg>` with the group migration.
 - Dropped adapters (no replacement; Backseat is a frozen dev tool): `financial-ledger`, `stock-movement`, `valuations`, `payment-manager`.
 

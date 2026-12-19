@@ -1,7 +1,7 @@
 import { createCrudRouteHandlers, wrapHandler } from "./handlers/crud.js";
 import { createHandlerContext } from "./context.js";
 import { BackseatRouter, normalizeApiPath } from "./router.js";
-import { toBackseatErrorResponse } from "./errors.js";
+import { toBackseatErrorResponse } from "@eristack/runtime/store";
 import { buildRoutesSnapshot, listRoutesMeta } from "./routes-meta.js";
 import { entityIdFactory } from "@eristack/primitives/entity-id";
 import type {

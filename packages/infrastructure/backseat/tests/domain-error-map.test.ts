@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { PolicyDeniedError } from "../../../groups/access/src/abac/core/errors.js";
 import { BusinessPolicyDeniedError } from "../../../groups/access/src/pbac/core/errors.js";
 import { ForbiddenError } from "../../../groups/access/src/rbac/core/errors.js";
-import { BackseatVersionConflictError } from "../src/core/errors.js";
+import { BackseatVersionConflictError } from "../src/index.js";
 import {
   createAsyncHandler,
   createErrorCatalog,

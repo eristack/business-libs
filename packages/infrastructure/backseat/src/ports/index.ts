@@ -1,6 +1,7 @@
+/** @deprecated Import from `@eristack/runtime/store`. */
 export {
   asCollectionDocumentStore,
   type CollectionDocumentStore,
   type DocumentStore,
   type DocumentTransactionalStore,
-} from "./document-store.js";
+} from "@eristack/runtime/store";

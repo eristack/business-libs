@@ -5,6 +5,7 @@ export {
   queryParam,
   queryParams,
 } from "./core/context.js";
+/** @deprecated Import from `@eristack/runtime/store`. */
 export {
   BackseatConflictError,
   BackseatError,
@@ -12,13 +13,15 @@ export {
   BackseatValidationError,
   BackseatVersionConflictError,
   toBackseatErrorResponse,
-} from "./core/errors.js";
+} from "@eristack/runtime/store";
+/** @deprecated Import from `@eristack/runtime/store`. */
 export {
   BackseatErrorCodes,
   jsonError,
   versionConflict,
-} from "./core/json-error.js";
-export type { JsonErrorBody, JsonErrorInput } from "./core/json-error.js";
+} from "@eristack/runtime/store";
+/** @deprecated Import from `@eristack/runtime/store`. */
+export type { JsonErrorBody, JsonErrorInput } from "@eristack/runtime/store";
 export {
   buildRoutesSnapshot,
   diffRoutesSnapshots,
@@ -33,7 +36,8 @@ export type {
   RouteDiffKind,
   RoutesSnapshot,
 } from "./core/routes-meta.js";
-export { applyCollectionFilter, parseListFilter } from "./core/filter.js";
+/** @deprecated Import from `@eristack/runtime/store`. */
+export { applyCollectionFilter, parseListFilter } from "@eristack/runtime/store";
 export { createCrudHandlers, createCrudRouteHandlers } from "./core/handlers/crud.js";
 export { BackseatRouter, normalizeApiPath } from "./core/router.js";
 
@@ -41,30 +45,35 @@ export type {
   Backseat,
   BackseatActionContext,
   BackseatActionHandler,
-  BackseatCollectionFilter,
-  BackseatCollectionOptions,
-  BackseatDocument,
-  BackseatErrorBody,
   BackseatHandler,
   BackseatHandlerContext,
   BackseatRequest,
   BackseatResponse,
   BackseatSeedSource,
-  BackseatSnapshot,
-  BackseatStore,
   CreateBackseatOptions,
   CrudHandlers,
   HttpMethod,
   RouteDefinition,
-  TransactionalStore,
 } from "./core/types.js";
 
+/** @deprecated Import from `@eristack/runtime/store`. */
+export type {
+  BackseatCollectionFilter,
+  BackseatCollectionOptions,
+  BackseatDocument,
+  BackseatErrorBody,
+  BackseatSnapshot,
+  BackseatStore,
+  TransactionalStore,
+} from "@eristack/runtime/store";
+
+/** @deprecated Import from `@eristack/runtime/store`. */
 export {
   asCollectionDocumentStore,
   type CollectionDocumentStore,
   type DocumentStore,
   type DocumentTransactionalStore,
-} from "./ports/document-store.js";
+} from "@eristack/runtime/store";
 
 /** @deprecated Use createBackseat — kept for transitional imports. */
 export const BACKSEAT_PACKAGE = "@eristack/backseat" as const;

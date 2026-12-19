@@ -1,10 +1,13 @@
-import { applyCollectionFilter } from "./filter.js";
+import { applyCollectionFilter } from "@eristack/runtime/store";
 import {
   cloneCollectionMap,
   runAtomicTransaction,
-} from "./atomic.js";
+} from "@eristack/runtime/store/atomic";
 import type { BackseatDocument, BackseatSnapshot, BackseatStore } from "./types.js";
-import { BackseatConflictError, BackseatNotFoundError } from "./errors.js";
+import {
+  BackseatConflictError,
+  BackseatNotFoundError,
+} from "@eristack/runtime/store";
 
 /** In-process store for unit tests and Storybook — not the browser prototype default. */
 export function createMemoryBackseatStore(): BackseatStore {

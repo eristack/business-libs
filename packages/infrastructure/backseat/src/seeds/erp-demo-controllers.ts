@@ -1,5 +1,5 @@
 import type { Backseat } from "../core/types.js";
-import { BackseatErrorCodes, jsonError } from "../core/json-error.js";
+import { BackseatErrorCodes, jsonError } from "@eristack/runtime/store";
 
 /** Document workflow routes for the ERP demo seed (list → edit → submit → approve). */
 export function registerErpDemoControllers(api: Backseat): void {

@@ -1,6 +1,7 @@
+/** @deprecated Import from `@eristack/runtime/store/drizzle`. */
 export {
   createBackseatDocumentTables,
   type BackseatDocumentTables,
   type BackseatDrizzleDialect,
-} from "./tables.js";
-export { createDrizzleBackseatStore } from "./store.js";
+  createDrizzleBackseatStore,
+} from "@eristack/runtime/store/drizzle";

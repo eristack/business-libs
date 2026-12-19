@@ -1,3 +1,4 @@
+/** @deprecated Import from `@eristack/runtime/store/nest`. */
 export {
   createDomainErrorExceptionFilter,
   toDomainHttpException,
@@ -6,4 +7,4 @@ export {
   type DomainErrorEnvelope,
   type DomainErrorMapping,
   type MapDomainErrorOptions,
-} from "./domain-error.js";
+} from "@eristack/runtime/store/nest";

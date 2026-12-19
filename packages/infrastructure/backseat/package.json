@@ -354,9 +354,6 @@
     "@eristack/files": "^0.1.0"
   },
   "peerDependenciesMeta": {
-    "@eristack/runtime": {
-      "optional": true
-    },
     "@eristack/access": {
       "optional": true
     },
@@ -403,7 +400,11 @@
     "typescript": "catalog:",
     "vitest": "^4.1.10",
     "fake-indexeddb": "^6.0.0",
-    "@eristack/primitives": "workspace:*"
+    "@eristack/primitives": "workspace:*",
+    "@eristack/access": "workspace:*",
+    "@eristack/business": "workspace:*",
+    "@eristack/files": "workspace:*",
+    "@eristack/runtime": "workspace:*"
   },
   "license": "MIT"
 }

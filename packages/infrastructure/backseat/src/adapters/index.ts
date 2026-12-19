@@ -1,5 +1,7 @@
-export { asDate, asNullableDate } from "./serialize.js";
+/** @deprecated Import from `@eristack/runtime/store/adapters`. */
 export {
+  asDate,
+  asNullableDate,
   registerRestLikeRoutes,
   toBackseatResponse,
   toRestLikeRequest,
@@ -7,8 +9,6 @@ export {
   type RestLikeResponse,
   type RestLikeRoute,
   type RestLikeSetCookie,
-} from "./rest-bridge.js";
-export {
   normalizeBasePath,
   joinRoutePath,
   validationError,
@@ -19,4 +19,4 @@ export {
   jsonError,
   versionConflict,
   BackseatErrorCodes,
-} from "./register-helpers.js";
+} from "@eristack/runtime/store/adapters";
