@@ -187,4 +187,3 @@ Each UI library has `packages/ui/<name>/docs/getting-started.md` — install lin
 - `@eristack/line-grid` composes the operator later; v0.1 documents the contract (`commit` → `patchLine`).
 - Stay table-agnostic (descriptor + `(row, col)`). Native text cells first; Select implements `SpreadsheetCellEditor`.
 - Name collision: `@eristack/spreadsheet-render` is **xlsx/csv export only**.
-
