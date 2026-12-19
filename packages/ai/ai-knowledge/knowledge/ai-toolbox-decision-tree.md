@@ -12,7 +12,7 @@ Start here
             → @eristack/ai-ticket-generator (portable .md ticket + ticket.yaml)
 ```
 
-Project memory, backlog, and CI are not Eristack packages: use your repo's own planning files, issue tracker, and scripts. (`@eristack/ai-dev` and `@eristack/ai-workflow` are deprecated.)
+Project memory, backlog, and CI are not Eristack packages: use your repo's own planning files, issue tracker, and scripts.
 
 ---
 
