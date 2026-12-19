@@ -29,7 +29,7 @@ A bug ticket is a portable repro + fix plan. Prefer observed facts over speculat
 
 ```bash
 pnpm eristack-ticket bug \
-  --package @eristack/jwt-auth \
+  --package @eristack/access \
   --title "Refresh reuse not revoked" \
   --summary "Second use of an old refresh tip still issued tokens" \
   --version 0.1.0 \

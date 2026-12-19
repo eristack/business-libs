@@ -21,14 +21,14 @@ pnpm exec eristack-ticket check
 pnpm add -D @eristack/ai-ticket-generator
 
 pnpm eristack-ticket bug \
-  --package @eristack/money \
+  --package @eristack/primitives \
   --title "…" \
   --summary "…" \
   --step "…" \
   --fix-plan "…"
 
 pnpm eristack-ticket suggest \
-  --package @eristack/data-grid \
+  --package @eristack/runtime \
   --title "…" \
   --summary "…"
 ```

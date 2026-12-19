@@ -46,7 +46,7 @@ skills:
 pnpm eristack-ticket subscribe --all
 
 # One package
-pnpm eristack-ticket subscribe --package @eristack/money
+pnpm eristack-ticket subscribe --package @eristack/primitives
 
 # CI / local check
 pnpm exec eristack-ticket check

@@ -36,7 +36,7 @@ A suggestion ticket is a feature ask with a **feasibility gate** and an implemen
 
 ```bash
 pnpm eristack-ticket suggest \
-  --package @eristack/data-grid \
+  --package @eristack/runtime \
   --title "Commit-on-blur helper" \
   --summary "Documented helper that commits draft search on blur" \
   --user-story "As a grid author I want blur to commit without custom glue" \

@@ -10,7 +10,7 @@ sidebar_position: 7
 
 ```bash
 pnpm eristack-ticket bug \
-  --package @eristack/jwt-auth \
+  --package @eristack/access \
   --title "Refresh reuse not revoked" \
   --summary "Replayed refresh tip minted a new session" \
   --version 0.1.0 \
@@ -30,7 +30,7 @@ Send `.eristack/tickets/<id>.md` to the maintainer listed in `packages/service/j
 
 ```bash
 pnpm eristack-ticket suggest \
-  --package @eristack/data-grid \
+  --package @eristack/runtime \
   --title "Commit-on-blur helper" \
   --summary "Optional blur commit for draft search" \
   --user-story "As a grid author I want blur to commit without custom glue" \
