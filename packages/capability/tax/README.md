@@ -1,5 +1,7 @@
 # @eristack/tax
 
+> **Deprecated.** This package has moved to `@eristack/business/tax`. This is the last release of `@eristack/tax`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Tax **codes** and **effective-dated rate schedules**. Rate math delegates to `@eristack/money` `Tax.onExclusive` — not Avalara.
 
 ```ts

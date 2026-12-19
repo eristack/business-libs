@@ -1,5 +1,7 @@
 # @eristack/spreadsheet-operator
 
+> **Deprecated.** This package has moved to `@eristack/ui/spreadsheet-operator`. This is the last release of `@eristack/spreadsheet-operator`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Headless Excel-like keyboard operator for in-browser ERP grids — one active grid per scope, cell coordinates, Enter / Tab / Esc state machine, plus a React adapter (`./react`) with an ARIA `grid` table, roving-tabindex cells, and a native text editor.
 
 ```bash

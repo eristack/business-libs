@@ -1,5 +1,7 @@
 # @eristack/rounding-policy
 
+> **Deprecated.** This package has moved to `@eristack/business/rounding-policy`. This is the last release of `@eristack/rounding-policy`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Named company rounding profiles that resolve to `@eristack/money` `Rounding` operators — no duplicate math.
 
 ```ts

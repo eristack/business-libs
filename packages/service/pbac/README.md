@@ -1,5 +1,7 @@
 # @eristack/pbac
 
+> **Deprecated.** This package has moved to `@eristack/access/pbac`. This is the last release of `@eristack/pbac`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Policy-based (software) access control: **business document rules** that return
 true or false — usually **not** tied to a specific user.
 

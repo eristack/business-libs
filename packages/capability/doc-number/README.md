@@ -1,5 +1,7 @@
 # @eristack/doc-number
 
+> **Deprecated.** This package has moved to `@eristack/business/doc-number`. This is the last release of `@eristack/doc-number`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Document number format, parse, and sequence primitives for ERP-style apps.
 
 - Token patterns: `{YYYY}`, `{YY}`, `{MM}`, `{DD}`, `{SEQ}` / `{SEQ:n}`

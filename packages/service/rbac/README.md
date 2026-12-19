@@ -1,5 +1,7 @@
 # @eristack/rbac
 
+> **Deprecated.** This package has moved to `@eristack/access/rbac`. This is the last release of `@eristack/rbac`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Role-based access control: **subjects → roles → permissions**, where every
 permission answer is a boolean (allowed or not).
 

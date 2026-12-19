@@ -1,5 +1,7 @@
 # @eristack/multitab
 
+> **Deprecated.** This package has moved to `@eristack/ui/multitab`. This is the last release of `@eristack/multitab`. See the old-to-new import table in `@eristack/ai-knowledge#upgrading-eristack`.
+
 Headless multi-tab workspace for dense ERP React apps.
 
 Open purchase orders, goods receipts, and invoices in tabs on one page. Sync active tab with TanStack Router, persist open tabs to `localStorage`, and guard dirty closes — without baking in shadcn markup.
