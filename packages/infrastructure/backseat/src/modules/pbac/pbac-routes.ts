@@ -1,10 +1,10 @@
 import {
   businessPolicyDenied,
   requireParam,
-} from "@eristack/runtime/store/adapters";
-import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
-import { BusinessPolicyDeniedError } from "../core/errors.js";
-import type { Pbac, PbacInput } from "../core/types.js";
+} from "../../adapters/index.js";
+import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
+import { BusinessPolicyDeniedError } from "@eristack/access/pbac";
+import type { Pbac, PbacInput } from "@eristack/access/pbac";
 
 export function createPbacRoutes(pbac: Pbac) {
   return [
@@ -29,8 +29,14 @@ export function createPbacRoutes(pbac: Pbac) {
           await pbac.authorize(policyId, ctx.json<PbacInput>());
           return { status: 204, body: null };
         } catch (error) {
-          if (error instanceof BusinessPolicyDeniedError) {
-            return businessPolicyDenied(error.policyId, error.reason);
+          const denied =
+            error instanceof BusinessPolicyDeniedError ||
+            (error instanceof Error &&
+              error.name === "BusinessPolicyDeniedError" &&
+              "policyId" in error);
+          if (denied) {
+            const e = error as BusinessPolicyDeniedError;
+            return businessPolicyDenied(e.policyId, e.reason);
           }
           throw error;
         }

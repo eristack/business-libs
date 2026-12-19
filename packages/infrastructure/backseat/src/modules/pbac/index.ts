@@ -1,5 +1,5 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
 
 /**
  * @deprecated Moves to @eristack/backseat/modules/pbac with the group migration (old path stays until then).

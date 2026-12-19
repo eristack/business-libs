@@ -1,7 +1,7 @@
-import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
-import type { Backseat } from "@eristack/backseat";
-import { createPbac } from "../core/create-pbac.js";
-import type { Pbac, PbacInput } from "../core/types.js";
+import { registerMountedRoutes } from "../../adapters/index.js";
+import type { Backseat } from "../../core/types.js";
+import { createPbac } from "@eristack/access/pbac";
+import type { Pbac, PbacInput } from "@eristack/access/pbac";
 import { createPbacRoutes } from "./pbac-routes.js";
 
 export type RegisterPbacBackseatOptions = {

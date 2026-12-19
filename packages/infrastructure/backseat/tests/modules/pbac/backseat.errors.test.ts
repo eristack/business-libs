@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createBackseat } from "@eristack/backseat";
 import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import { createPbac, documents } from "../../src/pbac/index.js";
-import { registerPbacBackseat } from "../../src/pbac/backseat/register.js";
+import { createPbac, documents } from "../../../../../groups/access/src/pbac/index.js";
+import { registerPbacBackseat } from "../../../src/modules/pbac/register.js";
 
 describe("pbac backseat authorize errors", () => {
   it("returns BUSINESS_POLICY_DENIED JSON on illegal transition", async () => {

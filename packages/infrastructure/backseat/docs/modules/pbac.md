@@ -3,7 +3,7 @@ title: Backseat adapter
 description: Package-unique defaults — full guide is ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/access/pbac/backseat` moves to `@eristack/backseat/modules/pbac` with the group migration; it keeps working until then.
+> **Deprecated path.** `@eristack/backseat/modules/pbac` moves to `@eristack/backseat/modules/pbac` with the group migration; it keeps working until then.
 
 # Backseat adapter
 
@@ -11,7 +11,7 @@ description: Package-unique defaults — full guide is ai-knowledge upgrading §
 
 | This package | Value |
 | --- | --- |
-| Imports | `@eristack/access/pbac/backseat`, `@eristack/access/pbac/backseat/store` |
+| Imports | `@eristack/backseat/modules/pbac`, `@eristack/backseat/modules/pbac/store` |
 | Factories | `createBackseatPbacContext()` / `createIndexedDbPbacContext({ dbName })` |
 | Register | `registerPbacBackseat(api, { pbac, basePath? })` |
 | Default `basePath` | `/pbac` |
