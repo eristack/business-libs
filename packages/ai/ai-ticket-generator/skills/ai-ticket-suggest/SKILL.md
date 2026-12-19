@@ -36,9 +36,7 @@ Use `assessFeasibility(input, loadSubscription(pkgDir))`.
 2. Restate the user story + proposed behavior/API.
 3. Run feasibility; explain the rationale to the user.
 4. If `possible` / `partial`, write an implementation sketch (files, APIs, tests).
-5. **business-libs maintainers:** copy the file to `planning/items/`, add a
-   `planning/backlog.yaml` row (`kind: suggestion`, `detail: items/<id>.md`), run `pnpm check --repo`.
-6. Emit the ticket file:
+5. Emit the GitHub issue draft:
 
 ```bash
 pnpm eristack-ticket suggest \
@@ -48,8 +46,9 @@ pnpm eristack-ticket suggest \
   --user-story "…" \
   --behavior "…" \
   --api "…" \
-  --sketch "…"
+  --sketch "…" \
+  --github-only
 ```
 
-7. Hand the path to the user for maintainer delivery. Do **not** implement when
-   feasibility is `unlikely` or `needs-decision` unless a maintainer overrides.
+6. Open with the printed **`gh issue create`** on eristack/business-libs (label `enhancement`).
+7. **business-libs maintainers:** triage on GitHub; use `planning/backlog.yaml` with `issue: n` only for multi-PR work. Do **not** implement when feasibility is `unlikely` or `needs-decision` unless a maintainer overrides.

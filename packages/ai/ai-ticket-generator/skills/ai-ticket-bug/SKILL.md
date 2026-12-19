@@ -16,8 +16,8 @@ sources:
 
 ## Goal
 
-Produce **one markdown file** under `.eristack/tickets/` that a maintainer can
-drop into an agent session and fix immediately.
+Produce a **GitHub issue draft** under `.eristack/tickets/` (`<id>.github-issue.md` +
+manifest with `gh issue create`) for [eristack/business-libs](https://github.com/eristack/business-libs/issues).
 
 ## Required sections
 
@@ -47,10 +47,11 @@ pnpm eristack-ticket bug \
   --actual "…" \
   --scenario "…" \
   --logs @./error.log \
-  --fix-plan "…"
+  --fix-plan "…" \
+  --github-only
 ```
 
-Or call `createBugTicket` + `writeTicketFile` from `@eristack/ai-ticket-generator`.
+Or `createBugTicket` + `writeTicketFile(cwd, ticket, { githubOnly: true })`.
 
-5. **business-libs maintainers:** copy the file to `planning/items/`, add a `planning/backlog.yaml` row (`kind: bug`, `priority: 1`, `detail: items/<id>.md`), run `pnpm check --repo`.
-6. Tell the user the file path and that they can email/attach it to maintainers.
+5. Run the printed **`gh issue create`** command (or paste `.github-issue.md` into a new issue). Package is in the title; label `bug`.
+6. **business-libs maintainers:** triage on GitHub; fix with `Fixes #n` in the PR. Use `planning/backlog.yaml` + `issue: n` only for multi-step internal tracking — not a copy of the issue body.

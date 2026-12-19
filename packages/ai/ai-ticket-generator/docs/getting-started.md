@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Getting started
 
-`@eristack/ai-ticket-generator` produces **portable markdown tickets** (`.eristack/tickets/<id>.md`) for bugs and feature suggestions, with feasibility gates for suggestions. Every publishable `@eristack/*` package must ship **`ticket.yaml`** — CI enforces it via `pnpm exec eristack-ticket check`.
+`@eristack/ai-ticket-generator` turns bug reports and ideas into **GitHub issue drafts** (`.eristack/tickets/<id>.github-issue.md` + a `gh issue create` manifest). Optional portable `.md` files remain for email attach. Every publishable `@eristack/*` package must ship **`ticket.yaml`** — CI enforces it via `pnpm exec eristack-ticket check`. See [GitHub issues](./github-issues.md).
 
 ---
 

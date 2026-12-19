@@ -13,11 +13,10 @@ How tickets move from reporter → file → maintainer → agent fix.
 ```text
 1. Reporter hits a bug / has an idea
 2. Agent or human runs Intent skill / CLI / library
-3. Facts collected → validateTicket → writeTicketFile
-4. Reporter reviews .eristack/tickets/<id>.md and sends it
-5. Maintainer opens ticket in an agent session
-6. Agent loads skills from ticket.yaml → reproduces → fixes → tests
-7. Human reviews PR (humans own git in this repo)
+3. Facts collected → validateTicket → writeTicketFile (GitHub issue body + manifest)
+4. Reporter runs `gh issue create` on eristack/business-libs (or maintainer does)
+5. Maintainer triages in GitHub; agent loads skills from ticket.yaml on the linked PR
+6. Fix branch → PR with Fixes #n → review → release
 ```
 
 ## Generating (consumer / support agent)
@@ -98,13 +97,15 @@ Do not commit secrets into ticket logs (tokens, passwords). Redact before write.
 
 ## Maintainer intake (business-libs)
 
+**Primary:** [GitHub issues](https://github.com/eristack/business-libs/issues) — see [GitHub issues](./github-issues.md).
+
 | Step | Action |
 | --- | --- |
-| 1 | Copy the ticket into `planning/items/<ticket-id>.md` |
-| 2 | Add a `planning/backlog.yaml` row: `id`, `kind: bug` or `suggestion`, `priority`, `status: open`, `package`, `detail: items/<ticket-id>.md` |
-| 3 | Run `pnpm check --repo` |
+| 1 | Triage in GitHub (labels, assignment, ask for repro) |
+| 2 | Fix with **`Fixes #<n>`** in the PR |
+| 3 | Optional internal queue: `planning/backlog.yaml` row with `issue: <n>` for multi-PR work only |
 
-Bugs usually take `priority: 1`. When the fix ships, delete the backlog row and the item file in the same commit.
+Do **not** duplicate issue bodies into `planning/items/` unless you need a long internal program note unrelated to GitHub.
 
 ## Next steps
 
