@@ -1,8 +1,8 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import { createMemoryStorageDriver } from "../core/memory-driver.js";
-import { createFileManager } from "../core/create-file-manager.js";
-import type { FileManager, StorageDriver } from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
+import { createMemoryStorageDriver } from "@eristack/files/file-manager/testing";
+import { createFileManager } from "@eristack/files/file-manager";
+import type { FileManager, StorageDriver } from "@eristack/files/file-manager";
 import { createBackseatFileRecordStore } from "./file-record-store.js";
 
 /**

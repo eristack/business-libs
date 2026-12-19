@@ -1,7 +1,7 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
-import { createMemoryStorageDriver } from "../../core/memory-driver.js";
-import { createFileManager } from "../../core/create-file-manager.js";
-import type { FileManager, StorageDriver } from "../../core/types.js";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
+import { createMemoryStorageDriver } from "@eristack/files/file-manager/testing";
+import { createFileManager } from "@eristack/files/file-manager";
+import type { FileManager, StorageDriver } from "@eristack/files/file-manager";
 import { createBackseatFileRecordStore } from "../file-record-store.js";
 
 export type CreateIndexedDbFileManagerStoresOptions = {

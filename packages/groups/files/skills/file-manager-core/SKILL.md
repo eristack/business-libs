@@ -57,5 +57,5 @@ import {
 } from "@eristack/files/file-manager/testing";
 ```
 
-Load `file-manager-adapters` for Express, client, React dev panel, and `@eristack/files/file-manager/backseat` (deprecated, see docs) for Horizon A.
+Load `file-manager-adapters` for Express, client, React dev panel, and `@eristack/backseat/modules/file-manager` (deprecated, see docs) for Horizon A.
 

@@ -25,7 +25,7 @@ pnpm add @eristack/files/file-manager @aws-sdk/client-s3 @aws-sdk/s3-request-pre
 | `@eristack/files/file-manager/express` | `express` |
 | `@eristack/files/file-manager/client` | — |
 | `@eristack/files/file-manager/react` | `react`, `@tanstack/react-query` |
-| `@eristack/files/file-manager/backseat` | `@eristack/backseat` |
+| `@eristack/backseat/modules/file-manager` | `@eristack/backseat` |
 
 Dialect: **`"pgsql"`** for Postgres.
 
@@ -152,7 +152,7 @@ const { url } = await fileManager.resolveDownloadUrl(invoice.attachmentFileId!);
 ## 6. Horizon A (optional)
 
 ```ts
-import { registerFileManagerBackseat } from "@eristack/files/file-manager/backseat";
+import { registerFileManagerBackseat } from "@eristack/backseat/modules/file-manager";
 
 registerFileManagerBackseat(api, { basePath: "/files" });
 ```

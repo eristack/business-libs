@@ -15,8 +15,8 @@ Store blobs in **S3** (or a test memory driver), track metadata in **`file_manag
 | `@eristack/files/file-manager/express` | `createFileManagerRouter` |
 | `@eristack/files/file-manager/client` | presign + `uploadViaPresign` |
 | `@eristack/files/file-manager/react` | dropzone + `FileManagerDevPanel` |
-| `@eristack/files/file-manager/backseat` | Horizon A `/files` on Backseat |
-| `@eristack/files/file-manager/backseat/store` | IndexedDB metadata (`createIndexedDbFileManagerStores`) |
+| `@eristack/backseat/modules/file-manager` | Horizon A `/files` on Backseat |
+| `@eristack/backseat/modules/file-manager/store` | IndexedDB metadata (`createIndexedDbFileManagerStores`) |
 
 Production: **Drizzle + Postgres + S3**. Memory driver/store is **tests and Backseat prototypes only**.
 

@@ -77,7 +77,7 @@ Always call **`completeUpload`** after a successful presigned PUT so metadata mo
 ## Backseat prototype
 
 ```ts
-import { registerFileManagerBackseat } from "@eristack/files/file-manager/backseat";
+import { registerFileManagerBackseat } from "@eristack/backseat/modules/file-manager";
 
 registerFileManagerBackseat(api, { basePath: "/files" });
 ```

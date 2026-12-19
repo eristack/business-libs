@@ -1,7 +1,7 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { parseFileRef, serializeFileRef } from "../core/file-ref.js";
-import { FileDuplicateClientUploadIdError } from "../core/duplicate-upload.js";
-import type { FileRecordStore, FileStatus, StoredFile } from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import { parseFileRef, serializeFileRef } from "@eristack/files/file-manager";
+import { FileDuplicateClientUploadIdError } from "@eristack/files/file-manager";
+import type { FileRecordStore, FileStatus, StoredFile } from "@eristack/files/file-manager";
 import { FILE_MANAGER_COLLECTIONS } from "./collections.js";
 
 type FileDoc = {

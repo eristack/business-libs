@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { createBackseat } from "@eristack/backseat";
 import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import { memoryPutViaPresignedUrl } from "../../src/file-manager/testing/index.js";
+import { memoryPutViaPresignedUrl } from "../../../../../groups/files/src/file-manager/testing/index.js";
 import {
   createBackseatFileManagerStores,
   registerFileManagerBackseat,
-} from "../../src/file-manager/backseat/index.js";
+} from "../../../src/modules/file-manager/index.js";
 
 describe("file-manager backseat", () => {
   it("exports register and store factories", async () => {
-    const mod = await import("../../src/file-manager/backseat/index.js");
+    const mod = await import("../../../src/modules/file-manager/index.js");
     expect(mod.registerFileManagerBackseat).toBeTypeOf("function");
     expect(mod.createBackseatFileManagerStores).toBeTypeOf("function");
   });
