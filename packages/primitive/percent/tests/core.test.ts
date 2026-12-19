@@ -30,6 +30,15 @@ describe("@eristack/percent", () => {
     expect(() => parsePercent("%")).toThrow(PercentParseError);
     expect(() => parsePercent("abc%")).toThrow(PercentParseError);
     expect(() => parsePercent("-5%")).toThrow(/negative/i);
+    expect(() => parsePercent("NaN%")).toThrow(PercentParseError);
+    expect(() => parsePercent("Infinity")).toThrow(PercentParseError);
+    expect(() => parsePercent("Infinity%")).toThrow(PercentParseError);
+    expect(() => parsePercent("0x10")).toThrow(PercentParseError);
+  });
+
+  it("rejects malformed PercentInput objects with PercentParseError", () => {
+    expect(() => fromBasisPoints("")).toThrow(PercentParseError);
+    expect(() => parsePercent({ kind: "ratio", value: "abc" })).toThrow(PercentParseError);
   });
 
   it("parses zero percent", () => {
