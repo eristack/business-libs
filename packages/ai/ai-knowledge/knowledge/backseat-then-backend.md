@@ -100,7 +100,7 @@ Epoch bumps **after** atomic — separate store. Same order in Express transacti
 Wire one resource end-to-end so graduation keeps behavior:
 
 ```ts
-import { jsonError, versionConflict } from "@eristack/backseat";
+import { jsonError, versionConflict } from "@eristack/runtime/store";
 
 api.registerRoute({
   method: "PATCH",
@@ -264,7 +264,7 @@ Load `@eristack/runtime/store/drizzle` + `@eristack/backseat/workshop` for serve
 
 ### Domain document store port
 
-Hexagonal use cases should depend on **`CollectionDocumentStore`** (alias `DocumentStore`) — same methods as `BackseatStore` list/get/create/update/delete/`atomic`. Import types from `@eristack/backseat` or `@eristack/runtime/store`; wire `createDrizzleBackseatStore` / IndexedDB as adapters. Do not fork `TransactionalStore` shapes in app domain.
+Hexagonal use cases should depend on **`CollectionDocumentStore`** (alias `DocumentStore`) — same methods as `BackseatStore` list/get/create/update/delete/`atomic`. Import types from `@eristack/runtime/store`; wire `createDrizzleBackseatStore` / IndexedDB as adapters. Do not fork `TransactionalStore` shapes in app domain.
 
 Dual-target React transport: `createWorkshopClient` from `@eristack/runtime/store/client` (`mode: 'backseat' | 'express'`).
 

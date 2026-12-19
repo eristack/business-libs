@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "3ef35ea9e1ac2bd0",
+  "generatedAt": "a2c4017bc71c6655",
   "packages": [
     {
       "name": "@eristack/access",
@@ -171,10 +171,6 @@ export const catalog = {
       "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
-        "adapters",
-        "client",
-        "drizzle",
-        "express",
         "modules/abac",
         "modules/abac/store",
         "modules/data-grid",
@@ -195,8 +191,6 @@ export const catalog = {
         "modules/qups/store",
         "modules/rbac",
         "modules/rbac/store",
-        "nest",
-        "ports",
         "react",
         "seeds",
         "store",
@@ -1052,7 +1046,7 @@ export const catalog = {
           "id": "feedback-core",
           "name": "feedback-core",
           "packageName": "@eristack/ui",
-          "description": "@eristack/feedback createBusy().run(work, label) nested counter; runFeedbackSequence confirm→busy→callbacks; createProgressObserver for fetch/mutate/navigate signals. React BusyProvider/useBusyState. App owns lock UI and toasts. Pair with @eristack/backseat/express createErrorCatalog for B2 disposition. Use for ERP shell busy lock (3ss B1/B5).",
+          "description": "@eristack/feedback createBusy().run(work, label) nested counter; runFeedbackSequence confirm→busy→callbacks; createProgressObserver for fetch/mutate/navigate signals. React BusyProvider/useBusyState. App owns lock UI and toasts. Pair with @eristack/runtime/store/express createErrorCatalog for B2 disposition. Use for ERP shell busy lock (3ss B1/B5).",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#feedback-core"
         },

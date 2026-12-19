@@ -62,7 +62,7 @@ Same shape in Backseat and Express:
 Backseat helpers:
 
 ```ts
-import { jsonError, versionConflict, BackseatVersionConflictError } from "@eristack/backseat";
+import { jsonError, versionConflict, BackseatVersionConflictError } from "@eristack/runtime/store";
 
 return versionConflict("Job was modified");
 throw new BackseatVersionConflictError("Job was modified");
@@ -96,7 +96,7 @@ Typical job PATCH with status action, line recalc elsewhere, epoch bump after co
 ## Backseat handler (Horizon A)
 
 ```ts
-import { jsonError, versionConflict } from "@eristack/backseat";
+import { jsonError, versionConflict } from "@eristack/runtime/store";
 
 async function patchJob(ctx) {
   const { expectedVersion, action, ...patch } = await ctx.json();
@@ -270,7 +270,7 @@ if (result.ok) queryClient.setQueryData(["invoice", id], result.data);
 ## Related
 
 - [http-errors](./http-errors.md) — unified 409 JSON canon
-- `@eristack/backseat` — `jsonError`, `versionConflict`
+- `@eristack/runtime/store` — `jsonError`, `versionConflict`
 - `@eristack/ai-knowledge#document-lines-erp` — aggregate shapes
 - `@eristack/access/pbac` — business rules (separate from version conflict)
 - `@eristack/runtime/epoch` — list cache after writes

@@ -110,7 +110,7 @@ Response may include header `X-Epoch-Current: 5`. Client should **refetch** (inv
 
 ## Backseat helpers (Horizon A mock API)
 
-Import from `@eristack/backseat` or `@eristack/runtime/store/adapters`:
+Import from `@eristack/runtime/store` or `@eristack/runtime/store/adapters`:
 
 ```ts
 import {
@@ -118,7 +118,7 @@ import {
   versionConflict,
   BackseatErrorCodes,
   BackseatVersionConflictError,
-} from "@eristack/backseat";
+} from "@eristack/runtime/store";
 
 // Generic envelope
 return jsonError({
@@ -362,7 +362,7 @@ Use `resolveCachePolicy(scope, clientEpoch)` on read paths when you want **200**
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` pattern
 - [document-lines-erp](./document-lines-erp.md) — PATCH sequences on job/cost sheet
 - [backseat-then-backend](./backseat-then-backend.md) — Horizon A → B with same envelopes
-- `@eristack/backseat` — `jsonError`, `versionConflict`, register helpers
+- `@eristack/runtime/store` — `jsonError`, `versionConflict`; `@eristack/runtime/store/adapters` — register helpers
 - `@eristack/runtime/epoch` — `StaleEpochError`, `bumpMany`, cache policy
 - `@eristack/access/pbac` — `BUSINESS_POLICY_DENIED` on Express
 

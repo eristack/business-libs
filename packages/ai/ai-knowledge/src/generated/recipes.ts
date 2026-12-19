@@ -422,7 +422,7 @@ export const recipes = [
       "toast error message",
       "feedback sequence"
     ],
-    "rationale": "Platform seams: @eristack/ui/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/ui#feedback-core.",
+    "rationale": "Platform seams: @eristack/ui/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/runtime/store/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/ui#feedback-core.",
     "packages": [
       {
         "name": "@eristack/ui",

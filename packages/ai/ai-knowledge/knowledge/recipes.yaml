@@ -379,7 +379,7 @@ recipes:
       - feedback sequence
     rationale: >
       Platform seams: @eristack/ui/feedback createBusy/runFeedbackSequence for confirm→run→toast;
-      @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core
+      @eristack/runtime/store/express createErrorCatalog for HTTP + client disposition. Load feedback-core
       and #http-errors — not a second mapHandlerError.
       Load @eristack/ui#feedback-core.
     packages:

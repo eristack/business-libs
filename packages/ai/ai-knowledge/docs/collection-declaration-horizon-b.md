@@ -26,7 +26,7 @@ export const erpCollections = erpCollectionManifests([
 
 - **JSON blob path (workshop):** omit `row` — use `createDrizzleBackseatStore` + `backseat_documents` (`@eristack/runtime/store/drizzle`).
 - **Normalized tables:** implement `row.toRow` / `row.fromRow`; keep migrations in app `schema.ts` using `dialectText`, `dialectJsonMap`, etc.
-- **Domain port:** depend on `CollectionDocumentStore` from `@eristack/backseat` (same as `BackseatStore` pick).
+- **Domain port:** depend on `CollectionDocumentStore` from `@eristack/runtime/store` (same as `BackseatStore` pick).
 
 ## Wire Backseat
 

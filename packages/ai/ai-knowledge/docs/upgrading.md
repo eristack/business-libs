@@ -395,7 +395,7 @@ If your branch still has many `.changeset/*.md` files but **`main` already merge
 
 Pre-release `pnpm changeset status` may warn `0.0.0 vs ^0.1.0` until `@eristack/backseat@0.1.0` publishes — expected.
 
-**Export integrity:** after `pnpm build`, run `pnpm check`. CI enforces this — catches missing `./adapters` (and any undeclared subpath spine packages import). Published `@eristack/backseat@0.1.0` omitted `./adapters`; patch with `./adapters` in exports + dist required before spine `./backseat` works in Vite.
+**Export integrity:** after `pnpm build`, run `pnpm check`. Spine `./backseat` packages import `@eristack/runtime/store/adapters` — not `@eristack/backseat` shims.
 
 ### 5.3 Documenting releases (contributors)
 
