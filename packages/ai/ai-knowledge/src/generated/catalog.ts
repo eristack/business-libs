@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "5fcd6ff7cf828afb",
+  "generatedAt": "87e5fb5766fc6e54",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -40,7 +40,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/address",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Normalized postal addresses with ISO country codes — string fields, no geocoding",
       "slug": "address",
       "adapters": [
@@ -59,7 +59,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/ai-ticket-generator",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists",
       "slug": "ai-ticket-generator",
       "adapters": [],
@@ -258,7 +258,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/data-grid",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "description": "Dynamic list query primitives: multi-field filters, search mode, multi-sort, offset/cursor pagination for Eristack services and capabilities",
       "slug": "data-grid",
       "adapters": [
@@ -956,7 +956,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/money",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "description": "Money primitives for Eristack",
       "slug": "money",
       "adapters": [
@@ -1198,7 +1198,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/percent",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Percent and basis-point ratios as strings — tax, discount, markup without float literals",
       "slug": "percent",
       "adapters": [
@@ -1273,7 +1273,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/qups",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "description": "Quantity / unit price / subtotal (QUPS) with 2-of-3 sources of truth, plus modifiers and tax — business line pricing on @eristack/money",
       "slug": "qups",
       "adapters": [
@@ -1489,7 +1489,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/timestamp",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Business timestamps: UTC instants for facts, wall-clock for schedules (DST-safe)",
       "slug": "timestamp",
       "adapters": [

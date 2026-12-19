@@ -1,5 +1,11 @@
 # @eristack/data-grid
 
+## 0.2.7
+
+### Patch Changes
+
+- 448d985: The data-grid adapters skill points at wiring-production only.
+
 ## 0.2.6
 
 ### Patch Changes

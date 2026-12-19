@@ -1,5 +1,11 @@
 # @eristack/address
 
+## 0.1.2
+
+### Patch Changes
+
+- 027af2e: Address skill and country docs say two-letter codes are shape only; assigned countries go through @eristack/iso-3166 first.
+
 ## 0.1.1
 
 ### Patch Changes

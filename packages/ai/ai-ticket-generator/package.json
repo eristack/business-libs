@@ -1,6 +1,6 @@
 {
   "name": "@eristack/ai-ticket-generator",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists",
   "repository": {
     "type": "git",

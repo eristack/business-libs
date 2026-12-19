@@ -1,5 +1,11 @@
 # @eristack/timestamp
 
+## 0.1.6
+
+### Patch Changes
+
+- 780da6a: The timestamp core skill is the instant-vs-wall implementation. Topic pages are optional, not a required second load.
+
 ## 0.1.5
 
 ### Patch Changes
