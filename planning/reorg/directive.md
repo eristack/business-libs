@@ -115,7 +115,7 @@ Runtime still matters, but at the **subpath and optional-peer level**, not the p
 | `@eristack/primitives`                              | money, percent, fraction, timestamp, uom, dimension, geo, address, phone, email-address, person, contact, checksum, entity-id, currency-pair, business-calendar, fiscal-calendar, payment-instrument                                | Pure TS, same deps (`decimal.js`, optional `zod`), always consumed together | Largest win. Subpaths `primitives/money`, `primitives/money/drizzle`, `primitives/money/react`.       |
 | `@eristack/business`                                | qups, tax, rounding-policy, doc-number, doc-transitions, financial-ledger, stock-movement, valuations, hash-chained-ledger                                                                                                          | Money-driven business logic; consistent peer set (`money`, `drizzle-orm`)   | Fold `primitives` in as a hard dependency, not a peer.                                                |
 | `@eristack/access` | rbac, abac, pbac, jwt-auth, oauth, api-key | Responsibility: who may do what (identity, roles, policy, tokens) | Express/Nest/React adapters stay as subpaths. |
-| `@eristack/runtime` | rest, opinion, health, logger, vercel-adapters, rate-limit, idempotency, outbox, epoch, data-grid | Responsibility: how a service runs and serves lists (routes, health, logging, replay safety, data versions, list queries) | `data-grid` and `epoch` are borderline; Stage 2 decides. |
+| `@eristack/runtime` | rest, health, logger, vercel-adapters, rate-limit, idempotency, outbox, epoch, data-grid | Responsibility: how a service runs and serves lists (routes, health, logging, replay safety, data versions, list queries) | `data-grid` and `epoch` are borderline; Stage 2 decides. |
 | `@eristack/comms` | comms, email-template | Responsibility: outbound messages. Email, SMS, WhatsApp vendors are **subpaths**, not packages | See 4.2a vendor rule. |
 | `@eristack/payments` | payment-manager | Responsibility: taking payments. Gateways (Stripe, Xendit, …) are **subpaths** | See 4.2a vendor rule. |
 | `@eristack/files` | file-manager, pdf-render, spreadsheet-render | Responsibility: files and rendered documents. S3 is a **subpath** | See 4.2a vendor rule. |
@@ -310,6 +310,8 @@ Read-only. No code or config changes.
 | D7 | No independent versioning of core primitives; coupled versioning inside a group is accepted | Decided (planner) | `0.x`, one maintainer; Changesets still records per-area notes |
 | D8 | Drop UI source-distribution (shadcn-style) from the plan unless a consumer asks | Decided (planner) | Hypothetical (§7 trigger) |
 | D9 | Registry, CLI, second lockfile, consumer-side compilation remain parked (§7) | Decided | Stage 0 report §3 |
+| D10 | `opinion` moves from `runtime` to `business` (it is the ERP route table over pbac, data-grid, doc-transitions). Breaks the runtime -> access -> runtime cycle (`opinion`->`pbac`, `jwt-auth`->`data-grid`). Group graph must stay acyclic: primitives <- runtime <- access <- business <- drizzle, ui above | Decided | W9 |
+| D11 | P-a..P-d peer rules are not enforced as written: `react` peers on package roots are accepted (optional peer); `jwt-auth` `zod` required is to be made optional or documented in Stage 2 | Decided | W9 |
 
 Open, not blocking: exact subpath names inside each package (Stage 3); per-package size budgets (Stage 3).
 
