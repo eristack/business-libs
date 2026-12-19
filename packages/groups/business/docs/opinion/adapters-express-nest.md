@@ -1,6 +1,6 @@
 ---
 title: Express & Nest adapters
-description: mountOpinionRouter dispatches to @eristack/rest router — same pattern as other eristack Express mounts.
+description: mountOpinionRouter dispatches to @eristack/runtime/rest router — same pattern as other eristack Express mounts.
 ---
 
 # Express & Nest adapters
@@ -8,7 +8,7 @@ description: mountOpinionRouter dispatches to @eristack/rest router — same pat
 ## Express
 
 ```bash
-pnpm add @eristack/opinion @eristack/opinion/express @eristack/rest express
+pnpm add @eristack/business @eristack/runtime express
 ```
 
 ```ts
@@ -40,7 +40,7 @@ app.use("/api", mountOpinionRouter({ router: opinion, basePath: "/api" }));
 ## Nest
 
 ```bash
-pnpm add @eristack/opinion @eristack/opinion/nest
+pnpm add @eristack/business
 ```
 
 ```ts

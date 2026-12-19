@@ -8,16 +8,16 @@ sidebar_position: 3
 
 Complete path from format registration to allocating invoice numbers inside Drizzle transactions, plus admin HTTP for format CRUD. **`next()` never over HTTP** — allocation runs in the document-create transaction.
 
-Skill: `@eristack/doc-number#doc-number-adapters`.
+Skill: `@eristack/business/doc-number#doc-number-adapters`.
 
 ---
 
 ## Install and peers
 
 ```bash
-pnpm add @eristack/doc-number
+pnpm add @eristack/business
 pnpm add drizzle-orm postgres
-pnpm add @eristack/data-grid   # regular dependency of doc-number (listFormats)
+pnpm add @eristack/runtime   # regular dependency of doc-number (listFormats)
 ```
 
 | Entry | Peer |

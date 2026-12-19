@@ -22,7 +22,7 @@ One stream per **account and currency**. Multi-currency charts = parallel chains
 
 Internally the hash-chained service still stores **decimal strings** — Money is
 the typed boundary for apps. Hashed payloads must stay text (changing types
-invalidates chains). See [@eristack/money adapters](/docs/money/adapters)
+invalidates chains). See [@eristack/primitives/money adapters](/docs/money/adapters)
 § hash-chained ledgers.
 
 ## Hydrate on read

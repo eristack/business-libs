@@ -1,8 +1,8 @@
 ---
 name: financial-ledger-core
 description: >
-  @eristack/financial-ledger: createFinancialLedger post/list/snapshot/verify by
-  accountId+currency with @eristack/money. Default store is Drizzle — memory is
+  @eristack/business/financial-ledger: createFinancialLedger post/list/snapshot/verify by
+  accountId+currency with @eristack/primitives/money. Default store is Drizzle — memory is
   tests only.
 metadata:
   type: core

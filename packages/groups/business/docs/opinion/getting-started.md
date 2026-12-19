@@ -10,8 +10,8 @@ Opinionated ERP HTTP — install, mount Express routes, wire list + transition h
 ## Install
 
 ```bash
-pnpm add @eristack/opinion @eristack/rest express
-pnpm add @eristack/doc-transitions @eristack/pbac @eristack/data-grid @eristack/epoch
+pnpm add @eristack/business @eristack/runtime express
+pnpm add @eristack/business @eristack/access @eristack/runtime
 ```
 
 ## Document route map

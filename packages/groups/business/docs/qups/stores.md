@@ -93,7 +93,7 @@ Breaking change for apps that spread an older `qupsLineColumns` with per-field
 
 For gradual migration of **custom** money fields (not the built-in QUPS spread),
 use `@eristack/primitives/money/drizzle` `moneyNamingPresets.legacyQups` — see
-[@eristack/money Drizzle adapter](/docs/money/drizzle).
+[@eristack/primitives/money Drizzle adapter](/docs/money/drizzle).
 
 ## What gets stored
 
@@ -140,7 +140,7 @@ calc. Load Intent skill `qups-adapters` when you need them.
 
 - [Form & backend](./form-and-be.md)
 - [Recipes](./recipes.md)
-- [@eristack/money Drizzle adapter](/docs/money/drizzle)
+- [@eristack/primitives/money Drizzle adapter](/docs/money/drizzle)
 - Skill: `qups-adapters`
 
 

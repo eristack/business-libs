@@ -1,7 +1,7 @@
 ---
 name: doc-transitions-core
 description: >
-  @eristack/doc-transitions preset status graphs (publication, decision, journal,
+  @eristack/business/doc-transitions preset status graphs (publication, decision, journal,
   lock, outstanding) for pbac documents.transitions(). Use instead of copy-paste
   status tables when wiring ERP document PATCH actions.
 metadata:
@@ -11,7 +11,7 @@ sources:
   - packages/capability/doc-transitions/docs/index.md
 ---
 
-# @eristack/doc-transitions
+# @eristack/business/doc-transitions
 
 Import a preset graph and register it on PBAC — do not reinvent status vocabularies.
 
@@ -33,7 +33,7 @@ registerTransitionGraph(pbac, { entityKey: "price-list", graph: publicationGraph
 
 ## HTTP
 
-Mutations that change status use **`PATCH /:id/:action`** where `:action` matches graph action names (`post`, `submit`, `lock`, …). Load `@eristack/opinion#opinion-core` when scaffolding routes.
+Mutations that change status use **`PATCH /:id/:action`** where `:action` matches graph action names (`post`, `submit`, `lock`, …). Load `@eristack/business/opinion#opinion-core` when scaffolding routes.
 
 ## Checklist
 

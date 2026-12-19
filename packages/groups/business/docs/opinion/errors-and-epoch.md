@@ -1,6 +1,6 @@
 ---
 title: Errors & epoch
-description: "Use @eristack/rest / adapter jsonError envelopes — see @eristack/ai-knowledge#http-errors."
+description: "Use @eristack/runtime/rest / adapter jsonError envelopes — see @eristack/ai-knowledge#http-errors."
 ---
 
 # Errors & epoch

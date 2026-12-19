@@ -8,7 +8,7 @@ description: Store rounding policies in a table, hydrate the registry, and round
 ## Install
 
 ```bash
-pnpm add @eristack/rounding-policy @eristack/money
+pnpm add @eristack/business @eristack/primitives
 ```
 
 ## Policies are finance configuration — put them in a table

@@ -3,7 +3,7 @@ title: Overview
 description: Hash-chained GL by account and currency
 ---
 
-# @eristack/financial-ledger
+# @eristack/business/financial-ledger
 
 Accounting ledger on `@eristack/business/hash-chained-ledger`, keyed by **accountId +
 currency**, amounts via `@eristack/primitives/money`.

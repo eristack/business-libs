@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: Name your company's rounding rules once ("invoice", "payroll", "fx") and resolve them to @eristack/money Rounding operators per currency — instead of scattering scale/mode literals through services.
+description: Name your company's rounding rules once ("invoice", "payroll", "fx") and resolve them to @eristack/primitives/money Rounding operators per currency — instead of scattering scale/mode literals through services.
 ---
 
-# @eristack/rounding-policy
+# @eristack/business/rounding-policy
 
 Every ERP rounds money in more than one way: invoices to 2 places half-even, JPY to 0 places, cash payments to the nearest 0.05, payroll to the cent half-up. Without a registry those rules become `Rounding.of(2, "HALF_EVEN")` literals in forty files — and one of them is wrong.
 
@@ -24,10 +24,10 @@ Every ERP rounds money in more than one way: invoices to 2 places half-even, JPY
 ## Install
 
 ```bash
-pnpm add @eristack/rounding-policy @eristack/money
+pnpm add @eristack/business @eristack/primitives
 ```
 
-Peer: `@eristack/money ^0.3.0`.
+Peer: `@eristack/primitives/money ^0.3.0`.
 
 ## 30-second example
 
@@ -74,7 +74,7 @@ An override with only `mode` (no `scale`) is **not** applied in step 1 — see g
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/rounding-policy#rounding-policy-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/business/rounding-policy#rounding-policy-core`
 - Recipe: `ledger-rounding-policy`.
 
 ## Next

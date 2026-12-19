@@ -1,7 +1,7 @@
 ---
 name: qups-line
 description: >
-  @eristack/qups calculateLine/patchLine/withQupsColumns for form recalculation
+  @eristack/business/qups calculateLine/patchLine/withQupsColumns for form recalculation
   and BE insert; PricingLine when you already have Money. Use for invoice/order
   lines in the business layer — not float math in React.
 metadata:

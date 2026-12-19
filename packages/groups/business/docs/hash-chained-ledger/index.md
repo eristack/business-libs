@@ -4,7 +4,7 @@ description: Append-only hash-chained ledger building block
 sidebar_position: 1
 ---
 
-# @eristack/hash-chained-ledger
+# @eristack/business/hash-chained-ledger
 
 Service-layer **append-only ledger** with a cryptographic hash chain. Stock
 movement, financial GL, and valuations all specialize this package.

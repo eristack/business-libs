@@ -6,7 +6,7 @@ description: FIFO receive/issue with Postgres stores
 # Getting started
 
 ```bash
-pnpm add @eristack/valuations @eristack/hash-chained-ledger
+pnpm add @eristack/business
 pnpm add drizzle-orm
 ```
 
@@ -95,7 +95,7 @@ Pass `method` into `createValuationEngine({ method, … })`. Choose once per val
 
 ### Audit note
 
-**Drizzle integration** (`tests/drizzle.integration.test.ts`): all nine `ValuationMethod` values through `createDrizzleLayerStore` + hash-chained ledger (integration profile). Unit depth: `methods.adversarial.test.ts`. Run `pnpm --filter @eristack/valuations test` before changing method ordering.
+**Drizzle integration** (`tests/drizzle.integration.test.ts`): all nine `ValuationMethod` values through `createDrizzleLayerStore` + hash-chained ledger (integration profile). Unit depth: `methods.adversarial.test.ts`. Run `pnpm --filter @eristack/business/valuations test` before changing method ordering.
 
 Details: [Methods](./methods.md) · Dual chains: [Concepts](./concepts.md).
 

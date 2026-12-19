@@ -8,7 +8,7 @@ description: Persist tax codes and effective-dated schedules in Drizzle, hydrate
 ## Install
 
 ```bash
-pnpm add @eristack/tax @eristack/money @eristack/rounding-policy
+pnpm add @eristack/business @eristack/primitives
 ```
 
 ## Tables (app-owned)
@@ -93,7 +93,7 @@ import { Money } from "@eristack/primitives/money";
 import { calculateLine } from "@eristack/business/qups";
 
 const tax = await taxRegistryFor(tenantId);
-const policies = await roundingRegistryFor(tenantId);   // @eristack/rounding-policy
+const policies = await roundingRegistryFor(tenantId);   // @eristack/business/rounding-policy
 
 for (const line of invoice.lines) {
   const calc = calculateLine({

@@ -1,9 +1,9 @@
 ---
 name: tax-core
 description: >
-  @eristack/tax createTaxRegistry → resolveTaxRate({ code, asOf }) for effective-dated schedules,
+  @eristack/business/tax createTaxRegistry → resolveTaxRate({ code, asOf }) for effective-dated schedules,
   or buildTaxCatalog / resolveTaxRateFromCatalog / listTaxCodesForPick for flat app masters;
-  applyTaxToAmount(net, rate) returns the unrounded TAX PORTION via @eristack/money Tax.onExclusive.
+  applyTaxToAmount(net, rate) returns the unrounded TAX PORTION via @eristack/primitives/money Tax.onExclusive.
   Snapshot the resolved rate on the line. Jurisdiction rules and rounding stay outside.
 metadata:
   author: eristack
@@ -14,7 +14,7 @@ sources:
   - packages/capability/tax/docs/getting-started.md
 ---
 
-# @eristack/tax
+# @eristack/business/tax
 
 Codes + `(code, effectiveFrom, ratePercent)` schedule → deterministic rate for a document date. Math delegated to money.
 
@@ -28,7 +28,7 @@ const tax = createTaxRegistry({
 });
 const rate = tax.resolveTaxRate({ code: "VAT-STD", asOf: invoice.documentDate }); // latest effectiveFrom <= asOf
 const taxAmount = tax.applyTaxToAmount(net, rate.ratePercent);                    // tax portion, unrounded
-const gross = net.add(taxAmount.with(roundTax));                                  // round via @eristack/rounding-policy
+const gross = net.add(taxAmount.with(roundTax));                                  // round via @eristack/business/rounding-policy
 // errors: TaxCodeNotFoundError, TaxRateNotFoundError (no row on/before asOf)
 
 // Flat tenant master (no schedule):

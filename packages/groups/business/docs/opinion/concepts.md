@@ -9,7 +9,7 @@ description: opinion is strict about shape, loose about implementation — omit 
 
 | Layer | Owns |
 | --- | --- |
-| **@eristack/opinion** | Route paths, methods, role names, OpenAPI fragments |
+| **@eristack/business/opinion** | Route paths, methods, role names, OpenAPI fragments |
 | **Your app** | Drizzle schema, handlers, PBAC rules beyond transitions, UX |
 
 opinion is **strict about shape, loose about implementation** — omit handlers you have not built; routes are not registered until you supply a handler.

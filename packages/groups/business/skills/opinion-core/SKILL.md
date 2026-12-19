@@ -1,7 +1,7 @@
 ---
 name: opinion-core
 description: >
-  @eristack/opinion ERP HTTP route table on @eristack/rest: options, data-grid,
+  @eristack/business/opinion ERP HTTP route table on @eristack/runtime/rest: options, data-grid,
   CRUD, PATCH /:id/:action for pbac/doc-transitions. Use when scaffolding
   document APIs instead of inventing paths per app.
 metadata:
@@ -11,7 +11,7 @@ sources:
   - packages/service/opinion/docs/index.md
 ---
 
-# @eristack/opinion
+# @eristack/business/opinion
 
 Build the **canonical document REST map** — handlers stay in the app.
 

@@ -1,7 +1,7 @@
 ---
 name: doc-number-core
 description: >
-  Pure @eristack/doc-number: token patterns ({YYYY}/{YY}/{MM}/{DD}/{SEQ:n}),
+  Pure @eristack/business/doc-number: token patterns ({YYYY}/{YY}/{MM}/{DD}/{SEQ:n}),
   formatDocumentNumber, parseDocumentNumber, createDocNumber, registerFormat,
   updateFormat, listFormats, getFormatById, next, peekNext, preview, ResetPeriod,
   FormatStore, SequenceStore, Incrementer, memory stores. Use for document
@@ -13,7 +13,7 @@ sources:
   - 'eristack/business-libs:packages/capability/doc-number/docs/getting-started.md'
 ---
 
-# @eristack/doc-number — Core
+# @eristack/business/doc-number — Core
 
 Business-only document number primitives. No HTTP or Drizzle in this entry.
 

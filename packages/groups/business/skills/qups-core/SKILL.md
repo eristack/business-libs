@@ -1,7 +1,7 @@
 ---
 name: qups-core
 description: >
-  Pure @eristack/qups business calculator: calculateLine / patchLine (plain
+  Pure @eristack/business/qups business calculator: calculateLine / patchLine (plain
   strings for TanStack Form + BE), Qups 2-of-3 SoT, QUPS_TRUTH_MODES,
   isQupsTruthMode, PricingLine, modifiers, tax. Prefer calculateLine over
   inventing float qty/price math in UI or SQL.

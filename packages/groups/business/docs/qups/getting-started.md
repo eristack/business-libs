@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install @eristack/qups and calculate your first pricing line
+description: Install @eristack/business/qups and calculate your first pricing line
 sidebar_position: 2
 ---
 
@@ -11,7 +11,7 @@ This guide gets you from `pnpm add` to a full line snapshot (QUPS → modifiers 
 ## Installation
 
 ```bash
-pnpm add @eristack/qups @eristack/money
+pnpm add @eristack/business @eristack/primitives
 ```
 
 | Entry | Peer you must already have |

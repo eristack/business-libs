@@ -1,8 +1,8 @@
 ---
 name: financial-ledger-adapters
 description: >
-  @eristack/financial-ledger/drizzle re-exports the hash-chained-ledger store.
-  Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that
+  @eristack/business/financial-ledger/drizzle re-exports the hash-chained-ledger store.
+  Load @eristack/business/hash-chained-ledger#hash-chained-ledger-adapters for that
   contract; this skill is the GL post() wiring.
 metadata:
   type: adapter

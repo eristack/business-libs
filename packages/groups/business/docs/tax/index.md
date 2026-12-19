@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: Registry of tax codes with effective-dated rate schedules — resolve "VAT-STD as of 2026-03-15" to a percent string and compute the tax amount with @eristack/money.
+description: Registry of tax codes with effective-dated rate schedules — resolve "VAT-STD as of 2026-03-15" to a percent string and compute the tax amount with @eristack/primitives/money.
 ---
 
-# @eristack/tax
+# @eristack/business/tax
 
 Tax rates change on dates. An invoice dated 31 March must use the old rate even if you post it in April; a credit note against it must use the same rate the original used. `@eristack/business/tax` stores **codes** (`VAT-STD`, `VAT-ZERO`, `WHT-2`) and a **schedule** of `(code, effectiveFrom, ratePercent)` rows, and answers "which rate applies to code X on date D?" deterministically.
 
@@ -25,10 +25,10 @@ The arithmetic is delegated to `@eristack/primitives/money` (`Tax.onExclusive`) 
 ## Install
 
 ```bash
-pnpm add @eristack/tax @eristack/money
+pnpm add @eristack/business @eristack/primitives
 ```
 
-Peer: `@eristack/money ^0.3.0`.
+Peer: `@eristack/primitives/money ^0.3.0`.
 
 ## 30-second example
 
@@ -77,7 +77,7 @@ net.add(tax.applyTaxToAmount(net, "11")); // 111.00 gross
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/tax#tax-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/business/tax#tax-core`
 - Recipe: `invoice-line-tax`.
 
 ## Next

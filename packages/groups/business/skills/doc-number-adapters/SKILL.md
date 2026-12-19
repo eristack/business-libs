@@ -1,7 +1,7 @@
 ---
 name: doc-number-adapters
 description: >
-  @eristack/doc-number adapters: drizzle FormatStore + SequenceStore
+  @eristack/business/doc-number adapters: drizzle FormatStore + SequenceStore
   (doc_number_formats / doc_number_sequences), rest format CRUD + preview,
   express createDocNumberRouter, nest DocNumberModule, client createDocNumberClient,
   react DocNumberProvider / useDocNumberFormats. Use when persisting formats
@@ -13,7 +13,7 @@ sources:
   - 'eristack/business-libs:packages/capability/doc-number/docs/wiring-production.md'
 ---
 
-# @eristack/doc-number — Adapters
+# @eristack/business/doc-number — Adapters
 
 Package never opens DB connections or invents API base URLs. App injects `db`,
 tables, `docNumber`, and client `baseUrl` / `getHeaders`.

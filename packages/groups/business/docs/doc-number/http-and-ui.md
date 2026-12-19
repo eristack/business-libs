@@ -24,7 +24,7 @@ These adapters exist so a settings screen — "Finance can change the invoice pa
 ## Layering
 
 ```text
-@eristack/doc-number                 core (createDocNumber)
+@eristack/business/doc-number                 core (createDocNumber)
         │
         ├── /rest                    framework-free actions over a RestRequest
         │     ├── /express           createDocNumberRouter

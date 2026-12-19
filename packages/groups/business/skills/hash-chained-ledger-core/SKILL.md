@@ -1,7 +1,7 @@
 ---
 name: hash-chained-ledger-core
 description: >
-  Pure @eristack/hash-chained-ledger: createHashChainedLedger with Drizzle store
+  Pure @eristack/business/hash-chained-ledger: createHashChainedLedger with Drizzle store
   by default, append/snapshot/verify, balance equation, SHA-256 chain. Memory
   store is unit tests only.
 metadata:

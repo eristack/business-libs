@@ -7,7 +7,7 @@ title: Wiring PBAC
 ## Install
 
 ```bash
-pnpm add @eristack/doc-transitions @eristack/pbac
+pnpm add @eristack/business @eristack/access
 ```
 
 ## Register a preset

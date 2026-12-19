@@ -1,10 +1,10 @@
 ---
 title: "@eristack/business/opinion"
-description: Opinionated ERP REST route map on @eristack/rest
+description: Opinionated ERP REST route map on @eristack/runtime/rest
 sidebar_position: 1
 ---
 
-# @eristack/opinion
+# @eristack/business/opinion
 
 `@eristack/business/opinion` defines the **canonical ERP HTTP shape** for documents and masters: options metadata, data-grid lists, CRUD, and status transitions via **`PATCH /:id/:action`**. Apps own handlers and persistence; opinion owns the boring route table so every `@eristack/*` adapter lines up.
 
@@ -28,7 +28,7 @@ Use this package when you need:
 ## Subpaths
 
 ```text
-@eristack/opinion                    core — createDocumentRoutes, createOpinionRouter
+@eristack/business/opinion                    core — createDocumentRoutes, createOpinionRouter
         ├── /express                 mountOpinionRouter
         ├── /nest                    OpinionModule.mount
         └── /openapi                 documentRoutesOpenApiDocument

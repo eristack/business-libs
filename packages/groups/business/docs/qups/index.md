@@ -4,7 +4,7 @@ description: Line pricing calculator for forms and the business layer
 sidebar_position: 1
 ---
 
-# @eristack/qups
+# @eristack/business/qups
 
 Every invoice, order, quote, and goods-receipt line eventually asks the same question: given quantity, unit price, and subtotal — plus discounts and tax — what are the derived numbers? Most codebases answer it with float math in React, a second formula in the API, and a third in SQL. Those copies drift.
 
@@ -32,7 +32,7 @@ Use this package when you need:
 ## Layers
 
 ```text
-@eristack/qups                         core — calculateLine / patchLine / Qups / PricingLine
+@eristack/business/qups                         core — calculateLine / patchLine / Qups / PricingLine
         │
         └── /drizzle                   qupsLineColumns + optional profile/line stores
 ```

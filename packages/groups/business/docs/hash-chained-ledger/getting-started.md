@@ -9,7 +9,7 @@ sidebar_position: 2
 ## Install
 
 ```bash
-pnpm add @eristack/hash-chained-ledger
+pnpm add @eristack/business
 pnpm add drizzle-orm  # peer for /drizzle
 ```
 
@@ -77,5 +77,5 @@ import { createMemoryLedgerStore } from "@eristack/business/hash-chained-ledger"
 ```
 
 > [!AGENT]
-> Product language "audit trail" / "tamper detection" → load `@eristack/hash-chained-ledger#hash-chained-ledger-core`. Composed by stock-movement, financial-ledger, and valuations in production.
+> Product language "audit trail" / "tamper detection" → load `@eristack/business/hash-chained-ledger#hash-chained-ledger-core`. Composed by stock-movement, financial-ledger, and valuations in production.
 

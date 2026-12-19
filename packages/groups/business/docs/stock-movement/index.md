@@ -3,7 +3,7 @@ title: Overview
 description: Hash-chained inventory quantity by location and lot
 ---
 
-# @eristack/stock-movement
+# @eristack/business/stock-movement
 
 Inventory **quantity** ledger on `@eristack/business/hash-chained-ledger`. Each stream is
 keyed by **location + lot** (+ optional opaque `ownerId`). Locations are

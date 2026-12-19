@@ -1,7 +1,7 @@
 ---
 name: valuations-core
 description: >
-  @eristack/valuations: FIFO/LIFO/FEFO/HIFO/LOFO/movingAverage/weightedAverage/
+  @eristack/business/valuations: FIFO/LIFO/FEFO/HIFO/LOFO/movingAverage/weightedAverage/
   standardCost/specificIdentification with dual qty/value hash chains. Default
   stores are Drizzle ledger + Drizzle layers — memory is tests only.
 metadata:

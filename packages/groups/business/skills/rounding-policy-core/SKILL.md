@@ -1,9 +1,9 @@
 ---
 name: rounding-policy-core
 description: >
-  @eristack/rounding-policy createRoundingPolicyRegistry → roundingFor({ policyId, currency })
+  @eristack/business/rounding-policy createRoundingPolicyRegistry → roundingFor({ policyId, currency })
   resolves named company rounding rules (invoice, tax, payroll) with per-currency overrides to
-  @eristack/money Rounding operators. Use to round once at posting instead of scale/mode literals
+  @eristack/primitives/money Rounding operators. Use to round once at posting instead of scale/mode literals
   in services. Math stays in money; qups/tax outputs are unrounded until this is applied.
 metadata:
   author: eristack
@@ -14,7 +14,7 @@ sources:
   - packages/capability/rounding-policy/docs/getting-started.md
 ---
 
-# @eristack/rounding-policy
+# @eristack/business/rounding-policy
 
 Named rounding rules → `MonetaryOperator`. Hydrate from a tenant table; apply at the ledger/invoice boundary.
 

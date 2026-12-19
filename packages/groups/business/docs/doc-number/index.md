@@ -4,7 +4,7 @@ description: Document numbers — token patterns, period resets, and sequence al
 sidebar_position: 1
 ---
 
-# @eristack/doc-number
+# @eristack/business/doc-number
 
 Every business app eventually grows an invoice number. Then a purchase order number, a receipt number, a credit note number. Each one needs the same things: a human-readable pattern (`INV-202608-00042`), a counter that resets on some calendar boundary, a guarantee that two concurrent requests never get the same value, and a settings screen where finance can change the pattern without a deploy.
 
@@ -28,7 +28,7 @@ The package treats them separately, and that split explains almost every API dec
 ## Layers
 
 ```text
-@eristack/doc-number                 core
+@eristack/business/doc-number                 core
         │  formatDocumentNumber / parseDocumentNumber
         │  createDocNumber → registerFormat / next / peekNext / listFormats
         │  memory FormatStore + SequenceStore

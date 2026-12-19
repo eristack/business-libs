@@ -1,8 +1,8 @@
 ---
 name: stock-movement-adapters
 description: >
-  @eristack/stock-movement/drizzle re-exports the hash-chained-ledger store.
-  Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that
+  @eristack/business/stock-movement/drizzle re-exports the hash-chained-ledger store.
+  Load @eristack/business/hash-chained-ledger#hash-chained-ledger-adapters for that
   contract; this skill is the stock append() wiring.
 metadata:
   type: adapter

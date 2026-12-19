@@ -11,7 +11,7 @@ This guide climbs one step at a time: render a number with no dependencies at al
 ## Installation
 
 ```bash
-pnpm add @eristack/doc-number
+pnpm add @eristack/business
 ```
 
 Everything else is an optional peer, installed only if you use that entry:

@@ -3,7 +3,7 @@ title: Overview
 description: Canon inventory costing with hash-chained qty and value
 ---
 
-# @eristack/valuations
+# @eristack/business/valuations
 
 Product/lot **cost valuation** with open cost layers and dual hash-chained
 ledgers (quantity + value). Methods: FIFO, LIFO, FEFO, HIFO, LOFO, moving /

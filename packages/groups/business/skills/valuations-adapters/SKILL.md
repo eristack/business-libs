@@ -1,8 +1,8 @@
 ---
 name: valuations-adapters
 description: >
-  @eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds
-  layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters
+  @eristack/business/valuations/drizzle re-exports the hash-chained-ledger store and adds
+  layer tables. Load @eristack/business/hash-chained-ledger#hash-chained-ledger-adapters
   for the chain contract; this skill is qty + value layer wiring.
 metadata:
   type: adapter

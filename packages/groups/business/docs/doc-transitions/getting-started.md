@@ -10,7 +10,7 @@ Install doc-transitions with PBAC, pick a preset, register one policy, and autho
 ## Install
 
 ```bash
-pnpm add @eristack/doc-transitions @eristack/pbac
+pnpm add @eristack/business @eristack/access
 ```
 
 ## Minimal example

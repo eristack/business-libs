@@ -1,6 +1,6 @@
 ---
 title: Wiring HTTP
-description: "Status mutations use PATCH /:id/:action — not ambiguous PUT body flags. Load @eristack/opinion for the route map."
+description: "Status mutations use PATCH /:id/:action — not ambiguous PUT body flags. Load @eristack/business/opinion for the route map."
 ---
 
 # Wiring HTTP

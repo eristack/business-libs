@@ -6,8 +6,8 @@ description: Compose a location and post receipts/issues
 # Getting started
 
 ```bash
-pnpm add @eristack/stock-movement
-pnpm add @eristack/hash-chained-ledger drizzle-orm
+pnpm add @eristack/business
+pnpm add @eristack/business drizzle-orm
 ```
 
 ## Wire the store (required default)

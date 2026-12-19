@@ -1,7 +1,7 @@
 ---
 name: qups-adapters
 description: >
-  Optional @eristack/qups/drizzle: qupsLineColumns injected into app detail
+  Optional @eristack/business/qups/drizzle: qupsLineColumns injected into app detail
   tables; withQupsColumns from calculateLine for inserts. Profile/line stores
   only if you need a field catalog — everyday form/BE math uses calculateLine.
 metadata:
@@ -12,7 +12,7 @@ sources:
   - 'eristack/business-libs:packages/capability/qups/src/drizzle/line-columns.ts'
 ---
 
-# @eristack/qups — Adapters (optional)
+# @eristack/business/qups — Adapters (optional)
 
 Prefer `calculateLine` / `patchLine` / `withQupsColumns` from the main package.
 

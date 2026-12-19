@@ -1,7 +1,7 @@
 ---
 name: hash-chained-ledger-adapters
 description: >
-  @eristack/hash-chained-ledger/drizzle: createHashChainedLedgerTables +
+  @eristack/business/hash-chained-ledger/drizzle: createHashChainedLedgerTables +
   createDrizzleLedgerStore. Use for durable chains on Postgres (Vercel).
 metadata:
   type: adapter

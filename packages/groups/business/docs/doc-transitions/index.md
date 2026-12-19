@@ -4,7 +4,7 @@ description: Canonical ERP document status graphs for PBAC transition policies
 sidebar_position: 1
 ---
 
-# @eristack/doc-transitions
+# @eristack/business/doc-transitions
 
 `@eristack/business/doc-transitions` ships **preset status vocabularies** for ERP documents — publication flows, approvals, journals, locks, and task lifecycles. It is **not** a BPM engine: no timers, swimlanes, or arbitrary workflow DSL.
 
@@ -26,7 +26,7 @@ Use this package when you need:
 ## Package shape
 
 ```text
-@eristack/doc-transitions          core — presets, registerTransitionGraph, helpers
+@eristack/business/doc-transitions          core — presets, registerTransitionGraph, helpers
 ```
 
 Framework-free core only. HTTP wiring lives in `@eristack/business/opinion`.

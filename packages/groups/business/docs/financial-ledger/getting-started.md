@@ -6,7 +6,7 @@ description: Post Money amounts to an account chain
 # Getting started
 
 ```bash
-pnpm add @eristack/financial-ledger @eristack/money
+pnpm add @eristack/business @eristack/primitives
 pnpm add drizzle-orm
 ```
 

@@ -1,7 +1,7 @@
 ---
 name: stock-movement-core
 description: >
-  @eristack/stock-movement: locationIdFromParts, createStockMovement
+  @eristack/business/stock-movement: locationIdFromParts, createStockMovement
   append/snapshot/verify on hash-chained qty ledger (lotId, optional ownerId).
   Default store is Drizzle — never createMemoryLedgerStore in apps.
 metadata:
