@@ -16,6 +16,7 @@ export {
   InvalidFileInputError,
   StorageObjectMissingError,
 } from "./core/errors.js";
+export { FileDuplicateClientUploadIdError } from "./core/duplicate-upload.js";
 export type {
   BeginPresignedUploadInput,
   CompleteUploadInput,
