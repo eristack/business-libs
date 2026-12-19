@@ -3,6 +3,7 @@ import type { CostLayer } from "../core/methods.js";
 import type { LayerStore, ValuationKey } from "../core/create-valuations.js";
 import { VALUATIONS_COLLECTIONS, layerDocId } from "./collections.js";
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function createBackseatLayerStore(
   store: BackseatStore,
   options: { collection?: string } = {},

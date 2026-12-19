@@ -7,6 +7,7 @@ export type CreateIndexedDbDocNumberStoresOptions = {
   dbName?: string;
 };
 
+/** @deprecated Moves to @eristack/backseat/modules/doc-number/store with the group migration (old path stays until then). */
 export function createIndexedDbDocNumberStores(
   options: CreateIndexedDbDocNumberStoresOptions = {},
 ): {

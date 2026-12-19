@@ -10,6 +10,7 @@ export type RegisterQupsBackseatOptions = CreateQupsOptions & {
   qups?: QupsApi;
 };
 
+/** @deprecated Moves to @eristack/backseat/modules/qups with the group migration (old path stays until then). */
 export function registerQupsBackseat(
   api: Backseat,
   options: RegisterQupsBackseatOptions = {},

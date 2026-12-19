@@ -20,7 +20,11 @@ export type RegisterJwtAuthBackseatOptions = RestAuthConfig & {
   };
 };
 
-/** Register jwt-auth REST routes on a Backseat engine. */
+/**
+ * Register jwt-auth REST routes on a Backseat engine.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/jwt-auth with the group migration (old path stays until then).
+ */
 export function registerJwtAuthBackseat(
   api: Backseat,
   options: RegisterJwtAuthBackseatOptions,

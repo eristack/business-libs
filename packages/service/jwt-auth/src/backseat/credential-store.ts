@@ -15,6 +15,9 @@ function fromDoc(doc: Record<string, unknown>): CredentialRecord {
   };
 }
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/jwt-auth with the group migration (old path stays until then).
+ */
 export function createBackseatCredentialStore(
   store: BackseatStore,
   options: { collection?: string } = {},

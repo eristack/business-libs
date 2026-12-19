@@ -10,6 +10,9 @@ type CounterDoc = {
   updatedAt?: string | null;
 };
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/epoch with the group migration (old path stays until then).
+ */
 export function createBackseatEpochStore(
   store: BackseatStore,
   collections: Partial<typeof EPOCH_COLLECTIONS> = {},

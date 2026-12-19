@@ -22,6 +22,8 @@ const REPO_CHECKS = [
   ["no createMemory on root exports", "node tooling/checks/memory-exports.mjs --ci"],
   ["recipe trigger overlap", "node tooling/checks/recipe-overlap.mjs"],
   ["planning backlog", "node tooling/checks/planning.mjs"],
+  ["peer lint", "node tooling/checks/peers.mjs"],
+  ["mapping table", "node tooling/checks/mapping.mjs"],
 ];
 
 const TURBO = `pnpm exec turbo run build typecheck test --output-logs=errors-only${all ? "" : " --affected"}`;
@@ -29,6 +31,7 @@ const TURBO = `pnpm exec turbo run build typecheck test --output-logs=errors-onl
 const POST_BUILD = [
   ["build every package (cache hits)", "pnpm exec turbo run build --output-logs=errors-only --filter=./packages/*/*"],
   ["export maps resolve to dist", "node tooling/checks/exports.mjs"],
+  ["size budget", "node tooling/checks/size.mjs"],
   ["ticket.yaml subscriptions", "node packages/ai/ai-ticket-generator/dist/cli.js check"],
   ["drizzle integration suites covered", "node tooling/integration-tests.mjs --verify-covered"],
 ];

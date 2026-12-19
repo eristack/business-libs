@@ -5,6 +5,7 @@ import type { LedgerEntryStore } from "@eristack/hash-chained-ledger";
 import type { LayerStore } from "../core/create-valuations.js";
 import { createBackseatLayerStore } from "./layer-store.js";
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function createBackseatValuationsStores(options: {
   store?: BackseatStore;
 } = {}): {

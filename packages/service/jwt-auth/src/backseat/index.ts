@@ -4,6 +4,9 @@ import type { CredentialStore, RefreshTokenStore } from "../core/types.js";
 import { createBackseatCredentialStore } from "./credential-store.js";
 import { createBackseatRefreshTokenStore } from "./refresh-token-store.js";
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/jwt-auth with the group migration (old path stays until then).
+ */
 export function createBackseatJwtAuthStores(options: {
   store?: BackseatStore;
 } = {}): {

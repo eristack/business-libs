@@ -10,13 +10,13 @@ description: Wire Drizzle, Stripe or Xendit, Express, and React in a few files �
 ```bash
 pnpm add @eristack/payment-manager @eristack/money drizzle-orm
 # @eristack/money is a required peer — intent amounts are Money JSON strings
-pnpm add stripe   # when using @eristack/payment-manager/stripe
+# Stripe: install the SDK in your app and inject the client into createStripePaymentDriver (not an @eristack/payment-manager peer)
 ```
 
 Peers for production adapters (install what you use):
 
 ```bash
-pnpm add express stripe          # Stripe
+pnpm add express                 # Stripe driver — inject your Stripe SDK client
 # Xendit: no required npm peer — you supply fetch wrappers (see below)
 ```
 

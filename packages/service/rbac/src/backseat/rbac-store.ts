@@ -10,6 +10,9 @@ import {
   subjectRoleId,
 } from "./collections.js";
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/rbac with the group migration (old path stays until then).
+ */
 export function createBackseatRbacStore(
   store: BackseatStore,
   collections: Partial<typeof RBAC_COLLECTIONS> = {},

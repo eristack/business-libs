@@ -1,3 +1,4 @@
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export class BackseatError extends Error {
   readonly code: string;
   readonly status: number;
@@ -10,6 +11,7 @@ export class BackseatError extends Error {
   }
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export class BackseatNotFoundError extends BackseatError {
   constructor(message = "Not found") {
     super("NOT_FOUND", message, 404);
@@ -17,6 +19,7 @@ export class BackseatNotFoundError extends BackseatError {
   }
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export class BackseatValidationError extends BackseatError {
   constructor(message: string) {
     super("VALIDATION_ERROR", message, 400);
@@ -24,6 +27,7 @@ export class BackseatValidationError extends BackseatError {
   }
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export class BackseatConflictError extends BackseatError {
   constructor(message: string, code = "CONFLICT") {
     super(code, message, 409);
@@ -31,6 +35,7 @@ export class BackseatConflictError extends BackseatError {
   }
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export class BackseatVersionConflictError extends BackseatError {
   constructor(message = "Document version conflict") {
     super("CONFLICT_VERSION", message, 409);
@@ -38,6 +43,7 @@ export class BackseatVersionConflictError extends BackseatError {
   }
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export function toBackseatErrorResponse(error: unknown): {
   status: number;
   body: { error: { code: string; message: string } };

@@ -10,6 +10,9 @@ export type RegisterRbacBackseatOptions = Omit<RbacConfig, "store"> & {
   rbac?: Rbac;
 };
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/rbac with the group migration (old path stays until then).
+ */
 export function registerRbacBackseat(
   api: Backseat,
   options: RegisterRbacBackseatOptions = {},

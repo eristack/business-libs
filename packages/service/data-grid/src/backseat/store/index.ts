@@ -4,7 +4,11 @@ export type CreateIndexedDbDataGridContextOptions = {
   dbName?: string;
 };
 
-/** IndexedDB Backseat store for apps combining data-grid routes with other collections. */
+/**
+ * IndexedDB Backseat store for apps combining data-grid routes with other collections.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/data-grid/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbDataGridContext(
   options: CreateIndexedDbDataGridContextOptions = {},
 ): {

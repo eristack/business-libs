@@ -16,7 +16,11 @@ export type RegisterHashChainedLedgerBackseatOptions = {
   ledger?: CreateHashChainedLedgerOptions;
 };
 
-/** Register hash-chained ledger HTTP + named actions on a Backseat engine. */
+/**
+ * Register hash-chained ledger HTTP + named actions on a Backseat engine.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/hash-chained-ledger with the group migration (old path stays until then).
+ */
 export function registerHashChainedLedgerBackseat(
   api: Backseat,
   options: RegisterHashChainedLedgerBackseatOptions = {},

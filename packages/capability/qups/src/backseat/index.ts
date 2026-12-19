@@ -6,6 +6,7 @@ import {
   createBackseatPricingProfileStore,
 } from "./stores.js";
 
+/** @deprecated Moves to @eristack/backseat/modules/qups with the group migration (old path stays until then). */
 export function createBackseatQupsStores(options: {
   store?: BackseatStore;
 } = {}): {

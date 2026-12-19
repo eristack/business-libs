@@ -7,7 +7,11 @@ export type CreateIndexedDbJwtAuthStoresOptions = {
   dbName?: string;
 };
 
-/** Browser default — IndexedDB-backed jwt-auth stores via Backseat. */
+/**
+ * Browser default — IndexedDB-backed jwt-auth stores via Backseat.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/jwt-auth/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbJwtAuthStores(
   options: CreateIndexedDbJwtAuthStoresOptions = {},
 ): {

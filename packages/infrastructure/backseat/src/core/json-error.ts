@@ -1,6 +1,9 @@
 import type { BackseatResponse } from "./types.js";
 
-/** Conventional HTTP error codes aligned with Express adapters (apps may add domain codes). */
+/**
+ * Conventional HTTP error codes aligned with Express adapters (apps may add domain codes).
+ * @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then.
+ */
 export const BackseatErrorCodes = {
   UNAUTHENTICATED: "UNAUTHENTICATED",
   FORBIDDEN: "FORBIDDEN",
@@ -17,6 +20,7 @@ export const BackseatErrorCodes = {
 export type BackseatErrorCode =
   (typeof BackseatErrorCodes)[keyof typeof BackseatErrorCodes] | string;
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type JsonErrorBody = {
   error: {
     code: string;
@@ -26,6 +30,7 @@ export type JsonErrorBody = {
   };
 };
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type JsonErrorInput = {
   status: number;
   code: string;
@@ -36,6 +41,7 @@ export type JsonErrorInput = {
 /**
  * Standard error envelope for Backseat handlers — same shape as Express/PBAC 409 responses.
  * Return from handlers or throw {@link BackseatError} subclasses caught by `handle()`.
+ * @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then.
  */
 export function jsonError(input: JsonErrorInput): BackseatResponse<JsonErrorBody> {
   return {
@@ -51,6 +57,7 @@ export function jsonError(input: JsonErrorInput): BackseatResponse<JsonErrorBody
   };
 }
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export function versionConflict(
   message = "Document version conflict",
   details?: Record<string, unknown>,

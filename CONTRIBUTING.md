@@ -33,6 +33,9 @@ Layers (lower never imports higher): primitive → registries → capability →
 | `pnpm check` | **The gate.** Repo checks → turbo build/typecheck/test on packages affected vs `origin/main` → export maps, ticket subscriptions, integration coverage. PR CI runs exactly this. |
 | `pnpm check:all` | Same on every package (CI on `main`, PR label `ci:full`) |
 | `pnpm check --repo` | Repo checks only — seconds, no build |
+| `node tooling/checks/peers.mjs` | Peer lint (rules a–d) ratcheted by `tooling/checks/peers-baseline.json`; `--write-baseline` regenerates it |
+| `node tooling/checks/size.mjs` | Size budget on built ESM entries: warn > 12 KB, fail > 32 KB (waivers in the file); needs `dist/` |
+| `node tooling/checks/mapping.mjs` | Validates `planning/reorg/mapping.yaml` against every package's `exports` |
 | `pnpm sync` | Regenerate every committed artifact: docs `_meta.json`, README package table, ai-knowledge catalog + `knowledge/` → `docs/` copies, `AGENTS.md` skill map. `pnpm sync --check` fails on drift. |
 | `pnpm test:integration` | Drizzle sqlite integration suites only |
 | `pnpm changeset` | Add a release note |
@@ -100,6 +103,8 @@ Subject line only: `<type>(<scope>): <message>` — e.g. `fix(entity-id): drizzl
 ## Releases
 
 [Changesets](https://github.com/changesets/changesets): feature PRs carry `.changeset/*.md`; merging to `main` opens/updates **"chore: version packages"**; merging that PR publishes to npm (release workflow runs only after CI passes on the same commit).
+
+Green CI on `main` does not by itself mean packages were released — the **Release** workflow runs as a separate step after CI succeeds (GitHub Actions → **Release**). Maintainers can re-run it manually via **Run workflow**.
 
 ```text
 feature/* ──PR──► main ──► Version Packages PR ──merge──► npm publish

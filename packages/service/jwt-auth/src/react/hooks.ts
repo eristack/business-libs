@@ -48,6 +48,7 @@ export function authSessionsQueryKey(queryInput?: DataGridQueryInput): QueryKey 
 /**
  * TanStack Query wrapper over `client.listSessions`.
  * Auth status/token stay on the client subscribe model — not Query cache.
+ * @deprecated Moves to @eristack/jwt-auth/session-grid with the group migration.
  */
 export function useAuthSessions(queryInput?: DataGridQueryInput) {
   const { client, state } = useJwtAuthContext();

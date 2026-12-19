@@ -54,6 +54,7 @@ function profileToDoc(record: PricingProfile): Record<string, unknown> {
   };
 }
 
+/** @deprecated Moves to @eristack/backseat/modules/qups with the group migration (old path stays until then). */
 export function createBackseatPricingProfileStore(
   store: BackseatStore,
   options: { collection?: string } = {},
@@ -165,6 +166,7 @@ function lineToDoc(record: PricingLineRecord): Record<string, unknown> {
   };
 }
 
+/** @deprecated Moves to @eristack/backseat/modules/qups with the group migration (old path stays until then). */
 export function createBackseatPricingLineStore(
   store: BackseatStore,
   options: { collection?: string } = {},

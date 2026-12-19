@@ -210,20 +210,24 @@ export function createJwtAuth(config: JwtAuthConfig): JwtAuth {
     await config.store.revokeAllForSubject(subject, clock.now());
   }
 
-  async function listSessions(
-    subject: string,
-    queryInput?: DataGridQueryInput,
-  ): Promise<DataGridResult<AuthSession>> {
+  async function listActiveSessions(subject: string): Promise<AuthSession[]> {
     if (!subject) {
       throw new ConfigurationError("subject is required");
     }
     const records = await config.store.listActiveBySubject(subject, clock.now());
-    const sessions = records.map((record) => ({
+    return records.map((record) => ({
       id: record.id,
       familyId: record.familyId,
       createdAt: record.createdAt,
       expiresAt: record.expiresAt,
     }));
+  }
+
+  async function listSessions(
+    subject: string,
+    queryInput?: DataGridQueryInput,
+  ): Promise<DataGridResult<AuthSession>> {
+    const sessions = await listActiveSessions(subject);
     return createDataGrid(sessionDataGridSchema).applyInMemory(
       sessions,
       queryInput,
@@ -344,6 +348,7 @@ export function createJwtAuth(config: JwtAuthConfig): JwtAuth {
     refresh,
     revoke,
     revokeAllForSubject,
+    listActiveSessions,
     listSessions,
     revokeSession,
     registerCredentials,

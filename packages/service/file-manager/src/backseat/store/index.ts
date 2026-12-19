@@ -9,7 +9,11 @@ export type CreateIndexedDbFileManagerStoresOptions = {
   driver?: StorageDriver;
 };
 
-/** Browser default — IndexedDB metadata + in-memory blob bytes (Horizon A). */
+/**
+ * Browser default — IndexedDB metadata + in-memory blob bytes (Horizon A).
+ *
+ * @deprecated Moves to @eristack/backseat/modules/file-manager/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbFileManagerStores(
   options: CreateIndexedDbFileManagerStoresOptions = {},
 ): {

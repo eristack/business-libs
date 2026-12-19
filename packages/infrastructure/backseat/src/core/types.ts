@@ -4,10 +4,12 @@ export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export type { RegisteredRouteMeta, RoutesSnapshot } from "./routes-meta.js";
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type BackseatDocument = Record<string, unknown> & { id?: string };
 
 export type BackseatSnapshot = Record<string, BackseatDocument[]>;
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type BackseatCollectionFilter = {
   where?: Record<string, unknown>;
   sort?: string;
@@ -16,7 +18,10 @@ export type BackseatCollectionFilter = {
   limit?: number;
 };
 
-/** Persistence port — memory for tests; IndexedDB for browser prototypes. */
+/**
+ * Persistence port — memory for tests; IndexedDB for browser prototypes.
+ * @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then.
+ */
 export type TransactionalStore = {
   get(collection: string, id: string): Promise<BackseatDocument | null>;
   create(collection: string, doc: BackseatDocument): Promise<BackseatDocument>;
@@ -30,6 +35,7 @@ export type TransactionalStore = {
   delete(collection: string, id: string): Promise<void>;
 };
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type BackseatStore = {
   list(collection: string, filter?: BackseatCollectionFilter): Promise<BackseatDocument[]>;
   get(collection: string, id: string): Promise<BackseatDocument | null>;
@@ -65,6 +71,7 @@ export type BackseatResponse<T = unknown> = {
   headers?: Record<string, string>;
 };
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type BackseatErrorBody = {
   error: { code: string; message: string; details?: Record<string, unknown> };
 };
@@ -104,6 +111,7 @@ export type CrudHandlers<T extends BackseatDocument = BackseatDocument> = {
   delete: (id: string) => Promise<void>;
 };
 
+/** @deprecated Moves to @eristack/runtime/store with the group migration; import path unchanged until then. */
 export type BackseatCollectionOptions = {
   /** REST path segment — defaults to collection name. */
   path?: string;
