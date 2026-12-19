@@ -310,6 +310,7 @@ Read-only. No code or config changes.
 | D7 | No independent versioning of core primitives; coupled versioning inside a group is accepted | Decided (planner) | `0.x`, one maintainer; Changesets still records per-area notes |
 | D8 | Drop UI source-distribution (shadcn-style) from the plan unless a consumer asks | Decided (planner) | Hypothetical (§7 trigger) |
 | D9 | Registry, CLI, second lockfile, consumer-side compilation remain parked (§7) | Decided | Stage 0 report §3 |
+| D12 | Backseat split assigned (see `out-W7-mapping.yaml`): **A** (kept in runtime) = ports, drizzle, adapters, client, express, nest -> `@eristack/runtime/store[/...]`. **B** (frozen dev tool, depends on A only) = root engine, react, seeds, store (IndexedDB), testing, workshop. Root's 56 names split in Stage 3 | Decided | W6a, W3 |
 | D10 | `opinion` moves from `runtime` to `business` (it is the ERP route table over pbac, data-grid, doc-transitions). Breaks the runtime -> access -> runtime cycle (`opinion`->`pbac`, `jwt-auth`->`data-grid`). Group graph must stay acyclic: primitives <- runtime <- access <- business <- drizzle, ui above | Decided | W9 |
 | D11 | P-a..P-d peer rules are not enforced as written: `react` peers on package roots are accepted (optional peer); `jwt-auth` `zod` required is to be made optional or documented in Stage 2 | Decided | W9 |
 

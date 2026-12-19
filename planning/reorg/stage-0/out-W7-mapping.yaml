@@ -146,52 +146,52 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/backseat"
-    new: "@eristack/backseat"
-    status: PLANNER-DECIDE
+    new: "@eristack/backseat (engine, B) + error/conflict types to @eristack/runtime/store (A); Stage 3 splits the 56 names"
+    status: planner-assigned-PLANNER-SPLIT
     tiga_used: null
   - old: "@eristack/backseat/adapters"
-    new: "@eristack/backseat/adapters"
-    status: PLANNER-DECIDE
+    new: "@eristack/runtime/store/adapters"
+    status: planner-assigned-A
     tiga_used: null
   - old: "@eristack/backseat/client"
-    new: "@eristack/backseat/client"
-    status: PLANNER-DECIDE
+    new: "@eristack/runtime/store/client"
+    status: planner-assigned-A
     tiga_used: null
   - old: "@eristack/backseat/drizzle"
-    new: "@eristack/backseat/drizzle"
-    status: PLANNER-DECIDE
+    new: "@eristack/runtime/store/drizzle"
+    status: planner-assigned-A
     tiga_used: null
   - old: "@eristack/backseat/express"
-    new: "@eristack/backseat/express"
-    status: PLANNER-DECIDE
+    new: "@eristack/runtime/store/express"
+    status: planner-assigned-A
     tiga_used: null
   - old: "@eristack/backseat/nest"
-    new: "@eristack/backseat/nest"
-    status: PLANNER-DECIDE
+    new: "@eristack/runtime/store/nest"
+    status: planner-assigned-A
     tiga_used: null
   - old: "@eristack/backseat/ports"
-    new: "@eristack/backseat/ports"
-    status: PLANNER-DECIDE
+    new: "@eristack/runtime/store"
+    status: planner-assigned-A
     tiga_used: null
   - old: "@eristack/backseat/react"
     new: "@eristack/backseat/react"
-    status: PLANNER-DECIDE
+    status: planner-assigned-B
     tiga_used: null
   - old: "@eristack/backseat/seeds"
     new: "@eristack/backseat/seeds"
-    status: PLANNER-DECIDE
+    status: planner-assigned-B
     tiga_used: null
   - old: "@eristack/backseat/store"
     new: "@eristack/backseat/store"
-    status: PLANNER-DECIDE
+    status: planner-assigned-B
     tiga_used: null
   - old: "@eristack/backseat/testing"
     new: "@eristack/backseat/testing"
-    status: PLANNER-DECIDE
+    status: planner-assigned-B
     tiga_used: null
   - old: "@eristack/backseat/workshop"
     new: "@eristack/backseat/workshop"
-    status: PLANNER-DECIDE
+    status: planner-assigned-B
     tiga_used: null
   - old: "@eristack/drizzle"
     new: "@eristack/drizzle"
@@ -846,19 +846,19 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/opinion"
-    new: "@eristack/runtime/opinion"
+    new: "@eristack/business/opinion"
     status: port
     tiga_used: null
   - old: "@eristack/opinion/express"
-    new: "@eristack/runtime/opinion/express"
+    new: "@eristack/business/opinion/express"
     status: port
     tiga_used: null
   - old: "@eristack/opinion/nest"
-    new: "@eristack/runtime/opinion/nest"
+    new: "@eristack/business/opinion/nest"
     status: port
     tiga_used: null
   - old: "@eristack/opinion/openapi"
-    new: "@eristack/runtime/opinion/openapi"
+    new: "@eristack/business/opinion/openapi"
     status: port
     tiga_used: null
   - old: "@eristack/outbox"
