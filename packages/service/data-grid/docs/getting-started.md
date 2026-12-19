@@ -216,7 +216,7 @@ curl -sG "http://localhost:3001/orders" \
   --data-urlencode 'pageSize=10'
 ```
 
-A full domain example (customers → orders → lines, with sums) lives in `examples/express` and `examples/react`.
+A full domain example (customers → orders with sums, Express + React) lives in `@eristack/ai-knowledge#app-wiring`.
 
 ## Next steps
 

@@ -6,7 +6,7 @@ sidebar_position: 9
 
 # Recipes
 
-Practical compositions of schema, SQL, HTTP, and UI. Prefer these over inventing new shapes. Runnable references: `examples/express` + `examples/react`.
+Practical compositions of schema, SQL, HTTP, and UI. Prefer these over inventing new shapes.
 
 ## Recipe: orders with relations and sums
 
@@ -35,7 +35,7 @@ export async function listOrders(db: AppDb, query: DataGridQuery) {
 }
 ```
 
-Runnable: `examples/express` + `examples/react` (Orders panel after login).
+End to end: `@eristack/ai-knowledge#app-wiring`.
 
 ## Recipe: Express route end-to-end
 

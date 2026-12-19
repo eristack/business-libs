@@ -164,4 +164,4 @@ Do not load 50k orders into Node to filter them. Push predicates to SQL.
 
 ## Full example
 
-See `examples/express/src/orders` — customers, products, order lines, assignee users, `SUM`/`COUNT`, Express middleware, and a React grid against the same schema.
+Full orders example (projection subquery, middleware, React grid against the same schema): `@eristack/ai-knowledge#app-wiring`.

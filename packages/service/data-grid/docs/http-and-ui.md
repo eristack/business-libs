@@ -231,7 +231,7 @@ const list = useDataGridList({
 // list.isFetching / list.error — Query status
 ```
 
-App owns modal/chrome markup — the library is headless. See `examples/react`, [Edge cases](./edge-cases.md), and [Recipes](./recipes.md).
+App owns modal/chrome markup — the library is headless. See [Edge cases](./edge-cases.md), and [Recipes](./recipes.md).
 
 ### Syncing committed query to TanStack Router
 

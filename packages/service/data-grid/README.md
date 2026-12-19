@@ -70,7 +70,7 @@ All adapters are headless — no UI kit.
 
 ## Examples
 
-`examples/express` + `examples/react` ship an orders domain with customers, line items, `SUM`/`COUNT`, and a React grid.
+End-to-end orders list (join + aggregate projection, Express middleware, React): `@eristack/ai-knowledge#app-wiring`.
 
 ## Consumers
 
