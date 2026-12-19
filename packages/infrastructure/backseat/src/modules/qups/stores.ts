@@ -1,15 +1,6 @@
-import { asDate } from "@eristack/runtime/store/adapters";
-import type { BackseatStore } from "@eristack/backseat";
-import type { ModifierKind } from "../core/modifier.js";
-import type { QupsTruthMode } from "../core/qups.js";
-import type {
-  PricingField,
-  PricingLineRecord,
-  PricingLineStore,
-  PricingModifierRecord,
-  PricingProfile,
-  PricingProfileStore,
-} from "../core/stores/types.js";
+import { asDate } from "../../adapters/index.js";
+import type { BackseatStore } from "../../core/types.js";
+import type { ModifierKind, QupsTruthMode, PricingField, PricingLineRecord, PricingLineStore, PricingModifierRecord, PricingProfile, PricingProfileStore } from "@eristack/business/qups";
 import { QUPS_COLLECTIONS } from "./collections.js";
 
 function profileFromDoc(doc: Record<string, unknown>): PricingProfile {

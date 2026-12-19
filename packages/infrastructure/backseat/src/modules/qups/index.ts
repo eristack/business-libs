@@ -1,6 +1,6 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import type { PricingLineStore, PricingProfileStore } from "../core/stores/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
+import type { PricingLineStore, PricingProfileStore } from "@eristack/business/qups";
 import {
   createBackseatPricingLineStore,
   createBackseatPricingProfileStore,

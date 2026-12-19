@@ -1,5 +1,5 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
-import type { PricingLineStore, PricingProfileStore } from "../../core/stores/types.js";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
+import type { PricingLineStore, PricingProfileStore } from "@eristack/business/qups";
 import {
   createBackseatPricingLineStore,
   createBackseatPricingProfileStore,
