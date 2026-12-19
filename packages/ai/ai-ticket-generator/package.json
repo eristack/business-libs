@@ -1,7 +1,7 @@
 {
   "name": "@eristack/ai-ticket-generator",
   "version": "0.1.2",
-  "description": "Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files",
+  "description": "Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists",
   "repository": {
     "type": "git",
     "url": "https://github.com/eristack/business-libs.git",

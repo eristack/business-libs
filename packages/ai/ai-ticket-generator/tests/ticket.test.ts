@@ -4,7 +4,9 @@ import {
   checkSubscriptions,
   createBugTicket,
   createSuggestionTicket,
+  draftGitHubIssue,
   findRepoRoot,
+  renderGitHubIssueBody,
   renderTicketMarkdown,
   validateTicket,
 } from "../src/index.js";
@@ -34,6 +36,25 @@ describe("bug tickets", () => {
     expect(md).toContain("## Fix plan");
     expect(md).toContain("## Agent handoff");
     expect(validateTicket(ticket).ok).toBe(true);
+  });
+
+  it("renders a GitHub issue body with checklist handoff", () => {
+    const ticket = createBugTicket({
+      package: "@eristack/percent",
+      title: "parsePercent accepts NaN",
+      summary: "Non-finite ratios should throw PercentParseError",
+      version: "0.1.2",
+      stepsToReproduce: ["parsePercent(\"NaN%\")"],
+      expected: "PercentParseError",
+      actual: "{ ratio: 'NaN' }",
+    });
+    const draft = draftGitHubIssue(ticket);
+    expect(draft.title).toBe("[@eristack/percent] parsePercent accepts NaN");
+    expect(draft.labels).toEqual(["bug"]);
+    const body = renderGitHubIssueBody(ticket);
+    expect(body).toContain("### Steps to reproduce");
+    expect(body).toContain("- [ ] Load Intent skill");
+    expect(body).toContain("Fixes #");
   });
 });
 
