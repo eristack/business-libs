@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 export type BuildObjectKeyInput = {
   prefix?: string;
@@ -45,3 +45,4 @@ export function buildObjectKey(input: BuildObjectKeyInput): string {
 export function sha256Hex(data: Uint8Array | Buffer): string {
   return createHash("sha256").update(data).digest("hex");
 }
+

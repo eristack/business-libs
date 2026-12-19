@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import type { LedgerEntry, LedgerSnapshot } from "../../hash-chained-ledger/index.js";
 
 /** Parse a hashed ledger decimal string into Money (same currency as the chain). */
@@ -54,3 +54,4 @@ export function hydrateLedgerSnapshot(
     balance: Money.of(snapshot.balance, currency),
   };
 }
+

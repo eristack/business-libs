@@ -8,7 +8,7 @@ The pack does one job: when you ask for a feature, your agent finds the matching
 
 1. Turn your request into goals ("invoices", "login", "document numbers").
 2. Match them against `knowledge/recipes.yaml` and recommend the `@eristack/*` packages that cover them.
-3. Install those packages (`pnpm add @eristack/money @eristack/access/jwt-auth …`) and import them.
+3. Install those packages (`pnpm add @eristack/primitives/money @eristack/access/jwt-auth …`) and import them.
 4. Follow the stack defaults: TypeScript, Drizzle + Postgres in production, Express or NestJS, and React.
 5. Write app code only for what no package covers, and say so when it does.
 
@@ -23,7 +23,7 @@ pnpm add -D @eristack/ai-knowledge
 pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#recommend-eristack
 ```
 
-Package-specific skills (`@eristack/money#money-amounts`, `@eristack/access#jwt-auth-core`, …) ship inside each package and load the same way once the package is installed.
+Package-specific skills (`@eristack/primitives/money#money-amounts`, `@eristack/access#jwt-auth-core`, …) ship inside each package and load the same way once the package is installed.
 
 ## Shared files
 

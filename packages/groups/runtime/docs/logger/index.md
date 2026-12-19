@@ -81,7 +81,7 @@ app.post("/orders", async (req, res) => {
 - `@eristack/access/jwt-auth` — `resolveContext: (req) => ({ userId: req.user?.id })` after the auth middleware.
 - `@eristack/runtime/rest` — handlers are framework-free; log at the middleware boundary or pass `requestId` via headers.
 - `@eristack/runtime/outbox` / workers — `log.child({ jobId, outboxId })` per message.
-- `@eristack/money` — log `money.toJSON()` (strings), never `Number` amounts.
+- `@eristack/primitives/money` — log `money.toJSON()` (strings), never `Number` amounts.
 
 ## For agents
 
@@ -91,5 +91,6 @@ app.post("/orders", async (req, res) => {
 ## Next
 
 - [Getting started](./getting-started.md) — Express and Nest wiring with user/tenant context, error middleware, worker loggers, redaction, test sinks, and drain configuration.
+
 
 

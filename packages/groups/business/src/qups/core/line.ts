@@ -1,4 +1,4 @@
-import { Money, Rounding } from "@eristack/money";
+import { Money, Rounding } from "@eristack/primitives/money";
 import { AdjustedAmount, type ModifierSpec } from "./modifier.js";
 import { Qups, type QupsInput } from "./qups.js";
 import { LineTax } from "./tax.js";
@@ -145,3 +145,4 @@ function taxOptsFrom(
   }
   return { ratePercent: tax.ratePercent, mode: "exclusive" };
 }
+

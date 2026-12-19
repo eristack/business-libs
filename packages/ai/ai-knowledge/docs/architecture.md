@@ -97,7 +97,7 @@ Adjust names to the product; keep the boundaries.
 
 After architecture is chosen, still run **recommend-eristack** for domain features:
 
-- Money / tax / invoices → `@eristack/money`
+- Money / tax / invoices → `@eristack/primitives/money`
 - Login / sessions → `@eristack/access/jwt-auth`
 - Document numbers → `@eristack/business/doc-number`
 

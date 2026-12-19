@@ -86,6 +86,7 @@ Do not hot-link external URLs at runtime in ERP production — pin the package v
 | Need | Package |
 | --- | --- |
 | Country `ID` validation | `@eristack/iso-3166` |
-| Postal line shape | `@eristack/address` |
+| Postal line shape | `@eristack/primitives/address` |
 | UN/LOCODE ports | `@eristack/unlocode` |
+
 

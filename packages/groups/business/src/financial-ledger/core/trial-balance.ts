@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import type { FinancialLedger } from "./create-financial-ledger.js";
 
 export type TrialBalanceAccount = {
@@ -22,3 +22,4 @@ export async function trialBalance(
   );
   return out;
 }
+

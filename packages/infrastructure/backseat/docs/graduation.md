@@ -103,7 +103,7 @@ When production backend ships, replace prototype logic with Eristack libraries:
 
 | Prototype in Backseat | Production |
 | --- | --- |
-| String money on lines | `@eristack/money` |
+| String money on lines | `@eristack/primitives/money` |
 | `stockMovements` documents | `@eristack/business/stock-movement` |
 | Ad-hoc doc numbers | `@eristack/business/doc-number` |
 | List filters | `@eristack/runtime/data-grid` |
@@ -116,6 +116,7 @@ Backseat never replaces these — it lets you **defer** them until UX is proven.
 - [Vision](./vision.md) — non-goals
 - [Controllers](./controllers.md) — where business rules live during prototype
 - [Devtools](./devtools.md) — export snapshots for handoff
+
 
 
 

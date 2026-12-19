@@ -34,11 +34,11 @@ Rules:
 
 ```text
 Implement <feature> involving currency amounts.
-- Use @eristack/money only (Money.of / Money.ofMinor).
+- Use @eristack/primitives/money only (Money.of / Money.ofMinor).
 - No fractional JS number literals for money.
 - Round with Rounding.currencyDefault() at ledger/API boundaries.
 - JSON amounts as decimal strings.
-Load @eristack/money#money-amounts and #money-ledger before coding.
+Load @eristack/primitives#money-amounts and #money-ledger before coding.
 ```
 
 ## Auth wiring

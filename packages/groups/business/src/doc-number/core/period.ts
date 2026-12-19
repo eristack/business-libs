@@ -1,4 +1,4 @@
-import { instantOf, toLocalParts } from "@eristack/timestamp";
+import { instantOf, toLocalParts } from "@eristack/primitives/timestamp";
 import type { ResetPeriod } from "./types.js";
 
 function utcParts(at: Date) {
@@ -71,3 +71,4 @@ export function datePartsUtc(at: Date): {
 } {
   return datePartsFor(at, "UTC");
 }
+

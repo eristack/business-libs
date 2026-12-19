@@ -15,7 +15,7 @@ import {
 } from "drizzle-orm/sqlite-core";
 import {
   moneyAmountColumn,
-} from "@eristack/money/drizzle";
+} from "@eristack/primitives/money/drizzle";
 import type { DrizzleDialect } from "./types.js";
 
 const CURRENCY_LENGTH = 16;
@@ -74,7 +74,7 @@ function qupsMoneyAmountColumns(dialect: DrizzleDialect) {
  * (invoice lines, order lines, GR lines, …).
  *
  * One shared `currency` column plus numeric `*_amount` columns via
- * `@eristack/money/drizzle` defaults (`unit_price_amount`, …).
+ * `@eristack/primitives/money/drizzle` defaults (`unit_price_amount`, …).
  *
  * Spread into your table next to `itemId` and other domain columns:
  *
@@ -230,3 +230,4 @@ export const QUPS_LINE_SQL_COLUMNS = [
   "net_amount",
   "gross_amount",
 ] as const;
+

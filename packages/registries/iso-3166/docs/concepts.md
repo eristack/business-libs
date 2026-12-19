@@ -7,7 +7,7 @@ description: Assigned vs format-only validation, shipped data, errors.
 
 ## Assigned vs format-only
 
-| Check | `@eristack/address` | `@eristack/iso-3166` |
+| Check | `@eristack/primitives/address` | `@eristack/iso-3166` |
 | --- | --- | --- |
 | Two letters | yes | yes |
 | In ISO assigned alpha-2 set | no | yes |
@@ -28,4 +28,5 @@ Dataset updates ship as **patch/minor package releases**; bulk exports belong in
 ## Registries layer on the site
 
 Browse **Registries** on [eristack.dev/docs](/docs) for `@eristack/unlocode`, `@eristack/id-wilayah` (Indonesia admin codes), and related code-system packages. Tenant masters stay in **your** tables + `@eristack/runtime/data-grid`.
+
 

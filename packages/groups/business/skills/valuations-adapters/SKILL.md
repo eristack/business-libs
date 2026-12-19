@@ -50,6 +50,7 @@ await engine.receive({
 ```
 
 Layer rows: shared `currency` (ISO code) + `unitCostAmount` numeric column
-(`unit_cost_amount` SQL) via `@eristack/money/drizzle`. Core `CostLayer.unitCost`
+(`unit_cost_amount` SQL) via `@eristack/primitives/money/drizzle`. Core `CostLayer.unitCost`
 remains a decimal string amount.
+
 

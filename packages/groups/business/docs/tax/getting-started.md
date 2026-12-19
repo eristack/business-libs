@@ -15,7 +15,7 @@ pnpm add @eristack/tax @eristack/money @eristack/rounding-policy
 
 ```ts
 import { pgTable, text, date, uniqueIndex } from "drizzle-orm/pg-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 export const taxCodes = pgTable("tax_codes", {
   code: text("code").primaryKey(),               // "VAT-STD"
@@ -89,7 +89,7 @@ Unknown codes throw `TaxCodeNotFoundError`. Use `createTaxRegistry` when you nee
 ## Posting an invoice line
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { calculateLine } from "@eristack/business/qups";
 
 const tax = await taxRegistryFor(tenantId);
@@ -134,14 +134,14 @@ Only new documents call `resolveTaxRate`.
 
 ## Choosing `asOf`
 
-Use the **tax point** your jurisdiction defines — usually the invoice/document date, sometimes the delivery date or payment date. It is a wall date (`YYYY-MM-DD`), the same string `@eristack/business-calendar` and `@eristack/fiscal-calendar` use. If your document stores a `@eristack/timestamp` instant, take its local date in the company zone.
+Use the **tax point** your jurisdiction defines — usually the invoice/document date, sometimes the delivery date or payment date. It is a wall date (`YYYY-MM-DD`), the same string `@eristack/primitives/business-calendar` and `@eristack/primitives/fiscal-calendar` use. If your document stores a `@eristack/primitives/timestamp` instant, take its local date in the company zone.
 
 ## Gotchas
 
 - `applyTaxToAmount` returns the **tax amount**, not the gross. `gross = net.add(taxAmount)`.
 - Results are **unrounded** — `100.00 × 7.5%` gives `7.5`, `33.33 × 11%` gives `3.6663`. Apply `@eristack/business/rounding-policy` before persisting.
 - `resolveTaxRate` picks the latest `effectiveFrom <= asOf`; a schedule that starts *after* your earliest document date throws `TaxRateNotFoundError` for old documents. Seed a row at `1900-01-01` (or your go-live date) for every code.
-- `ratePercent` is percent points (`"10"` = 10%), matching money's `Tax.onExclusive`. If you keep basis points, convert with `@eristack/percent` `fromBasisPoints("1000")` → `"10"` first.
+- `ratePercent` is percent points (`"10"` = 10%), matching money's `Tax.onExclusive`. If you keep basis points, convert with `@eristack/primitives/percent` `fromBasisPoints("1000")` → `"10"` first.
 - No end dates: a rate applies until the next `effectiveFrom`. To "end" a tax, add a `"0"` rate row.
 - Codes are not scoped by the registry — scope by building one registry per tenant.
 
@@ -149,7 +149,7 @@ Use the **tax point** your jurisdiction defines — usually the invoice/document
 
 ```ts
 import { createTaxRegistry, TaxRateNotFoundError } from "@eristack/business/tax";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { expect, it } from "vitest";
 
 const tax = createTaxRegistry({
@@ -173,4 +173,5 @@ it("throws before the first schedule row", () => {
   expect(() => tax.resolveTaxRate({ code: "VAT", asOf: "2019-12-31" })).toThrow(TaxRateNotFoundError);
 });
 ```
+
 

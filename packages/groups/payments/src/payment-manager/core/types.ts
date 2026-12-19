@@ -1,4 +1,4 @@
-import type { Money } from "@eristack/money";
+import type { Money } from "@eristack/primitives/money";
 
 export const PAYMENT_INTENT_STATUSES = [
   "pending",
@@ -118,3 +118,4 @@ export type PaymentManager = {
   handleWebhook(input: WebhookInput): Promise<{ intent?: PaymentIntent; event: GatewayEvent }>;
   listGatewayEvents(intentId: string): Promise<GatewayEvent[]>;
 };
+

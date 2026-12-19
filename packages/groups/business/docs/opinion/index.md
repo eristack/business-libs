@@ -21,7 +21,7 @@ Use this package when you need:
 
 - **Handlers in the app** — library exports route defs, not business logic
 - **Partial implementation** — omit roles you have not built yet (`createDocumentRoutes` skips missing handlers)
-- **String-first JSON** — money, qty, dates use `@eristack/money`, `@eristack/uom`, `@eristack/timestamp`
+- **String-first JSON** — money, qty, dates use `@eristack/primitives/money`, `@eristack/primitives/uom`, `@eristack/primitives/timestamp`
 - **Lists use data-grid** — list handler returns `{ items, pageInfo, query }`
 - **OpenAPI composition** — merge with doc-number, pbac, and app routes via `@eristack/runtime/rest`
 
@@ -45,5 +45,6 @@ Use this package when you need:
 - [Gotchas](./gotchas.md) — PUT vs PATCH, partial routers, policy order
 - [Recipes](./recipes.md) — invoice API, composed OpenAPI, Backseat prototype
 - [API reference](./api-reference.md) — exports cheat-sheet
+
 
 

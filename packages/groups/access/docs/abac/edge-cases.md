@@ -30,7 +30,7 @@ Load limits in `getContext` before authorize. Do not register a policy that “p
 attrs.number(ctx, "resource.attrs.bookValueMinor"); // 1200000 from "1200000"
 ```
 
-Prefer **minor-unit integers** (or decimal strings you compare yourself). Do not pass JS currency floats (`19.99`) into limit checks — see [`@eristack/money` gotchas](/docs/money/gotchas).
+Prefer **minor-unit integers** (or decimal strings you compare yourself). Do not pass JS currency floats (`19.99`) into limit checks — see [`@eristack/primitives/money` gotchas](/docs/money/gotchas).
 
 ## `resourceInSubjectList` needs an array
 
@@ -152,3 +152,4 @@ ABAC deny → **403** (this actor’s attributes). Document-closed PO → **PBAC
 - [Attributes](./attributes.md)
 - [Adapters](./adapters.md)
 - [Recipes](./recipes.md)
+

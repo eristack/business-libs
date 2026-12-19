@@ -20,8 +20,8 @@ export default defineConfig(
       "spreadsheet-render/index": "src/spreadsheet-render/index.ts",
     },
     external: [
-      "@eristack/entity-id",
-      "@eristack/entity-id/drizzle",
+      "@eristack/primitives/entity-id",
+      "@eristack/primitives/entity-id/drizzle",
       "@eristack/backseat",
       "@eristack/runtime/store/adapters",
       "@eristack/backseat/store",

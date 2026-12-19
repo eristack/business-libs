@@ -21,8 +21,8 @@ export default defineConfig(
       "src/email-template/index.ts",
     ],
     external: [
-      "@eristack/entity-id",
-      "@eristack/entity-id/drizzle",
+      "@eristack/primitives/entity-id",
+      "@eristack/primitives/entity-id/drizzle",
       "drizzle-orm",
       "drizzle-orm/pg-core",
       "drizzle-orm/mysql-core",

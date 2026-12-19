@@ -13,7 +13,7 @@ import {
   text as sqliteText,
   integer as sqliteInteger,
 } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import type { DrizzleDialect } from "./types.js";
 
 /**
@@ -96,3 +96,4 @@ export type AnyCredentialsTable =
   | PgsqlCredentialsTable
   | MysqlCredentialsTable
   | SqliteCredentialsTable;
+

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { createMemoryLedgerStore } from "@eristack/business/hash-chained-ledger";
 import { createFinancialLedger } from "../../src/financial-ledger/index.js";
 import {
@@ -86,7 +86,7 @@ describe("financial-ledger", () => {
     const { displayBalance, signedBalances } = await import(
       "../../src/financial-ledger/core/display-balance.js"
     );
-    const { Money } = await import("@eristack/money");
+    const { Money } = await import("@eristack/primitives/money");
     const raw = Money.of("40", "USD");
     expect(displayBalance(raw, "asset").toJSON().amount).toBe("40");
     expect(displayBalance(raw, "expense").toJSON().amount).toBe("40");
@@ -122,4 +122,5 @@ describe("financial-ledger", () => {
     expect(pair.debit.meta?.linkId).toBe("pair-1");
   });
 });
+
 

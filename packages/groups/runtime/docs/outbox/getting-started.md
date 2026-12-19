@@ -35,7 +35,7 @@ The store is bound to whatever `db` you pass. To land the message in the domain 
 // outbox.ts
 import { createOutbox, type EnqueueOutboxInput } from "@eristack/runtime/outbox";
 import { createDrizzleOutboxStore } from "@eristack/runtime/outbox/drizzle";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { outboxTables } from "./schema.js";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -175,6 +175,7 @@ it("dedupes on key and processes once", async () => {
 ```
 
 For the Drizzle store, an in-memory SQLite `db` with `createOutboxTables("sqlite")` exercises the unique-violation path.
+
 
 
 

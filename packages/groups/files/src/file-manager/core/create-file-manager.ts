@@ -1,4 +1,4 @@
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import {
   FileNotFoundError,
   FileNotReadyError,
@@ -258,3 +258,4 @@ export function createFileManager(config: FileManagerConfig): FileManager {
     },
   };
 }
+

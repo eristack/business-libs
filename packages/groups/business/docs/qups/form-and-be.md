@@ -174,7 +174,7 @@ withQupsColumns({ itemId }, line);
 When domain code already has `Money`:
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { PricingLine } from "@eristack/business/qups";
 
 const line = PricingLine.of({
@@ -200,4 +200,5 @@ Prefer `calculateLine` at the form/HTTP boundary; use `PricingLine` inside riche
 3. Submit sends SoT (not only `total`)
 4. BE runs `calculateLine` again with `round: true`
 5. Persist via `withQupsColumns` or an explicit map to your columns
+
 

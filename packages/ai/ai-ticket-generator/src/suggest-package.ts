@@ -1,8 +1,8 @@
 const PACKAGE_PREFIX = "packages/";
 
 const STACK_PACKAGE_MAP: Array<{ pattern: RegExp; packageName: string }> = [
-  { pattern: /packages\/primitive\/money\//, packageName: "@eristack/money" },
-  { pattern: /packages\/primitive\/timestamp\//, packageName: "@eristack/timestamp" },
+  { pattern: /packages\/primitive\/money\//, packageName: "@eristack/primitives/money" },
+  { pattern: /packages\/primitive\/timestamp\//, packageName: "@eristack/primitives/timestamp" },
   {
     pattern: /packages\/groups\/business\/src\/doc-number\//,
     packageName: "@eristack/business",

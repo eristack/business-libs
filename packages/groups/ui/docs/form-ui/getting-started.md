@@ -5,7 +5,7 @@ description: Wire MoneyInput, PercentInput, TimestampWallInput, SearchableSelect
 
 # Getting started
 
-Stack map: `@eristack/ai-knowledge#ui-package-stack`. Headless alternative: `@eristack/money/react/fields`, `@eristack/percent/react`, `@eristack/timestamp/react/fields`.
+Stack map: `@eristack/ai-knowledge#ui-package-stack`. Headless alternative: `@eristack/primitives/money/react/fields`, `@eristack/primitives/percent/react`, `@eristack/primitives/timestamp/react/fields`.
 
 ## Install
 
@@ -35,15 +35,15 @@ import { FormField, MoneyInput, PercentInput, TimestampWallInput, SearchableSele
 </FormField>
 ```
 
-`MoneyInput` normalizes on blur via `submitAmountOnlyFormValue` from `@eristack/money/react` — keep **`amount` as a decimal string**, not a JS number. Extra props (`className`, `placeholder`, `min`, `disabled`, …) pass through to the `<input>`.
+`MoneyInput` normalizes on blur via `submitAmountOnlyFormValue` from `@eristack/primitives/money/react` — keep **`amount` as a decimal string**, not a JS number. Extra props (`className`, `placeholder`, `min`, `disabled`, …) pass through to the `<input>`.
 
 ## TanStack Form
 
 ```tsx
 import { useForm } from "@tanstack/react-form";
 import { FormField, MoneyInput, PercentInput, TimestampWallInput, SearchableSelect } from "@eristack/ui/form-ui";
-import { createAmountOnlyFieldValidators } from "@eristack/money/react";
-import { wallOf } from "@eristack/timestamp";
+import { createAmountOnlyFieldValidators } from "@eristack/primitives/money/react";
+import { wallOf } from "@eristack/primitives/timestamp";
 
 const form = useForm({
   defaultValues: { currency: "SGD", unitPrice: "0.00", taxRate: "9", dueDate: "" },
@@ -95,7 +95,7 @@ const money = createAmountOnlyFieldValidators({ currency, required: true });   /
 `MoneyInput` reads `currency` on blur only. If the row currency changes (e.g. SGD → JPY), re-normalise existing amounts yourself:
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 form.setFieldValue("unitPrice", Money.of(form.getFieldValue("unitPrice"), "JPY").amountString());
 ```
 
@@ -121,7 +121,7 @@ The inputs are plain `<input>`s: `className={cn(inputVariants(), "text-right tab
 
 1. **design-system** tokens in root CSS.
 2. **form-ui** on header fields and line-grid money cells.
-3. API bodies use the same strings / `MoneyJSON` as form state — no `Number()` on amounts; validate with `@eristack/money/zod`, `@eristack/percent`, `@eristack/timestamp/zod`.
+3. API bodies use the same strings / `MoneyJSON` as form state — no `Number()` on amounts; validate with `@eristack/primitives/money/zod`, `@eristack/primitives/percent`, `@eristack/primitives/timestamp/zod`.
 4. For custom markup, use headless `useMoneyField` and wire your shadcn `Input`.
 
 ## Gotchas
@@ -175,4 +175,5 @@ expect(onAmountChange).toHaveBeenLastCalledWith("12.34");
 | `TimestampWallInput` | Wall date `YYYY-MM-DD` |
 | `SearchableSelect` | Filterable option list for master ids |
 | `*Props` | prop types for each |
+
 

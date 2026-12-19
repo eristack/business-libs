@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 /** Chart-of-accounts classification for UI sign rules. */
 export type AccountDisplayType =
@@ -63,3 +63,4 @@ export function signedBalances(
   }
   return out;
 }
+

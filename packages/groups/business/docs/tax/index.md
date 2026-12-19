@@ -7,18 +7,18 @@ description: Registry of tax codes with effective-dated rate schedules — resol
 
 Tax rates change on dates. An invoice dated 31 March must use the old rate even if you post it in April; a credit note against it must use the same rate the original used. `@eristack/business/tax` stores **codes** (`VAT-STD`, `VAT-ZERO`, `WHT-2`) and a **schedule** of `(code, effectiveFrom, ratePercent)` rows, and answers "which rate applies to code X on date D?" deterministically.
 
-The arithmetic is delegated to `@eristack/money` (`Tax.onExclusive`) so tax math is identical to every other money operation in your system — string decimals, no floats.
+The arithmetic is delegated to `@eristack/primitives/money` (`Tax.onExclusive`) so tax math is identical to every other money operation in your system — string decimals, no floats.
 
 ## Use it when
 
 - Invoice/order lines carry a tax code and a document date.
 - Rates are versioned (statutory changes, temporary reductions).
-- You need one place that knows "10%" and returns it as a string `"10"` for `@eristack/business/qups` and `@eristack/money`.
+- You need one place that knows "10%" and returns it as a string `"10"` for `@eristack/business/qups` and `@eristack/primitives/money`.
 
 ## Not for
 
 - Tax jurisdiction lookup (which code applies to this customer/product/region) — app rules.
-- Inclusive-price extraction — `Tax.extractFromInclusive` in `@eristack/money` directly.
+- Inclusive-price extraction — `Tax.extractFromInclusive` in `@eristack/primitives/money` directly.
 - Rounding — `@eristack/business/rounding-policy` after computing.
 - Filing/reporting formats — app.
 
@@ -34,7 +34,7 @@ Peer: `@eristack/money ^0.3.0`.
 
 ```ts
 import { createTaxRegistry } from "@eristack/business/tax";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const tax = createTaxRegistry({
   codes: [{ code: "VAT-STD", label: "Standard VAT" }],
@@ -72,8 +72,8 @@ net.add(tax.applyTaxToAmount(net, "11")); // 111.00 gross
 
 - `@eristack/business/qups` — feed `ratePercent` into line tax (`calculateLine` modifiers) or compute on the line subtotal with `applyTaxToAmount`.
 - `@eristack/business/rounding-policy` — `.with(policies.roundingFor({ policyId: "tax", currency }))` after `applyTaxToAmount`.
-- `@eristack/percent` — if you store rates as basis points, convert with `fromBasisPoints` before registering.
-- `@eristack/fiscal-calendar` / `@eristack/business-calendar` — `asOf` is the same wall-date string.
+- `@eristack/primitives/percent` — if you store rates as basis points, convert with `fromBasisPoints` before registering.
+- `@eristack/primitives/fiscal-calendar` / `@eristack/primitives/business-calendar` — `asOf` is the same wall-date string.
 
 ## For agents
 
@@ -83,4 +83,5 @@ net.add(tax.applyTaxToAmount(net, "11")); // 111.00 gross
 ## Next
 
 - [Getting started](./getting-started.md) — codes and schedules in Drizzle, invoice posting with rounding, credit notes at the original rate.
+
 

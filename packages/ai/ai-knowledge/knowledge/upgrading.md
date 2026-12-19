@@ -85,8 +85,8 @@ Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package
 
 | Package | `./zod` exports (examples) |
 | --- | --- |
-| `@eristack/money/zod` | money JSON + form schemas |
-| `@eristack/timestamp/zod` | instant/wall JSON schemas |
+| `@eristack/primitives/money/zod` | money JSON + form schemas |
+| `@eristack/primitives/timestamp/zod` | instant/wall JSON schemas |
 | `@eristack/access/jwt-auth/zod` | login/register/refresh bodies |
 | `@eristack/business/doc-number/zod` | register/update format bodies |
 | `@eristack/runtime/data-grid/zod` | search params + saved view JSON |
@@ -113,7 +113,7 @@ pnpm add @eristack/ui@^0.1.0 @eristack/runtime/data-grid@^0.2.0 @eristack/busine
 | Gotcha | Fix |
 | --- | --- |
 | Peer **`^0.0.0`** on UI packages does **not** match **`0.1.0`** after publish | Use floors from each package’s `peerDependencies` (inter-UI peers are **`^0.1.0`**) |
-| Styled vs headless money fields | Headless: `@eristack/money/react/fields`; styled: `@eristack/ui/form-ui` `MoneyInput` |
+| Styled vs headless money fields | Headless: `@eristack/primitives/money/react/fields`; styled: `@eristack/ui/form-ui` `MoneyInput` |
 | QUPS math in components | Only `@eristack/ui/line-grid` → `patchLine`; never duplicate in app inputs |
 | shadcn components | App runs `shadcn add` locally — design-system is tokens + density only |
 
@@ -365,7 +365,7 @@ Changesets copies **each file's body** into **every package** listed in that fil
 
 | Do | Don't |
 | --- | --- |
-| One `.changeset/*.md` per bumped package | One file listing `@eristack/money`, `@eristack/business/qups`, … |
+| One `.changeset/*.md` per bumped package | One file listing `@eristack/primitives/money`, `@eristack/business/qups`, … |
 | Body = bullets for **that package only** | `### @eristack/foo` sections for other packages |
 | `pnpm check --repo` before merge | Rely on review to catch mega-changelogs |
 
@@ -410,6 +410,7 @@ When shipping cross-package features:
 - [ ] Bump `package.json` ranges; fix peers if using `/backseat`
 - [ ] Load per-package skill **only** for production adapter edits
 - [ ] Do **not** glob-read `**/docs/backseat.md` across the monorepo
+
 
 
 

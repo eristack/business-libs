@@ -17,13 +17,13 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 | --- | --- |
 | Lines / GP | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
 | Grid keyboard | `@eristack/ui/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
-| Money / FX | `@eristack/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
+| Money / FX | `@eristack/primitives/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
 | Document numbers | `@eristack/business/doc-number` — `{YYYY}` + optional `scope` per branch |
 | Lists | `@eristack/runtime/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
 | Status rules | `@eristack/access/pbac` — `documents.transitions()` |
 | Access | `@eristack/access/rbac` + `@eristack/access/abac` (`assignmentPairMatch`) |
 | Mock API | `@eristack/backseat` — `atomic()`, `listRoutes()`, `jsonError()` |
-| Dates | `@eristack/timestamp` — wall mode for ETD/due; instant for posted_at |
+| Dates | `@eristack/primitives/timestamp` — wall mode for ETD/due; instant for posted_at |
 | Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` + `expectedVersion` on PATCH |
 
@@ -108,7 +108,7 @@ POST /jobs               → { header fields }
 ```
 
 ```ts
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 await api.store.atomic(async (tx) => {
   const jobId = generateEntityId();

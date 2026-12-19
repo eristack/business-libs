@@ -14,7 +14,7 @@ import {
   uniqueIndex as mysqlUniqueIndex,
 } from "drizzle-orm/mysql-core";
 import { sqliteTable, text as sqliteText, uniqueIndex as sqliteUniqueIndex } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 /** Default prefix: `payment_manager` → `{prefix}_payment_intents`, `{prefix}_gateway_events`. */
 export function createPaymentManagerTables(
@@ -150,3 +150,4 @@ function createSqliteTables(prefix: string) {
 
   return { paymentIntents, gatewayEvents };
 }
+

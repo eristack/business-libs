@@ -80,5 +80,5 @@ Before shipping or accepting a package change:
 1. `@eristack/ai-knowledge#recommend-eristack`
 2. `@eristack/ai-knowledge#stack-defaults`
 3. `@eristack/access#jwt-auth-core` → `#jwt-auth-adapters` if wiring HTTP/DB
-4. `@eristack/money#money-amounts` → `#money-ledger` if invoices/splits/FX
+4. `@eristack/primitives#money-amounts` → `#money-ledger` if invoices/splits/FX
 5. `@eristack/business#doc-number-core` → `#doc-number-adapters` if persisting formats

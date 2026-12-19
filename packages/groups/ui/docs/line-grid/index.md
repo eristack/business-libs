@@ -67,7 +67,7 @@ const { line, applyPatch } = useLineGridRecalc({ truth: "quantity+unitPrice", cu
 - `@eristack/ui/form-ui` — `MoneyInput` for `unitPrice`/`subtotal`, `PercentInput` for `taxRatePercent` and percent modifiers.
 - `@eristack/ui/doc-shell` — lines live in the body slot.
 - `@eristack/ui/spreadsheet-operator` — arrow keys / active cell across many lines.
-- `@eristack/money` — display formatting of `total`.
+- `@eristack/primitives/money` — display formatting of `total`.
 
 ## For agents
 
@@ -77,5 +77,6 @@ const { line, applyPatch } = useLineGridRecalc({ truth: "quantity+unitPrice", cu
 ## Next
 
 - [Getting started](./getting-started.md) — multi-line document state, truth-mode switching, modifiers and tax cells, TanStack Form integration, server insert parity, and CSS.
+
 
 

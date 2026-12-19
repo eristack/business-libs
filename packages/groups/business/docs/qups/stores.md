@@ -44,7 +44,7 @@ await db.insert(invoiceLines).values(
 ## Column layout (Postgres)
 
 One shared **`currency`** plus numeric amount columns via
-`@eristack/money/drizzle` defaults. QUPS-specific columns (truth, quantity,
+`@eristack/primitives/money/drizzle` defaults. QUPS-specific columns (truth, quantity,
 tax rate) stay as text.
 
 | JS property (`qupsLineColumns`) | SQL column | Type (pgsql) | Notes |
@@ -71,7 +71,7 @@ Canonical SQL name list: `QUPS_LINE_SQL_COLUMNS` export from `@eristack/business
 | --- | --- |
 | `calculateLine` / TanStack Form | Flat strings: `currency: "USD"`, `unitPrice: "50"`, `subtotal: "100"` |
 | `line.columns` / `withQupsColumns` | Drizzle keys: `currency`, `unitPriceAmount`, `subtotalAmount`, … |
-| HTTP wire (optional) | Nested `MoneyJSON` per field via `@eristack/money/rest` |
+| HTTP wire (optional) | Nested `MoneyJSON` per field via `@eristack/primitives/money/rest` |
 
 `moneyColumnPair("unit_price")` → `{ amount: "unit_price_amount", currency: "currency" }` for UI/adapters.
 
@@ -92,7 +92,7 @@ Breaking change for apps that spread an older `qupsLineColumns` with per-field
 | `gross` TEXT | `gross_amount` NUMERIC |
 
 For gradual migration of **custom** money fields (not the built-in QUPS spread),
-use `@eristack/money/drizzle` `moneyNamingPresets.legacyQups` — see
+use `@eristack/primitives/money/drizzle` `moneyNamingPresets.legacyQups` — see
 [@eristack/money Drizzle adapter](/docs/money/drizzle).
 
 ## What gets stored
@@ -142,4 +142,5 @@ calc. Load Intent skill `qups-adapters` when you need them.
 - [Recipes](./recipes.md)
 - [@eristack/money Drizzle adapter](/docs/money/drizzle)
 - Skill: `qups-adapters`
+
 

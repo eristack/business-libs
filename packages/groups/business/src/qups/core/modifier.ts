@@ -1,4 +1,4 @@
-import { Money, Discount, Markup } from "@eristack/money";
+import { Money, Discount, Markup } from "@eristack/primitives/money";
 import { CurrencyMismatchError, InvalidTruthError } from "./errors.js";
 
 export type ModifierKind = "discount" | "surcharge";
@@ -253,3 +253,4 @@ function sameMoneyCurrency(a: Money, b: Money) {
     );
   }
 }
+

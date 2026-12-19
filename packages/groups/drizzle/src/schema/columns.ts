@@ -1,4 +1,4 @@
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import {
   boolean as pgBoolean,
   jsonb as pgJsonb,
@@ -67,3 +67,4 @@ export function dialectJsonMap(dialect: AppDbDialect, sqlName: string) {
 export function dialectTimestampJson(dialect: AppDbDialect, sqlName: string) {
   return dialectJson<Record<string, unknown>>(dialect, sqlName);
 }
+

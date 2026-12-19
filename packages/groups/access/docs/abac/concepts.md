@@ -72,7 +72,7 @@ Per-user **limits** and **scopes** roles cannot express:
 | --- | --- |
 | Role has `orders.create` | `@eristack/access/rbac` |
 | PO outstanding must be > 0 | `@eristack/access/pbac` |
-| Money arithmetic | `@eristack/money` (pass minor units into attrs) |
+| Money arithmetic | `@eristack/primitives/money` (pass minor units into attrs) |
 
 ## Errors
 
@@ -88,4 +88,5 @@ Express maps deny → **403** with `policyId` + `reason`.
 - [Attributes](./attributes.md) — paths and helpers
 - [Getting started](./getting-started.md) — first policy
 - [Adapters](./adapters.md) — HTTP shells
+
 

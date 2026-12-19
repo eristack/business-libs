@@ -414,11 +414,8 @@
     "@eristack/access": "^0.1.0",
     "@eristack/backseat": "^0.1.0",
     "@internal/test-harness": "^0.0.0",
-    "@eristack/entity-id": "^0.1.0",
-    "@eristack/money": "^0.3.0",
     "better-sqlite3": "^9.0.0 || ^10.0.0 || ^11.0.0",
     "@eristack/runtime": "^0.1.0",
-    "@eristack/timestamp": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0",
     "@tanstack/react-form": "catalog:",
@@ -426,19 +423,14 @@
     "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
     "express": "^4.0.0 || ^5.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "@eristack/primitives": "^0.1.0"
   },
   "peerDependenciesMeta": {
     "@eristack/access": {
       "optional": true
     },
     "@eristack/backseat": {
-      "optional": true
-    },
-    "@eristack/entity-id": {
-      "optional": true
-    },
-    "@eristack/money": {
       "optional": true
     },
     "@internal/test-harness": {
@@ -448,9 +440,6 @@
       "optional": true
     },
     "@eristack/runtime": {
-      "optional": true
-    },
-    "@eristack/timestamp": {
       "optional": true
     },
     "@nestjs/common": {
@@ -476,15 +465,15 @@
     },
     "zod": {
       "optional": true
+    },
+    "@eristack/primitives": {
+      "optional": true
     }
   },
   "devDependencies": {
     "@eristack/access": "workspace:*",
     "@eristack/backseat": "workspace:*",
-    "@eristack/entity-id": "workspace:*",
-    "@eristack/money": "workspace:*",
     "@eristack/runtime": "workspace:*",
-    "@eristack/timestamp": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@nestjs/common": "^11.0.12",
     "@nestjs/core": "^11.0.12",
@@ -506,7 +495,8 @@
     "tsup": "catalog:",
     "typescript": "catalog:",
     "vitest": "^4.1.10",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "@eristack/primitives": "workspace:*"
   },
   "license": "MIT"
 }

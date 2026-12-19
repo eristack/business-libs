@@ -74,7 +74,7 @@ Pass the same `truth` string as QUPS: `"quantity+unitPrice"` (default for catalo
 
 ```tsx
 import { calculateLine, patchLine, type CalculatedLine, type PatchLineInput } from "@eristack/business/qups";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const [lines, setLines] = useState<CalculatedLine[]>(() => initial.map(calculateLine));
 
@@ -167,5 +167,6 @@ expect(result.current.line.subtotal).toBe("30");     // unpadded decimal string
 ## Exports
 
 `LineGrid`, `useLineGridRecalc` + `LineGridColumn`, `LineGridProps`.
+
 
 

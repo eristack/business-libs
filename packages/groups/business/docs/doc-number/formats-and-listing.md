@@ -30,7 +30,7 @@ const record = await docNumber.registerFormat({
 | `active` | No | `true` | When true, **deactivates every other active format** for the same `entityKey` |
 | `id` | No | `idFactory()` | Supply your own to make registration idempotent |
 
-Ids default to `@eristack/entity-id` (`entityIdFactory`) unless you inject an `idFactory` into `createDocNumber` — useful for prefixed ids (`fmt_…`) or deterministic ids in tests:
+Ids default to `@eristack/primitives/entity-id` (`entityIdFactory`) unless you inject an `idFactory` into `createDocNumber` — useful for prefixed ids (`fmt_…`) or deterministic ids in tests:
 
 ```ts
 let n = 0;
@@ -184,5 +184,6 @@ Wiring, bodies, status codes, and the React hooks are in [HTTP & UI adapters](./
 - [HTTP & UI adapters](./http-and-ui.md) — expose this API to a settings screen
 - [Stores & Drizzle](./stores.md) — where the records live
 - [Data Grid docs](/docs/data-grid) — the full query language
+
 
 

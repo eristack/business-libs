@@ -7,7 +7,7 @@ description: Webhooks, secrets, PCI boundaries.
 
 ## PCI
 
-- Never send raw PAN/CVV through these routes. Use `@eristack/payment-instrument` + PSP.js tokenization.
+- Never send raw PAN/CVV through these routes. Use `@eristack/primitives/payment-instrument` + PSP.js tokenization.
 - Do not log `client_secret` or full webhook bodies in production info logs.
 
 ## Webhooks
@@ -24,4 +24,5 @@ Mount `createPaymentManagerRouter` **behind** JWT/RBAC. Only your backend should
 ## Idempotency keys
 
 Use stable business keys (invoice id, checkout session id) so retries do not double-charge.
+
 

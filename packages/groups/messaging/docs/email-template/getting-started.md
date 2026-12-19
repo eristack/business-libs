@@ -73,7 +73,7 @@ Unknown keys would silently render as empty strings in production — catching t
 Templates receive **display strings**. Money, dates, and URLs are formatted in the app, once:
 
 ```ts
-import { formatMoney, Money } from "@eristack/money";
+import { formatMoney, Money } from "@eristack/primitives/money";
 
 function invoiceIssuedVars(invoice: Invoice, customer: Customer, company: Company): Record<string, string> {
   return {
@@ -141,4 +141,5 @@ it("lists keys once, sorted, and blanks missing ones", () => {
   expect(renderEmailTemplate("Hi {{who}}!", {})).toBe("Hi !");
 });
 ```
+
 

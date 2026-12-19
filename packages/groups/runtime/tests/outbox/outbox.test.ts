@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { createOutbox, createMemoryOutboxStore } from "../../src/outbox/index.js";
 
 describe("@eristack/runtime/outbox", () => {
@@ -40,4 +40,5 @@ describe("@eristack/runtime/outbox", () => {
     expect(seen).toEqual(["ok"]);
   });
 });
+
 

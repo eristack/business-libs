@@ -54,8 +54,8 @@ export default defineConfig(
           "@eristack/runtime/store/adapters",
           "@eristack/backseat/store",
           "@eristack/runtime/data-grid",
-          "@eristack/entity-id",
-          "@eristack/entity-id/drizzle",
+          "@eristack/primitives/entity-id",
+          "@eristack/primitives/entity-id/drizzle",
           "@nestjs/common",
           "@nestjs/core",
           "@noble/hashes",
@@ -77,4 +77,5 @@ export default defineConfig(
     ],
   }),
 );
+
 

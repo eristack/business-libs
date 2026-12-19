@@ -36,7 +36,7 @@ Peers: `@eristack/entity-id ^0.1.0` (UUID v7 ids), `drizzle-orm ^0.39–0.44` fo
 ```ts
 import { createOutbox } from "@eristack/runtime/outbox";
 import { createOutboxTables, createDrizzleOutboxStore } from "@eristack/runtime/outbox/drizzle";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 export const outboxTables = createOutboxTables("pgsql");        // { messages } — export for migrations
 
@@ -73,7 +73,7 @@ const processed = await outbox.processBatch(50, {
 | `createOutbox` | `(store: OutboxStore) => Outbox` | |
 | `outbox.enqueue` | `(input: EnqueueOutboxInput) => Promise<OutboxMessage>` | **Idempotent on `idempotencyKey`**: a duplicate returns the existing message (both stores) instead of inserting. |
 | `outbox.processBatch` | `(limit: number, handlers: OutboxHandlers) => Promise<number>` | Claims up to `limit` oldest `pending` → `processing`, runs `handlers[messageType]`, marks `processed` or `failed` (with `lastError`). No handler for a type → `failed`. Returns count processed. |
-| `EnqueueOutboxInput` | `{ id; aggregateType; aggregateId; messageType; payloadJson; idempotencyKey }` | `id` from `@eristack/entity-id`; `payloadJson` is a string — you serialize. |
+| `EnqueueOutboxInput` | `{ id; aggregateType; aggregateId; messageType; payloadJson; idempotencyKey }` | `id` from `@eristack/primitives/entity-id`; `payloadJson` is a string — you serialize. |
 | `OutboxMessage` | `EnqueueOutboxInput & { status; attempts; lastError?; createdAt; updatedAt }` | |
 | `OutboxMessageStatus` | `"pending" \| "processing" \| "processed" \| "failed"` | `failed` is **terminal** until you reset it (see Getting started). |
 | `OutboxHandlers` | `Record<string, (msg: OutboxMessage) => Promise<void>>` | Keyed by `messageType`. |
@@ -103,6 +103,7 @@ const processed = await outbox.processBatch(50, {
 ## Next
 
 - [Getting started](./getting-started.md) — migrations, same-TX enqueue helper, worker loop, retry/stuck sweeps, single-worker constraint, admin view.
+
 
 
 

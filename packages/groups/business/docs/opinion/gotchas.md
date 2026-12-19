@@ -21,7 +21,7 @@ Routes without handlers are **not registered**. Clients calling unimplemented ro
 
 ## Money and qty in JSON
 
-Never number literals for amounts. Use decimal strings; validate with `@eristack/money/zod` and `@eristack/uom/zod`.
+Never number literals for amounts. Use decimal strings; validate with `@eristack/primitives/money/zod` and `@eristack/primitives/uom/zod`.
 
 ## Transition without doc-transitions
 
@@ -34,3 +34,4 @@ Some codegen tools sort paths alphabetically — `:action` dynamic segment is no
 ## Backseat vs production
 
 Backseat seeds can mirror opinion routes for demos. Production uses Express/Nest + Drizzle — same `basePath` and action names for easy graduation.
+

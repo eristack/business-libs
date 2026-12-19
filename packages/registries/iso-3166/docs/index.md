@@ -16,9 +16,9 @@ description: Assigned ISO 3166-1/2 country and subdivision codes — validate, n
 
 ## When not to use
 
-- **Postal address shape** — `@eristack/address` (format-only country uppercase there; strict assignment here)
+- **Postal address shape** — `@eristack/primitives/address` (format-only country uppercase there; strict assignment here)
 - **Country display names or full subdivision membership** — app i18n or `@eristack/reference-data` (planned)
-- **Currency metadata** — `@eristack/money` for amounts; `@eristack/iso-4217` (planned) for ISO 4217 fields
+- **Currency metadata** — `@eristack/primitives/money` for amounts; `@eristack/iso-4217` (planned) for ISO 4217 fields
 
 ## Exports
 
@@ -32,8 +32,9 @@ description: Assigned ISO 3166-1/2 country and subdivision codes — validate, n
 | Need | Package |
 | --- | --- |
 | Port / locode fields | [`@eristack/unlocode`](/docs/unlocode/getting-started) (peer: iso-3166) |
-| Address formatting | [`@eristack/address`](/docs/address) — use iso-3166 when codes must be **assigned** |
+| Address formatting | [`@eristack/primitives/address`](/docs/address) — use iso-3166 when codes must be **assigned** |
 | List filters on country | [`@eristack/runtime/data-grid`](/docs/data-grid) + your master tables |
 
 Next: [Getting started](./getting-started.md) · [Concepts](./concepts.md)
+
 

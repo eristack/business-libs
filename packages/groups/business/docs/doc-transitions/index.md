@@ -21,7 +21,7 @@ Use this package when you need:
 
 - **Not persistence** — your Drizzle tables own `status` columns and history
 - **Not authorization alone** — register graphs on PBAC, then `authorize` in handlers
-- **Not line-level math** — pair with `@eristack/business/qups`, `@eristack/money`, `@eristack/uom` for quantities and amounts
+- **Not line-level math** — pair with `@eristack/business/qups`, `@eristack/primitives/money`, `@eristack/primitives/uom` for quantities and amounts
 
 ## Package shape
 
@@ -51,5 +51,6 @@ Framework-free core only. HTTP wiring lives in `@eristack/business/opinion`.
 - [Gotchas](./gotchas.md) — terminal rows, empty action lists, status field names
 - [Recipes](./recipes.md) — invoice publish, journal post, period lock
 - [API reference](./api-reference.md) — exports cheat-sheet
+
 
 

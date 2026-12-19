@@ -7,7 +7,7 @@ description: Name your company's rounding rules once ("invoice", "payroll", "fx"
 
 Every ERP rounds money in more than one way: invoices to 2 places half-even, JPY to 0 places, cash payments to the nearest 0.05, payroll to the cent half-up. Without a registry those rules become `Rounding.of(2, "HALF_EVEN")` literals in forty files — and one of them is wrong.
 
-`@eristack/business/rounding-policy` gives each rule a **name** and a **currency-aware resolution**: ask for `{ policyId: "invoice", currency: "JPY" }` and get the right `MonetaryOperator` back. All math stays in `@eristack/money`; this package only decides *which* rounding to apply.
+`@eristack/business/rounding-policy` gives each rule a **name** and a **currency-aware resolution**: ask for `{ policyId: "invoice", currency: "JPY" }` and get the right `MonetaryOperator` back. All math stays in `@eristack/primitives/money`; this package only decides *which* rounding to apply.
 
 ## Use it when
 
@@ -17,7 +17,7 @@ Every ERP rounds money in more than one way: invoices to 2 places half-even, JPY
 
 ## Not for
 
-- Doing the rounding — `Money.with(Rounding.of(...))` in `@eristack/money`.
+- Doing the rounding — `Money.with(Rounding.of(...))` in `@eristack/primitives/money`.
 - Cash rounding to 0.05/0.10 increments — not modelled; implement in the app on top of money.
 - Line-level qty × price math — `@eristack/business/qups` (round its output with a policy at posting).
 
@@ -33,7 +33,7 @@ Peer: `@eristack/money ^0.3.0`.
 
 ```ts
 import { createRoundingPolicyRegistry } from "@eristack/business/rounding-policy";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const policies = createRoundingPolicyRegistry([
   { id: "invoice", scale: 2, mode: "HALF_EVEN", currencyOverrides: { JPY: { scale: 0, mode: "DOWN" } } },
@@ -67,7 +67,7 @@ An override with only `mode` (no `scale`) is **not** applied in step 1 — see g
 
 ## Works with
 
-- `@eristack/money` — the operators come from here; chain `.with(round)` at the end of a pipeline.
+- `@eristack/primitives/money` — the operators come from here; chain `.with(round)` at the end of a pipeline.
 - `@eristack/business/tax` — `applyTaxToAmount(...)` then `.with(policies.roundingFor({ policyId: "tax", currency }))`.
 - `@eristack/business/qups` — `calculateLine` produces unrounded strings; round when posting to the ledger.
 - `@eristack/business/financial-ledger` — round **once**, at the boundary, before `post`.
@@ -80,4 +80,5 @@ An override with only `mode` (no `scale`) is **not** applied in step 1 — see g
 ## Next
 
 - [Getting started](./getting-started.md) — policies as a Drizzle table, invoice posting pipeline, and the mode-only-override gotcha.
+
 

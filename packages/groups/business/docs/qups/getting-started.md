@@ -16,10 +16,10 @@ pnpm add @eristack/qups @eristack/money
 
 | Entry | Peer you must already have |
 | --- | --- |
-| `@eristack/business/qups` | `@eristack/money` |
+| `@eristack/business/qups` | `@eristack/primitives/money` |
 | `@eristack/business/qups/drizzle` | `drizzle-orm` + your driver |
 
-Line percent modifiers and tax use `@eristack/money` operators inside qups. For standalone VAT/bps config fields (not line recalc), use `@eristack/percent` and round at ledger boundaries — see `@eristack/ai-knowledge#package-relationships`.
+Line percent modifiers and tax use `@eristack/primitives/money` operators inside qups. For standalone VAT/bps config fields (not line recalc), use `@eristack/primitives/percent` and round at ledger boundaries — see `@eristack/ai-knowledge#package-relationships`.
 
 ## First line
 
@@ -41,7 +41,7 @@ line.total; // payable gross
 line.roles; // quantity/unit_price source, subtotal derived
 ```
 
-`round: true` applies `Rounding.currencyDefault()` from `@eristack/money` before snapshotting — typical before display or persist.
+`round: true` applies `Rounding.currencyDefault()` from `@eristack/primitives/money` before snapshotting — typical before display or persist.
 
 ## Add a discount
 
@@ -111,4 +111,5 @@ You do **not** need Drizzle to calculate — only to inject typed columns. See [
 - [Concepts](./concepts.md) — 2-of-3 SoT and layers
 - [Form & backend](./form-and-be.md) — TanStack Form wiring
 - [Recipes](./recipes.md) — copy-paste patterns
+
 

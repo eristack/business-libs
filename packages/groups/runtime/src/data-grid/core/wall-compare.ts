@@ -4,7 +4,7 @@ import {
   isWallInRange,
   wallOf,
   type WallClock,
-} from "@eristack/timestamp";
+} from "@eristack/primitives/timestamp";
 
 export function isWallFieldType(type: string | undefined): boolean {
   return type === "wall";
@@ -66,3 +66,4 @@ export function wallBetweenInclusive(
   const maxKey = end?.local ?? String(max ?? "");
   return key >= minKey && key <= maxKey;
 }
+

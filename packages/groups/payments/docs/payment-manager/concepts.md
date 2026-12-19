@@ -12,7 +12,7 @@ A row your app owns (via foreign key on invoices, orders, etc.) with:
 - **status** — `pending` | `requires_action` | `processing` | `succeeded` | `failed` | `canceled`
 - **gateway** — driver key (`stripe`, `xendit`, …)
 - **idempotencyKey** — unique per gateway (e.g. invoice id + attempt)
-- **amount** — `{ currency, amount }` decimal strings validated through `@eristack/money`
+- **amount** — `{ currency, amount }` decimal strings validated through `@eristack/primitives/money`
 - **gatewayIntentId** — PSP reference for webhooks
 
 ## Drivers
@@ -29,6 +29,7 @@ Every verified webhook appends an immutable event row (`payment_manager_gateway_
 
 ## Boundaries
 
-- **App owns:** customers, invoices, saved `PersistablePaymentInstrument` from `@eristack/payment-instrument`, GL posting via `@eristack/business/financial-ledger`.
+- **App owns:** customers, invoices, saved `PersistablePaymentInstrument` from `@eristack/primitives/payment-instrument`, GL posting via `@eristack/business/financial-ledger`.
 - **Library owns:** intent lifecycle orchestration, webhook verification hooks, HTTP route shapes.
+
 

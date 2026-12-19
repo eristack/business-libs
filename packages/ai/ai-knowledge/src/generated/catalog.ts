@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "6744f2603d1395f5",
+  "generatedAt": "c9422725301427ea",
   "packages": [
     {
       "name": "@eristack/access",
@@ -145,25 +145,6 @@ export const catalog = {
           "description": "Pure @eristack/rbac: createRbac, definePermission, defineRole, assignRole, grantPermission, can/canAny/canAll/authorize — boolean role-based permissions hanging off app subjects. Use for who-can-do-what without attributes or document policies.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#rbac-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/address",
-      "version": "0.1.2",
-      "description": "Normalized postal addresses with ISO country codes — string fields, no geocoding",
-      "slug": "address",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "address-core",
-          "name": "address-core",
-          "packageName": "@eristack/address",
-          "description": "@eristack/address normalized PostalAddress — trim, format, any two-letter country. Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress. App owns partner tables; no geocoding.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/address#address-core"
         }
       ]
     },
@@ -405,97 +386,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/business-calendar",
-      "version": "0.1.0",
-      "description": "Business days and holidays on YYYY-MM-DD wall dates — no timestamp import in core",
-      "slug": "business-calendar",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "business-calendar-core",
-          "name": "business-calendar-core",
-          "packageName": "@eristack/business-calendar",
-          "description": "@eristack/business-calendar createBusinessCalendar → isBusinessDay / nextBusinessDay / addBusinessDays on YYYY-MM-DD wall dates, plus normalizeWallDate/addWallDays. Use for due dates, SLA deadlines, and posting-date guards; holidays come from an app table. Not instants (@eristack/timestamp) or fiscal periods (@eristack/fiscal-calendar).",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business-calendar#business-calendar-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/checksum",
-      "version": "0.1.0",
-      "description": "SHA-256 hex normalize and constant-time compare for exports and file refs",
-      "slug": "checksum",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "checksum-core",
-          "name": "checksum-core",
-          "packageName": "@eristack/checksum",
-          "description": "@eristack/checksum sha256Hex, normalizeChecksumHex, checksumEquals — SHA-256 digests for file refs and exports with constant-time compare. Use when storing or verifying a checksum; not for password/API-key hashing or hash-chained ledgers.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/checksum#checksum-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/contact",
-      "version": "0.1.0",
-      "description": "Contact roles and channel list normalization on a party — compose with person/phone/email",
-      "slug": "contact",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "contact-core",
-          "name": "contact-core",
-          "packageName": "@eristack/contact",
-          "description": "@eristack/contact normalizeContactList, primaryContact, CONTACT_ROLES — validate a party's contact channels (role, personId/phone/email, one isPrimary max) as a JSON value on app-owned partner rows. Normalize phone/email upstream with @eristack/phone / @eristack/email-address.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/contact#contact-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/currency-pair",
-      "version": "0.1.0",
-      "description": "Base/quote currency pair validation and canonical pair keys — no FX rates",
-      "slug": "currency-pair",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "currency-pair-core",
-          "name": "currency-pair-core",
-          "packageName": "@eristack/currency-pair",
-          "description": "@eristack/currency-pair normalizeCurrencyPair, formatPairKey (\"USD/IDR\"), invertPair, currencyPairSchema — validate base/quote against the money registry and key FX rate tables canonically. No rates or conversion here (that is @eristack/money Conversion).",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/currency-pair#currency-pair-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/dimension",
-      "version": "0.1.0",
-      "description": "L×W×H dimension triple as decimal strings — cubic volume, optional unit label",
-      "slug": "dimension",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "dimension-core",
-          "name": "dimension-core",
-          "packageName": "@eristack/dimension",
-          "description": "@eristack/dimension Dimension { length, width, height, unit? } positive decimal strings: normalizeDimension (trim, positive finite, canonical toFixed, unit label trimmed, DimensionParseError code DIMENSION_PARSE_ERROR), dimensionVolume (L×W×H HALF_UP to scale default 6, padded), formatDimension \"L × W × H unit\", zod dimensionSchema. Use for SKU packaging levels, parcel/pallet dims, volumetric weight, bin fit; unit conversion via @eristack/uom in the app. Drizzle numeric columns.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/dimension#dimension-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/drizzle",
       "version": "0.1.1",
       "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
@@ -520,45 +410,6 @@ export const catalog = {
           "description": "@eristack/drizzle/kit-helpers eristackProdPostgresConfig(schema) / eristackTestSqliteConfig(schema) / defineEristackDrizzleConfig({ dialect, schema, out, dbCredentialsEnv?, migrationsFolder? }) — conventional drizzle-kit configs (postgresql reads DATABASE_URL, sqlite reads SQLITE_URL, separate out folders per dialect) for apps composing Eristack Drizzle tables. Dev-only; URL read from env at call time. Not MySQL.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/drizzle#drizzle-kit-helpers-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/email-address",
-      "version": "0.1.0",
-      "description": "Normalized email local@domain strings for contact channels",
-      "slug": "email-address",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "email-address-core",
-          "name": "email-address-core",
-          "packageName": "@eristack/email-address",
-          "description": "@eristack/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema — lower-case local@domain normalization at the API boundary so uniqueness and contact lookups are plain string compares. Not SMTP (@eristack/messaging/comms) or templates (@eristack/messaging/email-template).",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/email-address#email-address-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/entity-id",
-      "version": "0.1.0",
-      "description": "UUID v7 entity identifiers — sortable, parseable, Drizzle column helper",
-      "slug": "entity-id",
-      "adapters": [
-        "drizzle",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "entity-id-core",
-          "name": "entity-id-core",
-          "packageName": "@eristack/entity-id",
-          "description": "@eristack/entity-id UUID v7 generate/parse/compare, entityIdToDate, Drizzle entityIdColumn, zod entityIdSchema — sortable PKs for new ERP tables. Wave 13 E1; no sibling deps.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/entity-id#entity-id-core"
         }
       ]
     },
@@ -615,63 +466,6 @@ export const catalog = {
           "description": "@eristack/files/spreadsheet-render workbookFromRows(sheet, columns, string[][]) → SpreadsheetWorkbook; createSpreadsheetRenderer(driver).renderWorkbook(wb, \"csv\" | \"xlsx\") → { bytes, contentType }. Stub driver emits real RFC 4180 CSV (xlsx is a marker); wrap ExcelJS/SheetJS behind the same SpreadsheetRenderDriver for .xlsx. Use for data-grid \"Export\" and report downloads; cells stay strings (money amounts, IDs). Output only — not import, not PDF.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#spreadsheet-render-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/fiscal-calendar",
-      "version": "0.1.2",
-      "description": "Fiscal years and periods with open/closed flags — wall-date boundaries on @eristack/timestamp",
-      "slug": "fiscal-calendar",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "fiscal-calendar-core",
-          "name": "fiscal-calendar-core",
-          "packageName": "@eristack/fiscal-calendar",
-          "description": "@eristack/fiscal-calendar fiscal years and open/closed periods on @eristack/timestamp wall dates — findPeriodForDate, assertPeriodOpen, listPeriods. Pair with doc-transitions lockGraph for period close.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/fiscal-calendar#fiscal-calendar-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/fraction",
-      "version": "0.1.0",
-      "description": "Exact rational numbers as reduced fractions — string numerators/denominators, no float literals",
-      "slug": "fraction",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "fraction-core",
-          "name": "fraction-core",
-          "packageName": "@eristack/fraction",
-          "description": "@eristack/fraction exact rationals as reduced num/den strings — parse n/d and mixed numbers, exact arithmetic, approximateFraction for irrationals/decimals with max denominator. Not float math.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/fraction#fraction-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/geo",
-      "version": "0.1.0",
-      "description": "Latitude and longitude as decimal strings — normalize and haversine distance",
-      "slug": "geo",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "geo-core",
-          "name": "geo-core",
-          "packageName": "@eristack/geo",
-          "description": "@eristack/geo GeoPoint { latitude, longitude } decimal strings: normalizeGeoPoint (trim, range check lat ±90 / lng ±180, canonical toFixed, GeoParseError code GEO_PARSE_ERROR), geoDistanceKm (haversine, R=6371, HALF_UP to scale default 3, zero-padded), formatGeoPoint \"lat, lng\", zod geoPointSchema. Use for depot/site coordinates and radius checks; geocoding, routing, and PostGIS stay in the app. Drizzle numeric(10,7) not double.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/geo#geo-core"
         }
       ]
     },
@@ -783,68 +577,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/money",
-      "version": "0.3.7",
-      "description": "Money primitives for Eristack",
-      "slug": "money",
-      "adapters": [
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "react/fields",
-        "rest",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "money-adapters",
-          "name": "money-adapters",
-          "packageName": "@eristack/money",
-          "description": "Persist and wire @eristack/money: Drizzle SQL columns, REST wire codec, Zod 4 schemas, Express/Nest HTTP, client revive, React form helpers including createAmountOnlyFieldValidators for flat amount strings + shared row currency (QUPS lines). Use when storing prices in SQL, validating API bodies, or mapping flat DB columns vs MoneyJSON.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/money#money-adapters"
-        },
-        {
-          "id": "money-amounts",
-          "name": "money-amounts",
-          "packageName": "@eristack/money",
-          "description": "Construct Money with strings or minor units, run same-currency arithmetic, totals (Money.sum/min/max/average), percentages (percentOf/plusPercent/minusPercent), ratios, Discount/Markup/Tax/Percent operators, and compare amounts in @eristack/money. Use when creating prices, taxes, discounts, totals, or when an agent reaches for JS number literals for money.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts"
-        },
-        {
-          "id": "money-ledger",
-          "name": "money-ledger",
-          "packageName": "@eristack/money",
-          "description": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize Money as JSON decimal strings in @eristack/money. Use for invoices, payment splits, multi-currency reporting, Rounding.currencyDefault, allocate, Conversion.of, moneyToJSON.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/money#money-ledger"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/payment-instrument",
-      "version": "0.1.0",
-      "description": "Token-safe payment card value types — display + gateway refs, PAN transient only, PCI-minded guards",
-      "slug": "payment-instrument",
-      "adapters": [
-        "express",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "payment-instrument-core",
-          "name": "payment-instrument-core",
-          "packageName": "@eristack/payment-instrument",
-          "description": "@eristack/payment-instrument token-safe card/debit display + gateway refs. CardPan is transient; toPersistable for Drizzle. Use before payment-manager or when modeling saved payment methods — never store PAN/CVV in SQL.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payment-instrument#payment-instrument-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/payments",
       "version": "0.1.0",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
@@ -882,60 +614,231 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/percent",
-      "version": "0.1.3",
-      "description": "Percent and basis-point ratios as strings — tax, discount, markup without float literals",
-      "slug": "percent",
+      "name": "@eristack/primitives",
+      "version": "0.1.0",
+      "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
+      "slug": "primitives",
       "adapters": [
-        "react",
-        "zod"
+        "address",
+        "address/zod",
+        "business-calendar",
+        "business-calendar/zod",
+        "checksum",
+        "contact",
+        "currency-pair",
+        "currency-pair/zod",
+        "dimension",
+        "dimension/zod",
+        "email-address",
+        "email-address/zod",
+        "entity-id",
+        "entity-id/drizzle",
+        "entity-id/zod",
+        "fiscal-calendar",
+        "fiscal-calendar/zod",
+        "fraction",
+        "fraction/zod",
+        "geo",
+        "geo/zod",
+        "money",
+        "money/client",
+        "money/drizzle",
+        "money/express",
+        "money/nest",
+        "money/react",
+        "money/react/fields",
+        "money/rest",
+        "money/zod",
+        "payment-instrument",
+        "payment-instrument/express",
+        "payment-instrument/zod",
+        "percent",
+        "percent/react",
+        "percent/zod",
+        "person",
+        "person/zod",
+        "phone",
+        "phone/zod",
+        "timestamp",
+        "timestamp/client",
+        "timestamp/drizzle",
+        "timestamp/express",
+        "timestamp/nest",
+        "timestamp/react",
+        "timestamp/react/fields",
+        "timestamp/rest",
+        "timestamp/zod",
+        "uom",
+        "uom/zod"
       ],
       "skills": [
+        {
+          "id": "address-core",
+          "name": "address-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/address normalized PostalAddress — trim, format, any two-letter country. Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress. App owns partner tables; no geocoding.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#address-core"
+        },
+        {
+          "id": "business-calendar-core",
+          "name": "business-calendar-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/business-calendar createBusinessCalendar → isBusinessDay / nextBusinessDay / addBusinessDays on YYYY-MM-DD wall dates, plus normalizeWallDate/addWallDays. Use for due dates, SLA deadlines, and posting-date guards; holidays come from an app table. Not instants (@eristack/timestamp) or fiscal periods (@eristack/fiscal-calendar).",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#business-calendar-core"
+        },
+        {
+          "id": "checksum-core",
+          "name": "checksum-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/checksum sha256Hex, normalizeChecksumHex, checksumEquals — SHA-256 digests for file refs and exports with constant-time compare. Use when storing or verifying a checksum; not for password/API-key hashing or hash-chained ledgers.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#checksum-core"
+        },
+        {
+          "id": "contact-core",
+          "name": "contact-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/contact normalizeContactList, primaryContact, CONTACT_ROLES — validate a party's contact channels (role, personId/phone/email, one isPrimary max) as a JSON value on app-owned partner rows. Normalize phone/email upstream with @eristack/phone / @eristack/email-address.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#contact-core"
+        },
+        {
+          "id": "currency-pair-core",
+          "name": "currency-pair-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/currency-pair normalizeCurrencyPair, formatPairKey (\"USD/IDR\"), invertPair, currencyPairSchema — validate base/quote against the money registry and key FX rate tables canonically. No rates or conversion here (that is @eristack/primitives/money Conversion).",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#currency-pair-core"
+        },
+        {
+          "id": "dimension-core",
+          "name": "dimension-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/dimension Dimension { length, width, height, unit? } positive decimal strings: normalizeDimension (trim, positive finite, canonical toFixed, unit label trimmed, DimensionParseError code DIMENSION_PARSE_ERROR), dimensionVolume (L×W×H HALF_UP to scale default 6, padded), formatDimension \"L × W × H unit\", zod dimensionSchema. Use for SKU packaging levels, parcel/pallet dims, volumetric weight, bin fit; unit conversion via @eristack/uom in the app. Drizzle numeric columns.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#dimension-core"
+        },
+        {
+          "id": "email-address-core",
+          "name": "email-address-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema — lower-case local@domain normalization at the API boundary so uniqueness and contact lookups are plain string compares. Not SMTP (@eristack/messaging/comms) or templates (@eristack/messaging/email-template).",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#email-address-core"
+        },
+        {
+          "id": "entity-id-core",
+          "name": "entity-id-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/entity-id UUID v7 generate/parse/compare, entityIdToDate, Drizzle entityIdColumn, zod entityIdSchema — sortable PKs for new ERP tables. Wave 13 E1; no sibling deps.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#entity-id-core"
+        },
+        {
+          "id": "fiscal-calendar-core",
+          "name": "fiscal-calendar-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/fiscal-calendar fiscal years and open/closed periods on @eristack/timestamp wall dates — findPeriodForDate, assertPeriodOpen, listPeriods. Pair with doc-transitions lockGraph for period close.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#fiscal-calendar-core"
+        },
+        {
+          "id": "fraction-core",
+          "name": "fraction-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/fraction exact rationals as reduced num/den strings — parse n/d and mixed numbers, exact arithmetic, approximateFraction for irrationals/decimals with max denominator. Not float math.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#fraction-core"
+        },
+        {
+          "id": "geo-core",
+          "name": "geo-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/geo GeoPoint { latitude, longitude } decimal strings: normalizeGeoPoint (trim, range check lat ±90 / lng ±180, canonical toFixed, GeoParseError code GEO_PARSE_ERROR), geoDistanceKm (haversine, R=6371, HALF_UP to scale default 3, zero-padded), formatGeoPoint \"lat, lng\", zod geoPointSchema. Use for depot/site coordinates and radius checks; geocoding, routing, and PostGIS stay in the app. Drizzle numeric(10,7) not double.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#geo-core"
+        },
+        {
+          "id": "money-adapters",
+          "name": "money-adapters",
+          "packageName": "@eristack/primitives",
+          "description": "Persist and wire @eristack/primitives/money: Drizzle SQL columns, REST wire codec, Zod 4 schemas, Express/Nest HTTP, client revive, React form helpers including createAmountOnlyFieldValidators for flat amount strings + shared row currency (QUPS lines). Use when storing prices in SQL, validating API bodies, or mapping flat DB columns vs MoneyJSON.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#money-adapters"
+        },
+        {
+          "id": "money-amounts",
+          "name": "money-amounts",
+          "packageName": "@eristack/primitives",
+          "description": "Construct Money with strings or minor units, run same-currency arithmetic, totals (Money.sum/min/max/average), percentages (percentOf/plusPercent/minusPercent), ratios, Discount/Markup/Tax/Percent operators, and compare amounts in @eristack/primitives/money. Use when creating prices, taxes, discounts, totals, or when an agent reaches for JS number literals for money.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#money-amounts"
+        },
+        {
+          "id": "money-ledger",
+          "name": "money-ledger",
+          "packageName": "@eristack/primitives",
+          "description": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize Money as JSON decimal strings in @eristack/primitives/money. Use for invoices, payment splits, multi-currency reporting, Rounding.currencyDefault, allocate, Conversion.of, moneyToJSON.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#money-ledger"
+        },
+        {
+          "id": "payment-instrument-core",
+          "name": "payment-instrument-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/payment-instrument token-safe card/debit display + gateway refs. CardPan is transient; toPersistable for Drizzle. Use before payment-manager or when modeling saved payment methods — never store PAN/CVV in SQL.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#payment-instrument-core"
+        },
         {
           "id": "percent-core",
           "name": "percent-core",
-          "packageName": "@eristack/percent",
-          "description": "@eristack/percent ratio strings, basis points, percentOf/plus/minus for tax and discounts without float literals. Use before @eristack/money rounding at boundaries.",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/percent ratio strings, basis points, percentOf/plus/minus for tax and discounts without float literals. Use before @eristack/primitives/money rounding at boundaries.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/percent#percent-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/person",
-      "version": "0.1.0",
-      "description": "Structured person name and gender identity — normalize and display, not HRIS",
-      "slug": "person",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#percent-core"
+        },
         {
           "id": "person-core",
           "name": "person-core",
-          "packageName": "@eristack/person",
+          "packageName": "@eristack/primitives",
           "description": "@eristack/person Person { name { given, family, middle?, prefix?, suffix? }, gender?, genderOther? }: normalizePerson / normalizePersonName (trim, required given+family, genderOther iff gender \"other\", PersonParseError code PERSON_PARSE), GENDER_IDENTITIES [unknown, woman, man, non_binary, prefer_not_to_say, other], normalizeGenderIdentity (\"Non-Binary\" → non_binary), formatPersonDisplay \"Prefix Given Middle Family Suffix\", formatPersonSortable \"Family Suffix, Given Middle\", zod personSchema. Use for contact/employee rows with structured Drizzle columns; compose with phone/email/contact in the handler — no sibling imports. Not org names or HRIS.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/person#person-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/phone",
-      "version": "0.1.0",
-      "description": "E.164 phone normalization — strict plus prefix, no libphonenumber in core",
-      "slug": "phone",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#person-core"
+        },
         {
           "id": "phone-core",
           "name": "phone-core",
-          "packageName": "@eristack/phone",
+          "packageName": "@eristack/primitives",
           "description": "@eristack/phone normalizeE164, isValidE164, e164PhoneSchema, branded E164Phone — strict \"+CC…\" normalization at the API boundary for contacts and @eristack/messaging/comms SMS/WhatsApp. No country inference or libphonenumber; national-number forms add the dial code in the app/UI.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/phone#phone-core"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#phone-core"
+        },
+        {
+          "id": "timestamp-adapters",
+          "name": "timestamp-adapters",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/timestamp adapters (mirror money): Drizzle SQL columns, REST wire codec, Zod 4, Express/Nest HTTP, client revive, React form helpers. Use when persisting instants or wall times in SQL or validating API bodies.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#timestamp-adapters"
+        },
+        {
+          "id": "timestamp-core",
+          "name": "timestamp-core",
+          "packageName": "@eristack/primitives",
+          "description": "Business timestamps with @eristack/timestamp: instant mode (UTC facts + IANA zone for local dates) and wall mode (local intent, DST-safe schedules). Use for transaction_date, posted_at, due_at, appointments — not raw Date timezone math.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#timestamp-core"
+        },
+        {
+          "id": "uom-core",
+          "name": "uom-core",
+          "packageName": "@eristack/primitives",
+          "description": "@eristack/uom fixed-ratio unit conversion with string decimal amounts — kg/g/L/pcs and custom units. Use for inventory qty before qups or stock-movement, not float math.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/primitives#uom-core"
         }
       ]
     },
@@ -1095,40 +998,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/timestamp",
-      "version": "0.1.6",
-      "description": "Business timestamps: UTC instants for facts, wall-clock for schedules (DST-safe)",
-      "slug": "timestamp",
-      "adapters": [
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "react/fields",
-        "rest",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "timestamp-adapters",
-          "name": "timestamp-adapters",
-          "packageName": "@eristack/timestamp",
-          "description": "@eristack/timestamp adapters (mirror money): Drizzle SQL columns, REST wire codec, Zod 4, Express/Nest HTTP, client revive, React form helpers. Use when persisting instants or wall times in SQL or validating API bodies.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/timestamp#timestamp-adapters"
-        },
-        {
-          "id": "timestamp-core",
-          "name": "timestamp-core",
-          "packageName": "@eristack/timestamp",
-          "description": "Business timestamps with @eristack/timestamp: instant mode (UTC facts + IANA zone for local dates) and wall mode (local intent, DST-safe schedules). Use for transaction_date, posted_at, due_at, appointments — not raw Date timezone math.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/timestamp#timestamp-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/ui",
       "version": "0.1.0",
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
@@ -1276,25 +1145,6 @@ export const catalog = {
           "description": "@eristack/unlocode UN/LOCODE normalization for ports and trade locations. Depends on @eristack/iso-3166 for country prefix. Use for B/L, forwarding, and logistics locode fields — not for tenant port masters or full UN datasets.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/unlocode#unlocode-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/uom",
-      "version": "0.1.1",
-      "description": "Unit of measure quantities with fixed-ratio conversion — string decimal amounts, no silent float math",
-      "slug": "uom",
-      "adapters": [
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "uom-core",
-          "name": "uom-core",
-          "packageName": "@eristack/uom",
-          "description": "@eristack/uom fixed-ratio unit conversion with string decimal amounts — kg/g/L/pcs and custom units. Use for inventory qty before qups or stock-movement, not float math.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/uom#uom-core"
         }
       ]
     }

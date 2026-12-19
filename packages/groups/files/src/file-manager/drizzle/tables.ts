@@ -14,7 +14,7 @@ import {
   uniqueIndex as mysqlUniqueIndex,
 } from "drizzle-orm/mysql-core";
 import { sqliteTable, text as sqliteText, uniqueIndex as sqliteUniqueIndex } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 /** Default: `{prefix}_files` — canonical metadata rows; blob bytes live in object storage. */
 export function createFileManagerTables(
@@ -99,3 +99,4 @@ function createSqliteTables(prefix: string) {
 }
 
 export type FileManagerTables = ReturnType<typeof createFileManagerTables>;
+

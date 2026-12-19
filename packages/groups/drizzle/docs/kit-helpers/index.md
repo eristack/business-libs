@@ -70,7 +70,7 @@ The returned object is a plain `as const` literal compatible with `drizzle-kit`'
 ## Works with
 
 - Every `@eristack/*/drizzle` subpath — export their `create*Tables(dialect)` from `schema.ts` so `generate` sees them.
-- `@eristack/entity-id` — `entityIdColumn(dialect, "id")` for PKs in your own tables.
+- `@eristack/primitives/entity-id` — `entityIdColumn(dialect, "id")` for PKs in your own tables.
 - `@internal/test-harness` (repo) / your own SQLite helper — run migrations from `./drizzle/sqlite` before tests.
 - `@eristack/runtime/vercel-adapters` — same `DATABASE_URL` the function reads.
 
@@ -82,5 +82,6 @@ The returned object is a plain `as const` literal compatible with `drizzle-kit`'
 ## Next
 
 - [Getting started](./getting-started.md) — schema file that includes Eristack tables, both configs, package scripts, CI migration check, and dialect-specific schema tips.
+
 
 

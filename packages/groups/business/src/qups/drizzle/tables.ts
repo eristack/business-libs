@@ -20,7 +20,7 @@ import {
   integer as sqliteInteger,
   primaryKey as sqlitePrimaryKey,
 } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import type { DrizzleDialect } from "./types.js";
 
 /**
@@ -272,3 +272,4 @@ function createSqliteSideTables(prefix: string) {
 export type QupsProfileTables = ReturnType<typeof createQupsProfileTables>;
 export type QupsLineSideTables = ReturnType<typeof createQupsLineSideTables>;
 export type QupsTables = QupsProfileTables & QupsLineSideTables;
+

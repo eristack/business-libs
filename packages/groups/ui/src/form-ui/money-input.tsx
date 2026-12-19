@@ -1,4 +1,4 @@
-import { submitAmountOnlyFormValue } from "@eristack/money/react";
+import { submitAmountOnlyFormValue } from "@eristack/primitives/money/react";
 import type { InputHTMLAttributes } from "react";
 
 export type MoneyInputProps = Omit<
@@ -41,3 +41,4 @@ export function MoneyInput({
     />
   );
 }
+

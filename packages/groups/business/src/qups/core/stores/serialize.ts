@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { PricingLine, type PricingLineInput } from "../line.js";
 import type { ModifierSpec } from "../modifier.js";
 import type { QupsInput, QupsTruthMode } from "../qups.js";
@@ -234,3 +234,4 @@ export function lineFieldMap(record: PricingLineRecord): Record<
   }
   return map;
 }
+

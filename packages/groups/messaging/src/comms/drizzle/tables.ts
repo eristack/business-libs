@@ -14,7 +14,7 @@ import {
   uniqueIndex as mysqlUniqueIndex,
 } from "drizzle-orm/mysql-core";
 import { sqliteTable, text as sqliteText, uniqueIndex as sqliteUniqueIndex } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 export function createCommsTables(dialect: DrizzleDialect, prefix = "comms") {
   switch (dialect) {
@@ -146,3 +146,4 @@ function createSqliteTables(prefix: string) {
 
   return { messages, deliveryEvents };
 }
+

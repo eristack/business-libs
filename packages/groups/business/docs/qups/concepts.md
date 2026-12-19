@@ -32,10 +32,10 @@ Switching truth with `asTruth` / `patchLine({ truth })` re-labels which pair is 
 
 ## Money only for currency
 
-Unit price, subtotals, discounts, tax, net, and gross are [`@eristack/money`](/docs/money) amounts (string or minor-unit constructors under the hood). Quantity is **dimensionless** — a decimal string plus optional exact ratio.
+Unit price, subtotals, discounts, tax, net, and gross are [`@eristack/primitives/money`](/docs/money) amounts (string or minor-unit constructors under the hood). Quantity is **dimensionless** — a decimal string plus optional exact ratio.
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { Qups } from "@eristack/business/qups";
 
 Qups.of({
@@ -54,10 +54,10 @@ QUPS does not import these. Compose them in the app handler.
 
 | Need | Package | Not this |
 | --- | --- | --- |
-| VAT or discount rate as a string | `@eristack/percent` | `@eristack/fraction` |
-| Inventory quantity conversion (kg/g, pcs) | `@eristack/uom` | float qty |
-| BOM or recipe ratio off the priced line | `@eristack/fraction` | tax percent |
-| Ledger amount and rounding | `@eristack/money` | JS number |
+| VAT or discount rate as a string | `@eristack/primitives/percent` | `@eristack/primitives/fraction` |
+| Inventory quantity conversion (kg/g, pcs) | `@eristack/primitives/uom` | float qty |
+| BOM or recipe ratio off the priced line | `@eristack/primitives/fraction` | tax percent |
+| Ledger amount and rounding | `@eristack/primitives/money` | JS number |
 
 ## Three layers, one direction
 
@@ -129,4 +129,5 @@ Adapters do not invent a second validation language — fail in core, map at HTT
 - [Getting started](./getting-started.md) — install and first line
 - [Form & backend](./form-and-be.md) — TanStack Form + insert lifecycle
 - [QUPS](./qups.md) / [Modifiers](./modifiers.md) / [Tax](./tax.md) — each layer in detail
+
 

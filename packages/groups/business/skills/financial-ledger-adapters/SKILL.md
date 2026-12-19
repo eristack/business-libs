@@ -21,7 +21,7 @@ import {
   createDrizzleLedgerStore,
   createHashChainedLedgerTables,
 } from "@eristack/business/financial-ledger/drizzle";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const tables = createHashChainedLedgerTables("pgsql");
 const store = createDrizzleLedgerStore({ db, tables });
@@ -34,4 +34,5 @@ await ledger.post({
   entryTypeId: "pay_1",
 });
 ```
+
 

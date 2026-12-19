@@ -1,4 +1,4 @@
-import { Money, Tax } from "@eristack/money";
+import { Money, Tax } from "@eristack/primitives/money";
 import {
   TaxCodeNotFoundError,
   TaxRateNotFoundError,
@@ -95,3 +95,4 @@ export function createTaxRegistry(initial?: {
     listTaxCodes,
   };
 }
+

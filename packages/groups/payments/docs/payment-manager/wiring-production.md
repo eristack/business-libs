@@ -43,6 +43,7 @@ Mount `createPaymentManagerRouter` behind auth for intent APIs. Webhooks are **u
 
 ## 5. Saved cards
 
-When charging a saved method, pass PSP `payment_method` ids from `@eristack/payment-instrument` `GatewayPaymentMethodRef` in your service layer when extending drivers (app-specific metadata) — never persist PAN in Postgres.
+When charging a saved method, pass PSP `payment_method` ids from `@eristack/primitives/payment-instrument` `GatewayPaymentMethodRef` in your service layer when extending drivers (app-specific metadata) — never persist PAN in Postgres.
+
 
 

@@ -29,11 +29,11 @@ pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#backseat-then-backe
 1. `backseat-then-backend` (this)
 2. `@eristack/backseat#backseat-core`
 3. `@eristack/business#qups-line`
-4. `@eristack/money#money-amounts`, `#money-ledger`
+4. `@eristack/primitives#money-amounts`, `#money-ledger`
 5. `@eristack/business#doc-number-core`
 6. `@eristack/runtime#data-grid-core`
 7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
-8. `@eristack/timestamp#timestamp-core`, `@eristack/runtime#epoch-core`
+8. `@eristack/primitives#timestamp-core`, `@eristack/runtime#epoch-core`
 
 ## Horizon B
 

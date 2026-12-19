@@ -16,7 +16,7 @@ import {
   uniqueIndex as mysqlUniqueIndex,
 } from "drizzle-orm/mysql-core";
 import { sqliteTable, text as sqliteText, integer as sqliteInteger, uniqueIndex as sqliteUniqueIndex } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 export function createOutboxTables(dialect: DrizzleDialect, prefix = "outbox") {
   switch (dialect) {
@@ -97,3 +97,4 @@ function createSqlite(prefix: string) {
   );
   return { messages };
 }
+

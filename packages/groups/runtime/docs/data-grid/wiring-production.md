@@ -69,7 +69,7 @@ export const orderGridSchema = {
 export const orderGrid = createDataGrid(orderGridSchema);
 ```
 
-`type: "wall"` requires `@eristack/timestamp` compare at SQL layer. `type: "decimal"` for money strings — never `Number()`.
+`type: "wall"` requires `@eristack/primitives/timestamp` compare at SQL layer. `type: "decimal"` for money strings — never `Number()`.
 
 ---
 
@@ -244,4 +244,5 @@ Keep **identical** `orderGridSchema` so React query params survive graduation.
 - [Database](./database.md) — projections and aggregates
 - [Querying](./querying.md) — operators
 - [URL & TanStack Router](./url-search.md) — search param sync
+
 

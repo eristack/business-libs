@@ -47,14 +47,14 @@ export default defineConfig(
       "@eristack/access/pbac",
       "@eristack/backseat",
       "@eristack/backseat/store",
-      "@eristack/entity-id",
-      "@eristack/entity-id/drizzle",
-      "@eristack/money",
+      "@eristack/primitives/entity-id",
+      "@eristack/primitives/entity-id/drizzle",
+      "@eristack/primitives/money",
       "@eristack/runtime",
       "@eristack/runtime/rest",
       "@eristack/runtime/data-grid",
       "@eristack/runtime/store/adapters",
-      "@eristack/timestamp",
+      "@eristack/primitives/timestamp",
       "@nestjs/common",
       "@nestjs/core",
       "@tanstack/react-form",
@@ -72,3 +72,4 @@ export default defineConfig(
     ],
   }),
 );
+

@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach } from "vitest";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { createTestSqliteDb, execSql, canUseBetterSqlite } from "@internal/test-harness";
 import {
   createDrizzleRefreshTokenStore,
@@ -56,3 +56,4 @@ describe.skipIf(!canUseBetterSqlite())("jwt-auth drizzle integration", () => {
     expect(found?.subject).toBe("user_1");
   });
 });
+

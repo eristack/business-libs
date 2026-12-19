@@ -1,7 +1,6 @@
 [
   "a|@eristack/backseat|@eristack/business",
-  "b|@eristack/backseat|@eristack/entity-id",
-  "b|@eristack/drizzle|@eristack/entity-id",
-  "b|@eristack/fiscal-calendar|@eristack/timestamp",
+  "b|@eristack/backseat|@eristack/primitives",
+  "b|@eristack/drizzle|@eristack/primitives",
   "c|groups|access,backseat,runtime"
 ]

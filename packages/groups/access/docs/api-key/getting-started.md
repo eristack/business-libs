@@ -15,7 +15,7 @@ pnpm add @eristack/api-key @eristack/rate-limit @eristack/idempotency
 
 ```ts
 import { pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 export const apiKeys = pgTable(
   "api_keys",
@@ -149,5 +149,6 @@ it("round-trips with pepper", () => {
   expect(verifyApiKey(key, "zz", "pepper")).toBe(false); // malformed hex → false, no throw
 });
 ```
+
 
 

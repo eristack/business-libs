@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach } from "vitest";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { createTestSqliteDb, execSql, canUseBetterSqlite } from "@internal/test-harness";
 import {
   createDrizzlePricingProfileStore,
@@ -98,3 +98,4 @@ describe.skipIf(!canUseBetterSqlite())("qups drizzle profile store integration",
     expect(Number(record.totalAmount)).toBeGreaterThan(0);
   });
 });
+

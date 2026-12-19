@@ -13,8 +13,8 @@ Recipes live in `knowledge/recipes.yaml`. Sync embeds them into `src/generated/r
 | Id | Priority | Primary packages | Example triggers |
 | --- | --- | --- | --- |
 | `erp-app-core` | 5 | money, jwt-auth, doc-number, data-grid | erp, business app, greenfield |
-| `money-amounts` | 10 | `@eristack/money` | price, tax, discount, totals |
-| `money-ledger` | 20 | `@eristack/money` | invoice, allocate, fx, rounding |
+| `money-amounts` | 10 | `@eristack/primitives/money` | price, tax, discount, totals |
+| `money-ledger` | 20 | `@eristack/primitives/money` | invoice, allocate, fx, rounding |
 | `jwt-auth-sessions` | 10 | `@eristack/access/jwt-auth` | login, jwt, session, password |
 | `jwt-auth-adapters` | 30 | `@eristack/access/jwt-auth` | auth express, auth nest, auth react |
 | `doc-number-documents` | 10 | `@eristack/business/doc-number` | document number, invoice number, SEQ |
@@ -57,7 +57,7 @@ See [Authoring](./authoring.md). Minimal shape:
   rationale: >
     Why this package, and what not to invent.
   packages:
-    - name: "@eristack/money"
+    - name: "@eristack/primitives/money"
       skills:
         - money-amounts
       role: primary
@@ -69,6 +69,7 @@ Then:
 pnpm sync
 pnpm sync --check
 ```
+
 
 
 

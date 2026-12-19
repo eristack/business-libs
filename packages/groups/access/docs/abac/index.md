@@ -86,5 +86,6 @@ PBAC  →  PO still receivable?                409
 
 - [`@eristack/access/rbac`](/docs/rbac) — boolean permissions first
 - [`@eristack/access/pbac`](/docs/pbac) — document state next
-- [`@eristack/money`](/docs/money) — prefer minor units / strings for money attrs
+- [`@eristack/primitives/money`](/docs/money) — prefer minor units / strings for money attrs
+
 

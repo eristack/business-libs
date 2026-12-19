@@ -53,7 +53,7 @@ Cache per tenant and invalidate on admin save (`@eristack/runtime/epoch` scope `
 `@eristack/business/qups` and `@eristack/business/tax` return **unrounded** decimal strings on purpose — rounding each line and then summing produces a different total than summing and then rounding. Pick one place (posting) and apply the policy there:
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { calculateLine } from "@eristack/business/qups";
 
 const policies = await roundingRegistryFor(tenantId);
@@ -103,7 +103,7 @@ Override keys are matched after `trim().toUpperCase()`, so `"jpy"` works — but
 
 ```ts
 import { createRoundingPolicyRegistry, RoundingPolicyNotFoundError } from "@eristack/business/rounding-policy";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { expect, it } from "vitest";
 
 const policies = createRoundingPolicyRegistry([
@@ -119,5 +119,6 @@ it("unknown policy throws", () => {
   expect(() => policies.roundingFor({ policyId: "nope" })).toThrow(RoundingPolicyNotFoundError);
 });
 ```
+
 
 

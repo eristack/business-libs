@@ -22,7 +22,7 @@ Side effects become rows in the same transaction; a worker delivers them at-leas
 ```ts
 import { createOutbox } from "@eristack/runtime/outbox";
 import { createOutboxTables, createDrizzleOutboxStore } from "@eristack/runtime/outbox/drizzle";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 export const outboxTables = createOutboxTables("pgsql");
 const outboxIn = (h: typeof db | Tx) => createOutbox(createDrizzleOutboxStore({ db: h, tables: outboxTables }));
@@ -53,4 +53,5 @@ await outboxIn(db).processBatch(50, {
 - Expect automatic retries or `FOR UPDATE SKIP LOCKED` — implement `OutboxStore.claimBatch` yourself if you need multi-worker.
 - Put documents in `payloadJson` — ids only, versioned.
 - Use `createMemoryOutboxStore` outside unit tests.
+
 

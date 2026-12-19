@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Money, Rounding } from "@eristack/money";
+import { Money, Rounding } from "@eristack/primitives/money";
 import {
   AdjustedAmount,
   LineTax,
@@ -118,3 +118,4 @@ describe("QUPS_TRUTH_MODES", () => {
     expect(isQupsTruthMode(null)).toBe(false);
   });
 });
+

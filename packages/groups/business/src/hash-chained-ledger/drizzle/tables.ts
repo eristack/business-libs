@@ -19,7 +19,7 @@ import {
   text as sqliteText,
   uniqueIndex as sqliteUniqueIndex,
 } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 
 export function createHashChainedLedgerTables(
   dialect: DrizzleDialect,
@@ -153,3 +153,4 @@ function createSqlite(prefix: string) {
   });
   return { entries, snapshots };
 }
+

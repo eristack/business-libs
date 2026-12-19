@@ -108,7 +108,7 @@ CSV renders **only the first sheet** — put the one users expect first, or offe
 
 ## Large exports
 
-Anything past ~20k rows: enqueue with `@eristack/runtime/outbox`, render in a worker, upload with `@eristack/files/file-manager`, record `sha256Hex(bytes)` (`@eristack/checksum`), and notify via `@eristack/messaging/comms` with a presigned link. The request returns `202 { jobId }`. Same renderer, different caller.
+Anything past ~20k rows: enqueue with `@eristack/runtime/outbox`, render in a worker, upload with `@eristack/files/file-manager`, record `sha256Hex(bytes)` (`@eristack/primitives/checksum`), and notify via `@eristack/messaging/comms` with a presigned link. The request returns `202 { jobId }`. Same renderer, different caller.
 
 ## Gotchas
 
@@ -131,6 +131,7 @@ it("escapes CSV per RFC 4180", async () => {
   expect(new TextDecoder().decode(out.bytes)).toBe('A,B\n"x,""y""","line\nbreak"');
 });
 ```
+
 
 
 

@@ -27,7 +27,7 @@ Load **one file**: `knowledge/party-and-platform-compose.md`.
 ## Rules (short)
 
 - **One npm package per PR** — full docs, skill, recipe, tests, changeset on ship.
-- **Compose in app** — optional `@eristack/contact/compose` peers only when documented.
+- **Compose in app** — optional `@eristack/primitives/contact/compose` peers only when documented.
 - **Map first:** `#package-relationships` for shipped spine; this skill for **planned** Wave 13 pipelines.
 
 Do not batch-scaffold all Wave 13 packages in one pass.

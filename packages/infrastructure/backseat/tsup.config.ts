@@ -18,8 +18,8 @@ export default defineConfig(
     "src/client/index.ts",
   ],
     external: [
-    "@eristack/entity-id",
-    "@eristack/entity-id/drizzle",
+    "@eristack/primitives/entity-id",
+    "@eristack/primitives/entity-id/drizzle",
     "drizzle-orm",
     "drizzle-orm/better-sqlite3",
     "drizzle-orm/pg-core",
@@ -38,6 +38,7 @@ export default defineConfig(
   ],
   }),
 );
+
 
 
 

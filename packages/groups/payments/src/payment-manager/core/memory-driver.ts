@@ -1,4 +1,4 @@
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import type { PaymentDriver, PaymentIntentStatus } from "./types.js";
 
 /** Unit tests and Backseat prototypes — not production PSP traffic. */
@@ -49,3 +49,4 @@ export function createMemoryPaymentDriver(gateway = "memory"): PaymentDriver {
     },
   };
 }
+

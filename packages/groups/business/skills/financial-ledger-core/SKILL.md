@@ -22,7 +22,7 @@ import {
   createDrizzleLedgerStore,
   createHashChainedLedgerTables,
 } from "@eristack/business/financial-ledger/drizzle";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const fin = createFinancialLedger({
   store: createDrizzleLedgerStore({
@@ -68,4 +68,5 @@ entries.map((e) => hydrateLedgerEntry(e, "USD").closingBalance);
 ```
 
 Do **not** default to `createMemoryLedgerStore` in apps. Do **not** change hashed amount column types to numeric.
+
 

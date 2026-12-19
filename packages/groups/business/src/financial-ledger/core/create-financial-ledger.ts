@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import {
   createHashChainedLedger,
   type ChainVerifyResult,
@@ -97,3 +97,4 @@ export function createFinancialLedger(
     },
   };
 }
+

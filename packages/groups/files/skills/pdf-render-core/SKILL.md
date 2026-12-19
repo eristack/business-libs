@@ -33,12 +33,13 @@ const { bytes, contentType } = await pdf.render({ html, title: invoice.number })
 2. Render in an `@eristack/runtime/outbox` handler enqueued with the posting transaction; never inline in the POST.
 3. Store via `@eristack/files/file-manager` `uploadFromServer({ originalName, mimeType, body, namespace, checksumSha256: sha256Hex(bytes), clientUploadId })`; keep `stored.id` on the document row.
 4. Download route: `const { url } = await resolveDownloadUrl(fileId)` → redirect; set `Content-Disposition` filename yourself (`title` is advisory).
-5. HTML: inline CSS, base64 images, `formatMoney` from `@eristack/money`, print CSS (`thead { display: table-header-group }`).
+5. HTML: inline CSS, base64 images, `formatMoney` from `@eristack/primitives/money`, print CSS (`thead { display: table-header-group }`).
 
 ## Do not
 
 - Ship the stub to users — bytes start with `%PDF-stub:` and are not a PDF.
 - Launch Chromium per request or inside a Vercel function bundle.
 - Merge/sign PDFs here (`pdf-lib` in app) or render spreadsheets (`@eristack/files/spreadsheet-render`).
+
 
 

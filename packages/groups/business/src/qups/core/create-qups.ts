@@ -26,7 +26,7 @@ import type {
   UpdateProfileInput,
 } from "./stores/types.js";
 import type { QupsTruthMode } from "./qups.js";
-import { entityIdFactory } from "@eristack/entity-id";
+import { entityIdFactory } from "@eristack/primitives/entity-id";
 
 export interface CreateQupsOptions {
   profiles?: PricingProfileStore;
@@ -298,3 +298,4 @@ export function createQups(options: CreateQupsOptions = {}): QupsApi {
     editableKeys: editableFieldKeys,
   };
 }
+

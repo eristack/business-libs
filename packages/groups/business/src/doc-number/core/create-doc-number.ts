@@ -5,7 +5,7 @@ import { periodKeyFor } from "./period.js";
 import { normalizeScope } from "./scope.js";
 import { parsePattern } from "./tokens.js";
 import { createDataGrid } from "@eristack/runtime/data-grid";
-import { entityIdFactory } from "@eristack/entity-id";
+import { entityIdFactory } from "@eristack/primitives/entity-id";
 import type {
   Clock,
   DocNumberResult,
@@ -241,4 +241,5 @@ export {
   parseDocumentNumber,
   previewDocumentNumber,
 };
+
 

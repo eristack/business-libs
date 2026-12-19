@@ -497,11 +497,11 @@
     "react": "^18.0.0 || ^19.0.0",
     "@eristack/backseat": "^0.1.0",
     "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
-    "@eristack/entity-id": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "@eristack/primitives": "^0.1.0"
   },
   "peerDependenciesMeta": {
     "@nestjs/common": {
@@ -522,9 +522,6 @@
     "drizzle-orm": {
       "optional": true
     },
-    "@eristack/entity-id": {
-      "optional": true
-    },
     "@eristack/runtime": {
       "optional": true
     },
@@ -535,6 +532,9 @@
       "optional": true
     },
     "zod": {
+      "optional": true
+    },
+    "@eristack/primitives": {
       "optional": true
     }
   },
@@ -563,7 +563,6 @@
     "@tanstack/react-query": "catalog:",
     "zod": "^4.4.3",
     "@eristack/runtime": "workspace:*",
-    "@eristack/entity-id": "workspace:*"
+    "@eristack/primitives": "workspace:*"
   }
 }
-

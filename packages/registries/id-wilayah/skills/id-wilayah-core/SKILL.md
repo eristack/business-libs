@@ -54,7 +54,7 @@ import { loadBundledAdminDivisionRegistry } from "@eristack/id-wilayah/bundled";
 ## Pairing
 
 - Country: `@eristack/iso-3166` (`normalizeAlpha2("ID")`).
-- Postal shape: `@eristack/address` — store admin codes on **app** columns, not in address core.
+- Postal shape: `@eristack/primitives/address` — store admin codes on **app** columns, not in address core.
 - Pickers / lists: app Drizzle masters + `@eristack/runtime/data-grid`; library supplies validation + optional bundled names.
 
 ## Do not
@@ -62,4 +62,5 @@ import { loadBundledAdminDivisionRegistry } from "@eristack/id-wilayah/bundled";
 - Use Bahasa identifiers in TypeScript APIs (package exports are English).
 - Treat bundled place **names** as i18n source of truth — they are snapshot labels; app owns display.
 - Fetch unofficial live wilayah APIs in production — pin `@eristack/id-wilayah` version.
+
 

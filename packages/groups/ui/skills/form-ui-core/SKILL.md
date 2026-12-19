@@ -39,7 +39,7 @@ const money = createAmountOnlyFieldValidators({ currency, required: true });   /
 1. Form state holds decimal strings / `YYYY-MM-DD`; never `Number()`.
 2. `MoneyInput` blur: `""` untouched; extra decimals rounded HALF_EVEN (or kept with `round: false`); `"1,250"`/`"abc"` throw — attach money validators so errors show before blur.
 3. Currency change → re-normalise amounts with `Money.of(amount, newCurrency).amountString()`.
-4. Percent/date inputs don't normalise; validate on submit (`@eristack/percent`, `@eristack/timestamp/zod`).
+4. Percent/date inputs don't normalise; validate on submit (`@eristack/primitives/percent`, `@eristack/primitives/timestamp/zod`).
 5. Style via `className` passthrough / `.erista-form-field*`; or use headless `useMoneyField` with shadcn `Input` for custom markup.
 
 ## Do not
@@ -47,4 +47,5 @@ const money = createAmountOnlyFieldValidators({ currency, required: true });   /
 - Swap to `type="number"`.
 - Put thousands separators into `amount` without stripping before blur.
 - Treat the wall date as an instant.
+
 

@@ -15,8 +15,8 @@ import {
   sqliteTable,
   text as sqliteText,
 } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
-import { moneyAmountColumn } from "@eristack/money/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
+import { moneyAmountColumn } from "@eristack/primitives/money/drizzle";
 import type { CostLayer } from "../core/methods.js";
 import type { LayerStore, ValuationKey } from "../core/create-valuations.js";
 import {
@@ -139,3 +139,4 @@ export function createDrizzleLayerStore(options: {
     },
   };
 }
+

@@ -1,4 +1,4 @@
-import { Money, type CurrencyUnit } from "@eristack/money";
+import { Money, type CurrencyUnit } from "@eristack/primitives/money";
 import Decimal from "decimal.js";
 import { CurrencyMismatchError, InvalidTruthError } from "./errors.js";
 import type { QupsTruthMode } from "./truth-mode.js";
@@ -289,3 +289,4 @@ export class Qups {
     };
   }
 }
+

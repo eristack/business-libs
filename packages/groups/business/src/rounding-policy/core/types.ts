@@ -1,4 +1,4 @@
-import type { RoundingMode } from "@eristack/money";
+import type { RoundingMode } from "@eristack/primitives/money";
 
 export type CurrencyRoundingOverride = {
   scale?: number;
@@ -13,3 +13,4 @@ export type RoundingPolicyDefinition = {
   mode?: RoundingMode;
   currencyOverrides?: Record<string, CurrencyRoundingOverride>;
 };
+

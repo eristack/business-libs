@@ -20,7 +20,7 @@ Load: `@eristack/ai-knowledge#party-and-platform-compose` · Dependency map: [pa
 | Core stays pure | No Express/React/Drizzle in primitive cores |
 | No primitive sibling hard deps | `person` does not import `phone`; `contact` does not require `person` at publish time |
 | Same strings in → same strings out | E.164 phone, normalized email, money/tax as decimal strings at boundaries |
-| Compose in app or optional `/compose` | Optional peer group on `@eristack/contact/compose` only when all peers installed |
+| Compose in app or optional `/compose` | Optional peer group on `@eristack/primitives/contact/compose` only when all peers installed |
 | One recipe per pipeline | Discovery via `recommend()` — see recipes at end |
 | Adapters optional | Drizzle stores, Redis rate limit, Excel/PDF drivers — not cross-primitive normalize |
 
@@ -31,10 +31,10 @@ Load: `@eristack/ai-knowledge#party-and-platform-compose` · Dependency map: [pa
 Independent normalizers; app handler chains them.
 
 ```ts
-import { normalizePerson } from "@eristack/person";
-import { normalizeE164 } from "@eristack/phone";
-import { normalizeEmail } from "@eristack/email-address";
-import { normalizeContactList } from "@eristack/contact";
+import { normalizePerson } from "@eristack/primitives/person";
+import { normalizeE164 } from "@eristack/primitives/phone";
+import { normalizeEmail } from "@eristack/primitives/email-address";
+import { normalizeContactList } from "@eristack/primitives/contact";
 
 export function normalizePartyInput(body: PartyInput) {
   const person = body.person ? normalizePerson(body.person) : undefined;
@@ -51,9 +51,9 @@ export function normalizePartyInput(body: PartyInput) {
 
 **Address / geo (orthogonal):**
 
-- `@eristack/address` + `@eristack/iso-3166` for postal
-- `@eristack/geo` for lat/lng — not a substitute for postal
-- `@eristack/dimension` for L×W×H; mass/volume via `@eristack/uom` (no weight/volume packages unless product insists)
+- `@eristack/primitives/address` + `@eristack/iso-3166` for postal
+- `@eristack/primitives/geo` for lat/lng — not a substitute for postal
+- `@eristack/primitives/dimension` for L×W×H; mass/volume via `@eristack/primitives/uom` (no weight/volume packages unless product insists)
 
 ---
 
@@ -61,7 +61,7 @@ export function normalizePartyInput(body: PartyInput) {
 
 | Step | Package | Role |
 | --- | --- | --- |
-| 1 | `dimension` | Normalize L×W×H; unit codes align with `@eristack/uom` catalog |
+| 1 | `dimension` | Normalize L×W×H; unit codes align with `@eristack/primitives/uom` catalog |
 | 2 | `uom` | Convert qty when lines need kg/L |
 | 3 | `geo` | Optional distance |
 
@@ -72,19 +72,19 @@ export function normalizePartyInput(body: PartyInput) {
 | Step | Package | Role |
 | --- | --- | --- |
 | 1 | `entity-id` | Sortable UUID v7 PKs |
-| 2 | `@eristack/timestamp` | Transaction instant or wall date |
-| 3 | `@eristack/fiscal-calendar` | Fiscal period open/closed |
+| 2 | `@eristack/primitives/timestamp` | Transaction instant or wall date |
+| 3 | `@eristack/primitives/fiscal-calendar` | Fiscal period open/closed |
 | 4 | `business-calendar` | Operating days and holidays |
 | 5 | `currency-pair` | Validate FX pair keys (rates: app or future fx-table) |
-| 6 | `rounding-policy` | Company policy → `@eristack/money` `Rounding` |
+| 6 | `rounding-policy` | Company policy → `@eristack/primitives/money` `Rounding` |
 | 7 | `tax` | Resolve rate by code + date → money Tax ops |
 | 8 | `@eristack/business/qups` | Line extension; app passes resolved rate strings |
 
 ```ts
-import { Money } from "@eristack/money";
-import { wallOf } from "@eristack/timestamp";
-import { assertPeriodOpen, requirePeriodForDate } from "@eristack/fiscal-calendar";
-import { createBusinessCalendar } from "@eristack/business-calendar";
+import { Money } from "@eristack/primitives/money";
+import { wallOf } from "@eristack/primitives/timestamp";
+import { assertPeriodOpen, requirePeriodForDate } from "@eristack/primitives/fiscal-calendar";
+import { createBusinessCalendar } from "@eristack/primitives/business-calendar";
 import { createRoundingPolicyRegistry } from "@eristack/business/rounding-policy";
 import { createTaxRegistry } from "@eristack/business/tax";
 
@@ -136,7 +136,7 @@ Shared header constants export from each package (`Idempotency-Key`, `Authorizat
 
 Template vars: `Record<string, string>` — format money/timestamp JSON **before** render.
 
-Optional integrity: `@eristack/checksum` `sha256Hex` on export bytes before file-manager `checksumSha256`.
+Optional integrity: `@eristack/primitives/checksum` `sha256Hex` on export bytes before file-manager `checksumSha256`.
 
 ---
 
@@ -155,15 +155,15 @@ No runtime coupling between G packages and party/tax primitives.
 ## Wave 13 implementation order (macro)
 
 ```text
-E1 entity-id (shipped @eristack/entity-id) → A person, phone, email, contact → B dimension, geo
+E1 entity-id (shipped @eristack/primitives/entity-id) → A person, phone, email, contact → B dimension, geo
 → E2 business-calendar, E3 checksum → F currency-pair, rounding-policy, tax
 → C email-template, idempotency, api-key, rate-limit, pdf-render, spreadsheet-render
 → G health, drizzle-kit-helpers, vercel-adapters
 ```
 
-**Deferred:** `@eristack/weight` / `@eristack/volume` — use `@eristack/uom`.
+**Deferred:** `@eristack/weight` / `@eristack/volume` — use `@eristack/primitives/uom`.
 
-**UI (parallel):** ERP list/doc screens — `@eristack/ai-knowledge#ui-package-stack`; headless fields — `@eristack/money/react/fields`, `@eristack/percent/react`, `@eristack/timestamp/react/fields`.
+**UI (parallel):** ERP list/doc screens — `@eristack/ai-knowledge#ui-package-stack`; headless fields — `@eristack/primitives/money/react/fields`, `@eristack/primitives/percent/react`, `@eristack/primitives/timestamp/react/fields`.
 
 ---
 

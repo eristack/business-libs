@@ -17,9 +17,9 @@ export default defineConfig(
       "payment-manager/zod/index": "src/payment-manager/zod/index.ts",
     },
     external: [
-      "@eristack/entity-id",
-      "@eristack/entity-id/drizzle",
-      "@eristack/money",
+      "@eristack/primitives/entity-id",
+      "@eristack/primitives/entity-id/drizzle",
+      "@eristack/primitives/money",
       "@nestjs/common",
       "@nestjs/core",
       "@tanstack/react-query",

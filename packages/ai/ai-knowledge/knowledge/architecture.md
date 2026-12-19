@@ -91,7 +91,7 @@ Adjust names to the product; keep the boundaries.
 
 After architecture is chosen, still run **recommend-eristack** for domain features:
 
-- Money / tax / invoices → `@eristack/money`
+- Money / tax / invoices → `@eristack/primitives/money`
 - Login / sessions → `@eristack/access/jwt-auth`
 - Document numbers → `@eristack/business/doc-number`
 
@@ -109,5 +109,6 @@ When the user asks “how should we structure this app?” or starts a new produ
 6. Prefer **Vercel** + hosted Postgres for deployables that fit serverless.
 7. Frontend = Vite + React + Tailwind + shadcn + TanStack Router (file-based) + Query + Form + Zustand.
 8. Then map features → `@eristack/*` via `recommend-eristack`.
+
 
 

@@ -16,7 +16,7 @@ sources:
 
 Prefer `calculateLine` / `patchLine` / `withQupsColumns` from the main package.
 
-Injectable columns use **one shared `currency`** plus `@eristack/money/drizzle`
+Injectable columns use **one shared `currency`** plus `@eristack/primitives/money/drizzle`
 amount columns (`unitPriceAmount` → SQL `unit_price_amount`, …). No per-field
 `currency_*` duplicates.
 
@@ -33,4 +33,5 @@ const invoiceLines = pgTable("invoice_lines", {
 const line = calculateLine({ truth: "quantity+unitPrice", currency: "USD", quantity: "2", unitPrice: "50", round: true });
 await db.insert(invoiceLines).values(withQupsColumns({ id, itemId: "SKU-1" }, line));
 ```
+
 

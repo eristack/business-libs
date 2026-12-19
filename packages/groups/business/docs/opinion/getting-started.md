@@ -56,7 +56,7 @@ app.use("/api", mountOpinionRouter({ router: opinion, basePath: "/api" }));
 
 ## Rules
 
-- Money, qty, dates: string-first types from `@eristack/money`, `@eristack/uom`, `@eristack/timestamp`.
+- Money, qty, dates: string-first types from `@eristack/primitives/money`, `@eristack/primitives/uom`, `@eristack/primitives/timestamp`.
 - Status changes: **`PATCH /:id/:action` only** — not ambiguous `PUT`.
 - Lists: wire `@eristack/runtime/data-grid` on the `list` handler; expose epoch via `@eristack/runtime/epoch`.
 - Errors: unified JSON envelopes (`jsonError`, `CONFLICT_VERSION`) from `@eristack/runtime/rest` adapters.
@@ -88,6 +88,7 @@ const spec = mergeOpenApiDocuments(
 - [Route map](./route-map.md) — full path/param rules
 - [OpenAPI compose](./openapi-compose.md) — multi-resource specs
 - [Errors & epoch](./errors-and-epoch.md) — versioning and cache policy
+
 
 
 

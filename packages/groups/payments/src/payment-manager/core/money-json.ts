@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import type { MoneyAmountJson } from "./types.js";
 
 export function toMoneyAmountJson(input: Money | MoneyAmountJson): MoneyAmountJson {
@@ -20,3 +20,4 @@ export function toMoneyAmountJson(input: Money | MoneyAmountJson): MoneyAmountJs
 export function moneyJsonEqual(a: MoneyAmountJson, b: MoneyAmountJson): boolean {
   return a.currency === b.currency && a.amount === b.amount;
 }
+

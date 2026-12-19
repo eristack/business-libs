@@ -24,7 +24,7 @@ abac.registerPolicy({
 });
 ```
 
-Load `maxBookValueMinor` from your user_limits table in `getContext`. Compare with amounts built via [`@eristack/money`](/docs/money) in domain code; pass a minor-unit number into attrs.
+Load `maxBookValueMinor` from your user_limits table in `getContext`. Compare with amounts built via [`@eristack/primitives/money`](/docs/money) in domain code; pass a minor-unit number into attrs.
 
 ## Warehouse scope
 
@@ -203,4 +203,5 @@ abac.registerPolicy({
 ```
 
 Set `channel` in server `getContext`, not from an untrusted query string alone.
+
 

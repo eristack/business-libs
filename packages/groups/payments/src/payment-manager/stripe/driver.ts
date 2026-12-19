@@ -1,4 +1,4 @@
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { InvalidPaymentInputError } from "../core/errors.js";
 import type { MoneyAmountJson, PaymentDriver, PaymentIntentStatus } from "../core/types.js";
 
@@ -123,3 +123,4 @@ export function createStripePaymentDriver(options: {
     },
   };
 }
+

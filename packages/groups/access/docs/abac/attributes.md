@@ -181,10 +181,11 @@ await abac.evaluateAll(
 
 1. Store and compare **minor units** (`5_000_000`) or decimal strings
 2. Document the unit on the attr name (`…Minor`)
-3. Build the amount with `@eristack/money` in domain code; pass a number/string into ABAC only for comparison
+3. Build the amount with `@eristack/primitives/money` in domain code; pass a number/string into ABAC only for comparison
 
 ## Next steps
 
 - [Adapters](./adapters.md)
 - [Recipes](./recipes.md)
+
 

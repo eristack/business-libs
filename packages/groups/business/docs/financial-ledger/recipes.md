@@ -31,7 +31,7 @@ Same `entryTypeId` on both legs ties the journal together for reporting.
 ## Money-typed posts
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 await fin.post({
   accountId: "1000",
@@ -45,7 +45,7 @@ await fin.post({
 
 ## FX
 
-Keep one chain per currency. Convert with `@eristack/money` + your rate source,
+Keep one chain per currency. Convert with `@eristack/primitives/money` + your rate source,
 then post converted amounts into the **target** currency chain. Do not mix USD
 and EUR on `fin:1000:USD`.
 
@@ -58,3 +58,4 @@ const snap = await fin.snapshot("1000", "USD");
 ```
 
 Fail closed on `ChainTamperedError` before locking the period.
+

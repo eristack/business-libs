@@ -1,4 +1,4 @@
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import {
   CommsChannelNotSupportedError,
   CommsIdempotencyConflictError,
@@ -213,3 +213,4 @@ export function createCommsHub(config: CommsHubConfig): CommsHub {
     },
   };
 }
+

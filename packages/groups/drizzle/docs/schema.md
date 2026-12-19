@@ -15,8 +15,8 @@ Import from `@eristack/drizzle/schema` — not from table packages directly when
 | `dialectFlag` | `boolean` | integer boolean |
 | `dialectJson` / `dialectJsonMap` | `jsonb` | `text` + `$type` |
 | `dialectStringList` | `jsonb` string array | `text` string array |
-| `dialectTimestampJson` | `@eristack/timestamp` wire JSON | same |
-| `entityIdColumn` | re-export from `@eristack/entity-id/drizzle` | same |
+| `dialectTimestampJson` | `@eristack/primitives/timestamp` wire JSON | same |
+| `entityIdColumn` | re-export from `@eristack/primitives/entity-id/drizzle` | same |
 
 Partial indexes and dialect-specific `now()` stay in app SQL — escape hatch by design.
 
@@ -62,3 +62,4 @@ See `@eristack/ai-knowledge#collection-declaration-horizon-b` for Backseat wirin
 ## Exports
 
 Subpath `@eristack/drizzle/schema` only — keeps `openDrizzle` entry free of spine peer deps when an app imports boot without schema helpers.
+

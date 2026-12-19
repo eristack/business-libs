@@ -1,4 +1,4 @@
-import { Money, Tax, Rounding } from "@eristack/money";
+import { Money, Tax, Rounding } from "@eristack/primitives/money";
 import { CurrencyMismatchError, InvalidTruthError } from "./errors.js";
 
 export type TaxMode = "exclusive" | "inclusive";
@@ -27,7 +27,7 @@ export type TaxInput =
 
 /**
  * Tax triad with two sources of truth (net/rate, gross/rate, or net/tax).
- * Uses `@eristack/money` Tax operators under the hood.
+ * Uses `@eristack/primitives/money` Tax operators under the hood.
  */
 export class LineTax {
   readonly truth: "net+rate" | "gross+rate" | "net+tax";
@@ -109,3 +109,4 @@ export function assertRate(ratePercent: string) {
     throw new InvalidTruthError("ratePercent is required");
   }
 }
+

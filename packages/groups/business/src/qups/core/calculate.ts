@@ -1,4 +1,4 @@
-import { Money, Rounding } from "@eristack/money";
+import { Money, Rounding } from "@eristack/primitives/money";
 import { PricingLine } from "./line.js";
 import type { ModifierKind } from "./modifier.js";
 import type { QupsTruthMode, QuantityRatio } from "./qups.js";
@@ -392,4 +392,5 @@ export function withQupsColumns<T extends Record<string, unknown>>(
   const columns = "columns" in line ? line.columns : line;
   return { ...row, ...columns };
 }
+
 

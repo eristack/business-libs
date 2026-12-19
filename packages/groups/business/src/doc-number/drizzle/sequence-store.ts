@@ -2,7 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { normalizeScope } from "../core/scope.js";
 import type { SequenceStore } from "../core/types.js";
 import type { AnyDocNumberSequenceTable } from "./sequence-table.js";
-import { entityIdFactory } from "@eristack/entity-id";
+import { entityIdFactory } from "@eristack/primitives/entity-id";
 import type { DrizzleDialect, DrizzleLikeDb } from "./types.js";
 
 export interface CreateDrizzleSequenceStoreOptions {
@@ -87,3 +87,4 @@ export function createDrizzleSequenceStore(
     },
   };
 }
+

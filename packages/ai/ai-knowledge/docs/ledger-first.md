@@ -10,9 +10,9 @@ description: Canonical guide for personal finance and cashbook products that pos
 ## When to use
 
 - Chart of accounts → journal lines → balanced postings → hash-chained ledger
-- Value dates as `@eristack/timestamp` wall locals (`asInstant` at API boundaries)
-- Fiscal periods via `@eristack/fiscal-calendar` (`createCalendarYearCalendar` bootstrap)
-- Optional multi-currency reporting with `@eristack/money` — never JS float literals
+- Value dates as `@eristack/primitives/timestamp` wall locals (`asInstant` at API boundaries)
+- Fiscal periods via `@eristack/primitives/fiscal-calendar` (`createCalendarYearCalendar` bootstrap)
+- Optional multi-currency reporting with `@eristack/primitives/money` — never JS float literals
 
 ## When not to use
 
@@ -24,9 +24,9 @@ description: Canonical guide for personal finance and cashbook products that pos
 
 1. `@eristack/ai-knowledge#ledger-first` (this file)
 2. `@eristack/business#financial-ledger-core` + `/drizzle` for production store
-3. `@eristack/money#money-ledger` — round at boundaries, allocate splits
-4. `@eristack/timestamp#timestamp-core` — wall value dates + `asInstant()` on writes
-5. `@eristack/fiscal-calendar#fiscal-calendar-core` — `findPeriodForDate` / `assertPeriodOpen`
+3. `@eristack/primitives#money-ledger` — round at boundaries, allocate splits
+4. `@eristack/primitives#timestamp-core` — wall value dates + `asInstant()` on writes
+5. `@eristack/primitives#fiscal-calendar-core` — `findPeriodForDate` / `assertPeriodOpen`
 6. `@eristack/runtime/epoch#epoch-core` — one epoch key per aggregate (accounts, transactions); bump after writes
 7. `@eristack/access/jwt-auth` + `@eristack/access/rbac` when the app has login
 
@@ -67,4 +67,4 @@ For forwarding/document ERPs use `recommend(goals, { product: "document-lines-er
 
 - [document-lines-erp](./document-lines-erp.md) — QUPS document spine (different product)
 - [http-errors](./http-errors.md) — map `PeriodMissingError` / fiscal denies
-- `@eristack/fiscal-calendar` — `createCalendarYearCalendar`, `PERIOD_MISSING_CODE`
+- `@eristack/primitives/fiscal-calendar` — `createCalendarYearCalendar`, `PERIOD_MISSING_CODE`

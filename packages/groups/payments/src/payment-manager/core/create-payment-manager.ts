@@ -1,4 +1,4 @@
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import {
   IdempotencyConflictError,
   InvalidPaymentInputError,
@@ -203,3 +203,4 @@ export function createPaymentManager(config: PaymentManagerConfig): PaymentManag
     },
   };
 }
+

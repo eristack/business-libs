@@ -36,7 +36,7 @@ describe("recommend", () => {
         match.recipe.packages.map((pkg) => pkg.name),
       ),
     );
-    expect(packageNames.has("@eristack/money")).toBe(true);
+    expect(packageNames.has("@eristack/primitives")).toBe(true);
     expect(packageNames.has("@eristack/access")).toBe(true);
     expect(packageNames.has("@eristack/business")).toBe(true);
     expect(result.fallbackNote).toBeNull();
@@ -71,7 +71,7 @@ describe("recommend", () => {
     ).toBe(true);
     const qups = result.matches.find((m) => m.recipe.id === "line-pricing-qups");
     expect(
-      qups?.recipe.packages.some((p) => p.name === "@eristack/money"),
+      qups?.recipe.packages.some((p) => p.name === "@eristack/primitives"),
     ).toBe(true);
   });
 
@@ -309,5 +309,6 @@ describe("recipes", () => {
     }
   });
 });
+
 
 

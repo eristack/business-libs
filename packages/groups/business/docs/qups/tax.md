@@ -7,7 +7,7 @@ sidebar_position: 7
 # Tax
 
 `LineTax` (and `taxRatePercent` on `calculateLine`) sits **after** modifiers.
-Tax math delegates to `@eristack/money` Tax operators so currency rounding rules
+Tax math delegates to `@eristack/primitives/money` Tax operators so currency rounding rules
 stay consistent with the rest of the stack.
 
 ## Modes
@@ -50,7 +50,7 @@ When the entered amount already includes tax, use inclusive mode on
 `PricingLine` / `LineTax`:
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { PricingLine } from "@eristack/business/qups";
 
 const line = PricingLine.of({
@@ -94,4 +94,5 @@ tax algorithm — that is app policy outside QUPS.
 - [Modifiers](./modifiers.md)
 - [QUPS](./qups.md)
 - [Recipes](./recipes.md)
+
 

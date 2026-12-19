@@ -20,7 +20,7 @@ Load: `@eristack/ai-knowledge#package-relationships` · ERP lines: `#document-li
 | `@eristack/iso-3166` | Assigned ISO 3166-1/2 codes — validate, alpha-3 convert |
 | `@eristack/unlocode` | UN/LOCODE normalize/parse — **depends on** iso-3166 |
 | `@eristack/id-wilayah` | Indonesia official admin codes (2/4/7/10) + bundled villages; English unit kinds through neighborhood — pair with iso-3166 (`ID`) + address for postal |
-Currency codes and minor-unit scales live in `@eristack/money` (its built-in currency registry) — there is no separate ISO 4217 package.
+Currency codes and minor-unit scales live in `@eristack/primitives/money` (its built-in currency registry) — there is no separate ISO 4217 package.
 
 Registry packages validate/normalize only — tenant masters stay app-owned.
 
@@ -32,19 +32,19 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 
 | Package | Role | Typical consumers |
 | --- | --- | --- |
-| `@eristack/money` | Currency amounts, tax/discount operators | qups, financial-ledger, data-grid (decimal columns) |
-| `@eristack/percent` | Ratio / bps strings, `percentOf` on strings | Forms, tax config — **round with money at ledger** |
-| `@eristack/fraction` | Exact rationals `{ num, den }`, approximate irrationals | Recipe/BOM ratios — **not** tax % (use percent) |
-| `@eristack/uom` | Qty + fixed-ratio conversion | stock-movement, inventory forms (before qups money lines) |
-| `@eristack/timestamp` | Instant vs wall time | data-grid wall filters, fiscal-calendar, SQL adapters |
-| `@eristack/address` | Postal shape (any alpha-2). Assigned codes: `normalizeAlpha2` from iso-3166 first | App masters |
-| `@eristack/payment-instrument` | Token-safe card display + gateway refs; PAN transient | payment-manager, checkout forms |
-| `@eristack/fiscal-calendar` | Fiscal periods | **Peer:** `@eristack/timestamp` |
-| `@eristack/entity-id` | UUID v7 PK generate/parse | New Drizzle tables; **no** sibling deps |
+| `@eristack/primitives/money` | Currency amounts, tax/discount operators | qups, financial-ledger, data-grid (decimal columns) |
+| `@eristack/primitives/percent` | Ratio / bps strings, `percentOf` on strings | Forms, tax config — **round with money at ledger** |
+| `@eristack/primitives/fraction` | Exact rationals `{ num, den }`, approximate irrationals | Recipe/BOM ratios — **not** tax % (use percent) |
+| `@eristack/primitives/uom` | Qty + fixed-ratio conversion | stock-movement, inventory forms (before qups money lines) |
+| `@eristack/primitives/timestamp` | Instant vs wall time | data-grid wall filters, fiscal-calendar, SQL adapters |
+| `@eristack/primitives/address` | Postal shape (any alpha-2). Assigned codes: `normalizeAlpha2` from iso-3166 first | App masters |
+| `@eristack/primitives/payment-instrument` | Token-safe card display + gateway refs; PAN transient | payment-manager, checkout forms |
+| `@eristack/primitives/fiscal-calendar` | Fiscal periods | **Peer:** `@eristack/primitives/timestamp` |
+| `@eristack/primitives/entity-id` | UUID v7 PK generate/parse | New Drizzle tables; **no** sibling deps |
 
-**percent vs qups vs money:** Line modifiers and tax on documents use `@eristack/business/qups` + `@eristack/money` (`Discount.ofPercent`, etc.). Use `@eristack/percent` for standalone rate fields (VAT %, bps in config) — not for duplicating qups line math.
+**percent vs qups vs money:** Line modifiers and tax on documents use `@eristack/business/qups` + `@eristack/primitives/money` (`Discount.ofPercent`, etc.). Use `@eristack/primitives/percent` for standalone rate fields (VAT %, bps in config) — not for duplicating qups line math.
 
-**fraction vs percent:** Use `@eristack/fraction` when the domain is exact rational parts (`1/3` cup, 2:1 mix). Use `@eristack/percent` for rate fields stored as decimal ratios or bps. Irrationals are approximated with an explicit `maxDenominator`, not stored exactly.
+**fraction vs percent:** Use `@eristack/primitives/fraction` when the domain is exact rational parts (`1/3` cup, 2:1 mix). Use `@eristack/primitives/percent` for rate fields stored as decimal ratios or bps. Irrationals are approximated with an explicit `maxDenominator`, not stored exactly.
 
 ### Capability (domain math + presets)
 
@@ -92,10 +92,10 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Job / cost sheet / invoice **with lines** | `@eristack/ai-knowledge#document-lines-erp` | qups, pbac, doc-number, data-grid skills |
 | Clickable ERP mock → real API | `@eristack/ai-knowledge#backseat-then-backend` | Same spine; upgrading §3 for peers |
 | “Which modules for an ERP?” | `@eristack/ai-knowledge#package-relationships` (this file) | *recipe* `compose-spine` lists defaults — **not** a second implementation guide |
-| Auth + money + numbering only (no lines spine) | `@eristack/access#jwt-auth-core` | `@eristack/money#money-amounts`, `@eristack/business#doc-number-core` (*recipe* `erp-app-core`) |
+| Auth + money + numbering only (no lines spine) | `@eristack/access#jwt-auth-core` | `@eristack/primitives#money-amounts`, `@eristack/business#doc-number-core` (*recipe* `erp-app-core`) |
 | Party / platform API / tax / posting | `@eristack/ai-knowledge#party-and-platform-compose` | Shipped packages listed in § Wave 13 below |
 | Attachments / S3 / presigned upload | `@eristack/files#file-manager-core` | `#file-manager-adapters`; jwt guard in app (*recipe* `file-upload-s3`) |
-| Stripe / Xendit / payment intents | `@eristack/payments#payment-manager-core` | `#payment-manager-adapters`; `@eristack/payment-instrument#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
+| Stripe / Xendit / payment intents | `@eristack/payments#payment-manager-core` | `#payment-manager-adapters`; `@eristack/primitives#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
 | Generic REST / OpenAPI shell | `@eristack/runtime/rest#rest-core` | **Not** opinion (*recipe* `declarative-rest-routes`) |
 | PATCH `/:id/:action`, document route map | `@eristack/business#opinion-core` | `@eristack/runtime/rest#rest-core`, `@eristack/business#doc-transitions-core` (*recipe* `opinion-http`) |
 | Inventory / GL / valuation | Dedicated recipes | **Do not** pull into document-lines products by default |

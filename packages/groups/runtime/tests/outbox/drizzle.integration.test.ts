@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { canUseBetterSqlite, createTestSqliteDb, execSql } from "@internal/test-harness";
 import { createOutbox } from "../../src/outbox/index.js";
 import { createDrizzleOutboxStore, createOutboxTables } from "../../src/outbox/drizzle/index.js";
@@ -49,3 +49,4 @@ describe.skipIf(!canUseBetterSqlite())("outbox drizzle integration", () => {
     expect(second.id).toBe(first.id);
   });
 });
+

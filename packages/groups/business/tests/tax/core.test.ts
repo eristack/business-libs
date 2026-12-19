@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import {
   buildTaxCatalog,
   createTaxRegistry,
@@ -57,3 +57,4 @@ describe("tax", () => {
     expect(() => resolveTaxRateFromCatalog(catalog, "UNKNOWN")).toThrow(TaxCodeNotFoundError);
   });
 });
+

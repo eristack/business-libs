@@ -1,6 +1,6 @@
 import { sha256 } from "@noble/hashes/sha2";
 import { utf8ToBytes as nobleUtf8ToBytes } from "@noble/hashes/utils";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import {
   bytesToBase64Url,
   bytesToHex,
@@ -19,3 +19,4 @@ export function generateId(): string {
 export function hashToken(token: string): string {
   return bytesToHex(sha256(nobleUtf8ToBytes(token)));
 }
+

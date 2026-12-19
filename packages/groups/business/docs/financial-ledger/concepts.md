@@ -16,7 +16,7 @@ One stream per **account and currency**. Multi-currency charts = parallel chains
 
 ## Money amounts
 
-`post` accepts `@eristack/money` `Money` or decimal strings for
+`post` accepts `@eristack/primitives/money` `Money` or decimal strings for
 `openingBalance` / `inAmount` / `outAmount` / `adjustment`. When you pass
 `Money`, currency must match the chain’s currency or the call fails.
 
@@ -68,4 +68,5 @@ after bulk imports. `snapshot` is for balances in UI; verify is for audit.
 Default is Drizzle (`@eristack/business/financial-ledger/drizzle`). Memory ledger stores
 exist only for unit tests / site hero demos — never as the deployed default on
 Vercel.
+
 

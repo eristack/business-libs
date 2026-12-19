@@ -1,5 +1,5 @@
-import { entityIdFactory } from "@eristack/entity-id";
-import { Money } from "@eristack/money";
+import { entityIdFactory } from "@eristack/primitives/entity-id";
+import { Money } from "@eristack/primitives/money";
 import {
   createHashChainedLedger,
   type CreateHashChainedLedgerOptions,
@@ -181,3 +181,4 @@ export function createValuationEngine(options: {
     },
   };
 }
+

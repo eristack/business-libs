@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { canUseBetterSqlite, createTestSqliteDb, execSql } from "@internal/test-harness";
 import { createCommsTables, createDrizzleCommsStore } from "../../src/comms/drizzle/index.js";
 
@@ -82,3 +82,4 @@ describe.skipIf(!canUseBetterSqlite())("comms drizzle integration", () => {
     expect(dup.id).toBe(eventId);
   });
 });
+

@@ -16,7 +16,7 @@ import {
   createDrizzleLedgerStore,
   createHashChainedLedgerTables,
 } from "@eristack/business/financial-ledger/drizzle";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const fin = createFinancialLedger({
   store: createDrizzleLedgerStore({
@@ -112,4 +112,5 @@ Document-with-lines ERP (invoices, POs, jobs) usually totals on **QUPS lines** +
 
 Unit tests may import `createMemoryLedgerStore` from
 `@eristack/business/hash-chained-ledger` — never as the deployed default.
+
 

@@ -66,7 +66,7 @@ const grid = createDataGrid(orderGridSchema);
 
 Field flags:
 
-| `type: "wall"` | Use with `@eristack/timestamp` — filter ops `eq`, `between`, `gte`, `lte`; values are wall `local` strings + schema `timezone` (never `Date` math). See [timestamp wall adapter](../../primitive/timestamp/docs/wall.md). |
+| `type: "wall"` | Use with `@eristack/primitives/timestamp` — filter ops `eq`, `between`, `gte`, `lte`; values are wall `local` strings + schema `timezone` (never `Date` math). See [timestamp wall adapter](../../primitive/timestamp/docs/wall.md). |
 
 | Flag | Meaning |
 | --- | --- |
@@ -75,9 +75,9 @@ Field flags:
 | `searchable` | Included when `mode=search` (OR `contains` across these fields) |
 | `enumValues` | Documentation / UI hint for `type: "enum"` |
 | `type: "decimal"` / `"money"` | Decimal **strings** for sort/filter in `applyInMemory` — never `Number()` on money columns |
-| `type: "wall"` + `timezone` | ETD/ETA wall dates — uses `@eristack/timestamp` compare, not `Date.parse` |
+| `type: "wall"` + `timezone` | ETD/ETA wall dates — uses `@eristack/primitives/timestamp` compare, not `Date.parse` |
 
-> **Money columns:** Use `type: "decimal"` or `"money"` when `applyInMemory` sorts/filters string amounts (e.g. `"4990000.00"`). Keep `type: "number"` for true numeric columns (counts, page sizes). For typed `Money` compare in app code, use `@eristack/money` — the grid compares decimal strings only.
+> **Money columns:** Use `type: "decimal"` or `"money"` when `applyInMemory` sorts/filters string amounts (e.g. `"4990000.00"`). Keep `type: "number"` for true numeric columns (counts, page sizes). For typed `Money` compare in app code, use `@eristack/primitives/money` — the grid compares decimal strings only.
 
 > **Wall columns:** Store `{ kind: "wall", local, timezone }` or plain `YYYY-MM-DD` strings. Set `timezone: "Asia/Jakarta"` on the field def so filter values use the same civil calendar.
 
@@ -230,4 +230,5 @@ A full domain example (customers → orders with sums, Express + React) lives in
 ```ts
 import { dataGridSearchParamsSchema, savedViewJsonSchema } from "@eristack/runtime/data-grid/zod";
 ```
+
 

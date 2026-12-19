@@ -18,7 +18,7 @@ import {
   integer as sqliteInteger,
   uniqueIndex as sqliteUniqueIndex,
 } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import type { DrizzleDialect } from "./types.js";
 
 const DEFAULT_TABLE_NAME = "doc_number_sequences";
@@ -123,3 +123,4 @@ export type AnyDocNumberSequenceTable =
   | PgsqlDocNumberSequenceTable
   | MysqlDocNumberSequenceTable
   | SqliteDocNumberSequenceTable;
+

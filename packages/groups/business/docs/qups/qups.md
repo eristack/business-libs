@@ -44,7 +44,7 @@ Display can show a rounded qty; **math** multiplies with the ratio so
 `product()` stays exact.
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { Qups } from "@eristack/business/qups";
 
 const line = Qups.of({
@@ -106,4 +106,5 @@ and [Tax](./tax.md).
 | Persist a float qty for U+S | Persist ratio columns + SoT |
 | Different math in form vs BE | Share `calculateLine` / `patchLine` |
 | Three independent editable fields | Exactly two SoT; derive the third |
+
 

@@ -21,6 +21,7 @@ catalogs:
 
 overrides:
   '@eristack/access': workspace:*
+  '@eristack/primitives': workspace:*
   '@eristack/runtime': workspace:*
 
 importers:
@@ -33,9 +34,6 @@ importers:
       '@eristack/access':
         specifier: workspace:*
         version: link:packages/groups/access
-      '@eristack/address':
-        specifier: workspace:*
-        version: link:packages/primitive/address
       '@eristack/ai-knowledge':
         specifier: workspace:*
         version: link:packages/ai/ai-knowledge
@@ -48,42 +46,12 @@ importers:
       '@eristack/business':
         specifier: workspace:*
         version: link:packages/groups/business
-      '@eristack/business-calendar':
-        specifier: workspace:*
-        version: link:packages/primitive/business-calendar
-      '@eristack/checksum':
-        specifier: workspace:*
-        version: link:packages/primitive/checksum
-      '@eristack/contact':
-        specifier: workspace:*
-        version: link:packages/primitive/contact
-      '@eristack/currency-pair':
-        specifier: workspace:*
-        version: link:packages/primitive/currency-pair
-      '@eristack/dimension':
-        specifier: workspace:*
-        version: link:packages/primitive/dimension
       '@eristack/drizzle':
         specifier: workspace:*
         version: link:packages/groups/drizzle
-      '@eristack/email-address':
-        specifier: workspace:*
-        version: link:packages/primitive/email-address
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:packages/primitive/entity-id
       '@eristack/files':
         specifier: workspace:*
         version: link:packages/groups/files
-      '@eristack/fiscal-calendar':
-        specifier: workspace:*
-        version: link:packages/primitive/fiscal-calendar
-      '@eristack/fraction':
-        specifier: workspace:*
-        version: link:packages/primitive/fraction
-      '@eristack/geo':
-        specifier: workspace:*
-        version: link:packages/primitive/geo
       '@eristack/id-wilayah':
         specifier: workspace:*
         version: link:packages/registries/id-wilayah
@@ -96,39 +64,21 @@ importers:
       '@eristack/messaging':
         specifier: workspace:*
         version: link:packages/groups/messaging
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:packages/primitive/money
-      '@eristack/payment-instrument':
-        specifier: workspace:*
-        version: link:packages/primitive/payment-instrument
       '@eristack/payments':
         specifier: workspace:*
         version: link:packages/groups/payments
-      '@eristack/percent':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:packages/primitive/percent
-      '@eristack/person':
-        specifier: workspace:*
-        version: link:packages/primitive/person
-      '@eristack/phone':
-        specifier: workspace:*
-        version: link:packages/primitive/phone
+        version: link:packages/groups/primitives
       '@eristack/runtime':
         specifier: workspace:*
         version: link:packages/groups/runtime
-      '@eristack/timestamp':
-        specifier: workspace:*
-        version: link:packages/primitive/timestamp
       '@eristack/ui':
         specifier: workspace:*
         version: link:packages/groups/ui
       '@eristack/unlocode':
         specifier: workspace:*
         version: link:packages/registries/unlocode
-      '@eristack/uom':
-        specifier: workspace:*
-        version: link:packages/primitive/uom
       '@tanstack/intent':
         specifier: ^0.3.6
         version: 0.3.6
@@ -237,7 +187,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
       yaml:
         specifier: ^2.8.0
         version: 2.9.0
@@ -276,9 +226,9 @@ importers:
       '@eristack/backseat':
         specifier: workspace:*
         version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
+        version: link:../primitives
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../runtime
@@ -361,18 +311,12 @@ importers:
       '@eristack/backseat':
         specifier: workspace:*
         version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
+        version: link:../primitives
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../runtime
-      '@eristack/timestamp':
-        specifier: workspace:*
-        version: link:../../primitive/timestamp
       '@internal/test-harness':
         specifier: workspace:*
         version: link:../../../tooling/test-harness
@@ -451,9 +395,9 @@ importers:
       '@eristack/business':
         specifier: workspace:*
         version: link:../business
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
+        version: link:../primitives
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../runtime
@@ -499,9 +443,9 @@ importers:
       '@eristack/backseat':
         specifier: workspace:*
         version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
+        version: link:../primitives
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../runtime
@@ -562,9 +506,9 @@ importers:
 
   packages/groups/messaging:
     devDependencies:
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
+        version: link:../primitives
       '@internal/test-harness':
         specifier: workspace:*
         version: link:../../../tooling/test-harness
@@ -610,12 +554,9 @@ importers:
 
   packages/groups/payments:
     devDependencies:
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
+        version: link:../primitives
       '@internal/test-harness':
         specifier: workspace:*
         version: link:../../../tooling/test-harness
@@ -671,20 +612,63 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
 
+  packages/groups/primitives:
+    dependencies:
+      '@js-temporal/polyfill':
+        specifier: ^0.5.1
+        version: 0.5.1
+      '@tanstack/react-form':
+        specifier: 'catalog:'
+        version: 1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      decimal.js:
+        specifier: ^10.6.0
+        version: 10.6.0
+    devDependencies:
+      '@nestjs/common':
+        specifier: ^11.0.12
+        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@tanstack/intent':
+        specifier: ^0.3.6
+        version: 0.3.6
+      '@types/express':
+        specifier: ^5.0.0
+        version: 5.0.6
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      '@types/react':
+        specifier: ^19.0.12
+        version: 19.2.18
+      drizzle-orm:
+        specifier: ^0.44.0
+        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
+      express:
+        specifier: ^4.21.2
+        version: 4.22.3
+      react:
+        specifier: ^19.0.0
+        version: 19.2.8
+      tsup:
+        specifier: 'catalog:'
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+      zod:
+        specifier: ^4.0.0
+        version: 4.4.3
+
   packages/groups/runtime:
     devDependencies:
       '@eristack/backseat':
         specifier: workspace:*
         version: link:../../infrastructure/backseat
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../../primitive/money
-      '@eristack/timestamp':
-        specifier: workspace:*
-        version: link:../../primitive/timestamp
+        version: link:../primitives
       '@internal/test-harness':
         specifier: workspace:*
         version: link:../../../tooling/test-harness
@@ -758,18 +742,12 @@ importers:
       '@eristack/business':
         specifier: workspace:*
         version: link:../business
-      '@eristack/money':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/money
-      '@eristack/percent':
-        specifier: workspace:*
-        version: link:../../primitive/percent
+        version: link:../primitives
       '@eristack/runtime':
         specifier: workspace:*
         version: link:../runtime
-      '@eristack/timestamp':
-        specifier: workspace:*
-        version: link:../../primitive/timestamp
       '@tanstack/intent':
         specifier: ^0.3.6
         version: 0.3.6
@@ -810,9 +788,9 @@ importers:
         specifier: workspace:*
         version: link:../../groups/runtime
     devDependencies:
-      '@eristack/entity-id':
+      '@eristack/primitives':
         specifier: workspace:*
-        version: link:../../primitive/entity-id
+        version: link:../../groups/primitives
       '@internal/test-harness':
         specifier: workspace:*
         version: link:../../../tooling/test-harness
@@ -882,445 +860,6 @@ importers:
       vitest:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/primitive/address:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/business-calendar:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/checksum:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/primitive/contact:
-    devDependencies:
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/primitive/currency-pair:
-    devDependencies:
-      '@eristack/money':
-        specifier: workspace:*
-        version: link:../money
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/dimension:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/email-address:
-    devDependencies:
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/entity-id:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/fiscal-calendar:
-    devDependencies:
-      '@eristack/timestamp':
-        specifier: workspace:*
-        version: link:../timestamp
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/fraction:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/geo:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/money:
-    dependencies:
-      '@tanstack/react-form':
-        specifier: 'catalog:'
-        version: 1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@nestjs/common':
-        specifier: ^11.0.12
-        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/express':
-        specifier: ^5.0.1
-        version: 5.0.6
-      '@types/react':
-        specifier: ^19.0.12
-        version: 19.2.18
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express:
-        specifier: ^5.1.0
-        version: 5.2.1
-      react:
-        specifier: ^19.0.0
-        version: 19.2.8
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.4.3
-        version: 4.4.3
-
-  packages/primitive/payment-instrument:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/express':
-        specifier: ^5.0.0
-        version: 5.0.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      express:
-        specifier: ^4.21.2
-        version: 4.22.3
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/percent:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      '@types/react':
-        specifier: ^19.0.12
-        version: 19.2.18
-      react:
-        specifier: ^19.0.0
-        version: 19.2.8
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/person:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/phone:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
-
-  packages/primitive/timestamp:
-    dependencies:
-      '@js-temporal/polyfill':
-        specifier: ^0.5.1
-        version: 0.5.1
-      '@tanstack/react-form':
-        specifier: 'catalog:'
-        version: 1.33.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-    devDependencies:
-      '@nestjs/common':
-        specifier: ^11.0.12
-        version: 11.1.29(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/react':
-        specifier: ^19.0.12
-        version: 19.2.18
-      drizzle-orm:
-        specifier: ^0.44.0
-        version: 0.44.7(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      express:
-        specifier: ^5.1.0
-        version: 5.2.1
-      react:
-        specifier: ^19.0.0
-        version: 19.2.8
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.4.3
-        version: 4.4.3
-
-  packages/primitive/uom:
-    dependencies:
-      decimal.js:
-        specifier: ^10.6.0
-        version: 10.6.0
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      zod:
-        specifier: ^4.0.0
-        version: 4.4.3
 
   packages/registries/id-wilayah:
     devDependencies:
@@ -7955,14 +7494,6 @@ snapshots:
     optionalDependencies:
       vite: 8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)
 
-  '@vitest/mocker@4.1.10(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))':
-    dependencies:
-      '@vitest/spy': 4.1.10
-      estree-walker: 3.0.3
-      magic-string: 0.30.21
-    optionalDependencies:
-      vite: 8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)
-
   '@vitest/pretty-format@4.1.10':
     dependencies:
       tinyrainbow: 3.1.1
@@ -11423,21 +10954,6 @@ snapshots:
       tsx: 4.23.12
       yaml: 2.9.0
 
-  vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.5
-      postcss: 8.5.26
-      rolldown: 1.2.3
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 26.2.0
-      esbuild: 0.28.2
-      fsevents: 2.3.3
-      jiti: 2.7.0
-      tsx: 4.23.12
-      yaml: 2.9.0
-
   vitest@4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.10
@@ -11490,34 +11006,6 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 22.20.1
-      jsdom: 26.1.0
-    transitivePeerDependencies:
-      - msw
-
-  vitest@4.1.10(@types/node@26.2.0)(jsdom@26.1.0)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)):
-    dependencies:
-      '@vitest/expect': 4.1.10
-      '@vitest/mocker': 4.1.10(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-      '@vitest/pretty-format': 4.1.10
-      '@vitest/runner': 4.1.10
-      '@vitest/snapshot': 4.1.10
-      '@vitest/spy': 4.1.10
-      '@vitest/utils': 4.1.10
-      es-module-lexer: 2.3.1
-      expect-type: 1.4.0
-      magic-string: 0.30.21
-      obug: 2.1.4
-      pathe: 2.0.3
-      picomatch: 4.0.5
-      std-env: 4.2.0
-      tinybench: 2.9.0
-      tinyexec: 1.3.0
-      tinyglobby: 0.2.17
-      tinyrainbow: 3.1.1
-      vite: 8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)
-      why-is-node-running: 2.3.0
-    optionalDependencies:
-      '@types/node': 26.2.0
       jsdom: 26.1.0
     transitivePeerDependencies:
       - msw

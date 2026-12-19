@@ -25,6 +25,7 @@ import {
 - **`normalizeAlpha2`** — assigned alpha-2 only; throws `CountryCodeError`
 - **`alpha3ToAlpha2` / `alpha2ToAlpha3`** — ISO 3166-1 conversions
 - **`normalizeSubdivisionCode(country, sub)`** — `ID-JK` form; prefix must match country
-- **`@eristack/address`** — postal fields; add iso-3166 when API must reject unassigned codes
+- **`@eristack/primitives/address`** — postal fields; add iso-3166 when API must reject unassigned codes
 
 Zod: `@eristack/iso-3166/zod` — `countryAlpha2Schema`, `countryAlpha3Schema`
+

@@ -1,4 +1,4 @@
-import { Rounding, type MonetaryOperator, type RoundingMode } from "@eristack/money";
+import { Rounding, type MonetaryOperator, type RoundingMode } from "@eristack/primitives/money";
 import { RoundingPolicyNotFoundError } from "./errors.js";
 import type { RoundingPolicyDefinition } from "./types.js";
 
@@ -59,3 +59,4 @@ export function createRoundingPolicyRegistry(
 
   return { registerPolicy, roundingFor, listPolicies };
 }
+

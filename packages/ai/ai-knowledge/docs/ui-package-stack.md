@@ -16,7 +16,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | # | Package | Role | Site slug |
 | --- | --- | --- | --- |
 | 1 | `@eristack/ui/design-system` | Erista CSS tokens, Tailwind preset, `DensityProvider` | `design-system` |
-| 2 | Headless fields | `@eristack/money/react/fields`, `@eristack/percent/react`, `@eristack/timestamp/react/fields` | (subpaths on primitives) |
+| 2 | Headless fields | `@eristack/primitives/money/react/fields`, `@eristack/primitives/percent/react`, `@eristack/primitives/timestamp/react/fields` | (subpaths on primitives) |
 | 3 | `@eristack/ui/form-ui` | `MoneyInput`, `PercentInput`, `TimestampWallInput`, `FormField` | `form-ui` |
 | 4 | `@eristack/ui/list-shell` | List layout, toolbar, query state banner | `list-shell` |
 | 5 | `@eristack/ui/filter-builder` | Filter chips + advanced sheet (data-grid JSON) | `filter-builder` |
@@ -30,7 +30,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | — | `@eristack/ui/multitab` | Tab workspace (already published) | `multitab` |
 | — | App chrome | Compose in the **app** until a second consumer needs `@eristack/app-chrome` | — |
 
-**Headless TanStack Form helpers** (`useMoneyField`, `createAmountOnlyFieldValidators`) ship on the primitive packages' `/react` subpaths (`@eristack/money/react`, …), not in `form-ui`; there is no separate form-kit package.
+**Headless TanStack Form helpers** (`useMoneyField`, `createAmountOnlyFieldValidators`) ship on the primitive packages' `/react` subpaths (`@eristack/primitives/money/react`, …), not in `form-ui`; there is no separate form-kit package.
 
 ---
 
@@ -41,7 +41,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | Group package `@eristack/ui` at **`0.1.0`** (`.changeset/ui-initial.md`) | `pnpm add @eristack/ui@^0.1.0`; import by subpath (`@eristack/ui/form-ui`, …) |
 | `@eristack/ui` **peers** spine libs only — no runtime `dependencies` on other `@eristack/*` | Run `pnpm check` in the monorepo; consumers use matching semver floors from `peerDependencies` |
 | Former inter-UI npm peers are **internal** to the group | Relative imports in source; consumers still install one `@eristack/ui` |
-| Headless field subpaths ship as **patch** on money / percent / timestamp | `useMoneyField` is on `@eristack/money/react/fields` (money `docs/react.md`). Styled inputs: `@eristack/ui/form-ui`. |
+| Headless field subpaths ship as **patch** on money / percent / timestamp | `useMoneyField` is on `@eristack/primitives/money/react/fields` (money `docs/react.md`). Styled inputs: `@eristack/ui/form-ui`. |
 | Changelogs | `https://eristack.dev/{slug}/changelog` after publish |
 
 Monorepo contributors: see `CONTRIBUTING.md` § Releases when rebasing onto a Version Packages merge — drop consumed changesets, keep **new** ones only.

@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach } from "vitest";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { createTestSqliteDb, execSql, canUseBetterSqlite } from "@internal/test-harness";
 import { createDocNumber } from "../../src/doc-number/index.js";
 import { createMemoryFormatStore } from "../../src/doc-number/testing/index.js";
@@ -63,3 +63,4 @@ describe.skipIf(!canUseBetterSqlite())("doc-number drizzle integration", () => {
     expect(Math.max(...sequenceNumbers)).toBe(10);
   });
 });
+

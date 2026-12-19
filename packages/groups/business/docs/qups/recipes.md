@@ -142,7 +142,7 @@ calculateLine({
 ## Document header total from lines
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const lines = items.map((item) =>
   calculateLine({ ...item, round: true }),
@@ -174,7 +174,7 @@ Dialect name is **`"pgsql"`**, not `"pg"`. See [Stores & Drizzle](./stores.md).
 ## Lower-level PricingLine in domain services
 
 ```ts
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { PricingLine } from "@eristack/business/qups";
 
 PricingLine.of({
@@ -206,4 +206,5 @@ if (body.total != null && body.total !== recomputed.total) {
   throw new Error("Line total mismatch"); // or soft-correct to recomputed
 }
 ```
+
 

@@ -56,7 +56,7 @@ await engine.verify(key); // { qty: true, value: true }
 ## Cost layer columns
 
 `createValuationLayerTables` stores layers with **shared row `currency`** and
-`unitCostAmount` (SQL `unit_cost_amount`, numeric via `@eristack/money/drizzle`).
+`unitCostAmount` (SQL `unit_cost_amount`, numeric via `@eristack/primitives/money/drizzle`).
 The value hash chain still uses decimal **text** inside hashed entries — do not
 change ledger SQL types.
 
@@ -98,4 +98,5 @@ Pass `method` into `createValuationEngine({ method, … })`. Choose once per val
 **Drizzle integration** (`tests/drizzle.integration.test.ts`): all nine `ValuationMethod` values through `createDrizzleLayerStore` + hash-chained ledger (integration profile). Unit depth: `methods.adversarial.test.ts`. Run `pnpm --filter @eristack/valuations test` before changing method ordering.
 
 Details: [Methods](./methods.md) · Dual chains: [Concepts](./concepts.md).
+
 

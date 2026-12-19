@@ -6,7 +6,7 @@ description: Hash-chained GL by account and currency
 # @eristack/financial-ledger
 
 Accounting ledger on `@eristack/business/hash-chained-ledger`, keyed by **accountId +
-currency**, amounts via `@eristack/money`.
+currency**, amounts via `@eristack/primitives/money`.
 
 ## Default = Drizzle
 
@@ -16,7 +16,7 @@ import {
   createDrizzleLedgerStore,
   createHashChainedLedgerTables,
 } from "@eristack/business/financial-ledger/drizzle";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 
 const tables = createHashChainedLedgerTables("pgsql");
 const fin = createFinancialLedger({
@@ -46,4 +46,5 @@ await fin.post({
 - [Getting started](./getting-started.md)
 - [Concepts](./concepts.md)
 - [Recipes](./recipes.md)
+
 

@@ -87,7 +87,7 @@ Services import `pdf`; nothing else knows about engines.
 ## Render in a worker, store with file-manager
 
 ```ts
-import { sha256Hex } from "@eristack/checksum";
+import { sha256Hex } from "@eristack/primitives/checksum";
 
 const handlers = {
   "pdf.invoice": async (msg) => {
@@ -146,7 +146,7 @@ Inline your CSS or use absolute URLs — the renderer has no access to your Vite
 - `title` is advisory. Puppeteer uses it for header/footer above; Gotenberg ignores it. Set the filename in `Content-Disposition` yourself.
 - HTML with external images needs reachable URLs from the renderer (the Gotenberg container, not your laptop). Base64-inline logos.
 - Render time is seconds, not milliseconds. Do it in a worker for anything user-facing; the request handler should return `202` or a stored file.
-- Money in templates: format with `formatMoney` from `@eristack/money` before building HTML; never `toFixed`.
+- Money in templates: format with `formatMoney` from `@eristack/primitives/money` before building HTML; never `toFixed`.
 
 ## Testing
 
@@ -161,5 +161,6 @@ it("stub is deterministic and typed", async () => {
   expect(new TextDecoder().decode(out.bytes)).toBe("%PDF-stub:INV-1\n<h1>INV-1</h1>");
 });
 ```
+
 
 

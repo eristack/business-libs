@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach } from "vitest";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import { setupHclSqlite, type HclHarness } from "@eristack/business/hash-chained-ledger/testing";
 import { createFinancialLedger } from "../../src/financial-ledger/index.js";
 
@@ -50,4 +50,5 @@ describe.skipIf(!canUseBetterSqlite())("financial-ledger drizzle integration", (
     expect((await fin.verify("2000", "EUR")).ok).toBe(true);
   });
 });
+
 

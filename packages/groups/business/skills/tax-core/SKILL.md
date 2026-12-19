@@ -49,7 +49,8 @@ resolveTaxRateFromCatalog(catalog, storedLine.taxCode); // inactive codes still 
 ## Do not
 
 - Treat `applyTaxToAmount` as gross — it is the tax amount.
-- Store rates as floats or basis points without converting (`@eristack/percent` `fromBasisPoints`).
+- Store rates as floats or basis points without converting (`@eristack/primitives/percent` `fromBasisPoints`).
 - Put jurisdiction/product tax-code selection here — app rules decide the `code`.
 - Extract tax from inclusive prices via this package — `Tax.extractFromInclusive` in money.
+
 

@@ -15,7 +15,7 @@ import {
   text as sqliteText,
   integer as sqliteInteger,
 } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import type { DrizzleDialect } from "./types.js";
 
 const DEFAULT_TABLE_NAME = "doc_number_formats";
@@ -99,3 +99,4 @@ export type AnyDocNumberFormatTable =
   | PgsqlDocNumberFormatTable
   | MysqlDocNumberFormatTable
   | SqliteDocNumberFormatTable;
+

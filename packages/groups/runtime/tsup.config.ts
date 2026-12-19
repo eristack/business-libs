@@ -56,9 +56,9 @@ export default defineConfig(
 },
     external: [
       "@eristack/backseat",
-      "@eristack/entity-id",
-      "@eristack/money",
-      "@eristack/timestamp",
+      "@eristack/primitives/entity-id",
+      "@eristack/primitives/money",
+      "@eristack/primitives/timestamp",
       "@nestjs/common",
       "@nestjs/core",
       "@tanstack/react-form",
@@ -75,3 +75,4 @@ export default defineConfig(
 ],
   }),
 );
+

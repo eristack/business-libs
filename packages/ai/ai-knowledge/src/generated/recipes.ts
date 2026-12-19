@@ -23,10 +23,10 @@ export const recipes = [
       "amount",
       "amounts"
     ],
-    "rationale": "Use @eristack/money for immutable currency-safe amounts. Never use JS number literals for money — prefer Money.of(\"19.99\", \"USD\"). Load @eristack/money#money-amounts.",
+    "rationale": "Use @eristack/primitives/money for immutable currency-safe amounts. Never use JS number literals for money — prefer Money.of(\"19.99\", \"USD\"). Load @eristack/primitives#money-amounts.",
     "packages": [
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -53,10 +53,10 @@ export const recipes = [
       "rounding",
       "serialize money"
     ],
-    "rationale": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize amounts as decimal strings. For SQL columns and HTTP validation load money-adapters (drizzle.md / rest.md / zod.md). Load @eristack/money#money-ledger.",
+    "rationale": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize amounts as decimal strings. For SQL columns and HTTP validation load money-adapters (drizzle.md / rest.md / zod.md). Load @eristack/primitives#money-ledger.",
     "packages": [
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-ledger",
           "money-amounts"
@@ -77,10 +77,10 @@ export const recipes = [
       "money schema",
       "zod money"
     ],
-    "rationale": "Use @eristack/money/drizzle (docs/drizzle.md) for SQL columns; ./rest or ./zod for wire MoneyJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/money#money-adapters.",
+    "rationale": "Use @eristack/primitives/money/drizzle (docs/drizzle.md) for SQL columns; ./rest or ./zod for wire MoneyJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/primitives#money-adapters.",
     "packages": [
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-adapters",
           "money-ledger"
@@ -102,10 +102,10 @@ export const recipes = [
       "occurred_at",
       "business date"
     ],
-    "rationale": "Use @eristack/timestamp instant mode: UTC instant + IANA timezone for local transaction_date labels. Not raw Date or server timezone. Load @eristack/timestamp#timestamp-core.",
+    "rationale": "Use @eristack/primitives/timestamp instant mode: UTC instant + IANA timezone for local transaction_date labels. Not raw Date or server timezone. Load @eristack/primitives#timestamp-core.",
     "packages": [
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
@@ -127,10 +127,10 @@ export const recipes = [
       "dst",
       "timezone schedule"
     ],
-    "rationale": "Use @eristack/timestamp wall mode for local wall-clock intent (DST-safe). Convert to UTC only via wallToInstantOnce for single occurrences. Load @eristack/timestamp#timestamp-core.",
+    "rationale": "Use @eristack/primitives/timestamp wall mode for local wall-clock intent (DST-safe). Convert to UTC only via wallToInstantOnce for single occurrences. Load @eristack/primitives#timestamp-core.",
     "packages": [
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
@@ -153,10 +153,10 @@ export const recipes = [
       "zod timestamp",
       "parse postedat"
     ],
-    "rationale": "Use @eristack/timestamp/drizzle (docs/drizzle.md) for instant/wall SQL columns; ./rest or ./zod for TimestampJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/timestamp#timestamp-adapters.",
+    "rationale": "Use @eristack/primitives/timestamp/drizzle (docs/drizzle.md) for instant/wall SQL columns; ./rest or ./zod for TimestampJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/primitives#timestamp-adapters.",
     "packages": [
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-adapters",
           "timestamp-core"
@@ -191,7 +191,7 @@ export const recipes = [
       "cell patch",
       "spreadsheet cell edit"
     ],
-    "rationale": "Use @eristack/business/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/business#qups-core.",
+    "rationale": "Use @eristack/business/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/primitives/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/business#qups-core.",
     "packages": [
       {
         "name": "@eristack/business",
@@ -203,7 +203,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts",
           "money-ledger",
@@ -385,7 +385,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts",
           "money-ledger"
@@ -554,7 +554,7 @@ export const recipes = [
       "capture payment",
       "online payment"
     ],
-    "rationale": "Use @eristack/payments/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payments#payment-manager-core.",
+    "rationale": "Use @eristack/payments/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/primitives/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payments#payment-manager-core.",
     "packages": [
       {
         "name": "@eristack/payments",
@@ -565,14 +565,14 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/payment-instrument",
+        "name": "@eristack/primitives",
         "skills": [
           "payment-instrument-core"
         ],
         "role": "companion"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -593,10 +593,10 @@ export const recipes = [
       "card on file",
       "pci token"
     ],
-    "rationale": "Use @eristack/payment-instrument for token-safe display + gateway refs in Postgres. Never store PAN/CVV. Load payment-instrument-core; pair with payment-manager-core when wiring Stripe/Xendit checkout. Load @eristack/payment-instrument#payment-instrument-core.",
+    "rationale": "Use @eristack/primitives/payment-instrument for token-safe display + gateway refs in Postgres. Never store PAN/CVV. Load payment-instrument-core; pair with payment-manager-core when wiring Stripe/Xendit checkout. Load @eristack/primitives#payment-instrument-core.",
     "packages": [
       {
-        "name": "@eristack/payment-instrument",
+        "name": "@eristack/primitives",
         "skills": [
           "payment-instrument-core"
         ],
@@ -650,7 +650,7 @@ export const recipes = [
       "region code",
       "validate country"
     ],
-    "rationale": "Use @eristack/iso-3166 for assigned ISO 3166-1 alpha-2/alpha-3 and ISO 3166-2 subdivision format. Pair with @eristack/address for postal shape. Load iso-3166-core — docs/getting-started.md only. Load @eristack/iso-3166#iso-3166-core.",
+    "rationale": "Use @eristack/iso-3166 for assigned ISO 3166-1 alpha-2/alpha-3 and ISO 3166-2 subdivision format. Pair with @eristack/primitives/address for postal shape. Load iso-3166-core — docs/getting-started.md only. Load @eristack/iso-3166#iso-3166-core.",
     "packages": [
       {
         "name": "@eristack/iso-3166",
@@ -1363,10 +1363,10 @@ export const recipes = [
       "receive uom",
       "alternate uom"
     ],
-    "rationale": "Load @eristack/uom#uom-core for string qty + fixed-ratio conversion (kg/g/L/pcs) before qups or stock-movement — not float math or hand-rolled factors.",
+    "rationale": "Load @eristack/primitives#uom-core for string qty + fixed-ratio conversion (kg/g/L/pcs) before qups or stock-movement — not float math or hand-rolled factors.",
     "packages": [
       {
-        "name": "@eristack/uom",
+        "name": "@eristack/primitives",
         "skills": [
           "uom-core"
         ],
@@ -1386,17 +1386,17 @@ export const recipes = [
       "markup rate",
       "ratio string"
     ],
-    "rationale": "Load @eristack/percent#percent-core for ratio/bps parsing and percentOf on strings; round with @eristack/money at ledger boundaries.",
+    "rationale": "Load @eristack/primitives#percent-core for ratio/bps parsing and percentOf on strings; round with @eristack/primitives/money at ledger boundaries.",
     "packages": [
       {
-        "name": "@eristack/percent",
+        "name": "@eristack/primitives",
         "skills": [
           "percent-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -1418,10 +1418,10 @@ export const recipes = [
       "irrational approximation",
       "sqrt approximation"
     ],
-    "rationale": "Load @eristack/fraction#fraction-core for exact num/den arithmetic; approximateFraction for decimals/irrationals with maxDenominator — not @eristack/percent for VAT rates.",
+    "rationale": "Load @eristack/primitives#fraction-core for exact num/den arithmetic; approximateFraction for decimals/irrationals with maxDenominator — not @eristack/primitives/percent for VAT rates.",
     "packages": [
       {
-        "name": "@eristack/fraction",
+        "name": "@eristack/primitives",
         "skills": [
           "fraction-core"
         ],
@@ -1454,21 +1454,21 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-ledger"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/fiscal-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "fiscal-calendar-core"
         ],
@@ -1494,17 +1494,17 @@ export const recipes = [
       "posting period",
       "closed period"
     ],
-    "rationale": "Load @eristack/fiscal-calendar#fiscal-calendar-core for findPeriodForDate(calendar, wallClock) then assertPeriodOpen(period) on @eristack/timestamp wall dates — pair with doc-transitions lockGraph.",
+    "rationale": "Load @eristack/primitives#fiscal-calendar-core for findPeriodForDate(calendar, wallClock) then assertPeriodOpen(period) on @eristack/primitives/timestamp wall dates — pair with doc-transitions lockGraph.",
     "packages": [
       {
-        "name": "@eristack/fiscal-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "fiscal-calendar-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
@@ -1530,10 +1530,10 @@ export const recipes = [
       "billing address format",
       "partner address"
     ],
-    "rationale": "Load @eristack/address#address-core for postal shape (trim, any two-letter country). Assigned ISO codes: supporting @eristack/iso-3166#iso-3166-core normalizeAlpha2 before normalizeAddress. App owns partner tables and geocoding.",
+    "rationale": "Load @eristack/primitives#address-core for postal shape (trim, any two-letter country). Assigned ISO codes: supporting @eristack/iso-3166#iso-3166-core normalizeAlpha2 before normalizeAddress. App owns partner tables and geocoding.",
     "packages": [
       {
-        "name": "@eristack/address",
+        "name": "@eristack/primitives",
         "skills": [
           "address-core"
         ],
@@ -1593,7 +1593,7 @@ export const recipes = [
       "journal entry",
       "financial ledger"
     ],
-    "rationale": "Use @eristack/business/financial-ledger for accountId+currency hash-chained balances with @eristack/money amounts. Load @eristack/business#financial-ledger-core.",
+    "rationale": "Use @eristack/business/financial-ledger for accountId+currency hash-chained balances with @eristack/primitives/money amounts. Load @eristack/business#financial-ledger-core.",
     "packages": [
       {
         "name": "@eristack/business",
@@ -1611,7 +1611,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -1771,10 +1771,10 @@ export const recipes = [
       "file digest",
       "export integrity"
     ],
-    "rationale": "@eristack/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/files/file-manager metadata in the app. Load @eristack/checksum#checksum-core.",
+    "rationale": "@eristack/primitives/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/files/file-manager metadata in the app. Load @eristack/primitives#checksum-core.",
     "packages": [
       {
-        "name": "@eristack/checksum",
+        "name": "@eristack/primitives",
         "skills": [
           "checksum-core"
         ],
@@ -1792,10 +1792,10 @@ export const recipes = [
       "fx pair",
       "usd/idr"
     ],
-    "rationale": "@eristack/currency-pair validates ISO codes via @eristack/money — formatPairKey for rate table PKs until fx-table ships. Load @eristack/currency-pair#currency-pair-core.",
+    "rationale": "@eristack/primitives/currency-pair validates ISO codes via @eristack/primitives/money — formatPairKey for rate table PKs until fx-table ships. Load @eristack/primitives#currency-pair-core.",
     "packages": [
       {
-        "name": "@eristack/currency-pair",
+        "name": "@eristack/primitives",
         "skills": [
           "currency-pair-core"
         ],
@@ -1814,10 +1814,10 @@ export const recipes = [
       "depot radius",
       "distance km"
     ],
-    "rationale": "Use @eristack/geo for lat/lng decimal strings and geoDistanceKm. Geocode in the app; postal addresses stay on @eristack/address. Load @eristack/geo#geo-core.",
+    "rationale": "Use @eristack/primitives/geo for lat/lng decimal strings and geoDistanceKm. Geocode in the app; postal addresses stay on @eristack/primitives/address. Load @eristack/primitives#geo-core.",
     "packages": [
       {
-        "name": "@eristack/geo",
+        "name": "@eristack/primitives",
         "skills": [
           "geo-core"
         ],
@@ -1836,10 +1836,10 @@ export const recipes = [
       "cubic volume",
       "package dimensions"
     ],
-    "rationale": "Use @eristack/dimension for length/width/height decimal strings and dimensionVolume. Optional unit label — validate units with @eristack/uom in the app. Load @eristack/dimension#dimension-core.",
+    "rationale": "Use @eristack/primitives/dimension for length/width/height decimal strings and dimensionVolume. Optional unit label — validate units with @eristack/primitives/uom in the app. Load @eristack/primitives#dimension-core.",
     "packages": [
       {
-        "name": "@eristack/dimension",
+        "name": "@eristack/primitives",
         "skills": [
           "dimension-core"
         ],
@@ -1859,10 +1859,10 @@ export const recipes = [
       "sortable primary key",
       "primary key uuid"
     ],
-    "rationale": "Use @eristack/entity-id for RFC 9562 UUID v7 generate/parse, Drizzle entityIdColumn, and zod entityIdSchema — not ad hoc uuid v4 or serial ids on app-facing tables. Load @eristack/entity-id#entity-id-core.",
+    "rationale": "Use @eristack/primitives/entity-id for RFC 9562 UUID v7 generate/parse, Drizzle entityIdColumn, and zod entityIdSchema — not ad hoc uuid v4 or serial ids on app-facing tables. Load @eristack/primitives#entity-id-core.",
     "packages": [
       {
-        "name": "@eristack/entity-id",
+        "name": "@eristack/primitives",
         "skills": [
           "entity-id-core"
         ],
@@ -1916,10 +1916,10 @@ export const recipes = [
       "gender identity",
       "contact name form"
     ],
-    "rationale": "Use @eristack/person normalizePerson and formatPersonDisplay — app owns person rows. Load @eristack/person#person-core.",
+    "rationale": "Use @eristack/primitives/person normalizePerson and formatPersonDisplay — app owns person rows. Load @eristack/primitives#person-core.",
     "packages": [
       {
-        "name": "@eristack/person",
+        "name": "@eristack/primitives",
         "skills": [
           "person-core"
         ],
@@ -1938,34 +1938,34 @@ export const recipes = [
       "e.164",
       "normalize email"
     ],
-    "rationale": "Chain @eristack/person, phone, email-address, and contact at the API boundary. Handler order in #party-and-platform-compose. Load @eristack/contact#contact-core.",
+    "rationale": "Chain @eristack/primitives/person, phone, email-address, and contact at the API boundary. Handler order in #party-and-platform-compose. Load @eristack/primitives#contact-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
     "packages": [
       {
-        "name": "@eristack/contact",
+        "name": "@eristack/primitives",
         "skills": [
           "contact-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/person",
+        "name": "@eristack/primitives",
         "skills": [
           "person-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/phone",
+        "name": "@eristack/primitives",
         "skills": [
           "phone-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/email-address",
+        "name": "@eristack/primitives",
         "skills": [
           "email-address-core"
         ],
@@ -2140,7 +2140,7 @@ export const recipes = [
       "period closed",
       "fiscal period post"
     ],
-    "rationale": "Compose @eristack/fiscal-calendar and @eristack/business-calendar with timestamp wall dates at the app boundary. Load #party-and-platform-compose (finance pipeline).",
+    "rationale": "Compose @eristack/primitives/fiscal-calendar and @eristack/primitives/business-calendar with timestamp wall dates at the app boundary. Load #party-and-platform-compose (finance pipeline).",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
@@ -2153,14 +2153,14 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/business-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "business-calendar-core"
         ],
         "role": "secondary"
       },
       {
-        "name": "@eristack/fiscal-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "fiscal-calendar-core"
         ],
@@ -2179,7 +2179,7 @@ export const recipes = [
       "vat rate",
       "sales tax rate"
     ],
-    "rationale": "@eristack/business/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/business/qups line math; @eristack/money Tax ops. Load @eristack/business#tax-core.",
+    "rationale": "@eristack/business/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/business/qups line math; @eristack/primitives/money Tax ops. Load @eristack/business#tax-core.",
     "packages": [
       {
         "name": "@eristack/business",
@@ -2196,7 +2196,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -2224,7 +2224,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-ledger"
         ],
@@ -2315,7 +2315,7 @@ export const recipes = [
       "excel export",
       "download list excel"
     ],
-    "rationale": "App maps data-grid list rows to string cells, then @eristack/files/spreadsheet-render driver. Optional @eristack/checksum for file-manager downloads. Load @eristack/files#spreadsheet-render-core.",
+    "rationale": "App maps data-grid list rows to string cells, then @eristack/files/spreadsheet-render driver. Optional @eristack/primitives/checksum for file-manager downloads. Load @eristack/files#spreadsheet-render-core.",
     "packages": [
       {
         "name": "@eristack/files",

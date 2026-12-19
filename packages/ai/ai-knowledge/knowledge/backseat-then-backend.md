@@ -29,7 +29,7 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Engine | `@eristack/backseat` IndexedDB + `registerRoute` / `store.atomic()` / `listRoutes()` / `jsonError()` |
 | Auth | `@eristack/access/jwt-auth/backseat` — see jwt-auth dual-target |
 | Lines / pricing | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
-| Money / dates | `@eristack/money`, `@eristack/timestamp` (wall mode — never `Date` for ETD/due) |
+| Money / dates | `@eristack/primitives/money`, `@eristack/primitives/timestamp` (wall mode — never `Date` for ETD/due) |
 | Numbers | `@eristack/business/doc-number` (`timezone` on yearly formats) |
 | Lists | `@eristack/runtime/data-grid/backseat` — `executeBackseatList` + `type: wall` |
 | Access | `@eristack/access/rbac`, `@eristack/access/abac` (`attrs.assignmentPairMatch`), `@eristack/access/pbac` |
@@ -42,11 +42,11 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 1. `@eristack/ai-knowledge#backseat-then-backend` (this file)
 2. `@eristack/backseat#backseat-core`
 3. `@eristack/business#qups-line`
-4. `@eristack/money#money-amounts` + `#money-ledger`
+4. `@eristack/primitives#money-amounts` + `#money-ledger`
 5. `@eristack/business#doc-number-core`
 6. `@eristack/runtime/data-grid#data-grid-core`
 7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
-8. `@eristack/timestamp#timestamp-core`, `@eristack/runtime/epoch#epoch-core`
+8. `@eristack/primitives#timestamp-core`, `@eristack/runtime/epoch#epoch-core`
 9. `@eristack/ai-knowledge#optimistic-document-version`, `#http-errors`
 
 ### Bootstrap sketch
@@ -212,7 +212,7 @@ Production wiring guides (copy-paste end-to-end):
 
 - `@eristack/access/jwt-auth` → `docs/wiring-production.md`
 - `@eristack/business/doc-number` → `docs/wiring-production.md`
-- `@eristack/money` → `docs/wiring-production.md`
+- `@eristack/primitives/money` → `docs/wiring-production.md`
 - `@eristack/runtime/data-grid` → `docs/wiring-production.md`
 
 Load `@eristack/ai-knowledge#upgrading-eristack` for adapter matrix and semver.
@@ -302,7 +302,7 @@ Add inventory/GL only when product goals explicitly include warehouse or account
 
 | Don't | Do |
 | --- | --- |
-| `new Date(wall.local)` for filters | `type: wall` + `@eristack/timestamp` |
+| `new Date(wall.local)` for filters | `type: wall` + `@eristack/primitives/timestamp` |
 | Sequential `store.create` for job + cost sheet | `store.atomic()` |
 | Scope only in UI nav | `prefilter` / ABAC on list + get |
 | Duplicate QUPS field names in IndexedDB | `withQupsFields(line)` |
@@ -319,6 +319,7 @@ Add inventory/GL only when product goals explicitly include warehouse or account
 - `@eristack/ai-knowledge#document-lines-erp` — PATCH sequences on lines ERP
 - `@eristack/ai-knowledge#architecture-recommend` — stack defaults
 - `@eristack/backseat` docs — controllers, devtools, graduation
+
 
 
 

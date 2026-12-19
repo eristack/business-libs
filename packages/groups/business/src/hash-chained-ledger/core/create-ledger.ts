@@ -1,4 +1,4 @@
-import { entityIdFactory } from "@eristack/entity-id";
+import { entityIdFactory } from "@eristack/primitives/entity-id";
 import {
   assertBalanceEquation,
   computeClosing,
@@ -154,3 +154,4 @@ export function createHashChainedLedger(
     },
   };
 }
+

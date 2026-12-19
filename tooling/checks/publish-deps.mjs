@@ -35,8 +35,8 @@ const ERISTACK_PEER_RANGE = /^\^0\.\d+\.\d+/;
 /** Audit D-003–D-005 — adapter packages must declare these @eristack peers. */
 const REQUIRED_ERISTACK_PEERS = {
   "@eristack/access": ["@eristack/runtime"],
-  "@eristack/runtime": ["@eristack/timestamp", "@eristack/money"],
-  "@eristack/doc-number": ["@eristack/runtime", "@eristack/timestamp"],
+  "@eristack/runtime": ["@eristack/primitives"],
+  "@eristack/business": ["@eristack/runtime", "@eristack/primitives"],
 };
 
 const errors = [];

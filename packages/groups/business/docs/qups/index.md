@@ -8,7 +8,7 @@ sidebar_position: 1
 
 Every invoice, order, quote, and goods-receipt line eventually asks the same question: given quantity, unit price, and subtotal — plus discounts and tax — what are the derived numbers? Most codebases answer it with float math in React, a second formula in the API, and a third in SQL. Those copies drift.
 
-`@eristack/business/qups` is the **business calculator** for that line. One function recalculates on TanStack Form change and again on the backend before insert. Money fields go through [`@eristack/money`](/docs/money). Quantity that cannot be represented as a clean decimal stays as an exact ratio.
+`@eristack/business/qups` is the **business calculator** for that line. One function recalculates on TanStack Form change and again on the backend before insert. Money fields go through [`@eristack/primitives/money`](/docs/money). Quantity that cannot be represented as a clean decimal stays as an exact ratio.
 
 ## When to use it
 
@@ -26,7 +26,7 @@ Use this package when you need:
 | --- | --- |
 | An invoice UI | Headless strings and Money — you own inputs and tables |
 | A tax engine with jurisdiction tables | You pass `taxRatePercent` / mode; rates come from your catalog |
-| A second money library | Currency math is `@eristack/money` |
+| A second money library | Currency math is `@eristack/primitives/money` |
 | A required ORM | Drizzle columns are optional; most apps stop at `withQupsColumns` |
 
 ## Layers
@@ -91,6 +91,7 @@ await db.insert(invoiceLines).values(
 
 ## Related packages
 
-- [`@eristack/money`](/docs/money) — all currency amounts
+- [`@eristack/primitives/money`](/docs/money) — all currency amounts
 - [`@eristack/business/doc-number`](/docs/doc-number) — document numbers on the header, not the line
+
 

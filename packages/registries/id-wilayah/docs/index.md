@@ -13,6 +13,7 @@ Registry package for **Indonesia Ministry of Home Affairs–style numeric codes*
 | `@eristack/id-wilayah/bundled` | Node loader for the Apr 2024 gzip snapshot (~84k villages) |
 | `@eristack/id-wilayah/zod` | Optional Zod 4 — `adminDivisionCodeSchema`, `idAdminUnitKindSchema` |
 
-Pair with `@eristack/iso-3166` (`ID` country) and `@eristack/address` for postal shape — store **codes** in SQL, labels in app i18n.
+Pair with `@eristack/iso-3166` (`ID` country) and `@eristack/primitives/address` for postal shape — store **codes** in SQL, labels in app i18n.
 
 Start with [Getting started](./getting-started.md).
+

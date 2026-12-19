@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pgTable, text } from "drizzle-orm/pg-core";
-import { Money } from "@eristack/money";
+import { Money } from "@eristack/primitives/money";
 import {
   PricingLine,
   createQups,
@@ -126,3 +126,4 @@ describe("injectable drizzle columns", () => {
     }
   });
 });
+

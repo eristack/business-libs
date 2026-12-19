@@ -76,7 +76,7 @@ await db.update(invoices).set({ paymentIntentId: intent.id }).where(eq(invoices.
 // If requires_action: pass intent.clientSecret to Stripe.js on the client
 ```
 
-Amounts are **decimal strings** — same shape as `@eristack/money` `toJSON()`.
+Amounts are **decimal strings** — same shape as `@eristack/primitives/money` `toJSON()`.
 
 ## 5. Browser client + React (optional)
 
@@ -136,4 +136,5 @@ const paymentManager = createPaymentManager({
 ```
 
 Production checklist: [wiring-production.md](./wiring-production.md)
+
 

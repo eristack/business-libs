@@ -13,7 +13,7 @@ How an app wires `@eristack/*` packages end to end: **one DB handle → package 
 
 ```ts
 import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import { createCredentialsTable, createRefreshTokenTable } from "@eristack/access/jwt-auth/drizzle";
 import { createIdempotencyTables } from "@eristack/runtime/idempotency/drizzle";
 
@@ -121,7 +121,7 @@ export const orderGridSchema = {
 // src/orders/list-orders.ts
 import { eq } from "drizzle-orm";
 import { columnsFromSource, executeDrizzleList } from "@eristack/runtime/data-grid/drizzle";
-import { Money, formatMoney } from "@eristack/money";
+import { Money, formatMoney } from "@eristack/primitives/money";
 
 export function listOrders(db: AppDb, query: DataGridQuery) {
   const source = db
@@ -174,7 +174,7 @@ export function createOrdersRouter({ db, jwtAuth, idempotencyGuard }: Deps): Rou
 
 ```ts
 import { eq } from "drizzle-orm";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 export async function createOrder(db: AppDb, input: { customerId: string; idempotencyKey: string }) {
   const existing = await findByKey(db, input.idempotencyKey);
@@ -278,13 +278,14 @@ List screens serialize grid state with `@eristack/runtime/data-grid` search-para
 
 ## Before a backend exists
 
-Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-then-backend`), then swap the base URL. Document totals in Backseat handlers still go through `@eristack/business/qups` / `@eristack/money` — never `Number(line.total)` sums.
+Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-then-backend`), then swap the base URL. Document totals in Backseat handlers still go through `@eristack/business/qups` / `@eristack/primitives/money` — never `Number(line.total)` sums.
 
 ## Tests
 
 - Persistence: boot the real schema on SQLite (`bootAppDatabase(":memory:")` with `APP_DB_DIALECT=sqlite`) and exercise the store-backed routes with `supertest` or direct handler calls.
 - Idempotency: send the same `Idempotency-Key` twice → one row, same body; two keys racing → one row via UNIQUE.
 - Do not swap in `/testing` memory stores for the production path test.
+
 
 
 
