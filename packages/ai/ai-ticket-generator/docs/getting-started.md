@@ -148,7 +148,6 @@ Prefer Intent skills for interactive collection.
 | --- | --- |
 | **ai-ticket-generator** | Cross-org bug/suggestion handoff files |
 | **ai-knowledge** | Route features to `@eristack/*` packages |
-| **ai-workflow** | In-repo sprint/backlog memory (optional) |
 
 Decision tree: `@eristack/ai-knowledge#ai-toolbox` → `knowledge/ai-toolbox-decision-tree.md`.
 

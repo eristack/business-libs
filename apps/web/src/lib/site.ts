@@ -2568,45 +2568,6 @@ const plan = loadPlan(result)`,
     },
   },
   {
-    slug: "ai-workflow",
-    name: "@eristack/ai-workflow",
-    title: "AI Workflow",
-    category: "ai" as const,
-    directory: "packages/ai/ai-workflow",
-    href: "/ai-workflow",
-    docsHref: "/docs/ai-workflow",
-    tagline: "Local MCP, indexed search, and sprint folders — low token.",
-    description:
-      "Local-first MCP, FTS+vector project index, and sprint/backlog/ADR folders — low-token agent tools that do not replace your existing stack.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/ai-workflow",
-    highlights: [
-      {
-        title: "Local index",
-        body: "FTS5 + on-device vectors. No API key required for project search.",
-      },
-      {
-        title: "Sprint cadence",
-        body: "Backlog, sprints, ADR, and summary under .eristack/workflow/.",
-      },
-      {
-        title: "MCP that stays small",
-        body: "Tools return ids, status, and short snippets — not the whole repo.",
-      },
-    ],
-    sample: {
-      filename: "mcp.json",
-      language: "json",
-      code: `{
-  "mcpServers": {
-    "eristack-workflow": {
-      "command": "eristack-workflow-mcp"
-    }
-  }
-}`,
-    },
-  },
-  {
     slug: "ai-ticket-generator",
     name: "@eristack/ai-ticket-generator",
     title: "AI Ticket Generator",

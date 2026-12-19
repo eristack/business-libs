@@ -1429,27 +1429,6 @@ recipes:
           - hash-chained-ledger-core
         role: primary
 
-  - id: ai-workflow-memory
-    title: Sprint backlog and local project memory
-    priority: 12
-    triggers:
-      - sprint
-      - backlog
-      - adr
-      - project memory
-      - mcp workflow
-      - eristack workflow
-      - .eristack/workflow
-    rationale: >
-      Use @eristack/ai-workflow for local MCP, FTS+vector index, and sprint/backlog
-      folders under .eristack/workflow — complements Intent, does not replace git.
-      Load @eristack/ai-workflow#ai-workflow-core.
-    packages:
-      - name: "@eristack/ai-workflow"
-        skills:
-          - ai-workflow-core
-        role: primary
-
   - id: maintainer-tickets
     title: Bug reports and feature suggestions for maintainers
     priority: 15

@@ -18,7 +18,7 @@ Use the installed markdown tools:
 
 - `knowledge/toolbox/prompts.md` — copy/paste agent briefs
 - `knowledge/toolbox/checklists.md` — preflight, **package design targets**, guardrails
-- `knowledge/ai-toolbox-decision-tree.md` — ai-dev vs ai-knowledge vs ai-workflow vs ai-ticket-generator
+- `knowledge/ai-toolbox-decision-tree.md` — ai-knowledge vs ai-ticket-generator
 
 ## Feature brief (short)
 

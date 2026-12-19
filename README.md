@@ -82,7 +82,6 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 | Features | *(under construction)* | Future `@eristack/feature-*` — [planning/roadmap.md](./planning/roadmap.md); compose spine today |
 | AI | [`@eristack/ai-knowledge`](./packages/ai/ai-knowledge) | Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync |
 | AI | [`@eristack/ai-ticket-generator`](./packages/ai/ai-ticket-generator) | Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files |
-| AI | [`@eristack/ai-workflow`](./packages/ai/ai-workflow) | Local-first AI workflow for Eristack projects: MCP server, FTS+vector index, backlog/sprint/ADR artifacts — low-token agent tools that do not replace existing editors or Intent |
 
 Each package has its own README and docs under `packages/<category>/<name>/`. Planned work lives in [`planning/`](./planning/README.md).
 

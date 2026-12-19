@@ -255,7 +255,7 @@ Design system + headless ERP workspace.
 | Package | Status | Purpose |
 | --- | --- | --- |
 | `@eristack/ai-knowledge` | Shipped | recommend(), recipes, canon guides |
-| `@eristack/ai-workflow` | Shipped | Local MCP, sprint memory |
+| `@eristack/ai-workflow` | Deprecated | Replaced by in-repo `planning/` |
 | `@eristack/ai-ticket-generator` | Shipped | Maintainer tickets |
 | `@eristack/ai-dev` | Shipped (0.x) | Unified check/plan/sync |
 | `@eristack/ai-domain-*` | Candidate | Optional per-app Intent packs |

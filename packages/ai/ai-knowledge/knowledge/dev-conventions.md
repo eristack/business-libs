@@ -29,7 +29,6 @@ Supporting norms:
 | `packages/ui/multitab` | `@eristack/multitab` (UI; tab workspace + TanStack search per tab) |
 | `packages/features/` | **Under construction** — future `@eristack/feature-*`; see `planning/roadmap.md` |
 | `packages/ai/ai-knowledge` | `@eristack/ai-knowledge` (AI; this pack) |
-| `packages/ai/ai-workflow` | `@eristack/ai-workflow` (AI) |
 | `planning/` | Roadmap, `backlog.yaml` work queue, package ideas, WIP notes |
 | `examples/*` | Private runnable demos (not published) |
 | `apps/web` | Public site; renders `packages/<category>/*/docs` by category |

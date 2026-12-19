@@ -23,7 +23,6 @@
     "@eristack/address": "workspace:*",
     "@eristack/ai-knowledge": "workspace:*",
     "@eristack/ai-ticket-generator": "workspace:*",
-    "@eristack/ai-workflow": "workspace:*",
     "@eristack/api-key": "workspace:*",
     "@eristack/backseat": "workspace:*",
     "@eristack/business-calendar": "workspace:*",
@@ -166,8 +165,7 @@
       "workspace:@eristack/policy-ui",
       "workspace:@eristack/spreadsheet-operator",
       "workspace:@eristack/ai-knowledge",
-      "workspace:@eristack/ai-ticket-generator",
-      "workspace:@eristack/ai-workflow"
+      "workspace:@eristack/ai-ticket-generator"
     ]
   },
   "packageManager": "pnpm@10.14.0",

@@ -50,7 +50,7 @@ Adjust names to the product; keep the boundaries.
 - Prefer **Vercel** for shipping the web app and compatible Node APIs
 - On Vercel, treat every instance as **ephemeral**: no in-process maps for refresh tokens, document sequences, or RBAC grants
 - Persist with **hosted Postgres** (Neon / Supabase / Vercel Postgres / etc.) behind Drizzle adapters
-- Filesystem under the deploy (except build output) is not a durable store; local-only tools like `@eristack/ai-workflow` stay on the developer machine, not as cloud memory
+- Filesystem under the deploy (except build output) is not a durable store
 
 ### Frontend
 

@@ -45,7 +45,6 @@ These skills ship inside the `@eristack/ai-knowledge` npm package. Editing a ski
 | --- | --- |
 | `recommend-eristack` | Full package API docs — load package skills next |
 | `architecture-recommend` | Your product’s exception list — call exceptions out |
-| `agent-workflow` | `@eristack/ai-workflow` MCP/search — different package |
 
 ## Catalog block
 
