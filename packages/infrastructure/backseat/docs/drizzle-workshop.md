@@ -93,13 +93,18 @@ Do not register routes twice — call `bootWorkshopServer` once at API startup.
 
 ## API mirror smoke
 
-Export `routesSnapshot()` from workshop Backseat and from Express boot; diff with:
+Export `routesSnapshot()` from workshop Backseat and from Express boot to JSON, then diff in an app script:
 
-```bash
-pnpm backseat:routes:check baseline.json candidate.json
+```js
+// scripts/routes-check.mjs (app-owned)
+import fs from "node:fs";
+import { assertRoutesSnapshotsEqual, parseRoutesSnapshotJson } from "@eristack/backseat/testing";
+
+const [baseline, candidate] = process.argv.slice(2).map((p) => parseRoutesSnapshotJson(fs.readFileSync(p, "utf8")));
+assertRoutesSnapshotsEqual(baseline, candidate); // throws with the route diff
 ```
 
-Helpers: `@eristack/backseat/testing` — `assertRoutesSnapshotsEqual`, `assertDataGridEnvelope`, `isSafeMirrorGetRoute`. Template: `examples/express/scripts/api-mirror-smoke.template.mjs`.
+Other helpers on `@eristack/backseat/testing`: `assertDataGridEnvelope`, `isSafeMirrorGetRoute`.
 
 ## Express error envelope
 

@@ -22,8 +22,6 @@
     "test:integration": "node scripts/run-integration-tests.mjs",
     "changesets:check": "node scripts/check-changesets.mjs",
     "ticket:check": "pnpm exec turbo run build --filter=@eristack/ai-ticket-generator --output-logs=errors-only && pnpm --filter @eristack/ai-ticket-generator run check",
-    "backseat:routes:check": "node scripts/backseat-routes-check.mjs check",
-    "backseat:routes:diff": "node scripts/backseat-routes-check.mjs diff",
     "eristack": "node scripts/eristack-run.mjs",
     "agents:map": "pnpm exec intent install --map && node scripts/compact-agents-intent.mjs",
     "changeset": "changeset",
