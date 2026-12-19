@@ -24,7 +24,7 @@ Recipes live in `knowledge/recipes.yaml`. Sync embeds them into `src/generated/r
 | `document-lines-erp` | 7 | qups, pbac, doc-number | forwarding, freight, document with lines |
 | `optimistic-document-version` | 10 | backseat | expected version, conflict version, 409 |
 
-Exact trigger lists evolve — treat YAML as source of truth; run `pnpm knowledge:sync` after edits. Inspect at runtime with `listRecipes()`.
+Exact trigger lists evolve — treat YAML as source of truth; run `pnpm sync` after edits. Inspect at runtime with `listRecipes()`.
 
 ## Roles
 
@@ -66,6 +66,6 @@ See [Authoring](./authoring.md). Minimal shape:
 Then:
 
 ```bash
-pnpm knowledge:sync
-pnpm knowledge:check
+pnpm sync
+pnpm sync --check
 ```

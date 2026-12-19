@@ -62,13 +62,13 @@ Every incremental package change must update **docs and agent knowledge in the s
 1. Package `docs/`
 2. Package Intent `skills/`
 3. `knowledge/recipes.yaml` when product language should discover the change
-4. `pnpm knowledge:sync` then `pnpm knowledge:check`
+4. `pnpm sync`
 
-Do not finish an iteration with fresh docs and a stale catalog/recipes. CI fails on catalog drift (`pnpm knowledge:check`).
+Do not finish an iteration with fresh docs and a stale catalog/recipes. CI fails on catalog drift (`pnpm sync --check`).
 
 ```bash
-pnpm knowledge:sync
-pnpm knowledge:check
+pnpm sync
+pnpm sync --check
 ```
 
 ## 5. Docs while implementing (monorepo)

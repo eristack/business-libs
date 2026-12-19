@@ -173,7 +173,7 @@ function collectLocalSkills() {
 }
 
 function renderLocalSkillsTs(localSkills) {
-  return `// AUTO-GENERATED — run pnpm knowledge:sync
+  return `// AUTO-GENERATED — run pnpm sync
 // Do not edit by hand.
 
 import type { CatalogSkill } from "../types.js";
@@ -265,7 +265,7 @@ export const recipes = ${JSON.stringify(recipes, null, 2)} as Recipe[];
 function renderCatalogMarkdown(catalog) {
   const skillCount = catalog.reduce((n, pkg) => n + pkg.skills.length, 0);
   const lines = [
-    `**${catalog.length} sibling packages**, **${skillCount} Intent skills** — machine-readable catalog: \`getCatalog()\` / \`listPackages()\` from \`@eristack/ai-knowledge\` (run \`pnpm knowledge:sync\` after package skill changes). Do not paste the full table here — use \`recommend()\` / \`loadPlan()\`.`,
+    `**${catalog.length} sibling packages**, **${skillCount} Intent skills** — machine-readable catalog: \`getCatalog()\` / \`listPackages()\` from \`@eristack/ai-knowledge\` (run \`pnpm sync\` after package skill changes). Do not paste the full table here — use \`recommend()\` / \`loadPlan()\`.`,
     "",
     "Load `@eristack/ai-knowledge#recommend-eristack` then `loadPlan(goals)` — canonical ERP guides merge via `canonicalSkills` on recipes.",
   ];
@@ -326,7 +326,7 @@ function main() {
 
   if (!ok) {
     console.error(
-      "\nCatalog is stale. Run: pnpm knowledge:sync (or pnpm --filter @eristack/ai-knowledge sync)",
+      "\nCatalog is stale. Run: pnpm sync (or pnpm --filter @eristack/ai-knowledge sync)",
     );
     process.exit(1);
   }

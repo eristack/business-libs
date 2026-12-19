@@ -67,5 +67,5 @@ We added discoverable capability <X> to @eristack/<pkg>.
 1. Update/add a recipe in packages/ai/ai-knowledge/knowledge/recipes.yaml
    with triggers a user would say aloud.
 2. Reference only real package/skill ids from the catalog.
-3. Run pnpm knowledge:sync and ensure pnpm knowledge:check passes.
+3. Run pnpm sync.
 ```

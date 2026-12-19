@@ -49,4 +49,4 @@ Build: <A>, <B>, <C>.
 
 1. Edit `knowledge/recipes.yaml` with spoken triggers
 2. Reference real catalog package/skill ids only
-3. `pnpm knowledge:sync` && `pnpm knowledge:check`
+3. `pnpm sync`

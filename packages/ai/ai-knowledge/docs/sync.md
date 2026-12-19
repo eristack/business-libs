@@ -11,8 +11,8 @@ The catalog is **generated** from publishable packages under `packages/<category
 ## Commands
 
 ```bash
-pnpm knowledge:sync    # regenerate catalog + recipes + recommend-eristack catalog block
-pnpm knowledge:check   # CI: fail if generated output is stale
+pnpm sync    # regenerate catalog + recipes + recommend-eristack catalog block
+pnpm sync --check   # CI: fail if generated output is stale
 ```
 
 ## What sync writes
@@ -37,7 +37,7 @@ In this monorepo, **docs and ai-knowledge ship together**. Any non-trivial packa
 1. Update package `docs/`
 2. Update Intent `skills/` when guidance/APIs/defaults change
 3. Update `knowledge/recipes.yaml` when product language should discover the change
-4. Run `pnpm knowledge:sync` and keep `pnpm knowledge:check` green
+4. Run `pnpm sync` and keep `pnpm sync --check` green
 
 Do not finish with fresh docs and a stale catalog. Cursor rule: `.cursor/rules/ai-knowledge-sync.mdc`.
 

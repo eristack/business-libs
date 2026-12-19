@@ -34,7 +34,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | Fact | Action |
 | --- | --- |
 | First publish is **minor** from `0.0.0` → **`0.1.0`** per package (pending `.changeset/ui-*-initial.md`) | After Version Packages PR merges, install `@eristack/design-system@^0.1.0` (same for each UI package you use) |
-| UI packages **peer** spine libs — never runtime `dependencies` on `@eristack/*` | Run `pnpm publish:check` in the monorepo; consumers use matching semver floors from each package’s `peerDependencies` |
+| UI packages **peer** spine libs — never runtime `dependencies` on `@eristack/*` | Run `pnpm check` in the monorepo; consumers use matching semver floors from each package’s `peerDependencies` |
 | Inter-UI peers use **`^0.1.0`** (not `^0.0.0`) so npm resolves after first release | e.g. `form-ui` → `design-system@^0.1.0`; `line-grid` → `form-ui@^0.1.0` |
 | Headless field subpaths ship as **patch** on money / percent / timestamp | `useMoneyField` is on `@eristack/money/react/fields` (money `docs/react.md`). Styled inputs: `@eristack/form-ui`. |
 | Changelogs | `https://eristack.dev/{slug}/changelog` after publish |
@@ -164,7 +164,7 @@ rbac/pbac react → policy-ui
 
 ## CI gates (monorepo)
 
-Before merge: `pnpm build` · `pnpm exports:check` · `pnpm publish:check` · `pnpm changesets:check` · `pnpm knowledge:check` · `pnpm docs:check` (after `pnpm docs:sync`).
+Before merge: `pnpm sync`, then `pnpm check`.
 
 ---
 

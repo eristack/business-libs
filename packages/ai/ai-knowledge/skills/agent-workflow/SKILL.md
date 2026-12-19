@@ -4,7 +4,7 @@ description: >
   Agent workflow for @eristack: four design targets (cheap tokens, predictable,
   reliable, clear boundaries — consumers must not reinvent exports), recommend
   first, install and load skills before coding, prefer examples. Contributor
-  section: HARD RULE docs+skills+recipes + pnpm knowledge:sync every iteration.
+  section: HARD RULE docs+skills+recipes + pnpm sync every iteration.
   Use for multi-package app work or monorepo contributions.
 metadata:
   type: core
@@ -41,6 +41,6 @@ When bumping `@eristack/*`: load `upgrading-eristack`, read **`knowledge/upgradi
 
 Skip this section when building an app.
 
-- **HARD RULE — docs + ai-knowledge every iteration:** same change set updates package `docs/`, Intent `skills/`, `recipes.yaml` when product-discoverable, then `pnpm knowledge:sync` + `pnpm knowledge:check`. `pnpm exports:check` when exports change.
+- **HARD RULE — docs + ai-knowledge every iteration:** same change set updates package `docs/`, Intent `skills/`, `recipes.yaml` when product-discoverable, then `pnpm sync`. `pnpm check` when exports change.
 - **Docs while implementing:** WIP → `planning/wip/<topic>/`; finished → promote to `packages/<category>/*/docs`, sync ai-knowledge, delete the WIP folder. Package docs are source of truth; the website renders them.
 - **Version control:** humans own push/PRs; agents follow the repo's commit rules.

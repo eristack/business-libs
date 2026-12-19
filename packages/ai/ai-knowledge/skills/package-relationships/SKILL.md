@@ -31,4 +31,4 @@ Load **once**: `knowledge/package-relationships.md`.
 - Stock / GL / valuations are **optional modules**, not defaults for job/invoice ERPs.
 - Horizon A: use `registerHorizonDocumentSpine` from `@eristack/backseat/seeds` + app hooks for grids/graphs.
 
-Monorepo maintenance: `pnpm debottleneck:check`.
+Monorepo maintenance: `pnpm check --repo`.

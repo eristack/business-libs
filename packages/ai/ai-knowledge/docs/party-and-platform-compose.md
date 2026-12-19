@@ -9,7 +9,7 @@ One guide for **multi-package pipelines** approved in Wave 13 — party normaliz
 
 Load: `@eristack/ai-knowledge#party-and-platform-compose` · Dependency map: [package-relationships](./package-relationships.md)
 
-**Ship rule:** implement **one npm package per PR** with tests, docs, skill, recipe row, and `pnpm knowledge:sync`.
+**Ship rule:** implement **one npm package per PR** with tests, docs, skill, recipe row, and `pnpm sync`.
 
 ---
 

@@ -48,4 +48,4 @@ These skills ship inside the `@eristack/ai-knowledge` npm package. Editing a ski
 
 ## Catalog block
 
-`recommend-eristack` contains a generated `<!-- catalog:* -->` section. Regenerate with `pnpm knowledge:sync`. Do not hand-edit.
+`recommend-eristack` contains a generated `<!-- catalog:* -->` section. Regenerate with `pnpm sync`. Do not hand-edit.
