@@ -1,5 +1,11 @@
 # @eristack/data-grid
 
+## 0.2.8
+
+### Patch Changes
+
+- 301e021: Deprecate the /backseat subpath(s); they move with the group migration.
+
 ## 0.2.7
 
 ### Patch Changes

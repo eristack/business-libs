@@ -1,5 +1,13 @@
 # @eristack/jwt-auth
 
+## 0.4.8
+
+### Patch Changes
+
+- 301e021: Deprecate the /backseat subpath(s); they move with the group migration.
+- faff1ec: Add `listActiveSessions` and the `@eristack/jwt-auth/session-grid` subpath; deprecate `listSessions` (core, client, React).
+- 672acb4: Mark `zod` as an optional peer (`peerDependenciesMeta`) for the `/zod` adapter subpath.
+
 ## 0.4.7
 
 ### Patch Changes

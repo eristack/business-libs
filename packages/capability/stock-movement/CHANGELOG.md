@@ -1,5 +1,11 @@
 # @eristack/stock-movement
 
+## 0.1.5
+
+### Patch Changes
+
+- 6c01885: Deprecate the /backseat subpath(s); they move with the group migration.
+
 ## 0.1.4
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @eristack/file-manager
 
+## 0.1.4
+
+### Patch Changes
+
+- 301e021: Deprecate the /backseat subpath(s); they move with the group migration.
+
 ## 0.1.3
 
 ### Patch Changes

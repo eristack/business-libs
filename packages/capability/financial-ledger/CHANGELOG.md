@@ -1,5 +1,11 @@
 # @eristack/financial-ledger
 
+## 0.2.7
+
+### Patch Changes
+
+- 6c01885: Deprecate the /backseat subpath(s); they move with the group migration.
+
 ## 0.2.6
 
 ### Patch Changes
