@@ -28,7 +28,7 @@ export const AbacContextFactory = (
 @Injectable()
 export class AbacGuard implements CanActivate {
   constructor(
-    private readonly reflector: Reflector,
+    @Inject(Reflector) private readonly reflector: Reflector,
     @Inject(ABAC) private readonly abac: Abac,
   ) {}
 

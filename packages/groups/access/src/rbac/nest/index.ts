@@ -21,7 +21,7 @@ export const RequirePermission = (permission: PermissionName) =>
 @Injectable()
 export class RbacGuard implements CanActivate {
   constructor(
-    private readonly reflector: Reflector,
+    @Inject(Reflector) private readonly reflector: Reflector,
     @Inject(RBAC) private readonly rbac: Rbac,
   ) {}
 

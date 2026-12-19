@@ -25,7 +25,7 @@ export const PbacInputFactory = (
 @Injectable()
 export class PbacGuard implements CanActivate {
   constructor(
-    private readonly reflector: Reflector,
+    @Inject(Reflector) private readonly reflector: Reflector,
     @Inject(PBAC) private readonly pbac: Pbac,
   ) {}
 
