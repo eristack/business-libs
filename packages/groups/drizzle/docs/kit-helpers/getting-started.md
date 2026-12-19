@@ -8,7 +8,7 @@ description: A schema.ts that composes Eristack package tables with your own, pg
 ## Install
 
 ```bash
-pnpm add -D @eristack/drizzle-kit-helpers drizzle-kit
+pnpm add -D @eristack/drizzle drizzle-kit
 pnpm add drizzle-orm pg                 # runtime
 pnpm add -D better-sqlite3              # tests
 ```
@@ -46,14 +46,14 @@ export const purchaseOrders = pgTable("purchase_orders", {
 ```ts
 // drizzle.config.ts
 import { defineConfig } from "drizzle-kit";
-import { eristackProdPostgresConfig } from "@eristack/drizzle-kit-helpers";
+import { eristackProdPostgresConfig } from "@eristack/drizzle/kit-helpers";
 export default defineConfig(eristackProdPostgresConfig("./src/db/schema.ts"));
 ```
 
 ```ts
 // drizzle.config.test.ts
 import { defineConfig } from "drizzle-kit";
-import { eristackTestSqliteConfig } from "@eristack/drizzle-kit-helpers";
+import { eristackTestSqliteConfig } from "@eristack/drizzle/kit-helpers";
 export default defineConfig(eristackTestSqliteConfig("./src/db/schema.ts"));
 ```
 
@@ -79,7 +79,7 @@ SQLITE_URL=file:./.data/test.sqlite
 ## Custom env var or migrations folder
 
 ```ts
-import { defineEristackDrizzleConfig } from "@eristack/drizzle-kit-helpers";
+import { defineEristackDrizzleConfig } from "@eristack/drizzle/kit-helpers";
 
 export default defineConfig(
   defineEristackDrizzleConfig({
@@ -131,7 +131,7 @@ Types stay identical (`text`, `integer`, entity ids); avoid pg-only column types
 ## Testing
 
 ```ts
-import { eristackProdPostgresConfig, eristackTestSqliteConfig } from "@eristack/drizzle-kit-helpers";
+import { eristackProdPostgresConfig, eristackTestSqliteConfig } from "@eristack/drizzle/kit-helpers";
 import { expect, it } from "vitest";
 
 it("reads the URL from env", () => {
@@ -140,3 +140,4 @@ it("reads the URL from env", () => {
   expect(eristackTestSqliteConfig("./schema.ts").out).toBe("./drizzle/sqlite");
 });
 ```
+

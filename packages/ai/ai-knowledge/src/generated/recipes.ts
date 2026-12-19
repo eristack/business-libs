@@ -1003,16 +1003,10 @@ export const recipes = [
       {
         "name": "@eristack/drizzle",
         "skills": [
-          "drizzle-core"
-        ],
-        "role": "primary"
-      },
-      {
-        "name": "@eristack/drizzle-kit-helpers",
-        "skills": [
+          "drizzle-core",
           "drizzle-kit-helpers-core"
         ],
-        "role": "supporting"
+        "role": "primary"
       }
     ]
   },
@@ -2384,10 +2378,10 @@ export const recipes = [
       "drizzle migrate monorepo",
       "sqlite test drizzle"
     ],
-    "rationale": "@eristack/drizzle-kit-helpers defineEristackDrizzleConfig and pg/sqlite templates. Load @eristack/drizzle-kit-helpers#drizzle-kit-helpers-core.",
+    "rationale": "@eristack/drizzle/kit-helpers defineEristackDrizzleConfig and pg/sqlite templates. Load @eristack/drizzle#drizzle-kit-helpers-core.",
     "packages": [
       {
-        "name": "@eristack/drizzle-kit-helpers",
+        "name": "@eristack/drizzle",
         "skills": [
           "drizzle-kit-helpers-core"
         ],

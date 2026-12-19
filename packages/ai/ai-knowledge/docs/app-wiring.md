@@ -45,7 +45,7 @@ export const orders = sqliteTable(
 );
 ```
 
-Postgres: same factories with `"pgsql"` and `pgTable`. Generate migrations with `drizzle-kit` (`@eristack/drizzle-kit-helpers` for config).
+Postgres: same factories with `"pgsql"` and `pgTable`. Generate migrations with `drizzle-kit` (`@eristack/drizzle/kit-helpers` for config).
 
 ## DB boot (`src/db/client.ts`)
 

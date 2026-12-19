@@ -40,7 +40,7 @@ export const orders = sqliteTable(
 );
 ```
 
-Postgres: same factories with `"pgsql"` and `pgTable`. Generate migrations with `drizzle-kit` (`@eristack/drizzle-kit-helpers` for config).
+Postgres: same factories with `"pgsql"` and `pgTable`. Generate migrations with `drizzle-kit` (`@eristack/drizzle/kit-helpers` for config).
 
 ## DB boot (`src/db/client.ts`)
 
@@ -285,3 +285,4 @@ Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-t
 - Persistence: boot the real schema on SQLite (`bootAppDatabase(":memory:")` with `APP_DB_DIALECT=sqlite`) and exercise the store-backed routes with `supertest` or direct handler calls.
 - Idempotency: send the same `Idempotency-Key` twice → one row, same body; two keys racing → one row via UNIQUE.
 - Do not swap in `/testing` memory stores for the production path test.
+

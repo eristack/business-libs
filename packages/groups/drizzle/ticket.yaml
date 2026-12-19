@@ -1,0 +1,10 @@
+package: "@eristack/drizzle"
+title: drizzle
+maintainers:
+  - support@eristack.dev
+scope: >
+  App-owned Drizzle boot (openDrizzle), schema spine/columns, and drizzle-kit
+  config fragments for consumer monorepos.
+skills:
+  - drizzle-core
+  - drizzle-kit-helpers-core

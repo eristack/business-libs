@@ -879,11 +879,8 @@ recipes:
       - name: "@eristack/drizzle"
         skills:
           - drizzle-core
-        role: primary
-      - name: "@eristack/drizzle-kit-helpers"
-        skills:
           - drizzle-kit-helpers-core
-        role: supporting
+        role: primary
 
   - id: print-layout-default-document
     title: Print layout company default vs frozen document mask
@@ -2000,10 +1997,10 @@ recipes:
       - drizzle migrate monorepo
       - sqlite test drizzle
     rationale: >
-      @eristack/drizzle-kit-helpers defineEristackDrizzleConfig and pg/sqlite templates.
-      Load @eristack/drizzle-kit-helpers#drizzle-kit-helpers-core.
+      @eristack/drizzle/kit-helpers defineEristackDrizzleConfig and pg/sqlite templates.
+      Load @eristack/drizzle#drizzle-kit-helpers-core.
     packages:
-      - name: "@eristack/drizzle-kit-helpers"
+      - name: "@eristack/drizzle"
         skills:
           - drizzle-kit-helpers-core
         role: primary
@@ -2094,6 +2091,7 @@ recipes:
         skills:
           - ui-package-stack
         role: primary
+
 
 
 

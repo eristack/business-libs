@@ -1,7 +1,7 @@
 ---
 name: drizzle-kit-helpers-core
 description: >
-  @eristack/drizzle-kit-helpers eristackProdPostgresConfig(schema) / eristackTestSqliteConfig(schema)
+  @eristack/drizzle/kit-helpers eristackProdPostgresConfig(schema) / eristackTestSqliteConfig(schema)
   / defineEristackDrizzleConfig({ dialect, schema, out, dbCredentialsEnv?, migrationsFolder? }) —
   conventional drizzle-kit configs (postgresql reads DATABASE_URL, sqlite reads SQLITE_URL, separate
   out folders per dialect) for apps composing Eristack Drizzle tables. Dev-only; URL read from env
@@ -10,12 +10,12 @@ metadata:
   author: eristack
   version: "0.1"
   type: core
-  library: "@eristack/drizzle-kit-helpers"
+  library: "@eristack/drizzle/kit-helpers"
 sources:
-  - packages/infrastructure/drizzle-kit-helpers/docs/getting-started.md
+  - packages/groups/drizzle/docs/kit-helpers/getting-started.md
 ---
 
-# @eristack/drizzle-kit-helpers
+# @eristack/drizzle/kit-helpers
 
 Two configs per app, one schema file, zero drift in env names and output folders.
 
@@ -42,3 +42,4 @@ defineEristackDrizzleConfig({ dialect: "postgresql", schema, out, dbCredentialsE
 - Point pg and sqlite at one `out` folder.
 - Expect MySQL — union is `postgresql | sqlite`.
 - Keep the old `dbCredentials` spread workaround (pre-0.1.x literal-string bug is fixed).
+

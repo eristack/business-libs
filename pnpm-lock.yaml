@@ -93,10 +93,7 @@ importers:
         version: link:packages/capability/doc-transitions
       '@eristack/drizzle':
         specifier: workspace:*
-        version: link:packages/infrastructure/drizzle
-      '@eristack/drizzle-kit-helpers':
-        specifier: workspace:*
-        version: link:packages/infrastructure/drizzle-kit-helpers
+        version: link:packages/groups/drizzle
       '@eristack/email-address':
         specifier: workspace:*
         version: link:packages/primitive/email-address
@@ -349,7 +346,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
       yaml:
         specifier: ^2.8.0
         version: 2.9.0
@@ -669,6 +666,57 @@ importers:
         specifier: ^4.1.10
         version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
+  packages/groups/drizzle:
+    devDependencies:
+      '@eristack/backseat':
+        specifier: workspace:*
+        version: link:../../infrastructure/backseat
+      '@eristack/doc-number':
+        specifier: workspace:*
+        version: link:../../capability/doc-number
+      '@eristack/entity-id':
+        specifier: workspace:*
+        version: link:../../primitive/entity-id
+      '@eristack/epoch':
+        specifier: workspace:*
+        version: link:../../service/epoch
+      '@eristack/jwt-auth':
+        specifier: workspace:*
+        version: link:../../service/jwt-auth
+      '@eristack/rbac':
+        specifier: workspace:*
+        version: link:../../service/rbac
+      '@tanstack/intent':
+        specifier: ^0.3.6
+        version: 0.3.6
+      '@types/better-sqlite3':
+        specifier: ^7.6.12
+        version: 7.6.13
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      '@types/pg':
+        specifier: ^8.11.0
+        version: 8.23.1
+      better-sqlite3:
+        specifier: ^11.9.1
+        version: 11.10.0
+      drizzle-orm:
+        specifier: ^0.41.0
+        version: 0.41.0(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
+      pg:
+        specifier: ^8.14.1
+        version: 8.23.1
+      tsup:
+        specifier: 'catalog:'
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: ^4.1.10
+        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
+
   packages/groups/files:
     devDependencies:
       '@aws-sdk/client-s3':
@@ -918,75 +966,6 @@ importers:
       zod:
         specifier: ^4.1.5
         version: 4.4.3
-
-  packages/infrastructure/drizzle:
-    devDependencies:
-      '@eristack/backseat':
-        specifier: workspace:*
-        version: link:../backseat
-      '@eristack/doc-number':
-        specifier: workspace:*
-        version: link:../../capability/doc-number
-      '@eristack/entity-id':
-        specifier: workspace:*
-        version: link:../../primitive/entity-id
-      '@eristack/epoch':
-        specifier: workspace:*
-        version: link:../../service/epoch
-      '@eristack/jwt-auth':
-        specifier: workspace:*
-        version: link:../../service/jwt-auth
-      '@eristack/rbac':
-        specifier: workspace:*
-        version: link:../../service/rbac
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/better-sqlite3':
-        specifier: ^7.6.12
-        version: 7.6.13
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      '@types/pg':
-        specifier: ^8.11.0
-        version: 8.23.1
-      better-sqlite3:
-        specifier: ^11.9.1
-        version: 11.10.0
-      drizzle-orm:
-        specifier: ^0.41.0
-        version: 0.41.0(@types/better-sqlite3@7.6.13)(@types/pg@8.23.1)(better-sqlite3@11.10.0)(gel@2.2.0)(pg@8.23.1)
-      pg:
-        specifier: ^8.14.1
-        version: 8.23.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
-
-  packages/infrastructure/drizzle-kit-helpers:
-    devDependencies:
-      '@tanstack/intent':
-        specifier: ^0.3.6
-        version: 0.3.6
-      '@types/node':
-        specifier: ^22.15.29
-        version: 22.20.1
-      tsup:
-        specifier: 'catalog:'
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.26)(tsx@4.23.12)(typescript@7.0.2)(yaml@2.9.0)
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: ^4.1.10
-        version: 4.1.10(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0))
 
   packages/infrastructure/local-monorepo-versioning:
     devDependencies:

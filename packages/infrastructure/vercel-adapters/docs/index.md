@@ -64,7 +64,7 @@ Every path is rewritten to the single function; Express does the routing.
 - `@eristack/health` — mount `/health` + `/ready` on the app; point an uptime monitor at them (Vercel has no probes).
 - `@eristack/outbox` — expose `runOutboxOnce` behind an authenticated route, schedule with Vercel Cron.
 - `@eristack/rate-limit` — in-memory limits are **per function instance**; see its docs.
-- `@eristack/drizzle-kit-helpers` — same `DATABASE_URL` env; pool must be a module-level singleton.
+- `@eristack/drizzle/kit-helpers` — same `DATABASE_URL` env; pool must be a module-level singleton.
 
 ## For agents
 
@@ -74,3 +74,4 @@ Every path is rewritten to the single function; Express does the routing.
 ## Next
 
 - [Getting started](./getting-started.md) — project layout, singletons and lazy pools, body size, cron for outbox, local dev parity, and what not to do in a function.
+

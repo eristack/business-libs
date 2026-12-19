@@ -4,7 +4,7 @@ import {
   defineEristackDrizzleConfig,
   eristackProdPostgresConfig,
   eristackTestSqliteConfig,
-} from "../src/index.js";
+} from "../../src/kit-helpers/index.js";
 
 const saved = { ...process.env };
 afterEach(() => {

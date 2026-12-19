@@ -25,7 +25,7 @@ Pool defaults: `max: 5`, `idleTimeoutMs: 30_000`. Pass `migrate: false` in tests
 ## Compose schema
 
 1. App `schema.ts` calls `createJwtAuthTables(dialect)`, `createRbacTables(dialect)`, … plus business tables.
-2. `@eristack/drizzle-kit-helpers` — drizzle-kit config for two `out` folders.
+2. `@eristack/drizzle/kit-helpers` — drizzle-kit config for two `out` folders.
 3. Inject `db` into Express/Nest compose — full composition root in `#app-wiring` (`bootAppDatabase` → `openDrizzle`).
 
 ## Step 2 — `@eristack/drizzle/schema`
@@ -46,3 +46,4 @@ Column helpers: `dialectText`, `dialectFlag`, `dialectJson`, `dialectStringList`
 
 - Open Drizzle from feature packages or jwt-auth internals.
 - Duplicate `createAppDatabase` in every app without reading this guide — copy `openDrizzle` once at the compose root.
+

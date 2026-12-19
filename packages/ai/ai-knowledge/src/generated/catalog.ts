@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "6c7c029a0fd1bc95",
+  "generatedAt": "e5769f567bbaecb5",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -365,9 +365,10 @@ export const catalog = {
     {
       "name": "@eristack/drizzle",
       "version": "0.1.1",
-      "description": "App-owned Drizzle boot (openDrizzle) plus dialect column helpers and Eristack spine table composer for sqlite and Postgres",
+      "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
       "slug": "drizzle",
       "adapters": [
+        "kit-helpers",
         "schema"
       ],
       "skills": [
@@ -378,23 +379,14 @@ export const catalog = {
           "description": "@eristack/drizzle app-owned boot: openDrizzle({ schema, migrationsFolder, pool }) → { db, dialect, location, close } with lazy better-sqlite3/pg, APP_DB_DIALECT or DATABASE_URL resolution, migrate per dialect, redacted Postgres URL for health. App calls once — Eristack table packages never open connections. @eristack/drizzle/schema: dialect column helpers + createEristackSpineTables (3ss B3 step 2).",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/drizzle#drizzle-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/drizzle-kit-helpers",
-      "version": "0.1.1",
-      "description": "Shared drizzle-kit config fragments for Eristack consumer monorepos (pg prod, sqlite tests)",
-      "slug": "drizzle-kit-helpers",
-      "adapters": [],
-      "skills": [
+        },
         {
           "id": "drizzle-kit-helpers-core",
           "name": "drizzle-kit-helpers-core",
-          "packageName": "@eristack/drizzle-kit-helpers",
-          "description": "@eristack/drizzle-kit-helpers eristackProdPostgresConfig(schema) / eristackTestSqliteConfig(schema) / defineEristackDrizzleConfig({ dialect, schema, out, dbCredentialsEnv?, migrationsFolder? }) — conventional drizzle-kit configs (postgresql reads DATABASE_URL, sqlite reads SQLITE_URL, separate out folders per dialect) for apps composing Eristack Drizzle tables. Dev-only; URL read from env at call time. Not MySQL.",
+          "packageName": "@eristack/drizzle",
+          "description": "@eristack/drizzle/kit-helpers eristackProdPostgresConfig(schema) / eristackTestSqliteConfig(schema) / defineEristackDrizzleConfig({ dialect, schema, out, dbCredentialsEnv?, migrationsFolder? }) — conventional drizzle-kit configs (postgresql reads DATABASE_URL, sqlite reads SQLITE_URL, separate out folders per dialect) for apps composing Eristack Drizzle tables. Dev-only; URL read from env at call time. Not MySQL.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/drizzle-kit-helpers#drizzle-kit-helpers-core"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/drizzle#drizzle-kit-helpers-core"
         }
       ]
     },

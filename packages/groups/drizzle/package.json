@@ -1,13 +1,13 @@
 {
   "name": "@eristack/drizzle",
   "version": "0.1.1",
-  "description": "App-owned Drizzle boot (openDrizzle) plus dialect column helpers and Eristack spine table composer for sqlite and Postgres",
+  "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
   "repository": {
     "type": "git",
     "url": "https://github.com/eristack/business-libs.git",
-    "directory": "packages/infrastructure/drizzle"
+    "directory": "packages/groups/drizzle"
   },
-  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/drizzle",
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/drizzle",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -32,6 +32,16 @@
         "types": "./dist/schema/index.d.ts",
         "default": "./dist/schema/index.cjs"
       }
+    },
+    "./kit-helpers": {
+      "import": {
+        "types": "./dist/kit-helpers/index.d.ts",
+        "default": "./dist/kit-helpers/index.js"
+      },
+      "require": {
+        "types": "./dist/kit-helpers/index.d.ts",
+        "default": "./dist/kit-helpers/index.cjs"
+      }
     }
   },
   "peerDependencies": {
@@ -52,6 +62,9 @@
     "better-sqlite3": {
       "optional": true
     },
+    "drizzle-orm": {
+      "optional": true
+    },
     "pg": {
       "optional": true
     }
@@ -66,6 +79,8 @@
   "keywords": [
     "tanstack-intent",
     "drizzle",
+    "drizzle-kit",
+    "migrations",
     "postgres",
     "sqlite",
     "eristack"

@@ -74,7 +74,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/rest` | Declarative routes + OpenAPI shell |
 | `@eristack/backseat` | In-browser mock REST (Horizon A) |
 | `@eristack/drizzle` | App `openDrizzle` boot + `/schema` spine/columns + collection manifests |
-| `@eristack/drizzle-kit-helpers` | drizzle-kit pg/sqlite config fragments (dev) |
+| `@eristack/drizzle/kit-helpers` | drizzle-kit pg/sqlite config fragments (dev) |
 | `@eristack/local-monorepo-versioning` | Private monorepo `version.lock.json` bump math (not Changesets) |
 | `@eristack/logger` | JSON-lines logging |
 
@@ -195,6 +195,7 @@ Horizon catalog: `planning/ideas.md`.
 4. Horizon A wiring: `registerHorizonDocumentSpine` (`#backseat-then-backend`) — not a separate register order per package in app code.
 5. After graph changes in the monorepo, run `pnpm check --repo` (zero recipe-trigger overlap budget).
 6. After **Version Packages** merges on `main`, follow business-libs `CONTRIBUTING.md` § Releases — do not keep consumed `.changeset/*.md` files on long-lived branches.
+
 
 
 

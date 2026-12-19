@@ -5,7 +5,7 @@ description: Install openDrizzle, resolve sqlite vs Postgres from env, run diale
 
 # Getting started
 
-Pair with `@eristack/drizzle-kit-helpers` for drizzle-kit configs and `@eristack/health` for readiness probes. Full composition root: `@eristack/ai-knowledge#app-wiring`.
+Pair with `@eristack/drizzle/kit-helpers` for drizzle-kit configs and `@eristack/health` for readiness probes. Full composition root: `@eristack/ai-knowledge#app-wiring`.
 
 ## Install
 
@@ -68,3 +68,4 @@ registerCheck("database", async () => {
 ## Exports
 
 `openDrizzle`, `resolveAppDbDialect`, `redactDatabaseLocation`, and related option/result types.
+

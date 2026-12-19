@@ -3,9 +3,9 @@ title: Overview
 description: Shared drizzle-kit config fragments — Postgres for production, SQLite for tests — so every Eristack app's drizzle.config.ts reads the same env vars and writes migrations to the same folders.
 ---
 
-# @eristack/drizzle-kit-helpers
+# @eristack/drizzle/kit-helpers
 
-Every Eristack app has two `drizzle-kit` configurations: **Postgres** for real environments and **SQLite** for fast integration tests. Written by hand they drift — different env var names, different `out` folders, one repo forgetting `migrations.folder`. `@eristack/drizzle-kit-helpers` exports the two conventional configs (and the builder behind them) so the differences between apps are only `schema` path and nothing else.
+Every Eristack app has two `drizzle-kit` configurations: **Postgres** for real environments and **SQLite** for fast integration tests. Written by hand they drift — different env var names, different `out` folders, one repo forgetting `migrations.folder`. `@eristack/drizzle/kit-helpers` exports the two conventional configs (and the builder behind them) so the differences between apps are only `schema` path and nothing else.
 
 Dev-dependency only. Nothing here runs at request time.
 
@@ -24,7 +24,7 @@ Dev-dependency only. Nothing here runs at request time.
 ## Install
 
 ```bash
-pnpm add -D @eristack/drizzle-kit-helpers drizzle-kit
+pnpm add -D @eristack/drizzle drizzle-kit
 ```
 
 No peers (`drizzle-kit` is yours).
@@ -34,7 +34,7 @@ No peers (`drizzle-kit` is yours).
 ```ts
 // drizzle.config.ts (production migrations)
 import { defineConfig } from "drizzle-kit";
-import { eristackProdPostgresConfig } from "@eristack/drizzle-kit-helpers";
+import { eristackProdPostgresConfig } from "@eristack/drizzle/kit-helpers";
 
 export default defineConfig(eristackProdPostgresConfig("./src/db/schema.ts"));
 // → { dialect: "postgresql", schema: "./src/db/schema.ts", out: "./drizzle/pg",
@@ -44,7 +44,7 @@ export default defineConfig(eristackProdPostgresConfig("./src/db/schema.ts"));
 ```ts
 // drizzle.config.test.ts (integration tests)
 import { defineConfig } from "drizzle-kit";
-import { eristackTestSqliteConfig } from "@eristack/drizzle-kit-helpers";
+import { eristackTestSqliteConfig } from "@eristack/drizzle/kit-helpers";
 
 export default defineConfig(eristackTestSqliteConfig("./src/db/schema.ts"));
 // → { dialect: "sqlite", …, out: "./drizzle/sqlite", dbCredentials: { url: process.env.SQLITE_URL ?? "" } }
@@ -76,9 +76,10 @@ The returned object is a plain `as const` literal compatible with `drizzle-kit`'
 
 ## For agents
 
-- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/drizzle-kit-helpers#drizzle-kit-helpers-core`
+- Skill: `pnpm dlx @tanstack/intent@latest load @eristack/drizzle#drizzle-kit-helpers-core`
 - Recipe: `drizzle-kit-monorepo`.
 
 ## Next
 
 - [Getting started](./getting-started.md) — schema file that includes Eristack tables, both configs, package scripts, CI migration check, and dialect-specific schema tips.
+
