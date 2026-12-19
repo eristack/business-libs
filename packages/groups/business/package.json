@@ -190,26 +190,6 @@
         "default": "./dist/qups/testing/index.cjs"
       }
     },
-    "./qups/backseat": {
-      "import": {
-        "types": "./dist/qups/backseat/index.d.ts",
-        "default": "./dist/qups/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/qups/backseat/index.d.ts",
-        "default": "./dist/qups/backseat/index.cjs"
-      }
-    },
-    "./qups/backseat/store": {
-      "import": {
-        "types": "./dist/qups/backseat/store/index.d.ts",
-        "default": "./dist/qups/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/qups/backseat/store/index.d.ts",
-        "default": "./dist/qups/backseat/store/index.cjs"
-      }
-    },
     "./rounding-policy": {
       "import": {
         "types": "./dist/rounding-policy/index.d.ts",
@@ -318,26 +298,6 @@
       "require": {
         "types": "./dist/hash-chained-ledger/testing/index.d.ts",
         "default": "./dist/hash-chained-ledger/testing/index.cjs"
-      }
-    },
-    "./hash-chained-ledger/backseat": {
-      "import": {
-        "types": "./dist/hash-chained-ledger/backseat/index.d.ts",
-        "default": "./dist/hash-chained-ledger/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/hash-chained-ledger/backseat/index.d.ts",
-        "default": "./dist/hash-chained-ledger/backseat/index.cjs"
-      }
-    },
-    "./hash-chained-ledger/backseat/store": {
-      "import": {
-        "types": "./dist/hash-chained-ledger/backseat/store/index.d.ts",
-        "default": "./dist/hash-chained-ledger/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/hash-chained-ledger/backseat/store/index.d.ts",
-        "default": "./dist/hash-chained-ledger/backseat/store/index.cjs"
       }
     },
     "./opinion": {
