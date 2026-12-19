@@ -37,7 +37,7 @@ Use `assessFeasibility(input, loadSubscription(pkgDir))`.
 3. Run feasibility; explain the rationale to the user.
 4. If `possible` / `partial`, write an implementation sketch (files, APIs, tests).
 5. **business-libs maintainers:** copy the file to `planning/items/`, add a
-   `planning/backlog.yaml` row (`kind: suggestion`, `detail: items/<id>.md`), run `pnpm check:planning`.
+   `planning/backlog.yaml` row (`kind: suggestion`, `detail: items/<id>.md`), run `pnpm check --repo`.
 6. Emit the ticket file:
 
 ```bash

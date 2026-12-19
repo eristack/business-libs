@@ -2,7 +2,7 @@
 # Statuses: open | in-progress | done. Done items move to archive/ (or are deleted) in the commit that ships them.
 # kind: bug | suggestion | package | improvement | chore
 # detail: optional path under planning/items/ for anything longer than notes.
-# Validate: pnpm check:planning
+# Validate: pnpm check --repo
 
 items:
   - id: http-409-contract-test

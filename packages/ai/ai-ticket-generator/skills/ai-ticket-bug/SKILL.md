@@ -52,5 +52,5 @@ pnpm eristack-ticket bug \
 
 Or call `createBugTicket` + `writeTicketFile` from `@eristack/ai-ticket-generator`.
 
-5. **business-libs maintainers:** copy the file to `planning/items/`, add a `planning/backlog.yaml` row (`kind: bug`, `priority: 1`, `detail: items/<id>.md`), run `pnpm check:planning`.
+5. **business-libs maintainers:** copy the file to `planning/items/`, add a `planning/backlog.yaml` row (`kind: bug`, `priority: 1`, `detail: items/<id>.md`), run `pnpm check --repo`.
 6. Tell the user the file path and that they can email/attach it to maintainers.

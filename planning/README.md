@@ -25,4 +25,4 @@ Everything about **what to build next** lives here. Shipped truth lives in packa
 | Package idea | Row in `ideas.md`; promote to `backlog.yaml` with `kind: package` when scheduled |
 | Audit finding | Backlog row directly — no separate audit folder |
 
-`pnpm check:planning` validates ids, statuses, and `detail` paths.
+`pnpm check --repo` validates ids, statuses, and `detail` paths.

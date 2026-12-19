@@ -102,7 +102,7 @@ Do not commit secrets into ticket logs (tokens, passwords). Redact before write.
 | --- | --- |
 | 1 | Copy the ticket into `planning/items/<ticket-id>.md` |
 | 2 | Add a `planning/backlog.yaml` row: `id`, `kind: bug` or `suggestion`, `priority`, `status: open`, `package`, `detail: items/<ticket-id>.md` |
-| 3 | Run `pnpm check:planning` |
+| 3 | Run `pnpm check --repo` |
 
 Bugs usually take `priority: 1`. When the fix ships, delete the backlog row and the item file in the same commit.
 
