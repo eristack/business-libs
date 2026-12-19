@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerate every committed artifact derived from sources (docs nav, ai-knowledge catalog, AGENTS.md skill map).
+ * Regenerate every committed artifact derived from sources (docs nav, README package table, ai-knowledge catalog, AGENTS.md skill map).
  *   pnpm sync           write
  *   pnpm sync --check   fail on drift (CI)
  */
@@ -13,11 +13,13 @@ const check = process.argv.includes("--check");
 const steps = check
   ? [
       ["docs nav", "node tooling/checks/docs.mjs"],
+      ["README package table", "node tooling/sync/readme-packages.mjs --check"],
       ["ai-knowledge catalog", "pnpm --filter @eristack/ai-knowledge run sync:check"],
       ["AGENTS.md skill map", "node tooling/sync/agents-map.mjs --check && node tooling/checks/agents-intent.mjs --ci"],
     ]
   : [
       ["docs nav", "node tooling/sync/docs.mjs"],
+      ["README package table", "node tooling/sync/readme-packages.mjs"],
       ["ai-knowledge catalog", "pnpm --filter @eristack/ai-knowledge run sync"],
       ["AGENTS.md skill map", "pnpm exec intent install --map && node tooling/sync/agents-map.mjs"],
     ];
