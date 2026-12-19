@@ -1,6 +1,6 @@
 {
   "name": "@eristack/currency-pair",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Base/quote currency pair validation and canonical pair keys — no FX rates",
   "repository": {
     "type": "git",

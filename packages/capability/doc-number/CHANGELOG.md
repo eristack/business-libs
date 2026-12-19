@@ -1,5 +1,11 @@
 # @eristack/doc-number
 
+## 0.3.8
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/business/doc-number`.
+
 ## 0.3.7
 
 ### Patch Changes

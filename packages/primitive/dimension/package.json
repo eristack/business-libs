@@ -1,6 +1,6 @@
 {
   "name": "@eristack/dimension",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "L×W×H dimension triple as decimal strings — cubic volume, optional unit label",
   "repository": {
     "type": "git",

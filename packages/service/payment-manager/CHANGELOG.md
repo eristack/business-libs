@@ -1,5 +1,11 @@
 # @eristack/payment-manager
 
+## 0.1.4
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/payments/payment-manager`.
+
 ## 0.1.3
 
 ### Patch Changes

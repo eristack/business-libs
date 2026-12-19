@@ -1,5 +1,11 @@
 # @eristack/multitab
 
+## 0.2.5
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/ui/multitab`.
+
 ## 0.2.4
 
 ### Patch Changes

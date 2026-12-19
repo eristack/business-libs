@@ -1,6 +1,6 @@
 {
   "name": "@eristack/rate-limit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fixed-window in-memory rate limiter — Redis adapter in app or later package",
   "repository": {
     "type": "git",

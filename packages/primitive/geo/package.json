@@ -1,6 +1,6 @@
 {
   "name": "@eristack/geo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Latitude and longitude as decimal strings — normalize and haversine distance",
   "repository": {
     "type": "git",

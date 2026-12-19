@@ -1,6 +1,6 @@
 {
   "name": "@eristack/health",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Liveness and readiness health check registry with Express and Nest mount helpers",
   "repository": {
     "type": "git",

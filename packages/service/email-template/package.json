@@ -1,6 +1,6 @@
 {
   "name": "@eristack/email-template",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "{{var}} HTML/text email template render and key extraction — pair with @eristack/comms",
   "repository": {
     "type": "git",

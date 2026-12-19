@@ -1,6 +1,6 @@
 {
   "name": "@eristack/pdf-render",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTML to PDF driver interface — Puppeteer/Playwright stays in the app or optional adapter",
   "repository": {
     "type": "git",

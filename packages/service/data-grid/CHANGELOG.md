@@ -1,5 +1,11 @@
 # @eristack/data-grid
 
+## 0.2.9
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/runtime/data-grid`.
+
 ## 0.2.8
 
 ### Patch Changes
