@@ -80,7 +80,6 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 | UI | [`@eristack/multitab`](./packages/ui/multitab) | Headless multi-tab workspace for React ERP screens — document tabs, state preservation, Router sync |
 | UI | [`@eristack/policy-ui`](./packages/ui/policy-ui) | RBAC and PBAC gate components with v0 allowed override |
 | Features | *(under construction)* | Future `@eristack/feature-*` — [planning/roadmap.md](./planning/roadmap.md); compose spine today |
-| AI | [`@eristack/ai-dev`](./packages/ai/ai-dev) | Unified agent-first dev tooling for Eristack monorepos: plan (token-minimal), check profiles, sync, compact JSON + MCP |
 | AI | [`@eristack/ai-knowledge`](./packages/ai/ai-knowledge) | Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync |
 | AI | [`@eristack/ai-ticket-generator`](./packages/ai/ai-ticket-generator) | Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files |
 | AI | [`@eristack/ai-workflow`](./packages/ai/ai-workflow) | Local-first AI workflow for Eristack projects: MCP server, FTS+vector index, backlog/sprint/ADR artifacts — low-token agent tools that do not replace existing editors or Intent |

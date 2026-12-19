@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "f272cd68db175d76",
+  "generatedAt": "275eacd73a8af64c",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -54,25 +54,6 @@ export const catalog = {
           "description": "@eristack/address normalized PostalAddress — trim, format, any two-letter country. Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress. App owns partner tables; no geocoding.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/address#address-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/ai-dev",
-      "version": "0.1.8",
-      "description": "Unified agent-first dev tooling for Eristack monorepos: plan (token-minimal), check profiles, sync, compact JSON + MCP",
-      "slug": "ai-dev",
-      "adapters": [
-        "repo"
-      ],
-      "skills": [
-        {
-          "id": "ai-dev-core",
-          "name": "ai-dev-core",
-          "packageName": "@eristack/ai-dev",
-          "description": "@eristack/ai-dev unified monorepo tooling: eristack plan (token-minimal), eristack check profiles (catalog/pr/full = CI), sync docs/knowledge/agent, MCP dev_plan/dev_check. Use before ad-hoc pnpm script chains or reading every check doc.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-dev#ai-dev-core"
         }
       ]
     },

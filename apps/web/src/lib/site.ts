@@ -2532,41 +2532,6 @@ export default createVercelExpressHandler(app)`,
     },
   },
   {
-    slug: "ai-dev",
-    name: "@eristack/ai-dev",
-    title: "AI Dev",
-    category: "ai" as const,
-    directory: "packages/ai/ai-dev",
-    href: "/ai-dev",
-    docsHref: "/docs/ai-dev",
-    tagline: "Unified eristack CLI — plan, check profiles, sync, MCP.",
-    description:
-      "Agent-first monorepo tooling: plan --json (token-minimal next steps), check profiles (catalog/pr/full = CI), sync docs/knowledge, compact JSON output, and eristack-mcp dev tools.",
-    status: "alpha" as const,
-    install: "pnpm add -D @eristack/ai-dev",
-    highlights: [
-      {
-        title: "plan --json",
-        body: "Agents run one command to learn profile, checks, and sync steps from changed paths.",
-      },
-      {
-        title: "Check profiles",
-        body: "catalog for docs drift; pr for CI; full for local pre-merge — skip-build when already compiled.",
-      },
-      {
-        title: "Sync hub",
-        body: "pnpm eristack sync docs | knowledge | all — same entry as root pnpm docs:sync.",
-      },
-    ],
-    sample: {
-      filename: "plan.sh",
-      language: "bash",
-      code: `pnpm eristack plan --json
-pnpm eristack check --profile pr --skip-build
-pnpm eristack sync all --check`,
-    },
-  },
-  {
     slug: "ai-knowledge",
     name: "@eristack/ai-knowledge",
     title: "AI Knowledge",
