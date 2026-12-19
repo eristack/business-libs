@@ -266,5 +266,6 @@ if (result.ok) queryClient.setQueryData(["invoice", id], result.data);
 - [http-errors](./http-errors.md) — unified 409 JSON canon
 - `@eristack/backseat` — `jsonError`, `versionConflict`
 - `@eristack/ai-knowledge#document-lines-erp` — aggregate shapes
-- `@eristack/pbac` — business rules (separate from version conflict)
+- `@eristack/access/pbac` — business rules (separate from version conflict)
 - `@eristack/epoch` — list cache after writes
+

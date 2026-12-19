@@ -1,4 +1,4 @@
-import type { TransitionTable } from "@eristack/pbac";
+import type { TransitionTable } from "@eristack/access/pbac";
 
 export type TransitionGraph = {
   /** Stable preset id, e.g. `publication`, `journal`. */
@@ -17,3 +17,4 @@ export type TransitionGraphMeta = TransitionGraph & {
   /** All action names across the graph. */
   actions: readonly string[];
 };
+

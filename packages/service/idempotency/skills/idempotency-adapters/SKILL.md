@@ -41,7 +41,7 @@ idempotentFetch(url, { method: "POST", body, idempotencyKey });   // hold ONE ke
 1. `./drizzle`: `createIdempotencyTables(dialect, prefix?)` in `schema.ts`; `createDrizzleIdempotencyStore({ db, tables })`.
 2. Express/Nest: pass a scope with `tenantId`; require the header on partner routes (400 if missing) — absent header = unguarded.
 3. Client: key lives in form state for one submit; reset after success. Full flow: `@eristack/ai-knowledge#app-wiring`.
-4. Guard chain: `@eristack/rate-limit` → `@eristack/api-key` → idempotency → handler.
+4. Guard chain: `@eristack/rate-limit` → `@eristack/access/api-key` → idempotency → handler.
 5. Validate wire input with `idempotencyKeySchema` (1–255 chars) from `./zod`.
 
 ## Do not
@@ -49,3 +49,4 @@ idempotentFetch(url, { method: "POST", body, idempotencyKey });   // hold ONE ke
 - Send the response before returning from the handler unless you also want the guard to store `undefined`.
 - Let the default scope (`${method} ${baseUrl}${path}`) stand in a multi-tenant app.
 - Use the memory store (`./testing`) outside tests.
+

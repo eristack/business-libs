@@ -42,7 +42,7 @@ Handlers are `@eristack/rest` `RestHandler` functions — return `{ status, body
 
 ## Transitions and PBAC
 
-`:action` names must match `@eristack/doc-transitions` graph actions. Authorize with `@eristack/pbac` before updating status. opinion does not call PBAC for you — keeps core free of policy side effects.
+`:action` names must match `@eristack/doc-transitions` graph actions. Authorize with `@eristack/access/pbac` before updating status. opinion does not call PBAC for you — keeps core free of policy side effects.
 
 ## Lists and epoch
 
@@ -53,3 +53,4 @@ List handler should use `@eristack/data-grid` parse/execute and return:
 ```
 
 Wire `@eristack/epoch` cache policy on read/list responses for TanStack Query — see [Errors & epoch](./errors-and-epoch.md).
+

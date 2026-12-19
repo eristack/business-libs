@@ -24,7 +24,7 @@ import {
   registerTransitionGraph,
   transitionPolicyId,
 } from "@eristack/doc-transitions";
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 import { createDocumentRoutes, createOpinionRouter } from "@eristack/opinion";
 import { mountOpinionRouter } from "@eristack/opinion/express";
 
@@ -75,3 +75,4 @@ Expose allowed actions for the current status via `GET /options` or embed in rea
 Register the same routes on `@eristack/backseat` for Horizon A demos; graduate handlers to Express + Drizzle without changing action names.
 
 See `@eristack/opinion` [Route map](../opinion/route-map.md) for the full HTTP table.
+

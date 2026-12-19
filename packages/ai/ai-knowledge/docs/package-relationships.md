@@ -62,10 +62,10 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | Package | Depends on | Notes |
 | --- | --- | --- |
 | `@eristack/data-grid` | **peer:** money; **optional peer:** timestamp | Wall filters need timestamp |
-| `@eristack/jwt-auth` | — | Credentials child of app users |
-| `@eristack/oauth` | jwt-auth (handoff) | OAuth2 client (17+ IdP drivers) + provider AS; sessions via `issueTokens` |
+| `@eristack/access/jwt-auth` | — | Credentials child of app users |
+| `@eristack/access/oauth` | jwt-auth (handoff) | OAuth2 client (17+ IdP drivers) + provider AS; sessions via `issueTokens` |
 | `@eristack/messaging/comms` | — | Email/SMS/WhatsApp vendor drivers; pairs with jwt-auth for magic-link content |
-| `@eristack/rbac` / `@eristack/abac` / `@eristack/pbac` | — | Boolean roles vs attrs vs document policies |
+| `@eristack/access/rbac` / `@eristack/access/abac` / `@eristack/access/pbac` | — | Boolean roles vs attrs vs document policies |
 | `@eristack/epoch` | — | Cache version scopes |
 | `@eristack/files/file-manager` | **peer:** backseat, AWS S3 SDK | Uploads + `FileRef`; `resolveDownloadUrl` inline by default — `{ downloadFilename }` for attachment only |
 | `@eristack/payments/payment-manager` | money | Intents + webhooks; **companion:** payment-instrument for saved cards |
@@ -92,7 +92,7 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Job / cost sheet / invoice **with lines** | `@eristack/ai-knowledge#document-lines-erp` | qups, pbac, doc-number, data-grid skills |
 | Clickable ERP mock → real API | `@eristack/ai-knowledge#backseat-then-backend` | Same spine; upgrading §3 for peers |
 | “Which modules for an ERP?” | `@eristack/ai-knowledge#package-relationships` (this file) | *recipe* `compose-spine` lists defaults — **not** a second implementation guide |
-| Auth + money + numbering only (no lines spine) | `@eristack/jwt-auth#jwt-auth-core` | `@eristack/money#money-amounts`, `@eristack/doc-number#doc-number-core` (*recipe* `erp-app-core`) |
+| Auth + money + numbering only (no lines spine) | `@eristack/access#jwt-auth-core` | `@eristack/money#money-amounts`, `@eristack/doc-number#doc-number-core` (*recipe* `erp-app-core`) |
 | Party / platform API / tax / posting | `@eristack/ai-knowledge#party-and-platform-compose` | Shipped packages listed in § Wave 13 below |
 | Attachments / S3 / presigned upload | `@eristack/files#file-manager-core` | `#file-manager-adapters`; jwt guard in app (*recipe* `file-upload-s3`) |
 | Stripe / Xendit / payment intents | `@eristack/payments#payment-manager-core` | `#payment-manager-adapters`; `@eristack/payment-instrument#payment-instrument-core` for tokens (*recipe* `payment-gateway-stripe-xendit`) |
@@ -131,7 +131,7 @@ Canonical compose guide: `knowledge/ui-package-stack.md` · Recipes: `erp-ui-des
         ↑
 @eristack/opinion       — document list/grid/CRUD/PATCH action map
         ↑
-@eristack/doc-transitions + @eristack/pbac  — allowed status actions
+@eristack/doc-transitions + @eristack/access/pbac  — allowed status actions
         ↑
 @eristack/data-grid     — list query parse + drizzle/backseat list
 ```
@@ -154,7 +154,7 @@ await registerHorizonDocumentSpine(api, {
 });
 ```
 
-Peers for `./seeds` spine helper: `@eristack/jwt-auth`, `@eristack/epoch`, `@eristack/files/file-manager`, `@eristack/pbac`, `@eristack/qups`, `@eristack/doc-transitions`, `@eristack/data-grid` (install what you register). See `knowledge/backseat-then-backend.md` for full matrix.
+Peers for `./seeds` spine helper: `@eristack/access/jwt-auth`, `@eristack/epoch`, `@eristack/files/file-manager`, `@eristack/access/pbac`, `@eristack/qups`, `@eristack/doc-transitions`, `@eristack/data-grid` (install what you register). See `knowledge/backseat-then-backend.md` for full matrix.
 
 ## Optional vs required edges
 

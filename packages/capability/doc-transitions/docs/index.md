@@ -13,7 +13,7 @@ sidebar_position: 1
 Use this package when you need:
 
 - A shared status vocabulary across invoices, journals, price lists, and tickets
-- Transition tables compatible with `@eristack/pbac` `documents.transitions()`
+- Transition tables compatible with `@eristack/access/pbac` `documents.transitions()`
 - Action names that align with **`PATCH /:id/:action`** HTTP (`post`, `submit`, `approve`, …)
 - Helpers to describe graphs, list allowed actions from a status, and register policies in one call
 
@@ -51,3 +51,4 @@ Framework-free core only. HTTP wiring lives in `@eristack/opinion`.
 - [Gotchas](./gotchas.md) — terminal rows, empty action lists, status field names
 - [Recipes](./recipes.md) — invoice publish, journal post, period lock
 - [API reference](./api-reference.md) — exports cheat-sheet
+

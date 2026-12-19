@@ -5,7 +5,7 @@ description: Feed RBAC and pbac booleans into Can and BusinessPolicyGate — fro
 
 # Getting started
 
-Authorization decisions stay in `@eristack/rbac` and `@eristack/pbac` — this package renders **allowed / denied** UI.
+Authorization decisions stay in `@eristack/access/rbac` and `@eristack/access/pbac` — this package renders **allowed / denied** UI.
 
 ## Install
 
@@ -20,8 +20,8 @@ Optional peers: `rbac@^0.2.0`, `pbac@^0.2.0`.
 
 ```tsx
 import { Can, BusinessPolicyGate } from "@eristack/ui/policy-ui";
-import { useCan } from "@eristack/rbac/react";
-import { useBusinessPolicy } from "@eristack/pbac/react";
+import { useCan } from "@eristack/access/rbac/react";
+import { useBusinessPolicy } from "@eristack/access/pbac/react";
 
 function InvoiceActions({ invoice, session }: Props) {
   const edit = useCan({ rbac, subject: session.userId, permission: "invoices:edit" });
@@ -72,8 +72,8 @@ While wiring adapters you may pass `allowed={false}` (or omit it → `true`) —
 
 Gates are UX. The server must still enforce:
 
-- `@eristack/rbac/express` `createRequirePermission` → 403/409 on deny.
-- `@eristack/pbac/express` `createRequireBusinessPolicy` → 409 `BUSINESS_POLICY_DENIED`.
+- `@eristack/access/rbac/express` `createRequirePermission` → 403/409 on deny.
+- `@eristack/access/pbac/express` `createRequireBusinessPolicy` → 409 `BUSINESS_POLICY_DENIED`.
 
 Handle those responses in the mutation's `onError` (stale tab, concurrent status change) — see `@eristack/ai-knowledge#http-errors`.
 
@@ -101,4 +101,5 @@ expect(screen.getByText("nope")).toBeInTheDocument();
 ## Exports
 
 `Can`, `BusinessPolicyGate` + `CanProps`, `BusinessPolicyGateProps`.
+
 

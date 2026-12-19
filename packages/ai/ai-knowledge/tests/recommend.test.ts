@@ -37,7 +37,7 @@ describe("recommend", () => {
       ),
     );
     expect(packageNames.has("@eristack/money")).toBe(true);
-    expect(packageNames.has("@eristack/jwt-auth")).toBe(true);
+    expect(packageNames.has("@eristack/access")).toBe(true);
     expect(packageNames.has("@eristack/doc-number")).toBe(true);
     expect(result.fallbackNote).toBeNull();
   });
@@ -293,3 +293,4 @@ describe("recipes", () => {
     }
   });
 });
+

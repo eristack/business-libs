@@ -1,0 +1,21 @@
+package: "@eristack/access"
+title: access
+maintainers:
+  - support@eristack.dev
+scope: >
+  RBAC/ABAC/PBAC policy engines, JWT credentials and sessions, OAuth consumer/provider,
+  and partner API key hashing.
+outOfScope: >
+  Owning user profile UX or IdP accounts — apps wire stores, guards, and drivers.
+skills:
+  - rbac-core
+  - rbac-adapters
+  - abac-core
+  - abac-adapters
+  - pbac-core
+  - pbac-adapters
+  - jwt-auth-core
+  - jwt-auth-adapters
+  - oauth-client-core
+  - oauth-provider-core
+  - api-key-core

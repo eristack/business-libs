@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export type BusinessPolicyGateProps = {
-  /** PBAC policy id — wired when `@eristack/pbac/react` is connected. */
+  /** PBAC policy id — wired when `@eristack/access/pbac/react` is connected. */
   policyId?: string;
   /** v0 override when hooks are not mounted. */
   allowed?: boolean;
@@ -17,3 +17,4 @@ export function BusinessPolicyGate({
 }: BusinessPolicyGateProps) {
   return allowed ? <>{children}</> : <>{fallback}</>;
 }
+

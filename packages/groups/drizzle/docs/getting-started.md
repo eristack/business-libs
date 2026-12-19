@@ -62,10 +62,11 @@ registerCheck("database", async () => {
 
 ## Do not
 
-- Call `openDrizzle` from `@eristack/jwt-auth`, `@eristack/epoch`, or other table packages.
+- Call `openDrizzle` from `@eristack/access/jwt-auth`, `@eristack/epoch`, or other table packages.
 - Open a second pool inside adapters — inject `db` from the app compose root.
 
 ## Exports
 
 `openDrizzle`, `resolveAppDbDialect`, `redactDatabaseLocation`, and related option/result types.
+
 

@@ -53,7 +53,7 @@ import {
 } from "@eristack/ai-ticket-generator";
 
 const ticket = createBugTicket({
-  package: "@eristack/jwt-auth",
+  package: "@eristack/access/jwt-auth",
   title: "Refresh reuse not revoked",
   summary: "Second use of an old refresh tip still issued tokens",
   stepsToReproduce: ["login", "refresh once", "reuse previous refresh"],
@@ -76,3 +76,4 @@ writeTicketFile(process.cwd(), ticket);
 | [Subscription](./subscription.md) | `ticket.yaml` + `ticket:check` |
 | [Workflow](./workflow.md) | Agent handoff and fixer-upper loop |
 | [Recipes](./recipes.md) | End-to-end patterns |
+

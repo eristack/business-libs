@@ -16,7 +16,7 @@ export type AssignmentScopeWhereOptions = {
 /**
  * Drizzle `WHERE` fragment: OR of `(branchId, trade)` pairs.
  * Empty assignments ⇒ match nothing (`0 = 1`).
- * Pair with {@link assignmentScopePrefilter} from `@eristack/abac` + shared tests.
+ * Pair with {@link assignmentScopePrefilter} from `@eristack/access/abac` + shared tests.
  */
 export function assignmentScopeWhere(
   columns: AssignmentScopeColumns,
@@ -39,3 +39,4 @@ export function assignmentScopeWhere(
   }
   return combined;
 }
+

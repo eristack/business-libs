@@ -59,7 +59,7 @@ Two editors saved the same aggregate. The write carried `expectedVersion` that n
 
 The user is authenticated and authorized by role, but the **document state** forbids the action.
 
-ABAC (`@eristack/abac`):
+ABAC (`@eristack/access/abac`):
 
 ```json
 {
@@ -70,7 +70,7 @@ ABAC (`@eristack/abac`):
 }
 ```
 
-PBAC (`@eristack/pbac`):
+PBAC (`@eristack/access/pbac`):
 
 ```json
 {
@@ -364,4 +364,5 @@ Use `resolveCachePolicy(scope, clientEpoch)` on read paths when you want **200**
 - [backseat-then-backend](./backseat-then-backend.md) — Horizon A → B with same envelopes
 - `@eristack/backseat` — `jsonError`, `versionConflict`, register helpers
 - `@eristack/epoch` — `StaleEpochError`, `bumpMany`, cache policy
-- `@eristack/pbac` — `BUSINESS_POLICY_DENIED` on Express
+- `@eristack/access/pbac` — `BUSINESS_POLICY_DENIED` on Express
+

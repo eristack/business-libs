@@ -98,13 +98,13 @@ import { requireAuth } from "./auth"; // your jwt/rbac
 app.use("/files", requireAuth, createFileManagerRouter({ fileManager }));
 ```
 
-Mount **after** body parser. Protect with `@eristack/jwt-auth` or your guard — the library does not authenticate uploads.
+Mount **after** body parser. Protect with `@eristack/access/jwt-auth` or your guard — the library does not authenticate uploads.
 
 ---
 
 ## 4. Vite client
 
-Proxy `/files` to API (see `@eristack/jwt-auth` dual-target docs).
+Proxy `/files` to API (see `@eristack/access/jwt-auth` dual-target docs).
 
 ```ts
 import {
@@ -164,4 +164,5 @@ See [Backseat](./backseat.md). Graduate to §2–4 for production.
 ## Checklist
 
 Use [Production checklist](./production-checklist.md) before go-live.
+
 

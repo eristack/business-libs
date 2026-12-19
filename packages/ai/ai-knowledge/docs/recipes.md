@@ -15,8 +15,8 @@ Recipes live in `knowledge/recipes.yaml`. Sync embeds them into `src/generated/r
 | `erp-app-core` | 5 | money, jwt-auth, doc-number, data-grid | erp, business app, greenfield |
 | `money-amounts` | 10 | `@eristack/money` | price, tax, discount, totals |
 | `money-ledger` | 20 | `@eristack/money` | invoice, allocate, fx, rounding |
-| `jwt-auth-sessions` | 10 | `@eristack/jwt-auth` | login, jwt, session, password |
-| `jwt-auth-adapters` | 30 | `@eristack/jwt-auth` | auth express, auth nest, auth react |
+| `jwt-auth-sessions` | 10 | `@eristack/access/jwt-auth` | login, jwt, session, password |
+| `jwt-auth-adapters` | 30 | `@eristack/access/jwt-auth` | auth express, auth nest, auth react |
 | `doc-number-documents` | 10 | `@eristack/doc-number` | document number, invoice number, SEQ |
 | `doc-number-adapters` | 30 | `@eristack/doc-number` | doc-number drizzle, format config |
 | `data-grid-lists` | 10 | `@eristack/data-grid` | data grid, filter list, pagination |
@@ -69,3 +69,4 @@ Then:
 pnpm sync
 pnpm sync --check
 ```
+

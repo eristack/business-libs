@@ -32,7 +32,8 @@ registerFileManagerBackseat(api, { fileManager, basePath: "/files" });
 
 Same REST shapes as `@eristack/files/file-manager/express` — wire Vite proxy `/api/files` → Backseat.
 
-Pair with `@eristack/jwt-auth/backseat` when uploads require login (guard in app, not in this package).
+Pair with `@eristack/access/jwt-auth/backseat` when uploads require login (guard in app, not in this package).
 
 See `@eristack/ai-knowledge#upgrading-eristack` §3.2 spine matrix for register order alongside epoch and doc-number.
+
 

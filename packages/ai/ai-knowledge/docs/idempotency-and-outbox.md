@@ -72,8 +72,8 @@ await comms.send({ ..., idempotencyKey: `outbox:${message.id}` });
 ## Explicit non-goals
 
 - `@eristack/epoch` bump — not Idempotency-Key.
-- `@eristack/pbac` — policy only; use TX + qty checks.
-- `@eristack/jwt-auth` refresh rotation — separate from HTTP keys.
+- `@eristack/access/pbac` — policy only; use TX + qty checks.
+- `@eristack/access/jwt-auth` refresh rotation — separate from HTTP keys.
 
 ## Recipes
 

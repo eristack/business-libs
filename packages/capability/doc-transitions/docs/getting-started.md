@@ -16,7 +16,7 @@ pnpm add @eristack/doc-transitions @eristack/pbac
 ## Minimal example
 
 ```ts
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 import {
   journalGraph,
   registerTransitionGraph,
@@ -70,3 +70,4 @@ Expose transitions as **`PATCH /:id/:action`** via `@eristack/opinion`. Action n
 - [Concepts](./concepts.md) — graphs, terminal rows, policy ids
 - [Wiring PBAC](./wiring-pbac.md) — custom graphs, tests
 - [Recipes](./recipes.md) — invoice, journal, period lock
+

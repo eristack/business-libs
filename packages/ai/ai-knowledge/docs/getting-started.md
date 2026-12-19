@@ -29,7 +29,7 @@ const result = recommend("login and invoice totals");
 const plan = loadPlan(result);
 for (const step of plan.steps) {
   console.log(step.loadCommand);
-  // pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-core
+  // pnpm dlx @tanstack/intent@latest load @eristack/access#jwt-auth-core
 }
 ```
 
@@ -52,7 +52,7 @@ pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
 
 | Input | Expected primary packages |
 | --- | --- |
-| `"user login with refresh sessions"` | `@eristack/jwt-auth` |
+| `"user login with refresh sessions"` | `@eristack/access/jwt-auth` |
 | `"invoice line tax and payment split"` | `@eristack/money` (ledger + amounts) |
 | `"sequential invoice numbers monthly reset"` | `@eristack/doc-number` |
 | `"filterable order list with pagination"` | `@eristack/data-grid` |
@@ -64,3 +64,4 @@ pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
 - [Recommend API](./recommend.md) — scoring details
 - [Recipes](./recipes.md) — full trigger table
 - [Skills](./skills.md) — load order
+

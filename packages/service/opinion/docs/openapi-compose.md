@@ -43,7 +43,7 @@ export const openApi = mergeOpenApiDocuments(
 
 ## PBAC policy export (optional)
 
-Export transition action enums from `@eristack/pbac` OpenAPI helpers when documenting allowed `:action` values per resource.
+Export transition action enums from `@eristack/access/pbac` OpenAPI helpers when documenting allowed `:action` values per resource.
 
 ## Serve spec
 
@@ -57,3 +57,4 @@ Mount merged document on `/openapi.json` in Express or Nest alongside handlers â
 4. Regenerate client types in the app from merged spec (your codegen tool of choice)
 
 OpenAPI is the supported typed-client path â€” no separate RPC layer in eristack.
+

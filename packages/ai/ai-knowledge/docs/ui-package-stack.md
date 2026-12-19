@@ -116,7 +116,7 @@ import { BusinessPolicyGate } from "@eristack/ui/policy-ui";
 </DocShell>
 ```
 
-Wire `allowed` from `@eristack/rbac/react` `useCan` and `@eristack/pbac/react` `useBusinessPolicy` when adapters are mounted.
+Wire `allowed` from `@eristack/access/rbac/react` `useCan` and `@eristack/access/pbac/react` `useBusinessPolicy` when adapters are mounted.
 
 ### 4. Optional multitab + command palette
 

@@ -232,10 +232,10 @@ export const recipes = [
       "sign in",
       "sign-in"
     ],
-    "rationale": "Use @eristack/jwt-auth for JWT access + opaque refresh with rotation. Credentials are a child of your app users table — do not invent a second users model. Load @eristack/jwt-auth#jwt-auth-core.",
+    "rationale": "Use @eristack/access/jwt-auth for JWT access + opaque refresh with rotation. Credentials are a child of your app users table — do not invent a second users model. Load @eristack/access#jwt-auth-core.",
     "packages": [
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -257,10 +257,10 @@ export const recipes = [
       "require auth",
       "auth guard"
     ],
-    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells; full composition root in #app-wiring. Load @eristack/jwt-auth#jwt-auth-adapters.",
+    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells; full composition root in #app-wiring. Load @eristack/access#jwt-auth-adapters.",
     "packages": [
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters",
           "jwt-auth-core"
@@ -371,13 +371,13 @@ export const recipes = [
       "commerce backend",
       "order management"
     ],
-    "rationale": "Auth + money + numbering without the full document-lines spine: load @eristack/ai-knowledge#package-relationships first, then jwt-auth, money, doc-number, data-grid core skills. For header + QUPS lines use #document-lines-erp instead. Load @eristack/jwt-auth#jwt-auth-core.",
+    "rationale": "Auth + money + numbering without the full document-lines spine: load @eristack/ai-knowledge#package-relationships first, then jwt-auth, money, doc-number, data-grid core skills. For header + QUPS lines use #document-lines-erp instead. Load @eristack/access#jwt-auth-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
     "packages": [
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core",
           "jwt-auth-adapters"
@@ -493,17 +493,17 @@ export const recipes = [
       "partner api tokens",
       "sso login"
     ],
-    "rationale": "Use @eristack/oauth for IdP login — preset drivers (Google, Microsoft, GitHub, Apple, Okta, Auth0, Keycloak, …) in docs/drivers.md — PKCE, Drizzle pending logins, then @eristack/jwt-auth issueTokens. Use /provider for third-party clients. Load oauth-client-core (drivers.md) + oauth-provider-core only when needed. Load @eristack/oauth#oauth-client-core.",
+    "rationale": "Use @eristack/access/oauth for IdP login — preset drivers (Google, Microsoft, GitHub, Apple, Okta, Auth0, Keycloak, …) in docs/drivers.md — PKCE, Drizzle pending logins, then @eristack/access/jwt-auth issueTokens. Use /provider for third-party clients. Load oauth-client-core (drivers.md) + oauth-provider-core only when needed. Load @eristack/access#oauth-client-core.",
     "packages": [
       {
-        "name": "@eristack/oauth",
+        "name": "@eristack/access",
         "skills": [
           "oauth-client-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -811,7 +811,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters"
         ],
@@ -871,7 +871,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters"
         ],
@@ -961,7 +961,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters"
         ],
@@ -1059,7 +1059,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core"
         ],
@@ -1248,10 +1248,10 @@ export const recipes = [
       "assignmentpairmatch",
       "document transition"
     ],
-    "rationale": "Use @eristack/rbac for boolean role permissions, @eristack/abac for attribute policies (e.g. max book value), and @eristack/pbac for document software policies (e.g. PO outstanding > 0). Pair with jwt-auth for identity. Load @eristack/rbac#rbac-core.",
+    "rationale": "Use @eristack/access/rbac for boolean role permissions, @eristack/access/abac for attribute policies (e.g. max book value), and @eristack/access/pbac for document software policies (e.g. PO outstanding > 0). Pair with jwt-auth for identity. Load @eristack/access#rbac-core.",
     "packages": [
       {
-        "name": "@eristack/rbac",
+        "name": "@eristack/access",
         "skills": [
           "rbac-core",
           "rbac-adapters"
@@ -1259,7 +1259,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/abac",
+        "name": "@eristack/access",
         "skills": [
           "abac-core",
           "abac-adapters"
@@ -1267,7 +1267,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core",
           "pbac-adapters"
@@ -1275,7 +1275,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -1296,7 +1296,7 @@ export const recipes = [
       "publicationgraph",
       "journalgraph"
     ],
-    "rationale": "Load @eristack/doc-transitions#doc-transitions-core for preset status graphs wired to @eristack/pbac documents.transitions() — not copy-paste tables.",
+    "rationale": "Load @eristack/doc-transitions#doc-transitions-core for preset status graphs wired to @eristack/access/pbac documents.transitions() — not copy-paste tables.",
     "packages": [
       {
         "name": "@eristack/doc-transitions",
@@ -1306,7 +1306,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core"
         ],
@@ -1680,7 +1680,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core"
         ],
@@ -1701,7 +1701,7 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -1993,7 +1993,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/api-key",
+        "name": "@eristack/access",
         "skills": [
           "api-key-core"
         ],
@@ -2078,10 +2078,10 @@ export const recipes = [
       "partner b2b key",
       "verify api key"
     ],
-    "rationale": "@eristack/api-key generateApiKey, hashApiKey, verifyApiKey with optional pepper — persist hash in Drizzle; show raw key once. Load @eristack/api-key#api-key-core.",
+    "rationale": "@eristack/access/api-key generateApiKey, hashApiKey, verifyApiKey with optional pepper — persist hash in Drizzle; show raw key once. Load @eristack/access#api-key-core.",
     "packages": [
       {
-        "name": "@eristack/api-key",
+        "name": "@eristack/access",
         "skills": [
           "api-key-core"
         ],

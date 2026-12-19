@@ -81,7 +81,7 @@ registerTransitionGraph(pbac, { entityKey: "fiscal-period", graph: lockGraph });
 **Division of labor:**
 
 - **fiscal-calendar** — pure lookup + `assertPeriodOpen` on wall dates (core, tests, BE guards)
-- **doc-transitions** — which PATCH actions are allowed (`lock` / `unlock`) via `@eristack/pbac`
+- **doc-transitions** — which PATCH actions are allowed (`lock` / `unlock`) via `@eristack/access/pbac`
 - **App Drizzle** — source of truth for `status`; reload calendar definition after transition
 
 Do not rely on PBAC alone without updating `FiscalPeriod.status` — handlers must persist closed state so `findPeriodForDate` + `assertPeriodOpen` stay consistent.
@@ -91,7 +91,7 @@ Do not rely on PBAC alone without updating `FiscalPeriod.status` — handlers mu
 1. Admin lists open periods: `listPeriods(cal, { status: "open" })`
 2. Pre-close checks (app): unposted journals, draft invoices in period date range
 3. `PATCH …/lock` authorized by pbac → transaction updates period row `status: "closed"`
-4. Subsequent posts: `assertPeriodOpen` throws; map to `409` / `BUSINESS_POLICY_DENIED` with `@eristack/pbac` or app error envelope
+4. Subsequent posts: `assertPeriodOpen` throws; map to `409` / `BUSINESS_POLICY_DENIED` with `@eristack/access/pbac` or app error envelope
 
 ## Reopen
 
@@ -100,3 +100,4 @@ Rare and policy-heavy. `lockGraph` allows `unlock` → set `status: "open"` in h
 ## Gaps between periods
 
 If a posting date falls in a gap (no period covers that wall date), `findPeriodForDate` returns `undefined`. Treat as configuration error — do not post. Seed contiguous periods per fiscal year in migrations.
+

@@ -14,7 +14,7 @@ How an app wires `@eristack/*` packages end to end: **one DB handle → package 
 ```ts
 import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { entityIdColumn } from "@eristack/entity-id/drizzle";
-import { createCredentialsTable, createRefreshTokenTable } from "@eristack/jwt-auth/drizzle";
+import { createCredentialsTable, createRefreshTokenTable } from "@eristack/access/jwt-auth/drizzle";
 import { createIdempotencyTables } from "@eristack/idempotency/drizzle";
 
 export const users = sqliteTable("users", {
@@ -61,9 +61,9 @@ export function bootAppDatabase(sqlitePath = process.env.SQLITE_PATH) {
 import express from "express";
 import { createLogger } from "@eristack/logger";
 import { createLoggerMiddleware } from "@eristack/logger/express";
-import { createJwtAuth } from "@eristack/jwt-auth";
-import { createDrizzleCredentialStore, createDrizzleRefreshTokenStore } from "@eristack/jwt-auth/drizzle";
-import { createExpressRequireAuth, createJwtAuthRouter, type AuthedRequest } from "@eristack/jwt-auth/express";
+import { createJwtAuth } from "@eristack/access/jwt-auth";
+import { createDrizzleCredentialStore, createDrizzleRefreshTokenStore } from "@eristack/access/jwt-auth/drizzle";
+import { createExpressRequireAuth, createJwtAuthRouter, type AuthedRequest } from "@eristack/access/jwt-auth/express";
 import { createIdempotencyGuard } from "@eristack/idempotency";
 import { createDrizzleIdempotencyStore } from "@eristack/idempotency/drizzle";
 import { bootAppDatabase } from "./db/client.js";
@@ -143,7 +143,7 @@ export function listOrders(db: AppDb, query: DataGridQuery) {
 import { Router, type Request } from "express";
 import { createDataGridMiddleware, toDataGridBody, toDataGridErrorResponse, applyRestResponse } from "@eristack/data-grid/express";
 import { wrapIdempotentHandler } from "@eristack/idempotency/express";
-import { createExpressRequireAuth, type AuthedRequest } from "@eristack/jwt-auth/express";
+import { createExpressRequireAuth, type AuthedRequest } from "@eristack/access/jwt-auth/express";
 
 export function createOrdersRouter({ db, jwtAuth, idempotencyGuard }: Deps): Router {
   const router = Router();
@@ -203,7 +203,7 @@ The app's `DatabaseModule` provides the DB under an app token; package modules t
 import { Module } from "@nestjs/common";
 import { APP_INTERCEPTOR } from "@nestjs/core";
 import { LoggerModule, LoggingInterceptor } from "@eristack/logger/nest";
-import { JwtAuthModule } from "@eristack/jwt-auth/nest";
+import { JwtAuthModule } from "@eristack/access/jwt-auth/nest";
 import { DataGridModule } from "@eristack/data-grid/nest";
 
 @Module({
@@ -229,7 +229,7 @@ import { DataGridModule } from "@eristack/data-grid/nest";
 export class AppModule {}
 ```
 
-Controllers protect routes with `@UseGuards(JwtAuthGuard)` from `@eristack/jwt-auth/nest` and read the parsed grid query via `@eristack/data-grid/nest` (`#jwt-auth-adapters`, `#data-grid-adapters`).
+Controllers protect routes with `@UseGuards(JwtAuthGuard)` from `@eristack/access/jwt-auth/nest` and read the parsed grid query via `@eristack/data-grid/nest` (`#jwt-auth-adapters`, `#data-grid-adapters`).
 
 ## React client
 
@@ -237,8 +237,8 @@ The app owns the base URL, token storage, and `QueryClient`; providers come from
 
 ```tsx
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createJwtAuthClient, createLocalStorageTokenStorage } from "@eristack/jwt-auth/client";
-import { JwtAuthProvider, useJwtAuth } from "@eristack/jwt-auth/react";
+import { createJwtAuthClient, createLocalStorageTokenStorage } from "@eristack/access/jwt-auth/client";
+import { JwtAuthProvider, useJwtAuth } from "@eristack/access/jwt-auth/react";
 import { createIdempotencyClientFetch } from "@eristack/idempotency/client";
 
 const auth = createJwtAuthClient({
@@ -285,5 +285,6 @@ Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-t
 - Persistence: boot the real schema on SQLite (`bootAppDatabase(":memory:")` with `APP_DB_DIALECT=sqlite`) and exercise the store-backed routes with `supertest` or direct handler calls.
 - Idempotency: send the same `Idempotency-Key` twice → one row, same body; two keys racing → one row via UNIQUE.
 - Do not swap in `/testing` memory stores for the production path test.
+
 
 

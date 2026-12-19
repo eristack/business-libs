@@ -40,7 +40,7 @@ When the user asks to build product features (auth, money, invoices, numbering, 
 ```bash
 pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#recommend-eristack
 pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
-pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-core
+pnpm dlx @tanstack/intent@latest load @eristack/access#jwt-auth-core
 ```
 
 Deep how-to lives in each package’s skills/docs. This knowledge pack **routes**; it does not replace those skills.

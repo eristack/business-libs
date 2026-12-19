@@ -65,7 +65,7 @@ cal.addBusinessDays("2026-01-05", -1);  // "2026-01-02" — negative walks backw
 
 - `@eristack/timestamp` — take `wallOf(...).local.slice(0, 10)` (or the local date of an instant in the tenant zone), feed the string here, hand the result back. Core never imports timestamp.
 - `@eristack/fiscal-calendar` — `assertPeriodOpen(findPeriodForDate(cal, wall))` **and** `cal.isBusinessDay(date)` in the same posting guard.
-- `@eristack/pbac` — wrap the guard as a business policy on document transitions.
+- `@eristack/access/pbac` — wrap the guard as a business policy on document transitions.
 
 ## For agents
 
@@ -75,3 +75,4 @@ cal.addBusinessDays("2026-01-05", -1);  // "2026-01-02" — negative walks backw
 ## Next
 
 - [Getting started](./getting-started.md) — tenant holiday table, due-date service, posting guard, and Zod.
+

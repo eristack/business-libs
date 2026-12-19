@@ -33,11 +33,12 @@ z.object({ email: emailAddressSchema }); // transforms → handler receives cano
 2. Drizzle: `text("email")` + unique index on `(tenant_id, email)`; never `lower(email)` functional indexes.
 3. Pre-insert duplicate check → 409; keep the index as the real guard.
 4. Compose with `@eristack/phone` / `@eristack/contact` / `@eristack/person` at the handler — primitives do not import each other.
-5. Login identifiers for `@eristack/jwt-auth`: normalize before `registerCredentials` and `login`.
+5. Login identifiers for `@eristack/access/jwt-auth`: normalize before `registerCredentials` and `login`.
 
 ## Do not
 
 - Send mail here (`@eristack/messaging/comms`) or render templates (`@eristack/messaging/email-template`).
 - Expect RFC 5322 quoted locals, IDN/punycode, or deliverability checks.
 - Store un-normalized input anywhere that participates in equality.
+
 

@@ -81,7 +81,7 @@ DocNumberResult
 | Sequences keyed by `(formatId, periodKey)` | A reset opens a *new* bucket instead of overwriting the old counter; history stays auditable |
 | `incrementer` **replaces** `allocateNext` | Lets you move allocation to Redis or a DB sequence while keeping the rest of the API |
 | Prefix lives on the **record**, not the pattern | It is a display concern that changes independently of tokens; `prefix: null` clears it |
-| Dialect is spelled **`pgsql`** | Matches [`@eristack/jwt-auth`](/docs/jwt-auth) and the rest of the stack |
+| Dialect is spelled **`pgsql`** | Matches [`@eristack/access/jwt-auth`](/docs/jwt-auth) and the rest of the stack |
 
 ## Injection rule
 
@@ -110,3 +110,4 @@ The package never opens a database connection, reads `process.env`, or invents a
 - [HTTP & UI adapters](./http-and-ui.md) — REST, Express, Nest, client, React
 - [Recipes](./recipes.md) — monthly invoices, tenants, Redis, admin screens
 - [API reference](./api-reference.md) — every export
+

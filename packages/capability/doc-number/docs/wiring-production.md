@@ -154,7 +154,7 @@ const hint = await docNumber.peekNext({ entityKey: "invoice", scope: branchId })
 
 ```ts
 import { createDocNumberRouter } from "@eristack/doc-number/express";
-import { createExpressRequireAuth } from "@eristack/jwt-auth/express";
+import { createExpressRequireAuth } from "@eristack/access/jwt-auth/express";
 
 app.use(
   "/doc-number",
@@ -264,3 +264,4 @@ Seed active formats in IndexedDB before demo invoices. Same Express paths at gra
 - [Stores](./stores.md) — table shapes and locking
 - [HTTP & UI](./http-and-ui.md) — REST bodies
 - [Recipes](./recipes.md) — monthly invoice pattern
+

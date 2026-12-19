@@ -52,7 +52,7 @@ Handlers get `params` (decoded `:name` segments), `query` (framework's parsed ob
 import express from "express";
 import { mountExpressRest } from "@eristack/rest/express";
 import { createLoggerMiddleware } from "@eristack/logger/express";
-import { createExpressRequireAuth } from "@eristack/jwt-auth/express";
+import { createExpressRequireAuth } from "@eristack/access/jwt-auth/express";
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
@@ -143,3 +143,4 @@ Output is `openapi: "3.1.0"` with `paths[path][method] = { summary, tags, operat
 `@eristack/rest`: `defineRoutes`, `createRestRouter`, `toOpenApiDocument`, `mergeOpenApiDocuments`, types.
 `@eristack/rest/express`: `createExpressRestMiddleware`, `mountExpressRest`, `createExpressRestRouter`.
 `@eristack/rest/nest`: `RestModule`, `RestDispatchController`, `REST_ROUTER`, `REST_BASE_PATH`.
+

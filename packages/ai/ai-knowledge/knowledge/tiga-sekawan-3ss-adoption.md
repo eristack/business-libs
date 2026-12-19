@@ -30,7 +30,7 @@ All rows **A1–B11** and **B3** (step 1 + 2) shipped in `@eristack/*` with chan
 | B7 wall dates | `readWallDateField` / `formatPostedAt` | `@eristack/timestamp/react` |
 | B8 picker | `pickerMasters(rows, currentId)` on tax/bank/charge lists | `@eristack/ui/master-detail` |
 | B9 epoch | `useEpochInvalidation(scope, key, { exact: true })` on detail queries | `@eristack/epoch/react` |
-| B10 refresh | `createRefreshCoordinator` on jwt-auth client | `@eristack/jwt-auth/client` |
+| B10 refresh | `createRefreshCoordinator` on jwt-auth client | `@eristack/access/jwt-auth/client` |
 | B11 typeahead | `SearchableSelect` for party/job/bank pickers | `@eristack/ui/form-ui` |
 
 ## Suggested migration order
@@ -58,4 +58,5 @@ All rows **A1–B11** and **B3** (step 1 + 2) shipped in `@eristack/*` with chan
 
 - Move job/invoice/partner types into Eristack.
 - Add `@eristack/feature-*` packages for this adoption pass.
+
 

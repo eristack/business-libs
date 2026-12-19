@@ -5,7 +5,7 @@ description: Run an Express app as a Vercel Node function — a typed handler wr
 
 # @eristack/vercel-adapters
 
-Express apps built on the Eristack spine (`@eristack/rest`, `@eristack/jwt-auth`, `@eristack/data-grid`, …) deploy to Vercel as **one Node function** that receives every request. The adapter is tiny — an Express app already *is* a `(req, res)` handler — so the value of this package is mostly **agreement**: one export shape every Eristack app uses, and the deployment facts (`defaultVercelDeployNotes`) encoded next to it rather than rediscovered per project.
+Express apps built on the Eristack spine (`@eristack/rest`, `@eristack/access/jwt-auth`, `@eristack/data-grid`, …) deploy to Vercel as **one Node function** that receives every request. The adapter is tiny — an Express app already *is* a `(req, res)` handler — so the value of this package is mostly **agreement**: one export shape every Eristack app uses, and the deployment facts (`defaultVercelDeployNotes`) encoded next to it rather than rediscovered per project.
 
 No Vercel SDK is imported. The wrapper is a type assertion; the notes are data.
 
@@ -74,4 +74,5 @@ Every path is rewritten to the single function; Express does the routing.
 ## Next
 
 - [Getting started](./getting-started.md) — project layout, singletons and lazy pools, body size, cron for outbox, local dev parity, and what not to do in a function.
+
 

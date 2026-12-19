@@ -21,8 +21,8 @@ Render the decision; never make it here.
 
 ```tsx
 import { Can, BusinessPolicyGate } from "@eristack/ui/policy-ui";
-import { useCan } from "@eristack/rbac/react";                 // ({ rbac, subject, permission }) → { allowed, loading }
-import { useBusinessPolicy } from "@eristack/pbac/react";      // ({ pbac, policyId, input }) → { allowed, loading, reason }
+import { useCan } from "@eristack/access/rbac/react";                 // ({ rbac, subject, permission }) → { allowed, loading }
+import { useBusinessPolicy } from "@eristack/access/pbac/react";      // ({ pbac, policyId, input }) → { allowed, loading, reason }
 
 <Can permission="invoices:edit" allowed={edit.allowed}><EditButton /></Can>
 <BusinessPolicyGate policyId="invoice:post" allowed={invoice.allowedActions.includes("post")} fallback={<Why reason={post.reason} />}>
@@ -43,4 +43,5 @@ import { useBusinessPolicy } from "@eristack/pbac/react";      // ({ pbac, polic
 - Evaluate policies inside JSX or duplicate pbac rules client-side.
 - Treat a hidden button as authorization.
 - Use gates for route protection or data masking.
+
 

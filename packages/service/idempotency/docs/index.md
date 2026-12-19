@@ -101,7 +101,7 @@ another caller sees pending → waits up to the lease (poll waitPollMs) → retu
 
 ## Works with
 
-- `@eristack/api-key` / `@eristack/rate-limit` — guard chain order.
+- `@eristack/access/api-key` / `@eristack/rate-limit` — guard chain order.
 - `@eristack/outbox` — enqueue inside `fn`; the outbox key is derived (`po-${id}-confirmation`), not the HTTP key.
 - `@eristack/logger` — log the scoped key on replay/mismatch.
 - `@eristack/ai-knowledge#app-wiring` — Drizzle guard + domain UNIQUE + client fetch end to end.
@@ -114,3 +114,4 @@ another caller sees pending → waits up to the lease (poll waitPollMs) → retu
 ## Next
 
 - [Getting started](./getting-started.md) — migrations, Express + Nest wiring with tenant scope, the client side, leases on serverless, and cleanup.
+

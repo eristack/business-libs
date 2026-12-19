@@ -29,7 +29,7 @@ if (!r.allowed) { res.setHeader("Retry-After", secs(r.resetAt)); return res.stat
 
 ## Checklist
 
-1. Partner routes: `rateLimit(perIp)` → `requireApiKey` (`@eristack/api-key`) → `rateLimit(perKey, keyId)` → `@eristack/idempotency` → handler (`platform-api-guard`).
+1. Partner routes: `rateLimit(perIp)` → `requireApiKey` (`@eristack/access/api-key`) → `rateLimit(perKey, keyId)` → `@eristack/idempotency` → handler (`platform-api-guard`).
 2. Headers: `X-RateLimit-Limit/Remaining`, `X-RateLimit-Reset` (seconds), `Retry-After` on 429.
 3. `app.set("trust proxy", 1)` behind a load balancer so `req.ip` is the client.
 4. Separate limiter instances for separate budgets (exports vs reads).
@@ -41,3 +41,4 @@ if (!r.allowed) { res.setHeader("Retry-After", secs(r.resetAt)); return res.stat
 - Assume shared counters across processes/instances.
 - Bill or enforce hard quotas on a fixed window (2×max burst at edges).
 - Let IP-keyed maps grow forever on public routes — recycle the limiter or use Redis TTLs.
+

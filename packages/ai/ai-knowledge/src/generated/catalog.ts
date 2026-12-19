@@ -4,37 +4,147 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "7ce08530372e91a8",
+  "generatedAt": "a1953cf1bffdb405",
   "packages": [
     {
-      "name": "@eristack/abac",
-      "version": "0.2.5",
-      "description": "Attribute-based access control for Eristack: policy functions over subject/resource/environment attributes",
-      "slug": "abac",
+      "name": "@eristack/access",
+      "version": "0.1.0",
+      "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
+      "slug": "access",
       "adapters": [
-        "backseat",
-        "backseat/store",
-        "express",
-        "nest",
-        "react",
-        "testing"
+        "abac",
+        "abac/backseat",
+        "abac/backseat/store",
+        "abac/express",
+        "abac/nest",
+        "abac/react",
+        "abac/testing",
+        "api-key",
+        "jwt-auth",
+        "jwt-auth/backseat",
+        "jwt-auth/backseat/store",
+        "jwt-auth/client",
+        "jwt-auth/drizzle",
+        "jwt-auth/express",
+        "jwt-auth/nest",
+        "jwt-auth/react",
+        "jwt-auth/rest",
+        "jwt-auth/session-grid",
+        "jwt-auth/testing",
+        "jwt-auth/zod",
+        "oauth",
+        "oauth/client",
+        "oauth/drizzle",
+        "oauth/express",
+        "oauth/nest",
+        "oauth/provider",
+        "oauth/rest",
+        "oauth/testing",
+        "oauth/zod",
+        "pbac",
+        "pbac/backseat",
+        "pbac/backseat/store",
+        "pbac/express",
+        "pbac/nest",
+        "pbac/react",
+        "pbac/testing",
+        "rbac",
+        "rbac/backseat",
+        "rbac/backseat/store",
+        "rbac/drizzle",
+        "rbac/express",
+        "rbac/nest",
+        "rbac/react",
+        "rbac/testing"
       ],
       "skills": [
         {
           "id": "abac-adapters",
           "name": "abac-adapters",
-          "packageName": "@eristack/abac",
+          "packageName": "@eristack/access",
           "description": "@eristack/abac adapters: express createRequirePolicy, nest AbacModule + AbacGuard + RequirePolicy + AbacContextFactory, react usePolicy. Use when wiring attribute policy checks into HTTP/UI shells.",
           "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/abac#abac-adapters"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#abac-adapters"
         },
         {
           "id": "abac-core",
           "name": "abac-core",
-          "packageName": "@eristack/abac",
+          "packageName": "@eristack/access",
           "description": "Pure @eristack/abac: createAbac, registerPolicy, evaluate/authorize, attrs helpers — attribute-based policies (algorithms with arguments → boolean). Use for per-user limits and scopes (e.g. max book value) beyond boolean RBAC.",
           "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/abac#abac-core"
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#abac-core"
+        },
+        {
+          "id": "api-key-core",
+          "name": "api-key-core",
+          "packageName": "@eristack/access",
+          "description": "@eristack/api-key generateApiKey (prefix_secret + public keyId), hashApiKey (peppered SHA-256), verifyApiKey (constant-time, never throws) — partner/B2B machine credentials for /partner routes. App owns the api_keys table (keyId + hash, never the key). Guard order: rate-limit → api-key → idempotency. Not human login (@eristack/jwt-auth) or OAuth clients (@eristack/oauth/provider).",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#api-key-core"
+        },
+        {
+          "id": "jwt-auth-adapters",
+          "name": "jwt-auth-adapters",
+          "packageName": "@eristack/access",
+          "description": "@eristack/jwt-auth adapters: drizzle pgsql/mysql/sqlite RefreshTokenStore + CredentialStore (jwt_auth_credentials child of users), headless rest login/ sessions, express createJwtAuthRouter, nest JwtAuthModule JwtAuthGuard, client createJwtAuthClient login, react JwtAuthProvider useJwtAuth. Use when wiring persistence or HTTP/frontend shells.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#jwt-auth-adapters"
+        },
+        {
+          "id": "jwt-auth-core",
+          "name": "jwt-auth-core",
+          "packageName": "@eristack/access",
+          "description": "Pure @eristack/jwt-auth token + credentials lifecycle: createJwtAuth, registerCredentials, login, changePassword, issueTokens, verifyAccessToken, refresh rotation, revoke, CredentialStore, RefreshTokenStore, opaque refresh hashes, family reuse detection. Use when implementing JWT access + refresh and optional username/password without HTTP/DB frameworks.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#jwt-auth-core"
+        },
+        {
+          "id": "oauth-client-core",
+          "name": "oauth-client-core",
+          "packageName": "@eristack/access",
+          "description": "@eristack/oauth consumer: createOAuthConsumer, PKCE, 17+ IdP drivers (Google, Microsoft, GitHub, Apple, Okta, …), Drizzle pending store. End at jwt-auth.issueTokens.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#oauth-client-core"
+        },
+        {
+          "id": "oauth-provider-core",
+          "name": "oauth-provider-core",
+          "packageName": "@eristack/access",
+          "description": "@eristack/oauth/provider: registerClient, authorization codes, PKCE token exchange, opaque access tokens for partner APIs — user must already be logged in via jwt-auth.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#oauth-provider-core"
+        },
+        {
+          "id": "pbac-adapters",
+          "name": "pbac-adapters",
+          "packageName": "@eristack/access",
+          "description": "@eristack/pbac adapters: express createRequireBusinessPolicy (409 on deny), nest PbacModule + PbacGuard + RequireBusinessPolicy, react useBusinessPolicy. Use when wiring document software policies into HTTP/UI shells.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#pbac-adapters"
+        },
+        {
+          "id": "pbac-core",
+          "name": "pbac-core",
+          "packageName": "@eristack/access",
+          "description": "Pure @eristack/pbac: createPbac, registerPolicy, check/authorize, documents helpers — software/business policies over document state (usually not per-user). Use for rules like PO outstanding must be > 0 before goods receipt.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#pbac-core"
+        },
+        {
+          "id": "rbac-adapters",
+          "name": "rbac-adapters",
+          "packageName": "@eristack/access",
+          "description": "@eristack/rbac adapters: drizzle createRbacTables + createDrizzleRbacStore (pgsql/mysql/sqlite), express createRequirePermission, nest RbacModule + RbacGuard + RequirePermission, react useCan. Use when wiring RBAC persistence or HTTP/UI shells.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#rbac-adapters"
+        },
+        {
+          "id": "rbac-core",
+          "name": "rbac-core",
+          "packageName": "@eristack/access",
+          "description": "Pure @eristack/rbac: createRbac, definePermission, defineRole, assignRole, grantPermission, can/canAny/canAll/authorize — boolean role-based permissions hanging off app subjects. Use for who-can-do-what without attributes or document policies.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/access#rbac-core"
         }
       ]
     },
@@ -79,23 +189,6 @@ export const catalog = {
           "description": "Turn a user feature idea into a portable @eristack suggestion ticket with feasibility (possible/partial/unlikely/needs-decision) and an implementation sketch for maintainers/agents. Use when a consumer proposes a change.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-ticket-generator#ai-ticket-suggest"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/api-key",
-      "version": "0.1.0",
-      "description": "Generate, hash, and timing-safe verify API keys for partner B2B routes",
-      "slug": "api-key",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "api-key-core",
-          "name": "api-key-core",
-          "packageName": "@eristack/api-key",
-          "description": "@eristack/api-key generateApiKey (prefix_secret + public keyId), hashApiKey (peppered SHA-256), verifyApiKey (constant-time, never throws) — partner/B2B machine credentials for /partner routes. App owns the api_keys table (keyId + hash, never the key). Guard order: rate-limit → api-key → idempotency. Not human login (@eristack/jwt-auth) or OAuth clients (@eristack/oauth/provider).",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/api-key#api-key-core"
         }
       ]
     },
@@ -677,43 +770,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/jwt-auth",
-      "version": "0.4.8",
-      "description": "Canonical JWT access + refresh-token auth primitives for Eristack",
-      "slug": "jwt-auth",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "rest",
-        "session-grid",
-        "testing",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "jwt-auth-adapters",
-          "name": "jwt-auth-adapters",
-          "packageName": "@eristack/jwt-auth",
-          "description": "@eristack/jwt-auth adapters: drizzle pgsql/mysql/sqlite RefreshTokenStore + CredentialStore (jwt_auth_credentials child of users), headless rest login/ sessions, express createJwtAuthRouter, nest JwtAuthModule JwtAuthGuard, client createJwtAuthClient login, react JwtAuthProvider useJwtAuth. Use when wiring persistence or HTTP/frontend shells.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-adapters"
-        },
-        {
-          "id": "jwt-auth-core",
-          "name": "jwt-auth-core",
-          "packageName": "@eristack/jwt-auth",
-          "description": "Pure @eristack/jwt-auth token + credentials lifecycle: createJwtAuth, registerCredentials, login, changePassword, issueTokens, verifyAccessToken, refresh rotation, revoke, CredentialStore, RefreshTokenStore, opaque refresh hashes, family reuse detection. Use when implementing JWT access + refresh and optional username/password without HTTP/DB frameworks.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/local-monorepo-versioning",
       "version": "0.1.1",
       "description": "Headless version.lock.json bump math for private pnpm monorepos without Changesets or npm publish",
@@ -844,40 +900,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/oauth",
-      "version": "0.1.1",
-      "description": "OAuth2 client with 17+ IdP drivers (Google, Microsoft, GitHub, Apple, Okta, …) and authorization-server provider — PKCE, Drizzle, Express; hand off to jwt-auth",
-      "slug": "oauth",
-      "adapters": [
-        "client",
-        "drizzle",
-        "express",
-        "nest",
-        "provider",
-        "rest",
-        "testing",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "oauth-client-core",
-          "name": "oauth-client-core",
-          "packageName": "@eristack/oauth",
-          "description": "@eristack/oauth consumer: createOAuthConsumer, PKCE, 17+ IdP drivers (Google, Microsoft, GitHub, Apple, Okta, …), Drizzle pending store. End at jwt-auth.issueTokens.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/oauth#oauth-client-core"
-        },
-        {
-          "id": "oauth-provider-core",
-          "name": "oauth-provider-core",
-          "packageName": "@eristack/oauth",
-          "description": "@eristack/oauth/provider: registerClient, authorization codes, PKCE token exchange, opaque access tokens for partner APIs — user must already be logged in via jwt-auth.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/oauth#oauth-provider-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/opinion",
       "version": "0.1.1",
       "description": "Opinionated ERP HTTP route table: document CRUD + PATCH /:id/:action transitions",
@@ -971,38 +993,6 @@ export const catalog = {
           "description": "Pure @eristack/payments/payment-manager: createPaymentManager, PaymentDriver, idempotency, webhook handleWebhook, Money JSON amounts. Memory driver tests only.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payments#payment-manager-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/pbac",
-      "version": "0.2.4",
-      "description": "Policy-based (software) access control for Eristack: business document rules that return true or false",
-      "slug": "pbac",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "express",
-        "nest",
-        "react",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "pbac-adapters",
-          "name": "pbac-adapters",
-          "packageName": "@eristack/pbac",
-          "description": "@eristack/pbac adapters: express createRequireBusinessPolicy (409 on deny), nest PbacModule + PbacGuard + RequireBusinessPolicy, react useBusinessPolicy. Use when wiring document software policies into HTTP/UI shells.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/pbac#pbac-adapters"
-        },
-        {
-          "id": "pbac-core",
-          "name": "pbac-core",
-          "packageName": "@eristack/pbac",
-          "description": "Pure @eristack/pbac: createPbac, registerPolicy, check/authorize, documents helpers — software/business policies over document state (usually not per-user). Use for rules like PO outstanding must be > 0 before goods receipt.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/pbac#pbac-core"
         }
       ]
     },
@@ -1116,39 +1106,6 @@ export const catalog = {
           "description": "@eristack/rate-limit createRateLimiter({ windowMs, max }).check(key, nowMs?) → { allowed, limit, remaining, resetAt } — fixed-window, in-process limiter for single-instance APIs, dev, and tests; first guard on partner routes before @eristack/api-key. Per-process counters: implement the same RateLimiter contract over Redis for multi-instance production.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rate-limit#rate-limit-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/rbac",
-      "version": "0.2.5",
-      "description": "Role-based access control for Eristack: subjects, roles, and boolean permissions",
-      "slug": "rbac",
-      "adapters": [
-        "backseat",
-        "backseat/store",
-        "drizzle",
-        "express",
-        "nest",
-        "react",
-        "testing"
-      ],
-      "skills": [
-        {
-          "id": "rbac-adapters",
-          "name": "rbac-adapters",
-          "packageName": "@eristack/rbac",
-          "description": "@eristack/rbac adapters: drizzle createRbacTables + createDrizzleRbacStore (pgsql/mysql/sqlite), express createRequirePermission, nest RbacModule + RbacGuard + RequirePermission, react useCan. Use when wiring RBAC persistence or HTTP/UI shells.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rbac#rbac-adapters"
-        },
-        {
-          "id": "rbac-core",
-          "name": "rbac-core",
-          "packageName": "@eristack/rbac",
-          "description": "Pure @eristack/rbac: createRbac, definePermission, defineRole, assignRole, grantPermission, can/canAny/canAll/authorize — boolean role-based permissions hanging off app subjects. Use for who-can-do-what without attributes or document policies.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/rbac#rbac-core"
         }
       ]
     },

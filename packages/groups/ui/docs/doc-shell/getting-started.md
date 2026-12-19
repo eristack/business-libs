@@ -48,7 +48,7 @@ function InvoicePage({ invoice, canPost, onSave, onPost, children }: Props) {
 }
 ```
 
-`canPost` comes from `@eristack/pbac/react` `useBusinessPolicy({ pbac, policyId, input }).allowed` (or the server's `allowedActions` on the document payload). The shell never decides.
+`canPost` comes from `@eristack/access/pbac/react` `useBusinessPolicy({ pbac, policyId, input }).allowed` (or the server's `allowedActions` on the document payload). The shell never decides.
 
 ### Invoice-style detail heading (optional)
 
@@ -124,4 +124,5 @@ expect(screen.getByText("INV-1").closest("[data-component='doc-header']")).toBeT
 ## Exports
 
 `DocShell`, `DocHeader`, `DocActionBar`, `DocDetailHeading` + matching `*Props` types.
+
 

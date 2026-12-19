@@ -40,7 +40,7 @@ assertPeriodOpen(period!);
 
 ```ts
 import { lockGraph, registerTransitionGraph } from "@eristack/doc-transitions";
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 
 registerTransitionGraph(pbac, { entityKey: "fiscal-period", graph: lockGraph });
 
@@ -98,3 +98,4 @@ const def = fiscalCalendarSchema.parse(body);
 const calendar = createFiscalCalendar(def);
 await db.insert(fiscalCalendars).values({ id: def.id, payload: def });
 ```
+

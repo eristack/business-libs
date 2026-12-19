@@ -1,0 +1,568 @@
+{
+  "name": "@eristack/access",
+  "version": "0.1.0",
+  "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/access"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/access",
+  "type": "module",
+  "exports": {
+    "./api-key": {
+      "import": {
+        "types": "./dist/api-key/index.d.ts",
+        "default": "./dist/api-key/index.js"
+      },
+      "require": {
+        "types": "./dist/api-key/index.d.ts",
+        "default": "./dist/api-key/index.cjs"
+      }
+    },
+    "./abac": {
+      "import": {
+        "types": "./dist/abac/index.d.ts",
+        "default": "./dist/abac/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/index.d.ts",
+        "default": "./dist/abac/index.cjs"
+      }
+    },
+    "./abac/express": {
+      "import": {
+        "types": "./dist/abac/express/index.d.ts",
+        "default": "./dist/abac/express/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/express/index.d.ts",
+        "default": "./dist/abac/express/index.cjs"
+      }
+    },
+    "./abac/nest": {
+      "import": {
+        "types": "./dist/abac/nest/index.d.ts",
+        "default": "./dist/abac/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/nest/index.d.ts",
+        "default": "./dist/abac/nest/index.cjs"
+      }
+    },
+    "./abac/react": {
+      "import": {
+        "types": "./dist/abac/react/index.d.ts",
+        "default": "./dist/abac/react/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/react/index.d.ts",
+        "default": "./dist/abac/react/index.cjs"
+      }
+    },
+    "./abac/testing": {
+      "import": {
+        "types": "./dist/abac/testing/index.d.ts",
+        "default": "./dist/abac/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/testing/index.d.ts",
+        "default": "./dist/abac/testing/index.cjs"
+      }
+    },
+    "./abac/backseat": {
+      "import": {
+        "types": "./dist/abac/backseat/index.d.ts",
+        "default": "./dist/abac/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/backseat/index.d.ts",
+        "default": "./dist/abac/backseat/index.cjs"
+      }
+    },
+    "./abac/backseat/store": {
+      "import": {
+        "types": "./dist/abac/backseat/store/index.d.ts",
+        "default": "./dist/abac/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/abac/backseat/store/index.d.ts",
+        "default": "./dist/abac/backseat/store/index.cjs"
+      }
+    },
+    "./pbac": {
+      "import": {
+        "types": "./dist/pbac/index.d.ts",
+        "default": "./dist/pbac/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/index.d.ts",
+        "default": "./dist/pbac/index.cjs"
+      }
+    },
+    "./pbac/express": {
+      "import": {
+        "types": "./dist/pbac/express/index.d.ts",
+        "default": "./dist/pbac/express/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/express/index.d.ts",
+        "default": "./dist/pbac/express/index.cjs"
+      }
+    },
+    "./pbac/nest": {
+      "import": {
+        "types": "./dist/pbac/nest/index.d.ts",
+        "default": "./dist/pbac/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/nest/index.d.ts",
+        "default": "./dist/pbac/nest/index.cjs"
+      }
+    },
+    "./pbac/react": {
+      "import": {
+        "types": "./dist/pbac/react/index.d.ts",
+        "default": "./dist/pbac/react/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/react/index.d.ts",
+        "default": "./dist/pbac/react/index.cjs"
+      }
+    },
+    "./pbac/testing": {
+      "import": {
+        "types": "./dist/pbac/testing/index.d.ts",
+        "default": "./dist/pbac/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/testing/index.d.ts",
+        "default": "./dist/pbac/testing/index.cjs"
+      }
+    },
+    "./pbac/backseat": {
+      "import": {
+        "types": "./dist/pbac/backseat/index.d.ts",
+        "default": "./dist/pbac/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/backseat/index.d.ts",
+        "default": "./dist/pbac/backseat/index.cjs"
+      }
+    },
+    "./pbac/backseat/store": {
+      "import": {
+        "types": "./dist/pbac/backseat/store/index.d.ts",
+        "default": "./dist/pbac/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/pbac/backseat/store/index.d.ts",
+        "default": "./dist/pbac/backseat/store/index.cjs"
+      }
+    },
+    "./rbac": {
+      "import": {
+        "types": "./dist/rbac/index.d.ts",
+        "default": "./dist/rbac/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/index.d.ts",
+        "default": "./dist/rbac/index.cjs"
+      }
+    },
+    "./rbac/drizzle": {
+      "import": {
+        "types": "./dist/rbac/drizzle/index.d.ts",
+        "default": "./dist/rbac/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/drizzle/index.d.ts",
+        "default": "./dist/rbac/drizzle/index.cjs"
+      }
+    },
+    "./rbac/express": {
+      "import": {
+        "types": "./dist/rbac/express/index.d.ts",
+        "default": "./dist/rbac/express/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/express/index.d.ts",
+        "default": "./dist/rbac/express/index.cjs"
+      }
+    },
+    "./rbac/nest": {
+      "import": {
+        "types": "./dist/rbac/nest/index.d.ts",
+        "default": "./dist/rbac/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/nest/index.d.ts",
+        "default": "./dist/rbac/nest/index.cjs"
+      }
+    },
+    "./rbac/react": {
+      "import": {
+        "types": "./dist/rbac/react/index.d.ts",
+        "default": "./dist/rbac/react/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/react/index.d.ts",
+        "default": "./dist/rbac/react/index.cjs"
+      }
+    },
+    "./rbac/testing": {
+      "import": {
+        "types": "./dist/rbac/testing/index.d.ts",
+        "default": "./dist/rbac/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/testing/index.d.ts",
+        "default": "./dist/rbac/testing/index.cjs"
+      }
+    },
+    "./rbac/backseat": {
+      "import": {
+        "types": "./dist/rbac/backseat/index.d.ts",
+        "default": "./dist/rbac/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/backseat/index.d.ts",
+        "default": "./dist/rbac/backseat/index.cjs"
+      }
+    },
+    "./rbac/backseat/store": {
+      "import": {
+        "types": "./dist/rbac/backseat/store/index.d.ts",
+        "default": "./dist/rbac/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/backseat/store/index.d.ts",
+        "default": "./dist/rbac/backseat/store/index.cjs"
+      }
+    },
+    "./jwt-auth": {
+      "import": {
+        "types": "./dist/jwt-auth/index.d.ts",
+        "default": "./dist/jwt-auth/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/index.d.ts",
+        "default": "./dist/jwt-auth/index.cjs"
+      }
+    },
+    "./jwt-auth/drizzle": {
+      "import": {
+        "types": "./dist/jwt-auth/drizzle/index.d.ts",
+        "default": "./dist/jwt-auth/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/drizzle/index.d.ts",
+        "default": "./dist/jwt-auth/drizzle/index.cjs"
+      }
+    },
+    "./jwt-auth/rest": {
+      "import": {
+        "types": "./dist/jwt-auth/rest/index.d.ts",
+        "default": "./dist/jwt-auth/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/rest/index.d.ts",
+        "default": "./dist/jwt-auth/rest/index.cjs"
+      }
+    },
+    "./jwt-auth/express": {
+      "import": {
+        "types": "./dist/jwt-auth/express/index.d.ts",
+        "default": "./dist/jwt-auth/express/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/express/index.d.ts",
+        "default": "./dist/jwt-auth/express/index.cjs"
+      }
+    },
+    "./jwt-auth/nest": {
+      "import": {
+        "types": "./dist/jwt-auth/nest/index.d.ts",
+        "default": "./dist/jwt-auth/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/nest/index.d.ts",
+        "default": "./dist/jwt-auth/nest/index.cjs"
+      }
+    },
+    "./jwt-auth/client": {
+      "import": {
+        "types": "./dist/jwt-auth/client/index.d.ts",
+        "default": "./dist/jwt-auth/client/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/client/index.d.ts",
+        "default": "./dist/jwt-auth/client/index.cjs"
+      }
+    },
+    "./jwt-auth/react": {
+      "import": {
+        "types": "./dist/jwt-auth/react/index.d.ts",
+        "default": "./dist/jwt-auth/react/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/react/index.d.ts",
+        "default": "./dist/jwt-auth/react/index.cjs"
+      }
+    },
+    "./jwt-auth/zod": {
+      "import": {
+        "types": "./dist/jwt-auth/zod/index.d.ts",
+        "default": "./dist/jwt-auth/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/zod/index.d.ts",
+        "default": "./dist/jwt-auth/zod/index.cjs"
+      }
+    },
+    "./jwt-auth/testing": {
+      "import": {
+        "types": "./dist/jwt-auth/testing/index.d.ts",
+        "default": "./dist/jwt-auth/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/testing/index.d.ts",
+        "default": "./dist/jwt-auth/testing/index.cjs"
+      }
+    },
+    "./jwt-auth/session-grid": {
+      "import": {
+        "types": "./dist/jwt-auth/session-grid/index.d.ts",
+        "default": "./dist/jwt-auth/session-grid/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/session-grid/index.d.ts",
+        "default": "./dist/jwt-auth/session-grid/index.cjs"
+      }
+    },
+    "./jwt-auth/backseat": {
+      "import": {
+        "types": "./dist/jwt-auth/backseat/index.d.ts",
+        "default": "./dist/jwt-auth/backseat/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/backseat/index.d.ts",
+        "default": "./dist/jwt-auth/backseat/index.cjs"
+      }
+    },
+    "./jwt-auth/backseat/store": {
+      "import": {
+        "types": "./dist/jwt-auth/backseat/store/index.d.ts",
+        "default": "./dist/jwt-auth/backseat/store/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/backseat/store/index.d.ts",
+        "default": "./dist/jwt-auth/backseat/store/index.cjs"
+      }
+    },
+    "./oauth": {
+      "import": {
+        "types": "./dist/oauth/index.d.ts",
+        "default": "./dist/oauth/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/index.d.ts",
+        "default": "./dist/oauth/index.cjs"
+      }
+    },
+    "./oauth/client": {
+      "import": {
+        "types": "./dist/oauth/client/index.d.ts",
+        "default": "./dist/oauth/client/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/client/index.d.ts",
+        "default": "./dist/oauth/client/index.cjs"
+      }
+    },
+    "./oauth/provider": {
+      "import": {
+        "types": "./dist/oauth/provider/index.d.ts",
+        "default": "./dist/oauth/provider/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/provider/index.d.ts",
+        "default": "./dist/oauth/provider/index.cjs"
+      }
+    },
+    "./oauth/drizzle": {
+      "import": {
+        "types": "./dist/oauth/drizzle/index.d.ts",
+        "default": "./dist/oauth/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/drizzle/index.d.ts",
+        "default": "./dist/oauth/drizzle/index.cjs"
+      }
+    },
+    "./oauth/rest": {
+      "import": {
+        "types": "./dist/oauth/rest/index.d.ts",
+        "default": "./dist/oauth/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/rest/index.d.ts",
+        "default": "./dist/oauth/rest/index.cjs"
+      }
+    },
+    "./oauth/express": {
+      "import": {
+        "types": "./dist/oauth/express/index.d.ts",
+        "default": "./dist/oauth/express/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/express/index.d.ts",
+        "default": "./dist/oauth/express/index.cjs"
+      }
+    },
+    "./oauth/nest": {
+      "import": {
+        "types": "./dist/oauth/nest/index.d.ts",
+        "default": "./dist/oauth/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/nest/index.d.ts",
+        "default": "./dist/oauth/nest/index.cjs"
+      }
+    },
+    "./oauth/testing": {
+      "import": {
+        "types": "./dist/oauth/testing/index.d.ts",
+        "default": "./dist/oauth/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/testing/index.d.ts",
+        "default": "./dist/oauth/testing/index.cjs"
+      }
+    },
+    "./oauth/zod": {
+      "import": {
+        "types": "./dist/oauth/zod/index.d.ts",
+        "default": "./dist/oauth/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/zod/index.d.ts",
+        "default": "./dist/oauth/zod/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "abac",
+    "api-key",
+    "attributes",
+    "b2b",
+    "business-rules",
+    "eristack",
+    "oauth",
+    "oidc",
+    "pbac",
+    "permissions",
+    "pkce",
+    "policy",
+    "rbac",
+    "roles",
+    "tanstack-intent"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "jose": "^6.0.11"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "@eristack/backseat": "^0.1.0",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "@eristack/entity-id": "^0.1.0",
+    "@eristack/data-grid": "^0.2.0",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "@eristack/backseat": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "@eristack/entity-id": {
+      "optional": true
+    },
+    "@eristack/data-grid": {
+      "optional": true
+    },
+    "@tanstack/react-form": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tanstack/intent": "^0.3.6",
+    "@types/node": "^22.15.29",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@types/express": "^5.0.1",
+    "@types/react": "^19.0.12",
+    "express": "^5.1.0",
+    "react": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "@eristack/backseat": "workspace:*",
+    "supertest": "^7.1.0",
+    "@types/supertest": "^6.0.3",
+    "drizzle-orm": "^0.44.0",
+    "@internal/test-harness": "workspace:*",
+    "@types/better-sqlite3": "^7.6.13",
+    "better-sqlite3": "^11.10.0",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "zod": "^4.4.3",
+    "@eristack/data-grid": "workspace:*",
+    "@eristack/entity-id": "workspace:*"
+  }
+}

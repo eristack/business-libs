@@ -19,7 +19,7 @@ pnpm outdated '@eristack/*'
 
 # One package
 pnpm npm view @eristack/backseat version
-pnpm npm view @eristack/jwt-auth versions --json
+pnpm npm view @eristack/access versions --json
 ```
 
 | Source | URL / path |
@@ -36,7 +36,7 @@ pnpm npm view @eristack/jwt-auth versions --json
 
 ```bash
 pnpm add @eristack/backseat@^0.1.0
-pnpm add @eristack/jwt-auth@^0.4.0 @eristack/doc-number@^0.3.0  # examples — use npm/changelog for real floors
+pnpm add @eristack/access@^0.4.0 @eristack/doc-number@^0.3.0  # examples — use npm/changelog for real floors
 ```
 
 ### Optional Backseat peer (when importing `@eristack/*/backseat`)
@@ -70,18 +70,18 @@ Several packages export memory stores and sqlite helpers on **`./testing`** — 
 | Package | `./testing` exports (examples) |
 | --- | --- |
 | `@eristack/hash-chained-ledger/testing` | `setupHclSqlite`, tamper helpers |
-| `@eristack/jwt-auth/testing` | memory credential + refresh stores |
+| `@eristack/access/jwt-auth/testing` | memory credential + refresh stores |
 | `@eristack/qups/testing` | memory profile + line stores |
 | `@eristack/doc-number/testing` | memory format + sequence stores |
-| `@eristack/rbac/testing` | memory RBAC store |
+| `@eristack/access/rbac/testing` | memory RBAC store |
 | `@eristack/epoch/testing` | memory epoch store |
 | `@eristack/files/file-manager/testing` | memory storage driver + file record store |
 | `@eristack/valuations/testing` | memory layer helpers |
 | `@eristack/financial-ledger/testing` | memory ledger re-exports |
 | `@eristack/stock-movement/testing` | memory store helpers |
 | `@eristack/backseat/testing` | `createMemoryBackseatStore` |
-| `@eristack/abac/testing` | `createAbac`, policy fixture harness |
-| `@eristack/pbac/testing` | `createPbac`, transition table validators |
+| `@eristack/access/abac/testing` | `createAbac`, policy fixture harness |
+| `@eristack/access/pbac/testing` | `createPbac`, transition table validators |
 | `@eristack/data-grid/testing` | `executeInMemoryList` (Vitest list helper) |
 
 Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package exports stay production-facing — migration from deep test imports is incremental (D-006).
@@ -92,7 +92,7 @@ Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package
 | --- | --- |
 | `@eristack/money/zod` | money JSON + form schemas |
 | `@eristack/timestamp/zod` | instant/wall JSON schemas |
-| `@eristack/jwt-auth/zod` | login/register/refresh bodies |
+| `@eristack/access/jwt-auth/zod` | login/register/refresh bodies |
 | `@eristack/doc-number/zod` | register/update format bodies |
 | `@eristack/data-grid/zod` | search params + saved view JSON |
 | `@eristack/epoch/zod` | scope, bump body, cache-policy query |
@@ -176,7 +176,7 @@ Use **one shared** `dbName` across `createIndexedDb*…()` calls so all packages
 
 | Package | Memory factory `@…/backseat` | IndexedDB `@…/backseat/store` | Register | Default route prefix | Register needs |
 | --- | --- | --- | --- | --- | --- |
-| `@eristack/jwt-auth` | `createBackseatJwtAuthStores()` → `{ backseatStore, credentials, refreshTokens }` | `createIndexedDbJwtAuthStores({ dbName })` | `registerJwtAuthBackseat` | `/auth` | `RestAuthConfig`: `credentials`, `store` (refresh), secrets, + optional `basePath`, `paths` |
+| `@eristack/access/jwt-auth` | `createBackseatJwtAuthStores()` → `{ backseatStore, credentials, refreshTokens }` | `createIndexedDbJwtAuthStores({ dbName })` | `registerJwtAuthBackseat` | `/auth` | `RestAuthConfig`: `credentials`, `store` (refresh), secrets, + optional `basePath`, `paths` |
 | `@eristack/doc-number` | `createBackseatDocNumberStores()` → `{ backseatStore, formats, sequences }` | `createIndexedDbDocNumberStores({ dbName })` | `registerDocNumberBackseat` | `/doc-number` | `RestDocNumberConfig`: `formats`, `sequences`, + optional `basePath`, `paths` |
 | `@eristack/qups` | `createBackseatQupsStores()` → `{ backseatStore, profiles, lines }` | `createIndexedDbQupsStores({ dbName })` | `registerQupsBackseat` | `/qups` | `CreateQupsOptions` or prebuilt `qups`, + optional `basePath` |
 | `@eristack/stock-movement` | `createBackseatStockMovementStores()` → `{ backseatStore, ledger, movement }` | `createIndexedDbStockMovementStores({ dbName })` | `registerStockMovementBackseat` | `/stock-movement` | `movement` instance or built from stores, + optional `basePath` |
@@ -184,9 +184,9 @@ Use **one shared** `dbName` across `createIndexedDb*…()` calls so all packages
 | `@eristack/valuations` | `createBackseatValuationsStores()` → `{ backseatStore, ledger, layers }` | `createIndexedDbValuationsStores({ dbName })` | `registerValuationsBackseat` | `/valuations` | **`method`** (FIFO/LIFO/…), optional `engine`, + optional `basePath` |
 | `@eristack/hash-chained-ledger` | `createBackseatHashChainedLedgerStores()` → `{ backseatStore, ledger }` | `createIndexedDbHashChainedLedgerStores({ dbName })` | `registerHashChainedLedgerBackseat` | `/ledger` | optional `ledger` config, + optional `basePath` |
 | `@eristack/data-grid` | `createBackseatDataGridContext()` → `{ backseatStore }` | `createIndexedDbDataGridContext({ dbName })` | `registerDataGridBackseat` / `registerDataGridBackseatRoute` | per route | `{ routes: [{ path, name, loader }] }` — grid has no dedicated store |
-| `@eristack/rbac` | `createBackseatRbacStores()` → `{ backseatStore, rbac }` | `createIndexedDbRbacStores({ dbName })` | `registerRbacBackseat` | `/rbac` | `RbacConfig` fields or prebuilt `rbac`, + optional `basePath` |
-| `@eristack/abac` | `createBackseatAbacContext()` → `{ backseatStore }` | `createIndexedDbAbacContext({ dbName })` | `registerAbacBackseat` | `/abac` | `abac` instance (policies are code-registered), + optional `basePath` |
-| `@eristack/pbac` | `createBackseatPbacContext()` → `{ backseatStore }` | `createIndexedDbPbacContext({ dbName })` | `registerPbacBackseat` | `/pbac` | `pbac` instance, + optional `basePath` |
+| `@eristack/access/rbac` | `createBackseatRbacStores()` → `{ backseatStore, rbac }` | `createIndexedDbRbacStores({ dbName })` | `registerRbacBackseat` | `/rbac` | `RbacConfig` fields or prebuilt `rbac`, + optional `basePath` |
+| `@eristack/access/abac` | `createBackseatAbacContext()` → `{ backseatStore }` | `createIndexedDbAbacContext({ dbName })` | `registerAbacBackseat` | `/abac` | `abac` instance (policies are code-registered), + optional `basePath` |
+| `@eristack/access/pbac` | `createBackseatPbacContext()` → `{ backseatStore }` | `createIndexedDbPbacContext({ dbName })` | `registerPbacBackseat` | `/pbac` | `pbac` instance, + optional `basePath` |
 | `@eristack/epoch` | `createBackseatEpochStores()` → `{ backseatStore, epochStore }` | `createIndexedDbEpochStores({ dbName })` | `registerEpochBackseat` | `/epoch` | optional prebuilt `epoch`, + optional `basePath` |
 | `@eristack/files/file-manager` | `createBackseatFileManagerStores()` → `{ backseatStore, fileManager, driver }` | `createIndexedDbFileManagerStores({ dbName })` | `registerFileManagerBackseat` | `/files` | optional prebuilt `fileManager`, + optional `basePath`, `maxPresignBytes` |
 
@@ -210,11 +210,11 @@ Single IndexedDB database (`dbName` must match across factories), jwt-auth + doc
 
 ```ts
 import { createBackseat } from "@eristack/backseat";
-import { createJwtAuth } from "@eristack/jwt-auth";
+import { createJwtAuth } from "@eristack/access/jwt-auth";
 import { createDocNumber } from "@eristack/doc-number";
-import { createIndexedDbJwtAuthStores } from "@eristack/jwt-auth/backseat/store";
+import { createIndexedDbJwtAuthStores } from "@eristack/access/jwt-auth/backseat/store";
 import { createIndexedDbDocNumberStores } from "@eristack/doc-number/backseat/store";
-import { registerJwtAuthBackseat } from "@eristack/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/access/jwt-auth/backseat";
 import { registerDocNumberBackseat } from "@eristack/doc-number/backseat";
 
 const dbName = "my-erp";
@@ -261,7 +261,7 @@ export { jwtAuth, docNumber };
 ### 3.4 jwt-auth Backseat detail
 
 ```ts
-import { registerJwtAuthBackseat } from "@eristack/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/access/jwt-auth/backseat";
 
 registerJwtAuthBackseat(api, {
   credentials,
@@ -278,7 +278,7 @@ registerJwtAuthBackseat(api, {
 });
 ```
 
-Routes registered via `@eristack/backseat/adapters` REST bridge (same shapes as `@eristack/jwt-auth/rest`).
+Routes registered via `@eristack/backseat/adapters` REST bridge (same shapes as `@eristack/access/jwt-auth/rest`).
 
 ### 3.5 doc-number Backseat detail
 

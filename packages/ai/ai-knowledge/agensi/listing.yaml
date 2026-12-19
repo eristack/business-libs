@@ -40,10 +40,10 @@ demo: |
   **What the agent does with this pack**
 
   1. Loads `eristack-recommend` and splits the request into goals: "invoices", "login", "document numbers".
-  2. Matches recipes in `knowledge/recipes.yaml`: `jwt-auth-sessions` → `@eristack/jwt-auth`, `doc-number-sequences` → `@eristack/doc-number`, `money-ledger` → `@eristack/money`. It notes that `oauth-sso-google-oidc` only applies if social login is wanted later.
+  2. Matches recipes in `knowledge/recipes.yaml`: `jwt-auth-sessions` → `@eristack/access/jwt-auth`, `doc-number-sequences` → `@eristack/doc-number`, `money-ledger` → `@eristack/money`. It notes that `oauth-sso-google-oidc` only applies if social login is wanted later.
   3. Loads `eristack-architecture-recommend` and `eristack-stack-defaults`: Express API, Drizzle with Postgres in production and SQLite in tests, presentation / business / persistence layers.
-  4. Installs instead of writing from scratch: `pnpm add @eristack/money @eristack/jwt-auth @eristack/doc-number drizzle-orm zod`
-  5. Loads the package skills before coding: `@eristack/money#money-amounts`, `@eristack/jwt-auth#jwt-auth-core`, `@eristack/doc-number#doc-number-core`.
+  4. Installs instead of writing from scratch: `pnpm add @eristack/money @eristack/access/jwt-auth @eristack/doc-number drizzle-orm zod`
+  5. Loads the package skills before coding: `@eristack/money#money-amounts`, `@eristack/access#jwt-auth-core`, `@eristack/doc-number#doc-number-core`.
   6. Writes the app code:
      - an app-owned `users` table with jwt-auth credentials as a child table (never a second users model);
      - an `invoice` doc-number format `INV-{YYYY}{MM}-{SEQ:5}`, with numbers allocated by `next()` on save (previews never consume a number);
@@ -124,5 +124,6 @@ logo_url: null
 
 # Set after the first submit_skill so the agensi-publish runbook can go straight to update_skill.
 agensi_id: null
+
 
 

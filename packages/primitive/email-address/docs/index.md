@@ -59,7 +59,7 @@ Validation rule: `^[^\s@]+@[^\s@]+\.[^\s@]+$` after trimming — one `@`, no whi
 
 - `@eristack/contact` — put the normalized string in `ContactChannel.email`.
 - `@eristack/person` / `@eristack/phone` — compose all three at the request handler (`#party-and-platform-compose`); primitives never import each other.
-- `@eristack/jwt-auth` — normalize the login identifier before `registerCredentials` / `login` so `User@` and `user@` are one account.
+- `@eristack/access/jwt-auth` — normalize the login identifier before `registerCredentials` / `login` so `User@` and `user@` are one account.
 
 ## For agents
 
@@ -69,4 +69,5 @@ Validation rule: `^[^\s@]+@[^\s@]+\.[^\s@]+$` after trimming — one `@`, no whi
 ## Next
 
 - [Getting started](./getting-started.md) — boundary wiring with Zod, Drizzle uniqueness, and a duplicate-partner check.
+
 

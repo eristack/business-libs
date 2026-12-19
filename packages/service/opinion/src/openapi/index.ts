@@ -3,8 +3,8 @@ import {
   type OpenApiDocument,
   type OpenApiEmitOptions,
 } from "@eristack/rest";
-import { openApiPolicyRegistryExtensions } from "@eristack/pbac";
-import type { PolicyRegistryOpenApi } from "@eristack/pbac";
+import { openApiPolicyRegistryExtensions } from "@eristack/access/pbac";
+import type { PolicyRegistryOpenApi } from "@eristack/access/pbac";
 import {
   createDocumentRoutes,
   type CreateDocumentRoutesOptions,
@@ -52,3 +52,4 @@ export function documentRoutesOpenApiDocument(
     ...openApiPolicyRegistryExtensions(options.policyRegistry),
   };
 }
+

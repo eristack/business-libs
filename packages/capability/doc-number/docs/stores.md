@@ -94,7 +94,7 @@ export const docNumber = createDocNumber({
 });
 ```
 
-Dialects: **`pgsql`** | `mysql` | `sqlite`. (`pgsql`, not `postgres` — the spelling matches [`@eristack/jwt-auth`](/docs/jwt-auth) and the rest of the stack.)
+Dialects: **`pgsql`** | `mysql` | `sqlite`. (`pgsql`, not `postgres` — the spelling matches [`@eristack/access/jwt-auth`](/docs/jwt-auth) and the rest of the stack.)
 
 Both table factories take an optional table name if the defaults clash with your schema:
 
@@ -242,3 +242,4 @@ An upsert-with-increment like this is atomic in one statement and is the stronge
 - [Sequencing](./sequencing.md) — gaps, backfills, and what "atomic" buys you
 - [Formats & listing](./formats-and-listing.md) — the format CRUD surface
 - [HTTP & UI adapters](./http-and-ui.md) — exposing configuration to admins
+

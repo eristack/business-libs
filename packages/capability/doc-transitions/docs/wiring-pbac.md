@@ -13,7 +13,7 @@ pnpm add @eristack/doc-transitions @eristack/pbac
 ## Register a preset
 
 ```ts
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 import {
   journalGraph,
   registerTransitionGraph,
@@ -42,7 +42,7 @@ await pbac.authorize(policyId, {
 });
 ```
 
-On denial, throw your HTTP adapter’s policy error (`409` business policy or `403` — match app convention via `@eristack/pbac` Express/Nest guards).
+On denial, throw your HTTP adapter’s policy error (`409` business policy or `403` — match app convention via `@eristack/access/pbac` Express/Nest guards).
 
 ## Manual policy (no register helper)
 
@@ -83,7 +83,7 @@ Use in-memory PBAC in unit tests — no Drizzle required:
 
 ```ts
 import { describe, it, expect } from "vitest";
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 import { decisionGraph, registerTransitionGraph, transitionPolicyId } from "@eristack/doc-transitions";
 
 it("allows approve from pending", async () => {
@@ -97,3 +97,4 @@ it("allows approve from pending", async () => {
 ```
 
 Production persistence stays Drizzle-first in the app; policies remain pure functions.
+

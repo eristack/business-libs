@@ -7,11 +7,12 @@
     "lib": ["ES2022", "DOM"],
     "types": ["node"],
     "paths": {
-      "@eristack/pbac/backseat": ["./peer-stubs/pbac-backseat.d.ts"],
+      "@eristack/access/pbac/backseat": ["./peer-stubs/pbac-backseat.d.ts"],
       "@eristack/epoch/backseat": ["./peer-stubs/epoch-backseat.d.ts"],
       "@eristack/qups/backseat": ["./peer-stubs/qups-backseat.d.ts"],
-      "@eristack/jwt-auth/backseat": ["./peer-stubs/jwt-auth-backseat.d.ts"]
+      "@eristack/access/jwt-auth/backseat": ["./peer-stubs/jwt-auth-backseat.d.ts"]
     }
   },
   "include": ["src"]
 }
+

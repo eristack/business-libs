@@ -16,7 +16,7 @@ sources:
 Import a preset graph and register it on PBAC — do not reinvent status vocabularies.
 
 ```ts
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 import { publicationGraph, registerTransitionGraph } from "@eristack/doc-transitions";
 
 const pbac = createPbac();
@@ -41,3 +41,4 @@ Mutations that change status use **`PATCH /:id/:action`** where `:action` matche
 2. `registerTransitionGraph(pbac, { entityKey, graph })`.
 3. Guard PATCH handlers with `pbac.authorize(transitionPolicyId(entityKey, graph.id), { action, document })`.
 4. Keep money/qty/date fields string-first — transitions only gate status commands.
+

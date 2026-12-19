@@ -29,7 +29,7 @@ const router = createOpinionRouter({
 
 ## PATCH transitions
 
-`:action` names must match `@eristack/doc-transitions` graphs (`post`, `submit`, `approve`, …). Guard with `@eristack/pbac` `authorize` before mutating.
+`:action` names must match `@eristack/doc-transitions` graphs (`post`, `submit`, `approve`, …). Guard with `@eristack/access/pbac` `authorize` before mutating.
 
 **Masters are not documents:** chart accounts, categories, money instruments, and partner stubs in cashbook apps use normal CRUD + epoch — not opinion `PATCH /:id/:action` or pbac on every master PATCH. See `@eristack/ai-knowledge#ledger-first`.
 
@@ -40,3 +40,4 @@ const router = createOpinionRouter({
 3. List handler returns data-grid envelope; include epoch headers or query param.
 4. Never use raw number literals for money — `@eristack/money` strings in JSON.
 5. Compose OpenAPI with `@eristack/opinion/openapi` + `@eristack/rest` `mergeOpenApiDocuments`.
+

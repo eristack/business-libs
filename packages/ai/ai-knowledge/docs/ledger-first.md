@@ -28,13 +28,13 @@ description: Canonical guide for personal finance and cashbook products that pos
 4. `@eristack/timestamp#timestamp-core` — wall value dates + `asInstant()` on writes
 5. `@eristack/fiscal-calendar#fiscal-calendar-core` — `findPeriodForDate` / `assertPeriodOpen`
 6. `@eristack/epoch#epoch-core` — one epoch key per aggregate (accounts, transactions); bump after writes
-7. `@eristack/jwt-auth` + `@eristack/rbac` when the app has login
+7. `@eristack/access/jwt-auth` + `@eristack/access/rbac` when the app has login
 
 ## Masters vs documents
 
-**Masters** (accounts, categories, instruments, partners in a cashbook) are app-owned CRUD + epoch bump — not `@eristack/pbac` document graphs or `@eristack/opinion` PATCH `/:id/:action` workflows.
+**Masters** (accounts, categories, instruments, partners in a cashbook) are app-owned CRUD + epoch bump — not `@eristack/access/pbac` document graphs or `@eristack/opinion` PATCH `/:id/:action` workflows.
 
-Reserve `@eristack/doc-transitions` / `@eristack/pbac` for true documents (invoices, journals as documents if you model them that way).
+Reserve `@eristack/doc-transitions` / `@eristack/access/pbac` for true documents (invoices, journals as documents if you model them that way).
 
 ## TanStack Query + epoch
 
@@ -48,7 +48,7 @@ Mount `@eristack/rest` with `mountExpressRest(app, { router, mountPath: "/api" }
 
 ## JWT + Vite dev
 
-Login is **`POST /auth/login`** (not under `/api`). Proxy both `/auth` and `/api` in Vite — see `@eristack/jwt-auth` dual-target doc.
+Login is **`POST /auth/login`** (not under `/api`). Proxy both `/auth` and `/api` in Vite — see `@eristack/access/jwt-auth` dual-target doc.
 
 ## Chart posting tree (roadmap)
 

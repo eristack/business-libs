@@ -11,8 +11,8 @@ import {
   type AnyCredentialsTable,
   type AnyRefreshTokenTable,
   type DrizzleDialect,
-} from "@eristack/jwt-auth/drizzle";
-import { createRbacTables, type RbacTables } from "@eristack/rbac/drizzle";
+} from "@eristack/access/jwt-auth/drizzle";
+import { createRbacTables, type RbacTables } from "@eristack/access/rbac/drizzle";
 import type { AppDbDialect } from "../dialect.js";
 
 export type CreateEristackSpineTablesOptions = {
@@ -77,3 +77,4 @@ export function createEristackSpineTables(
     ...(backseat ? { backseatDocuments: backseat.documents } : {}),
   } as EristackSpineTables;
 }
+

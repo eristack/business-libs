@@ -101,7 +101,7 @@ const grid = createDataGrid(sessionDataGridSchema);
 return grid.applyInMemory(sessions, query, (row, field) => row[field]);
 ```
 
-This is what `@eristack/jwt-auth` `listSessions` does. Same `DataGridResult` envelope as SQL lists.
+This is what `@eristack/access/jwt-auth` `listSessions` does. Same `DataGridResult` envelope as SQL lists.
 
 ## Recipe: draft/commit filter modal + search
 
@@ -220,3 +220,4 @@ const query = grid.parse({
 });
 return listOrders(db, query);
 ```
+

@@ -26,8 +26,8 @@ Headless **outbound messaging** for ERP apps: one hub, many vendor drivers, idem
 
 | Need | Package |
 | --- | --- |
-| Who receives the message (logged-in user) | Your users table + [`@eristack/jwt-auth`](/docs/jwt-auth) |
-| SSO instead of magic link | [`@eristack/oauth`](/docs/oauth/getting-started) → `issueTokens` |
+| Who receives the message (logged-in user) | Your users table + [`@eristack/access/jwt-auth`](/docs/jwt-auth) |
+| SSO instead of magic link | [`@eristack/access/oauth`](/docs/oauth/getting-started) → `issueTokens` |
 | Payment receipt email | This package + [`@eristack/payments/payment-manager`](/docs/payments/payment-manager) events in your app |
 
 ## Docs map
@@ -38,5 +38,6 @@ Headless **outbound messaging** for ERP apps: one hub, many vendor drivers, idem
 | [Vendors](./vendors.md) | Pick SendGrid vs Twilio vs Meta |
 | [Webhooks](./webhooks.md) | Delivery status callbacks |
 | [Database](./database.md) | Drizzle tables |
+
 
 

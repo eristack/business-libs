@@ -32,12 +32,12 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Layer | Packages |
 | --- | --- |
 | Engine | `@eristack/backseat` IndexedDB + `registerRoute` / `store.atomic()` / `listRoutes()` / `jsonError()` |
-| Auth | `@eristack/jwt-auth/backseat` — see jwt-auth dual-target |
+| Auth | `@eristack/access/jwt-auth/backseat` — see jwt-auth dual-target |
 | Lines / pricing | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
 | Money / dates | `@eristack/money`, `@eristack/timestamp` (wall mode — never `Date` for ETD/due) |
 | Numbers | `@eristack/doc-number` (`timezone` on yearly formats) |
 | Lists | `@eristack/data-grid/backseat` — `executeBackseatList` + `type: wall` |
-| Access | `@eristack/rbac`, `@eristack/abac` (`attrs.assignmentPairMatch`), `@eristack/pbac` |
+| Access | `@eristack/access/rbac`, `@eristack/access/abac` (`attrs.assignmentPairMatch`), `@eristack/access/pbac` |
 | Cache | `@eristack/epoch` — `bumpMany` after writes |
 | Version | App `version` on aggregates — `versionConflict()` on PATCH |
 | Workspace | `@eristack/ui/multitab` (optional) |
@@ -50,7 +50,7 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 4. `@eristack/money#money-amounts` + `#money-ledger`
 5. `@eristack/doc-number#doc-number-core`
 6. `@eristack/data-grid#data-grid-core`
-7. `@eristack/rbac#rbac-core`, `@eristack/abac#abac-core`, `@eristack/pbac#pbac-core`
+7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
 8. `@eristack/timestamp#timestamp-core`, `@eristack/epoch#epoch-core`
 9. `@eristack/ai-knowledge#optimistic-document-version`, `#http-errors`
 
@@ -63,7 +63,7 @@ Mount pbac + epoch + qups (+ optional jwt) in one call; app routes, doc-number, 
 ```ts
 import { createBackseat } from "@eristack/backseat";
 import { registerHorizonDocumentSpine, loadHorizonASeedV1 } from "@eristack/backseat/seeds";
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 
 const api = createBackseat({ store, baseUrl: "/api" });
 const pbac = createPbac();
@@ -82,7 +82,7 @@ await registerHorizonDocumentSpine(api, {
 await api.store.importSnapshot(loadHorizonASeedV1());
 ```
 
-Install optional peers you register (`@eristack/pbac`, `@eristack/epoch`, `@eristack/qups`, `@eristack/jwt-auth`, `@eristack/doc-number`, `@eristack/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
+Install optional peers you register (`@eristack/access/pbac`, `@eristack/epoch`, `@eristack/qups`, `@eristack/access/jwt-auth`, `@eristack/doc-number`, `@eristack/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
 
 ---
 
@@ -144,7 +144,7 @@ Client test: open two tabs, save both → second gets `CONFLICT_VERSION`. See [h
 Enforce Role × Branch × Trade on the **list source**, not only the React sidebar:
 
 ```ts
-import { matchesAssignmentPair } from "@eristack/abac";
+import { matchesAssignmentPair } from "@eristack/access/abac";
 
 executeBackseatList({
   store,
@@ -215,7 +215,7 @@ Document seed ids in README so agents replay PATCH demos consistently.
 
 Production wiring guides (copy-paste end-to-end):
 
-- `@eristack/jwt-auth` → `docs/wiring-production.md`
+- `@eristack/access/jwt-auth` → `docs/wiring-production.md`
 - `@eristack/doc-number` → `docs/wiring-production.md`
 - `@eristack/money` → `docs/wiring-production.md`
 - `@eristack/data-grid` → `docs/wiring-production.md`

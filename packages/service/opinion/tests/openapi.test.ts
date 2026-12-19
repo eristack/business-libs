@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPbac, exportPolicyRegistryForOpenApi } from "@eristack/pbac";
+import { createPbac, exportPolicyRegistryForOpenApi } from "@eristack/access/pbac";
 import { documentRoutesOpenApiDocument } from "../src/openapi/index.js";
 
 describe("documentRoutesOpenApiDocument", () => {
@@ -18,3 +18,4 @@ describe("documentRoutesOpenApiDocument", () => {
     expect(doc["x-eristack-transition-actions"]).toEqual(["approve", "submit"]);
   });
 });
+

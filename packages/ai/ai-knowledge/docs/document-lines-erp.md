@@ -20,8 +20,8 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 | Money / FX | `@eristack/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
 | Document numbers | `@eristack/doc-number` — `{YYYY}` + optional `scope` per branch |
 | Lists | `@eristack/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
-| Status rules | `@eristack/pbac` — `documents.transitions()` |
-| Access | `@eristack/rbac` + `@eristack/abac` (`assignmentPairMatch`) |
+| Status rules | `@eristack/access/pbac` — `documents.transitions()` |
+| Access | `@eristack/access/rbac` + `@eristack/access/abac` (`assignmentPairMatch`) |
 | Mock API | `@eristack/backseat` — `atomic()`, `listRoutes()`, `jsonError()` |
 | Dates | `@eristack/timestamp` — wall mode for ETD/due; instant for posted_at |
 | Cache | `@eristack/epoch` — `bumpMany` after writes |
@@ -165,7 +165,7 @@ Epoch bumps **after** atomic — separate store.
 
 ```ts
 import { executeBackseatList } from "@eristack/data-grid/backseat";
-import { matchesAssignmentPair } from "@eristack/abac";
+import { matchesAssignmentPair } from "@eristack/access/abac";
 
 const result = await executeBackseatList({
   store: api.store,
@@ -281,4 +281,4 @@ Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tab
 - [backseat-then-backend](./backseat-then-backend.md) — Horizon A → B
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` / 409
 - [http-errors](./http-errors.md) — unified error envelope
-- `@eristack/qups#qups-line`, `@eristack/pbac#pbac-core`
+- `@eristack/qups#qups-line`, `@eristack/access#pbac-core`

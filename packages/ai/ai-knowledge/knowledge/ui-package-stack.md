@@ -111,7 +111,7 @@ import { BusinessPolicyGate } from "@eristack/ui/policy-ui";
 </DocShell>
 ```
 
-Wire `allowed` from `@eristack/rbac/react` `useCan` and `@eristack/pbac/react` `useBusinessPolicy` when adapters are mounted.
+Wire `allowed` from `@eristack/access/rbac/react` `useCan` and `@eristack/access/pbac/react` `useBusinessPolicy` when adapters are mounted.
 
 ### 4. Optional multitab + command palette
 
@@ -182,6 +182,7 @@ Each UI library has `packages/ui/<name>/docs/getting-started.md` — install lin
 - `@eristack/ui/line-grid` composes the operator later; v0.1 documents the contract (`commit` → `patchLine`).
 - Stay table-agnostic (descriptor + `(row, col)`). Native text cells first; Select implements `SpreadsheetCellEditor`.
 - Name collision: `@eristack/files/spreadsheet-render` is **xlsx/csv export only**.
+
 
 
 

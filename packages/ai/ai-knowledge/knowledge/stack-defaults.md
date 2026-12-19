@@ -79,7 +79,7 @@ Do not invent alternate Express/Nest/React wiring when an Eristack example alrea
 
 ## Auth
 
-- `@eristack/jwt-auth` for access JWT + opaque refresh rotation
+- `@eristack/access/jwt-auth` for access JWT + opaque refresh rotation
 - Register credentials against an existing app user subject
 - Store refresh token **hashes**, not plaintext
 - Treat refresh reuse detection as a security signal (revoke family)
@@ -115,3 +115,4 @@ Production paths stay **`./drizzle`**, **`./express`**, **`./react`**. Full spin
 - Publishing follows Version Packages → merge to `main`
 
 **Private product monorepos** (deploy-only, no npm): use `@eristack/local-monorepo-versioning` and `version.lock.json` — recipe *local-monorepo-versioning* · not Changesets (see `dev-conventions.md`).
+

@@ -3,7 +3,7 @@ import { drizzle } from "drizzle-orm/better-sqlite3";
 import { sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { and } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { assignmentScopePrefilter } from "../../abac/src/core/assignment-scope.js";
+import { assignmentScopePrefilter } from "../../../groups/access/src/abac/core/assignment-scope.js";
 import { assignmentScopeWhere } from "../src/drizzle/assignment-scope.js";
 
 const jobs = sqliteTable("jobs", {

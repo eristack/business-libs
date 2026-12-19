@@ -4,6 +4,7 @@ import { eristackTsupOptions } from "../../../tooling/config/tsup.mjs";
 export default defineConfig(
   eristackTsupOptions({
     entry: ["src/index.ts"],
-    external: ["@eristack/pbac"],
+    external: ["@eristack/access/pbac"],
   }),
 );
+

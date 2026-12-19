@@ -17,7 +17,7 @@ sources:
 
 Load `@eristack/drizzle#drizzle-core` when wiring code; this skill is the policy boundary.
 
-1. **Never** open connections inside `@eristack/jwt-auth`, epoch, tax, or other table packages.
+1. **Never** open connections inside `@eristack/access/jwt-auth`, epoch, tax, or other table packages.
 2. **`openDrizzle({ schema, migrationsFolder })`** once — module scope or Nest `useFactory`.
 3. **`@eristack/drizzle/kit-helpers`** for two migration trees (sqlite tests, pgsql prod).
 4. **B4** one collection declaration — wait until B3 step 2 column helpers exist.
@@ -25,4 +25,5 @@ Load `@eristack/drizzle#drizzle-core` when wiring code; this skill is the policy
 ```ts
 const { db, location } = await openDrizzle({ schema, migrationsFolder: { sqlite: "…", pgsql: "…" } });
 ```
+
 

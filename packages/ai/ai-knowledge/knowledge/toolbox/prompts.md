@@ -45,7 +45,7 @@ Load @eristack/money#money-amounts and #money-ledger before coding.
 
 ```text
 Add login + refresh sessions.
-- Use @eristack/jwt-auth; credentials are a child of our users table.
+- Use @eristack/access/jwt-auth; credentials are a child of our users table.
 - Drizzle dialect "pgsql" if Postgres.
 - Follow @eristack/ai-knowledge#app-wiring — do not invent a new adapter shape.
 Load jwt-auth-core then jwt-auth-adapters.

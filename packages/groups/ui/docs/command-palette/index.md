@@ -53,7 +53,7 @@ useHotkey("mod+k", palette.togglePalette);
 - TanStack Router — build commands from the route tree; `navigate()` then `closePalette()`.
 - `@eristack/ui/multitab` — "open in new tab" commands.
 - `@eristack/ui/design-system` — `hsl(var(--erista-color-background))`, `--erista-radius` for the panel.
-- `@eristack/rbac` / `@eristack/ui/policy-ui` — filter commands by `useCan` before rendering.
+- `@eristack/access/rbac` / `@eristack/ui/policy-ui` — filter commands by `useCan` before rendering.
 
 ## For agents
 
@@ -63,4 +63,5 @@ useHotkey("mod+k", palette.togglePalette);
 ## Next
 
 - [Getting started](./getting-started.md) — global shortcut hook, command manifest from routes, search input + arrow-key list, Escape handling, CSS.
+
 

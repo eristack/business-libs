@@ -74,4 +74,5 @@ End-to-end orders list (join + aggregate projection, Express middleware, React):
 
 ## Consumers
 
-`@eristack/jwt-auth` sessions and `@eristack/doc-number` formats list through the same `DataGridResult` contract.
+`@eristack/access/jwt-auth` sessions and `@eristack/doc-number` formats list through the same `DataGridResult` contract.
+

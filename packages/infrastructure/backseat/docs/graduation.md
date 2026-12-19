@@ -107,7 +107,7 @@ When production backend ships, replace prototype logic with Eristack libraries:
 | `stockMovements` documents | `@eristack/stock-movement` |
 | Ad-hoc doc numbers | `@eristack/doc-number` |
 | List filters | `@eristack/data-grid` |
-| Auth stub | `@eristack/jwt-auth` + `@eristack/rbac` |
+| Auth stub | `@eristack/access/jwt-auth` + `@eristack/access/rbac` |
 
 Backseat never replaces these — it lets you **defer** them until UX is proven.
 
@@ -116,3 +116,4 @@ Backseat never replaces these — it lets you **defer** them until UX is proven.
 - [Vision](./vision.md) — non-goals
 - [Controllers](./controllers.md) — where business rules live during prototype
 - [Devtools](./devtools.md) — export snapshots for handoff
+

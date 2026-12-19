@@ -11,7 +11,7 @@ That last sentence is the whole scope decision: this is the **right default for 
 
 ## Use it when
 
-- Protecting partner routes before `@eristack/api-key` (per IP) and after (per key).
+- Protecting partner routes before `@eristack/access/api-key` (per IP) and after (per key).
 - Throttling expensive endpoints (exports, PDF renders, search) on a single-instance deployment.
 - Tests and Backseat prototypes that need real 429 behaviour.
 
@@ -60,7 +60,7 @@ Fixed window anchored at the **first request** for a key: the first `check("k")`
 
 ## Works with
 
-- `@eristack/api-key` — `rate-limit (IP) → api-key → rate-limit (keyId) → idempotency` on partner routes (`platform-api-guard`).
+- `@eristack/access/api-key` — `rate-limit (IP) → api-key → rate-limit (keyId) → idempotency` on partner routes (`platform-api-guard`).
 - `@eristack/vercel-adapters` — a Vercel function instance is a single process; in-memory is fine per instance, but limits are per-instance.
 - `@eristack/logger` — log `key` + `remaining` on 429 for tuning.
 
@@ -72,3 +72,4 @@ Fixed window anchored at the **first request** for a key: the first `check("k")`
 ## Next
 
 - [Getting started](./getting-started.md) — Express middleware with standard headers, per-IP vs per-key, memory bounds, and a Redis adapter sketch.
+

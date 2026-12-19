@@ -25,7 +25,7 @@ Frontend-first **fake backend** in the browser — store + router + **your** con
 ## When not to use
 
 - Production persistence → Drizzle + Postgres
-- Auth → `@eristack/jwt-auth`
+- Auth → `@eristack/access/jwt-auth`
 - Rigid CRUD-only assumption → use custom controllers for workflows
 
 ## Package map
@@ -108,3 +108,4 @@ Reset, re-seed (`createBackseat({ seed })`), insert JSON docs, export/import sna
 Swap `queryFn` to real REST client; keep query keys. Agents read `controllers.ts` + snapshots — **no** shared OpenAPI contract from Backseat.
 
 Full guides: `docs/controllers.md`, `docs/graduation.md`, `docs/api-reference.md`.
+

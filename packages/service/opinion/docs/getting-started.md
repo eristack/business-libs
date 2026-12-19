@@ -26,7 +26,7 @@ pnpm add @eristack/doc-transitions @eristack/pbac @eristack/data-grid @eristack/
 | `PATCH` | `/:id/:action` | Status transition (`post`, `submit`, …) |
 | `DELETE` | `/:id` | Soft-delete / cancel |
 
-Status actions match `@eristack/doc-transitions` preset graphs + `@eristack/pbac` policies.
+Status actions match `@eristack/doc-transitions` preset graphs + `@eristack/access/pbac` policies.
 
 ## Express
 
@@ -88,3 +88,4 @@ const spec = mergeOpenApiDocuments(
 - [Route map](./route-map.md) — full path/param rules
 - [OpenAPI compose](./openapi-compose.md) — multi-resource specs
 - [Errors & epoch](./errors-and-epoch.md) — versioning and cache policy
+

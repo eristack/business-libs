@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 import {
   PRESET_GRAPHS,
   actionsForStatus,
@@ -94,3 +94,4 @@ describe("registerTransitionGraph", () => {
     expect(denied.allowed).toBe(false);
   });
 });
+

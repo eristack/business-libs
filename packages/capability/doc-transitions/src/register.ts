@@ -4,7 +4,7 @@ import {
   type Pbac,
   type PbacPolicy,
   type TransitionTable,
-} from "@eristack/pbac";
+} from "@eristack/access/pbac";
 import type { TransitionGraph, TransitionGraphMeta } from "./types.js";
 
 /** PBAC table — terminal statuses with no outgoing actions are omitted. */
@@ -77,3 +77,4 @@ export function isTerminalStatus(
   const actions = graph.table[status];
   return actions != null && actions.length === 0;
 }
+

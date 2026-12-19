@@ -85,7 +85,7 @@ async function assertPostable(tenantId: string, postingDate: string) {
 }
 ```
 
-Wrap this as a `@eristack/pbac` policy if postings go through document transitions; return the unified 409 envelope (`#http-errors`).
+Wrap this as a `@eristack/access/pbac` policy if postings go through document transitions; return the unified 409 envelope (`#http-errors`).
 
 ## From `@eristack/timestamp` and back
 
@@ -130,3 +130,4 @@ it("skips weekends and holidays", () => {
   expect(cal.addBusinessDays("2026-12-28", -1)).toBe("2026-12-24");
 });
 ```
+
