@@ -147,7 +147,11 @@ for (const r of rows) {
       r.status === "backseat-adapter" &&
       temporaryBackseatExport(r) &&
       current.has(temporaryBackseatExport(r));
-    if (!migrated && !dropped && !backseatTemp) {
+    const backseatModulePorted =
+      r.status === "port" &&
+      r.new?.startsWith("@eristack/backseat/modules/") &&
+      current.has(r.new);
+    if (!migrated && !dropped && !backseatTemp && !backseatModulePorted) {
       errors.push(`${where}: old ${r.old} is not a current export`);
     }
   }
@@ -174,6 +178,9 @@ if (checkNew) {
   for (const r of rows) {
     if (!r.new || r.status === "dropped" || r.status === "planner-assigned-PLANNER-SPLIT") continue;
     if (groupPrefix && !r.new.startsWith(`${groupPrefix}/`) && r.new !== groupPrefix) continue;
+    if (groupFilter === "backseat") {
+      if (!r.new.startsWith("@eristack/backseat/modules/") || r.status !== "port") continue;
+    }
     const parts = r.new.split("/");
     const name = parts.slice(0, 2).join("/");
     const key = parts.length > 2 ? `./${parts.slice(2).join("/")}` : ".";
