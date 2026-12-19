@@ -916,311 +916,41 @@ parseAdminDivisionCode(code).segments.district // "3171010"`,
     },
   },
   {
-    slug: "doc-number",
-    name: "@eristack/doc-number",
-    title: "Doc Number",
+    slug: "business",
+    name: "@eristack/business",
+    title: "Business",
     category: "capability" as const,
-    directory: "packages/capability/doc-number",
-    href: "/doc-number",
-    docsHref: "/docs/doc-number",
-    tagline: "Token-pattern document numbers with period resets.",
+    directory: "packages/groups/business",
+    href: "/business",
+    docsHref: "/docs/business",
+    tagline: "QUPS, doc numbers, ledgers, valuations, and ERP routes — import by subpath only.",
     description:
-      "Token-pattern document numbers with period resets, FormatStore / SequenceStore, and headless Drizzle / REST / Express / Nest / React format-config adapters.",
+      "Group package: `@eristack/business/qups`, `/tax`, `/rounding-policy`, `/doc-number`, `/doc-transitions`, `/hash-chained-ledger`, `/financial-ledger`, `/stock-movement`, `/valuations`, and `/opinion` (HTTP route table).",
     status: "alpha" as const,
-    install: "pnpm add @eristack/doc-number",
+    install: "pnpm add @eristack/business",
     highlights: [
       {
-        title: "Token DSL",
-        body: "{YYYY}/{MM}/{SEQ:5} and friends — ERP-friendly formats without a config maze.",
+        title: "Line economics",
+        body: "QUPS two-of-three pricing, tax schedules, and rounding policies on @eristack/money strings.",
       },
       {
-        title: "Sequence stores",
-        body: "Peek and allocate sequences with period resets your domain controls.",
+        title: "Audit ledgers",
+        body: "Hash-chained qty/value primitives with financial, stock, and valuation engines on Drizzle.",
       },
       {
-        title: "Format-config adapters",
-        body: "Optional Drizzle/REST/Express/Nest/React shells for settings UIs — not every create path.",
+        title: "Document spine",
+        body: "Doc numbers, PBAC transition presets, and opinionated REST route tables for ERP documents.",
       },
     ],
     sample: {
-      filename: "invoice-number.ts",
+      filename: "business-line.ts",
       language: "ts",
-      code: `import { createDocNumber } from "@eristack/doc-number"
+      code: `import { calculateLine } from "@eristack/business/qups"
+import { createDocNumber } from "@eristack/business/doc-number"
+import { createFinancialLedger } from "@eristack/business/financial-ledger"
 
-const docs = createDocNumber({ store, sequences })
-const next = await docs.next("invoice")`,
-    },
-  },
-  {
-    slug: "qups",
-    name: "@eristack/qups",
-    title: "QUPS",
-    category: "capability" as const,
-    directory: "packages/capability/qups",
-    href: "/qups",
-    docsHref: "/docs/qups",
-    tagline: "Quantity, unit price, subtotal — two sources of truth.",
-    description:
-      "Business line pricing on @eristack/money: QUPS with two sources of truth, modifiers, tax, and Drizzle column injection into your detail tables (alongside itemId).",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/qups",
-    highlights: [
-      {
-        title: "Two of three",
-        body: "Pick which pair is authoritative; the third is derived without float loss (10÷3 stays 10/3).",
-      },
-      {
-        title: "Modifiers + tax",
-        body: "Stack discounts/surcharges, then exclusive or inclusive tax via Money operators.",
-      },
-      {
-        title: "Inject into your lines",
-        body: "Spread qupsLineColumns into invoice/order detail tables next to itemId — pricing updates never clobber domain columns.",
-      },
-    ],
-    sample: {
-      filename: "line.ts",
-      language: "ts",
-      code: `import { calculateLine, withQupsColumns } from "@eristack/qups"
-
-const line = calculateLine({
-  truth: "quantity+unitPrice",
-  currency: "USD",
-  quantity: "2",
-  unitPrice: "50",
-  taxRatePercent: "11",
-  round: true,
-})
-
-await db.insert(invoiceLines).values(
-  withQupsColumns({ itemId: "SKU-1" }, line),
-)`,
-    },
-  },
-  {
-    slug: "stock-movement",
-    name: "@eristack/stock-movement",
-    title: "Stock Movement",
-    category: "capability" as const,
-    directory: "packages/capability/stock-movement",
-    href: "/stock-movement",
-    docsHref: "/docs/stock-movement",
-    tagline: "Hash-chained inventory qty by location and lot.",
-    description:
-      "Stock quantity ledger on @eristack/hash-chained-ledger: composable locations, lotId, optional owner field, snapshots, and tamper detection.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/stock-movement",
-    highlights: [
-      {
-        title: "Composable locations",
-        body: "Build locationId from warehouse + bin + machine parts — apps append dimensions freely.",
-      },
-      {
-        title: "Snapshots",
-        body: "Read on-hand without replaying the full chain.",
-      },
-      {
-        title: "Tamper-aware",
-        body: "Hash chain verify warns when history was altered.",
-      },
-    ],
-    sample: {
-      filename: "stock.ts",
-      language: "ts",
-      code: `import { createStockMovement, locationIdFromParts } from "@eristack/stock-movement"
-import { createDrizzleLedgerStore, createHashChainedLedgerTables } from "@eristack/stock-movement/drizzle"
-
-const locationId = await locationIdFromParts([
-  { key: "warehouseId", value: "WH-A" },
-  { key: "machineId", value: "CNC-1" },
-])
-const stock = createStockMovement({
-  store: createDrizzleLedgerStore({ db, tables: createHashChainedLedgerTables("pgsql") }),
-})
-await stock.append({ locationId, lotId: "LOT-1", openingBalance: "0", inAmount: "100", entryType: "receipt", entryTypeId: "gr-1" })`,
-    },
-  },
-  {
-    slug: "financial-ledger",
-    name: "@eristack/financial-ledger",
-    title: "Financial Ledger",
-    category: "capability" as const,
-    directory: "packages/capability/financial-ledger",
-    href: "/financial-ledger",
-    docsHref: "/docs/financial-ledger",
-    tagline: "Hash-chained GL balances per account and currency.",
-    description:
-      "Accounting ledger on @eristack/hash-chained-ledger keyed by accountId, amounts via @eristack/money, with snapshots and tamper checks.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/financial-ledger",
-    highlights: [
-      {
-        title: "Account streams",
-        body: "One hash chain per accountId + currency.",
-      },
-      {
-        title: "Money-native",
-        body: "Post with Money or decimal strings — never JS number currency.",
-      },
-      {
-        title: "Audit trail",
-        body: "Verify the chain before trusting a snapshot.",
-      },
-    ],
-    sample: {
-      filename: "gl.ts",
-      language: "ts",
-      code: `import { createFinancialLedger } from "@eristack/financial-ledger"
-import { Money } from "@eristack/money"
-
-await fin.post({
-  accountId: "1000",
-  currency: "USD",
-  openingBalance: Money.of("0", "USD"),
-  inAmount: Money.of("100.00", "USD"),
-  entryType: "journal",
-  entryTypeId: "jv-1",
-})`,
-    },
-  },
-  {
-    slug: "rounding-policy",
-    name: "@eristack/rounding-policy",
-    title: "Rounding policy",
-    category: "capability" as const,
-    directory: "packages/capability/rounding-policy",
-    href: "/rounding-policy",
-    docsHref: "/docs/rounding-policy",
-    tagline: "Named rounding profiles → money operators.",
-    description:
-      "createRoundingPolicyRegistry and roundingFor map company policy ids to @eristack/money Rounding at ledger and invoice boundaries (Wave 13 F2).",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/rounding-policy",
-    highlights: [
-      { title: "No duplicate math", body: "Policies select scale/mode; money owns rounding." },
-      { title: "Per currency", body: "Optional currencyOverrides on each policy." },
-      { title: "Compose", body: "Recipe ledger-rounding-policy with tax and qups post." },
-    ],
-    sample: {
-      filename: "rounding.ts",
-      language: "ts",
-      code: `import { createRoundingPolicyRegistry } from "@eristack/rounding-policy"
-
-const reg = createRoundingPolicyRegistry([{ id: "ledger" }])
-reg.roundingFor({ policyId: "ledger", currency: "USD" })`,
-    },
-  },
-  {
-    slug: "tax",
-    name: "@eristack/tax",
-    title: "Tax",
-    category: "capability" as const,
-    directory: "packages/capability/tax",
-    href: "/tax",
-    docsHref: "/docs/tax",
-    tagline: "Tax codes and effective-dated rates.",
-    description:
-      "createTaxRegistry, resolveTaxRate by wall date, applyTaxToAmount via money Tax ops — Wave 13 F3; qups keeps line math.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/tax",
-    highlights: [
-      { title: "Master data", body: "Codes + rate schedules; app persists in Drizzle." },
-      { title: "asOf lookup", body: "Latest effectiveFrom on or before transaction date." },
-      { title: "Recipe", body: "invoice-line-tax with qups + money." },
-    ],
-    sample: {
-      filename: "tax.ts",
-      language: "ts",
-      code: `import { createTaxRegistry } from "@eristack/tax"
-
-const tax = createTaxRegistry()
-tax.resolveTaxRate({ code: "VAT-STD", asOf: "2026-06-01" })`,
-    },
-  },
-  {
-    slug: "valuations",
-    name: "@eristack/valuations",
-    title: "Valuations",
-    category: "capability" as const,
-    directory: "packages/capability/valuations",
-    href: "/valuations",
-    docsHref: "/docs/valuations",
-    tagline: "FIFO, averages, standard cost — with a hash-chained cost ledger.",
-    description:
-      "Canon product/lot valuation methods (FIFO, LIFO, FEFO, HIFO, LOFO, moving/weighted average, standard cost, specific ID) posting qty and value hash chains.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/valuations",
-    highlights: [
-      {
-        title: "Full method set",
-        body: "Layer picks for FIFO/LIFO/FEFO/HIFO/LOFO plus averages and standard/specific.",
-      },
-      {
-        title: "Dual chains",
-        body: "Quantity and value ledgers stay hash-linked and verifiable.",
-      },
-      {
-        title: "Cost layers",
-        body: "Open layers drive issues; snapshots expose on-hand cost quickly.",
-      },
-    ],
-    sample: {
-      filename: "fifo.ts",
-      language: "ts",
-      code: `import { createValuationEngine } from "@eristack/valuations"
-import {
-  createDrizzleLedgerStore,
-  createDrizzleLayerStore,
-  createHashChainedLedgerTables,
-  createValuationLayerTables,
-} from "@eristack/valuations/drizzle"
-
-const tables = createHashChainedLedgerTables("pgsql")
-const layerTable = createValuationLayerTables("pgsql")
-const engine = createValuationEngine({
-  method: "fifo",
-  ledger: { store: createDrizzleLedgerStore({ db, tables }) },
-  layers: createDrizzleLayerStore({ db, table: layerTable }),
-})
-await engine.receive({ key: { productId: "SKU", currency: "USD" }, qty: "10", unitCost: "5", entryTypeId: "po-1" })`,
-    },
-  },
-  {
-    slug: "doc-transitions",
-    name: "@eristack/doc-transitions",
-    title: "Doc Transitions",
-    category: "capability" as const,
-    directory: "packages/capability/doc-transitions",
-    href: "/doc-transitions",
-    docsHref: "/docs/doc-transitions",
-    tagline: "Preset ERP document status graphs for PBAC.",
-    description:
-      "Canonical status vocabularies — publication, decision, journal, lock, outstanding — as transition tables for @eristack/pbac documents.transitions(). Action names align with PATCH /:id/:action HTTP via @eristack/opinion.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/doc-transitions",
-    highlights: [
-      {
-        title: "Preset graphs",
-        body: "publicationGraph, journalGraph, lockGraph — shared ERP vocabulary across document types.",
-      },
-      {
-        title: "PBAC-native",
-        body: "registerTransitionGraph registers policies in one call — authorize in handlers.",
-      },
-      {
-        title: "Not a BPM engine",
-        body: "Status tables only — no timers, swimlanes, or arbitrary workflow DSL.",
-      },
-    ],
-    sample: {
-      filename: "transitions.ts",
-      language: "ts",
-      code: `import { registerTransitionGraph, publicationGraph } from "@eristack/doc-transitions"
-
-registerTransitionGraph(pbac, {
-  graph: publicationGraph,
-  statusField: "status",
-})`,
+const line = calculateLine({ truth: "quantity+unitPrice", currency: "USD", quantity: "1", unitPrice: "100" })
+const number = await createDocNumber({ store, sequences }).next("invoice")`,
     },
   },
   {
@@ -1342,46 +1072,6 @@ await hub.send({ channel: "email", vendor: "sendgrid", idempotencyKey, to, subje
     },
   },
   {
-    slug: "hash-chained-ledger",
-    name: "@eristack/hash-chained-ledger",
-    title: "Hash-Chained Ledger",
-    category: "service" as const,
-    directory: "packages/service/hash-chained-ledger",
-    href: "/hash-chained-ledger",
-    docsHref: "/docs/hash-chained-ledger",
-    tagline: "Append-only balances with SHA-256 tamper detection.",
-    description:
-      "Service building block for any ledger: opening/in/out/adjustment/closing, type refs, snapshots, hash chain verify. Stock, finance, and valuations specialize it.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/hash-chained-ledger",
-    highlights: [
-      {
-        title: "Balance equation",
-        body: "closing = opening + in − out + adjustment — decimal strings only.",
-      },
-      {
-        title: "Hash chain",
-        body: "Each entry seals the previous hash; verify() warns on tamper.",
-      },
-      {
-        title: "Durable store",
-        body: "Drizzle tables for Vercel + Postgres; memory only for tests.",
-      },
-    ],
-    sample: {
-      filename: "ledger.ts",
-      language: "ts",
-      code: `import { createHashChainedLedger } from "@eristack/hash-chained-ledger"
-import { createDrizzleLedgerStore, createHashChainedLedgerTables } from "@eristack/hash-chained-ledger/drizzle"
-
-const ledger = createHashChainedLedger({
-  store: createDrizzleLedgerStore({ db, tables: createHashChainedLedgerTables("pgsql") }),
-})
-await ledger.append({ chainId: "demo", openingBalance: "0", inAmount: "10", entryType: "receipt", entryTypeId: "r1" })
-await ledger.verify("demo")`,
-    },
-  },
-  {
     slug: "files",
     name: "@eristack/files",
     title: "Files",
@@ -1461,46 +1151,6 @@ const paymentManager = createPaymentManager({
   drivers: { stripe: createStripePaymentDriver({ stripe, webhookSecret }) },
 })
 app.use("/payments", createPaymentManagerRouter({ paymentManager }))`,
-    },
-  },
-  {
-    slug: "opinion",
-    name: "@eristack/opinion",
-    title: "Opinion",
-    category: "service" as const,
-    directory: "packages/service/opinion",
-    href: "/opinion",
-    docsHref: "/docs/opinion",
-    tagline: "Opinionated ERP HTTP route map on @eristack/rest.",
-    description:
-      "Canonical document REST shape: options metadata, data-grid lists, CRUD, and PATCH /:id/:action transitions. Express/Nest mount helpers and OpenAPI fragments — apps own handlers and Drizzle persistence.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/opinion",
-    highlights: [
-      {
-        title: "Predictable routes",
-        body: "Same list/CRUD/transition map for invoices, orders, journals, and masters.",
-      },
-      {
-        title: "Partial routers",
-        body: "Omit roles you have not built — createDocumentRoutes skips missing handlers.",
-      },
-      {
-        title: "OpenAPI compose",
-        body: "Merge documentRoutesOpenApiDocument with doc-number, pbac, and app routes.",
-      },
-    ],
-    sample: {
-      filename: "opinion.ts",
-      language: "ts",
-      code: `import { createOpinionRouter } from "@eristack/opinion/express"
-
-app.use(
-  "/api",
-  createOpinionRouter({
-    documents: [{ resource: "invoices", basePath: "/invoices", handlers }],
-  }),
-)`,
     },
   },
   {
@@ -1863,6 +1513,7 @@ export const supportTiers = [
     cta: { label: "Book a consult", href: "mailto:partners@eristack.dev" },
   },
 ] as const;
+
 
 
 
