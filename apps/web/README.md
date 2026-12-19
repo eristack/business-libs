@@ -15,7 +15,6 @@ packages/<category>/<name>/docs/_meta.json   ← sidebar order / sections
 - Registry: `src/lib/site.ts` — run `pnpm docs:sync` from the repo root after adding packages or changing `_meta.json`
 - CI: `pnpm docs:check`
 
-The older doc-heavy Next app lives in [`../old-web`](../old-web) for reference only — **do not** port content from there; update package docs under `packages/` instead.
 
 ## Dev
 
