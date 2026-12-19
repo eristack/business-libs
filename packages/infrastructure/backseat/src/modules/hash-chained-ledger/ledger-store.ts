@@ -1,10 +1,5 @@
-import type { BackseatStore } from "@eristack/backseat";
-import type {
-  ChainId,
-  LedgerEntry,
-  LedgerEntryStore,
-  LedgerSnapshot,
-} from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import type { ChainId, LedgerEntry, LedgerEntryStore, LedgerSnapshot,  } from "@eristack/business/hash-chained-ledger";
 import { HASH_CHAINED_LEDGER_COLLECTIONS } from "./collections.js";
 
 function entryFromDoc(doc: Record<string, unknown>): LedgerEntry {

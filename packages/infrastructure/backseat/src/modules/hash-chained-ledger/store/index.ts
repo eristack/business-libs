@@ -1,5 +1,5 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
-import type { LedgerEntryStore } from "../../core/types.js";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
+import type { LedgerEntryStore } from "@eristack/business/hash-chained-ledger";
 import { createBackseatLedgerStore } from "../ledger-store.js";
 
 export type CreateIndexedDbHashChainedLedgerStoresOptions = {

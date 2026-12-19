@@ -3,7 +3,7 @@ title: Backseat adapter
 description: Package-unique defaults — full guide is ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/business/hash-chained-ledger/backseat` moves to `@eristack/backseat/modules/hash-chained-ledger` with the group migration; it keeps working until then.
+> **Deprecated path.** `@eristack/backseat/modules/hash-chained-ledger` moves to `@eristack/backseat/modules/hash-chained-ledger` with the group migration; it keeps working until then.
 
 # Backseat adapter
 
@@ -11,7 +11,7 @@ description: Package-unique defaults — full guide is ai-knowledge upgrading §
 
 | This package | Value |
 | --- | --- |
-| Imports | `@eristack/business/hash-chained-ledger/backseat`, `@eristack/business/hash-chained-ledger/backseat/store` |
+| Imports | `@eristack/backseat/modules/hash-chained-ledger`, `@eristack/backseat/modules/hash-chained-ledger/store` |
 | Factories | `createBackseatHashChainedLedgerStores()` / `createIndexedDbHashChainedLedgerStores({ dbName })` |
 | Register | `registerHashChainedLedgerBackseat(api, { ledger?, basePath? })` |
 | Default `basePath` | `/ledger` |

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createBackseat } from "@eristack/backseat";
 import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import { createBackseatLedgerStore } from "../../src/hash-chained-ledger/backseat/ledger-store.js";
-import { createHashChainedLedger } from "../../src/hash-chained-ledger/core/create-ledger.js";
+import { createBackseatLedgerStore } from "../../../src/modules/hash-chained-ledger/ledger-store.js";
+import { createHashChainedLedger } from "../../../../../groups/business/src/hash-chained-ledger/index.js";
 
 describe("backseat ledger store", () => {
   it("appends and lists by chain", async () => {
@@ -29,7 +29,7 @@ describe("backseat ledger store", () => {
       baseUrl: "/api",
     });
     const { registerHashChainedLedgerBackseat } = await import(
-      "../../src/hash-chained-ledger/backseat/register.js"
+      "../../../src/modules/hash-chained-ledger/register.js"
     );
     registerHashChainedLedgerBackseat(api);
 

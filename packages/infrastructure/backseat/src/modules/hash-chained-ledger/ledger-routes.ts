@@ -1,6 +1,6 @@
-import { requireParam } from "@eristack/runtime/store/adapters";
-import type { BackseatHandlerContext, BackseatResponse } from "@eristack/backseat";
-import type { HashChainedLedger } from "../core/types.js";
+import { requireParam } from "../../adapters/index.js";
+import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
+import type { HashChainedLedger } from "@eristack/business/hash-chained-ledger";
 
 function chainIdParam(ctx: BackseatHandlerContext) {
   return requireParam(ctx.params.chainId, "chainId required");

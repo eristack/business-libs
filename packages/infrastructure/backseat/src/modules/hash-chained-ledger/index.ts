@@ -1,6 +1,6 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import type { LedgerEntryStore } from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
+import type { LedgerEntryStore } from "@eristack/business/hash-chained-ledger";
 import { createBackseatLedgerStore } from "./ledger-store.js";
 
 /**
