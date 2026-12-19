@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "27cdddedc41a32ac",
+  "generatedAt": "3ef35ea9e1ac2bd0",
   "packages": [
     {
       "name": "@eristack/access",
@@ -179,6 +179,8 @@ export const catalog = {
         "modules/abac/store",
         "modules/data-grid",
         "modules/data-grid/store",
+        "modules/doc-number",
+        "modules/doc-number/store",
         "modules/epoch",
         "modules/epoch/store",
         "modules/file-manager",
@@ -219,8 +221,6 @@ export const catalog = {
       "slug": "business",
       "adapters": [
         "doc-number",
-        "doc-number/backseat",
-        "doc-number/backseat/store",
         "doc-number/client",
         "doc-number/drizzle",
         "doc-number/express",
@@ -892,6 +892,7 @@ export const catalog = {
         "rest/nest",
         "store",
         "store/adapters",
+        "store/atomic",
         "store/client",
         "store/drizzle",
         "store/express",

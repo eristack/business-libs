@@ -208,9 +208,9 @@ import { createBackseat } from "@eristack/backseat";
 import { createJwtAuth } from "@eristack/access/jwt-auth";
 import { createDocNumber } from "@eristack/business/doc-number";
 import { createIndexedDbJwtAuthStores } from "@eristack/backseat/modules/jwt-auth/store";
-import { createIndexedDbDocNumberStores } from "@eristack/business/doc-number/backseat/store";
+import { createIndexedDbDocNumberStores } from "@eristack/backseat/modules/doc-number/store";
 import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
-import { registerDocNumberBackseat } from "@eristack/business/doc-number/backseat";
+import { registerDocNumberBackseat } from "@eristack/backseat/modules/doc-number";
 
 const dbName = "my-erp";
 
@@ -278,7 +278,7 @@ Routes registered via `@eristack/runtime/store/adapters` REST bridge (same shape
 ### 3.5 doc-number Backseat detail
 
 ```ts
-import { registerDocNumberBackseat } from "@eristack/business/doc-number/backseat";
+import { registerDocNumberBackseat } from "@eristack/backseat/modules/doc-number";
 
 registerDocNumberBackseat(api, {
   formats,
