@@ -8,7 +8,7 @@ description: Wire a Puppeteer or Gotenberg driver behind createPdfRenderer, rend
 ## Install
 
 ```bash
-pnpm add @eristack/files/pdf-render @eristack/files/file-manager @eristack/checksum
+pnpm add @eristack/files/pdf-render @eristack/files/file-manager @eristack/primitives
 pnpm add puppeteer        # option A
 # option B: run Gotenberg (docker: gotenberg/gotenberg) — no npm dep
 ```

@@ -4,7 +4,7 @@ description: >
   @eristack/files/pdf-render createPdfRenderer(driver).render({ html, title? }) → { bytes, contentType }
   behind a PdfRenderDriver seam; createStubPdfDriver for tests/Backseat (not a valid PDF).
   App owns the engine (Puppeteer singleton or Gotenberg HTTP). Use for invoice/delivery-note
-  PDFs rendered in an @eristack/outbox worker and stored via @eristack/files/file-manager.
+  PDFs rendered in an @eristack/runtime/outbox worker and stored via @eristack/files/file-manager.
 metadata:
   author: eristack
   version: "0.1"

@@ -8,7 +8,7 @@ description: Export a data-grid list to CSV/XLSX from Express, write an ExcelJS 
 ## Install
 
 ```bash
-pnpm add @eristack/files/spreadsheet-render @eristack/data-grid
+pnpm add @eristack/files/spreadsheet-render @eristack/runtime
 pnpm add exceljs      # for real .xlsx
 ```
 
