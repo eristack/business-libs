@@ -17,8 +17,9 @@ A primitive is a library that:
 2. Refuses to own your database connection, UI, or env loader
 3. Documents the contract as carefully as the code
 
-`@eristack/money` is a good example: string-first amounts, same-currency arithmetic, allocation that always adds up. It does not ship an invoicing product.
+`@eristack/primitives/money` is a good example: string-first amounts, same-currency arithmetic, allocation that always adds up. It does not ship an invoicing product.
 
 ## What comes next
 
 We’ll keep publishing the building blocks we actually use in Erista products — auth sessions, credentials as a child of users, and more — with the same injection rules and release discipline.
+

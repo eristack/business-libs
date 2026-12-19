@@ -22,3 +22,4 @@ overrides:
   "@eristack/timestamp": "workspace:*"
   "@eristack/money": "workspace:*"
   "@eristack/backseat": "workspace:*"
+  "@eristack/primitives": "workspace:*"
