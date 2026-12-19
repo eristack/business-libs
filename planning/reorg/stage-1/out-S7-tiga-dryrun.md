@@ -18,3 +18,21 @@
 
 ## Decision for the owner (not technical)
 Tiga's use of the unmapped `@eristack/*` packages: keep as is, or confirm they are intentionally outside the consolidation.
+
+## Running the codemod
+
+Dry run (default; does not modify files):
+
+```bash
+node tooling/reorg/codemod.mjs --mapping planning/reorg/mapping.yaml --all /path/to/tiga-sekawan-erp
+```
+
+Apply rewrites after reviewing the log:
+
+```bash
+node tooling/reorg/codemod.mjs --mapping planning/reorg/mapping.yaml --all --write /path/to/tiga-sekawan-erp
+```
+
+`--all` uses every `port` row in `mapping.yaml` (longest-old-first), splits `@eristack/backseat` root imports by store vs engine symbols, rewrites `package.json` dependency keys to group package roots, and prints unmapped specifiers plus `*/dist/*` deep imports. Lockfiles are skipped.
+
+Self-test: `node tooling/reorg/codemod.selftest.mjs`.
