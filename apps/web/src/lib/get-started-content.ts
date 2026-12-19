@@ -37,11 +37,11 @@ pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#document-lines-erp
 ## Hard rules for this codebase
 
 - TypeScript, **pnpm** monorepo (e.g. \`apps/web\`, \`apps/api\`, shared \`packages/*\` only when needed).
-- **Money:** \`@eristack/money\` — string amounts; no JS number literals for currency.
+- **Money:** \`@eristack/primitives/money\` — string amounts; no JS number literals for currency.
 - **Persistence:** Drizzle + Postgres in production; SQLite only in tests unless we say otherwise.
-- **Auth:** \`@eristack/jwt-auth\` — credentials are a child of *our* users table, not a library-owned users table.
-- **SSO:** \`@eristack/oauth\` for IdP login → \`issueTokens\`; **comms** for email/SMS/WhatsApp (SendGrid, Twilio) — not interchangeable.
-- **Payments:** \`@eristack/payments/payment-manager\` + \`@eristack/money\` peer; saved cards via \`@eristack/payment-instrument\` (never persist PAN).
+- **Auth:** \`@eristack/access/jwt-auth\` — credentials are a child of *our* users table, not a library-owned users table.
+- **SSO:** \`@eristack/access/oauth\` for IdP login → \`issueTokens\`; **comms** for email/SMS/WhatsApp (SendGrid, Twilio) — not interchangeable.
+- **Payments:** \`@eristack/payments/payment-manager\` + \`@eristack/primitives/money\` peer; saved cards via \`@eristack/primitives/payment-instrument\` (never persist PAN).
 - **Registries:** \`@eristack/iso-3166\` + \`@eristack/unlocode\` (install both) for country/port validation on masters and B/L fields.
 - **Recommend first:** run \`recommend("…")\` / recipes from \`@eristack/ai-knowledge\` for every feature ask.
 
@@ -88,7 +88,7 @@ export const getStartedTips = [
   {
     want: "Login and sessions without a library-owned users table",
     then: "Use jwt-auth with credentials as a child of your users table; wire Drizzle + Express from getting-started.",
-    load: "@eristack/jwt-auth#jwt-auth-adapters",
+    load: "@eristack/access/jwt-auth#jwt-auth-adapters",
   },
   {
     want: "Browser uploads to S3 (no proxying file bytes through your API)",
@@ -98,9 +98,9 @@ export const getStartedTips = [
   {
     want: "Sign in with Google, Microsoft, GitHub, Apple, or enterprise OIDC (not passwords)",
     then: "Pick preset drivers from docs/drivers.md → oauth + PKCE → upsert user → jwt-auth issueTokens.",
-    load: "@eristack/oauth#oauth-client-core",
+    load: "@eristack/access/oauth#oauth-client-core",
     prompt:
-      "Load @eristack/oauth docs/drivers.md and getting-started. Register createGoogleOAuthDriver / createMicrosoftOAuthDriver / etc., Drizzle pending store, Express /:provider/login and GET|POST callback with onCallback → issueTokens.",
+      "Load @eristack/access/oauth docs/drivers.md and getting-started. Register createGoogleOAuthDriver / createMicrosoftOAuthDriver / etc., Drizzle pending store, Express /:provider/login and GET|POST callback with onCallback → issueTokens.",
   },
   {
     want: "Transactional email, SMS, or WhatsApp (SendGrid, Twilio, …)",
@@ -114,7 +114,7 @@ export const getStartedTips = [
     then: "payment-manager for intents + Drizzle history; payment-instrument for saved card tokens — never PAN in SQL.",
     load: "@eristack/payments#payment-manager-adapters",
     prompt:
-      "Load @eristack/payments getting-started and @eristack/payment-instrument security. Wire createPaymentManager + Express router + webhook verification; use toPersistable for saved methods.",
+      "Load @eristack/payments getting-started and @eristack/primitives/payment-instrument security. Wire createPaymentManager + Express router + webhook verification; use toPersistable for saved methods.",
   },
   {
     want: "Country codes or UN/LOCODE ports on masters and B/L fields",
@@ -131,7 +131,7 @@ export const getStartedTips = [
   {
     want: "Filterable, sortable admin lists from the URL",
     then: "data-grid for query parse + Drizzle list execution; keep joins in your app, library runs filter/sort/page.",
-    load: "@eristack/data-grid#data-grid-adapters",
+    load: "@eristack/runtime/data-grid#data-grid-adapters",
   },
   {
     want: "A maintainer-ready bug report from your agent",

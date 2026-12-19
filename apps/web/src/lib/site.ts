@@ -232,7 +232,7 @@ const total = Money.of("19.99", "USD")
     docsHref: "/docs/iso-3166",
     tagline: "Assigned ISO country codes — alpha-2, alpha-3, subdivisions.",
     description:
-      "Registries layer — validate assigned ISO 3166-1 alpha-2, convert alpha-3, normalize ISO 3166-2 subdivision ids. Pair with @eristack/address for postal shape; reference-data for full dataset seeds.",
+      "Registries layer — validate assigned ISO 3166-1 alpha-2, convert alpha-3, normalize ISO 3166-2 subdivision ids. Pair with @eristack/primitives/address for postal shape; reference-data for full dataset seeds.",
     status: "alpha" as const,
     install: "pnpm add @eristack/iso-3166",
     highlights: [
@@ -346,7 +346,7 @@ parseAdminDivisionCode(code).segments.district // "3171010"`,
     highlights: [
       {
         title: "Line economics",
-        body: "QUPS two-of-three pricing, tax schedules, and rounding policies on @eristack/money strings.",
+        body: "QUPS two-of-three pricing, tax schedules, and rounding policies on @eristack/primitives/money strings.",
       },
       {
         title: "Audit ledgers",
@@ -543,7 +543,7 @@ app.use("/files", createFileManagerRouter({ fileManager }))`,
     highlights: [
       {
         title: "Money-first amounts",
-        body: "Intent amounts stored as @eristack/money JSON — same strings in API and SQL.",
+        body: "Intent amounts stored as @eristack/primitives/money JSON — same strings in API and SQL.",
       },
       {
         title: "Webhook audit",
@@ -765,7 +765,7 @@ const plan = loadPlan(result)`,
       filename: "ticket.sh",
       language: "bash",
       code: `pnpm eristack-ticket bug \\
-  --package @eristack/money \\
+  --package @eristack/primitives \\
   --title "Money.sum mixed currency" \\
   --summary "Did not throw" \\
   --fix-plan "Add guard + test"`,

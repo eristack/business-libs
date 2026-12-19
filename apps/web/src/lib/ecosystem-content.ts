@@ -32,7 +32,7 @@ export type TechStackGroup = {
 export const userFeedback: UserFeedback[] = [
   {
     quote:
-      "We stopped re-implementing money rounding in three services once everything went through @eristack/money — forms and API finally agree.",
+      "We stopped re-implementing money rounding in three services once everything went through @eristack/primitives/money — forms and API finally agree.",
     name: "Integrator (early access)",
     role: "Backend lead",
     organization: "ERP product team",
@@ -90,7 +90,7 @@ export const technologyStack: TechStackGroup[] = [
   },
   {
     label: "Auth & SSO",
-    description: "@eristack/oauth (17+ IdP drivers) + @eristack/jwt-auth sessions.",
+    description: "@eristack/access/oauth (17+ IdP drivers) + @eristack/access/jwt-auth sessions.",
     items: [
       { name: "Google", href: "https://developers.google.com/identity/protocols/oauth2", note: "createGoogleOAuthDriver", logo: "google" },
       { name: "Microsoft Entra ID", href: "https://learn.microsoft.com/en-us/entra/identity-platform/", note: "createMicrosoftOAuthDriver", logo: "microsoft" },
@@ -143,7 +143,7 @@ export const technologyStack: TechStackGroup[] = [
       {
         name: "Payment intents",
         href: "/docs/payments/payment-manager/getting-started",
-        note: "@eristack/money peer + Drizzle history",
+        note: "@eristack/primitives/money peer + Drizzle history",
         logo: "eristack",
       },
       {
@@ -184,7 +184,7 @@ export const technologyStack: TechStackGroup[] = [
     items: [
       { name: "Express", href: "https://expressjs.com/", note: "Reference routers" },
       { name: "NestJS", href: "https://nestjs.com/", note: "Modules & guards" },
-      { name: "OpenAPI 3.1", href: "https://www.openapis.org/", note: "@eristack/rest emit" },
+      { name: "OpenAPI 3.1", href: "https://www.openapis.org/", note: "@eristack/runtime/rest emit" },
     ],
   },
   {
