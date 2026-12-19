@@ -79,19 +79,19 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 | UI | [`@eristack/master-detail`](./packages/ui/master-detail) | Two-pane master list + detail layout for picker flows |
 | UI | [`@eristack/multitab`](./packages/ui/multitab) | Headless multi-tab workspace for React ERP screens — document tabs, state preservation, Router sync |
 | UI | [`@eristack/policy-ui`](./packages/ui/policy-ui) | RBAC and PBAC gate components with v0 allowed override |
-| Features | *(under construction)* | Future `@eristack/feature-*` — [roadmap/features.md](./roadmap/features.md); compose spine today |
+| Features | *(under construction)* | Future `@eristack/feature-*` — [planning/roadmap.md](./planning/roadmap.md); compose spine today |
 | AI | [`@eristack/ai-dev`](./packages/ai/ai-dev) | Unified agent-first dev tooling for Eristack monorepos: plan (token-minimal), check profiles, sync, compact JSON + MCP |
 | AI | [`@eristack/ai-knowledge`](./packages/ai/ai-knowledge) | Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync |
 | AI | [`@eristack/ai-ticket-generator`](./packages/ai/ai-ticket-generator) | Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files |
 | AI | [`@eristack/ai-workflow`](./packages/ai/ai-workflow) | Local-first AI workflow for Eristack projects: MCP server, FTS+vector index, backlog/sprint/ADR artifacts — low-token agent tools that do not replace existing editors or Intent |
 
-Each package has its own README and docs under `packages/<category>/<name>/`. Planned work lives in [`roadmap/`](./roadmap/README.md).
+Each package has its own README and docs under `packages/<category>/<name>/`. Planned work lives in [`planning/`](./planning/README.md).
 
 ## Website
 
 The public site lives in [`apps/web`](./apps/web) (Next.js 16 + Tailwind).
 
-**Information architecture:** Libraries (`/packages`) → Layer (`/primitive`, …, `/features`, `/ai`) → Library overview (`/money`, …) → Docs (`/docs/money`, …). Changelogs at `/{slug}/changelog`. Roadmap at [`/roadmap`](./roadmap/README.md).
+**Information architecture:** Libraries (`/packages`) → Layer (`/primitive`, …, `/features`, `/ai`) → Library overview (`/money`, …) → Docs (`/docs/money`, …). Changelogs at `/{slug}/changelog`.
 
 - Landing, libraries index, layer/library landings, blog, story, philosophy, maintainers, support/partners
 - Library docs rendered from `packages/<category>/*/docs` (single source of truth), grouped by category
@@ -103,7 +103,7 @@ pnpm web
 # or: pnpm --filter @eristack/web dev
 ```
 
-Eristack is a subsidiary of [erista.id](https://erista.id). Agent WIP notes go in [`_ai-docs/wip/<topic>/`](./_ai-docs/wip/) while implementing; promote into package/web docs when finished, then delete the folder. See [`_ai-docs/README.md`](./_ai-docs/README.md).
+Eristack is a subsidiary of [erista.id](https://erista.id). Agent WIP notes go in [`planning/wip/<topic>/`](./planning/wip/) while implementing; promote into package/web docs when finished, then delete the folder. See [`planning/README.md`](./planning/README.md).
 
 ## Examples
 

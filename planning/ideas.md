@@ -1,8 +1,8 @@
-# Horizon — package draft catalog
+# Ideas — package draft catalog
 
-> **Planning only.** This file does **not** change shipped layers, site taxonomy, [Priorities](./priorities.md), or npm packages until a human promotes a row into Priorities/Backlog and opens a scaffold PR. Layer **05** stays **UI** in [Layers](./layers.md) until UI/UX rename is explicitly approved.
+> **Planning only.** Rows here do **not** change shipped layers, site taxonomy, or npm packages until promoted into [`backlog.yaml`](./backlog.yaml) as `kind: package`. Layers are defined in [`roadmap.md`](./roadmap.md).
 
-**Status:** draft · **Not a release calendar.** Candidates become packages only after spine proof (Backseat or `examples/*`) and reprioritization in [Priorities](./priorities.md).
+**Status:** draft · **Not a release calendar.** Rows marked `Shipped` below are historical; the package list in the root README is authoritative.
 
 This doc collects **named `@eristack/*` drafts** — yours, Tiga Sekawan signals, and maintainer additions — so agents stop inventing parallel package lists.
 
@@ -15,7 +15,7 @@ This doc collects **named `@eristack/*` drafts** — yours, Tiga Sekawan signals
 | **Depends** | Must exist or ship first |
 | **Blocks** | Apps or packages waiting on this |
 
-**Reprioritize:** edit tables here and bump ranks in [Priorities](./priorities.md) when sequencing changes.
+**Reprioritize:** edit tables here and bump ranks in [backlog](./backlog.yaml) when sequencing changes.
 
 ---
 
@@ -37,7 +37,7 @@ Eristack is moving from solo-maintainer assumptions to **several maintainers own
 
 ### Layer rename: UI → **UI/UX** (proposed)
 
-**Not active** — [Layers](./layers.md) still lists layer 05 as **UI**. Promote this rename only when `@eristack/design-system` (or another UI/UX anchor) is approved to ship.
+**Not active** — [roadmap](./roadmap.md) still lists layer 05 as **UI**. Promote this rename only when `@eristack/design-system` (or another UI/UX anchor) is approved to ship.
 
 ---
 
@@ -144,7 +144,7 @@ Shipped 2026-09-27. Use on greenfield Drizzle tables before party spine packages
 
 Filesystem: `packages/registries/`. One package per code system / standards body. **Validate and normalize codes only** — not tenant masters (those stay app-owned + data-grid).
 
-Brainstorm: [`_ai-docs/brainstorm/registries-and-payment-manager.md`](../_ai-docs/brainstorm/registries-and-payment-manager.md).
+Brainstorm: `archive/brainstorm/registries-and-payment-manager.md`.
 
 | Package | Status | Purpose | Depends | Blocks |
 | --- | --- | --- | --- | --- |
@@ -277,13 +277,13 @@ Wave 6  (report)  reporting → reporting-dsl → print-view
 Wave 13 (approved) Party A · measures B · platform C · identity/time E · money policy F · ops G
 ```
 
-**Wave 13 detail (approved 2026-09-27):** `_ai-docs/wip/wave13-party-platform/overview.md` · **Compose (one file):** `@eristack/ai-knowledge#party-and-platform-compose` · **Rule:** one npm package per PR.
+**Wave 13 detail (approved 2026-09-27):** **Compose (one file):** `@eristack/ai-knowledge#party-and-platform-compose` · **Rule:** one npm package per PR.
 
 **Parallel allowed:** UI Tier 0 (`design-system`) during Wave 13 E1/A; **opinion** before app HTTP scaffolding.
 
 **Deferred inside Wave 13:** `@eristack/weight` / `@eristack/volume` — use `@eristack/uom` until typed aliases are justified.
 
-**Out of scope for near-term work:** shipping `@eristack/feature-*` npm packages — layer 06 is [under construction](./features.md). Apps compose the spine; horizontal capability drafts below remain in this catalog.
+**Out of scope for near-term work:** shipping `@eristack/feature-*` npm packages — layer 06 is [under construction](./roadmap.md). Apps compose the spine; horizontal capability drafts below remain in this catalog.
 
 ---
 
@@ -305,13 +305,13 @@ Wave 13 (approved) Party A · measures B · platform C · identity/time E · mon
 
 ## Agents
 
-1. **Future package asks:** read **this file** + [Layers](./layers.md) — do not invent package names in apps.
+1. **Future package asks:** read **this file** + [roadmap](./roadmap.md) — do not invent package names in apps.
 2. **Implement today:** `recommend()` → shipped spine; for document-with-lines products load `#document-lines-erp` or `#backseat-then-backend`.
 3. **Strict HTTP:** when `@eristack/opinion` does not exist, follow the REST table above as convention until the package ships.
 4. **Status presets:** prefer `@eristack/pbac` + `documents.transitions()`; when doc-transitions ships, import presets instead of copy-paste graphs.
 5. **No vertical modules:** Eristack does not ship `@eristack/feature-*` — apps own procurement, logistics, job costing, and other document families.
 
-When a candidate promotes to Planned, add a row to [Priorities](./priorities.md) and a Changeset-scoped scaffold PR — not a mega-package.
+When a candidate promotes to Planned, add a row to [backlog](./backlog.yaml) and a Changeset-scoped scaffold PR — not a mega-package.
 
 ---
 

@@ -22,7 +22,6 @@
     "test:integration": "node scripts/run-integration-tests.mjs",
     "changesets:check": "node scripts/check-changesets.mjs",
     "ticket:check": "pnpm exec turbo run build --filter=@eristack/ai-ticket-generator --output-logs=errors-only && pnpm --filter @eristack/ai-ticket-generator run check",
-    "ticket:triage": "node scripts/ticket-triage.mjs",
     "backseat:routes:check": "node scripts/backseat-routes-check.mjs check",
     "backseat:routes:diff": "node scripts/backseat-routes-check.mjs diff",
     "eristack": "node scripts/eristack-run.mjs",
@@ -37,7 +36,8 @@
     "lockfile:check": "node scripts/lockfile-check.mjs",
     "lockfile:sync": "node scripts/lockfile-sync.mjs",
     "prepush": "pnpm ci:affected",
-    "web": "pnpm --filter @eristack/web dev"
+    "web": "pnpm --filter @eristack/web dev",
+    "check:planning": "node scripts/check-planning.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
@@ -67,8 +67,8 @@
     "@eristack/email-template": "workspace:*",
     "@eristack/entity-id": "workspace:*",
     "@eristack/epoch": "workspace:*",
-    "@eristack/file-manager": "workspace:*",
     "@eristack/feedback": "workspace:*",
+    "@eristack/file-manager": "workspace:*",
     "@eristack/filter-builder": "workspace:*",
     "@eristack/financial-ledger": "workspace:*",
     "@eristack/fiscal-calendar": "workspace:*",
@@ -77,8 +77,8 @@
     "@eristack/geo": "workspace:*",
     "@eristack/hash-chained-ledger": "workspace:*",
     "@eristack/health": "workspace:*",
-    "@eristack/idempotency": "workspace:*",
     "@eristack/id-wilayah": "workspace:*",
+    "@eristack/idempotency": "workspace:*",
     "@eristack/iso-3166": "workspace:*",
     "@eristack/jwt-auth": "workspace:*",
     "@eristack/line-grid": "workspace:*",
@@ -115,7 +115,8 @@
     "@eristack/vercel-adapters": "workspace:*",
     "@tanstack/intent": "^0.3.6",
     "turbo": "^2.5.4",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "yaml": "^2.9.0"
   },
   "intent": {
     "skills": [
