@@ -1,6 +1,6 @@
 {
   "name": "@eristack/person",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Structured person name and gender identity — normalize and display, not HRIS",
   "repository": {
     "type": "git",

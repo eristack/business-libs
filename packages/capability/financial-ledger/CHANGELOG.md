@@ -1,5 +1,11 @@
 # @eristack/financial-ledger
 
+## 0.2.8
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/business/financial-ledger`.
+
 ## 0.2.7
 
 ### Patch Changes

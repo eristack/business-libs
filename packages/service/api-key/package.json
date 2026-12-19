@@ -1,6 +1,6 @@
 {
   "name": "@eristack/api-key",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate, hash, and timing-safe verify API keys for partner B2B routes",
   "repository": {
     "type": "git",

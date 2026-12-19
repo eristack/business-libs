@@ -1,6 +1,6 @@
 {
   "name": "@eristack/business-calendar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Business days and holidays on YYYY-MM-DD wall dates — no timestamp import in core",
   "repository": {
     "type": "git",

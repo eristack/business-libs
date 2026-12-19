@@ -4,11 +4,11 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c2a98e8ee329a71b",
+  "generatedAt": "9ea01fc9fc15d54a",
   "packages": [
     {
       "name": "@eristack/abac",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "description": "Attribute-based access control for Eristack: policy functions over subject/resource/environment attributes",
       "slug": "abac",
       "adapters": [
@@ -40,7 +40,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/address",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Normalized postal addresses with ISO country codes — string fields, no geocoding",
       "slug": "address",
       "adapters": [
@@ -84,7 +84,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/api-key",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Generate, hash, and timing-safe verify API keys for partner B2B routes",
       "slug": "api-key",
       "adapters": [],
@@ -130,7 +130,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/business-calendar",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Business days and holidays on YYYY-MM-DD wall dates — no timestamp import in core",
       "slug": "business-calendar",
       "adapters": [
@@ -149,7 +149,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/checksum",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "SHA-256 hex normalize and constant-time compare for exports and file refs",
       "slug": "checksum",
       "adapters": [],
@@ -166,7 +166,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/command-palette",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Headless command palette state and simple dialog shell",
       "slug": "command-palette",
       "adapters": [],
@@ -183,7 +183,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/comms",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Transactional email, SMS, and WhatsApp — SendGrid, Postmark, Mailgun, Resend, Twilio, Vonage, Meta drivers, Drizzle delivery log, Express webhooks",
       "slug": "comms",
       "adapters": [
@@ -222,7 +222,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/contact",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Contact roles and channel list normalization on a party — compose with person/phone/email",
       "slug": "contact",
       "adapters": [],
@@ -239,7 +239,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/currency-pair",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Base/quote currency pair validation and canonical pair keys — no FX rates",
       "slug": "currency-pair",
       "adapters": [
@@ -258,7 +258,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/data-grid",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "description": "Dynamic list query primitives: multi-field filters, search mode, multi-sort, offset/cursor pagination for Eristack services and capabilities",
       "slug": "data-grid",
       "adapters": [
@@ -294,7 +294,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/design-system",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Erista design tokens, Tailwind preset, and React density context for ERP UI",
       "slug": "design-system",
       "adapters": [
@@ -314,7 +314,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/dimension",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "L×W×H dimension triple as decimal strings — cubic volume, optional unit label",
       "slug": "dimension",
       "adapters": [
@@ -333,7 +333,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/doc-number",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "description": "Document number format, parse, and sequence primitives for Eristack",
       "slug": "doc-number",
       "adapters": [
@@ -369,7 +369,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/doc-shell",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Document detail page shell — header, actions, body slots",
       "slug": "doc-shell",
       "adapters": [],
@@ -386,7 +386,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/doc-transitions",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Preset ERP document status graphs for @eristack/pbac documents.transitions()",
       "slug": "doc-transitions",
       "adapters": [],
@@ -422,7 +422,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/drizzle-kit-helpers",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Shared drizzle-kit config fragments for Eristack consumer monorepos (pg prod, sqlite tests)",
       "slug": "drizzle-kit-helpers",
       "adapters": [],
@@ -439,7 +439,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/email-address",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Normalized email local@domain strings for contact channels",
       "slug": "email-address",
       "adapters": [
@@ -458,7 +458,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/email-template",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "{{var}} HTML/text email template render and key extraction — pair with @eristack/comms",
       "slug": "email-template",
       "adapters": [],
@@ -475,7 +475,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/entity-id",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "UUID v7 entity identifiers — sortable, parseable, Drizzle column helper",
       "slug": "entity-id",
       "adapters": [
@@ -495,7 +495,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/epoch",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "Headless data-version epochs for cache invalidation: compare client epoch vs server, bump on mutation, Drizzle default",
       "slug": "epoch",
       "adapters": [
@@ -532,7 +532,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/feedback",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Headless busy lock, action sequence, and optional progress observer for ERP shells",
       "slug": "feedback",
       "adapters": [
@@ -551,7 +551,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/file-manager",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Headless file uploads: S3 presigned PUT/GET (inline view by default; optional attachment filename), server uploads, FileRef for Drizzle columns, REST/Express/React dev tools",
       "slug": "file-manager",
       "adapters": [
@@ -588,7 +588,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/filter-builder",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Stub filter chip bar and sheet UI for data-grid list filters",
       "slug": "filter-builder",
       "adapters": [],
@@ -605,7 +605,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/financial-ledger",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "description": "Accounting ledger on hash-chained-ledger keyed by accountId, amounts via @eristack/money",
       "slug": "financial-ledger",
       "adapters": [
@@ -635,7 +635,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/fiscal-calendar",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Fiscal years and periods with open/closed flags — wall-date boundaries on @eristack/timestamp",
       "slug": "fiscal-calendar",
       "adapters": [
@@ -654,7 +654,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/form-ui",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Native React form controls wired to @eristack money, percent, and timestamp",
       "slug": "form-ui",
       "adapters": [],
@@ -671,7 +671,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/fraction",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Exact rational numbers as reduced fractions — string numerators/denominators, no float literals",
       "slug": "fraction",
       "adapters": [
@@ -690,7 +690,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/geo",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Latitude and longitude as decimal strings — normalize and haversine distance",
       "slug": "geo",
       "adapters": [
@@ -709,7 +709,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/hash-chained-ledger",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "Append-only hash-chained ledger primitive: opening/in/out/adjustment/closing, type refs, chain verify and tamper detection",
       "slug": "hash-chained-ledger",
       "adapters": [
@@ -739,7 +739,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/health",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Liveness and readiness health check registry with Express and Nest mount helpers",
       "slug": "health",
       "adapters": [
@@ -779,7 +779,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/idempotency",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Idempotency-Key guard with Drizzle store, scoped keys, lease, Express/Nest/client adapters",
       "slug": "idempotency",
       "adapters": [
@@ -830,7 +830,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/jwt-auth",
-      "version": "0.4.8",
+      "version": "0.4.9",
       "description": "Canonical JWT access + refresh-token auth primitives for Eristack",
       "slug": "jwt-auth",
       "adapters": [
@@ -867,7 +867,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/line-grid",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Editable QUPS line table with patchLine recalculation hook",
       "slug": "line-grid",
       "adapters": [],
@@ -884,7 +884,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/list-shell",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Presentational list page layout, toolbar, and TanStack Query state banners",
       "slug": "list-shell",
       "adapters": [],
@@ -920,7 +920,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/logger",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "JSON-lines structured logger with request context and Express/Nest adapters",
       "slug": "logger",
       "adapters": [
@@ -940,7 +940,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/master-detail",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Two-pane master list + detail layout for picker flows",
       "slug": "master-detail",
       "adapters": [],
@@ -957,7 +957,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/money",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "description": "Money primitives for Eristack",
       "slug": "money",
       "adapters": [
@@ -999,7 +999,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/multitab",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "description": "Headless multi-tab workspace for React ERP screens — document tabs, per-tab TanStack Router search cache, persistence, URL sync",
       "slug": "multitab",
       "adapters": [
@@ -1019,7 +1019,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/oauth",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "OAuth2 client with 17+ IdP drivers (Google, Microsoft, GitHub, Apple, Okta, …) and authorization-server provider — PKCE, Drizzle, Express; hand off to jwt-auth",
       "slug": "oauth",
       "adapters": [
@@ -1053,7 +1053,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/opinion",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Opinionated ERP HTTP route table: document CRUD + PATCH /:id/:action transitions",
       "slug": "opinion",
       "adapters": [
@@ -1074,7 +1074,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/outbox",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Transactional outbox enqueue + Drizzle worker batch for reliable comms and payment side effects",
       "slug": "outbox",
       "adapters": [
@@ -1093,7 +1093,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/payment-instrument",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Token-safe payment card value types — display + gateway refs, PAN transient only, PCI-minded guards",
       "slug": "payment-instrument",
       "adapters": [
@@ -1113,7 +1113,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/payment-manager",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
       "slug": "payment-manager",
       "adapters": [
@@ -1150,7 +1150,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/pbac",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "description": "Policy-based (software) access control for Eristack: business document rules that return true or false",
       "slug": "pbac",
       "adapters": [
@@ -1182,7 +1182,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/pdf-render",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "HTML to PDF driver interface — Puppeteer/Playwright stays in the app or optional adapter",
       "slug": "pdf-render",
       "adapters": [],
@@ -1199,7 +1199,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/percent",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Percent and basis-point ratios as strings — tax, discount, markup without float literals",
       "slug": "percent",
       "adapters": [
@@ -1219,7 +1219,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/person",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Structured person name and gender identity — normalize and display, not HRIS",
       "slug": "person",
       "adapters": [
@@ -1238,7 +1238,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/phone",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "E.164 phone normalization — strict plus prefix, no libphonenumber in core",
       "slug": "phone",
       "adapters": [
@@ -1257,7 +1257,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/policy-ui",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "RBAC and PBAC gate components with v0 allowed override",
       "slug": "policy-ui",
       "adapters": [],
@@ -1274,7 +1274,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/qups",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "description": "Quantity / unit price / subtotal (QUPS) with 2-of-3 sources of truth, plus modifiers and tax — business line pricing on @eristack/money",
       "slug": "qups",
       "adapters": [
@@ -1312,7 +1312,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/rate-limit",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Fixed-window in-memory rate limiter — Redis adapter in app or later package",
       "slug": "rate-limit",
       "adapters": [],
@@ -1329,7 +1329,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/rbac",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "description": "Role-based access control for Eristack: subjects, roles, and boolean permissions",
       "slug": "rbac",
       "adapters": [
@@ -1362,7 +1362,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/rest",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Declarative REST route definitions with Express and Nest mounting and OpenAPI 3.1 emit",
       "slug": "rest",
       "adapters": [
@@ -1382,7 +1382,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/rounding-policy",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Named rounding profiles that resolve to @eristack/money Rounding operators",
       "slug": "rounding-policy",
       "adapters": [],
@@ -1399,7 +1399,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/spreadsheet-operator",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Headless spreadsheet keyboard operator — active-grid scope, cell navigation, Excel-like Enter/Tab editing",
       "slug": "spreadsheet-operator",
       "adapters": [
@@ -1426,7 +1426,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/spreadsheet-render",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Declarative workbook model and xlsx/csv render drivers — ExcelJS/SheetJS in app or adapter",
       "slug": "spreadsheet-render",
       "adapters": [],
@@ -1443,7 +1443,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/stock-movement",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "Inventory quantity ledger on hash-chained-ledger: locationId, lotId, composable locations, snapshots, tamper checks",
       "slug": "stock-movement",
       "adapters": [
@@ -1473,7 +1473,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/tax",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Tax code registry and effective-dated rates — math via @eristack/money Tax ops",
       "slug": "tax",
       "adapters": [],
@@ -1490,7 +1490,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/timestamp",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "Business timestamps: UTC instants for facts, wall-clock for schedules (DST-safe)",
       "slug": "timestamp",
       "adapters": [
@@ -1543,7 +1543,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/uom",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Unit of measure quantities with fixed-ratio conversion — string decimal amounts, no silent float math",
       "slug": "uom",
       "adapters": [
@@ -1562,7 +1562,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/valuations",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "description": "Product/lot cost valuation: FIFO, LIFO, FEFO, moving/weighted average, standard cost, specific ID, HIFO/LOFO — with hash-chained cost ledger",
       "slug": "valuations",
       "adapters": [
@@ -1592,7 +1592,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/vercel-adapters",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Serverless-friendly Express entry helpers for Vercel — no Vercel SDK in core",
       "slug": "vercel-adapters",
       "adapters": [],

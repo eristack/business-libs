@@ -1,5 +1,11 @@
 # @eristack/stock-movement
 
+## 0.1.6
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/business/stock-movement`.
+
 ## 0.1.5
 
 ### Patch Changes

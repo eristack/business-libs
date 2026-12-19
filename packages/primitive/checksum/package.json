@@ -1,6 +1,6 @@
 {
   "name": "@eristack/checksum",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SHA-256 hex normalize and constant-time compare for exports and file refs",
   "repository": {
     "type": "git",

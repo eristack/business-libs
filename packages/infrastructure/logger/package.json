@@ -1,6 +1,6 @@
 {
   "name": "@eristack/logger",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "JSON-lines structured logger with request context and Express/Nest adapters",
   "repository": {
     "type": "git",

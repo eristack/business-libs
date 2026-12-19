@@ -1,6 +1,6 @@
 {
   "name": "@eristack/spreadsheet-render",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Declarative workbook model and xlsx/csv render drivers — ExcelJS/SheetJS in app or adapter",
   "repository": {
     "type": "git",

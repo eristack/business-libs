@@ -1,5 +1,11 @@
 # @eristack/address
 
+## 0.1.3
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/primitives/address`.
+
 ## 0.1.2
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @eristack/jwt-auth
 
+## 0.4.9
+
+### Patch Changes
+
+- 598c6f6: Last release before the group-package migration. README now points to `@eristack/access/jwt-auth`.
+
 ## 0.4.8
 
 ### Patch Changes
