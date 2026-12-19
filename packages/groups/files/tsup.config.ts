@@ -13,10 +13,7 @@ export default defineConfig(
       "file-manager/nest/index": "src/file-manager/nest/index.ts",
       "file-manager/client/index": "src/file-manager/client/index.ts",
       "file-manager/react/index": "src/file-manager/react/index.ts",
-      "file-manager/zod/index": "src/file-manager/zod/index.ts",
-      "file-manager/backseat/index": "src/file-manager/backseat/index.ts",
-      "file-manager/backseat/store/index": "src/file-manager/backseat/store/index.ts",
-      "pdf-render/index": "src/pdf-render/index.ts",
+      "file-manager/zod/index": "src/file-manager/zod/index.ts",      "pdf-render/index": "src/pdf-render/index.ts",
       "spreadsheet-render/index": "src/spreadsheet-render/index.ts",
     },
     external: [

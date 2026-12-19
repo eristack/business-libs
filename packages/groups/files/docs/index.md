@@ -14,7 +14,7 @@ Three members, one install. Import by subpath; there is no root export.
 | `@eristack/files/pdf-render` | `createPdfRenderer` driver seam |
 | `@eristack/files/spreadsheet-render` | `workbookFromRows` + xlsx/csv drivers |
 
-`@eristack/files/file-manager/backseat` (+ `/store`) are **temporary** until `@eristack/backseat/modules/file-manager` (Pending 4b).
+`@eristack/backseat/modules/file-manager` (+ `/store`) are **temporary** until `@eristack/backseat/modules/file-manager` (Pending 4b).
 
 ## Member docs
 

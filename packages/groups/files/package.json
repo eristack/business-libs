@@ -110,26 +110,6 @@
         "default": "./dist/file-manager/testing/index.cjs"
       }
     },
-    "./file-manager/backseat": {
-      "import": {
-        "types": "./dist/file-manager/backseat/index.d.ts",
-        "default": "./dist/file-manager/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/file-manager/backseat/index.d.ts",
-        "default": "./dist/file-manager/backseat/index.cjs"
-      }
-    },
-    "./file-manager/backseat/store": {
-      "import": {
-        "types": "./dist/file-manager/backseat/store/index.d.ts",
-        "default": "./dist/file-manager/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/file-manager/backseat/store/index.d.ts",
-        "default": "./dist/file-manager/backseat/store/index.cjs"
-      }
-    },
     "./pdf-render": {
       "import": {
         "types": "./dist/pdf-render/index.d.ts",
