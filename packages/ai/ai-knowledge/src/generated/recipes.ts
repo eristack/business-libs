@@ -257,7 +257,7 @@ export const recipes = [
       "require auth",
       "auth guard"
     ],
-    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells. Prefer examples/* patterns. Load @eristack/jwt-auth#jwt-auth-adapters.",
+    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells; full composition root in #app-wiring. Load @eristack/jwt-auth#jwt-auth-adapters.",
     "packages": [
       {
         "name": "@eristack/jwt-auth",
@@ -922,6 +922,62 @@ export const recipes = [
         "name": "@eristack/backseat",
         "skills": [
           "backseat-core"
+        ],
+        "role": "supporting"
+      }
+    ]
+  },
+  {
+    "id": "app-wiring",
+    "title": "Wire a new app end to end (Express, Nest, or React)",
+    "priority": 18,
+    "triggers": [
+      "composition root",
+      "wire the app",
+      "new api app",
+      "express app setup",
+      "nest app setup",
+      "react app setup",
+      "app bootstrap",
+      "starter app"
+    ],
+    "rationale": "One DB via openDrizzle, package tables in the app schema, db → Drizzle stores → cores → Express/Nest/React shells; jwt-auth, data-grid lists, idempotent creates. Load @eristack/ai-knowledge#app-wiring.",
+    "canonicalSkills": [
+      "@eristack/ai-knowledge#app-wiring"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/ai-knowledge",
+        "skills": [
+          "app-wiring"
+        ],
+        "role": "primary"
+      },
+      {
+        "name": "@eristack/drizzle",
+        "skills": [
+          "drizzle-core"
+        ],
+        "role": "supporting"
+      },
+      {
+        "name": "@eristack/jwt-auth",
+        "skills": [
+          "jwt-auth-adapters"
+        ],
+        "role": "supporting"
+      },
+      {
+        "name": "@eristack/data-grid",
+        "skills": [
+          "data-grid-adapters"
+        ],
+        "role": "supporting"
+      },
+      {
+        "name": "@eristack/idempotency",
+        "skills": [
+          "idempotency-adapters"
         ],
         "role": "supporting"
       }

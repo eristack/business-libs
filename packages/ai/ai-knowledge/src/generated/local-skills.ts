@@ -21,6 +21,14 @@ export const localSkills = [
     "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#ai-toolbox"
   },
   {
+    "id": "app-wiring",
+    "name": "app-wiring",
+    "packageName": "@eristack/ai-knowledge",
+    "description": "Composition root for apps using @eristack: openDrizzle once, package table factories in the app schema, db → Drizzle stores → cores → Express routers / Nest registerAsync modules → React providers. jwt-auth login + require-auth, data-grid list (app projection + executeDrizzleList), idempotent POST (wrapIdempotentHandler + domain UNIQUE race recovery + client key per intent).",
+    "type": "core",
+    "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#app-wiring"
+  },
+  {
     "id": "architecture-recommend",
     "name": "architecture-recommend",
     "packageName": "@eristack/ai-knowledge",

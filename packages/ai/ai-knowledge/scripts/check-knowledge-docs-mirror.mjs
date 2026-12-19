@@ -19,6 +19,7 @@ const REQUIRED_MIRRORS = [
   "optimistic-document-version.md",
   "http-errors.md",
   "ledger-first.md",
+  "app-wiring.md",
 ];
 
 function stripFrontmatter(text) {
