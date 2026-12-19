@@ -3,7 +3,7 @@ name: feedback-core
 description: >
   @eristack/feedback createBusy().run(work, label) nested counter; runFeedbackSequence confirm→busy→callbacks;
   createProgressObserver for fetch/mutate/navigate signals. React BusyProvider/useBusyState. App owns lock UI and toasts.
-  Pair with @eristack/backseat/express createErrorCatalog for B2 disposition. Use for ERP shell busy lock (3ss B1/B5).
+  Pair with @eristack/runtime/store/express createErrorCatalog for B2 disposition. Use for ERP shell busy lock (3ss B1/B5).
 metadata:
   type: core
   library: "@eristack/ui/feedback"
