@@ -16,7 +16,7 @@ Six members, one install. Import by subpath; there is no root export.
 | `@eristack/access/oauth` | OAuth consumer + `./provider` |
 | `@eristack/access/api-key` | Partner API key helpers |
 
-Temporary `*/backseat` (+ `/store`) exports on rbac, abac, pbac, jwt-auth until `@eristack/backseat/modules/*` (Pending 4b).
+RBAC, ABAC, PBAC, and jwt-auth backseat adapters are on `@eristack/backseat/modules/*`.
 
 ## Member docs
 

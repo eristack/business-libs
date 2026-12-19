@@ -70,26 +70,6 @@
         "default": "./dist/abac/testing/index.cjs"
       }
     },
-    "./abac/backseat": {
-      "import": {
-        "types": "./dist/abac/backseat/index.d.ts",
-        "default": "./dist/abac/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/abac/backseat/index.d.ts",
-        "default": "./dist/abac/backseat/index.cjs"
-      }
-    },
-    "./abac/backseat/store": {
-      "import": {
-        "types": "./dist/abac/backseat/store/index.d.ts",
-        "default": "./dist/abac/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/abac/backseat/store/index.d.ts",
-        "default": "./dist/abac/backseat/store/index.cjs"
-      }
-    },
     "./pbac": {
       "import": {
         "types": "./dist/pbac/index.d.ts",
@@ -138,26 +118,6 @@
       "require": {
         "types": "./dist/pbac/testing/index.d.ts",
         "default": "./dist/pbac/testing/index.cjs"
-      }
-    },
-    "./pbac/backseat": {
-      "import": {
-        "types": "./dist/pbac/backseat/index.d.ts",
-        "default": "./dist/pbac/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/pbac/backseat/index.d.ts",
-        "default": "./dist/pbac/backseat/index.cjs"
-      }
-    },
-    "./pbac/backseat/store": {
-      "import": {
-        "types": "./dist/pbac/backseat/store/index.d.ts",
-        "default": "./dist/pbac/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/pbac/backseat/store/index.d.ts",
-        "default": "./dist/pbac/backseat/store/index.cjs"
       }
     },
     "./rbac": {
@@ -218,26 +178,6 @@
       "require": {
         "types": "./dist/rbac/testing/index.d.ts",
         "default": "./dist/rbac/testing/index.cjs"
-      }
-    },
-    "./rbac/backseat": {
-      "import": {
-        "types": "./dist/rbac/backseat/index.d.ts",
-        "default": "./dist/rbac/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/rbac/backseat/index.d.ts",
-        "default": "./dist/rbac/backseat/index.cjs"
-      }
-    },
-    "./rbac/backseat/store": {
-      "import": {
-        "types": "./dist/rbac/backseat/store/index.d.ts",
-        "default": "./dist/rbac/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/rbac/backseat/store/index.d.ts",
-        "default": "./dist/rbac/backseat/store/index.cjs"
       }
     },
     "./jwt-auth": {
@@ -338,26 +278,6 @@
       "require": {
         "types": "./dist/jwt-auth/session-grid/index.d.ts",
         "default": "./dist/jwt-auth/session-grid/index.cjs"
-      }
-    },
-    "./jwt-auth/backseat": {
-      "import": {
-        "types": "./dist/jwt-auth/backseat/index.d.ts",
-        "default": "./dist/jwt-auth/backseat/index.js"
-      },
-      "require": {
-        "types": "./dist/jwt-auth/backseat/index.d.ts",
-        "default": "./dist/jwt-auth/backseat/index.cjs"
-      }
-    },
-    "./jwt-auth/backseat/store": {
-      "import": {
-        "types": "./dist/jwt-auth/backseat/store/index.d.ts",
-        "default": "./dist/jwt-auth/backseat/store/index.js"
-      },
-      "require": {
-        "types": "./dist/jwt-auth/backseat/store/index.d.ts",
-        "default": "./dist/jwt-auth/backseat/store/index.cjs"
       }
     },
     "./oauth": {
