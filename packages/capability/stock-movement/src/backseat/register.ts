@@ -13,6 +13,7 @@ export type RegisterStockMovementBackseatOptions = {
   movement?: StockMovement;
 };
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function registerStockMovementBackseat(
   api: Backseat,
   options: RegisterStockMovementBackseatOptions = {},

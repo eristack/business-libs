@@ -13,6 +13,7 @@ export type RegisterDocNumberBackseatOptions = RestDocNumberConfig & {
   };
 };
 
+/** @deprecated Moves to @eristack/backseat/modules/doc-number with the group migration (old path stays until then). */
 export function registerDocNumberBackseat(
   api: Backseat,
   options: RegisterDocNumberBackseatOptions,

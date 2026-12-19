@@ -7,6 +7,7 @@ import {
   type FinancialLedger,
 } from "../core/create-financial-ledger.js";
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function createBackseatFinancialLedgerStores(options: {
   store?: BackseatStore;
 } = {}): {

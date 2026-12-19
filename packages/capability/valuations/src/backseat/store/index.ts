@@ -8,6 +8,7 @@ export type CreateIndexedDbValuationsStoresOptions = {
   dbName?: string;
 };
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function createIndexedDbValuationsStores(
   options: CreateIndexedDbValuationsStoresOptions = {},
 ): {

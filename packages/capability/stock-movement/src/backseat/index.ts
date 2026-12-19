@@ -4,6 +4,7 @@ import { createBackseatLedgerStore } from "@eristack/hash-chained-ledger/backsea
 import type { LedgerEntryStore } from "@eristack/hash-chained-ledger";
 import { createStockMovement, type StockMovement } from "../core/create-stock-movement.js";
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function createBackseatStockMovementStores(options: {
   store?: BackseatStore;
 } = {}): {

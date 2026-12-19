@@ -9,6 +9,7 @@ export type CreateIndexedDbQupsStoresOptions = {
   dbName?: string;
 };
 
+/** @deprecated Moves to @eristack/backseat/modules/qups/store with the group migration (old path stays until then). */
 export function createIndexedDbQupsStores(
   options: CreateIndexedDbQupsStoresOptions = {},
 ): {

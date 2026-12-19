@@ -31,7 +31,10 @@ const DEFAULT_FORMATS = [
   },
 ];
 
-/** Seed format list + preview-only demo data (no sequence consumption). */
+/**
+ * Seed format list + preview-only demo data (no sequence consumption).
+ * @deprecated Moves to @eristack/backseat/modules/doc-number with the group migration (old path stays until then).
+ */
 export async function seedDocNumberBackseatFormats(
   options: SeedDocNumberFormatsOptions,
 ): Promise<void> {
@@ -48,7 +51,10 @@ export async function seedDocNumberBackseatFormats(
   }
 }
 
-/** In-memory seed for unit tests (no Backseat). */
+/**
+ * In-memory seed for unit tests (no Backseat).
+ * @deprecated Moves to @eristack/backseat/modules/doc-number with the group migration (old path stays until then).
+ */
 export async function seedDocNumberMemoryFormats(
   defs = DEFAULT_FORMATS,
 ): Promise<ReturnType<typeof createDocNumber>> {

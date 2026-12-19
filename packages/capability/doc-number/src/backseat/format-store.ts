@@ -17,6 +17,7 @@ function fromDoc(doc: Record<string, unknown>): FormatRecord {
   };
 }
 
+/** @deprecated Moves to @eristack/backseat/modules/doc-number with the group migration (old path stays until then). */
 export function createBackseatFormatStore(
   store: BackseatStore,
   options: { collection?: string } = {},

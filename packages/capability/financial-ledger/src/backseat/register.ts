@@ -13,6 +13,7 @@ export type RegisterFinancialLedgerBackseatOptions = {
   ledger?: FinancialLedger;
 };
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function registerFinancialLedgerBackseat(
   api: Backseat,
   options: RegisterFinancialLedgerBackseatOptions = {},

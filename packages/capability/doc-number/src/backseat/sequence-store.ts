@@ -3,6 +3,7 @@ import type { AllocateNextInput, SequenceStore } from "../core/types.js";
 import { normalizeScope } from "../core/scope.js";
 import { DOC_NUMBER_COLLECTIONS, sequenceDocId } from "./collections.js";
 
+/** @deprecated Moves to @eristack/backseat/modules/doc-number with the group migration (old path stays until then). */
 export function createBackseatSequenceStore(
   store: BackseatStore,
   options: { collection?: string } = {},

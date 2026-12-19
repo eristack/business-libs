@@ -10,6 +10,7 @@ export type CreateIndexedDbFinancialLedgerStoresOptions = {
   dbName?: string;
 };
 
+/** @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool). */
 export function createIndexedDbFinancialLedgerStores(
   options: CreateIndexedDbFinancialLedgerStoresOptions = {},
 ): {

@@ -4,6 +4,7 @@ import type { FormatStore, SequenceStore } from "../core/types.js";
 import { createBackseatFormatStore } from "./format-store.js";
 import { createBackseatSequenceStore } from "./sequence-store.js";
 
+/** @deprecated Moves to @eristack/backseat/modules/doc-number with the group migration (old path stays until then). */
 export function createBackseatDocNumberStores(options: {
   store?: BackseatStore;
 } = {}): {
