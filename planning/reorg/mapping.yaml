@@ -801,6 +801,10 @@ entries:
     new: "@eristack/access/jwt-auth/rest"
     status: port
     tiga_used: null
+  - old: "@eristack/jwt-auth/session-grid"
+    new: "@eristack/access/jwt-auth/session-grid"
+    status: port
+    tiga_used: null
   - old: "@eristack/jwt-auth/testing"
     new: "@eristack/access/jwt-auth/testing"
     status: port

@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "87e5fb5766fc6e54",
+  "generatedAt": "cfbbef64e6b0ad02",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -842,6 +842,7 @@ export const catalog = {
         "nest",
         "react",
         "rest",
+        "session-grid",
         "testing",
         "zod"
       ],
