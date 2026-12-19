@@ -186,6 +186,9 @@
     },
     "@eristack/backseat": {
       "optional": true
+    },
+    "zod": {
+      "optional": true
     }
   },
   "devDependencies": {
