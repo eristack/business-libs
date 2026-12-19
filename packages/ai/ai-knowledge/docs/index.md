@@ -20,7 +20,7 @@ Agents (and humans) routinely reach for random npm packages when the answer alre
 | Not this | Use instead |
 | --- | --- |
 | A copy of money / jwt-auth / doc-number API docs | Load those packages’ Intent skills |
-| Project memory / sprint backlog | [`@eristack/ai-workflow`](/docs/ai-workflow) |
+| Project memory / sprint backlog | Your repo's planning files or issue tracker |
 | A replacement for git or Cursor | Keep your VCS and editor |
 
 ## How it fits
@@ -39,8 +39,6 @@ Product ask ("need login + invoice totals")
         └── app code for unmatched goals
 ```
 
-[`@eristack/ai-workflow`](/docs/ai-workflow) sits beside this: local search + sprint folders. Knowledge **routes**; workflow **remembers**.
-
 ## Next steps
 
 | Guide | When |
@@ -55,4 +53,4 @@ Product ask ("need login + invoice totals")
 | [Authoring](./authoring.md) | Add a recipe or skill |
 | [Architecture](./architecture.md) | Canon app stack |
 | [Skills](./skills.md) | Load order for agents |
-| [Catalog sync](./sync.md) | `knowledge:sync` / CI |
+| [Catalog sync](./sync.md) | `pnpm sync` / CI |

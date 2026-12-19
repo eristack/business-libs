@@ -109,7 +109,7 @@ try {
 }
 ```
 
-That is exactly the pattern `examples/express` uses to seed its demo user.
+Use the same pattern to seed a dev user idempotently.
 
 Need multiple logins per user (a second email, say)? That is a product decision this package intentionally leaves to you: model the extra identities in your own schema and call `issueTokens` after verifying them.
 

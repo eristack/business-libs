@@ -104,7 +104,7 @@ another caller sees pending → waits up to the lease (poll waitPollMs) → retu
 - `@eristack/api-key` / `@eristack/rate-limit` — guard chain order.
 - `@eristack/outbox` — enqueue inside `fn`; the outbox key is derived (`po-${id}-confirmation`), not the HTTP key.
 - `@eristack/logger` — log the scoped key on replay/mismatch.
-- `examples/express` + `examples/react` — runnable Drizzle guard + client fetch.
+- `@eristack/ai-knowledge#app-wiring` — Drizzle guard + domain UNIQUE + client fetch end to end.
 
 ## For agents
 

@@ -6,7 +6,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/oauth"
-  library_version: "0.1.0"
 sources:
   - "eristack/business-libs:packages/service/oauth/docs/drivers.md"
 ---

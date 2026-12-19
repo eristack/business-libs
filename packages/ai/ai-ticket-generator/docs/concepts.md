@@ -25,7 +25,7 @@ Generators (CLI or Intent skills) should:
 1. Collect facts from the user (**do not invent** stack traces or versions).
 2. Structure them into the ticket schema.
 3. `validateTicket` (errors block; warnings nudge completeness).
-4. `writeTicketFile` → `.eristack/tickets/<id>.md`.
+4. `writeTicketFile` → `.eristack/tickets/<id>.github-issue.md` (+ optional portable `<id>.md`).
 5. Tell the user the path — **they** decide when to send it.
 
 Agents must not auto-email maintainers unless the user asks.
@@ -50,7 +50,7 @@ Agents must not auto-email maintainers unless the user asks.
 - `maintainers` show who receives files
 - `package` must match `package.json` `name`
 
-CI runs `pnpm ticket:check` so new packages cannot skip the loop. Details in [Subscription](./subscription.md).
+CI runs `pnpm exec eristack-ticket check` so new packages cannot skip the loop. Details in [Subscription](./subscription.md).
 
 ## Validation
 

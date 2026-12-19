@@ -8,7 +8,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/qups'
-  library_version: '0.3.0'
 sources:
   - 'eristack/business-libs:packages/capability/qups/docs/index.md'
   - 'eristack/business-libs:packages/capability/qups/docs/recipes.md'

@@ -35,7 +35,17 @@ const api = createBackseat({
 });
 ```
 
-Reference: `examples/express/src/db/collections.ts`.
+Manifest file (CRM app with normalized SQL tables — manifests only name collection keys):
+
+```ts
+import { backseatCollectionsFromManifests, defineErpCollection, erpCollectionManifests } from "@eristack/drizzle/schema";
+
+export const erpCollections = erpCollectionManifests([
+  defineErpCollection({ collection: "customers", idField: "id" }),
+  defineErpCollection({ collection: "orders", idField: "id", idempotentCreate: true }),
+] as const);
+export const backseatCollectionOptions = backseatCollectionsFromManifests(erpCollections);
+```
 
 Custom routes stay `registerRoute` — manifests do not replace handlers.
 
@@ -43,7 +53,24 @@ Custom routes stay `registerRoute` — manifests do not replace handlers.
 
 1. Export `routesSnapshot()` from workshop Backseat and from Express boot.
 2. Compare with `@eristack/backseat/testing` — `assertRoutesSnapshotsEqual` / `routesSnapshotsMatch`.
-3. Template: `examples/express/scripts/api-mirror-smoke.template.mjs`.
+3. App script (`scripts/api-mirror-smoke.mjs`):
+
+   ```js
+   import fs from "node:fs";
+   import { assertDataGridEnvelope, assertRoutesSnapshotsEqual, isSafeMirrorGetRoute, parseRoutesSnapshotJson } from "@eristack/backseat/testing";
+
+   const read = (f) => parseRoutesSnapshotJson(fs.readFileSync(new URL(f, import.meta.url), "utf8"));
+   const candidate = read("./routes-candidate.json");
+   assertRoutesSnapshotsEqual(read("./routes-baseline.json"), candidate, "Backseat vs Express routes");
+   for (const route of candidate.routes) {
+     if (!isSafeMirrorGetRoute(route.method)) continue;
+     const res = await fetch(`${process.env.API_BASE_URL}${route.fullPath}`, {
+       headers: { Authorization: `Bearer ${process.env.API_MIRROR_TOKEN}` },
+     });
+     if (res.status === 404) throw new Error(`Mirror 404: ${route.method} ${route.fullPath}`);
+     if (res.ok && route.fullPath.includes("register")) assertDataGridEnvelope(await res.json());
+   }
+   ```
 4. Safe GET probes + `assertDataGridEnvelope` on list routes.
 
 CI fails when Express drops a Backseat route or list shape drifts — not when handler bodies differ.

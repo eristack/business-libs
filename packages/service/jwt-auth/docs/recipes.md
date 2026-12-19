@@ -6,7 +6,7 @@ sidebar_position: 10
 
 # Recipes
 
-Copy these patterns instead of inventing new shapes. Runnable references: `examples/express` and `examples/react`.
+Copy these patterns instead of inventing new shapes.
 
 ## Password signup
 
@@ -99,11 +99,6 @@ JwtAuthModule.registerAsync({
 
 Use `controller: false` when you only want the guard / injected `JWT_AUTH` token.
 
-## Express + React (monorepo examples)
+## Express + React end to end
 
-```bash
-pnpm --filter @eristack/example-express dev   # :3001
-pnpm --filter @eristack/example-react dev     # :5173 proxies /auth
-```
-
-Login as `demo` / `password123`. Sessions list and logout-all are wired through `/react` hooks against the Express router.
+`@eristack/ai-knowledge#app-wiring` — Express router + require-auth, React `JwtAuthProvider`; sessions list and logout-all use the `/react` hooks against that router.

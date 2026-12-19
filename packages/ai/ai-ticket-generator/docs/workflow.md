@@ -13,11 +13,10 @@ How tickets move from reporter → file → maintainer → agent fix.
 ```text
 1. Reporter hits a bug / has an idea
 2. Agent or human runs Intent skill / CLI / library
-3. Facts collected → validateTicket → writeTicketFile
-4. Reporter reviews .eristack/tickets/<id>.md and sends it
-5. Maintainer opens ticket in an agent session
-6. Agent loads skills from ticket.yaml → reproduces → fixes → tests
-7. Human reviews PR (humans own git in this repo)
+3. Facts collected → validateTicket → writeTicketFile (GitHub issue body + manifest)
+4. Reporter runs `gh issue create` on eristack/business-libs (or maintainer does)
+5. Maintainer triages in GitHub; agent loads skills from ticket.yaml on the linked PR
+6. Fix branch → PR with Fixes #n → review → release
 ```
 
 ## Generating (consumer / support agent)
@@ -69,7 +68,7 @@ For suggestions:
 ## `ticket:check` in CI
 
 ```bash
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 Fails the build when any publishable package is missing or has an invalid `ticket.yaml`. Run locally after adding a package:
@@ -77,7 +76,7 @@ Fails the build when any publishable package is missing or has an invalid `ticke
 ```bash
 pnpm eristack-ticket subscribe --package @eristack/new-pkg
 # edit scope / skills
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 ## Directory conventions
@@ -93,27 +92,20 @@ Do not commit secrets into ticket logs (tokens, passwords). Redact before write.
 
 | Package | Role |
 | --- | --- |
-| `@eristack/ai-ticket-generator` | Portable bug/suggestion files |
+| `@eristack/ai-ticket-generator` | Portable bug/suggestion files (cross-org handoff) |
 | `@eristack/ai-knowledge` | recommend / recipes / catalog |
-| `@eristack/ai-workflow` | local backlog / sprint memory (optional; not a replacement for tickets) |
 
-Use tickets for **cross-org handoff**. Use ai-workflow for **in-repo** sprint memory if you adopt it.
+## Maintainer intake (business-libs)
 
-## Maintainer triage (monorepo `tickets/`)
-
-When many consumer files land on the same calendar day, use the repo triage workflow — **ingest date = filename prefix `YYYYMMDD`**, not file mtime.
+**Primary:** [GitHub issues](https://github.com/eristack/business-libs/issues) — see [GitHub issues](./github-issues.md).
 
 | Step | Action |
 | --- | --- |
-| 1 | Add the markdown under `tickets/` (or merge from `.eristack/tickets/`) |
-| 2 | Register in `tickets/triage.yaml` (`stack` rank or `backlog` tier) |
-| 3 | Update the batch index (`*-index-*-eristack-gaps.md`) if the ticket belongs to a consumer batch |
-| 4 | Run `pnpm ticket:triage check` |
-| 5 | Pick work from `pnpm ticket:triage stack` (bugs and P0 before P3 / `needs-decision`) |
+| 1 | Triage in GitHub (labels, assignment, ask for repro) |
+| 2 | Fix with **`Fixes #<n>`** in the PR |
+| 3 | Optional internal queue: `planning/backlog.yaml` row with `issue: <n>` for multi-PR work only |
 
-Cross-batch order for **2026-09-25** lives in [`tickets/20260925-index-maintainer-priority-stack.md`](../../../../tickets/20260925-index-maintainer-priority-stack.md).
-
-Optional: upsert high-priority ranks into `.eristack/workflow/backlog/items.yaml` via `@eristack/ai-workflow` — triage YAML remains canonical for ticket files.
+Do **not** duplicate issue bodies into `planning/items/` unless you need a long internal program note unrelated to GitHub.
 
 ## Next steps
 

@@ -2,6 +2,7 @@
   "pages": [
     "index",
     "getting-started",
+    "github-issues",
     "concepts",
     "ticket-schema",
     "bug-tickets",
@@ -29,6 +30,7 @@
     {
       "label": "Guides",
       "pages": [
+        "github-issues",
         "concepts",
         "ticket-schema",
         "bug-tickets",

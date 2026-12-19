@@ -31,7 +31,7 @@ Package-specific skills (`@eristack/money#money-amounts`, `@eristack/jwt-auth#jw
 - `knowledge/*.md` — one canonical guide per topic (upgrading, HTTP errors, idempotency, ERP document spine, …)
 - `knowledge/toolbox/` — copy-paste agent briefs and checklists
 
-Paths such as `examples/express` or `packages/…` refer to the public repository.
+Paths such as `packages/…` refer to the public repository.
 
 ## Scope
 

@@ -10,7 +10,7 @@ These four targets apply to **contributors shipping libraries** and **agents wir
 | --- | --- | --- |
 | **Cheap (tokens)** | Agent finishes integration in **≤3 files** | One canonical guide; getting-started with copy-paste blocks; recipes → one `load` command; export registries/helpers instead of copy-paste lists |
 | **Predictable** | Same inputs → same outputs in core, forms, and API | String-first domain values; no silent coercion; one obvious entrypoint; defaults and edge cases in docs/skills |
-| **Reliable** | Production ERP behavior, not demo glue | Real-path tests; Drizzle/DB as default in skills; memory stores **tests only**; round at boundaries; `exports:check` green |
+| **Reliable** | Production ERP behavior, not demo glue | Real-path tests; Drizzle/DB as default in skills; memory stores **tests only**; round at boundaries; `pnpm check` green (export maps) |
 | **Clear boundaries** | App does not reinvent library work | Core vs adapters; recommend before inventing; export what consumers would duplicate; app owns UX + domain tables |
 
 **Examples of “don’t make consumers reinvent”:**
@@ -19,7 +19,7 @@ These four targets apply to **contributors shipping libraries** and **agents wir
 - Money/QUPS line math → **`@eristack/money` / `@eristack/qups`**, not float helpers in the app
 - List filter/sort on decimal columns → **`type: "decimal"` / `"money"`** in data-grid schema, not `Number()` in the app
 
-Cursor rule: `.cursor/rules/eristack-package-targets.mdc`.
+Contributor copy: business-libs `CONTRIBUTING.md` § Package design rules.
 
 ## 1. Architecture, then recommend, before inventing
 
@@ -45,15 +45,9 @@ pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-core
 
 Deep how-to lives in each package’s skills/docs. This knowledge pack **routes**; it does not replace those skills.
 
-## 3. Prefer examples for framework wiring
+## 3. Wire through the composition root
 
-In the `business-libs` monorepo:
-
-- `examples/express`
-- `examples/nestjs`
-- `examples/react`
-
-Copy those patterns instead of inventing new adapter shapes.
+Load `@eristack/ai-knowledge#app-wiring`: one Drizzle DB → package stores → cores → Express routers / Nest `registerAsync` modules / React providers. Copy that shape instead of inventing new adapter wiring.
 
 ## 4. HARD RULE — docs + ai-knowledge every iteration (monorepo authors)
 
@@ -62,18 +56,18 @@ Every incremental package change must update **docs and agent knowledge in the s
 1. Package `docs/`
 2. Package Intent `skills/`
 3. `knowledge/recipes.yaml` when product language should discover the change
-4. `pnpm knowledge:sync` then `pnpm knowledge:check`
+4. `pnpm sync`
 
-Do not finish an iteration with fresh docs and a stale catalog/recipes. CI fails on catalog drift (`pnpm knowledge:check`).
+Do not finish an iteration with fresh docs and a stale catalog/recipes. CI fails on catalog drift (`pnpm sync --check`).
 
 ```bash
-pnpm knowledge:sync
-pnpm knowledge:check
+pnpm sync
+pnpm sync --check
 ```
 
 ## 5. Docs while implementing (monorepo)
 
-- WIP notes under `_ai-docs/wip/<topic>/` (include which skills/recipes will change)
+- WIP notes under `planning/wip/<topic>/` (include which skills/recipes will change)
 - When work is finished: promote into `packages/<category>/*/docs` (and site copy if needed), sync ai-knowledge, then delete the WIP folder
 - Package docs are the source of truth; the website renders them
 
@@ -88,7 +82,7 @@ When the user asks to **upgrade**, **bump**, or **what changed** in `@eristack/*
 
 ## 7. Version control ownership
 
-Agents may **commit locally** in small auditable slices (`.cursor/rules/git-iteration-commits.mdc`); **humans push** and open PRs. Do not force-push or merge without explicit human request.
+Agents may **commit locally** in small auditable slices (`CONTRIBUTING.md` § Commits); **humans push** and open PRs. Do not force-push or merge without explicit human request.
 
 ## 8. Releases (batch, not per iteration)
 

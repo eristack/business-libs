@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/stock-movement"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/capability/stock-movement/docs/concepts.md"
   - "eristack/business-libs:packages/capability/stock-movement/docs/getting-started.md"

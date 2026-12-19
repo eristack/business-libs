@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Eristack docs
+    url: https://github.com/eristack/business-libs/tree/main/packages
+    about: Package guides and API reference live next to each library.
+  - name: Report with eristack-ticket (recommended)
+    url: https://github.com/eristack/business-libs/blob/main/packages/ai/ai-ticket-generator/docs/getting-started.md
+    about: Generate a GitHub-ready body with pnpm eristack-ticket bug --github-only, then gh issue create.

@@ -121,7 +121,7 @@ await registerHorizonDocumentSpine(api, {
 });
 ```
 
-Install the optional peers you use (`@eristack/pbac`, `@eristack/epoch`, `@eristack/qups`, `@eristack/jwt-auth`). Full map: `@eristack/ai-knowledge#package-relationships`. Reference: `examples/horizon-a`.
+Install the optional peers you use (`@eristack/pbac`, `@eristack/epoch`, `@eristack/qups`, `@eristack/jwt-auth`). Full map: `@eristack/ai-knowledge#package-relationships`.
 
 ## 3 · Register custom controllers
 

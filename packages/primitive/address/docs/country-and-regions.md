@@ -43,6 +43,23 @@ Use for:
 
 **Edge case:** `isSameCountry` normalizes codes before compare — `"gb"` and `"GB"` match. Invalid codes still throw when either address is fully normalized via `normalizeAddress`.
 
+## Production path (assigned countries)
+
+`normalizeCountryCode` accepts any two letters. When the country must be an assigned ISO code, validate with `@eristack/iso-3166` first. Full sample: iso-3166 getting started §4.
+
+```ts
+import { normalizeAddress } from "@eristack/address";
+import { normalizeAlpha2, normalizeSubdivisionCode } from "@eristack/iso-3166";
+
+const countryCode = normalizeAlpha2(input.countryCode);
+const region = input.region
+  ? normalizeSubdivisionCode(countryCode, input.region)
+  : undefined;
+const addr = normalizeAddress({ ...input, countryCode, region });
+```
+
+`normalizeSubdivisionCode` checks format and the country prefix. It does not prove the subdivision is in the official list.
+
 ## Region (subdivision) field
 
 `region` is optional `RegionCode` — conventionally **ISO 3166-2** (`US-CA`, `GB-ENG`, `ID-JK`).

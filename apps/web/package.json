@@ -13,8 +13,8 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 3000",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "contrast:check": "node scripts/check-brand-contrast.mjs"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node scripts/check-brand-contrast.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

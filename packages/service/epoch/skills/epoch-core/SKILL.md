@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/epoch"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/service/epoch/docs/getting-started.md"
   - "eristack/business-libs:packages/service/epoch/docs/concepts.md"

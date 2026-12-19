@@ -373,11 +373,11 @@ Changesets copies **each file's body** into **every package** listed in that fil
 | --- | --- |
 | One `.changeset/*.md` per bumped package | One file listing `@eristack/money`, `@eristack/qups`, … |
 | Body = bullets for **that package only** | `### @eristack/foo` sections for other packages |
-| `pnpm changesets:check` before merge | Rely on review to catch mega-changelogs |
+| `pnpm check --repo` before merge | Rely on review to catch mega-changelogs |
 
 ### 5.1.2 Branch sync after Version Packages on `main`
 
-If your branch still has many `.changeset/*.md` files but **`main` already merged “Version packages”**, those files were **consumed** — delete them on merge and add **new** changesets only for commits **after** the release. Full steps: repo root `scripts/changeset-sync-after-main.md`.
+If your branch still has many `.changeset/*.md` files but **`main` already merged “Version packages”**, those files were **consumed** — delete them on merge and add **new** changesets only for commits **after** the release. Full steps: business-libs `CONTRIBUTING.md` § Releases.
 
 ### 5.2 Backseat peer policy (monorepo)
 
@@ -396,7 +396,7 @@ If your branch still has many `.changeset/*.md` files but **`main` already merge
 
 Pre-release `pnpm changeset status` may warn `0.0.0 vs ^0.1.0` until `@eristack/backseat@0.1.0` publishes — expected.
 
-**Export integrity:** after `pnpm build`, run `pnpm exports:check`. CI enforces this — catches missing `./adapters` (and any undeclared subpath spine packages import). Published `@eristack/backseat@0.1.0` omitted `./adapters`; patch with `./adapters` in exports + dist required before spine `./backseat` works in Vite.
+**Export integrity:** after `pnpm build`, run `pnpm check`. CI enforces this — catches missing `./adapters` (and any undeclared subpath spine packages import). Published `@eristack/backseat@0.1.0` omitted `./adapters`; patch with `./adapters` in exports + dist required before spine `./backseat` works in Vite.
 
 ### 5.3 Documenting releases (contributors)
 
@@ -405,7 +405,7 @@ When shipping cross-package features:
 1. Update **this file** (`knowledge/upgrading.md`) + site `docs/upgrading.md` with the full matrix — not eleven stubs.
 2. Per-package `docs/backseat.md`: redirect + unique deltas only.
 3. `@eristack/ai-knowledge#upgrading-eristack` skill — one source file.
-4. `pnpm knowledge:sync` + `pnpm knowledge:check`.
+4. `pnpm sync`.
 
 ---
 

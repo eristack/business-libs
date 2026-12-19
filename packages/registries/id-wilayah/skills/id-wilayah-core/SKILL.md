@@ -8,7 +8,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/id-wilayah"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/registries/id-wilayah/docs/getting-started.md"
 ---

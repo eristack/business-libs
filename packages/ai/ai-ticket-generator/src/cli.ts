@@ -31,10 +31,16 @@ Bug options:
   --scenario <text>   --logs <text|@file>  --reporter <name>
   --fix-plan <step> (repeatable)  --step <repro step> (repeatable)
   --out <dir>         (default: .eristack/tickets)
+  --no-github         (skip .github-issue.md manifest; portable .md only)
+  --github-only       (issue body + manifest only — open with gh command below)
 
 Suggest options:
   --user-story <text>  --behavior <text>  --api <text>
   --sketch <step> (repeatable)  --reporter <name>  --out <dir>
+  --no-github / --github-only   (same as bug)
+
+  eristack-ticket issue --manifest <path-to-.github-issue.json>
+    Prints the gh issue create command for a generated manifest (does not call GitHub).
 `);
   process.exit(1);
 }
@@ -164,6 +170,12 @@ async function main() {
     const pkgDir = findPackageDir(repoRoot, packageName);
     const subscription = pkgDir ? loadSubscription(pkgDir) : null;
 
+    const writeOpts = {
+      ticketsDir: outDir,
+      github: !rest.includes("--no-github"),
+      githubOnly: rest.includes("--github-only"),
+    };
+
     if (cmd === "bug") {
       const input: BugTicketInput = {
         package: packageName,
@@ -180,14 +192,16 @@ async function main() {
       };
       const ticket = createBugTicket(input);
       const validation = validateTicket(ticket);
-      const file = writeTicketFile(cwd, ticket, { ticketsDir: outDir });
+      const written = writeTicketFile(cwd, ticket, writeOpts);
       console.log(
         JSON.stringify(
           {
-            path: file,
             id: ticket.id,
             validation,
-            previewChars: renderTicketMarkdown(ticket).length,
+            portablePath: written.portablePath || undefined,
+            githubBodyPath: written.githubBodyPath,
+            githubManifestPath: written.githubManifestPath,
+            github: written.github,
           },
           null,
           2,
@@ -215,19 +229,40 @@ async function main() {
     const ticket = createSuggestionTicket(input);
     ticket.feasibility = assessment.feasibility;
     const validation = validateTicket(ticket);
-    const file = writeTicketFile(cwd, ticket, { ticketsDir: outDir });
+    const written = writeTicketFile(cwd, ticket, writeOpts);
     console.log(
       JSON.stringify(
         {
-          path: file,
           id: ticket.id,
           feasibility: assessment,
           validation,
+          portablePath: written.portablePath || undefined,
+          githubBodyPath: written.githubBodyPath,
+          githubManifestPath: written.githubManifestPath,
+          github: written.github,
         },
         null,
         2,
       ),
     );
+    return;
+  }
+
+  if (cmd === "issue") {
+    const manifestPath = flagValue(rest, "--manifest");
+    if (!manifestPath) usage();
+    const manifest = JSON.parse(fs.readFileSync(path.resolve(manifestPath), "utf8"));
+    const cmdLine =
+      manifest.ghCommand ??
+      (manifest.bodyFile && manifest.title
+        ? `gh issue create --title ${JSON.stringify(manifest.title)} --body-file ${JSON.stringify(manifest.bodyFile)}`
+        : null);
+    if (!cmdLine) {
+      console.error("Manifest missing ghCommand or title/bodyFile");
+      process.exitCode = 1;
+      return;
+    }
+    console.log(cmdLine);
     return;
   }
 

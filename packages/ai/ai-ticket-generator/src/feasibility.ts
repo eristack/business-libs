@@ -118,7 +118,7 @@ export function assessFeasibility(
         : `In-bounds for ${subscription?.package ?? suggestion.title}; proceed with a concrete implementation sketch.${scopeNote}`,
     nextSteps: [
       "Load the package Intent skill before coding",
-      "Prefer examples/* patterns for adapter work",
+      "Follow @eristack/ai-knowledge#app-wiring for adapter work",
       "Add a Changeset if the public surface changes",
       ...(subscription?.skills?.length
         ? [`Suggested skills: ${subscription.skills.join(", ")}`]

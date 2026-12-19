@@ -32,7 +32,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/fraction` | Exact rationals `{ num, den }`, approximate irrationals | Recipe/BOM ratios — **not** tax % (use percent) |
 | `@eristack/uom` | Qty + fixed-ratio conversion | stock-movement, inventory forms (before qups money lines) |
 | `@eristack/timestamp` | Instant vs wall time | data-grid wall filters, fiscal-calendar, SQL adapters |
-| `@eristack/address` | Postal address normalization | App masters (not a document spine requirement) |
+| `@eristack/address` | Postal shape (any alpha-2). Assigned codes: `normalizeAlpha2` from iso-3166 first | App masters |
 | `@eristack/payment-instrument` | Token-safe card display + gateway refs; PAN transient | payment-manager, checkout forms |
 | `@eristack/fiscal-calendar` | Fiscal periods | **Peer:** `@eristack/timestamp` |
 | `@eristack/entity-id` | UUID v7 PK generate/parse | New Drizzle tables; **no** sibling deps |
@@ -183,7 +183,7 @@ Approved and **shipped** 2026-09-27. Load `#party-and-platform-compose` for hand
 | C | email-template, idempotency, api-key, rate-limit, pdf-render, spreadsheet-render | platform-api-guard, email-template-render |
 | G | health, drizzle-kit-helpers, vercel-adapters | health-readiness, vercel-express-handler |
 
-Horizon catalog: `roadmap/horizon.md`.
+Horizon catalog: `planning/ideas.md`.
 
 ---
 
@@ -192,6 +192,6 @@ Horizon catalog: `roadmap/horizon.md`.
 1. Load `#recommend-eristack` or `loadPlan(goals)`.
 2. If multiple ERP recipes match, prefer **lower `priority` number** and recipes with **`canonicalSkills`** (document-lines, backseat-then-backend, compose-spine → this guide).
 3. Read **this file once** for composition; read **one** vertical guide (document-lines or backseat-then-backend) for wiring steps.
-4. Horizon A wiring: `registerHorizonDocumentSpine` + `examples/horizon-a` — not a separate register order per package in app code.
-5. After graph changes in the monorepo, run `pnpm debottleneck:check` locally or `pnpm debottleneck:check:ci` (CI parity — zero trigger overlap budget).
-6. After **Version Packages** merges on `main`, follow `scripts/changeset-sync-after-main.md` — do not keep consumed `.changeset/*.md` files on long-lived branches.
+4. Horizon A wiring: `registerHorizonDocumentSpine` (`#backseat-then-backend`) — not a separate register order per package in app code.
+5. After graph changes in the monorepo, run `pnpm check --repo` (zero recipe-trigger overlap budget).
+6. After **Version Packages** merges on `main`, follow business-libs `CONTRIBUTING.md` § Releases — do not keep consumed `.changeset/*.md` files on long-lived branches.

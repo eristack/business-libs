@@ -8,12 +8,7 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@eristack/example-express",
-    "@eristack/example-horizon-a",
-    "@eristack/example-nestjs",
-    "@eristack/example-react",
-    "@eristack/web",
-    "@eristack/old-web"
+    "@eristack/web"
   ],
   "___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {
     "onlyUpdatePeerDependentsWhenOutOfRange": true

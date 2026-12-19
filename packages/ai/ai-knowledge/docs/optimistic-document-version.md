@@ -233,7 +233,7 @@ await api.store.set("jobs", {
 });
 ```
 
-Document the seed version in your demo README so agents do not forget `expectedVersion` in handlers. A future `examples/horizon-a/seed-v1.json` should list `version` on jobs, cost sheets, and invoices.
+Document the seed version in your demo README so agents do not forget `expectedVersion` in handlers. Seed files should list `version` on jobs, cost sheets, and invoices.
 
 ---
 

@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "2026-11-05T03:05:06.050Z",
+  "generatedAt": "5fcd6ff7cf828afb",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -51,35 +51,16 @@ export const catalog = {
           "id": "address-core",
           "name": "address-core",
           "packageName": "@eristack/address",
-          "description": "@eristack/address normalized PostalAddress with ISO alpha-2 country codes — trim, formatAddressOneLine/Lines, isSameCountry. App owns partner tables; no geocoding.",
+          "description": "@eristack/address normalized PostalAddress — trim, format, any two-letter country. Assigned countries: normalizeAlpha2 from @eristack/iso-3166 before normalizeAddress. App owns partner tables; no geocoding.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/address#address-core"
         }
       ]
     },
     {
-      "name": "@eristack/ai-dev",
-      "version": "0.1.8",
-      "description": "Unified agent-first dev tooling for Eristack monorepos: plan (token-minimal), check profiles, sync, compact JSON + MCP",
-      "slug": "ai-dev",
-      "adapters": [
-        "repo"
-      ],
-      "skills": [
-        {
-          "id": "ai-dev-core",
-          "name": "ai-dev-core",
-          "packageName": "@eristack/ai-dev",
-          "description": "@eristack/ai-dev unified monorepo tooling: eristack plan (token-minimal), eristack check profiles (catalog/pr/full = CI), sync docs/knowledge, MCP dev_plan/dev_check. Use before ad-hoc pnpm script chains or reading every check doc.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-dev#ai-dev-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/ai-ticket-generator",
       "version": "0.1.2",
-      "description": "Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files",
+      "description": "Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists",
       "slug": "ai-ticket-generator",
       "adapters": [],
       "skills": [
@@ -98,31 +79,6 @@ export const catalog = {
           "description": "Turn a user feature idea into a portable @eristack suggestion ticket with feasibility (possible/partial/unlikely/needs-decision) and an implementation sketch for maintainers/agents. Use when a consumer proposes a change.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-ticket-generator#ai-ticket-suggest"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/ai-workflow",
-      "version": "0.1.2",
-      "description": "Local-first AI workflow for Eristack projects: MCP server, FTS+vector index, backlog/sprint/ADR artifacts — low-token agent tools that do not replace existing editors or Intent",
-      "slug": "ai-workflow",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "ai-workflow-core",
-          "name": "ai-workflow-core",
-          "packageName": "@eristack/ai-workflow",
-          "description": "Local-first @eristack/ai-workflow: .eristack/workflow backlog/sprints/ADR/summary, FTS+vector index, low-token search discipline. Use when scaffolding AI-native project memory or sprint cadence without replacing Intent, git, or editors.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-workflow#ai-workflow-core"
-        },
-        {
-          "id": "ai-workflow-mcp",
-          "name": "ai-workflow-mcp",
-          "packageName": "@eristack/ai-workflow",
-          "description": "Install and use the eristack-workflow MCP server alongside existing MCP tools. Covers Cursor/Claude config, tool inventory, and when to search vs read_chunk. Use when wiring @eristack/ai-workflow into a consumer project.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-workflow#ai-workflow-mcp"
         }
       ]
     },
@@ -663,7 +619,7 @@ export const catalog = {
           "id": "financial-ledger-adapters",
           "name": "financial-ledger-adapters",
           "packageName": "@eristack/financial-ledger",
-          "description": "@eristack/financial-ledger/drizzle: createHashChainedLedgerTables + createDrizzleLedgerStore for durable GL chains on Postgres (Vercel).",
+          "description": "@eristack/financial-ledger/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the GL post() wiring.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/financial-ledger#financial-ledger-adapters"
         },
@@ -1500,7 +1456,7 @@ export const catalog = {
           "id": "stock-movement-adapters",
           "name": "stock-movement-adapters",
           "packageName": "@eristack/stock-movement",
-          "description": "@eristack/stock-movement/drizzle: re-exports createHashChainedLedgerTables + createDrizzleLedgerStore for Postgres on Vercel. Use as the app default store.",
+          "description": "@eristack/stock-movement/drizzle re-exports the hash-chained-ledger store. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for that contract; this skill is the stock append() wiring.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/stock-movement#stock-movement-adapters"
         },
@@ -1619,7 +1575,7 @@ export const catalog = {
           "id": "valuations-adapters",
           "name": "valuations-adapters",
           "packageName": "@eristack/valuations",
-          "description": "@eristack/valuations/drizzle: createHashChainedLedgerTables + createDrizzleLedgerStore + createValuationLayerTables + createDrizzleLayerStore. Both stores required for production engines on Postgres (Vercel).",
+          "description": "@eristack/valuations/drizzle re-exports the hash-chained-ledger store and adds layer tables. Load @eristack/hash-chained-ledger#hash-chained-ledger-adapters for the chain contract; this skill is qty + value layer wiring.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/valuations#valuations-adapters"
         },

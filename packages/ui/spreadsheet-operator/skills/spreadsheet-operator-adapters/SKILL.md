@@ -10,7 +10,6 @@ description: >
 metadata:
   type: adapter
   library: "@eristack/spreadsheet-operator"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/ui/spreadsheet-operator/docs/getting-started.md"
 ---
@@ -70,4 +69,3 @@ const grid = useMemo<GridDescriptor>(
 - Put two providers with simultaneously active grids on one page.
 - Compute totals in `onCommit`; hand the string to `@eristack/line-grid` `applyPatch` / `@eristack/qups` `patchLine`.
 
-Demo: `examples/react` → `SpreadsheetOperatorDemo` (two grids sharing one provider).

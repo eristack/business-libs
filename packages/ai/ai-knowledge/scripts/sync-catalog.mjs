@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -172,7 +173,7 @@ function collectLocalSkills() {
 }
 
 function renderLocalSkillsTs(localSkills) {
-  return `// AUTO-GENERATED — run pnpm knowledge:sync
+  return `// AUTO-GENERATED — run pnpm sync
 // Do not edit by hand.
 
 import type { CatalogSkill } from "../types.js";
@@ -208,6 +209,14 @@ function validateRecipes(recipes, catalog, localSkills) {
         }
       }
     }
+    const primary =
+      recipe.packages.find((ref) => ref.role === "primary") ?? recipe.packages[0];
+    const primarySkill = primary?.skills?.[0];
+    if (primarySkill && !String(recipe.rationale).includes(`#${primarySkill}`)) {
+      errors.push(
+        `recipe "${recipe.id}" rationale must name #${primarySkill} (one load target)`,
+      );
+    }
     for (const ref of recipe.canonicalSkills ?? []) {
       if (!skillIds.has(ref)) {
         errors.push(
@@ -224,9 +233,14 @@ function validateRecipes(recipes, catalog, localSkills) {
   }
 }
 
+/** Stable id of the package rows. Same catalog content → same file, no clock skew. */
+function catalogContentId(catalog) {
+  return createHash("sha256").update(JSON.stringify(catalog)).digest("hex").slice(0, 16);
+}
+
 function renderCatalogTs(catalog) {
   const payload = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: catalogContentId(catalog),
     packages: catalog,
   };
   return `// AUTO-GENERATED — run pnpm --filter @eristack/ai-knowledge sync
@@ -251,7 +265,7 @@ export const recipes = ${JSON.stringify(recipes, null, 2)} as Recipe[];
 function renderCatalogMarkdown(catalog) {
   const skillCount = catalog.reduce((n, pkg) => n + pkg.skills.length, 0);
   const lines = [
-    `**${catalog.length} sibling packages**, **${skillCount} Intent skills** — machine-readable catalog: \`getCatalog()\` / \`listPackages()\` from \`@eristack/ai-knowledge\` (run \`pnpm knowledge:sync\` after package skill changes). Do not paste the full table here — use \`recommend()\` / \`loadPlan()\`.`,
+    `**${catalog.length} sibling packages**, **${skillCount} Intent skills** — machine-readable catalog: \`getCatalog()\` / \`listPackages()\` from \`@eristack/ai-knowledge\` (run \`pnpm sync\` after package skill changes). Do not paste the full table here — use \`recommend()\` / \`loadPlan()\`.`,
     "",
     "Load `@eristack/ai-knowledge#recommend-eristack` then `loadPlan(goals)` — canonical ERP guides merge via `canonicalSkills` on recipes.",
   ];
@@ -290,13 +304,6 @@ function writeOrCheck(filePath, next) {
   return true;
 }
 
-function normalizeMapForCheck(content) {
-  return content.replace(
-    /"generatedAt":\s*"[^"]*"/,
-    '"generatedAt": "<ignored>"',
-  );
-}
-
 function main() {
   const catalog = collectCatalog();
   if (catalog.some((pkg) => pkg.name === SELF_NAME)) {
@@ -312,30 +319,14 @@ function main() {
   const localSkillsTs = renderLocalSkillsTs(localSkills);
   const skillUpdate = updateRecommendSkill(catalog);
 
-  let ok = true;
-  if (CHECK) {
-    const existingCatalog = fs.existsSync(catalogOut)
-      ? fs.readFileSync(catalogOut, "utf8")
-      : "";
-    const nextNorm = normalizeMapForCheck(catalogTs);
-    const prevNorm = normalizeMapForCheck(existingCatalog);
-    if (nextNorm !== prevNorm) {
-      console.error(`Drift detected: ${path.relative(repoRoot, catalogOut)}`);
-      ok = false;
-    }
-    ok = writeOrCheck(recipesOut, recipesTs) && ok;
-    ok = writeOrCheck(localSkillsOut, localSkillsTs) && ok;
-    if (skillUpdate) ok = writeOrCheck(recommendSkillPath, skillUpdate) && ok;
-  } else {
-    ok = writeOrCheck(catalogOut, catalogTs) && ok;
-    ok = writeOrCheck(recipesOut, recipesTs) && ok;
-    ok = writeOrCheck(localSkillsOut, localSkillsTs) && ok;
-    if (skillUpdate) ok = writeOrCheck(recommendSkillPath, skillUpdate) && ok;
-  }
+  let ok = writeOrCheck(catalogOut, catalogTs);
+  ok = writeOrCheck(recipesOut, recipesTs) && ok;
+  ok = writeOrCheck(localSkillsOut, localSkillsTs) && ok;
+  if (skillUpdate) ok = writeOrCheck(recommendSkillPath, skillUpdate) && ok;
 
   if (!ok) {
     console.error(
-      "\nCatalog is stale. Run: pnpm knowledge:sync (or pnpm --filter @eristack/ai-knowledge sync)",
+      "\nCatalog is stale. Run: pnpm sync (or pnpm --filter @eristack/ai-knowledge sync)",
     );
     process.exit(1);
   }

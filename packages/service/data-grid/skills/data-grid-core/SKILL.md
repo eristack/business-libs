@@ -9,7 +9,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/data-grid'
-  library_version: '0.2.1'
 sources:
   - 'eristack/business-libs:packages/service/data-grid/docs/getting-started.md'
 ---

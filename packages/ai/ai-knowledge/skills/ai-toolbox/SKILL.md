@@ -8,7 +8,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-knowledge'
-  library_version: '0.1.1'
 sources:
   - 'eristack/business-libs:packages/ai/ai-knowledge/knowledge/ai-toolbox-decision-tree.md'
 ---
@@ -19,7 +18,7 @@ Use the installed markdown tools:
 
 - `knowledge/toolbox/prompts.md` — copy/paste agent briefs
 - `knowledge/toolbox/checklists.md` — preflight, **package design targets**, guardrails
-- `knowledge/ai-toolbox-decision-tree.md` — ai-dev vs ai-knowledge vs ai-workflow vs ai-ticket-generator
+- `knowledge/ai-toolbox-decision-tree.md` — ai-knowledge vs ai-ticket-generator
 
 ## Feature brief (short)
 
@@ -50,4 +49,4 @@ Build: <A>, <B>, <C>.
 
 1. Edit `knowledge/recipes.yaml` with spoken triggers
 2. Reference real catalog package/skill ids only
-3. `pnpm knowledge:sync` && `pnpm knowledge:check`
+3. `pnpm sync`

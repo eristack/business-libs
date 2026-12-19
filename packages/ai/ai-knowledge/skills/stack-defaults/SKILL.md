@@ -8,7 +8,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-knowledge'
-  library_version: '0.1.1'
 sources:
   - 'eristack/business-libs:packages/ai/ai-knowledge/knowledge/stack-defaults.md'
 ---
@@ -38,13 +37,13 @@ Every row below is an **installed `@eristack/*` package**, not a pattern to re-i
 
 ## Framework wiring
 
-Prefer patterns from Eristack examples when present:
+Full composition root: `@eristack/ai-knowledge#app-wiring`.
 
 - Express → `create*Router` + require-auth style middleware
 - Nest → `*Module` + guard
 - React → provider/hooks only (no UI kit)
 
-Do not invent alternate adapter shapes when an example already shows the supported one.
+Do not invent alternate adapter shapes.
 
 ## Persistence / Vercel
 

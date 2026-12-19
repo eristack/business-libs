@@ -10,7 +10,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/spreadsheet-operator"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/ui/spreadsheet-operator/docs/getting-started.md"
 ---

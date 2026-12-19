@@ -47,7 +47,7 @@ Load @eristack/money#money-amounts and #money-ledger before coding.
 Add login + refresh sessions.
 - Use @eristack/jwt-auth; credentials are a child of our users table.
 - Drizzle dialect "pgsql" if Postgres.
-- Follow examples/express or examples/nestjs — do not invent a new adapter shape.
+- Follow @eristack/ai-knowledge#app-wiring — do not invent a new adapter shape.
 Load jwt-auth-core then jwt-auth-adapters.
 ```
 
@@ -67,5 +67,5 @@ We added discoverable capability <X> to @eristack/<pkg>.
 1. Update/add a recipe in packages/ai/ai-knowledge/knowledge/recipes.yaml
    with triggers a user would say aloud.
 2. Reference only real package/skill ids from the catalog.
-3. Run pnpm knowledge:sync and ensure pnpm knowledge:check passes.
+3. Run pnpm sync.
 ```

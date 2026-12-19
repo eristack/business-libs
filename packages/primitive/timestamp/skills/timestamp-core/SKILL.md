@@ -7,22 +7,13 @@ description: >
 metadata:
   type: core
   library: '@eristack/timestamp'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/primitive/timestamp/docs/getting-started.md'
 ---
 
 # @eristack/timestamp — Core
 
-Load **one** deep page after this skill when implementing:
-
-| Task | Doc |
-| --- | --- |
-| Posted / occurred / transaction date from post time | `docs/instant.md` |
-| Due date / appointment / local schedule | `docs/wall.md` |
-| IANA validation, entity zone | `docs/timezone.md` |
-| Copy-paste ERP fields | `docs/recipes.md` |
-| Wire JSON / API bodies | `docs/serialization.md` |
+This skill is the implementation. Topic pages are optional edge cases, not a required second load.
 
 ## API bodies — use `asInstant` first
 
@@ -79,7 +70,7 @@ wallToInstantOnce(due); // single occurrence — do not replace wall storage
 import { parseTimestamp, timestampToJSON, validateTimestampJSON } from "@eristack/timestamp";
 ```
 
-`{ kind, instant|local, timezone }` — see `docs/serialization.md`.
+`{ kind, instant|local, timezone }`.
 
 ## Do not
 

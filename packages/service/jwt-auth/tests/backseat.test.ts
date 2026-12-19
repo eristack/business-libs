@@ -3,7 +3,7 @@ import { createJwtAuth } from "../src/core/create-jwt-auth.js";
 import { createBackseatJwtAuthStores } from "../src/backseat/index.js";
 
 describe("backseat jwt-auth stores", () => {
-  it("loads backseat from src (dist export map checked by pnpm exports:check)", async () => {
+  it("loads backseat from src (dist export map checked by pnpm check)", async () => {
     const mod = await import("../src/backseat/index.js");
     expect(mod.registerJwtAuthBackseat).toBeTypeOf("function");
     expect(mod.createBackseatJwtAuthStores).toBeTypeOf("function");

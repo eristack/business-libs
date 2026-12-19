@@ -104,7 +104,7 @@ limitations:
   - Routing and guidance only; the libraries are installed from npm.
   - "@eristack/* packages are 0.x: pin versions and read changelogs (the eristack-upgrading skill covers this)."
   - "No vertical ERP modules: the app owns partner, product, and job tables."
-  - Some guides reference repo paths (examples/express, …) that live on GitHub, not in the pack.
+  - Some guides reference repo paths (packages/…, CONTRIBUTING.md) that live on GitHub, not in the pack.
 
 faq:
   - q: Is it really free?

@@ -8,7 +8,7 @@ sidebar_position: 1
 
 When something breaks — or a consumer has an idea — the goal is the same: **capture everything an agent needs in one markdown file**, then hand that file to a maintainer. No portal required.
 
-`@eristack/ai-ticket-generator` builds **bug** and **suggestion** tickets, validates them, writes `.eristack/tickets/<id>.md`, and enforces a mandatory `ticket.yaml` subscription on every publishable `@eristack/*` package (`pnpm ticket:check`).
+`@eristack/ai-ticket-generator` builds **bug** and **suggestion** tickets, validates them, writes `.eristack/tickets/<id>.md`, and enforces a mandatory `ticket.yaml` subscription on every publishable `@eristack/*` package (`pnpm exec eristack-ticket check`).
 
 ## Flow
 
@@ -33,7 +33,7 @@ Maintainer ──► agent fixer-upper (load skills → reproduce → fix → te
 
 ## Mandatory subscription
 
-Each `@eristack/*` package ships `ticket.yaml`. Without it, `pnpm ticket:check` fails. That file states scope, out-of-scope, skills to load, and maintainers. See [Subscription](./subscription.md).
+Each `@eristack/*` package ships `ticket.yaml`. Without it, `pnpm exec eristack-ticket check` fails. That file states scope, out-of-scope, skills to load, and maintainers. See [Subscription](./subscription.md).
 
 ## Surfaces
 

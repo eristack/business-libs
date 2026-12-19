@@ -9,7 +9,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/doc-number'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/capability/doc-number/docs/getting-started.md'
 ---

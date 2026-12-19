@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/backseat"
-  library_version: "0.1.0"
 sources:
   - "eristack/business-libs:packages/infrastructure/backseat/docs/getting-started.md"
 ---

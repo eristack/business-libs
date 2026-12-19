@@ -1,5 +1,4 @@
 import { defineConfig } from "vitest/config";
+import { eristackTest } from "../../../tooling/config/vitest.mjs";
 
-export default defineConfig({
-  test: { environment: "node" },
-});
+export default defineConfig({ test: eristackTest() });

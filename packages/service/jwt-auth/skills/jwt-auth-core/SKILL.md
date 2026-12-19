@@ -9,7 +9,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/jwt-auth'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/service/jwt-auth/docs/getting-started.md'
 ---

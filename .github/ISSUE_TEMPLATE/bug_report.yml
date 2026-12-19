@@ -1,0 +1,57 @@
+name: Bug report
+description: Something broke in an @eristack/* package
+title: "[@eristack/PACKAGE] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Faster:** in your app repo, run `pnpm dlx @tanstack/intent@latest load @eristack/ai-ticket-generator#ai-ticket-bug` and
+        `pnpm eristack-ticket bug --package @eristack/… --title "…" --summary "…" --github-only`, then paste the generated
+        `.eristack/tickets/<id>.github-issue.md` here or run the printed `gh issue create` command.
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: npm name, e.g. @eristack/percent
+      placeholder: "@eristack/percent"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.2"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps or a minimal script
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack trace
+      render: text

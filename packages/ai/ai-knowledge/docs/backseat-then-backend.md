@@ -56,7 +56,7 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 
 ### Bootstrap sketch
 
-**Dependency map first:** `@eristack/ai-knowledge#package-relationships`. **Reference app:** `examples/horizon-a` (`createHorizonBackseat`, `loadHorizonASeedV1`).
+**Dependency map first:** `@eristack/ai-knowledge#package-relationships`. **Seed:** `loadHorizonASeedV1` from `@eristack/backseat/seeds`.
 
 Mount pbac + epoch + qups (+ optional jwt) in one call; app routes, doc-number, data-grid lists, and seeds stay in `afterCore`:
 
@@ -248,20 +248,21 @@ Do not jump to fully normalized job/invoice tables until mirror smoke is green �
 
 ### Exit criteria (CI)
 
-- [ ] `routesSnapshot()` from Backseat boot matches Express-mounted inventory (`pnpm backseat:routes:check` or `@eristack/backseat/testing` `assertRoutesSnapshotsEqual`).
+- [ ] `routesSnapshot()` from Backseat boot matches Express-mounted inventory (`@eristack/backseat/testing` `assertRoutesSnapshotsEqual`).
 - [ ] Login → bearer → **GET-only** smoke on safe routes (no default POST probes).
 - [ ] List routes return `{ items, pageInfo, query }` — use `assertDataGridEnvelope`.
 - [ ] Role × Branch × Trade: same row set from `executeBackseatList` prefilter and Drizzle list with `assignmentScopeWhere`.
 - [ ] `pnpm test:api-mirror` (app script) wraps the above; library ships helpers, app owns URLs and tokens.
 
-### Commands (repo helpers)
+### Routes diff (app script)
 
-```bash
-# After writing baseline.json (Backseat) and candidate.json (Express boot):
-pnpm backseat:routes:check baseline.json candidate.json
+```js
+// scripts/routes-check.mjs (app-owned)
+import fs from "node:fs";
+import { assertRoutesSnapshotsEqual, parseRoutesSnapshotJson } from "@eristack/backseat/testing";
 
-# In app package.json:
-# "test:api-mirror": "node scripts/express-api-mirror.mjs"
+const [baseline, candidate] = process.argv.slice(2).map((p) => parseRoutesSnapshotJson(fs.readFileSync(p, "utf8")));
+assertRoutesSnapshotsEqual(baseline, candidate); // throws with the route diff
 ```
 
 Load `@eristack/backseat/drizzle` + `@eristack/backseat/workshop` for server boot; `@eristack/backseat/testing` for snapshot diff and grid envelope asserts.

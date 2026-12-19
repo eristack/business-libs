@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Getting started
 
-`@eristack/ai-ticket-generator` produces **portable markdown tickets** (`.eristack/tickets/<id>.md`) for bugs and feature suggestions, with feasibility gates for suggestions. Every publishable `@eristack/*` package must ship **`ticket.yaml`** — CI enforces it via `pnpm ticket:check`.
+`@eristack/ai-ticket-generator` turns bug reports and ideas into **GitHub issue drafts** (`.eristack/tickets/<id>.github-issue.md` + a `gh issue create` manifest). Optional portable `.md` files remain for email attach. Every publishable `@eristack/*` package must ship **`ticket.yaml`** — CI enforces it via `pnpm exec eristack-ticket check`. See [GitHub issues](./github-issues.md).
 
 ---
 
@@ -23,7 +23,7 @@ Monorepo maintainers:
 
 ```bash
 pnpm add -D @eristack/ai-ticket-generator   # optional: library API
-pnpm ticket:check                            # root script
+pnpm exec eristack-ticket check                 # every publishable package has ticket.yaml
 pnpm eristack-ticket --help                  # CLI alias
 ```
 
@@ -60,7 +60,7 @@ Bootstrap a new package subscription:
 ```bash
 pnpm eristack-ticket subscribe --package @eristack/new-pkg
 # edit scope / skills / maintainers
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 See [Subscription](./subscription.md) for validation rules.
@@ -98,14 +98,10 @@ Feasibility table: [Suggestion tickets](./suggestion-tickets.md).
 
 ---
 
-## `pnpm ticket:check` / `eristack ticket check`
-
-Root script (same as CLI check):
+## `eristack-ticket check`
 
 ```bash
-pnpm ticket:check
-# equivalent: pnpm eristack-ticket check
-# equivalent: pnpm eristack ticket check   (when ai-dev wired)
+pnpm exec eristack-ticket check
 ```
 
 Fails when:
@@ -114,7 +110,7 @@ Fails when:
 - YAML invalid or `package` field mismatch
 - Required keys missing (`scope`, `skills`, …)
 
-Run locally after adding a package. CI profile `pr` includes this check via `@eristack/ai-dev`.
+Run locally after adding a package. In business-libs, `pnpm check` runs it.
 
 ---
 
@@ -152,14 +148,12 @@ Prefer Intent skills for interactive collection.
 | --- | --- |
 | **ai-ticket-generator** | Cross-org bug/suggestion handoff files |
 | **ai-knowledge** | Route features to `@eristack/*` packages |
-| **ai-dev** | `eristack check`, `ticket:check` in CI |
-| **ai-workflow** | In-repo sprint/backlog memory (optional) |
 
 Decision tree: `@eristack/ai-knowledge#ai-toolbox` → `knowledge/ai-toolbox-decision-tree.md`.
 
 ## Private / monorepo-only packages
 
-`pnpm ticket:check` validates **publishable** `@eristack/*` packages only. Private app code, `examples/*`, and `internal/*` do **not** need `ticket.yaml`. File consumer bugs against the nearest published package via `@eristack/ai-ticket-generator#ai-ticket-bug`.
+`eristack-ticket check` validates **publishable** `@eristack/*` packages only. Private app code and `tooling/*` do **not** need `ticket.yaml`. File consumer bugs against the nearest published package via `@eristack/ai-ticket-generator#ai-ticket-bug`.
 
 ## Feasibility rubric (suggestions)
 

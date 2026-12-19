@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/multitab"
-  library_version: "0.2.3"
 sources:
   - "eristack/business-libs:packages/ui/multitab/docs/router-recipe.md"
 ---

@@ -22,7 +22,7 @@ percentOf("100", parsePercent("11%"));  // correct
 
 ## Empty and malformed input
 
-`parsePercent("")`, `parsePercent("%")`, and `parsePercent("abc%")` throw **`PercentParseError`** with a clear message — not raw Decimal errors.
+`parsePercent("")`, `parsePercent("%")`, `parsePercent("abc%")`, `parsePercent("NaN%")`, `parsePercent("Infinity")`, and non-decimal strings like `parsePercent("0x10")` throw **`PercentParseError`** — not raw `DecimalError`. The `PercentInput` object path (`fromBasisPoints`, `{ kind: "ratio", … }`) uses the same rules.
 
 ```ts
 parsePercent(0.11); // wrong type — use string

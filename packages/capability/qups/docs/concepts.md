@@ -48,6 +48,17 @@ Qups.of({
 
 `calculateLine` accepts plain strings and constructs `Money` internally so TanStack Form and HTTP bodies never need Money objects.
 
+## Sibling primitives
+
+QUPS does not import these. Compose them in the app handler.
+
+| Need | Package | Not this |
+| --- | --- | --- |
+| VAT or discount rate as a string | `@eristack/percent` | `@eristack/fraction` |
+| Inventory quantity conversion (kg/g, pcs) | `@eristack/uom` | float qty |
+| BOM or recipe ratio off the priced line | `@eristack/fraction` | tax percent |
+| Ledger amount and rounding | `@eristack/money` | JS number |
+
 ## Three layers, one direction
 
 ```text

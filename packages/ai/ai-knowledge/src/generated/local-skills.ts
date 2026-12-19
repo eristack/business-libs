@@ -1,4 +1,4 @@
-// AUTO-GENERATED — run pnpm knowledge:sync
+// AUTO-GENERATED — run pnpm sync
 // Do not edit by hand.
 
 import type { CatalogSkill } from "../types.js";
@@ -8,7 +8,7 @@ export const localSkills = [
     "id": "agent-workflow",
     "name": "agent-workflow",
     "packageName": "@eristack/ai-knowledge",
-    "description": "Agent workflow for @eristack: four design targets (cheap tokens, predictable, reliable, clear boundaries — consumers must not reinvent exports), recommend first, install and load skills before coding, prefer examples. Contributor section: HARD RULE docs+skills+recipes + pnpm knowledge:sync every iteration. Use for multi-package app work or monorepo contributions.",
+    "description": "Agent workflow for @eristack: four design targets (cheap tokens, predictable, reliable, clear boundaries — consumers must not reinvent exports), recommend first, install and load skills before coding, wire via #app-wiring. Contributor section: HARD RULE docs+skills+recipes + pnpm sync every iteration. Use for multi-package app work or monorepo contributions.",
     "type": "core",
     "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#agent-workflow"
   },
@@ -19,6 +19,14 @@ export const localSkills = [
     "description": "Practical AI agent toolbox for Eristack: feature-brief prompts, skill-load order, money/auth/doc-number guardrail checklists, and recipe-authoring template for keeping @eristack/ai-knowledge discoverable. Use when briefing agents, reviewing plans, or adding recipes after new package capabilities.",
     "type": "core",
     "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#ai-toolbox"
+  },
+  {
+    "id": "app-wiring",
+    "name": "app-wiring",
+    "packageName": "@eristack/ai-knowledge",
+    "description": "Composition root for apps using @eristack: openDrizzle once, package table factories in the app schema, db → Drizzle stores → cores → Express routers / Nest registerAsync modules → React providers. jwt-auth login + require-auth, data-grid list (app projection + executeDrizzleList), idempotent POST (wrapIdempotentHandler + domain UNIQUE race recovery + client key per intent).",
+    "type": "core",
+    "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#app-wiring"
   },
   {
     "id": "architecture-recommend",
@@ -48,7 +56,7 @@ export const localSkills = [
     "id": "dev-conventions",
     "name": "dev-conventions",
     "packageName": "@eristack/ai-knowledge",
-    "description": "Eristack development conventions: GitHub Flow, Changesets for user-facing package changes, core vs adapter boundaries, examples-first wiring, package docs as source of truth, HARD RULE docs+ai-knowledge every iteration, _ai-docs promote-then-delete. Use when contributing to business-libs or aligning an app with Eristack norms.",
+    "description": "Eristack app conventions for consumers: four design targets, core vs adapter subpaths, app-owned ids and child resources, Drizzle-tested persistence, peer ^0.y.0 upgrades, local-monorepo-versioning for private monorepos, ai-ticket-generator for upstream issues. Contributors to business-libs read CONTRIBUTING.md instead.",
     "type": "core",
     "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#dev-conventions"
   },

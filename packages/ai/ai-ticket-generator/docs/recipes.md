@@ -38,7 +38,7 @@ pnpm eristack-ticket suggest \
   --api "commitSearchOnBlur?: boolean" \
   --sketch "Extend useDataGridController options" \
   --sketch "Document in http-and-ui.md" \
-  --sketch "Cover in examples/react"
+  --sketch "Cover in the app-wiring guide"
 ```
 
 If feasibility is `unlikely`, stop — do not open a half-implemented PR.
@@ -64,7 +64,7 @@ If feasibility is `unlikely`, stop — do not open a half-implemented PR.
 ```bash
 pnpm eristack-ticket subscribe --package @eristack/my-new-pkg
 # edit packages/.../my-new-pkg/ticket.yaml scope + skills
-pnpm ticket:check
+pnpm exec eristack-ticket check
 ```
 
 ## Recipe: library embed in a support bot

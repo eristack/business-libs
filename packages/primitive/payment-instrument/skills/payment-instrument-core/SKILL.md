@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/payment-instrument"
-  library_version: "0.1.0"
 sources:
   - "eristack/business-libs:packages/primitive/payment-instrument/docs/getting-started.md"
 ---

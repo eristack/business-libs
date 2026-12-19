@@ -193,19 +193,9 @@ app.use("/auth", createJwtAuthRouter({ jwtAuth: auth, refreshTokenTransport: "bo
 
 That single mount gives you `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/logout-all`, `/auth/change-password`, `/auth/issue`, `GET /auth/sessions`, and `DELETE /auth/sessions/:sessionId`. The full route table lives in [HTTP adapters](./http.md).
 
-## Run the examples
+## Whole-app wiring
 
-Two runnable apps in this repo show the app-side wiring end to end:
-
-- **`examples/express`** — SQLite + Drizzle stores, app-owned `users` table, seeded `demo` / `password123` login, auth router mounted at `/auth`, plus a protected `/me`
-- **`examples/react`** — `createJwtAuthClient` with `localStorage` storage, `JwtAuthProvider`, login form, live session list with revoke, and a data-grid orders panel
-
-```bash
-pnpm --filter @eristack/example-express dev
-pnpm --filter @eristack/example-react dev
-```
-
-Prefer copying those over inventing a second wiring pattern.
+`@eristack/ai-knowledge#app-wiring` shows jwt-auth inside a complete composition root: app `users` table + credential/refresh tables in one schema, `openDrizzle`, the router at `/auth`, a protected `/me`, the Nest `registerAsync` variant, and the React `JwtAuthProvider` client. Copy it rather than inventing a second wiring pattern.
 
 ## Next steps
 

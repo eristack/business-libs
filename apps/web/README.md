@@ -12,10 +12,9 @@ packages/<category>/<name>/docs/_meta.json   ← sidebar order / sections
 ```
 
 - URLs: `/docs/<package-slug>/<page-slug>` (e.g. `/docs/payment-manager/getting-started`)
-- Registry: `src/lib/site.ts` — run `pnpm docs:sync` from the repo root after adding packages or changing `_meta.json`
-- CI: `pnpm docs:check`
+- Registry: `src/lib/site.ts` — run `pnpm sync` from the repo root after adding packages or changing `_meta.json`
+- CI: `pnpm sync --check`
 
-The older doc-heavy Next app lives in [`../old-web`](../old-web) for reference only — **do not** port content from there; update package docs under `packages/` instead.
 
 ## Dev
 
@@ -44,7 +43,7 @@ Dev binds to **http://127.0.0.1:3000**. Default **`pnpm dev` uses webpack** (`--
 ## Content
 
 - Blog: `content/blog/*.md` (frontmatter: title, description, date, author)
-- Package registry for `docs:check`: `src/lib/site.ts` (sync via `pnpm docs:sync`)
+- Package registry for `docs:check`: `src/lib/site.ts` (sync via `pnpm sync`)
 - Site-only pages: get-started, story, philosophy, layer landing copy in `src/lib/site.ts` and `ecosystem-content.ts`
 
 ## Design

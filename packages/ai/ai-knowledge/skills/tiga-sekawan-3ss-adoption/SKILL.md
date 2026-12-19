@@ -18,4 +18,4 @@ sources:
 2. Follow migration order in the guide (feedback/errors → auth/epoch/save → domain UI → drizzle → B4 mirror).
 3. Do not add `@eristack/feature-*` or move partner/job types into Eristack.
 
-Ticket source: `tickets/20261014-203500-suggestion-consumer-platform-seams-tiga-sekawan.md`.
+Ticket source: `archive/tickets/20261014-203500-suggestion-consumer-platform-seams-tiga-sekawan.md`.

@@ -1,0 +1,35 @@
+name: Feature / API suggestion
+description: Propose behavior for an @eristack/* package
+title: "[@eristack/PACKAGE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Faster:** `pnpm dlx @tanstack/intent@latest load @eristack/ai-ticket-generator#ai-ticket-suggest` and
+        `pnpm eristack-ticket suggest --package @eristack/… --title "…" --summary "…" --github-only` to get feasibility + sketch,
+        then open the issue with the generated body.
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      placeholder: "@eristack/data-grid"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User story
+      placeholder: As a … I want … so that …
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed behavior or API
+    validations:
+      required: true

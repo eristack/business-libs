@@ -257,7 +257,7 @@ const db = drizzle(new Database(":memory:"));
 const store = createDrizzleRefreshTokenStore({ dialect: "sqlite", db, table });
 ```
 
-`examples/express` follows the second pattern with a file-backed SQLite database and app-owned migrations.
+`@eristack/ai-knowledge#app-wiring` shows the second pattern end to end.
 
 ## Next steps
 

@@ -134,7 +134,7 @@ function renderSuggestion(ticket: SuggestionTicket): string {
             "1. Load Intent skills for `" + ticket.package + "`.",
             "2. Implement the sketch; prefer additive APIs.",
             "3. Update package docs + skills if the public surface changes.",
-            "4. Run `pnpm knowledge:sync` when skills/exports change.",
+            "4. Run `pnpm sync` when skills/exports change.",
             "5. Add a Changeset for user-facing changes.",
           ].join("\n"),
     "",

@@ -2532,41 +2532,6 @@ export default createVercelExpressHandler(app)`,
     },
   },
   {
-    slug: "ai-dev",
-    name: "@eristack/ai-dev",
-    title: "AI Dev",
-    category: "ai" as const,
-    directory: "packages/ai/ai-dev",
-    href: "/ai-dev",
-    docsHref: "/docs/ai-dev",
-    tagline: "Unified eristack CLI — plan, check profiles, sync, MCP.",
-    description:
-      "Agent-first monorepo tooling: plan --json (token-minimal next steps), check profiles (catalog/pr/full = CI), sync docs/knowledge, compact JSON output, and eristack-mcp dev tools.",
-    status: "alpha" as const,
-    install: "pnpm add -D @eristack/ai-dev",
-    highlights: [
-      {
-        title: "plan --json",
-        body: "Agents run one command to learn profile, checks, and sync steps from changed paths.",
-      },
-      {
-        title: "Check profiles",
-        body: "catalog for docs drift; pr for CI; full for local pre-merge — skip-build when already compiled.",
-      },
-      {
-        title: "Sync hub",
-        body: "pnpm eristack sync docs | knowledge | all — same entry as root pnpm docs:sync.",
-      },
-    ],
-    sample: {
-      filename: "plan.sh",
-      language: "bash",
-      code: `pnpm eristack plan --json
-pnpm eristack check --profile pr --skip-build
-pnpm eristack sync all --check`,
-    },
-  },
-  {
     slug: "ai-knowledge",
     name: "@eristack/ai-knowledge",
     title: "AI Knowledge",
@@ -2586,7 +2551,7 @@ pnpm eristack sync all --check`,
       },
       {
         title: "Synced catalog",
-        body: "pnpm knowledge:sync keeps versions, adapters, and Intent skills from rotting.",
+        body: "pnpm sync keeps versions, adapters, and Intent skills from rotting.",
       },
       {
         title: "Architecture canon",
@@ -2600,45 +2565,6 @@ pnpm eristack sync all --check`,
 
 const result = recommend(["invoices", "login"])
 const plan = loadPlan(result)`,
-    },
-  },
-  {
-    slug: "ai-workflow",
-    name: "@eristack/ai-workflow",
-    title: "AI Workflow",
-    category: "ai" as const,
-    directory: "packages/ai/ai-workflow",
-    href: "/ai-workflow",
-    docsHref: "/docs/ai-workflow",
-    tagline: "Local MCP, indexed search, and sprint folders — low token.",
-    description:
-      "Local-first MCP, FTS+vector project index, and sprint/backlog/ADR folders — low-token agent tools that do not replace your existing stack.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/ai-workflow",
-    highlights: [
-      {
-        title: "Local index",
-        body: "FTS5 + on-device vectors. No API key required for project search.",
-      },
-      {
-        title: "Sprint cadence",
-        body: "Backlog, sprints, ADR, and summary under .eristack/workflow/.",
-      },
-      {
-        title: "MCP that stays small",
-        body: "Tools return ids, status, and short snippets — not the whole repo.",
-      },
-    ],
-    sample: {
-      filename: "mcp.json",
-      language: "json",
-      code: `{
-  "mcpServers": {
-    "eristack-workflow": {
-      "command": "eristack-workflow-mcp"
-    }
-  }
-}`,
     },
   },
   {
@@ -2665,7 +2591,7 @@ const plan = loadPlan(result)`,
       },
       {
         title: "Mandatory subscription",
-        body: "Every package ships ticket.yaml — pnpm ticket:check enforces it.",
+        body: "Every package ships ticket.yaml — pnpm exec eristack-ticket check enforces it.",
       },
     ],
     sample: {

@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/iso-3166"
-  library_version: "0.1.0"
 sources:
   - "eristack/business-libs:packages/registries/iso-3166/docs/getting-started.md"
 ---

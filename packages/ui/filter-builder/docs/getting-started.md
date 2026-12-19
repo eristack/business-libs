@@ -5,7 +5,7 @@ description: Bind FilterChipBar and FilterSheet to the @eristack/data-grid contr
 
 # Getting started
 
-Filter **state and JSON** come from `@eristack/data-grid` — this package is presentational chrome only.
+Filter **state and JSON** come from `@eristack/data-grid` — this package is presentational chrome only. It does not fetch, evaluate filters, or trap focus. The app supplies editors (`@eristack/form-ui`) and CSS.
 
 ## Install
 

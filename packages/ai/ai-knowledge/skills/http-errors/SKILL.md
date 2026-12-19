@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-knowledge'
-  library_version: '0.1.3'
 sources:
   - 'eristack/business-libs:packages/ai/ai-knowledge/knowledge/http-errors.md'
 ---

@@ -40,7 +40,7 @@ idempotentFetch(url, { method: "POST", body, idempotencyKey });   // hold ONE ke
 
 1. `./drizzle`: `createIdempotencyTables(dialect, prefix?)` in `schema.ts`; `createDrizzleIdempotencyStore({ db, tables })`.
 2. Express/Nest: pass a scope with `tenantId`; require the header on partner routes (400 if missing) — absent header = unguarded.
-3. Client: key lives in form state for one submit; reset after success. `examples/react` shows it.
+3. Client: key lives in form state for one submit; reset after success. Full flow: `@eristack/ai-knowledge#app-wiring`.
 4. Guard chain: `@eristack/rate-limit` → `@eristack/api-key` → idempotency → handler.
 5. Validate wire input with `idempotencyKeySchema` (1–255 chars) from `./zod`.
 

@@ -43,8 +43,8 @@ npx @tanstack/intent@latest load @eristack/ai-knowledge#upgrading-eristack
 Package facts (names, versions, skills) are **generated** from sibling packages in this monorepo:
 
 ```bash
-pnpm knowledge:sync    # regenerate
-pnpm knowledge:check   # CI drift check
+pnpm sync    # regenerate
+pnpm sync --check   # CI drift check
 ```
 
 Hand-authored recipes live in [`knowledge/recipes.yaml`](./knowledge/recipes.yaml). Deep how-to stays in each package’s own skills/docs — this package routes, it does not copy APIs.

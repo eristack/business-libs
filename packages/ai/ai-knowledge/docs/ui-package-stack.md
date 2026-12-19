@@ -28,7 +28,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | 10 | `@eristack/command-palette` | Cmd+K navigation shell | `command-palette` |
 | 11 | `@eristack/spreadsheet-operator` | In-browser grid keyboard + active cell (not xlsx) | `spreadsheet-operator` |
 | — | `@eristack/multitab` | Tab workspace (already published) | `multitab` |
-| — | App chrome | Compose in **`examples/react`** until a second consumer needs `@eristack/app-chrome` | — |
+| — | App chrome | Compose in the **app** until a second consumer needs `@eristack/app-chrome` | — |
 
 **Headless TanStack Form helpers** (`useMoneyField`, `createAmountOnlyFieldValidators`) ship on the primitive packages' `/react` subpaths (`@eristack/money/react`, …), not in `form-ui`; there is no separate form-kit package.
 
@@ -39,12 +39,12 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | Fact | Action |
 | --- | --- |
 | First publish is **minor** from `0.0.0` → **`0.1.0`** per package (pending `.changeset/ui-*-initial.md`) | After Version Packages PR merges, install `@eristack/design-system@^0.1.0` (same for each UI package you use) |
-| UI packages **peer** spine libs — never runtime `dependencies` on `@eristack/*` | Run `pnpm publish:check` in the monorepo; consumers use matching semver floors from each package’s `peerDependencies` |
+| UI packages **peer** spine libs — never runtime `dependencies` on `@eristack/*` | Run `pnpm check` in the monorepo; consumers use matching semver floors from each package’s `peerDependencies` |
 | Inter-UI peers use **`^0.1.0`** (not `^0.0.0`) so npm resolves after first release | e.g. `form-ui` → `design-system@^0.1.0`; `line-grid` → `form-ui@^0.1.0` |
-| Headless field subpaths ship as **patch** on money / percent / timestamp | Load `@eristack/money#money-amounts` + `docs/react-fields.md` for `useMoneyField` |
+| Headless field subpaths ship as **patch** on money / percent / timestamp | `useMoneyField` is on `@eristack/money/react/fields` (money `docs/react.md`). Styled inputs: `@eristack/form-ui`. |
 | Changelogs | `https://eristack.dev/{slug}/changelog` after publish |
 
-Monorepo contributors: see `scripts/changeset-sync-after-main.md` when rebasing onto a Version Packages merge — drop consumed changesets, keep **new** ones only.
+Monorepo contributors: see `CONTRIBUTING.md` § Releases when rebasing onto a Version Packages merge — drop consumed changesets, keep **new** ones only.
 
 ---
 
@@ -52,7 +52,7 @@ Monorepo contributors: see `scripts/changeset-sync-after-main.md` when rebasing 
 
 1. This guide + `#ui-package-stack` skill.
 2. One package `docs/getting-started.md` (e.g. `@eristack/list-shell`).
-3. `examples/react/docs/erp-ui-stack.md` — design-system + list or doc route.
+3. § End-to-end wiring below — providers, list route, document route.
 
 ---
 
@@ -169,7 +169,7 @@ rbac/pbac react → policy-ui
 
 ## CI gates (monorepo)
 
-Before merge: `pnpm build` · `pnpm exports:check` · `pnpm publish:check` · `pnpm changesets:check` · `pnpm knowledge:check` · `pnpm docs:check` (after `pnpm docs:sync`).
+Before merge: `pnpm sync`, then `pnpm check`.
 
 ---
 
@@ -187,4 +187,3 @@ Each UI library has `packages/ui/<name>/docs/getting-started.md` — install lin
 - `@eristack/line-grid` composes the operator later; v0.1 documents the contract (`commit` → `patchLine`).
 - Stay table-agnostic (descriptor + `(row, col)`). Native text cells first; Select implements `SpreadsheetCellEditor`.
 - Name collision: `@eristack/spreadsheet-render` is **xlsx/csv export only**.
-

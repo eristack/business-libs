@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: "@eristack/valuations"
-  library_version: "0.0.0"
 sources:
   - "eristack/business-libs:packages/capability/valuations/docs/concepts.md"
   - "eristack/business-libs:packages/capability/valuations/docs/methods.md"

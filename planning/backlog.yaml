@@ -1,0 +1,58 @@
+# Single work queue for this repo. Agents pick the first `open` item by priority.
+# Statuses: open | in-progress | done. Done items move to archive/ (or are deleted) in the commit that ships them.
+# kind: bug | suggestion | package | improvement | chore
+# detail: optional path under planning/items/ for internal notes.
+# issue: optional GitHub issue number when tracking multi-PR work (consumer reports start as issues, not backlog rows).
+# Validate: pnpm check --repo
+
+items:
+  - id: http-409-contract-test
+    kind: improvement
+    priority: 2
+    status: open
+    package: "@eristack/ai-knowledge"
+    title: Table-driven 409 envelope contract test shared by packages that throw CONFLICT_VERSION / POLICY_DENIED / BUSINESS_POLICY_DENIED / STALE_EPOCH
+    notes: Canonical codes live in knowledge/http-errors.md; new packages copy the test, not the shape.
+
+  - id: adapter-seam-tests
+    kind: improvement
+    priority: 2
+    status: open
+    title: One render or Test.createTestingModule test per UI/Nest package that exports a provider
+    notes: Adapter seams are smoke-only; do not add more core arithmetic tests.
+
+  - id: stub-ui-banners
+    kind: improvement
+    priority: 3
+    status: open
+    package: "@eristack/filter-builder"
+    title: Getting-started banner on stub UI packages stating what the app must still build (state, focus trap, editors)
+
+  - id: money-timestamp-doc-collapse
+    kind: improvement
+    priority: 3
+    status: open
+    package: "@eristack/money"
+    title: Collapse money (25 pages) and timestamp (18 pages) docs to getting-started + wiring + deltas
+    notes: Keep API depth; add _meta.json redirects so site deep links survive.
+
+  - id: drizzle-store-vocabulary
+    kind: improvement
+    priority: 3
+    status: open
+    title: One Drizzle store vocabulary across adapters — createXTables(dialect) + createDrizzleXStore({ db, tables })
+    notes: hash-chained-ledger, epoch, idempotency, jwt-auth, doc-number each named the pair differently.
+
+  - id: new-web
+    kind: chore
+    priority: 4
+    status: open
+    title: Rebuild apps/web on a new pipeline
+    notes: Planned by maintainer; scope not set. apps/web stays the shipped site until then.
+
+  - id: examples-restart
+    kind: chore
+    priority: 4
+    status: open
+    title: Start one runnable reference app from the app-wiring guide
+    notes: examples/ was deleted (patterns salvaged into @eristack/ai-knowledge#app-wiring). Rebuild only when a real consumer shape is settled; CI must build it.

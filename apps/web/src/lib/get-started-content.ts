@@ -13,7 +13,7 @@ export const getStartedSteps = [
   },
   {
     title: "Scaffold the monorepo, then deepen",
-    body: "Architecture skill → pnpm apps (API + web) → install only what recipes returned → wire from `examples/*` and package getting-started guides on GitHub.",
+    body: "Architecture skill → pnpm apps (API + web) → install only what recipes returned → wire from the `#app-wiring` guide and package getting-started pages.",
   },
 ] as const;
 

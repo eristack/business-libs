@@ -9,7 +9,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-knowledge'
-  library_version: '0.1.1'
 sources:
   - 'eristack/business-libs:packages/ai/ai-knowledge/docs/recommend.md'
 ---
@@ -59,7 +58,7 @@ const docPlan = loadPlan(docLines); // plan.suppressedPackages when filtered
 
 <!-- catalog:start -->
 
-**71 sibling packages**, **95 Intent skills** — machine-readable catalog: `getCatalog()` / `listPackages()` from `@eristack/ai-knowledge` (run `pnpm knowledge:sync` after package skill changes). Do not paste the full table here — use `recommend()` / `loadPlan()`.
+**69 sibling packages**, **92 Intent skills** — machine-readable catalog: `getCatalog()` / `listPackages()` from `@eristack/ai-knowledge` (run `pnpm sync` after package skill changes). Do not paste the full table here — use `recommend()` / `loadPlan()`.
 
 Load `@eristack/ai-knowledge#recommend-eristack` then `loadPlan(goals)` — canonical ERP guides merge via `canonicalSkills` on recipes.
 

@@ -9,7 +9,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/money'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/primitive/money/docs/getting-started.md'
 ---
@@ -133,8 +132,6 @@ compareDecimalStrings("4990000.00", "1200.50");
 parseDecimalFilter(filterValue); // throws if JSON number
 ```
 
-Source: packages/primitive/money/docs/concepts.md
-
 ### HIGH Add mixed currencies directly
 
 Wrong:
@@ -155,8 +152,6 @@ const eur = usd.with(
 ```
 
 `add` / `subtract` / comparisons require the same currency and throw `CurrencyMismatchError` otherwise.
-
-Source: packages/primitive/money/docs/arithmetic.md
 
 ### HIGH Persist intermediate unrounded tax
 
@@ -179,8 +174,6 @@ await save(tax.toJSON());
 ```
 
 Non-integer multiply/divide promotes to the decimal path until you round to currency scale.
-
-Source: packages/primitive/money/docs/rounding.md
 
 ## See also
 

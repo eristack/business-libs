@@ -42,8 +42,8 @@
     "access": "public"
   },
   "scripts": {
-    "sync": "node scripts/sync-catalog.mjs",
-    "sync:check": "node scripts/sync-catalog.mjs --check && node scripts/check-knowledge-docs-mirror.mjs",
+    "sync": "node scripts/sync-catalog.mjs && node scripts/mirror-knowledge-docs.mjs",
+    "sync:check": "node scripts/sync-catalog.mjs --check && node scripts/mirror-knowledge-docs.mjs --check",
     "agensi:pack": "node scripts/build-agensi-pack.mjs",
     "agensi:release": "node scripts/build-agensi-pack.mjs --release",
     "prebuild": "node scripts/sync-catalog.mjs",

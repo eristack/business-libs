@@ -7,7 +7,6 @@ description: >
 metadata:
   type: core
   library: '@eristack/ai-ticket-generator'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/ai/ai-ticket-generator/docs/concepts.md'
   - 'eristack/business-libs:packages/ai/ai-ticket-generator/docs/suggestion-tickets.md'
@@ -37,10 +36,7 @@ Use `assessFeasibility(input, loadSubscription(pkgDir))`.
 2. Restate the user story + proposed behavior/API.
 3. Run feasibility; explain the rationale to the user.
 4. If `possible` / `partial`, write an implementation sketch (files, APIs, tests).
-5. In **business-libs** maintainers: after writing under `tickets/`, register the file in
-   `tickets/triage.yaml` and run `pnpm ticket:triage check`. Ingest date = filename prefix
-   `YYYYMMDD` (same calendar day can use different time suffixes).
-6. Emit the ticket file:
+5. Emit the GitHub issue draft:
 
 ```bash
 pnpm eristack-ticket suggest \
@@ -50,8 +46,9 @@ pnpm eristack-ticket suggest \
   --user-story "…" \
   --behavior "…" \
   --api "…" \
-  --sketch "…"
+  --sketch "…" \
+  --github-only
 ```
 
-7. Hand the path to the user for maintainer delivery. Do **not** implement when
-   feasibility is `unlikely` or `needs-decision` unless a maintainer overrides.
+6. Open with the printed **`gh issue create`** on eristack/business-libs (label `enhancement`).
+7. **business-libs maintainers:** triage on GitHub; use `planning/backlog.yaml` with `issue: n` only for multi-PR work. Do **not** implement when feasibility is `unlikely` or `needs-decision` unless a maintainer overrides.

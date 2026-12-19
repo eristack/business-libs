@@ -9,7 +9,6 @@ description: >
 metadata:
   type: adapter
   library: '@eristack/doc-number'
-  library_version: '0.0.0'
 sources:
   - 'eristack/business-libs:packages/capability/doc-number/docs/wiring-production.md'
 ---

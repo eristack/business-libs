@@ -12,7 +12,7 @@ sidebar_position: 5
 2. Confirm skill ids exist under that package’s `skills/*/SKILL.md`.
 3. Add an entry to `knowledge/recipes.yaml` with unique `id`, `priority`, `triggers`, `rationale`, `packages`.
 4. Prefer **product language** triggers (what users say), not internal API names alone.
-5. `pnpm knowledge:sync` && `pnpm knowledge:check`.
+5. `pnpm sync`.
 
 ### Priority guidance
 
@@ -28,12 +28,12 @@ Lower number wins ties after score.
 
 Package skills need Intent-compatible frontmatter (`name`, `description`, `metadata`, `sources`). Descriptions should be searchable: include the package name, key APIs, and when to load.
 
-Set `metadata.library_version` to the **same** value as that package’s `package.json` `version` before publish. Skills are **not** independently versioned or released — they ship as files inside the npm tarball (`files` includes `skills/`).
+Do not set `metadata.library_version`. The published version is `package.json` `version`, and `pnpm sync` stamps that onto the catalog. A pinned frontmatter version goes stale on every release. Skills are not independently versioned — they ship inside the npm tarball (`files` includes `skills/`).
 
 After changing skills or public exports agents should see:
 
 ```bash
-pnpm knowledge:sync
+pnpm sync
 ```
 
 Never hand-edit `src/generated/*` or the `<!-- catalog:* -->` block in `skills/recommend-eristack/SKILL.md`.
@@ -47,7 +47,7 @@ Every recipe/skill/docs change should support the four targets in `knowledge/age
 3. **Reliable** — Drizzle/DB default in guidance; no demo stores as production path
 4. **Clear boundaries** — export registries/helpers; consumers must not reinvent parallel lists or coercion logic
 
-See `.cursor/rules/eristack-package-targets.mdc`.
+See `CONTRIBUTING.md` § Package design rules.
 
 ## Token-efficient documentation (hard rule)
 
@@ -61,7 +61,7 @@ See `.cursor/rules/eristack-package-targets.mdc`.
 
 If your recipe rationale says “see each package’s doc”, rewrite it to name the **single canonical load command** instead.
 
-See `.cursor/rules/docs-depth-tokens.mdc`.
+See `CONTRIBUTING.md` § Definition of done.
 
 ## Releasing `@eristack/ai-knowledge`
 
@@ -70,7 +70,7 @@ One Changeset → one package version bump → one npm publish. That publish inc
 | Artifact | Source |
 | --- | --- |
 | `recommend()` / `loadPlan()` | `src/` |
-| Generated catalog + recipes | `src/generated/` (from `pnpm knowledge:sync`) |
+| Generated catalog + recipes | `src/generated/` (from `pnpm sync`) |
 | Intent skills | `skills/*/` |
 | Knowledge markdown | `knowledge/` |
 
