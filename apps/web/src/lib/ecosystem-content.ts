@@ -190,7 +190,7 @@ export const technologyStack: TechStackGroup[] = [
   {
     label: "Frontend & agents",
     description:
-      "ERP UI stack (@eristack/design-system through spreadsheet-operator) + headless hooks — see ui-package-stack guide.",
+      "ERP UI stack (@eristack/ui subpaths) + headless hooks — see ui-package-stack guide.",
     items: [
       { name: "React", href: "https://react.dev/", note: "Headless hooks" },
       { name: "TanStack Query", href: "https://tanstack.com/query", note: "Client cache" },
@@ -198,7 +198,7 @@ export const technologyStack: TechStackGroup[] = [
       { name: "TanStack Form", href: "https://tanstack.com/form", note: "String-first fields" },
       { name: "TanStack Intent", href: "https://tanstack.com/intent", note: "Skills & docs load" },
       {
-        name: "@eristack/design-system",
+        name: "@eristack/ui/design-system",
         href: "/docs/design-system",
         note: "Erista tokens + density",
         logo: "eristack",
@@ -210,7 +210,7 @@ export const technologyStack: TechStackGroup[] = [
         logo: "eristack",
       },
       {
-        name: "@eristack/spreadsheet-operator",
+        name: "@eristack/ui/spreadsheet-operator",
         href: "/docs/spreadsheet-operator",
         note: "Active-grid keyboard nav",
         logo: "eristack",
@@ -220,3 +220,4 @@ export const technologyStack: TechStackGroup[] = [
     ],
   },
 ];
+
