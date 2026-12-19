@@ -17,11 +17,17 @@ Remove 5 unused backseat peers; remove unused `stripe` peer; `jwt-auth` `zod` op
 ## Step 2: tooling first
 Add `tooling/checks/peers.mjs` (rules a-d, baseline), size check Option A (D16), and a check that every row in `mapping.yaml` resolves. Move `out-W7-mapping.yaml` to `planning/reorg/mapping.yaml` as the live file. Acceptance: checks pass with baseline; baseline file lists exactly today's violations.
 
-## Step 3: jwt-auth decoupling (D15)
-Create `./session-grid` subpath, move data-grid code, mark `data-grid` peer optional. Acceptance: no import of `@eristack/data-grid` outside that subpath (rule a/b green for jwt-auth).
+## Step 3: jwt-auth decoupling (D15), non-breaking
+Add the `./session-grid` subpath and move the data-grid code there. KEEP the old exports in `.`, `./client`, `./react` as thin re-exports marked `@deprecated` (point to `./session-grid`). Mark `data-grid` peer optional. Acceptance: all new code imports data-grid only from `./session-grid`; old specifiers still compile (rule a/b green for jwt-auth).
 
-## Step 4: backseat restructure (D13, D14)
-Split root per W13 table. Create `runtime` store subpaths (A). Move adapters into `backseat/adapters/<pkg>`. Delete the 4 dropped subpaths with their docs/skills/recipes. Acceptance: Tiga's 8 used specifiers have a mapping row; no package imports `@eristack/backseat`.
+## Step 4a: backseat restructure, NON-BREAKING (ships in the final old release)
+Split the root per the W13 table: add the A subpaths (`store` family) and mark the moved names `@deprecated` in the old locations (re-export, do not remove). Add `@eristack/backseat/adapters/<pkg>` for the 20 surviving adapters as ADDITIONS; leave the old `<pkg>/backseat[/store]` subpaths in place, marked `@deprecated`. Do NOT delete anything. Acceptance: every old specifier still resolves; every new specifier in `mapping.yaml` resolves; docs list the old paths as deprecated.
+
+## GATE: final old-structure release
+After Steps 1-4a: update each touched package's changelog/README with the old->new mapping rows that apply to it; one changeset per package (`patch` on 0.x); verify the npm token/trusted publishing works for all packages BEFORE merging the Version Packages PR; release; then tag the commit `old-structure-final`. Anything after this tag may break old consumers.
+
+## Step 4b: backseat restructure, BREAKING (ships with the new structure, after the gate)
+Remove the deprecated old subpaths: the 20 `<pkg>/backseat[/store]` adapters (moved), the 4 dropped adapters (financial-ledger, stock-movement, valuations, payment-manager), the duplicated root exports. Acceptance: no package imports `@eristack/backseat`; Tiga's 8 used specifiers each have a mapping row.
 
 ## Step 5: build group packages (one per commit series, graph order)
 primitives, runtime(+store), access, business(+opinion), drizzle, ui, comms, payments, files. Registries and standalone stay. For each: new `packages/<layer>/<group>/` skeleton, `git mv` member `src`, one `exports` map from mapping.yaml, one `package.json` with the peer union (optional where W9 says), docs/skills/recipes moved with it, size check green. Acceptance per group: build + typecheck + tests green; exports equal the mapping rows exactly (checked by the Step 2 check).
@@ -39,6 +45,6 @@ Changesets: first release of each new group at `0.1.0` (one package per file). O
 `npm deprecate` old names with the new specifier; remove old package folders after a grace period chosen by the owner.
 
 ## Risks to watch
-- Step 5 `access` depends on Step 3; do not reorder.
+- Step 5 `access` depends on Step 3; do not reorder. Nothing breaking before the GATE.
 - Registries are large (`id-wilayah` 7 MB): keep as separate packages (budget waiver).
 - W11 evidence for Tiga was partial; verify Step 4 against the real Tiga repo in Step 7 before deleting anything published.
