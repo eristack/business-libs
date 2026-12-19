@@ -170,7 +170,6 @@
     "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
     "express": "^4.0.0 || ^5.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "stripe": "^17.0.0 || ^18.0.0",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
@@ -193,9 +192,6 @@
       "optional": true
     },
     "react": {
-      "optional": true
-    },
-    "stripe": {
       "optional": true
     },
     "zod": {
