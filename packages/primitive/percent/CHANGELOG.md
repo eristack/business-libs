@@ -1,5 +1,11 @@
 # @eristack/percent
 
+## 0.1.3
+
+### Patch Changes
+
+- 1a0e2d0: Reject non-finite and non-decimal percent strings (`NaN%`, `Infinity`, hex literals) with `PercentParseError`; object-path parsers (`fromBasisPoints`, `PercentInput`) no longer surface raw `DecimalError`.
+
 ## 0.1.2
 
 ### Patch Changes
