@@ -51,7 +51,7 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 
 ### Bootstrap sketch
 
-**Dependency map first:** `@eristack/ai-knowledge#package-relationships`. **Reference app:** `examples/horizon-a` (`createHorizonBackseat`, `loadHorizonASeedV1`).
+**Dependency map first:** `@eristack/ai-knowledge#package-relationships`. **Seed:** `loadHorizonASeedV1` from `@eristack/backseat/seeds`.
 
 Mount pbac + epoch + qups (+ optional jwt) in one call; app routes, doc-number, data-grid lists, and seeds stay in `afterCore`:
 

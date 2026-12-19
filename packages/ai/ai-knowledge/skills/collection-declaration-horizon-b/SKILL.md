@@ -19,4 +19,4 @@ sources:
 import { defineErpCollection, erpCollectionManifests } from "@eristack/drizzle/schema";
 ```
 
-Pair with `#drizzle-app-database` (B3) and `#backseat-then-backend`. Acceptance: `examples/express/scripts/api-mirror-smoke.template.mjs` + `assertRoutesSnapshotsEqual`.
+Pair with `#drizzle-app-database` (B3) and `#backseat-then-backend`. Acceptance: app mirror-smoke script (`assertRoutesSnapshotsEqual` + `assertDataGridEnvelope`, in the guide).

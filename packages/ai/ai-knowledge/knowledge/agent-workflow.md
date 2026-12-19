@@ -45,15 +45,9 @@ pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-core
 
 Deep how-to lives in each package’s skills/docs. This knowledge pack **routes**; it does not replace those skills.
 
-## 3. Prefer examples for framework wiring
+## 3. Wire through the composition root
 
-In the `business-libs` monorepo:
-
-- `examples/express`
-- `examples/nestjs`
-- `examples/react`
-
-Copy those patterns instead of inventing new adapter shapes.
+Load `@eristack/ai-knowledge#app-wiring`: one Drizzle DB → package stores → cores → Express routers / Nest `registerAsync` modules / React providers. Copy that shape instead of inventing new adapter wiring.
 
 ## 4. HARD RULE — docs + ai-knowledge every iteration (monorepo authors)
 

@@ -28,7 +28,7 @@ Load: `@eristack/ai-knowledge#ui-package-stack` · Recipes: `erp-ui-design-syste
 | 10 | `@eristack/command-palette` | Cmd+K navigation shell | `command-palette` |
 | 11 | `@eristack/spreadsheet-operator` | In-browser grid keyboard + active cell (not xlsx) | `spreadsheet-operator` |
 | — | `@eristack/multitab` | Tab workspace (already published) | `multitab` |
-| — | App chrome | Compose in **`examples/react`** until a second consumer needs `@eristack/app-chrome` | — |
+| — | App chrome | Compose in the **app** until a second consumer needs `@eristack/app-chrome` | — |
 
 **Headless TanStack Form helpers** (`useMoneyField`, `createAmountOnlyFieldValidators`) ship on the primitive packages' `/react` subpaths (`@eristack/money/react`, …), not in `form-ui`; there is no separate form-kit package.
 
@@ -52,7 +52,7 @@ Monorepo contributors: see `CONTRIBUTING.md` § Releases when rebasing onto a Ve
 
 1. This guide + `#ui-package-stack` skill.
 2. One package `docs/getting-started.md` (e.g. `@eristack/list-shell`).
-3. `examples/react/docs/erp-ui-stack.md` — design-system + list or doc route.
+3. § End-to-end wiring below — providers, list route, document route.
 
 ---
 

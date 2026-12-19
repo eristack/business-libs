@@ -11,7 +11,7 @@ One guide for duplicate POSTs, serverless races, ledger retries, and async side 
 
 **Uploads:** `@eristack/file-manager` optional `clientUploadId` per namespace — `UNIQUE(namespace, client_upload_id)` so presign/complete retries return the same `fileId`.
 
-**Horizon A:** ERP demo Backseat seed exposes `POST /purchase-orders` with body `idempotencyKey` (collection scan dedup). See `examples/express` + `examples/react` for Drizzle guard + client fetch.
+**Horizon A:** ERP demo Backseat seed exposes `POST /purchase-orders` with body `idempotencyKey` (collection scan dedup). Drizzle guard + domain UNIQUE + client fetch end to end: `#app-wiring`.
 
 ## Platform guard order
 

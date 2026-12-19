@@ -52,7 +52,7 @@ For the full product architecture canon (pnpm monorepo, Express/Nest, Drizzle Po
 
 ## HTTP and frontend shells
 
-Supported integration patterns (copy from `examples/*` when available):
+Supported integration patterns (full composition root: `#app-wiring`):
 
 | Layer | Prefer |
 | --- | --- |
