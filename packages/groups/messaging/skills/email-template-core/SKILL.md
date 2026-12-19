@@ -3,7 +3,7 @@ name: email-template-core
 description: >
   @eristack/messaging/email-template renderEmailTemplate(template, vars, { escapeHtml? }) and
   extractTemplateKeys(template) — logic-free {{key}} substitution for tenant-editable
-  transactional email (subject/html/text) rendered in an @eristack/outbox worker and sent
+  transactional email (subject/html/text) rendered in an @eristack/runtime/outbox worker and sent
   via @eristack/messaging/comms. Missing keys render empty; validate against a per-message-type
   variable contract on save. Format money/dates in the app before passing vars.
 metadata:

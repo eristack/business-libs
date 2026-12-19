@@ -8,7 +8,7 @@ description: Store tenant templates, declare the variable contract per message t
 ## Install
 
 ```bash
-pnpm add @eristack/messaging/email-template @eristack/messaging/comms @eristack/money
+pnpm add @eristack/messaging/email-template @eristack/messaging/comms @eristack/primitives
 ```
 
 ## Template table (app-owned)

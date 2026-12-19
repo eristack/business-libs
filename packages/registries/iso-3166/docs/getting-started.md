@@ -47,7 +47,7 @@ const region = normalizeSubdivisionCode("ID", "jk"); // "ID-JK"
 
 The library checks **format + country prefix**, not whether `ID-JK` exists in the official subdivision table (use `@eristack/reference-data` later for membership).
 
-## 4. With @eristack/address
+## 4. With @eristack/primitives/address
 
 `@eristack/primitives/address` uppercases any two-letter country. Use **iso-3166** when you need **assigned-code** validation:
 

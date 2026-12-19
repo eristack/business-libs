@@ -190,7 +190,7 @@ const addr = normalizeAddress({
   countryCode,
   region: undefined, // or ISO 3166-2 ID-JK when you use subdivisions separately
 });
-// Store villageCode on your partner/site row — not in @eristack/address core
+// Store villageCode on your partner/site row — not in @eristack/primitives/address core
 ```
 
 ## 9. Refresh bundled data (maintainers)
