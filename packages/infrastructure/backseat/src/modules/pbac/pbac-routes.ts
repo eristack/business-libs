@@ -1,7 +1,7 @@
 import {
   businessPolicyDenied,
   requireParam,
-} from "../../adapters/index.js";
+} from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
 import { BusinessPolicyDeniedError } from "@eristack/access/pbac";
 import type { Pbac, PbacInput } from "@eristack/access/pbac";

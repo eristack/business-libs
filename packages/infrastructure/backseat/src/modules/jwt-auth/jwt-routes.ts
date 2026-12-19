@@ -1,4 +1,4 @@
-import { joinRoutePath } from "../../adapters/index.js";
+import { joinRoutePath } from "@eristack/runtime/store/adapters";
 import { createRestActions } from "@eristack/access/jwt-auth/rest";
 
 type JwtAuthActions = ReturnType<typeof createRestActions>;

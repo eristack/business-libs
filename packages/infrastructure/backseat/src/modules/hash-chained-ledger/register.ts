@@ -1,7 +1,7 @@
 import {
   normalizeBasePath,
   registerMountedRoutes,
-} from "../../adapters/index.js";
+} from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { createHashChainedLedger } from "@eristack/business/hash-chained-ledger";
 import type { CreateHashChainedLedgerOptions, HashChainedLedger,  } from "@eristack/business/hash-chained-ledger";

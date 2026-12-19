@@ -1,4 +1,4 @@
-import { asDate } from "../../adapters/index.js";
+import { asDate } from "@eristack/runtime/store/adapters";
 import type { BackseatStore } from "../../core/types.js";
 import type { FormatRecord, FormatStore, ResetPeriod } from "@eristack/business/doc-number";
 import { DOC_NUMBER_COLLECTIONS } from "./collections.js";

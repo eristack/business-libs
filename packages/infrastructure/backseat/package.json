@@ -53,16 +53,6 @@
         "default": "./dist/seeds/index.cjs"
       }
     },
-    "./adapters": {
-      "import": {
-        "types": "./dist/adapters/index.d.ts",
-        "default": "./dist/adapters/index.js"
-      },
-      "require": {
-        "types": "./dist/adapters/index.d.ts",
-        "default": "./dist/adapters/index.cjs"
-      }
-    },
     "./testing": {
       "import": {
         "types": "./dist/testing/index.d.ts",
@@ -73,16 +63,6 @@
         "default": "./dist/testing/index.cjs"
       }
     },
-    "./drizzle": {
-      "import": {
-        "types": "./dist/drizzle/index.d.ts",
-        "default": "./dist/drizzle/index.js"
-      },
-      "require": {
-        "types": "./dist/drizzle/index.d.ts",
-        "default": "./dist/drizzle/index.cjs"
-      }
-    },
     "./workshop": {
       "import": {
         "types": "./dist/workshop/index.d.ts",
@@ -91,46 +71,6 @@
       "require": {
         "types": "./dist/workshop/index.d.ts",
         "default": "./dist/workshop/index.cjs"
-      }
-    },
-    "./express": {
-      "import": {
-        "types": "./dist/express/index.d.ts",
-        "default": "./dist/express/index.js"
-      },
-      "require": {
-        "types": "./dist/express/index.d.ts",
-        "default": "./dist/express/index.cjs"
-      }
-    },
-    "./nest": {
-      "import": {
-        "types": "./dist/nest/index.d.ts",
-        "default": "./dist/nest/index.js"
-      },
-      "require": {
-        "types": "./dist/nest/index.d.ts",
-        "default": "./dist/nest/index.cjs"
-      }
-    },
-    "./ports": {
-      "import": {
-        "types": "./dist/ports/index.d.ts",
-        "default": "./dist/ports/index.js"
-      },
-      "require": {
-        "types": "./dist/ports/index.d.ts",
-        "default": "./dist/ports/index.cjs"
-      }
-    },
-    "./client": {
-      "import": {
-        "types": "./dist/client/index.d.ts",
-        "default": "./dist/client/index.js"
-      },
-      "require": {
-        "types": "./dist/client/index.d.ts",
-        "default": "./dist/client/index.cjs"
       }
     },
     "./modules/rbac": {

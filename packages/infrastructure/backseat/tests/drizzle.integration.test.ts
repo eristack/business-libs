@@ -3,7 +3,7 @@ import { canUseBetterSqlite, createTestSqliteDb, execSql } from "@internal/test-
 import {
   createBackseatDocumentTables,
   createDrizzleBackseatStore,
-} from "../src/drizzle/index.js";
+} from "@eristack/runtime/store/drizzle";
 
 const DDL = [
   `CREATE TABLE backseat_documents (

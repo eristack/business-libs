@@ -1,4 +1,4 @@
-import { requireParam } from "../../adapters/index.js";
+import { requireParam } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
 import type { Abac, AbacContext } from "@eristack/access/abac";
 

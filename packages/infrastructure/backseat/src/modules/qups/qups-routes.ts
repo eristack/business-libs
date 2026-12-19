@@ -1,4 +1,4 @@
-import { requireParam } from "../../adapters/index.js";
+import { requireParam } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
 import { calculateLine, patchLine } from "@eristack/business/qups";
 import type { QupsApi } from "@eristack/business/qups";

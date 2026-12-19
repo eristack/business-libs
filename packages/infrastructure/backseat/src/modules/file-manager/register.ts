@@ -1,4 +1,4 @@
-import { normalizeBasePath, registerRestLikeRoutes } from "../../adapters/index.js";
+import { normalizeBasePath, registerRestLikeRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { createMemoryStorageDriver } from "@eristack/files/file-manager/testing";
 import { createFileManager } from "@eristack/files/file-manager";

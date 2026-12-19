@@ -29,13 +29,7 @@ export default defineConfig(
       "store/index": "src/store/index.ts",
       "react/index": "src/react/index.ts",
       "seeds/index": "src/seeds/index.ts",
-      "adapters/index": "src/adapters/index.ts",
-      "drizzle/index": "src/drizzle/index.ts",
       "workshop/index": "src/workshop/index.ts",
-      "express/index": "src/express/index.ts",
-      "nest/index": "src/nest/index.ts",
-      "ports/index": "src/ports/index.ts",
-      "client/index": "src/client/index.ts",
       ...moduleEntries,
     },
     external: [

@@ -1,4 +1,4 @@
-import { registerMountedRoutes } from "../../adapters/index.js";
+import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { createRbac } from "@eristack/access/rbac";
 import type { PermissionName, Rbac, RbacConfig } from "@eristack/access/rbac";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
+import { createMemoryBackseatStore } from "../../../src/testing/index.js";
 import { createDataGrid } from "../../../../../groups/runtime/src/data-grid/core/create-data-grid.js";
 import { executeBackseatList } from "../../../src/modules/data-grid/execute.js";
 

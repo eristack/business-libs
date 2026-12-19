@@ -1,7 +1,7 @@
 import {
   normalizeBasePath,
   registerRestLikeRoutes,
-} from "../../adapters/index.js";
+} from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { createRestActions, type RestAuthConfig } from "@eristack/access/jwt-auth/rest";
 import { createJwtAuthRestRoutes } from "./jwt-routes.js";

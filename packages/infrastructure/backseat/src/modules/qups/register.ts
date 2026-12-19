@@ -1,4 +1,4 @@
-import { registerMountedRoutes } from "../../adapters/index.js";
+import { registerMountedRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { calculateLine } from "@eristack/business/qups";
 import { createQups, type CreateQupsOptions, type QupsApi } from "@eristack/business/qups";

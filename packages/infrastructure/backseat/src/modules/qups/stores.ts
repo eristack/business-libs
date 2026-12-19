@@ -1,4 +1,4 @@
-import { asDate } from "../../adapters/index.js";
+import { asDate } from "@eristack/runtime/store/adapters";
 import type { BackseatStore } from "../../core/types.js";
 import type { ModifierKind, QupsTruthMode, PricingField, PricingLineRecord, PricingLineStore, PricingModifierRecord, PricingProfile, PricingProfileStore } from "@eristack/business/qups";
 import { QUPS_COLLECTIONS } from "./collections.js";

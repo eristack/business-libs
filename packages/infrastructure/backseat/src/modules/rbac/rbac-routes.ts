@@ -1,4 +1,4 @@
-import { validationError } from "../../adapters/index.js";
+import { validationError } from "@eristack/runtime/store/adapters";
 import type { BackseatHandlerContext, BackseatResponse } from "../../core/types.js";
 import type { PermissionName, Rbac } from "@eristack/access/rbac";
 

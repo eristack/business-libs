@@ -1,4 +1,4 @@
-import { joinRoutePath } from "../../adapters/index.js";
+import { joinRoutePath } from "@eristack/runtime/store/adapters";
 import { createRestEpochActions } from "@eristack/runtime/epoch/rest";
 
 type EpochActions = ReturnType<typeof createRestEpochActions>;

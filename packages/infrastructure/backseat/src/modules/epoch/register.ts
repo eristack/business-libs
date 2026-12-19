@@ -1,4 +1,4 @@
-import { normalizeBasePath, registerRestLikeRoutes } from "../../adapters/index.js";
+import { normalizeBasePath, registerRestLikeRoutes } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { createEpoch } from "@eristack/runtime/epoch";
 import type { Epoch, EpochConfig } from "@eristack/runtime/epoch";

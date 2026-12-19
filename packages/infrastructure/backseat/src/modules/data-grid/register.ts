@@ -1,4 +1,4 @@
-import { registerRestLikeRoutes, toRestLikeRequest } from "../../adapters/index.js";
+import { registerRestLikeRoutes, toRestLikeRequest } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import {
   createDataGridListAction,

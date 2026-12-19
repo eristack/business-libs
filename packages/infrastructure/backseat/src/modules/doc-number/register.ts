@@ -1,4 +1,4 @@
-import { normalizeBasePath } from "../../adapters/index.js";
+import { normalizeBasePath } from "@eristack/runtime/store/adapters";
 import type { Backseat } from "../../core/types.js";
 import { createRestActions, type RestDocNumberConfig } from "@eristack/business/doc-number/rest";
 import { registerDocNumberRestRoutes } from "./doc-number-routes.js";

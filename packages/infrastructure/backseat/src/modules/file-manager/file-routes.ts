@@ -1,4 +1,4 @@
-import { joinRoutePath, type RestLikeRequest } from "../../adapters/index.js";
+import { joinRoutePath, type RestLikeRequest } from "@eristack/runtime/store/adapters";
 import type { createRestFileManagerActions, RestRequest } from "@eristack/files/file-manager/rest";
 
 type FileManagerActions = ReturnType<typeof createRestFileManagerActions>;

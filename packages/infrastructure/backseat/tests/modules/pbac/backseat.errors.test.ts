@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createBackseat } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
+import { createBackseat } from "../../../src/core/create-backseat.js";
+import { createMemoryBackseatStore } from "../../../src/testing/index.js";
 import { createPbac, documents } from "../../../../../groups/access/src/pbac/index.js";
 import { registerPbacBackseat } from "../../../src/modules/pbac/register.js";
 
