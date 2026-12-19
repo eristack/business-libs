@@ -9,3 +9,19 @@ catalog:
   tsup: ^8.5.0
   "@tanstack/react-query": ^5.90.2
   "@tanstack/react-form": ^1.23.8
+
+# Backseat's optional peers would otherwise auto-install stale npm copies of
+# sibling packages; link them to the workspace so tests and Intent see one copy.
+overrides:
+  "@eristack/abac": "workspace:*"
+  "@eristack/data-grid": "workspace:*"
+  "@eristack/doc-transitions": "workspace:*"
+  "@eristack/entity-id": "workspace:*"
+  "@eristack/epoch": "workspace:*"
+  "@eristack/jwt-auth": "workspace:*"
+  "@eristack/pbac": "workspace:*"
+  "@eristack/qups": "workspace:*"
+  "@eristack/rbac": "workspace:*"
+  "@eristack/timestamp": "workspace:*"
+  "@eristack/money": "workspace:*"
+  "@eristack/backseat": "workspace:*"
