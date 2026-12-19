@@ -15,11 +15,11 @@ entries:
     tiga_used: null
   - old: "@eristack/doc-number/backseat"
     new: "@eristack/backseat/modules/doc-number"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/doc-number/backseat/store"
     new: "@eristack/backseat/modules/doc-number/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/doc-number/client"
     new: "@eristack/business/doc-number/client"
@@ -153,6 +153,10 @@ entries:
     new: "@eristack/runtime/store/adapters"
     status: planner-assigned-A
     tiga_used: null
+  - old: "@eristack/runtime/store/atomic"
+    new: "@eristack/runtime/store/atomic"
+    status: port
+    tiga_used: no
   - old: "@eristack/backseat/client"
     new: "@eristack/runtime/store/client"
     status: planner-assigned-A
