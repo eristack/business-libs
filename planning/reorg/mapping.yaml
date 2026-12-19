@@ -83,11 +83,11 @@ entries:
     tiga_used: null
   - old: "@eristack/qups/backseat"
     new: "@eristack/backseat/modules/qups"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/qups/backseat/store"
     new: "@eristack/backseat/modules/qups/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/qups/drizzle"
     new: "@eristack/business/qups/drizzle"
@@ -479,11 +479,11 @@ entries:
     tiga_used: null
   - old: "@eristack/abac/backseat"
     new: "@eristack/backseat/modules/abac"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/abac/backseat/store"
     new: "@eristack/backseat/modules/abac/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/abac/express"
     new: "@eristack/access/abac/express"
@@ -567,11 +567,11 @@ entries:
     tiga_used: null
   - old: "@eristack/data-grid/backseat"
     new: "@eristack/backseat/modules/data-grid"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/data-grid/backseat/store"
     new: "@eristack/backseat/modules/data-grid/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/data-grid/client"
     new: "@eristack/runtime/data-grid/client"
@@ -615,11 +615,11 @@ entries:
     tiga_used: null
   - old: "@eristack/epoch/backseat"
     new: "@eristack/backseat/modules/epoch"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/epoch/backseat/store"
     new: "@eristack/backseat/modules/epoch/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/epoch/client"
     new: "@eristack/runtime/epoch/client"
@@ -663,11 +663,11 @@ entries:
     tiga_used: null
   - old: "@eristack/file-manager/backseat"
     new: "@eristack/backseat/modules/file-manager"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/file-manager/backseat/store"
     new: "@eristack/backseat/modules/file-manager/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/file-manager/client"
     new: "@eristack/files/file-manager/client"
@@ -711,11 +711,11 @@ entries:
     tiga_used: null
   - old: "@eristack/hash-chained-ledger/backseat"
     new: "@eristack/backseat/modules/hash-chained-ledger"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/backseat/store"
     new: "@eristack/backseat/modules/hash-chained-ledger/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/drizzle"
     new: "@eristack/business/hash-chained-ledger/drizzle"
@@ -771,11 +771,11 @@ entries:
     tiga_used: null
   - old: "@eristack/jwt-auth/backseat"
     new: "@eristack/backseat/modules/jwt-auth"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/jwt-auth/backseat/store"
     new: "@eristack/backseat/modules/jwt-auth/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/jwt-auth/client"
     new: "@eristack/access/jwt-auth/client"
@@ -927,11 +927,11 @@ entries:
     tiga_used: null
   - old: "@eristack/pbac/backseat"
     new: "@eristack/backseat/modules/pbac"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/pbac/backseat/store"
     new: "@eristack/backseat/modules/pbac/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/pbac/express"
     new: "@eristack/access/pbac/express"
@@ -963,11 +963,11 @@ entries:
     tiga_used: null
   - old: "@eristack/rbac/backseat"
     new: "@eristack/backseat/modules/rbac"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/rbac/backseat/store"
     new: "@eristack/backseat/modules/rbac/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/rbac/drizzle"
     new: "@eristack/access/rbac/drizzle"
