@@ -45,7 +45,6 @@
     }
   },
   "peerDependencies": {
-    "@eristack/backseat": "^0.1.0",
     "@eristack/business": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
     "@eristack/access": "^0.1.0",
@@ -59,9 +58,6 @@
       "optional": true
     },
     "@eristack/runtime": {
-      "optional": true
-    },
-    "@eristack/backseat": {
       "optional": true
     },
     "@eristack/business": {
@@ -105,7 +101,6 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@eristack/backseat": "workspace:*",
     "@eristack/business": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@eristack/access": "workspace:*",
