@@ -1,7 +1,7 @@
 /**
  * Discover publishable packages that ship docs/ (source of truth for docs:check/sync).
  */
-import { listEristackPackages } from "./lib/list-eristack-packages.mjs";
+import { listEristackPackages } from "./packages.mjs";
 
 /**
  * @param {string} repoRoot

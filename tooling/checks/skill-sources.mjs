@@ -3,7 +3,7 @@
  * Stabilization gate (STAB-AI-1): cross-cutting @eristack/ai-knowledge skills
  * should list at most one `sources` entry (token budget).
  *
- * Usage: node scripts/check-skill-sources.mjs [--ci]
+ * Usage: node tooling/checks/skill-sources.mjs [--ci]
  * Exit 1 in --ci when violations exist.
  */
 import fs from "node:fs";
@@ -11,7 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const skillsDir = path.join(
   repoRoot,
   "packages/ai/ai-knowledge/skills",

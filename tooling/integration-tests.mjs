@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Run vitest in packages that declare tests/drizzle.integration.test.ts.
- * Runs per-package; harness lives in internal/test-harness (@internal/test-harness).
+ * Runs per-package; harness lives in tooling/test-harness (@internal/test-harness).
  *
  * --verify-covered: do not run the suites; assert each one is picked up by the
  * package's own `vitest run` (turbo `test`), so CI runs it exactly once and cached.

@@ -2,15 +2,15 @@
 /**
  * STAB-AI-AGENTS: root intent.skills, packages with skills/, and AGENTS.md block stay aligned.
  *
- * Usage: node scripts/check-agents-intent-sync.mjs [--ci]
+ * Usage: node tooling/checks/agents-intent.mjs [--ci]
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { listEristackPackages } from "./lib/list-eristack-packages.mjs";
+import { listEristackPackages } from "../lib/packages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const ci = process.argv.includes("--ci");
 
 function readJson(rel) {
@@ -147,7 +147,7 @@ if (extraInIntent.length) {
 if (missingInAgents.length) {
   ok = false;
   fail(
-    `AGENTS.md intent block missing skill ids (run pnpm agents:map):\n  ${missingInAgents.slice(0, 20).join("\n  ")}${missingInAgents.length > 20 ? `\n  … +${missingInAgents.length - 20} more` : ""}`,
+    `AGENTS.md intent block missing skill ids (run pnpm sync):\n  ${missingInAgents.slice(0, 20).join("\n  ")}${missingInAgents.length > 20 ? `\n  … +${missingInAgents.length - 20} more` : ""}`,
   );
 }
 const agentsText = fs.readFileSync(path.join(repoRoot, "AGENTS.md"), "utf8");
@@ -157,7 +157,7 @@ const longFors = [...agentsText.matchAll(/^\s*for: "(.*)"\s*$/gm)].filter(
 if (longFors.length) {
   ok = false;
   fail(
-    `AGENTS.md intent blurbs exceed 200 chars (${longFors.length}). Run: pnpm agents:map`,
+    `AGENTS.md intent blurbs exceed 200 chars (${longFors.length}). Run: pnpm sync`,
   );
 }
 

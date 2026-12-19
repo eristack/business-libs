@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const packagesDir = path.join(repoRoot, "packages");
 
 const IMPORT_RE =
@@ -203,7 +203,7 @@ function main() {
       console.error(`  - ${err}`);
     }
     console.error(
-      "\nFix exports + tsup entries, rebuild, then re-run: pnpm exports:check",
+      "\nFix exports + tsup entries, rebuild, then re-run: pnpm check",
     );
     process.exit(1);
   }

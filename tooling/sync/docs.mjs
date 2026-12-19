@@ -5,11 +5,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { discoverDocSlugs, syncMeta } from "./doc-meta-lib.mjs";
-import { listDocPackages } from "./doc-packages.mjs";
-import { checkWebSitePackages } from "./web-site-check.mjs";
+import { discoverDocSlugs, syncMeta } from "../lib/doc-meta.mjs";
+import { listDocPackages } from "../lib/doc-packages.mjs";
+import { checkWebSitePackages } from "../lib/web-site.mjs";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DOC_PACKAGES = listDocPackages(repoRoot);
 
 function main() {

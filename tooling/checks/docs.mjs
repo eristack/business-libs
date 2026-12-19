@@ -9,11 +9,11 @@ import {
   discoverDocSlugs,
   validateDocFrontmatter,
   validateMeta,
-} from "./doc-meta-lib.mjs";
-import { listDocPackages } from "./doc-packages.mjs";
-import { checkWebSitePackages } from "./web-site-check.mjs";
+} from "../lib/doc-meta.mjs";
+import { listDocPackages } from "../lib/doc-packages.mjs";
+import { checkWebSitePackages } from "../lib/web-site.mjs";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DOC_PACKAGES = listDocPackages(repoRoot);
 
 function main() {
@@ -76,7 +76,7 @@ function main() {
 
   if (failed) {
     console.error(
-      "\nRun `pnpm docs:sync` to fix pages/sections, update site.ts for new packages, then commit.",
+      "\nRun `pnpm sync` to fix pages/sections, update site.ts for new packages, then commit.",
     );
     process.exit(1);
   }

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(import.meta.dirname, "../..");
 const planningDir = path.join(root, "planning");
 const itemsDir = path.join(planningDir, "items");
 const KINDS = new Set(["bug", "suggestion", "package", "improvement", "chore"]);

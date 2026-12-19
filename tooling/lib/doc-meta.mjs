@@ -111,7 +111,7 @@ export function validateMeta(meta, diskSlugs) {
   const sections = normalizeSections(pages, meta.sections);
   if (!sections) {
     if (!meta.sections || meta.sections.length === 0) {
-      errors.push("sections array is missing (run pnpm docs:sync)");
+      errors.push("sections array is missing (run pnpm sync)");
     } else {
       errors.push("sections pages do not match pages order/content");
     }

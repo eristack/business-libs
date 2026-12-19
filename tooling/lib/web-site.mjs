@@ -6,9 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { listEristackPackages } from "./lib/list-eristack-packages.mjs";
+import { listEristackPackages } from "./packages.mjs";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const sitePath = path.join(repoRoot, "apps/web/src/lib/site.ts");
 
 /** @param {string} source */
@@ -23,10 +23,9 @@ function extractSiteSlugs(source) {
 }
 
 /**
- * @param {{ check?: boolean }} [options]
  * @returns {{ ok: boolean; missing: string[]; extra: string[]; total: number }}
  */
-export function checkWebSitePackages(options = {}) {
+export function checkWebSitePackages() {
   const discovered = listEristackPackages(repoRoot).map((pkg) => pkg.slug);
   const discoveredSet = new Set(discovered);
 
@@ -53,35 +52,3 @@ export function checkWebSitePackages(options = {}) {
   };
 }
 
-function main() {
-  const check = process.argv.includes("--check");
-  const result = checkWebSitePackages({ check });
-
-  if (result.missing.length === 0 && result.extra.length === 0) {
-    console.log(`✓ web site.ts — ${result.total} packages in sync with monorepo`);
-    return;
-  }
-
-  if (result.missing.length > 0) {
-    console.error("✗ site.ts missing packages (add to apps/web/src/lib/site.ts):");
-    for (const slug of result.missing) {
-      console.error(`    - ${slug}`);
-    }
-  }
-
-  if (result.extra.length > 0) {
-    console.error("✗ site.ts lists packages not found under packages/:");
-    for (const slug of result.extra) {
-      console.error(`    - ${slug}`);
-    }
-  }
-
-  console.error(
-    "\nRun `pnpm docs:sync` after updating site.ts, then `pnpm docs:check`.",
-  );
-  process.exit(1);
-}
-
-if (process.argv[1]?.endsWith("web-site-check.mjs")) {
-  main();
-}

@@ -1,23 +1,14 @@
 # check-skills.yml
 #
-# PR job: validates Intent skills with the *workspace-pinned* @tanstack/intent
-# (pnpm exec), so results match `pnpm skills:validate` and the CI `skills` step —
-# never a floating `npm install -g` version with different rules.
-#
-# Review job (release published / manual): opens or updates one review PR when
-# existing skills, artifact coverage, or workspace package coverage need review.
+# Release published / manual: opens or updates one review PR when existing skills,
+# artifact coverage, or workspace package coverage need review (`intent stale`).
+# PR-time skill validation is part of `pnpm check` in ci.yml.
 #
 # intent-workflow-version: 3
 
 name: Check Skills
 
 on:
-  pull_request:
-    paths:
-      - "skills/**"
-      - "**/skills/**"
-      - "_artifacts/**"
-      - "**/_artifacts/**"
   release:
     types: [published]
   workflow_dispatch: {}
@@ -31,33 +22,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: Validate intent skills
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Validate skills (workspace intent)
-        run: pnpm exec intent validate --github-summary
-
   review:
     name: Check intent skill coverage
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

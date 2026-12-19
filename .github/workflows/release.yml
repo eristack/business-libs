@@ -70,7 +70,7 @@ jobs:
         # CI already passed on this SHA. This is the last check that owns
         # what actually lands on npm: every package.json export resolves to a built
         # dist file and no published package depends on workspace:* at runtime.
-        run: pnpm exports:check && pnpm publish:check
+        run: node tooling/checks/exports.mjs && node tooling/checks/publish-deps.mjs
 
       - name: Create Release PR or publish
         id: changesets

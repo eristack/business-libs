@@ -4,14 +4,14 @@
  * The generator writes the full skill description; this keeps the first sentence
  * so every agent turn does not load 133 paragraphs. Ids and load commands stay.
  *
- * Usage: node scripts/compact-agents-intent.mjs [--check]
+ * Usage: node tooling/sync/agents-map.mjs [--check]
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const agentsPath = path.join(repoRoot, "AGENTS.md");
 const check = process.argv.includes("--check");
 const MAX = 200;
@@ -54,7 +54,7 @@ if (long.length > 0) {
 
 if (check) {
   if (next !== text) {
-    console.error("AGENTS.md intent blurbs are long. Run: pnpm agents:map");
+    console.error("AGENTS.md intent blurbs are long. Run: pnpm sync");
     process.exit(1);
   }
   console.log("compact-agents-intent: OK");

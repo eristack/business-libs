@@ -3,15 +3,15 @@
  * STAB-MEM-1: block NEW createMemory* exports from package root (src/index.ts).
  * Known debt packages are allowlisted until STAB-MEM-2+ moves them to /testing.
  *
- * Usage: node scripts/check-memory-root-exports.mjs [--ci]
+ * Usage: node tooling/checks/memory-exports.mjs [--ci]
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { listEristackPackages } from "./lib/list-eristack-packages.mjs";
+import { listEristackPackages } from "../lib/packages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const ci = process.argv.includes("--ci");
 
 /** @type {Record<string, string[]>} package name → allowed createMemory export names (STAB-MEM-2 debt) */

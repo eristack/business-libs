@@ -7,10 +7,10 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { listEristackPackages } from "./lib/list-eristack-packages.mjs";
+import { listEristackPackages } from "../lib/packages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const MAX_SOURCES = 3;
 
 /** Every publishable @eristack package that ships skills/ — auto-discovered, never hand-listed. */

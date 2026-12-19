@@ -14,7 +14,7 @@
     "start": "next start --hostname 127.0.0.1 --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "contrast:check": "node scripts/check-brand-contrast.mjs"
+    "test": "node scripts/check-brand-contrast.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
