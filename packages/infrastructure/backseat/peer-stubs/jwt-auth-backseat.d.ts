@@ -1,4 +1,4 @@
-declare module "@eristack/access/jwt-auth/backseat" {
+declare module "@eristack/backseat/modules/jwt-auth" {
   export function registerJwtAuthBackseat(
     api: unknown,
     options: {

@@ -132,6 +132,186 @@
         "types": "./dist/client/index.d.ts",
         "default": "./dist/client/index.cjs"
       }
+    },
+    "./modules/rbac": {
+      "import": {
+        "types": "./dist/modules/rbac/index.d.ts",
+        "default": "./dist/modules/rbac/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/rbac/index.d.ts",
+        "default": "./dist/modules/rbac/index.cjs"
+      }
+    },
+    "./modules/rbac/store": {
+      "import": {
+        "types": "./dist/modules/rbac/store/index.d.ts",
+        "default": "./dist/modules/rbac/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/rbac/store/index.d.ts",
+        "default": "./dist/modules/rbac/store/index.cjs"
+      }
+    },
+    "./modules/abac": {
+      "import": {
+        "types": "./dist/modules/abac/index.d.ts",
+        "default": "./dist/modules/abac/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/abac/index.d.ts",
+        "default": "./dist/modules/abac/index.cjs"
+      }
+    },
+    "./modules/abac/store": {
+      "import": {
+        "types": "./dist/modules/abac/store/index.d.ts",
+        "default": "./dist/modules/abac/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/abac/store/index.d.ts",
+        "default": "./dist/modules/abac/store/index.cjs"
+      }
+    },
+    "./modules/pbac": {
+      "import": {
+        "types": "./dist/modules/pbac/index.d.ts",
+        "default": "./dist/modules/pbac/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/pbac/index.d.ts",
+        "default": "./dist/modules/pbac/index.cjs"
+      }
+    },
+    "./modules/pbac/store": {
+      "import": {
+        "types": "./dist/modules/pbac/store/index.d.ts",
+        "default": "./dist/modules/pbac/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/pbac/store/index.d.ts",
+        "default": "./dist/modules/pbac/store/index.cjs"
+      }
+    },
+    "./modules/jwt-auth": {
+      "import": {
+        "types": "./dist/modules/jwt-auth/index.d.ts",
+        "default": "./dist/modules/jwt-auth/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/jwt-auth/index.d.ts",
+        "default": "./dist/modules/jwt-auth/index.cjs"
+      }
+    },
+    "./modules/jwt-auth/store": {
+      "import": {
+        "types": "./dist/modules/jwt-auth/store/index.d.ts",
+        "default": "./dist/modules/jwt-auth/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/jwt-auth/store/index.d.ts",
+        "default": "./dist/modules/jwt-auth/store/index.cjs"
+      }
+    },
+    "./modules/qups": {
+      "import": {
+        "types": "./dist/modules/qups/index.d.ts",
+        "default": "./dist/modules/qups/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/qups/index.d.ts",
+        "default": "./dist/modules/qups/index.cjs"
+      }
+    },
+    "./modules/qups/store": {
+      "import": {
+        "types": "./dist/modules/qups/store/index.d.ts",
+        "default": "./dist/modules/qups/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/qups/store/index.d.ts",
+        "default": "./dist/modules/qups/store/index.cjs"
+      }
+    },
+    "./modules/hash-chained-ledger": {
+      "import": {
+        "types": "./dist/modules/hash-chained-ledger/index.d.ts",
+        "default": "./dist/modules/hash-chained-ledger/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/hash-chained-ledger/index.d.ts",
+        "default": "./dist/modules/hash-chained-ledger/index.cjs"
+      }
+    },
+    "./modules/hash-chained-ledger/store": {
+      "import": {
+        "types": "./dist/modules/hash-chained-ledger/store/index.d.ts",
+        "default": "./dist/modules/hash-chained-ledger/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/hash-chained-ledger/store/index.d.ts",
+        "default": "./dist/modules/hash-chained-ledger/store/index.cjs"
+      }
+    },
+    "./modules/data-grid": {
+      "import": {
+        "types": "./dist/modules/data-grid/index.d.ts",
+        "default": "./dist/modules/data-grid/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/data-grid/index.d.ts",
+        "default": "./dist/modules/data-grid/index.cjs"
+      }
+    },
+    "./modules/data-grid/store": {
+      "import": {
+        "types": "./dist/modules/data-grid/store/index.d.ts",
+        "default": "./dist/modules/data-grid/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/data-grid/store/index.d.ts",
+        "default": "./dist/modules/data-grid/store/index.cjs"
+      }
+    },
+    "./modules/epoch": {
+      "import": {
+        "types": "./dist/modules/epoch/index.d.ts",
+        "default": "./dist/modules/epoch/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/epoch/index.d.ts",
+        "default": "./dist/modules/epoch/index.cjs"
+      }
+    },
+    "./modules/epoch/store": {
+      "import": {
+        "types": "./dist/modules/epoch/store/index.d.ts",
+        "default": "./dist/modules/epoch/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/epoch/store/index.d.ts",
+        "default": "./dist/modules/epoch/store/index.cjs"
+      }
+    },
+    "./modules/file-manager": {
+      "import": {
+        "types": "./dist/modules/file-manager/index.d.ts",
+        "default": "./dist/modules/file-manager/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/file-manager/index.d.ts",
+        "default": "./dist/modules/file-manager/index.cjs"
+      }
+    },
+    "./modules/file-manager/store": {
+      "import": {
+        "types": "./dist/modules/file-manager/store/index.d.ts",
+        "default": "./dist/modules/file-manager/store/index.js"
+      },
+      "require": {
+        "types": "./dist/modules/file-manager/store/index.d.ts",
+        "default": "./dist/modules/file-manager/store/index.cjs"
+      }
     }
   },
   "files": [
@@ -169,7 +349,9 @@
     "zod": "^3.0.0 || ^4.0.0",
     "@tanstack/react-query": "^5.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "@eristack/primitives": "^0.1.0"
+    "@eristack/primitives": "^0.1.0",
+    "@eristack/business": "^0.1.0",
+    "@eristack/files": "^0.1.0"
   },
   "peerDependenciesMeta": {
     "@eristack/runtime": {
@@ -194,6 +376,12 @@
       "optional": true
     },
     "react": {
+      "optional": true
+    },
+    "@eristack/business": {
+      "optional": true
+    },
+    "@eristack/files": {
       "optional": true
     }
   },
