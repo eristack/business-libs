@@ -38,9 +38,7 @@ export default defineConfig(
           "oauth/zod/index": "src/oauth/zod/index.ts"
     },
     external: [
-          "@eristack/backseat",
           "@eristack/runtime/store/adapters",
-          "@eristack/backseat/store",
           "@eristack/runtime/data-grid",
           "@eristack/primitives/entity-id",
           "@eristack/primitives/entity-id/drizzle",
