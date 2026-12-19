@@ -1,5 +1,11 @@
 # @eristack/qups
 
+## 0.3.6
+
+### Patch Changes
+
+- 5e14afe: Concepts page lists percent, uom, fraction, and money as siblings composed in the app, not imported by QUPS.
+
 ## 0.3.5
 
 ### Patch Changes

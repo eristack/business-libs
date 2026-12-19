@@ -1,5 +1,12 @@
 # @eristack/money
 
+## 0.3.7
+
+### Patch Changes
+
+- f8eb918: The money adapters skill points at wiring-production only, instead of a separate doc per subpath.
+- 1665f2c: Amount and ledger skills keep the examples inline and stop pointing at a separate doc per topic.
+
 ## 0.3.6
 
 ### Patch Changes
