@@ -1,7 +1,7 @@
 ---
 name: spreadsheet-operator-core
 description: >
-  @eristack/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config)
+  @eristack/ui/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config)
   with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }),
   dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel,
   getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down,

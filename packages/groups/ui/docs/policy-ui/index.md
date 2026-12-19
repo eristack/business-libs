@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: Two React gate components — `Can` for RBAC permissions and `BusinessPolicyGate` for pbac document rules — that render children or a fallback from a boolean. Decisions stay in @eristack/rbac and @eristack/pbac.
+description: Two React gate components — `Can` for RBAC permissions and `BusinessPolicyGate` for pbac document rules — that render children or a fallback from a boolean. Decisions stay in @eristack/access/rbac and @eristack/access/pbac.
 ---
 
-# @eristack/policy-ui
+# @eristack/ui/policy-ui
 
 Authorization has two questions in an ERP: **who** may do this (`@eristack/access/rbac`) and **whether the document allows it right now** (`@eristack/access/pbac`). Both already return booleans. `@eristack/ui/policy-ui` is the JSX for those booleans: `<Can>` and `<BusinessPolicyGate>` show children when allowed, a fallback otherwise, so every screen expresses gating the same way and reviewers can grep for it.
 
@@ -24,12 +24,12 @@ v0 is deliberately dumb: the components read `allowed` and nothing else. `permis
 ## Install
 
 ```bash
-pnpm add @eristack/policy-ui react
+pnpm add @eristack/ui react
 # optional, for the hooks that produce `allowed`:
-pnpm add @eristack/rbac @eristack/pbac
+pnpm add @eristack/access
 ```
 
-Peers: `react`; optional `@eristack/rbac ^0.2.0`, `@eristack/pbac ^0.2.0`.
+Peers: `react`; optional `@eristack/access/rbac ^0.2.0`, `@eristack/access/pbac ^0.2.0`.
 
 ## 30-second example
 

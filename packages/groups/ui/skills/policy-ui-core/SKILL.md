@@ -1,7 +1,7 @@
 ---
 name: policy-ui-core
 description: >
-  @eristack/policy-ui Can { permission, allowed, fallback } and BusinessPolicyGate { policyId,
+  @eristack/ui/policy-ui Can { permission, allowed, fallback } and BusinessPolicyGate { policyId,
   allowed, fallback } — React gates that render children or fallback from a boolean. Use for
   action buttons on document pages/list toolbars; allowed comes from rbac useCan, pbac
   useBusinessPolicy, or server allowedActions. v0: allowed defaults true, ids are labels only,
@@ -15,7 +15,7 @@ sources:
   - packages/ui/policy-ui/docs/getting-started.md
 ---
 
-# @eristack/policy-ui
+# @eristack/ui/policy-ui
 
 Render the decision; never make it here.
 

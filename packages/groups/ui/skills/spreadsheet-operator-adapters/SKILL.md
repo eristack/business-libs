@@ -1,7 +1,7 @@
 ---
 name: spreadsheet-operator-adapters
 description: >
-  @eristack/spreadsheet-operator/react: SpreadsheetScopeProvider { config, onCommit({ gridId, address, fieldKey, value }),
+  @eristack/ui/spreadsheet-operator/react: SpreadsheetScopeProvider { config, onCommit({ gridId, address, fieldKey, value }),
   deactivateOnOutsidePointerDown } (window keydown + outside click deactivate), SpreadsheetTable { descriptor } (role grid),
   SpreadsheetNavCell { address } (role gridcell, data-active / data-editing / aria-selected, roving tabIndex),
   SpreadsheetTextCell { address, value, onCommit }, useSpreadsheetGrid + SpreadsheetGridIdProvider for div grids,

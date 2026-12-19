@@ -1,9 +1,9 @@
 ---
 name: master-detail-core
 description: >
-  @eristack/master-detail MasterDetailLayout { master, detail } — aside + section split with
+  @eristack/ui/master-detail MasterDetailLayout { master, detail } — aside + section split with
   erista-master-detail__master/__detail CSS hooks for picker and list-then-edit workspaces. Master
-  is usually @eristack/list-shell + data-grid; selection lives in Router search (?selected=), detail
+  is usually @eristack/ui/list-shell + data-grid; selection lives in Router search (?selected=), detail
   in TanStack Query. pickerMasters(rows, currentId) for deactivated master pickers. No selection
   state, no responsive logic, no className prop in v0.
 metadata:
@@ -15,7 +15,7 @@ sources:
   - packages/ui/master-detail/docs/getting-started.md
 ---
 
-# @eristack/master-detail
+# @eristack/ui/master-detail
 
 One component, two required slots.
 

@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Bind FilterChipBar and FilterSheet to the @eristack/data-grid controller — draft rows, field/op pickers, form-ui value editors, Apply/Reset, chips with remove, and Router search sync.
+description: Bind FilterChipBar and FilterSheet to the @eristack/runtime/data-grid controller — draft rows, field/op pickers, form-ui value editors, Apply/Reset, chips with remove, and Router search sync.
 ---
 
 # Getting started
@@ -10,7 +10,7 @@ Filter **state and JSON** come from `@eristack/runtime/data-grid` — this packa
 ## Install
 
 ```bash
-pnpm add @eristack/filter-builder @eristack/data-grid @eristack/form-ui react
+pnpm add @eristack/ui @eristack/runtime react
 ```
 
 Peers: `data-grid@^0.2.0`, `form-ui@^0.1.0`.

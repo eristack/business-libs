@@ -1,9 +1,9 @@
 ---
 name: filter-builder-core
 description: >
-  @eristack/filter-builder v0 chrome for data-grid list filters: FilterChipBar { children } and
+  @eristack/ui/filter-builder v0 chrome for data-grid list filters: FilterChipBar { children } and
   FilterSheet { open, title, children, footer } (role=dialog, null when closed) with erista-filter-*
-  CSS hooks. Bind to @eristack/data-grid controller draft (filterRows, fields, opsForField,
+  CSS hooks. Bind to @eristack/runtime/data-grid controller draft (filterRows, fields, opsForField,
   add/update/removeFilterRow, commitFilters, isDirty) and form-ui editors; string values only.
   No state, no pickers, no focus trap.
 metadata:
@@ -15,7 +15,7 @@ sources:
   - packages/ui/filter-builder/docs/getting-started.md
 ---
 
-# @eristack/filter-builder
+# @eristack/ui/filter-builder
 
 Containers only; the controller owns the filter state.
 

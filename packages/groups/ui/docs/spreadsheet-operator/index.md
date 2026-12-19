@@ -3,7 +3,7 @@ title: Overview
 description: Headless Excel-like keyboard operator for in-browser ERP grids — one active grid per scope, cell coordinates, Enter/Tab/Esc state machine, React adapter.
 ---
 
-# @eristack/spreadsheet-operator
+# @eristack/ui/spreadsheet-operator
 
 Keyboard navigation and editing state for tables that should *feel* like a spreadsheet: click a cell, arrow around, press Enter to edit, Enter again to commit and move down, Tab to the next editable cell, Escape to cancel. The core is a pure state machine with no React; `./react` wraps it in a provider, an ARIA `grid` table, roving-tabindex cells, and a native text editor.
 
@@ -26,7 +26,7 @@ It owns **which grid is active**, **which cell is active**, and **whether that c
 ## Install
 
 ```bash
-pnpm add @eristack/spreadsheet-operator react
+pnpm add @eristack/ui react
 ```
 
 `react@^18 || ^19` is an optional peer — omit it if you only use the headless core (tests, non-React shells). No `@eristack/ui/design-system` peer; style with the data attributes below.

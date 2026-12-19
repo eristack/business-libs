@@ -8,7 +8,7 @@ description: Wire busy lock and confirm-run-success in a React ERP shell without
 ## Install
 
 ```bash
-pnpm add @eristack/feedback @eristack/feedback/react
+pnpm add @eristack/ui
 ```
 
 ## Busy lock (B1)

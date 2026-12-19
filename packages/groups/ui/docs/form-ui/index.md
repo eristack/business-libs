@@ -3,7 +3,7 @@ title: Overview
 description: Native React inputs for Eristack domain values — MoneyInput (blur-normalised decimal string), PercentInput, TimestampWallInput (YYYY-MM-DD), FormField label/hint/error wrapper — string-first so form state equals API body.
 ---
 
-# @eristack/form-ui
+# @eristack/ui/form-ui
 
 Money, percent, and wall-date fields are where ERP forms go wrong: someone binds an `<input type="number">`, the value becomes a float, `19.99 * 3` becomes `59.97000000000001`, and the API receives a number where it expects `"59.97"`. `@eristack/ui/form-ui` ships four small components that keep those values as **strings** and delegate normalisation to `@eristack/primitives/money`, so the value in TanStack Form state is byte-for-byte what `@eristack/primitives/money/zod` validates on the server.
 
@@ -24,10 +24,10 @@ They are unstyled native `<input>`s (`FormField` is a `<label>` with `erista-for
 ## Install
 
 ```bash
-pnpm add @eristack/form-ui @eristack/design-system @eristack/money @eristack/percent @eristack/timestamp react
+pnpm add @eristack/ui @eristack/primitives react
 ```
 
-Peers: `@eristack/design-system ^0.1.0`, `@eristack/money ^0.3.0`, `@eristack/percent ^0.1.0`, `@eristack/timestamp ^0.1.0`, `react`.
+Peers: `@eristack/ui/design-system ^0.1.0`, `@eristack/primitives/money ^0.3.0`, `@eristack/primitives/percent ^0.1.0`, `@eristack/primitives/timestamp ^0.1.0`, `react`.
 
 ## 30-second example
 
@@ -65,7 +65,7 @@ import { FormField, MoneyInput, PercentInput, TimestampWallInput } from "@erista
 ## For agents
 
 - Skill: `pnpm dlx @tanstack/intent@latest load @eristack/ui#form-ui-core`
-- Recipe: `erp-ui-shell`. Money rules: `@eristack/money#money-adapters` (`createAmountOnlyFieldValidators`).
+- Recipe: `erp-ui-shell`. Money rules: `@eristack/primitives/money#money-adapters` (`createAmountOnlyFieldValidators`).
 
 ## Next
 

@@ -3,7 +3,7 @@ title: Overview
 description: Presentational shell for ERP document detail pages — header, action bar, and body slots with stable `erista-doc-*` CSS hooks. Document state, pbac, and routing stay in the app.
 ---
 
-# @eristack/doc-shell
+# @eristack/ui/doc-shell
 
 A document page (invoice, purchase order, job) always has the same three regions: a **header** (number, subtitle, status badges), an **action bar** (save / post / cancel), and a **body** (fields + lines). `@eristack/ui/doc-shell` gives those regions names — as React slots and as stable CSS class hooks — so every document route in an app, and every app in a company, lays out the same way.
 
@@ -24,10 +24,10 @@ It renders `div`s and a `header`. No state, no fetching, no policy logic. Style 
 ## Install
 
 ```bash
-pnpm add @eristack/doc-shell @eristack/design-system react
+pnpm add @eristack/ui react
 ```
 
-Peers: `@eristack/design-system ^0.1.0`, `react ^18 || ^19`. Optional: `@eristack/multitab ^0.2.0`.
+Peers: `@eristack/ui/design-system ^0.1.0`, `react ^18 || ^19`. Optional: `@eristack/ui/multitab ^0.2.0`.
 
 ## 30-second example
 

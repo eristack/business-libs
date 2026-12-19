@@ -10,7 +10,7 @@ Style with Erista tokens from `@eristack/ui/design-system` — class names use t
 ## Install
 
 ```bash
-pnpm add @eristack/command-palette react
+pnpm add @eristack/ui react
 ```
 
 ## 1. Mount once at the app root

@@ -3,7 +3,7 @@ title: Overview
 description: Headless multi-tab ERP workspace
 ---
 
-# @eristack/multitab
+# @eristack/ui/multitab
 
 **Status: alpha (0.2.x)** — core tab engine ported from production ERP shell patterns; TanStack adapter restores router `search` per tab.
 

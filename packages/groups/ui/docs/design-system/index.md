@@ -3,7 +3,7 @@ title: Overview
 description: Erista design tokens as CSS variables (HSL colour triplets, radius, density gaps), a Tailwind preset mapping them to semantic classes, and a React DensityProvider — the base every @eristack/ui-* package styles against.
 ---
 
-# @eristack/design-system
+# @eristack/ui/design-system
 
 ERP screens built from `@eristack/ui/list-shell`, `@eristack/ui/doc-shell`, `@eristack/ui/form-ui`, and your own shadcn components need one source of colour, radius, and spacing. `@eristack/ui/design-system` is that source, kept deliberately small:
 
@@ -28,7 +28,7 @@ No component library ships here. Run `shadcn add` in the app; its `background`/`
 ## Install
 
 ```bash
-pnpm add @eristack/design-system react tailwindcss
+pnpm add @eristack/ui react tailwindcss
 ```
 
 Peers: `react`, `tailwindcss` (only if you use the preset).

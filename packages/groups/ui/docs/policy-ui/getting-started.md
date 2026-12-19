@@ -10,8 +10,8 @@ Authorization decisions stay in `@eristack/access/rbac` and `@eristack/access/pb
 ## Install
 
 ```bash
-pnpm add @eristack/policy-ui react
-pnpm add @eristack/rbac @eristack/pbac       # if you use the hooks below
+pnpm add @eristack/ui react
+pnpm add @eristack/access       # if you use the hooks below
 ```
 
 Optional peers: `rbac@^0.2.0`, `pbac@^0.2.0`.

@@ -1,10 +1,10 @@
 ---
 name: list-shell-core
 description: >
-  @eristack/list-shell presentational list page frame: ListPageLayout { toolbar, banner, children },
+  @eristack/ui/list-shell presentational list page frame: ListPageLayout { toolbar, banner, children },
   ListToolbar { leading, children, trailing }, QueryStateBanner { isLoading, isError, isEmpty,
   messages } (loading→error→empty precedence, role=status/alert) with erista-list-* CSS hooks.
-  Use with @eristack/data-grid/react useDataGridList ({ schema, client }) → items/pageInfo/controller
+  Use with @eristack/runtime/data-grid/react useDataGridList ({ schema, client }) → items/pageInfo/controller
   and filter-builder chips. No fetching, no table, no filter logic.
 metadata:
   author: eristack
@@ -15,7 +15,7 @@ sources:
   - packages/ui/list-shell/docs/getting-started.md
 ---
 
-# @eristack/list-shell
+# @eristack/ui/list-shell
 
 Frame for list routes; data-grid does the work.
 

@@ -10,7 +10,7 @@ Canonical stack map: `@eristack/ai-knowledge#ui-package-stack`.
 ## Install
 
 ```bash
-pnpm add @eristack/design-system tailwindcss react
+pnpm add @eristack/ui tailwindcss react
 ```
 
 Peers: `react` and `tailwindcss` (optional if you only inject CSS vars without Tailwind).

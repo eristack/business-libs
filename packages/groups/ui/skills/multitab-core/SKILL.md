@@ -1,7 +1,7 @@
 ---
 name: multitab-core
 description: >
-  @eristack/multitab: headless multi-tab workspace for React ERP screens — pathname
+  @eristack/ui/multitab: headless multi-tab workspace for React ERP screens — pathname
   tab ids, searchByTabId (TanStack validateSearch restore on tab switch), closeGuard,
   MultitabRouterProvider URL sync. UI chrome stays in the app.
 metadata:

@@ -1,7 +1,7 @@
 ---
 name: form-ui-core
 description: >
-  @eristack/form-ui string-first native inputs: MoneyInput { amount, currency, onAmountChange,
+  @eristack/ui/form-ui string-first native inputs: MoneyInput { amount, currency, onAmountChange,
   onParsed, round } (blur → submitAmountOnlyFormValue: HALF_EVEN to currency scale, "12.345"→"12.34",
   no padding, round:false keeps scale, invalid throws ParseError), PercentInput
   { value, onValueChange }, TimestampWallInput { value YYYY-MM-DD, onValueChange }, SearchableSelect
@@ -17,12 +17,12 @@ sources:
   - packages/ui/form-ui/docs/getting-started.md
 ---
 
-# @eristack/form-ui
+# @eristack/ui/form-ui
 
 Strings in, strings out; money normalises on blur.
 
 ```tsx
-const money = createAmountOnlyFieldValidators({ currency, required: true });   // @eristack/money/react → { onChange, onSubmit }
+const money = createAmountOnlyFieldValidators({ currency, required: true });   // @eristack/primitives/money/react → { onChange, onSubmit }
 
 <form.Field name="unitPrice" validators={money}>{(f) => (
   <FormField label="Unit price" error={f.state.meta.errors[0]}>

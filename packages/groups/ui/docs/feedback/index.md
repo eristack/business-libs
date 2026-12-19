@@ -3,7 +3,7 @@ title: Overview
 description: Headless busy lock and confirm-run-success sequencing for ERP shells
 ---
 
-# @eristack/feedback
+# @eristack/ui/feedback
 
 Headless **busy counter** and **action sequence** helpers. The app paints the lock dialog, top progress bar, confirm modal, and toasts.
 

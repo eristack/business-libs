@@ -8,7 +8,7 @@ description: Wire multitab into a TanStack Router ERP shell
 ## Install
 
 ```bash
-pnpm add @eristack/multitab @tanstack/react-router react
+pnpm add @eristack/ui @tanstack/react-router react
 ```
 
 ## Router-integrated shell (recommended)

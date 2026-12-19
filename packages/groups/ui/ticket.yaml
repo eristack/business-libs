@@ -8,7 +8,7 @@ scope: >
   master-detail layout, multitab workspace, command palette, busy/feedback, and policy gates.
 outOfScope: >
   App-owned routes, data fetching, RBAC/PBAC wiring, and full design-system component libraries
-  beyond tokens and density; consumers compose with @eristack/data-grid and access packages.
+  beyond tokens and density; consumers compose with @eristack/runtime/data-grid and access packages.
 skills:
   - command-palette-core
   - design-system-core

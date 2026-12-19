@@ -3,7 +3,7 @@ title: Overview
 description: Headless Cmd/Ctrl+K state hook plus a minimal accessible dialog shell for ERP command palettes — you supply commands, search, and styling; the package supplies open/close state and `erista-command-palette*` markup.
 ---
 
-# @eristack/command-palette
+# @eristack/ui/command-palette
 
 A command palette is 90 % app content (routes, actions, recent documents) and 10 % plumbing: open/close state, a keyboard shortcut, a modal with a backdrop. `@eristack/ui/command-palette` ships the 10 %: `useCommandPalette()` for state and `CommandPaletteDialog` for an `aria-modal` shell with stable class hooks. No fuzzy search, no command registry, no styles — those vary per app and belong there (or in `cmdk` if you want a full solution).
 
@@ -21,7 +21,7 @@ A command palette is 90 % app content (routes, actions, recent documents) and 10
 ## Install
 
 ```bash
-pnpm add @eristack/command-palette react
+pnpm add @eristack/ui react
 ```
 
 Peer: `react`. Optional `@eristack/ui/design-system` tokens for styling.

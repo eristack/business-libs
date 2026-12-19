@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: Presentational list page layout — toolbar, query state banner, body — for @eristack/data-grid + TanStack Query lists, with stable `erista-list-*` CSS hooks and no fetching or filter logic.
+description: Presentational list page layout — toolbar, query state banner, body — for @eristack/runtime/data-grid + TanStack Query lists, with stable `erista-list-*` CSS hooks and no fetching or filter logic.
 ---
 
-# @eristack/list-shell
+# @eristack/ui/list-shell
 
 Every ERP list page has a title row with actions, a strip for loading / error / empty state, and the table. `@eristack/ui/list-shell` names those three regions (`ListPageLayout` slots), gives the toolbar a leading/trailing split (`ListToolbar`), and turns TanStack Query flags into one accessible banner (`QueryStateBanner`). Nothing else: no fetching, no filter parsing, no table.
 
@@ -25,10 +25,10 @@ Pair it with `@eristack/runtime/data-grid/react` `useDataGridList` for data and 
 ## Install
 
 ```bash
-pnpm add @eristack/list-shell @eristack/design-system @eristack/data-grid @tanstack/react-query react
+pnpm add @eristack/ui @eristack/runtime @tanstack/react-query react
 ```
 
-Peers: `@eristack/design-system ^0.1.0`, `@eristack/data-grid ^0.2.0`, `@tanstack/react-query ^5`, `react`.
+Peers: `@eristack/ui/design-system ^0.1.0`, `@eristack/runtime/data-grid ^0.2.0`, `@tanstack/react-query ^5`, `react`.
 
 ## 30-second example
 

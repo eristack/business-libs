@@ -1,7 +1,7 @@
 ---
 name: line-grid-core
 description: >
-  @eristack/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch
+  @eristack/ui/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch
   (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header},
   renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line
   editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal;
@@ -16,7 +16,7 @@ sources:
   - packages/ui/line-grid/docs/getting-started.md
 ---
 
-# @eristack/line-grid
+# @eristack/ui/line-grid
 
 React over `@eristack/business/qups`; math never lives here.
 

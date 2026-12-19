@@ -10,7 +10,7 @@ Typically **master** = `@eristack/ui/list-shell` + data-grid table; **detail** =
 ## Install
 
 ```bash
-pnpm add @eristack/master-detail @eristack/list-shell react
+pnpm add @eristack/ui react
 ```
 
 Peer: `list-shell@^0.1.0`.

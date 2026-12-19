@@ -1,7 +1,7 @@
 ---
 name: design-system-core
 description: >
-  @eristack/design-system Erista tokens (12 --erista-* CSS vars: HSL colour triplets, radius,
+  @eristack/ui/design-system Erista tokens (12 --erista-* CSS vars: HSL colour triplets, radius,
   density gaps) via tokens.css subpath or ERISTACK_CSS_VARS/eristaCssVarMap, Tailwind v3
   tailwindPreset (background/foreground/primary/muted/border/destructive, rounded, density spacing),
   and React DensityProvider/useDensity()/densityClassNames. Load first for any @eristack/ui-* app;
@@ -15,7 +15,7 @@ sources:
   - packages/ui/design-system/docs/getting-started.md
 ---
 
-# @eristack/design-system
+# @eristack/ui/design-system
 
 Tokens + preset + density. Nothing else.
 

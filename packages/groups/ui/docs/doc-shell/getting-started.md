@@ -10,10 +10,10 @@ Use on **document with lines** routes with `@eristack/ui/line-grid` and `@erista
 ## Install
 
 ```bash
-pnpm add @eristack/doc-shell @eristack/design-system react
+pnpm add @eristack/ui react
 ```
 
-Peers: `design-system@^0.1.0`. Optional: `@eristack/multitab@^0.2.0` for tabbed workspaces.
+Peers: `design-system@^0.1.0`. Optional: `@eristack/ui/multitab@^0.2.0` for tabbed workspaces.
 
 ## Shell
 
@@ -77,10 +77,10 @@ Hooks: `.erista-doc-detail-heading`, `__number`, `__status`, `__context`, `__act
 ```tsx
 <InvoicePage invoice={invoice} canPost={canPost} onSave={save} onPost={post}>
   <section className="grid grid-cols-2 gap-4">
-    <TimestampWallInput label="Invoice date" … />          {/* @eristack/form-ui */}
+    <TimestampWallInput label="Invoice date" … />          {/* @eristack/ui/form-ui */}
     <PartnerPicker … />                                     {/* app */}
   </section>
-  <LineGrid line={line} columns={cols} renderCell={renderLineCell} />  {/* @eristack/line-grid */}
+  <LineGrid line={line} columns={cols} renderCell={renderLineCell} />  {/* @eristack/ui/line-grid */}
 </InvoicePage>
 ```
 

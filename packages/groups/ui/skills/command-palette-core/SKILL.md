@@ -1,7 +1,7 @@
 ---
 name: command-palette-core
 description: >
-  @eristack/command-palette useCommandPalette(initialOpen?) → { open, setOpen, openPalette,
+  @eristack/ui/command-palette useCommandPalette(initialOpen?) → { open, setOpen, openPalette,
   closePalette, togglePalette } + CommandPaletteDialog { open, onClose, title, children } (aria-modal
   shell, backdrop click closes, null when closed, erista-command-palette* hooks). Use for Cmd/Ctrl+K
   navigation in ERP apps; app supplies commands (Router routes, rbac-filtered), search, arrow keys,
@@ -15,7 +15,7 @@ sources:
   - packages/ui/command-palette/docs/getting-started.md
 ---
 
-# @eristack/command-palette
+# @eristack/ui/command-palette
 
 State + shell; commands are yours.
 

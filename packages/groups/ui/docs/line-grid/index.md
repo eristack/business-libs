@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: A single-line QUPS editor table and a recalculation hook that call @eristack/qups calculateLine/patchLine — the same string math the API runs — so quantity, unit price, subtotal, modifiers, and tax stay consistent between form and server.
+description: A single-line QUPS editor table and a recalculation hook that call @eristack/business/qups calculateLine/patchLine — the same string math the API runs — so quantity, unit price, subtotal, modifiers, and tax stay consistent between form and server.
 ---
 
-# @eristack/line-grid
+# @eristack/ui/line-grid
 
 Invoice, quotation, and job lines are one **`CalculatedLine`** each: `quantity`, `unitPrice`, `subtotal` (two of them are truth, the third derived), plus discounts/surcharges, `net`, `taxAmount`, `total`. `@eristack/business/qups` owns that math as pure string functions. `@eristack/ui/line-grid` is the thin React layer over it:
 
@@ -27,10 +27,10 @@ The word "grid" is aspirational for v0: one `LineGrid` = one line. A document wi
 ## Install
 
 ```bash
-pnpm add @eristack/line-grid @eristack/qups @eristack/form-ui @eristack/money react
+pnpm add @eristack/ui @eristack/business @eristack/primitives react
 ```
 
-Peers: `@eristack/form-ui ^0.1.0`, `@eristack/qups ^0.3.0`, `@eristack/money ^0.3.0`, `react`.
+Peers: `@eristack/ui/form-ui ^0.1.0`, `@eristack/business/qups ^0.3.0`, `@eristack/primitives/money ^0.3.0`, `react`.
 
 ## 30-second example
 

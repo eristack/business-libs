@@ -12,7 +12,7 @@ Load `@eristack/ui#spreadsheet-operator-core` (headless rules) and `#spreadsheet
 ## Install
 
 ```bash
-pnpm add @eristack/spreadsheet-operator react
+pnpm add @eristack/ui react
 ```
 
 | Import | Contents |

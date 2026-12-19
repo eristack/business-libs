@@ -10,7 +10,7 @@ Stack map: `@eristack/ai-knowledge#ui-package-stack`. Headless alternative: `@er
 ## Install
 
 ```bash
-pnpm add @eristack/form-ui @eristack/design-system @eristack/money @eristack/percent @eristack/timestamp react
+pnpm add @eristack/ui @eristack/primitives react
 ```
 
 Peers (npm floors): `design-system@^0.1.0`, `money@^0.3.0`, `percent@^0.1.0`, `timestamp@^0.1.0`.

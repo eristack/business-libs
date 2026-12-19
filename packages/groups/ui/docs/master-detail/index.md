@@ -3,7 +3,7 @@ title: Overview
 description: Two-pane master list + detail layout for picker and workspace flows — one component, two slots, stable `erista-master-detail` CSS hooks; selection state and responsive collapse belong to the app.
 ---
 
-# @eristack/master-detail
+# @eristack/ui/master-detail
 
 Pickers, inbox-style workspaces, and "select a partner, edit on the right" screens share one shape: a **master** pane (usually an `@eristack/ui/list-shell` list) and a **detail** pane (a form or read-only card). `@eristack/ui/master-detail` is that shape as a single component, `MasterDetailLayout`, rendering `<aside>` + `<section>` with `erista-master-detail__master` / `__detail` hooks.
 
@@ -24,10 +24,10 @@ That is the entire package. Selection, routing, responsive behaviour, resizable 
 ## Install
 
 ```bash
-pnpm add @eristack/master-detail @eristack/list-shell react
+pnpm add @eristack/ui react
 ```
 
-Peers: `@eristack/list-shell ^0.1.0`, `react`.
+Peers: `@eristack/ui/list-shell ^0.1.0`, `react`.
 
 ## 30-second example
 

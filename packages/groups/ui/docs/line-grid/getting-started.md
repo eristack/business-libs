@@ -10,7 +10,7 @@ Line math is **only** in `@eristack/business/qups` — this package calls `patch
 ## Install
 
 ```bash
-pnpm add @eristack/line-grid @eristack/qups @eristack/form-ui @eristack/money react
+pnpm add @eristack/ui @eristack/business @eristack/primitives react
 ```
 
 Peers: `form-ui@^0.1.0`, `qups@^0.3.0`, `money@^0.3.0`.

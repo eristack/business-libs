@@ -1,9 +1,9 @@
 ---
 title: Overview
-description: Presentational chip bar and filter sheet for @eristack/data-grid lists — the app maps controller filter rows to chips and form-ui inputs; the package gives the two containers stable markup and CSS hooks.
+description: Presentational chip bar and filter sheet for @eristack/runtime/data-grid lists — the app maps controller filter rows to chips and form-ui inputs; the package gives the two containers stable markup and CSS hooks.
 ---
 
-# @eristack/filter-builder
+# @eristack/ui/filter-builder
 
 List filters in an ERP have two surfaces: a **chip bar** above the table showing what is applied, and a **sheet** (drawer/panel) where the user edits filter rows and presses Apply. `@eristack/runtime/data-grid`'s React controller already owns the state (`filterRows`, `addFilterRow`, `commitFilters`, …). `@eristack/ui/filter-builder` is the v0 chrome for those two surfaces: `FilterChipBar` and `FilterSheet`, unstyled, with `erista-filter-*` class hooks.
 
@@ -23,10 +23,10 @@ It is honestly a **stub**: no chip rendering, no field/op pickers, no drawer ani
 ## Install
 
 ```bash
-pnpm add @eristack/filter-builder @eristack/data-grid @eristack/form-ui react
+pnpm add @eristack/ui @eristack/runtime react
 ```
 
-Peers: `@eristack/data-grid ^0.2.0`, `@eristack/form-ui ^0.1.0`, `react`.
+Peers: `@eristack/runtime/data-grid ^0.2.0`, `@eristack/ui/form-ui ^0.1.0`, `react`.
 
 ## 30-second example
 

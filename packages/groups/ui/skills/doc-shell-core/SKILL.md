@@ -1,7 +1,7 @@
 ---
 name: doc-shell-core
 description: >
-  @eristack/doc-shell presentational document page chrome: DocShell { header, actions, children },
+  @eristack/ui/doc-shell presentational document page chrome: DocShell { header, actions, children },
   DocHeader { title, subtitle, badges }, DocDetailHeading { number, status, context, primary, print, more },
   DocActionBar { leading, trailing } with stable erista-doc-*
   CSS hooks and data-component attributes. Use for invoice/PO/job detail routes (with line-grid,
@@ -15,7 +15,7 @@ sources:
   - packages/ui/doc-shell/docs/getting-started.md
 ---
 
-# @eristack/doc-shell
+# @eristack/ui/doc-shell
 
 Three slots, three components, zero logic.
 
@@ -27,7 +27,7 @@ import { DocShell, DocHeader, DocActionBar } from "@eristack/ui/doc-shell";
   actions={<DocActionBar leading={<SaveDraft />} trailing={<BusinessPolicyGate allowed={canPost}><Post /></BusinessPolicyGate>} />}
 >
   <HeaderFields />        {/* form-ui inputs */}
-  <LineGrid … />          {/* @eristack/line-grid */}
+  <LineGrid … />          {/* @eristack/ui/line-grid */}
 </DocShell>
 ```
 

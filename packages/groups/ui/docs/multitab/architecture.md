@@ -13,17 +13,17 @@ description: Core vs React vs TanStack Router responsibilities
 └───────────────────────────┬─────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────┐
-│  @eristack/multitab/react/tanstack                      │
+│  @eristack/ui/multitab/react/tanstack                      │
 │  MultitabRouterProvider — pathname + search sync, navigate plans │
 └───────────────────────────┬─────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────┐
-│  @eristack/multitab/react                               │
+│  @eristack/ui/multitab/react                               │
 │  MultitabProvider — useReducer + optional localStorage  │
 └───────────────────────────┬─────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────┐
-│  @eristack/multitab (core)                              │
+│  @eristack/ui/multitab (core)                              │
 │  state · routes · persistence · createTabWorkspace      │
 └─────────────────────────────────────────────────────────┘
 ```

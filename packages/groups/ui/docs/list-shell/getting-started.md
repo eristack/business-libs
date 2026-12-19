@@ -10,7 +10,7 @@ Compose with `@eristack/runtime/data-grid/react` — this package does not parse
 ## Install
 
 ```bash
-pnpm add @eristack/list-shell @eristack/design-system @eristack/data-grid @tanstack/react-query react
+pnpm add @eristack/ui @eristack/runtime @tanstack/react-query react
 ```
 
 Peers: `design-system@^0.1.0`, `data-grid@^0.2.0`, `@tanstack/react-query@^5`.
@@ -89,7 +89,7 @@ function PartnersPage() {
         />
       }
     >
-      <FilterChipBar>{/* chips from list.filterRows — see @eristack/filter-builder */}</FilterChipBar>
+      <FilterChipBar>{/* chips from list.filterRows — see @eristack/ui/filter-builder */}</FilterChipBar>
       <PartnersTable rows={list.items} />
       {list.pageInfo?.mode === "offset" ? (
         <Pager page={list.pageInfo.page} pageSize={list.pageInfo.pageSize} total={list.pageInfo.total} onPage={list.setPage} />
@@ -103,7 +103,7 @@ function PartnersPage() {
 
 ## 3. Server side (once)
 
-Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/runtime/data-grid` with the **same** `partnerSchema`. Nest: `DataGridModule` + `ParseDataGridPipe`. See `@eristack/data-grid#data-grid-adapters`.
+Express: `createDataGridListAction` / `executeDrizzleList` from `@eristack/runtime/data-grid` with the **same** `partnerSchema`. Nest: `DataGridModule` + `ParseDataGridPipe`. See `@eristack/runtime/data-grid#data-grid-adapters`.
 
 ## Minimal CSS (you own it)
 
