@@ -151,7 +151,7 @@ entries:
     tiga_used: null
   - old: "@eristack/backseat/adapters"
     new: "@eristack/runtime/store/adapters"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/runtime/store/atomic"
     new: "@eristack/runtime/store/atomic"
@@ -159,23 +159,23 @@ entries:
     tiga_used: no
   - old: "@eristack/backseat/client"
     new: "@eristack/runtime/store/client"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/drizzle"
     new: "@eristack/runtime/store/drizzle"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/express"
     new: "@eristack/runtime/store/express"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/nest"
     new: "@eristack/runtime/store/nest"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/ports"
     new: "@eristack/runtime/store"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/react"
     new: "@eristack/backseat/react"
