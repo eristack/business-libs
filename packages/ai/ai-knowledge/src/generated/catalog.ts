@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "01e1456d7a5507af",
+  "generatedAt": "5fcd6ff7cf828afb",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -60,7 +60,7 @@ export const catalog = {
     {
       "name": "@eristack/ai-ticket-generator",
       "version": "0.1.2",
-      "description": "Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files",
+      "description": "Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists",
       "slug": "ai-ticket-generator",
       "adapters": [],
       "skills": [

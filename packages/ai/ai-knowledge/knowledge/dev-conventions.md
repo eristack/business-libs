@@ -36,4 +36,4 @@ Canon stack and layering (TypeScript, Express or Nest, Drizzle Postgres in produ
 
 ## Reporting issues upstream
 
-Bugs and feature asks against `@eristack/*` go through `@eristack/ai-ticket-generator` (`#ai-ticket-bug`, `#ai-ticket-suggest`): it writes a portable markdown ticket with logs, repro, and an agent-ready fix plan that maintainers drop into their backlog.
+Bugs and feature asks against `@eristack/*` go through `@eristack/ai-ticket-generator` (`#ai-ticket-bug`, `#ai-ticket-suggest`): generate a GitHub issue body (`--github-only`), open an issue on the library repo, and reference `Fixes #…` in the fixing PR. Portable `.md` attach is optional for offline handoff.

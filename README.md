@@ -96,7 +96,7 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 | UI | [`@eristack/spreadsheet-operator`](./packages/ui/spreadsheet-operator) | Headless spreadsheet keyboard operator — active-grid scope, cell navigation, Excel-like Enter/Tab editing |
 | Features | *(reserved)* | Vertical `@eristack/feature-*` — not started; see [planning/roadmap.md](./planning/roadmap.md) |
 | AI | [`@eristack/ai-knowledge`](./packages/ai/ai-knowledge) | Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync |
-| AI | [`@eristack/ai-ticket-generator`](./packages/ai/ai-ticket-generator) | Generate portable maintainer tickets (bugs + suggestions) for every @eristack package — logs, scenario, fix plan, and agent-ready handoff files |
+| AI | [`@eristack/ai-ticket-generator`](./packages/ai/ai-ticket-generator) | Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists |
 <!-- packages:end -->
 
 ## Website
