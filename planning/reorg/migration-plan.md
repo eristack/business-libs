@@ -1,6 +1,6 @@
 # Migration plan (Stage 4): execution order for the reorg
 
-Status: DRAFT by planner. Execution has NOT started. Source of truth for names: `stage-0/out-W7-mapping.yaml`. Decisions: `directive.md` §12 (D1-D17). Owner polish pass happens before step 0.
+Status: DRAFT by planner. Execution has NOT started. Source of truth for names: `mapping.yaml`. Decisions: `directive.md` §12 (D1-D17). Owner polish pass happens before step 0.
 
 ## Principles
 - Each step is one small PR-sized commit series that leaves `pnpm check` green. Never a big bang.
