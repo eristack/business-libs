@@ -270,7 +270,6 @@ No CSS ships. Hook on data attributes:
 4. Cell editors from `@eristack/form-ui`; table chrome and columns from `@eristack/line-grid` or your own table.
 5. Export with `@eristack/spreadsheet-render` — a different package.
 
-Demo: `examples/react` → `SpreadsheetOperatorDemo` (two grids, no login).
 
 ## Gotchas
 
