@@ -30,6 +30,9 @@ function fromDoc(doc: FileDoc): StoredFile {
   };
 }
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/file-manager with the group migration (old path stays until then).
+ */
 export function createBackseatFileRecordStore(
   store: BackseatStore,
   options: { collection?: string } = {},

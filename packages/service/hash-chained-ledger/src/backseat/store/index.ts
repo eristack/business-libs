@@ -6,7 +6,11 @@ export type CreateIndexedDbHashChainedLedgerStoresOptions = {
   dbName?: string;
 };
 
-/** Browser default — IndexedDB-backed ledger store via Backseat. */
+/**
+ * Browser default — IndexedDB-backed ledger store via Backseat.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/hash-chained-ledger/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbHashChainedLedgerStores(
   options: CreateIndexedDbHashChainedLedgerStoresOptions = {},
 ): {

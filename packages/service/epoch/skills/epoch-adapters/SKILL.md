@@ -44,7 +44,7 @@ const client = createEpochClient({ baseUrl: API_URL, basePath: "/api/epoch" });
 ## Backseat
 
 ```ts
-import { registerEpochBackseat, createIndexedDbEpochStores } from "@eristack/epoch/backseat/store";
+import { registerEpochBackseat, createIndexedDbEpochStores } from "@eristack/epoch/backseat/store"; // (deprecated, see docs)
 ```
 
 Default routes under `/epoch`. See `docs/getting-started.md`.

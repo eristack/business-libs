@@ -3,6 +3,9 @@ import { createMemoryBackseatStore } from "@eristack/backseat/testing";
 import type { RbacStore } from "../core/types.js";
 import { createBackseatRbacStore } from "./rbac-store.js";
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/rbac with the group migration (old path stays until then).
+ */
 export function createBackseatRbacStores(options: {
   store?: BackseatStore;
 } = {}): {

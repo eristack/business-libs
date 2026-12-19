@@ -3,6 +3,8 @@ title: Backseat
 description: Horizon A payment routes in the browser mock API.
 ---
 
+> **Deprecated path.** `@eristack/payment-manager/backseat` is removed with the group migration; there is no replacement.
+
 # Backseat
 
 ```ts

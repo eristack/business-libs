@@ -4,6 +4,9 @@ export type CreateIndexedDbPbacContextOptions = {
   dbName?: string;
 };
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/pbac/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbPbacContext(
   options: CreateIndexedDbPbacContextOptions = {},
 ): {

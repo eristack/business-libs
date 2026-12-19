@@ -11,6 +11,9 @@ export type RegisterEpochBackseatOptions = Omit<EpochConfig, "store"> & {
   epoch?: Epoch;
 };
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/epoch with the group migration (old path stays until then).
+ */
 export function registerEpochBackseat(
   api: Backseat,
   options: RegisterEpochBackseatOptions = {},

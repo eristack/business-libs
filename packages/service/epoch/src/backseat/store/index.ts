@@ -5,6 +5,9 @@ export type CreateIndexedDbEpochStoresOptions = {
   dbName?: string;
 };
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/epoch/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbEpochStores(
   options: CreateIndexedDbEpochStoresOptions = {},
 ): {

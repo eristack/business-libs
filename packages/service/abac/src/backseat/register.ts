@@ -9,7 +9,11 @@ export type RegisterAbacBackseatOptions = {
   abac?: Abac;
 };
 
-/** Register ABAC evaluate/authorize routes on Backseat. Policies remain code-registered. */
+/**
+ * Register ABAC evaluate/authorize routes on Backseat. Policies remain code-registered.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/abac with the group migration (old path stays until then).
+ */
 export function registerAbacBackseat(
   api: Backseat,
   options: RegisterAbacBackseatOptions = {},

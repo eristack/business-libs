@@ -24,7 +24,11 @@ export type RegisterDataGridBackseatRouteOptions<T> = {
   load: (query: DataGridQuery, req: RestRequest) => Promise<DataGridResult<T>>;
 };
 
-/** Register a data-grid list route on Backseat (parse query → load → grid body). */
+/**
+ * Register a data-grid list route on Backseat (parse query → load → grid body).
+ *
+ * @deprecated Moves to @eristack/backseat/modules/data-grid with the group migration (old path stays until then).
+ */
 export function registerDataGridBackseatRoute<T>(
   api: Backseat,
   options: RegisterDataGridBackseatRouteOptions<T>,
@@ -48,7 +52,11 @@ export type RegisterDataGridBackseatOptions = {
   routes?: RegisterDataGridBackseatRouteOptions<unknown>[];
 };
 
-/** Register one or more data-grid list routes. */
+/**
+ * Register one or more data-grid list routes.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/data-grid with the group migration (old path stays until then).
+ */
 export function registerDataGridBackseat(
   api: Backseat,
   options: RegisterDataGridBackseatOptions,

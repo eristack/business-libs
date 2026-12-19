@@ -1,7 +1,11 @@
 import type { BackseatStore } from "@eristack/backseat";
 import { createMemoryBackseatStore } from "@eristack/backseat/testing";
 
-/** Data-grid has no dedicated store — it parses queries and wraps list loaders. */
+/**
+ * Data-grid has no dedicated store — it parses queries and wraps list loaders.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/data-grid with the group migration (old path stays until then).
+ */
 export function createBackseatDataGridContext(options: {
   store?: BackseatStore;
 } = {}): {

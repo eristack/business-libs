@@ -13,6 +13,9 @@ export type RegisterFileManagerBackseatOptions = {
   maxPresignBytes?: number;
 } & Partial<Pick<FileManagerConfig, "keyPrefix" | "presign">>;
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/file-manager with the group migration (old path stays until then).
+ */
 export function registerFileManagerBackseat(
   api: Backseat,
   options: RegisterFileManagerBackseatOptions = {},

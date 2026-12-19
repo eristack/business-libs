@@ -47,7 +47,11 @@ export type CreateBackseatLedgerStoreOptions = {
   snapshotsCollection?: string;
 };
 
-/** BackseatStore-backed ledger persistence for browser prototypes. */
+/**
+ * BackseatStore-backed ledger persistence for browser prototypes.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/hash-chained-ledger with the group migration (old path stays until then).
+ */
 export function createBackseatLedgerStore(
   options: CreateBackseatLedgerStoreOptions,
 ): LedgerEntryStore {

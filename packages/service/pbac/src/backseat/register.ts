@@ -9,7 +9,11 @@ export type RegisterPbacBackseatOptions = {
   pbac?: Pbac;
 };
 
-/** Register PBAC check/authorize routes on Backseat. Policies remain code-registered. */
+/**
+ * Register PBAC check/authorize routes on Backseat. Policies remain code-registered.
+ *
+ * @deprecated Moves to @eristack/backseat/modules/pbac with the group migration (old path stays until then).
+ */
 export function registerPbacBackseat(
   api: Backseat,
   options: RegisterPbacBackseatOptions = {},

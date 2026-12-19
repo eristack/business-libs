@@ -57,7 +57,7 @@ See `docs/http.md`: `POST /uploads/presign`, `POST /uploads/complete`, `GET /:id
 ## Backseat (Horizon A)
 
 ```ts
-import { registerFileManagerBackseat } from "@eristack/file-manager/backseat";
+import { registerFileManagerBackseat } from "@eristack/file-manager/backseat"; // (deprecated, see docs)
 
 registerFileManagerBackseat(api, { basePath: "/files" });
 ```

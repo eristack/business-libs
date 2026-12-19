@@ -45,6 +45,6 @@ Supply `createPaymentRequest` wrapping your Xendit REST calls; verify via `x-cal
 ## Backseat
 
 ```ts
-import { registerPaymentManagerBackseat } from "@eristack/payment-manager/backseat";
+import { registerPaymentManagerBackseat } from "@eristack/payment-manager/backseat"; // (deprecated, see docs)
 registerPaymentManagerBackseat(api, { basePath: "/payments" });
 ```

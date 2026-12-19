@@ -37,6 +37,7 @@ async function filterDocs(
 /**
  * Load a Backseat collection, map rows, and return the same `{ items, pageInfo, query }`
  * envelope as `executeDrizzleList` — swap the store for Horizon B without rewriting the UI.
+ * @deprecated Moves to @eristack/backseat/modules/data-grid with the group migration (old path stays until then).
  */
 export async function executeBackseatList<TRow, TItem = TRow>(
   options: ExecuteBackseatListOptions<TRow, TItem>,

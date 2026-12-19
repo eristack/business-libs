@@ -3,6 +3,8 @@ title: Backseat (Horizon A)
 description: In-browser mock /files routes and fileManager.files collection.
 ---
 
+> **Deprecated path.** `@eristack/file-manager/backseat` moves to `@eristack/backseat/modules/file-manager` with the group migration; it keeps working until then.
+
 # Backseat
 
 | | |

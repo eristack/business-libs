@@ -3,6 +3,9 @@ import { createMemoryBackseatStore } from "@eristack/backseat/testing";
 import type { LedgerEntryStore } from "../core/types.js";
 import { createBackseatLedgerStore } from "./ledger-store.js";
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/hash-chained-ledger with the group migration (old path stays until then).
+ */
 export function createBackseatHashChainedLedgerStores(options: {
   store?: BackseatStore;
 } = {}): {

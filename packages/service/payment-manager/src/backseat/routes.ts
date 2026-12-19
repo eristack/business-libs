@@ -18,6 +18,9 @@ function toRestRequest(req: RestLikeRequest): RestRequest {
   };
 }
 
+/**
+ * @deprecated Removed with the group migration; no replacement (Backseat is a frozen dev tool).
+ */
 export function createPaymentManagerRestRoutes(
   base: string,
   actions: PaymentManagerActions,

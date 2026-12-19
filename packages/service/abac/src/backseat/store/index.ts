@@ -4,6 +4,9 @@ export type CreateIndexedDbAbacContextOptions = {
   dbName?: string;
 };
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/abac/store with the group migration (old path stays until then).
+ */
 export function createIndexedDbAbacContext(
   options: CreateIndexedDbAbacContextOptions = {},
 ): {

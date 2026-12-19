@@ -5,6 +5,9 @@ import { createFileManager } from "../core/create-file-manager.js";
 import type { FileManager, StorageDriver } from "../core/types.js";
 import { createBackseatFileRecordStore } from "./file-record-store.js";
 
+/**
+ * @deprecated Moves to @eristack/backseat/modules/file-manager with the group migration (old path stays until then).
+ */
 export function createBackseatFileManagerStores(options: {
   store?: BackseatStore;
   driver?: StorageDriver;
