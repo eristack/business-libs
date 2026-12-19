@@ -123,4 +123,6 @@ Remove leftover `packages/<layer>/<member>/` dirs (`rm -rf` if only `node_module
 - [ ] No tracked files under old member package dirs; no stray tracked metadata
 - [ ] `rg '@eristack/(old-member)\b'` clean outside `planning/`, `archive/`, `CHANGELOG.md`, codemod tests, intentional prose listed in `out-P*.md`
 - [ ] `packages/groups/<group>/dist/` satisfies all `exports`
-- [ ] `group-recipe.md` updated if new gotcha found- (planner, access) Run `pnpm install` as the LAST step after every `package.json` edit, then confirm `pnpm install --frozen-lockfile` prints no "doesn't match" line. CI fails on a stale lockfile even when `pnpm check` passes locally.
+- [ ] `group-recipe.md` updated if new gotcha found
+- (planner, access) Run `pnpm install` as the LAST step after every `package.json` edit, then confirm `pnpm install --frozen-lockfile` prints no "doesn't match" line. CI fails on a stale lockfile even when `pnpm check` passes locally.
+- **2026-12-19 (`runtime`):** `codemod.mjs --group` must only rewrite mapping rows with `status: port` or `backseat-adapter` — not `planner-assigned-*` rows whose `new` starts with `@eristack/<group>/` (e.g. `runtime/store/*` before Stage 3). Until store source moves, add temporary `src/store/*` re-export barrels from `@eristack/backseat/*` on `@eristack/runtime`.

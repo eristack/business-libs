@@ -1224,93 +1224,41 @@ registerTransitionGraph(pbac, {
     },
   },
   {
-    slug: "data-grid",
-    name: "@eristack/data-grid",
-    title: "Data Grid",
+    slug: "runtime",
+    name: "@eristack/runtime",
+    title: "Runtime",
     category: "service" as const,
-    directory: "packages/service/data-grid",
-    href: "/data-grid",
-    docsHref: "/docs/data-grid",
-    tagline: "Dynamic filters, search, sort, and pagination — one list contract.",
+    directory: "packages/groups/runtime",
+    href: "/runtime",
+    docsHref: "/docs/runtime",
+    tagline: "REST, logging, health, idempotency, outbox, rate limits, epoch, and data-grid — import by subpath only.",
     description:
-      "Schema-aware list queries with a shared { items, pageInfo, query } contract: JSON search params (TanStack Router–aligned), advanced filters vs search mode, Drizzle executeDrizzleList for joins/aggregates, and headless Express/Nest/client/React adapters.",
+      "Group package: `@eristack/runtime/rest`, `/logger`, `/vercel-adapters`, `/health`, `/idempotency`, `/outbox`, `/rate-limit`, `/epoch`, and `/data-grid`. HTTP and service runtime subpaths; no root export.",
     status: "alpha" as const,
-    install: "pnpm add @eristack/data-grid",
+    install: "pnpm add @eristack/runtime",
     highlights: [
       {
-        title: "One list contract",
-        body: "Schema allow-lists fields; every list returns { items, pageInfo, query } — same envelope for SQL and in-memory.",
+        title: "Routes as data",
+        body: "defineRoutes tables mount on Express/Nest; opinion and spine packages share the contract.",
       },
       {
-        title: "App owns the projection",
-        body: "Joins and SUM/COUNT stay in your Drizzle query; executeDrizzleList runs filter, sort, count, and page.",
+        title: "Platform guards",
+        body: "Rate limit → auth → idempotency ordering with JSON logging and health probes.",
       },
       {
-        title: "Shared by the stack",
-        body: "jwt-auth sessions and doc-number formats list through the same DataGridResult contract.",
+        title: "List + cache",
+        body: "data-grid list envelope and epoch scopes for TanStack Query invalidation.",
       },
     ],
     sample: {
-      filename: "list.ts",
+      filename: "runtime-rest.ts",
       language: "ts",
-      code: `import { createDataGrid, toSearch, fromSearch } from "@eristack/data-grid"
+      code: `import { defineRoutes } from "@eristack/runtime/rest"
+import { createLoggerMiddleware } from "@eristack/runtime/logger/express"
+import { createDataGrid } from "@eristack/runtime/data-grid"
 
-const grid = createDataGrid(schema)
-const search = toSearch(grid.parse({ mode: "search", q: "ada", page: 1 }))
-const query = fromSearch(search, schema)`,
-    },
-  },
-  {
-    slug: "idempotency",
-    name: "@eristack/idempotency",
-    title: "Idempotency",
-    category: "service" as const,
-    directory: "packages/service/idempotency",
-    href: "/idempotency",
-    docsHref: "/docs/idempotency",
-    tagline: "Idempotency-Key guard for POST replay safety.",
-    description:
-      "Scoped Idempotency-Key guard with Drizzle store, lease, Express wrapIdempotentHandler, and client fetch helper. Memory store for tests only.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/idempotency",
-    highlights: [
-      { title: "Replay", body: "Completed keys return stored result without re-running fn." },
-      { title: "Conflict", body: "Pending duplicate keys raise IdempotencyConflictError." },
-      { title: "Payments/comms", body: "Third in platform-api-guard middleware order." },
-    ],
-    sample: {
-      filename: "idempotency.ts",
-      language: "ts",
-      code: `import { createIdempotencyGuard, createMemoryIdempotencyStore } from "@eristack/idempotency"
-
-const guard = createIdempotencyGuard(createMemoryIdempotencyStore())
-await guard.run(idempotencyKey, () => charge())`,
-    },
-  },
-  {
-    slug: "outbox",
-    name: "@eristack/outbox",
-    title: "Outbox",
-    category: "service" as const,
-    directory: "packages/service/outbox",
-    href: "/outbox",
-    docsHref: "/docs/outbox",
-    tagline: "Transactional outbox for reliable comms and payment side effects.",
-    description:
-      "Enqueue outbox messages in the same DB transaction as domain writes; worker batch with idempotent keys. Drizzle default.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/outbox",
-    highlights: [
-      { title: "Same TX", body: "Commit PO + outbox row together." },
-      { title: "Dedup", body: "UNIQUE idempotencyKey on enqueue." },
-      { title: "Handlers", body: "Wire comms.send / payment with derived keys." },
-    ],
-    sample: {
-      filename: "outbox.ts",
-      language: "ts",
-      code: `import { createOutbox, createMemoryOutboxStore } from "@eristack/outbox"
-
-const outbox = createOutbox(createMemoryOutboxStore())`,
+export const api = defineRoutes([{ method: "GET", path: "/ok", handler: () => ({ status: 200, body: { ok: true } }) }])
+const grid = createDataGrid(schema)`,
     },
   },
   {
@@ -1394,33 +1342,6 @@ await hub.send({ channel: "email", vendor: "sendgrid", idempotencyKey, to, subje
     },
   },
   {
-    slug: "rate-limit",
-    name: "@eristack/rate-limit",
-    title: "Rate limit",
-    category: "service" as const,
-    directory: "packages/service/rate-limit",
-    href: "/rate-limit",
-    docsHref: "/docs/rate-limit",
-    tagline: "Fixed-window limiter for API edge.",
-    description:
-      "createRateLimiter({ windowMs, max }).check(key). Wave 13 C4 — memory for tests; Redis at app edge in production.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/rate-limit",
-    highlights: [
-      { title: "Fixed window", body: "Simple allowed/remaining/resetAt result." },
-      { title: "First guard", body: "First middleware in platform-api-guard." },
-      { title: "No Redis in core", body: "App or future adapter for distributed limits." },
-    ],
-    sample: {
-      filename: "rate-limit.ts",
-      language: "ts",
-      code: `import { createRateLimiter } from "@eristack/rate-limit"
-
-const limiter = createRateLimiter({ windowMs: 60_000, max: 100 })
-limiter.check(clientIp)`,
-    },
-  },
-  {
     slug: "hash-chained-ledger",
     name: "@eristack/hash-chained-ledger",
     title: "Hash-Chained Ledger",
@@ -1458,74 +1379,6 @@ const ledger = createHashChainedLedger({
 })
 await ledger.append({ chainId: "demo", openingBalance: "0", inAmount: "10", entryType: "receipt", entryTypeId: "r1" })
 await ledger.verify("demo")`,
-    },
-  },
-  {
-    slug: "health",
-    name: "@eristack/health",
-    title: "Health",
-    category: "service" as const,
-    directory: "packages/service/health",
-    href: "/health",
-    docsHref: "/docs/health",
-    tagline: "Liveness and readiness check registry.",
-    description:
-      "createHealthRegistry, registerCheck, Express and Nest handlers. Wave 13 G1 — app supplies Drizzle ping checks; 503 when readiness fails.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/health",
-    highlights: [
-      { title: "/health", body: "Liveness — process up." },
-      { title: "/ready", body: "Readiness aggregates registered checks." },
-      { title: "Express + Nest", body: "createHealthRouter or HealthModule.forRoot." },
-    ],
-    sample: {
-      filename: "health.ts",
-      language: "ts",
-      code: `import { createHealthRegistry } from "@eristack/health"
-import { createHealthRouter } from "@eristack/health/express"
-
-const registry = createHealthRegistry()
-const { liveness, readiness } = createHealthRouter(registry)`,
-    },
-  },
-  {
-    slug: "epoch",
-    name: "@eristack/epoch",
-    title: "Epoch",
-    category: "service" as const,
-    directory: "packages/service/epoch",
-    href: "/epoch",
-    docsHref: "/docs/epoch",
-    tagline: "Scope counters for cache invalidation — bump on mutation, compare on read.",
-    description:
-      "Headless data-version epochs: monotonic counters per scope (orders, products, …), resolveCachePolicy returns use-cache or refetch for TanStack Query, Drizzle persistence, Express/Nest/React/Backseat adapters.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/epoch",
-    highlights: [
-      {
-        title: "Two policies only",
-        body: "clientEpoch === serverEpoch → use-cache; otherwise refetch — no staleTime guessing.",
-      },
-      {
-        title: "Bump after mutation",
-        body: "POST a receipt → bump(\"orders\"). Optimistic bump with expected guards concurrent writers.",
-      },
-      {
-        title: "Query-friendly shells",
-        body: "React hook + client fetch; Backseat route for prototypes without a real API.",
-      },
-    ],
-    sample: {
-      filename: "epoch.ts",
-      language: "ts",
-      code: `import { createEpoch } from "@eristack/epoch"
-import { createEpochTables, createDrizzleEpochStore } from "@eristack/epoch/drizzle"
-
-const epoch = createEpoch({
-  store: createDrizzleEpochStore({ db, tables: createEpochTables("pgsql") }),
-})
-await epoch.bump("orders")
-const { policy } = await epoch.resolveCachePolicy("orders", clientEpoch)`,
     },
   },
   {
@@ -1726,43 +1579,6 @@ import { ListPageLayout } from "@eristack/ui/list-shell"
     },
   },
   {
-    slug: "logger",
-    name: "@eristack/logger",
-    title: "Logger",
-    category: "infrastructure" as const,
-    directory: "packages/infrastructure/logger",
-    href: "/logger",
-    docsHref: "/docs/logger",
-    tagline: "JSON-lines logging with request context.",
-    description:
-      "Structured server logging: one JSON object per line, injectable requestId/userId/tenantId, Express middleware and Nest interceptor for Vercel-friendly drains.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/logger",
-    highlights: [
-      {
-        title: "Log drains",
-        body: "One event per line — works with Vercel and platform aggregators.",
-      },
-      {
-        title: "Request scope",
-        body: "Child loggers merge requestId, userId, tenantId on every HTTP event.",
-      },
-      {
-        title: "Express + Nest",
-        body: "Middleware or global interceptor — same JSON shape.",
-      },
-    ],
-    sample: {
-      filename: "logger.ts",
-      language: "ts",
-      code: `import { createLogger } from "@eristack/logger"
-import { createLoggerMiddleware } from "@eristack/logger/express"
-
-const log = createLogger({ name: "api" })
-app.use(createLoggerMiddleware({ logger: log }))`,
-    },
-  },
-  {
     slug: "local-monorepo-versioning",
     name: "@eristack/local-monorepo-versioning",
     title: "Local monorepo versioning",
@@ -1815,75 +1631,6 @@ export const databasePromise = openDrizzle({
   schema,
   migrationsFolder: { sqlite: "./drizzle/sqlite", pgsql: "./drizzle/pgsql" },
 })`,
-    },
-  },
-  {
-    slug: "rest",
-    name: "@eristack/rest",
-    title: "REST",
-    category: "infrastructure" as const,
-    directory: "packages/infrastructure/rest",
-    href: "/rest",
-    docsHref: "/docs/rest",
-    tagline: "Declarative HTTP routes as data.",
-    description:
-      "Define REST handlers as route tables, mount on Express or Nest, emit minimal OpenAPI 3.1 paths — compose with jwt-auth guards and data-grid list actions in apps.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/rest",
-    highlights: [
-      {
-        title: "Routes as data",
-        body: "defineRoutes([...]) — same table for Express and Nest.",
-      },
-      {
-        title: "OpenAPI emit",
-        body: "toOpenApiDocument(routes) for codegen and docs.",
-      },
-      {
-        title: "Thin handlers",
-        body: "Delegate to Drizzle stores and spine packages — no framework in core.",
-      },
-    ],
-    sample: {
-      filename: "routes.ts",
-      language: "ts",
-      code: `import { defineRoutes, toOpenApiDocument } from "@eristack/rest"
-
-export const api = defineRoutes([
-  {
-    method: "GET",
-    path: "/health",
-    handler: () => ({ status: 200, body: { ok: true } }),
-  },
-])`,
-    },
-  },
-  {
-    slug: "vercel-adapters",
-    name: "@eristack/vercel-adapters",
-    title: "Vercel adapters",
-    category: "infrastructure" as const,
-    directory: "packages/infrastructure/vercel-adapters",
-    href: "/vercel-adapters",
-    docsHref: "/docs/vercel-adapters",
-    tagline: "Express default export for Vercel serverless.",
-    description:
-      "createVercelExpressHandler(app) and deploy notes. Wave 13 G3 — no Vercel SDK; pair with @eristack/logger.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/vercel-adapters",
-    highlights: [
-      { title: "Handler factory", body: "Wrap Express app for @vercel/node." },
-      { title: "Cold start", body: "defaultVercelDeployNotes documents singleton app." },
-      { title: "No SDK", body: "Types + guidance only in core." },
-    ],
-    sample: {
-      filename: "api/index.ts",
-      language: "ts",
-      code: `import express from "express"
-import { createVercelExpressHandler } from "@eristack/vercel-adapters"
-
-const app = express()
-export default createVercelExpressHandler(app)`,
     },
   },
   {
@@ -2116,6 +1863,7 @@ export const supportTiers = [
     cta: { label: "Book a consult", href: "mailto:partners@eristack.dev" },
   },
 ] as const;
+
 
 
 
