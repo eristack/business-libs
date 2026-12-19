@@ -147,22 +147,30 @@ Packages split by **responsibility**, never by umbrella context. Each package st
 - The `pnpm-workspace` overrides used to keep workspace-linked optional peers.
 - Most of the "optional peer not installed in CI" class of failure, because the spine becomes one package.
 
-### 4.4 Backseat: demote it, do not carry it into the spine (owner direction)
+### 4.4 Backseat: shrink it to what is actually used (owner direction + W5 finding)
 
-**Owner intent (stated):** backseat exists to make local prototyping fast while staying easy to mirror to a real backend. Nothing more.
+**Owner intent (stated):** backseat exists to make local prototyping fast while staying easy to mirror to a real backend. Minimize or abandon.
 
-Stage 0 facts (F4, F5, F6): backseat is the sole source of every structural cycle; 14 packages carry `/backseat` and `/backseat/store` subpaths (28 entry points) plus ~10 peers, all to serve that one purpose.
+**W5 finding (FACT, `out-W5-consumers.md`):** in `tiga-sekawan-erp`, backseat is **not** only a prototype. It is in production code: `packages/workshop` boots the Express backend through `@eristack/backseat/workshop` and `/express`; `packages/db` builds its document store on `BackseatStore`, `TransactionalStore`, `createDrizzleBackseatStore`, `createBackseatDocumentTables`, and `BackseatVersionConflictError`; and `apps/web` uses `/react` and `/client`. 44 imports of the root alone, plus 14 spine packages' `/backseat` subpaths are consumed. Backseat is also the consumer's persistence port and error contract.
 
-**Decision (RECOMMENDATION, leading):**
+**So "abandon" is not free.** The honest picture is that backseat bundles two different things:
 
-1. **Backseat leaves the consolidated spine.** It is a standalone dev tool. Its `/backseat` subpaths are **not ported** into the new groups in the first migration wave.
-2. **Freeze it.** No new `/backseat` subpaths on any package. No new backseat features.
-3. **Check actual use** (W5): if `tiga-sekawan-erp` does not use backseat, abandon it: archive the package and drop the 28 subpaths from the new structure.
-4. **If it is still wanted for prototyping,** the cheaper way to meet the intent is the real thing run locally: the same `@eristack/rest` route table behind Express with SQLite through `@eristack/drizzle` (already the canon test path). That mirrors the real backend by construction, with no second engine to maintain. Evaluate this as the replacement in Stage 2.
+| Part | What it is | Evidence of use |
+| --- | --- | --- |
+| **A. Store and contract layer** | `BackseatStore`, `TransactionalStore`, version-conflict and error envelope, Drizzle store and tables, list execution | Heavily used in production by Tiga (`packages/db`, `workshop`, `api`). |
+| **B. In-browser prototype engine** | IndexedDB store, in-browser REST routing, `seeds`, `workshop` boot, devtools | Used for Horizon A mockups and by `apps/web`; this is the part the owner wants minimized. |
 
-Effect if adopted: the cycle disappears, ~10 peers and 28 subpaths are not carried over, and the `@eristack/backseat#typecheck` stub workaround is no longer needed once backseat is frozen out of the dependency graph.
+**Decision (RECOMMENDATION, pending owner):**
 
-Not chosen: inverting the dependency to keep backseat first-class (still correct and cheap per W3, but it keeps a whole engine alive for a prototyping convenience).
+1. **Freeze part B.** No new features, no new `/backseat` subpaths on any package.
+2. **Keep part A, but under a name and home that say what it is.** It is a document-store port plus error contract, not "backseat". Candidate home: `runtime` (store port, conflict errors) with the Drizzle store beside the other Drizzle subpaths. Stage 2 decides placement.
+3. **Break the cycle by direction.** Part A is a dependency of the spine, never the reverse: the spine's `/backseat` adapters stay as the only code that imports it. Seeds (part B) stop importing spine packages.
+4. **Part B moves out of the consolidated spine** into a standalone dev tool (or is archived once Tiga stops needing the in-browser mockup path).
+5. **Do not port the 14 packages' `/backseat` + `/backseat/store` subpaths blindly.** Port a subpath only if a consumer imports it. W5 shows Tiga uses at least abac, pbac, rbac, jwt-auth, doc-number, epoch, file-manager, data-grid backseat subpaths (workshop), so those stay; Stage 2 lists the rest by usage and drops the unused ones.
+
+Effect: the cycle disappears, the unused backseat subpaths and ~5 dead peers are removed, and Tiga's persistence path keeps working because part A survives.
+
+Open for owner: confirm the A/B split, and whether part B is still wanted for Horizon A mockups.
 
 ### 4.4a Migration stance (owner directive: no nonsense)
 
@@ -293,7 +301,7 @@ Resolved by the owner on 2026-12-19: shims are not needed (§4.4a); backseat is 
 
 Still open:
 
-1. **Does `tiga-sekawan-erp` (or any other live consumer) use backseat?** Decides abandon vs keep-frozen. W5 answers it.
+1. **Backseat A/B split (§4.4).** Tiga uses backseat in production. Confirm: keep the store/contract layer under a clearer name, freeze the in-browser engine.
 2. **Is independent versioning of any core primitive actually valued?** If `money` must ship fixes without bumping `primitives`, Decision A weakens for that package.
 3. **Borderline placements:** `data-grid` and `epoch` in `runtime`; `@eristack/drizzle` as its own package or inside `business`.
 4. **Is a UI source-distribution (shadcn-style) use case real, or hypothetical?** If hypothetical, drop it.

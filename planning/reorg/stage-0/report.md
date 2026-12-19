@@ -87,7 +87,7 @@ These should run through the normal backlog, not the reorg program.
 1. **Consumer sample:** `tiga-sekawan-erp`, W5 running. Resolved.
 2. **`platform` split:** accepted, by responsibility; vendors become subpaths with anti-bloat rules (directive §4.2, §4.2a). Resolved.
 3. **Shims:** not needed; deprecate old names (directive §4.4a). Resolved.
-4. **Backseat:** demote and freeze; abandon if the consumer doesn't use it (directive §4.4). Pending W5's usage answer.
+4. **Backseat:** W5 shows Tiga uses it in production (store port, Drizzle store, Express workshop boot). Revised: split into A (store/contract, keep) and B (in-browser engine, freeze). Pending owner confirmation (directive §4.4).
 
 ## 7. Next: Stage 1–2 work orders
 
@@ -101,3 +101,7 @@ Planner issues these after the owner answers 1 and 4. Each gets the same order f
 | W9 | Design check: for each proposed group, list subpath → external peers; flag violations of the one-SDK-per-subpath rule and the size budget | `out-W9-peer-matrix.md` |
 
 W8 is the key risk burn-down: it tests the anti-bloat design (directive §4.2a) on the heaviest vendor package before anything is moved. W6/W7 start immediately; W8/W9 follow the W5 backseat answer.
+
+## 8. W5 addendum
+
+Tiga Sekawan declares and imports 43 of the 70 packages (711 imports, 93 subpaths). Co-usage supports the groupings: `money`+`timestamp` (20 files), and `jwt-auth`/`rbac`/`epoch`/`doc-number`/`data-grid` repeatedly together (8-11 files each), matching `primitives`, `access`, `runtime`, `business`. Tiga still imports the retired `@eristack/ai-workflow` (4 imports), which is a migration item for that consumer.
