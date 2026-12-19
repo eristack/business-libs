@@ -8,8 +8,8 @@ description: Wire Drizzle, Stripe or Xendit, Express, and React in a few files �
 ## Install
 
 ```bash
-pnpm add @eristack/payments @eristack/money drizzle-orm
-# @eristack/money is a required peer — intent amounts are Money JSON strings
+pnpm add @eristack/payments @eristack/primitives drizzle-orm
+# @eristack/primitives/money is a required peer — intent amounts are Money JSON strings
 # Stripe: install the SDK in your app and inject the client into createStripePaymentDriver (not an @eristack/payments peer)
 ```
 
@@ -90,7 +90,7 @@ const client = createPaymentManagerClient({
 });
 ```
 
-## 6. Saved cards (@eristack/payment-instrument)
+## 6. Saved cards (@eristack/primitives/payment-instrument)
 
 This package does **not** store card rows. After PSP tokenization, persist [`toPersistable()`](/docs/payment-instrument/getting-started) on your `customer_payment_methods` table; reference `tokenId` when extending charge flows.
 
