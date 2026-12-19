@@ -295,16 +295,23 @@ Read-only. No code or config changes.
 
 ---
 
-## 12. Open questions for the owner
+## 12. Decision log
 
-Resolved by the owner on 2026-12-19: shims are not needed (§4.4a); backseat is demoted (§4.4); `platform` splits by responsibility with vendors as subpaths (§4.2, §4.2a).
+**Governance (owner, 2026-12-19):** the planner decides technical matters. Ongoing consumer projects (Tiga Sekawan etc.) are **reference only** and are not touched during planning. The owner may override business-related decisions in a **polish phase** after planning completes and before any execution starts.
 
-Still open:
+| ID | Decision | Status | Basis |
+| --- | --- | --- | --- |
+| D1 | Consolidate ~70 packages into ~12 by responsibility, keep every current package as a subpath (§4) | Decided | Stage 0 report |
+| D2 | `platform` splits into `access`, `runtime`, `comms`, `payments`, `files`; vendors are subpaths with anti-bloat rules (§4.2, §4.2a) | Decided (owner agreed) | Owner + F3 |
+| D3 | No shims, no compatibility suite; deprecate old names at cutover, one mapping table (§4.4a) | Decided (owner) | Owner |
+| D4 | Backseat splits into **A** (store and contract layer) and **B** (in-browser engine). A moves into `runtime` as `runtime/store` and `runtime/store/drizzle`. B stays a standalone, frozen dev tool that depends on `runtime/store`, never the reverse. Seeds importing spine packages stay in B or are dropped. The 14 packages' `/backseat` + `/backseat/store` subpaths are ported only if a consumer imports them (W5 evidence), otherwise dropped | Decided (planner) | W3 + W5: A is production infrastructure, B matches the owner's "prototyping" intent |
+| D5 | `data-grid` and `epoch` live in `runtime` | Decided (planner) | W5 co-usage: both used with jwt-auth, doc-number, rbac in 10-11 files; they are service-runtime concerns, not policy |
+| D6 | `@eristack/drizzle` and `drizzle-kit-helpers` stay a separate `@eristack/drizzle` package at the top of the graph | Decided (planner) | W1: it requires peers on access, runtime and business packages; folding it into any one of them would create a cycle |
+| D7 | No independent versioning of core primitives; coupled versioning inside a group is accepted | Decided (planner) | `0.x`, one maintainer; Changesets still records per-area notes |
+| D8 | Drop UI source-distribution (shadcn-style) from the plan unless a consumer asks | Decided (planner) | Hypothetical (§7 trigger) |
+| D9 | Registry, CLI, second lockfile, consumer-side compilation remain parked (§7) | Decided | Stage 0 report §3 |
 
-1. **Backseat A/B split (§4.4).** Tiga uses backseat in production. Confirm: keep the store/contract layer under a clearer name, freeze the in-browser engine.
-2. **Is independent versioning of any core primitive actually valued?** If `money` must ship fixes without bumping `primitives`, Decision A weakens for that package.
-3. **Borderline placements:** `data-grid` and `epoch` in `runtime`; `@eristack/drizzle` as its own package or inside `business`.
-4. **Is a UI source-distribution (shadcn-style) use case real, or hypothetical?** If hypothetical, drop it.
+Open, not blocking: exact subpath names inside each package (Stage 3); per-package size budgets (Stage 3).
 
 ## 13. Governing principle (revised)
 
