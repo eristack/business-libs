@@ -105,9 +105,9 @@ export const getStartedTips = [
   {
     want: "Transactional email, SMS, or WhatsApp (SendGrid, Twilio, …)",
     then: "comms hub + vendor drivers + Drizzle message log — idempotent send keys like payment-manager.",
-    load: "@eristack/comms#comms-adapters",
+    load: "@eristack/messaging#comms-adapters",
     prompt:
-      "Load @eristack/comms getting-started and vendors.md. Wire createSendGridEmailDriver or createTwilioDriver, createDrizzleCommsStore, createCommsRouter; guard POST /comms/send with jwt-auth.",
+      "Load @eristack/messaging/comms getting-started and vendors.md. Wire createSendGridEmailDriver or createTwilioDriver, createDrizzleCommsStore, createCommsRouter; guard POST /comms/send with jwt-auth.",
   },
   {
     want: "Stripe or Xendit checkout with idempotent charges and webhooks",

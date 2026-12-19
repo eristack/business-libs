@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c2a98e8ee329a71b",
+  "generatedAt": "5365dbad627efe0f",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -178,45 +178,6 @@ export const catalog = {
           "description": "@eristack/command-palette useCommandPalette(initialOpen?) → { open, setOpen, openPalette, closePalette, togglePalette } + CommandPaletteDialog { open, onClose, title, children } (aria-modal shell, backdrop click closes, null when closed, erista-command-palette* hooks). Use for Cmd/Ctrl+K navigation in ERP apps; app supplies commands (Router routes, rbac-filtered), search, arrow keys, Escape, and CSS. No fuzzy search, registry, or focus trap.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/command-palette#command-palette-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/comms",
-      "version": "0.1.3",
-      "description": "Transactional email, SMS, and WhatsApp — SendGrid, Postmark, Mailgun, Resend, Twilio, Vonage, Meta drivers, Drizzle delivery log, Express webhooks",
-      "slug": "comms",
-      "adapters": [
-        "drizzle",
-        "express",
-        "mailgun",
-        "meta-whatsapp",
-        "nest",
-        "postmark",
-        "resend",
-        "rest",
-        "sendgrid",
-        "testing",
-        "twilio",
-        "vonage",
-        "zod"
-      ],
-      "skills": [
-        {
-          "id": "comms-adapters",
-          "name": "comms-adapters",
-          "packageName": "@eristack/comms",
-          "description": "@eristack/comms/express createCommsRouter — POST /send, GET /messages/:id, POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.",
-          "type": "adapters",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/comms#comms-adapters"
-        },
-        {
-          "id": "comms-core",
-          "name": "comms-core",
-          "packageName": "@eristack/comms",
-          "description": "@eristack/comms createCommsHub — idempotent email/SMS/WhatsApp sends, vendor drivers, delivery log. Email: SendGrid, Postmark, Mailgun, Resend. Drizzle default; memory drivers tests only.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/comms#comms-core"
         }
       ]
     },
@@ -450,26 +411,9 @@ export const catalog = {
           "id": "email-address-core",
           "name": "email-address-core",
           "packageName": "@eristack/email-address",
-          "description": "@eristack/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema — lower-case local@domain normalization at the API boundary so uniqueness and contact lookups are plain string compares. Not SMTP (@eristack/comms) or templates (@eristack/email-template).",
+          "description": "@eristack/email-address normalizeEmail, parseEmailAddress, emailEquals, emailAddressSchema — lower-case local@domain normalization at the API boundary so uniqueness and contact lookups are plain string compares. Not SMTP (@eristack/messaging/comms) or templates (@eristack/messaging/email-template).",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/email-address#email-address-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/email-template",
-      "version": "0.1.0",
-      "description": "{{var}} HTML/text email template render and key extraction — pair with @eristack/comms",
-      "slug": "email-template",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "email-template-core",
-          "name": "email-template-core",
-          "packageName": "@eristack/email-template",
-          "description": "@eristack/email-template renderEmailTemplate(template, vars, { escapeHtml? }) and extractTemplateKeys(template) — logic-free {{key}} substitution for tenant-editable transactional email (subject/html/text) rendered in an @eristack/outbox worker and sent via @eristack/comms. Missing keys render empty; validate against a per-message-type variable contract on save. Format money/dates in the app before passing vars.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/email-template#email-template-core"
         }
       ]
     },
@@ -956,6 +900,55 @@ export const catalog = {
       ]
     },
     {
+      "name": "@eristack/messaging",
+      "version": "0.1.0",
+      "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
+      "slug": "messaging",
+      "adapters": [
+        "comms",
+        "comms/drizzle",
+        "comms/express",
+        "comms/mailgun",
+        "comms/meta-whatsapp",
+        "comms/nest",
+        "comms/postmark",
+        "comms/resend",
+        "comms/rest",
+        "comms/sendgrid",
+        "comms/testing",
+        "comms/twilio",
+        "comms/vonage",
+        "comms/zod",
+        "email-template"
+      ],
+      "skills": [
+        {
+          "id": "comms-adapters",
+          "name": "comms-adapters",
+          "packageName": "@eristack/messaging",
+          "description": "@eristack/messaging/comms/express createCommsRouter — POST /send, GET /messages/:id, POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.",
+          "type": "adapters",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/messaging#comms-adapters"
+        },
+        {
+          "id": "comms-core",
+          "name": "comms-core",
+          "packageName": "@eristack/messaging",
+          "description": "@eristack/messaging/comms createCommsHub — idempotent email/SMS/WhatsApp sends, vendor drivers, delivery log. Email: SendGrid, Postmark, Mailgun, Resend. Drizzle default; memory drivers tests only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/messaging#comms-core"
+        },
+        {
+          "id": "email-template-core",
+          "name": "email-template-core",
+          "packageName": "@eristack/messaging",
+          "description": "@eristack/messaging/email-template renderEmailTemplate(template, vars, { escapeHtml? }) and extractTemplateKeys(template) — logic-free {{key}} substitution for tenant-editable transactional email (subject/html/text) rendered in an @eristack/outbox worker and sent via @eristack/messaging/comms. Missing keys render empty; validate against a per-message-type variable contract on save. Format money/dates in the app before passing vars.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/messaging#email-template-core"
+        }
+      ]
+    },
+    {
       "name": "@eristack/money",
       "version": "0.3.7",
       "description": "Money primitives for Eristack",
@@ -1249,7 +1242,7 @@ export const catalog = {
           "id": "phone-core",
           "name": "phone-core",
           "packageName": "@eristack/phone",
-          "description": "@eristack/phone normalizeE164, isValidE164, e164PhoneSchema, branded E164Phone — strict \"+CC…\" normalization at the API boundary for contacts and @eristack/comms SMS/WhatsApp. No country inference or libphonenumber; national-number forms add the dial code in the app/UI.",
+          "description": "@eristack/phone normalizeE164, isValidE164, e164PhoneSchema, branded E164Phone — strict \"+CC…\" normalization at the API boundary for contacts and @eristack/messaging/comms SMS/WhatsApp. No country inference or libphonenumber; national-number forms add the dial code in the app/UI.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/phone#phone-core"
         }

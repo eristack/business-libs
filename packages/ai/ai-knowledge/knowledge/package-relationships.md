@@ -59,7 +59,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/data-grid` | **peer:** money; **optional peer:** timestamp | Wall filters need timestamp |
 | `@eristack/jwt-auth` | — | Credentials child of app users |
 | `@eristack/oauth` | jwt-auth (handoff) | OAuth2 client (17+ IdP drivers) + provider AS; sessions via `issueTokens` |
-| `@eristack/comms` | — | Email/SMS/WhatsApp vendor drivers; pairs with jwt-auth for magic-link content |
+| `@eristack/messaging/comms` | — | Email/SMS/WhatsApp vendor drivers; pairs with jwt-auth for magic-link content |
 | `@eristack/rbac` / `@eristack/abac` / `@eristack/pbac` | — | Boolean roles vs attrs vs document policies |
 | `@eristack/epoch` | — | Cache version scopes |
 | `@eristack/file-manager` | **peer:** backseat, AWS S3 SDK | Uploads + `FileRef`; `resolveDownloadUrl` inline by default — `{ downloadFilename }` for attachment only |
@@ -195,3 +195,4 @@ Horizon catalog: `planning/ideas.md`.
 4. Horizon A wiring: `registerHorizonDocumentSpine` (`#backseat-then-backend`) — not a separate register order per package in app code.
 5. After graph changes in the monorepo, run `pnpm check --repo` (zero recipe-trigger overlap budget).
 6. After **Version Packages** merges on `main`, follow business-libs `CONTRIBUTING.md` § Releases — do not keep consumed `.changeset/*.md` files on long-lived branches.
+

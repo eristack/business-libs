@@ -129,7 +129,7 @@ Shared header constants export from each package (`Idempotency-Key`, `Authorizat
 
 | Flow | Packages |
 | --- | --- |
-| Email | person/address formatters → `email-template.render` → `@eristack/comms` |
+| Email | person/address formatters → `email-template.render` → `@eristack/messaging/comms` |
 | PDF | HTML template → `email-template` → `pdf-render` driver (app or adapter) |
 | Spreadsheet export | App list → string row DTOs → `spreadsheet-render` → download or `@eristack/file-manager` |
 | Import (inverse) | `@eristack/import-job` (horizon) — share column keys with export DTOs only |

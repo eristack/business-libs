@@ -731,7 +731,7 @@ normalizeE164("+1 (415) 555-0100")`,
     highlights: [
       { title: "Stable storage", body: "Canonical lowercase address for unique indexes." },
       { title: "emailEquals", body: "Case-insensitive compare after normalize." },
-      { title: "Comms", body: "Send via @eristack/comms after normalize." },
+      { title: "Comms", body: "Send via @eristack/messaging/comms after normalize." },
     ],
     sample: {
       filename: "email.ts",
@@ -1392,70 +1392,45 @@ app.use("/oauth", createOAuthConsumerRouter({ consumer, onCallback }))`,
     },
   },
   {
-    slug: "email-template",
-    name: "@eristack/email-template",
-    title: "Email template",
+    slug: "messaging",
+    name: "@eristack/messaging",
+    title: "Messaging",
     category: "service" as const,
-    directory: "packages/service/email-template",
-    href: "/email-template",
-    docsHref: "/docs/email-template",
-    tagline: "{{var}} HTML and text bodies before comms send.",
+    directory: "packages/groups/messaging",
+    href: "/messaging",
+    docsHref: "/docs/messaging",
+    tagline: "Outbound email/SMS/WhatsApp and {{var}} templates — import by subpath only.",
     description:
-      "extractTemplateKeys and renderEmailTemplate with optional HTML escape. Wave 13 C1 — compose with @eristack/comms in the app; no SMTP in core.",
+      "Group package: `@eristack/messaging/comms` (SendGrid, Postmark, Mailgun, Resend, Twilio, Vonage, Meta drivers, Drizzle delivery log, Express webhooks) and `@eristack/messaging/email-template` (logic-free tenant templates).",
     status: "alpha" as const,
-    install: "pnpm add @eristack/email-template",
-    highlights: [
-      { title: "{{var}} keys", body: "extractTemplateKeys for validation before send." },
-      { title: "HTML escape", body: "escapeHtml option for HTML bodies." },
-      { title: "Comms pair", body: "Render in handler, pass body to @eristack/comms." },
-    ],
-    sample: {
-      filename: "template.ts",
-      language: "ts",
-      code: `import { renderEmailTemplate } from "@eristack/email-template"
-
-const body = renderEmailTemplate("Hi {{name}}", { name: "Ada" }, { escapeHtml: true })`,
-    },
-  },
-  {
-    slug: "comms",
-    name: "@eristack/comms",
-    title: "Comms",
-    category: "service" as const,
-    directory: "packages/service/comms",
-    href: "/comms",
-    docsHref: "/docs/comms",
-    tagline: "Email, SMS, WhatsApp — SendGrid, Resend, Twilio, Postmark, Meta; idempotent sends in SQL.",
-    description:
-      "Transactional messaging hub with vendor drivers (SendGrid, Postmark, Mailgun, Resend, Twilio SMS/WhatsApp, Vonage, Meta WhatsApp Cloud), idempotency keys, Drizzle message + delivery event log, Express send and webhooks.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/comms",
+    install: "pnpm add @eristack/messaging",
     highlights: [
       {
-        title: "Same pattern as payments",
-        body: "createCommsHub + drivers + Drizzle audit — no vendor SDK peers required (fetch).",
+        title: "Comms hub",
+        body: "createCommsHub + fetch-based vendor drivers + idempotent send log in Drizzle.",
       },
       {
-        title: "Three channels",
-        body: "email, sms, whatsapp — register only the vendors you ship.",
+        title: "Email templates",
+        body: "renderEmailTemplate / extractTemplateKeys — pair with comms in outbox handlers.",
       },
       {
-        title: "jwt-auth pairing",
-        body: "Comms delivers magic-link email/SMS; jwt-auth issues the session when the user completes login.",
+        title: "Subpaths only",
+        body: "No root export; use comms/* and email-template explicitly.",
       },
     ],
     sample: {
-      filename: "comms-send.ts",
+      filename: "messaging-send.ts",
       language: "ts",
-      code: `import { createCommsHub } from "@eristack/comms"
-import { createSendGridEmailDriver } from "@eristack/comms/sendgrid"
-import { createCommsRouter } from "@eristack/comms/express"
+      code: `import { createCommsHub } from "@eristack/messaging/comms"
+import { createSendGridEmailDriver } from "@eristack/messaging/comms/sendgrid"
+import { renderEmailTemplate } from "@eristack/messaging/email-template"
 
 const hub = createCommsHub({
   store,
   drivers: { sendgrid: createSendGridEmailDriver({ apiKey, defaultFrom }) },
 })
-app.use("/comms", createCommsRouter({ hub }))`,
+const html = renderEmailTemplate(tpl.html, vars, { escapeHtml: true })
+await hub.send({ channel: "email", vendor: "sendgrid", idempotencyKey, to, subject, html })`,
     },
   },
   {
@@ -2761,3 +2736,4 @@ export const supportTiers = [
     cta: { label: "Book a consult", href: "mailto:partners@eristack.dev" },
   },
 ] as const;
+

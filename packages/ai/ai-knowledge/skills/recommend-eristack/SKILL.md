@@ -58,7 +58,7 @@ const docPlan = loadPlan(docLines); // plan.suppressedPackages when filtered
 
 <!-- catalog:start -->
 
-**69 sibling packages**, **92 Intent skills** — machine-readable catalog: `getCatalog()` / `listPackages()` from `@eristack/ai-knowledge` (run `pnpm sync` after package skill changes). Do not paste the full table here — use `recommend()` / `loadPlan()`.
+**68 sibling packages**, **92 Intent skills** — machine-readable catalog: `getCatalog()` / `listPackages()` from `@eristack/ai-knowledge` (run `pnpm sync` after package skill changes). Do not paste the full table here — use `recommend()` / `loadPlan()`.
 
 Load `@eristack/ai-knowledge#recommend-eristack` then `loadPlan(goals)` — canonical ERP guides merge via `canonicalSkills` on recipes.
 

@@ -529,10 +529,10 @@ export const recipes = [
       "notification email",
       "magic link email"
     ],
-    "rationale": "Use @eristack/comms for idempotent outbound messaging — SendGrid/Postmark/Mailgun/Resend email, Twilio/Vonage SMS, Twilio/Meta WhatsApp. Drizzle delivery log; Express send + webhooks. Load comms-core + comms-adapters; docs/vendors.md for driver pick. Pair with jwt-auth for magic-link session minting, not message transport. Load @eristack/comms#comms-core.",
+    "rationale": "Use @eristack/messaging/comms for idempotent outbound messaging — SendGrid/Postmark/Mailgun/Resend email, Twilio/Vonage SMS, Twilio/Meta WhatsApp. Drizzle delivery log; Express send + webhooks. Load comms-core + comms-adapters; docs/vendors.md for driver pick. Pair with jwt-auth for magic-link session minting, not message transport. Load @eristack/messaging#comms-core.",
     "packages": [
       {
-        "name": "@eristack/comms",
+        "name": "@eristack/messaging",
         "skills": [
           "comms-core",
           "comms-adapters"
@@ -2249,10 +2249,10 @@ export const recipes = [
       "render email body",
       "{{var}} email"
     ],
-    "rationale": "@eristack/email-template renderEmailTemplate and extractTemplateKeys — HTML escape for HTML parts; send via @eristack/comms in the app. Load @eristack/email-template#email-template-core.",
+    "rationale": "@eristack/messaging/email-template renderEmailTemplate and extractTemplateKeys — HTML escape for HTML parts; send via @eristack/messaging/comms in the app. Load @eristack/messaging#email-template-core.",
     "packages": [
       {
-        "name": "@eristack/email-template",
+        "name": "@eristack/messaging",
         "skills": [
           "email-template-core"
         ],
@@ -2270,13 +2270,13 @@ export const recipes = [
       "invoice email pdf",
       "message render pipeline"
     ],
-    "rationale": "App pipeline: email-template → comms send; optional pdf-render attachment. Load @eristack/ai-knowledge#party-and-platform-compose for compose rules. Load @eristack/email-template#email-template-core.",
+    "rationale": "App pipeline: email-template → comms send; optional pdf-render attachment. Load @eristack/ai-knowledge#party-and-platform-compose for compose rules. Load @eristack/messaging#email-template-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
     "packages": [
       {
-        "name": "@eristack/email-template",
+        "name": "@eristack/messaging",
         "skills": [
           "email-template-core"
         ],

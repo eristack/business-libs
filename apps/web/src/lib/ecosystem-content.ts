@@ -103,14 +103,14 @@ export const technologyStack: TechStackGroup[] = [
   },
   {
     label: "Comms & messaging",
-    description: "@eristack/comms — transactional email, SMS, WhatsApp with Drizzle delivery log.",
+    description: "@eristack/messaging/comms — transactional email, SMS, WhatsApp with Drizzle delivery log.",
     items: [
       { name: "SendGrid", href: "https://docs.sendgrid.com/", note: "createSendGridEmailDriver", logo: "sendgrid" },
       { name: "Twilio", href: "https://www.twilio.com/docs", note: "SMS + WhatsApp", logo: "twilio" },
       { name: "Postmark", href: "https://postmarkapp.com/developer", note: "createPostmarkEmailDriver", logo: "postmark" },
       { name: "Meta WhatsApp", href: "https://developers.facebook.com/docs/whatsapp", note: "createMetaWhatsAppDriver", logo: "whatsapp" },
-      { name: "Resend", href: "https://resend.com/", note: "@eristack/comms/resend email driver", logo: "placeholder" },
-      { name: "Comms vendors", href: "/docs/comms/vendors", note: "SendGrid, Resend, Twilio, webhooks", logo: "eristack" },
+      { name: "Resend", href: "https://resend.com/", note: "@eristack/messaging/comms/resend email driver", logo: "placeholder" },
+      { name: "Comms vendors", href: "/docs/messaging/comms/vendors", note: "SendGrid, Resend, Twilio, webhooks", logo: "eristack" },
     ],
   },
   {
