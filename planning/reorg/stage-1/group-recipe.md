@@ -111,6 +111,7 @@ Remove leftover `packages/<layer>/<member>/` dirs (`rm -rf` if only `node_module
 - First codemod run fails fast if any path argument is missing.
 - **2026-12-19 (`payments`):** tsup array entries under `src/<member>/…` may emit JS at `dist/<sub>/` instead of `dist/<member>/<sub>/` (e.g. `payment-manager`). Use an **object** `entry` map (`"payment-manager/index": "src/payment-manager/index.ts"`, …) so `exports` dist paths match `tsc` declarations.
 - **2026-12-19 (`payments`):** after deleting a `dropped` subpath, `mapping.mjs` must treat `status: dropped` as satisfied when `old` is no longer a current export (same spirit as port-row `new` tolerance).
+- **2026-12-19 (`files`):** `backseat-adapter` mapping rows target `@eristack/backseat/modules/…`, not the group prefix — extend `codemod.mjs` `replacementsForGroup` to rewrite `old` → `@eristack/<group>/<member>/backseat[…]` for members in the group; export temporarily at `./<member>/backseat` (+ `/store`).
 
 ## Done means
 

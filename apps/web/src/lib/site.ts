@@ -1501,33 +1501,6 @@ limiter.check(clientIp)`,
     },
   },
   {
-    slug: "spreadsheet-render",
-    name: "@eristack/spreadsheet-render",
-    title: "Spreadsheet render",
-    category: "service" as const,
-    directory: "packages/service/spreadsheet-render",
-    href: "/spreadsheet-render",
-    docsHref: "/docs/spreadsheet-render",
-    tagline: "Workbook model and xlsx/csv export drivers.",
-    description:
-      "workbookFromRows, createSpreadsheetRenderer, createStubSpreadsheetDriver. Wave 13 C6 — ExcelJS/SheetJS in app or future adapter.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/spreadsheet-render",
-    highlights: [
-      { title: "String cells", body: "Format money/timestamps in app before render." },
-      { title: "CSV stub", body: "Real CSV from stub driver for tests." },
-      { title: "List export", body: "Recipe spreadsheet-export-download." },
-    ],
-    sample: {
-      filename: "export.ts",
-      language: "ts",
-      code: `import { workbookFromRows, createSpreadsheetRenderer, createStubSpreadsheetDriver } from "@eristack/spreadsheet-render"
-
-const wb = workbookFromRows("Sheet1", [{ key: "id", header: "ID" }], [["1"]])
-await createSpreadsheetRenderer(createStubSpreadsheetDriver()).renderWorkbook(wb, "csv")`,
-    },
-  },
-  {
     slug: "abac",
     name: "@eristack/abac",
     title: "ABAC",
@@ -1633,32 +1606,6 @@ pbac.registerPolicy({
   id: "job.can-submit",
   evaluate: documents.positiveAmount("totalMinor"),
 })`,
-    },
-  },
-  {
-    slug: "pdf-render",
-    name: "@eristack/pdf-render",
-    title: "PDF render",
-    category: "service" as const,
-    directory: "packages/service/pdf-render",
-    href: "/pdf-render",
-    docsHref: "/docs/pdf-render",
-    tagline: "HTML→PDF driver interface — no Puppeteer in core.",
-    description:
-      "createPdfRenderer(driver) and createStubPdfDriver for tests. Wave 13 C5 — install browser PDF engine in the app.",
-    status: "alpha" as const,
-    install: "pnpm add @eristack/pdf-render",
-    highlights: [
-      { title: "Driver pattern", body: "Same shape as spreadsheet-render exports." },
-      { title: "Stub", body: "Deterministic bytes for unit tests." },
-      { title: "Invoices", body: "Pair with email-template + comms for outbound PDF." },
-    ],
-    sample: {
-      filename: "pdf.ts",
-      language: "ts",
-      code: `import { createPdfRenderer, createStubPdfDriver } from "@eristack/pdf-render"
-
-await createPdfRenderer(createStubPdfDriver()).render({ html: "<p>Hi</p>" })`,
     },
   },
   {
@@ -1770,42 +1717,42 @@ const { policy } = await epoch.resolveCachePolicy("orders", clientEpoch)`,
     },
   },
   {
-    slug: "file-manager",
-    name: "@eristack/file-manager",
-    title: "File Manager",
+    slug: "files",
+    name: "@eristack/files",
+    title: "Files",
     category: "service" as const,
-    directory: "packages/service/file-manager",
-    href: "/file-manager",
-    docsHref: "/docs/file-manager",
-    tagline: "S3 uploads, presigned URLs, FileRef for Drizzle — server and browser.",
+    directory: "packages/groups/files",
+    href: "/files",
+    docsHref: "/docs/files",
+    tagline: "Uploads, PDF drivers, and spreadsheet export — import by subpath only.",
     description:
-      "Headless file uploads: S3 presigned PUT/GET, server putObject, file_manager_files metadata, FileRef JSON for entity columns, Express REST, client + React dev panel.",
+      "Group package: `@eristack/files/file-manager` (S3 presign, FileRef, Express/REST/client/React), `@eristack/files/pdf-render` (HTML→PDF driver seam), `@eristack/files/spreadsheet-render` (xlsx/csv workbook export).",
     status: "alpha" as const,
-    install: "pnpm add @eristack/file-manager",
+    install: "pnpm add @eristack/files",
     highlights: [
       {
-        title: "Presigned first",
-        body: "Browser uploads bytes straight to S3; API only signs and completes metadata.",
+        title: "File manager",
+        body: "Presigned browser PUT, Drizzle metadata, inline or attachment download URLs.",
       },
       {
-        title: "DB convention",
-        body: "Store fileId or FileRef v1 JSON — regenerate download URLs instead of expiring links.",
+        title: "Render drivers",
+        body: "PDF and spreadsheet stubs in core; Puppeteer/ExcelJS stay in the app.",
       },
       {
-        title: "Dev panel",
-        body: "FileManagerDevPanel lists, uploads, and deletes for internal tooling routes.",
+        title: "Subpaths only",
+        body: "No root export; use file-manager/*, pdf-render, spreadsheet-render explicitly.",
       },
     ],
     sample: {
       filename: "files.ts",
       language: "ts",
-      code: `import { createFileManager } from "@eristack/file-manager"
-import { createS3StorageDriver } from "@eristack/file-manager/s3"
-import { createFileManagerRouter } from "@eristack/file-manager/express"
+      code: `import { createFileManager } from "@eristack/files/file-manager"
+import { createS3StorageDriver } from "@eristack/files/file-manager/s3"
+import { createFileManagerRouter } from "@eristack/files/file-manager/express"
 
 const fileManager = createFileManager({
   driver: createS3StorageDriver({ bucket: process.env.S3_BUCKET!, region: "ap-southeast-1" }),
-  store, // createDrizzleFileRecordStore — see docs/database.md
+  store,
 })
 app.use("/files", createFileManagerRouter({ fileManager }))`,
     },
@@ -2736,5 +2683,6 @@ export const supportTiers = [
     cta: { label: "Book a consult", href: "mailto:partners@eristack.dev" },
   },
 ] as const;
+
 
 

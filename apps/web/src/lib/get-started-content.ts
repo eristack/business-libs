@@ -93,7 +93,7 @@ export const getStartedTips = [
   {
     want: "Browser uploads to S3 (no proxying file bytes through your API)",
     then: "Use file-manager presign → complete → FileRef in Postgres; protect Express routes with your auth.",
-    load: "@eristack/file-manager#file-manager-adapters",
+    load: "@eristack/files#file-manager-adapters",
   },
   {
     want: "Sign in with Google, Microsoft, GitHub, Apple, or enterprise OIDC (not passwords)",

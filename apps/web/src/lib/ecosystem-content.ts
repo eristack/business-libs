@@ -156,7 +156,7 @@ export const technologyStack: TechStackGroup[] = [
   },
   {
     label: "Files & object storage",
-    description: "@eristack/file-manager — metadata in SQL, bytes in the cloud.",
+    description: "@eristack/files/file-manager — metadata in SQL, bytes in the cloud.",
     items: [
       {
         name: "Amazon S3",
@@ -172,7 +172,7 @@ export const technologyStack: TechStackGroup[] = [
       },
       {
         name: "Presigned uploads",
-        href: "/docs/file-manager/s3-and-presigned",
+        href: "/docs/files/file-manager/s3-and-presigned",
         note: "Browser → S3 without proxying bytes",
         logo: "eristack",
       },
