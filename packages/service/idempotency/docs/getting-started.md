@@ -116,7 +116,7 @@ async function submit(body: unknown) {
 }
 ```
 
-Omitting `idempotencyKey` makes the helper mint a fresh UUID **per call** — which defeats retries. Hold the key in component state for the lifetime of one "submit intent" and reset it after success. `examples/react` shows this.
+Omitting `idempotencyKey` makes the helper mint a fresh UUID **per call** — which defeats retries. Hold the key in component state for the lifetime of one "submit intent" and reset it after success.
 
 ## 6. Leases on serverless
 
