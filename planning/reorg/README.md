@@ -26,5 +26,5 @@ Decision-first reorganization of how `@eristack/*` is packaged and released. **P
 
 | Stage | State |
 | --- | --- |
-| 0 Recon | Orders issued, see [`stage-0/`](./stage-0/) |
+| 0 Recon | **Done** except W5 (blocked on consumer paths). See [`stage-0/report.md`](./stage-0/report.md). |
 | 1–6 | Not started |
