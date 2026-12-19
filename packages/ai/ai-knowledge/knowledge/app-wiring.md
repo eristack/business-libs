@@ -274,7 +274,7 @@ function useCreateOrder() {
 }
 ```
 
-List screens serialize grid state with `@eristack/data-grid` search-param helpers (`#data-grid-core`) and render with `@eristack/list-shell` + `@eristack/filter-builder` (`#ui-package-stack`).
+List screens serialize grid state with `@eristack/data-grid` search-param helpers (`#data-grid-core`) and render with `@eristack/ui/list-shell` + `@eristack/ui/filter-builder` (`#ui-package-stack`).
 
 ## Before a backend exists
 
@@ -285,4 +285,5 @@ Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-t
 - Persistence: boot the real schema on SQLite (`bootAppDatabase(":memory:")` with `APP_DB_DIALECT=sqlite`) and exercise the store-backed routes with `supertest` or direct handler calls.
 - Idempotency: send the same `Idempotency-Key` twice → one row, same body; two keys racing → one row via UNIQUE.
 - Do not swap in `/testing` memory stores for the production path test.
+
 

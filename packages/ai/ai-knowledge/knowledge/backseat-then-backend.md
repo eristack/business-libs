@@ -35,7 +35,7 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Access | `@eristack/rbac`, `@eristack/abac` (`attrs.assignmentPairMatch`), `@eristack/pbac` |
 | Cache | `@eristack/epoch` — `bumpMany` after writes |
 | Version | App `version` on aggregates — `versionConflict()` on PATCH |
-| Workspace | `@eristack/multitab` (optional) |
+| Workspace | `@eristack/ui/multitab` (optional) |
 
 ### Skill load order (Horizon A)
 
@@ -319,3 +319,4 @@ Add inventory/GL only when product goals explicitly include warehouse or account
 - `@eristack/ai-knowledge#document-lines-erp` — PATCH sequences on lines ERP
 - `@eristack/ai-knowledge#architecture-recommend` — stack defaults
 - `@eristack/backseat` docs — controllers, devtools, graduation
+

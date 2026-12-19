@@ -96,7 +96,7 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Inventory / GL / valuation | Dedicated recipes | **Do not** pull into document-lines products by default |
 | ERP **list / doc React UI** | `@eristack/ai-knowledge#ui-package-stack` | data-grid + qups skills when wiring filters or lines |
 | Drizzle boot + collection manifests | `@eristack/ai-knowledge#drizzle-app-database` | `@eristack/ai-knowledge#collection-declaration-horizon-b` |
-| Spreadsheet **keyboard** (not xlsx) | `@eristack/spreadsheet-operator#spreadsheet-operator-core` | line-grid / form-ui on commit |
+| Spreadsheet **keyboard** (not xlsx) | `@eristack/ui#spreadsheet-operator-core` | line-grid / form-ui on commit |
 
 ## UI layer (`packages/ui/`)
 
@@ -104,18 +104,18 @@ Styled React for ERP screens — **peers** spine packages; no QUPS or filter JSO
 
 | Package | Peers (typical) | Spine |
 | --- | --- | --- |
-| `@eristack/design-system` | react, tailwindcss | Tokens + `DensityProvider` |
-| `@eristack/form-ui` | design-system, money, percent, timestamp | Domain inputs |
-| `@eristack/list-shell` | design-system, data-grid, react-query | List chrome |
-| `@eristack/filter-builder` | data-grid, form-ui | Filter sheet UI |
-| `@eristack/line-grid` | form-ui, qups, money | `patchLine` recalc |
-| `@eristack/spreadsheet-operator` | react (optional on core) | Keyboard / active-grid; **not** spreadsheet-render |
-| `@eristack/doc-shell` | design-system; optional multitab | Doc layout |
-| `@eristack/policy-ui` | optional rbac, pbac | Gate components |
-| `@eristack/master-detail` | list-shell | Split panes |
-| `@eristack/command-palette` | react | Cmd+K shell |
-| `@eristack/multitab` | react-router (optional) | Tab workspace |
-| `@eristack/feedback` | react (optional on core) | Busy lock + action sequence; app owns chrome |
+| `@eristack/ui/design-system` | react, tailwindcss | Tokens + `DensityProvider` |
+| `@eristack/ui/form-ui` | design-system, money, percent, timestamp | Domain inputs |
+| `@eristack/ui/list-shell` | design-system, data-grid, react-query | List chrome |
+| `@eristack/ui/filter-builder` | data-grid, form-ui | Filter sheet UI |
+| `@eristack/ui/line-grid` | form-ui, qups, money | `patchLine` recalc |
+| `@eristack/ui/spreadsheet-operator` | react (optional on core) | Keyboard / active-grid; **not** spreadsheet-render |
+| `@eristack/ui/doc-shell` | design-system; optional multitab | Doc layout |
+| `@eristack/ui/policy-ui` | optional rbac, pbac | Gate components |
+| `@eristack/ui/master-detail` | list-shell | Split panes |
+| `@eristack/ui/command-palette` | react | Cmd+K shell |
+| `@eristack/ui/multitab` | react-router (optional) | Tab workspace |
+| `@eristack/ui/feedback` | react (optional on core) | Busy lock + action sequence; app owns chrome |
 
 Canonical compose guide: `knowledge/ui-package-stack.md` · Recipes: `erp-ui-design-system`, `erp-ui-shell`, `erp-list-and-doc-screens`.
 
@@ -195,6 +195,7 @@ Horizon catalog: `planning/ideas.md`.
 4. Horizon A wiring: `registerHorizonDocumentSpine` (`#backseat-then-backend`) — not a separate register order per package in app code.
 5. After graph changes in the monorepo, run `pnpm check --repo` (zero recipe-trigger overlap budget).
 6. After **Version Packages** merges on `main`, follow business-libs `CONTRIBUTING.md` § Releases — do not keep consumed `.changeset/*.md` files on long-lived branches.
+
 
 
 

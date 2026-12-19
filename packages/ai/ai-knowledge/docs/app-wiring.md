@@ -279,7 +279,7 @@ function useCreateOrder() {
 }
 ```
 
-List screens serialize grid state with `@eristack/data-grid` search-param helpers (`#data-grid-core`) and render with `@eristack/list-shell` + `@eristack/filter-builder` (`#ui-package-stack`).
+List screens serialize grid state with `@eristack/data-grid` search-param helpers (`#data-grid-core`) and render with `@eristack/ui/list-shell` + `@eristack/ui/filter-builder` (`#ui-package-stack`).
 
 ## Before a backend exists
 

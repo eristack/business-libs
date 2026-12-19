@@ -12,7 +12,6 @@
   "b|@eristack/drizzle|@eristack/epoch",
   "b|@eristack/drizzle|@eristack/jwt-auth",
   "b|@eristack/drizzle|@eristack/rbac",
-  "b|@eristack/feedback|react",
   "b|@eristack/financial-ledger|@eristack/money",
   "b|@eristack/fiscal-calendar|@eristack/timestamp",
   "b|@eristack/hash-chained-ledger|@eristack/entity-id",
@@ -21,13 +20,5 @@
   "b|@eristack/opinion|@eristack/pbac",
   "b|@eristack/outbox|@eristack/entity-id",
   "b|@eristack/qups|@eristack/entity-id",
-  "c|groups|access,backseat,business,runtime",
-  "d|@eristack/command-palette|react",
-  "d|@eristack/doc-shell|react",
-  "d|@eristack/feedback|react",
-  "d|@eristack/filter-builder|react",
-  "d|@eristack/form-ui|react",
-  "d|@eristack/line-grid|react",
-  "d|@eristack/list-shell|react",
-  "d|@eristack/master-detail|react"
+  "c|groups|access,backseat,business,runtime"
 ]

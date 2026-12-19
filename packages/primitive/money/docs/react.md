@@ -109,10 +109,11 @@ Display formatting: `formatMoney` from core `@eristack/money`.
 
 ## Headless amount field
 
-`@eristack/money/react/fields` exports `useMoneyField` — controlled amount strings, blur validation via `submitAmountOnlyFormValue`. Styled input: `@eristack/form-ui` `MoneyInput`.
+`@eristack/money/react/fields` exports `useMoneyField` — controlled amount strings, blur validation via `submitAmountOnlyFormValue`. Styled input: `@eristack/ui/form-ui` `MoneyInput`.
 
 ## See also
 
 - [Client](./client.md)
 - [Serialization](./serialization.md)
 - [@eristack/qups form & backend](/docs/qups/form-and-be)
+

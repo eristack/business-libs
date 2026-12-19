@@ -40,7 +40,7 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Access | `@eristack/rbac`, `@eristack/abac` (`attrs.assignmentPairMatch`), `@eristack/pbac` |
 | Cache | `@eristack/epoch` — `bumpMany` after writes |
 | Version | App `version` on aggregates — `versionConflict()` on PATCH |
-| Workspace | `@eristack/multitab` (optional) |
+| Workspace | `@eristack/ui/multitab` (optional) |
 
 ### Skill load order (Horizon A)
 

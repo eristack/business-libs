@@ -16,7 +16,7 @@ const STACK_PACKAGE_MAP: Array<{ pattern: RegExp; packageName: string }> = [
   { pattern: /packages\/service\/epoch\//, packageName: "@eristack/epoch" },
   { pattern: /packages\/service\/hash-chained-ledger\//, packageName: "@eristack/hash-chained-ledger" },
   { pattern: /packages\/infrastructure\/backseat\//, packageName: "@eristack/backseat" },
-  { pattern: /packages\/ui\/multitab\//, packageName: "@eristack/multitab" },
+  { pattern: /packages\/ui\/multitab\//, packageName: "@eristack/ui/multitab" },
 ];
 
 /** Suggest `@eristack/*` package from a stack trace or file path line. */
@@ -31,3 +31,4 @@ export function suggestPackageFromStackTrace(text: string): string | null {
   }
   return null;
 }
+

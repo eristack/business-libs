@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "e5769f567bbaecb5",
+  "generatedAt": "7ce08530372e91a8",
   "packages": [
     {
       "name": "@eristack/abac",
@@ -165,23 +165,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/command-palette",
-      "version": "0.1.0",
-      "description": "Headless command palette state and simple dialog shell",
-      "slug": "command-palette",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "command-palette-core",
-          "name": "command-palette-core",
-          "packageName": "@eristack/command-palette",
-          "description": "@eristack/command-palette useCommandPalette(initialOpen?) → { open, setOpen, openPalette, closePalette, togglePalette } + CommandPaletteDialog { open, onClose, title, children } (aria-modal shell, backdrop click closes, null when closed, erista-command-palette* hooks). Use for Cmd/Ctrl+K navigation in ERP apps; app supplies commands (Router routes, rbac-filtered), search, arrow keys, Escape, and CSS. No fuzzy search, registry, or focus trap.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/command-palette#command-palette-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/contact",
       "version": "0.1.0",
       "description": "Contact roles and channel list normalization on a party — compose with person/phone/email",
@@ -254,26 +237,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/design-system",
-      "version": "0.1.1",
-      "description": "Erista design tokens, Tailwind preset, and React density context for ERP UI",
-      "slug": "design-system",
-      "adapters": [
-        "react",
-        "tokens.css"
-      ],
-      "skills": [
-        {
-          "id": "design-system-core",
-          "name": "design-system-core",
-          "packageName": "@eristack/design-system",
-          "description": "@eristack/design-system Erista tokens (12 --erista-* CSS vars: HSL colour triplets, radius, density gaps) via tokens.css subpath or ERISTACK_CSS_VARS/eristaCssVarMap, Tailwind v3 tailwindPreset (background/foreground/primary/muted/border/destructive, rounded, density spacing), and React DensityProvider/useDensity()/densityClassNames. Load first for any @eristack/ui-* app; shadcn components stay in the app. No typography/shadow tokens; useDensity has no setter.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/design-system#design-system-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/dimension",
       "version": "0.1.0",
       "description": "L×W×H dimension triple as decimal strings — cubic volume, optional unit label",
@@ -325,23 +288,6 @@ export const catalog = {
           "description": "Pure @eristack/doc-number: token patterns ({YYYY}/{YY}/{MM}/{DD}/{SEQ:n}), formatDocumentNumber, parseDocumentNumber, createDocNumber, registerFormat, updateFormat, listFormats, getFormatById, next, peekNext, preview, ResetPeriod, FormatStore, SequenceStore, Incrementer, memory stores. Use for document numbers without HTTP or Drizzle.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/doc-number#doc-number-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/doc-shell",
-      "version": "0.1.1",
-      "description": "Document detail page shell — header, actions, body slots",
-      "slug": "doc-shell",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "doc-shell-core",
-          "name": "doc-shell-core",
-          "packageName": "@eristack/doc-shell",
-          "description": "@eristack/doc-shell presentational document page chrome: DocShell { header, actions, children }, DocHeader { title, subtitle, badges }, DocDetailHeading { number, status, context, primary, print, more }, DocActionBar { leading, trailing } with stable erista-doc-* CSS hooks and data-component attributes. Use for invoice/PO/job detail routes (with line-grid, policy-ui gates, multitab tabs). No state, no styles shipped, no pbac logic — app owns those.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/doc-shell#doc-shell-core"
         }
       ]
     },
@@ -467,25 +413,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/feedback",
-      "version": "0.1.1",
-      "description": "Headless busy lock, action sequence, and optional progress observer for ERP shells",
-      "slug": "feedback",
-      "adapters": [
-        "react"
-      ],
-      "skills": [
-        {
-          "id": "feedback-core",
-          "name": "feedback-core",
-          "packageName": "@eristack/feedback",
-          "description": "@eristack/feedback createBusy().run(work, label) nested counter; runFeedbackSequence confirm→busy→callbacks; createProgressObserver for fetch/mutate/navigate signals. React BusyProvider/useBusyState. App owns lock UI and toasts. Pair with @eristack/backseat/express createErrorCatalog for B2 disposition. Use for ERP shell busy lock (3ss B1/B5).",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/feedback#feedback-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/files",
       "version": "0.1.0",
       "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
@@ -542,23 +469,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/filter-builder",
-      "version": "0.1.0",
-      "description": "Stub filter chip bar and sheet UI for data-grid list filters",
-      "slug": "filter-builder",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "filter-builder-core",
-          "name": "filter-builder-core",
-          "packageName": "@eristack/filter-builder",
-          "description": "@eristack/filter-builder v0 chrome for data-grid list filters: FilterChipBar { children } and FilterSheet { open, title, children, footer } (role=dialog, null when closed) with erista-filter-* CSS hooks. Bind to @eristack/data-grid controller draft (filterRows, fields, opsForField, add/update/removeFilterRow, commitFilters, isDirty) and form-ui editors; string values only. No state, no pickers, no focus trap.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/filter-builder#filter-builder-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/financial-ledger",
       "version": "0.2.7",
       "description": "Accounting ledger on hash-chained-ledger keyed by accountId, amounts via @eristack/money",
@@ -604,23 +514,6 @@ export const catalog = {
           "description": "@eristack/fiscal-calendar fiscal years and open/closed periods on @eristack/timestamp wall dates — findPeriodForDate, assertPeriodOpen, listPeriods. Pair with doc-transitions lockGraph for period close.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/fiscal-calendar#fiscal-calendar-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/form-ui",
-      "version": "0.1.1",
-      "description": "Native React form controls wired to @eristack money, percent, and timestamp",
-      "slug": "form-ui",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "form-ui-core",
-          "name": "form-ui-core",
-          "packageName": "@eristack/form-ui",
-          "description": "@eristack/form-ui string-first native inputs: MoneyInput { amount, currency, onAmountChange, onParsed, round } (blur → submitAmountOnlyFormValue: HALF_EVEN to currency scale, \"12.345\"→\"12.34\", no padding, round:false keeps scale, invalid throws ParseError), PercentInput { value, onValueChange }, TimestampWallInput { value YYYY-MM-DD, onValueChange }, SearchableSelect { value, options, onValueChange, loading }, FormField { label, hint, error }. Use for document header fields, master pickers, line-grid cells, filter editors with TanStack Form; values equal API strings (MoneyJSON/decimal/wall). No number inputs, no styles.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/form-ui#form-ui-core"
         }
       ]
     },
@@ -821,40 +714,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/line-grid",
-      "version": "0.1.0",
-      "description": "Editable QUPS line table with patchLine recalculation hook",
-      "slug": "line-grid",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "line-grid-core",
-          "name": "line-grid-core",
-          "packageName": "@eristack/line-grid",
-          "description": "@eristack/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header}, renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal; fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids or own table; keyboard via spreadsheet-operator.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/line-grid#line-grid-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/list-shell",
-      "version": "0.1.0",
-      "description": "Presentational list page layout, toolbar, and TanStack Query state banners",
-      "slug": "list-shell",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "list-shell-core",
-          "name": "list-shell-core",
-          "packageName": "@eristack/list-shell",
-          "description": "@eristack/list-shell presentational list page frame: ListPageLayout { toolbar, banner, children }, ListToolbar { leading, children, trailing }, QueryStateBanner { isLoading, isError, isEmpty, messages } (loading→error→empty precedence, role=status/alert) with erista-list-* CSS hooks. Use with @eristack/data-grid/react useDataGridList ({ schema, client }) → items/pageInfo/controller and filter-builder chips. No fetching, no table, no filter logic.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/list-shell#list-shell-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/local-monorepo-versioning",
       "version": "0.1.1",
       "description": "Headless version.lock.json bump math for private pnpm monorepos without Changesets or npm publish",
@@ -890,23 +749,6 @@ export const catalog = {
           "description": "@eristack/logger JSON-lines logger: createLogger({ name, level default info, context, sink }) → debug/info/warn(msg, data), error(msg, err, data), child(context); record { level, message, timestamp, name, context, data, error{name,message,stack} }. Express createLoggerMiddleware ({ logger, requestIdHeader x-request-id, resolveContext }) + getRequestLogger(req) logs request.start/finish with status+durationMs; Nest LoggerModule.forRoot + LoggingInterceptor (APP_INTERCEPTOR) adds request.error. Sink defaults console.log or __ERISTACK_LOGGER_SINK__. Server-only; no redaction/transport.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/logger#logger-core"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/master-detail",
-      "version": "0.1.1",
-      "description": "Two-pane master list + detail layout for picker flows",
-      "slug": "master-detail",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "master-detail-core",
-          "name": "master-detail-core",
-          "packageName": "@eristack/master-detail",
-          "description": "@eristack/master-detail MasterDetailLayout { master, detail } — aside + section split with erista-master-detail__master/__detail CSS hooks for picker and list-then-edit workspaces. Master is usually @eristack/list-shell + data-grid; selection lives in Router search (?selected=), detail in TanStack Query. pickerMasters(rows, currentId) for deactivated master pickers. No selection state, no responsive logic, no className prop in v0.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/master-detail#master-detail-core"
         }
       ]
     },
@@ -998,26 +840,6 @@ export const catalog = {
           "description": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize Money as JSON decimal strings in @eristack/money. Use for invoices, payment splits, multi-currency reporting, Rounding.currencyDefault, allocate, Conversion.of, moneyToJSON.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/money#money-ledger"
-        }
-      ]
-    },
-    {
-      "name": "@eristack/multitab",
-      "version": "0.2.4",
-      "description": "Headless multi-tab workspace for React ERP screens — document tabs, per-tab TanStack Router search cache, persistence, URL sync",
-      "slug": "multitab",
-      "adapters": [
-        "react",
-        "react/tanstack"
-      ],
-      "skills": [
-        {
-          "id": "multitab-core",
-          "name": "multitab-core",
-          "packageName": "@eristack/multitab",
-          "description": "@eristack/multitab: headless multi-tab workspace for React ERP screens — pathname tab ids, searchByTabId (TanStack validateSearch restore on tab switch), closeGuard, MultitabRouterProvider URL sync. UI chrome stays in the app.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/multitab#multitab-core"
         }
       ]
     },
@@ -1243,23 +1065,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/policy-ui",
-      "version": "0.1.0",
-      "description": "RBAC and PBAC gate components with v0 allowed override",
-      "slug": "policy-ui",
-      "adapters": [],
-      "skills": [
-        {
-          "id": "policy-ui-core",
-          "name": "policy-ui-core",
-          "packageName": "@eristack/policy-ui",
-          "description": "@eristack/policy-ui Can { permission, allowed, fallback } and BusinessPolicyGate { policyId, allowed, fallback } — React gates that render children or fallback from a boolean. Use for action buttons on document pages/list toolbars; allowed comes from rbac useCan, pbac useBusinessPolicy, or server allowedActions. v0: allowed defaults true, ids are labels only, hidden is not enforcement.",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/policy-ui#policy-ui-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/qups",
       "version": "0.3.7",
       "description": "Quantity / unit price / subtotal (QUPS) with 2-of-3 sources of truth, plus modifiers and tax — business line pricing on @eristack/money",
@@ -1385,33 +1190,6 @@ export const catalog = {
       ]
     },
     {
-      "name": "@eristack/spreadsheet-operator",
-      "version": "0.1.1",
-      "description": "Headless spreadsheet keyboard operator — active-grid scope, cell navigation, Excel-like Enter/Tab editing",
-      "slug": "spreadsheet-operator",
-      "adapters": [
-        "react"
-      ],
-      "skills": [
-        {
-          "id": "spreadsheet-operator-adapters",
-          "name": "spreadsheet-operator-adapters",
-          "packageName": "@eristack/spreadsheet-operator",
-          "description": "@eristack/spreadsheet-operator/react: SpreadsheetScopeProvider { config, onCommit({ gridId, address, fieldKey, value }), deactivateOnOutsidePointerDown } (window keydown + outside click deactivate), SpreadsheetTable { descriptor } (role grid), SpreadsheetNavCell { address } (role gridcell, data-active / data-editing / aria-selected, roving tabIndex), SpreadsheetTextCell { address, value, onCommit }, useSpreadsheetGrid + SpreadsheetGridIdProvider for div grids, useSpreadsheetCellEditor({ address, readValue, writeValue, onCommit, onCancel }) to bridge form-ui MoneyInput or a Select. Style via data-spreadsheet-active / data-active; no CSS ships. Use when wiring keyboard grids in React ERP screens.",
-          "type": "adapter",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/spreadsheet-operator#spreadsheet-operator-adapters"
-        },
-        {
-          "id": "spreadsheet-operator-core",
-          "name": "spreadsheet-operator-core",
-          "packageName": "@eristack/spreadsheet-operator",
-          "description": "@eristack/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config) with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }), dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel, getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down, type-to-edit, arrows in edit move the caret. Use for in-browser grids with one active grid per scope; commit → qups patchLine in the app. Not xlsx export (spreadsheet-render) and not HTTP lists (data-grid).",
-          "type": "core",
-          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/spreadsheet-operator#spreadsheet-operator-core"
-        }
-      ]
-    },
-    {
       "name": "@eristack/stock-movement",
       "version": "0.1.5",
       "description": "Inventory quantity ledger on hash-chained-ledger: locationId, lotId, composable locations, snapshots, tamper checks",
@@ -1489,6 +1267,138 @@ export const catalog = {
           "description": "Business timestamps with @eristack/timestamp: instant mode (UTC facts + IANA zone for local dates) and wall mode (local intent, DST-safe schedules). Use for transaction_date, posted_at, due_at, appointments — not raw Date timezone math.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/timestamp#timestamp-core"
+        }
+      ]
+    },
+    {
+      "name": "@eristack/ui",
+      "version": "0.1.0",
+      "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
+      "slug": "ui",
+      "adapters": [
+        "command-palette",
+        "design-system",
+        "design-system/react",
+        "design-system/tokens.css",
+        "doc-shell",
+        "feedback",
+        "feedback/react",
+        "filter-builder",
+        "form-ui",
+        "line-grid",
+        "list-shell",
+        "master-detail",
+        "multitab",
+        "multitab/react",
+        "multitab/react/tanstack",
+        "policy-ui",
+        "spreadsheet-operator",
+        "spreadsheet-operator/react"
+      ],
+      "skills": [
+        {
+          "id": "command-palette-core",
+          "name": "command-palette-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/command-palette useCommandPalette(initialOpen?) → { open, setOpen, openPalette, closePalette, togglePalette } + CommandPaletteDialog { open, onClose, title, children } (aria-modal shell, backdrop click closes, null when closed, erista-command-palette* hooks). Use for Cmd/Ctrl+K navigation in ERP apps; app supplies commands (Router routes, rbac-filtered), search, arrow keys, Escape, and CSS. No fuzzy search, registry, or focus trap.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#command-palette-core"
+        },
+        {
+          "id": "design-system-core",
+          "name": "design-system-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/design-system Erista tokens (12 --erista-* CSS vars: HSL colour triplets, radius, density gaps) via tokens.css subpath or ERISTACK_CSS_VARS/eristaCssVarMap, Tailwind v3 tailwindPreset (background/foreground/primary/muted/border/destructive, rounded, density spacing), and React DensityProvider/useDensity()/densityClassNames. Load first for any @eristack/ui-* app; shadcn components stay in the app. No typography/shadow tokens; useDensity has no setter.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#design-system-core"
+        },
+        {
+          "id": "doc-shell-core",
+          "name": "doc-shell-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/doc-shell presentational document page chrome: DocShell { header, actions, children }, DocHeader { title, subtitle, badges }, DocDetailHeading { number, status, context, primary, print, more }, DocActionBar { leading, trailing } with stable erista-doc-* CSS hooks and data-component attributes. Use for invoice/PO/job detail routes (with line-grid, policy-ui gates, multitab tabs). No state, no styles shipped, no pbac logic — app owns those.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#doc-shell-core"
+        },
+        {
+          "id": "feedback-core",
+          "name": "feedback-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/feedback createBusy().run(work, label) nested counter; runFeedbackSequence confirm→busy→callbacks; createProgressObserver for fetch/mutate/navigate signals. React BusyProvider/useBusyState. App owns lock UI and toasts. Pair with @eristack/backseat/express createErrorCatalog for B2 disposition. Use for ERP shell busy lock (3ss B1/B5).",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#feedback-core"
+        },
+        {
+          "id": "filter-builder-core",
+          "name": "filter-builder-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/filter-builder v0 chrome for data-grid list filters: FilterChipBar { children } and FilterSheet { open, title, children, footer } (role=dialog, null when closed) with erista-filter-* CSS hooks. Bind to @eristack/data-grid controller draft (filterRows, fields, opsForField, add/update/removeFilterRow, commitFilters, isDirty) and form-ui editors; string values only. No state, no pickers, no focus trap.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#filter-builder-core"
+        },
+        {
+          "id": "form-ui-core",
+          "name": "form-ui-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/form-ui string-first native inputs: MoneyInput { amount, currency, onAmountChange, onParsed, round } (blur → submitAmountOnlyFormValue: HALF_EVEN to currency scale, \"12.345\"→\"12.34\", no padding, round:false keeps scale, invalid throws ParseError), PercentInput { value, onValueChange }, TimestampWallInput { value YYYY-MM-DD, onValueChange }, SearchableSelect { value, options, onValueChange, loading }, FormField { label, hint, error }. Use for document header fields, master pickers, line-grid cells, filter editors with TanStack Form; values equal API strings (MoneyJSON/decimal/wall). No number inputs, no styles.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#form-ui-core"
+        },
+        {
+          "id": "line-grid-core",
+          "name": "line-grid-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header}, renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal; fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids or own table; keyboard via spreadsheet-operator.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#line-grid-core"
+        },
+        {
+          "id": "list-shell-core",
+          "name": "list-shell-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/list-shell presentational list page frame: ListPageLayout { toolbar, banner, children }, ListToolbar { leading, children, trailing }, QueryStateBanner { isLoading, isError, isEmpty, messages } (loading→error→empty precedence, role=status/alert) with erista-list-* CSS hooks. Use with @eristack/data-grid/react useDataGridList ({ schema, client }) → items/pageInfo/controller and filter-builder chips. No fetching, no table, no filter logic.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#list-shell-core"
+        },
+        {
+          "id": "master-detail-core",
+          "name": "master-detail-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/master-detail MasterDetailLayout { master, detail } — aside + section split with erista-master-detail__master/__detail CSS hooks for picker and list-then-edit workspaces. Master is usually @eristack/list-shell + data-grid; selection lives in Router search (?selected=), detail in TanStack Query. pickerMasters(rows, currentId) for deactivated master pickers. No selection state, no responsive logic, no className prop in v0.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#master-detail-core"
+        },
+        {
+          "id": "multitab-core",
+          "name": "multitab-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/multitab: headless multi-tab workspace for React ERP screens — pathname tab ids, searchByTabId (TanStack validateSearch restore on tab switch), closeGuard, MultitabRouterProvider URL sync. UI chrome stays in the app.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#multitab-core"
+        },
+        {
+          "id": "policy-ui-core",
+          "name": "policy-ui-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/policy-ui Can { permission, allowed, fallback } and BusinessPolicyGate { policyId, allowed, fallback } — React gates that render children or fallback from a boolean. Use for action buttons on document pages/list toolbars; allowed comes from rbac useCan, pbac useBusinessPolicy, or server allowedActions. v0: allowed defaults true, ids are labels only, hidden is not enforcement.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#policy-ui-core"
+        },
+        {
+          "id": "spreadsheet-operator-adapters",
+          "name": "spreadsheet-operator-adapters",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/spreadsheet-operator/react: SpreadsheetScopeProvider { config, onCommit({ gridId, address, fieldKey, value }), deactivateOnOutsidePointerDown } (window keydown + outside click deactivate), SpreadsheetTable { descriptor } (role grid), SpreadsheetNavCell { address } (role gridcell, data-active / data-editing / aria-selected, roving tabIndex), SpreadsheetTextCell { address, value, onCommit }, useSpreadsheetGrid + SpreadsheetGridIdProvider for div grids, useSpreadsheetCellEditor({ address, readValue, writeValue, onCommit, onCancel }) to bridge form-ui MoneyInput or a Select. Style via data-spreadsheet-active / data-active; no CSS ships. Use when wiring keyboard grids in React ERP screens.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#spreadsheet-operator-adapters"
+        },
+        {
+          "id": "spreadsheet-operator-core",
+          "name": "spreadsheet-operator-core",
+          "packageName": "@eristack/ui",
+          "description": "@eristack/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config) with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }), dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel, getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down, type-to-edit, arrows in edit move the caret. Use for in-browser grids with one active grid per scope; commit → qups patchLine in the app. Not xlsx export (spreadsheet-render) and not HTTP lists (data-grid).",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#spreadsheet-operator-core"
         }
       ]
     },

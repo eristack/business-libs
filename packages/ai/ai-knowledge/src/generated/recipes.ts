@@ -422,10 +422,10 @@ export const recipes = [
       "toast error message",
       "feedback sequence"
     ],
-    "rationale": "Platform seams: @eristack/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/feedback#feedback-core.",
+    "rationale": "Platform seams: @eristack/ui/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/ui#feedback-core.",
     "packages": [
       {
-        "name": "@eristack/feedback",
+        "name": "@eristack/ui",
         "skills": [
           "feedback-core"
         ],
@@ -1168,10 +1168,10 @@ export const recipes = [
       "persist search per tab",
       "tab cache search"
     ],
-    "rationale": "Load @eristack/multitab#multitab-core. Headless ERP tab chrome: pathname = tab id, TanStack Router search cached per tab (searchByTabId) and restored on tab switch, MRU close, and optional storageKey reload; /new/{uuid} placeholders, adjacent insert, closeGuard. MultitabRouterProvider keeps URL source of truth — do not duplicate a parallel pathname-only cache for validateSearch document routes. App owns tab bar UI.",
+    "rationale": "Load @eristack/ui#multitab-core. Headless ERP tab chrome: pathname = tab id, TanStack Router search cached per tab (searchByTabId) and restored on tab switch, MRU close, and optional storageKey reload; /new/{uuid} placeholders, adjacent insert, closeGuard. MultitabRouterProvider keeps URL source of truth — do not duplicate a parallel pathname-only cache for validateSearch document routes. App owns tab bar UI.",
     "packages": [
       {
-        "name": "@eristack/multitab",
+        "name": "@eristack/ui",
         "skills": [
           "multitab-core"
         ],
@@ -2292,10 +2292,10 @@ export const recipes = [
       "spreadsheet operator",
       "two grids keyboard"
     ],
-    "rationale": "Load @eristack/spreadsheet-operator#spreadsheet-operator-core then /react adapters. Not spreadsheet-render (xlsx export) and not data-grid (HTTP lists). Commit → patchLine.",
+    "rationale": "Load @eristack/ui#spreadsheet-operator-core then /react adapters. Not spreadsheet-render (xlsx export) and not data-grid (HTTP lists). Commit → patchLine.",
     "packages": [
       {
-        "name": "@eristack/spreadsheet-operator",
+        "name": "@eristack/ui",
         "skills": [
           "spreadsheet-operator-core",
           "spreadsheet-operator-adapters"
@@ -2419,10 +2419,10 @@ export const recipes = [
       "tailwind preset erp",
       "density compact comfortable"
     ],
-    "rationale": "Load @eristack/design-system#design-system-core — ERISTACK_CSS_VARS, tailwindPreset, DensityProvider.",
+    "rationale": "Load @eristack/ui#design-system-core — ERISTACK_CSS_VARS, tailwindPreset, DensityProvider.",
     "packages": [
       {
-        "name": "@eristack/design-system",
+        "name": "@eristack/ui",
         "skills": [
           "design-system-core"
         ],
@@ -2442,38 +2442,38 @@ export const recipes = [
       "command palette erp",
       "filter builder data grid"
     ],
-    "rationale": "UI stack: form-ui, list-shell, filter-builder, line-grid, spreadsheet-operator, doc-shell, policy-ui, master-detail, command-palette — load package skill getting-started per task. Load @eristack/form-ui#form-ui-core.",
+    "rationale": "UI stack: form-ui, list-shell, filter-builder, line-grid, spreadsheet-operator, doc-shell, policy-ui, master-detail, command-palette — load package skill getting-started per task. Load @eristack/ui#form-ui-core.",
     "packages": [
       {
-        "name": "@eristack/form-ui",
+        "name": "@eristack/ui",
         "skills": [
           "form-ui-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/list-shell",
+        "name": "@eristack/ui",
         "skills": [
           "list-shell-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/line-grid",
+        "name": "@eristack/ui",
         "skills": [
           "line-grid-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/spreadsheet-operator",
+        "name": "@eristack/ui",
         "skills": [
           "spreadsheet-operator-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-shell",
+        "name": "@eristack/ui",
         "skills": [
           "doc-shell-core"
         ],

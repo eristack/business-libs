@@ -1,5 +1,0 @@
-{
-  "title": "@eristack/doc-shell",
-  "pages": ["index", "getting-started"],
-  "sections": [{ "label": "Start", "pages": ["index", "getting-started"] }]
-}

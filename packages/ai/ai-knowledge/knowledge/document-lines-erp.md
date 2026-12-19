@@ -11,7 +11,7 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 | Concern | Package |
 | --- | --- |
 | Lines / GP | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
-| Grid keyboard | `@eristack/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
+| Grid keyboard | `@eristack/ui/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
 | Money / FX | `@eristack/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
 | Document numbers | `@eristack/doc-number` — `{YYYY}` + optional `scope` per branch |
 | Lists | `@eristack/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
@@ -82,7 +82,7 @@ const next = applyCellPatch(line, "unitPrice", edited);
 const calculated = calculateLine(next, { truthMode: "unitPrice" });
 ```
 
-Keyboard / active cell: `@eristack/spreadsheet-operator` emits commit; then `applyCellPatch` as above. Do not copy arrow-key logic into the app.
+Keyboard / active cell: `@eristack/ui/spreadsheet-operator` emits commit; then `applyCellPatch` as above. Do not copy arrow-key logic into the app.
 
 On document save (header + lines array):
 
@@ -277,4 +277,5 @@ Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tab
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` / 409
 - [http-errors](./http-errors.md) — unified error envelope
 - `@eristack/qups#qups-line`, `@eristack/pbac#pbac-core`
+
 
