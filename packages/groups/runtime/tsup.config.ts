@@ -10,6 +10,7 @@ export default defineConfig(
       "store/drizzle/index": "src/store/drizzle/index.ts",
       "store/express/index": "src/store/express/index.ts",
       "store/nest/index": "src/store/nest/index.ts",
+      "store/atomic/index": "src/store/atomic/index.ts",
       "rest/index": "src/rest/index.ts",
       "rest/express/index": "src/rest/express/index.ts",
       "rest/nest/index": "src/rest/nest/index.ts",
@@ -49,7 +50,6 @@ export default defineConfig(
       "data-grid/zod/index": "src/data-grid/zod/index.ts"
 },
     external: [
-      "@eristack/backseat",
       "@eristack/primitives/entity-id",
       "@eristack/primitives/money",
       "@eristack/primitives/timestamp",

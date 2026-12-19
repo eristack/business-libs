@@ -5,10 +5,11 @@ description: Group package for HTTP and service runtime — consume by subpath o
 
 # @eristack/runtime
 
-Nine members, one install. Import by subpath; there is no root export.
+Ten members, one install. Import by subpath; there is no root export.
 
 | Subpath | Purpose |
 | --- | --- |
+| `@eristack/runtime/store` | Document store contract (ports, errors, filters, drizzle/express adapters) |
 | `@eristack/runtime/rest` | Declarative route tables + Express/Nest |
 | `@eristack/runtime/logger` | JSON-lines logging + middleware |
 | `@eristack/runtime/vercel-adapters` | Vercel Node handler export |
