@@ -3,7 +3,7 @@ title: Backseat adapter
 description: Package-unique defaults — full guide is ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/access/jwt-auth/backseat` moves to `@eristack/backseat/modules/jwt-auth` with the group migration; it keeps working until then.
+> **Deprecated path.** `@eristack/backseat/modules/jwt-auth` moves to `@eristack/backseat/modules/jwt-auth` with the group migration; it keeps working until then.
 
 # Backseat adapter
 
@@ -11,7 +11,7 @@ description: Package-unique defaults — full guide is ai-knowledge upgrading §
 
 | This package | Value |
 | --- | --- |
-| Imports | `@eristack/access/jwt-auth/backseat`, `@eristack/access/jwt-auth/backseat/store` |
+| Imports | `@eristack/backseat/modules/jwt-auth`, `@eristack/backseat/modules/jwt-auth/store` |
 | Factories | `createBackseatJwtAuthStores()` / `createIndexedDbJwtAuthStores({ dbName })` |
 | Register | `registerJwtAuthBackseat(api, RestAuthConfig & { basePath?, paths? })` |
 | Default `basePath` | `/auth` |

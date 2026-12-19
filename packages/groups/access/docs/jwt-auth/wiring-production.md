@@ -29,7 +29,7 @@ pnpm add -D better-sqlite3      # sqlite dialect for local Vitest
 | `@eristack/access/jwt-auth/nest` | `@nestjs/common`, `@nestjs/core` |
 | `@eristack/access/jwt-auth/client` | — |
 | `@eristack/access/jwt-auth/react` | `react`, `@tanstack/react-query`, `@tanstack/react-form` |
-| `@eristack/access/jwt-auth/backseat` | `@eristack/backseat` (Horizon A only) |
+| `@eristack/backseat/modules/jwt-auth` | `@eristack/backseat` (Horizon A only) |
 
 Dialect name is always **`"pgsql"`** (not `"pg"`).
 
@@ -285,7 +285,7 @@ Integration tests: sqlite Drizzle + `dialect: "sqlite"` mirrors production query
 ## 9. Horizon A (Backseat) → same client
 
 ```ts
-import { registerJwtAuthBackseat } from "@eristack/access/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
 
 registerJwtAuthBackseat(api, { jwtAuth, basePath: "/auth" });
 ```

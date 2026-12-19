@@ -1,5 +1,5 @@
-import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
-import type { CredentialStore, RefreshTokenStore } from "../../core/types.js";
+import { createIndexedDbBackseatStore } from "../../../store/index.js";
+import type { CredentialStore, RefreshTokenStore } from "@eristack/access/jwt-auth";
 import { createBackseatCredentialStore } from "../credential-store.js";
 import { createBackseatRefreshTokenStore } from "../refresh-token-store.js";
 

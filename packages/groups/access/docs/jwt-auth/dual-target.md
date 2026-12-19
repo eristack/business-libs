@@ -54,7 +54,7 @@ Backseat resolves paths relative to `api.baseUrl` (default `/api`). Express moun
 ```ts
 import { createBackseat } from "@eristack/backseat";
 import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
-import { registerJwtAuthBackseat } from "@eristack/access/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
 
 const api = createBackseat({
   store: createIndexedDbBackseatStore({ dbName: "my-app" }),

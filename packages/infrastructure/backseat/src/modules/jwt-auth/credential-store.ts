@@ -1,6 +1,6 @@
-import { asDate, asNullableDate } from "@eristack/runtime/store/adapters";
-import type { BackseatStore } from "@eristack/backseat";
-import type { CredentialRecord, CredentialStore } from "../core/types.js";
+import { asDate, asNullableDate } from "../../adapters/index.js";
+import type { BackseatStore } from "../../core/types.js";
+import type { CredentialRecord, CredentialStore } from "@eristack/access/jwt-auth";
 import { JWT_AUTH_COLLECTIONS } from "./collections.js";
 
 function fromDoc(doc: Record<string, unknown>): CredentialRecord {

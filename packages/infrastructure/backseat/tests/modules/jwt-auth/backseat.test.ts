@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createJwtAuth } from "../../src/jwt-auth/core/create-jwt-auth.js";
-import { createBackseatJwtAuthStores } from "../../src/jwt-auth/backseat/index.js";
+import { createJwtAuth } from "../../../../../groups/access/src/jwt-auth/index.js";
+import { createBackseatJwtAuthStores } from "../../../src/modules/jwt-auth/index.js";
 
 describe("backseat jwt-auth stores", () => {
   it("loads backseat from src (dist export map checked by pnpm check)", async () => {
-    const mod = await import("../../src/jwt-auth/backseat/index.js");
+    const mod = await import("../../../src/modules/jwt-auth/index.js");
     expect(mod.registerJwtAuthBackseat).toBeTypeOf("function");
     expect(mod.createBackseatJwtAuthStores).toBeTypeOf("function");
   });

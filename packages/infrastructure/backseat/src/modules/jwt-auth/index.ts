@@ -1,6 +1,6 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
-import type { CredentialStore, RefreshTokenStore } from "../core/types.js";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
+import type { CredentialStore, RefreshTokenStore } from "@eristack/access/jwt-auth";
 import { createBackseatCredentialStore } from "./credential-store.js";
 import { createBackseatRefreshTokenStore } from "./refresh-token-store.js";
 
