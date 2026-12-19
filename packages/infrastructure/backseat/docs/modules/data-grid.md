@@ -3,7 +3,7 @@ title: Backseat adapter
 description: Package-unique defaults — full guide is ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/runtime/data-grid/backseat` moves to `@eristack/backseat/modules/data-grid` with the group migration; it keeps working until then.
+> **Deprecated path.** `@eristack/backseat/modules/data-grid` moves to `@eristack/backseat/modules/data-grid` with the group migration; it keeps working until then.
 
 # Backseat adapter
 
@@ -11,7 +11,7 @@ description: Package-unique defaults — full guide is ai-knowledge upgrading §
 
 | This package | Value |
 | --- | --- |
-| Imports | `@eristack/runtime/data-grid/backseat`, `@eristack/runtime/data-grid/backseat/store` |
+| Imports | `@eristack/backseat/modules/data-grid`, `@eristack/backseat/modules/data-grid/store` |
 | Factories | `createBackseatDataGridContext()` / `createIndexedDbDataGridContext({ dbName })` — **no grid store** |
 | Register | `registerDataGridBackseatRoute` / `registerDataGridBackseat({ routes })` — you supply list loaders |
 

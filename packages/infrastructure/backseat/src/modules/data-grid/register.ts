@@ -1,10 +1,10 @@
-import { registerRestLikeRoutes, toRestLikeRequest } from "@eristack/backseat/adapters";
-import type { Backseat } from "@eristack/backseat";
+import { registerRestLikeRoutes, toRestLikeRequest } from "../../adapters/index.js";
+import type { Backseat } from "../../core/types.js";
 import {
   createDataGridListAction,
   type RestRequest,
-} from "../rest/index.js";
-import type { DataGridQuery, DataGridResult, DataGridSchema } from "../core/types.js";
+} from "@eristack/runtime/data-grid/rest";
+import type { DataGridQuery, DataGridResult, DataGridSchema } from "@eristack/runtime/data-grid";
 
 function toDataGridRestRequest(
   req: ReturnType<typeof toRestLikeRequest>,

@@ -1,11 +1,6 @@
-import type { BackseatDocument, BackseatStore } from "@eristack/backseat";
-import { createDataGrid, type DataGrid } from "../core/create-data-grid.js";
-import type {
-  DataGridQuery,
-  DataGridQueryInput,
-  DataGridResult,
-  DataGridSchema,
-} from "../core/types.js";
+import type { BackseatDocument, BackseatStore } from "../../core/types.js";
+import { createDataGrid, type DataGrid } from "@eristack/runtime/data-grid";
+import type { DataGridQuery, DataGridQueryInput, DataGridResult, DataGridSchema,  } from "@eristack/runtime/data-grid";
 
 export type ExecuteBackseatListOptions<TRow, TItem = TRow> = {
   store: BackseatStore;

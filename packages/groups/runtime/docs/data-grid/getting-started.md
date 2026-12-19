@@ -136,7 +136,7 @@ const view = parseSavedView(blob, schema);
 Same envelope as Drizzle — map documents in `toRow`, optional `prefilter` for ABAC scope:
 
 ```ts
-import { executeBackseatList } from "@eristack/runtime/data-grid/backseat";
+import { executeBackseatList } from "@eristack/backseat/modules/data-grid";
 
 const result = await executeBackseatList({
   store: api.store,

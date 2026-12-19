@@ -29,7 +29,7 @@ pnpm add express react @tanstack/react-query @tanstack/react-router
 | `@eristack/runtime/data-grid/nest` | `@nestjs/common` |
 | `@eristack/runtime/data-grid/client` | — |
 | `@eristack/runtime/data-grid/react` | `react`, `@tanstack/react-query` |
-| `@eristack/runtime/data-grid/backseat` | `@eristack/backseat` |
+| `@eristack/backseat/modules/data-grid` | `@eristack/backseat` |
 
 ---
 

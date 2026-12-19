@@ -1,5 +1,5 @@
-import type { BackseatStore } from "@eristack/backseat";
-import { createMemoryBackseatStore } from "@eristack/backseat/testing";
+import type { BackseatStore } from "../../core/types.js";
+import { createMemoryBackseatStore } from "../../testing/index.js";
 
 /**
  * Data-grid has no dedicated store — it parses queries and wraps list loaders.
