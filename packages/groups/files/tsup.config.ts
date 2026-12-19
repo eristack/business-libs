@@ -19,9 +19,7 @@ export default defineConfig(
     external: [
       "@eristack/primitives/entity-id",
       "@eristack/primitives/entity-id/drizzle",
-      "@eristack/backseat",
       "@eristack/runtime/store/adapters",
-      "@eristack/backseat/store",
       "@aws-sdk/client-s3",
       "@aws-sdk/s3-request-presigner",
       "@nestjs/common",

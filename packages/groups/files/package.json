@@ -159,7 +159,6 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@eristack/backseat": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
     "@aws-sdk/client-s3": "^3.0.0",
     "@aws-sdk/s3-request-presigner": "^3.0.0",
@@ -173,9 +172,6 @@
     "@eristack/primitives": "^0.1.0"
   },
   "peerDependenciesMeta": {
-    "@eristack/backseat": {
-      "optional": true
-    },
     "@eristack/runtime": {
       "optional": true
     },
@@ -211,7 +207,6 @@
     }
   },
   "devDependencies": {
-    "@eristack/backseat": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@aws-sdk/client-s3": "^3.893.0",
