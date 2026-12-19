@@ -1811,18 +1811,18 @@ app.use("/files", createFileManagerRouter({ fileManager }))`,
     },
   },
   {
-    slug: "payment-manager",
-    name: "@eristack/payment-manager",
-    title: "Payment Manager",
+    slug: "payments",
+    name: "@eristack/payments",
+    title: "Payments",
     category: "service" as const,
-    directory: "packages/service/payment-manager",
-    href: "/payment-manager",
-    docsHref: "/docs/payment-manager",
-    tagline: "Payment intents, Stripe/Xendit webhooks, Drizzle history — pairs with payment-instrument.",
+    directory: "packages/groups/payments",
+    href: "/payments",
+    docsHref: "/docs/payments",
+    tagline: "Payment intents, Stripe/Xendit webhooks, Drizzle history — import by subpath only.",
     description:
-      "Headless payment intents with idempotency keys, gateway event log, Stripe and Xendit drivers, Express REST + webhooks, client/React hooks, Backseat mock.",
+      "Group package: `@eristack/payments/payment-manager` — headless intents with idempotency keys, gateway event log, Stripe and Xendit drivers, Express REST + webhooks, client/React hooks.",
     status: "alpha" as const,
-    install: "pnpm add @eristack/payment-manager",
+    install: "pnpm add @eristack/payments",
     highlights: [
       {
         title: "Money-first amounts",
@@ -1840,9 +1840,9 @@ app.use("/files", createFileManagerRouter({ fileManager }))`,
     sample: {
       filename: "payments.ts",
       language: "ts",
-      code: `import { createPaymentManager } from "@eristack/payment-manager"
-import { createStripePaymentDriver } from "@eristack/payment-manager/stripe"
-import { createPaymentManagerRouter } from "@eristack/payment-manager/express"
+      code: `import { createPaymentManager } from "@eristack/payments/payment-manager"
+import { createStripePaymentDriver } from "@eristack/payments/payment-manager/stripe"
+import { createPaymentManagerRouter } from "@eristack/payments/payment-manager/express"
 
 const paymentManager = createPaymentManager({
   store, // createDrizzlePaymentManagerStore
@@ -2736,4 +2736,5 @@ export const supportTiers = [
     cta: { label: "Book a consult", href: "mailto:partners@eristack.dev" },
   },
 ] as const;
+
 

@@ -126,7 +126,7 @@ export const technologyStack: TechStackGroup[] = [
   },
   {
     label: "Payments & PSPs",
-    description: "@eristack/payment-manager + payment-instrument — intents in SQL, tokens not PAN.",
+    description: "@eristack/payments/payment-manager + payment-instrument — intents in SQL, tokens not PAN.",
     items: [
       {
         name: "Stripe",
@@ -142,7 +142,7 @@ export const technologyStack: TechStackGroup[] = [
       },
       {
         name: "Payment intents",
-        href: "/docs/payment-manager/getting-started",
+        href: "/docs/payments/payment-manager/getting-started",
         note: "@eristack/money peer + Drizzle history",
         logo: "eristack",
       },

@@ -41,7 +41,7 @@ pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#document-lines-erp
 - **Persistence:** Drizzle + Postgres in production; SQLite only in tests unless we say otherwise.
 - **Auth:** \`@eristack/jwt-auth\` — credentials are a child of *our* users table, not a library-owned users table.
 - **SSO:** \`@eristack/oauth\` for IdP login → \`issueTokens\`; **comms** for email/SMS/WhatsApp (SendGrid, Twilio) — not interchangeable.
-- **Payments:** \`@eristack/payment-manager\` + \`@eristack/money\` peer; saved cards via \`@eristack/payment-instrument\` (never persist PAN).
+- **Payments:** \`@eristack/payments/payment-manager\` + \`@eristack/money\` peer; saved cards via \`@eristack/payment-instrument\` (never persist PAN).
 - **Registries:** \`@eristack/iso-3166\` + \`@eristack/unlocode\` (install both) for country/port validation on masters and B/L fields.
 - **Recommend first:** run \`recommend("…")\` / recipes from \`@eristack/ai-knowledge\` for every feature ask.
 
@@ -112,9 +112,9 @@ export const getStartedTips = [
   {
     want: "Stripe or Xendit checkout with idempotent charges and webhooks",
     then: "payment-manager for intents + Drizzle history; payment-instrument for saved card tokens — never PAN in SQL.",
-    load: "@eristack/payment-manager#payment-manager-adapters",
+    load: "@eristack/payments#payment-manager-adapters",
     prompt:
-      "Load @eristack/payment-manager getting-started and @eristack/payment-instrument security. Wire createPaymentManager + Express router + webhook verification; use toPersistable for saved methods.",
+      "Load @eristack/payments getting-started and @eristack/payment-instrument security. Wire createPaymentManager + Express router + webhook verification; use toPersistable for saved methods.",
   },
   {
     want: "Country codes or UN/LOCODE ports on masters and B/L fields",

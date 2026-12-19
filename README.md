@@ -67,7 +67,6 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 | Service | [`@eristack/oauth`](./packages/service/oauth) | OAuth2 client with 17+ IdP drivers (Google, Microsoft, GitHub, Apple, Okta, …) and authorization-server provider — PKCE, Drizzle, Express; hand off to jwt-auth |
 | Service | [`@eristack/opinion`](./packages/service/opinion) | Opinionated ERP HTTP route table: document CRUD + PATCH /:id/:action transitions |
 | Service | [`@eristack/outbox`](./packages/service/outbox) | Transactional outbox enqueue + Drizzle worker batch for reliable comms and payment side effects |
-| Service | [`@eristack/payment-manager`](./packages/service/payment-manager) | Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument |
 | Service | [`@eristack/pbac`](./packages/service/pbac) | Policy-based (software) access control for Eristack: business document rules that return true or false |
 | Service | [`@eristack/pdf-render`](./packages/service/pdf-render) | HTML to PDF driver interface — Puppeteer/Playwright stays in the app or optional adapter |
 | Service | [`@eristack/rate-limit`](./packages/service/rate-limit) | Fixed-window in-memory rate limiter — Redis adapter in app or later package |
@@ -106,4 +105,5 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 [`CONTRIBUTING.md`](./CONTRIBUTING.md) — setup, `pnpm check` / `pnpm sync`, definition of done, releases. Planned work: [`planning/`](./planning/README.md). AI agents start at [`AGENTS.md`](./AGENTS.md).
 
 Eristack is a subsidiary of [erista.id](https://erista.id).
+
 
