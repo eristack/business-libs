@@ -1,69 +1,109 @@
 import { getTranslations } from "next-intl/server";
-import { BrandLogo } from "@/components/brand-logo";
+import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site-config";
 
-const FOOTER_NAV = [
-  { key: "workWithUs", href: "/work-with-us" },
-  { key: "community", href: "/community" },
-  { key: "roadmap", href: "/roadmap" },
-  { key: "merch", href: "/merch" },
+const COLUMNS = [
+  {
+    labelKey: "columns.product" as const,
+    links: [
+      { key: "docs" as const, href: "/docs" },
+      { key: "agents" as const, href: "/agents" },
+      { key: "roadmap" as const, href: "/roadmap" },
+    ],
+  },
+  {
+    labelKey: "columns.company" as const,
+    links: [
+      { key: "philosophy" as const, href: "/philosophy" },
+      { key: "blog" as const, href: "/blog" },
+      { key: "community" as const, href: "/community" },
+      { key: "workWithUs" as const, href: "/work-with-us" },
+    ],
+  },
+  {
+    labelKey: "columns.openSource" as const,
+    links: [
+      { key: "github" as const, href: siteConfig.github, external: true },
+      { key: "npm" as const, href: siteConfig.npmOrg, external: true },
+      {
+        key: "contributing" as const,
+        href: `${siteConfig.github}/blob/main/CONTRIBUTING.md`,
+        external: true,
+      },
+    ],
+  },
+  {
+    labelKey: "columns.misc" as const,
+    links: [
+      { key: "merch" as const, href: "/merch" },
+      { key: "llmsTxt" as const, href: "/llms.txt", external: true },
+      { key: "rss" as const, href: "/feed.xml", external: true },
+    ],
+  },
 ] as const;
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
+  const tCommon = await getTranslations("common");
 
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
-      <div className="container-page flex flex-col items-center gap-8 py-10">
-        <nav
-          className="flex flex-wrap justify-center gap-x-6 gap-y-2"
-          aria-label="Footer"
+    <footer className="mt-24 border-t border-rule pt-14 pb-8">
+      <Container>
+        <p
+          className="pointer-events-none mb-10 font-serif text-[12vw] leading-none italic text-foreground/10 select-none"
+          aria-hidden
         >
-          {FOOTER_NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
-            >
-              {t(item.key)}
-            </Link>
+          {tCommon("siteName")}
+        </p>
+
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          {COLUMNS.map((column) => (
+            <div key={column.labelKey}>
+              <p className="type-label mb-3">{t(column.labelKey)}</p>
+              <ul className="flex flex-col gap-2">
+                {column.links.map((link) => (
+                  <li key={link.key}>
+                    {"external" in link && link.external ? (
+                      <a
+                        href={link.href}
+                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground hover:underline hover:underline-offset-2"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t(link.key)}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground hover:underline hover:underline-offset-2"
+                      >
+                        {t(link.key)}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </nav>
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between sm:gap-12">
+        </div>
+
+        <hr className="rule-strong mt-12 mb-6" role="presentation" />
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <a
             href={siteConfig.erista}
-            className="text-sm text-muted transition-colors hover:text-foreground"
+            className="type-label normal-case text-muted no-underline hover:text-foreground"
             target="_blank"
             rel="noreferrer"
           >
             {t("builtByErista")}
           </a>
-          <div className="flex items-center gap-4">
-            <a
-              href={siteConfig.github}
-              className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BrandLogo icon="github" size={16} variant="brand" />
-              {t("github")}
-            </a>
-            <a
-              href={siteConfig.npmOrg}
-              className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BrandLogo icon="npm" size={16} variant="brand" />
-              {t("npm")}
-            </a>
-          </div>
+          <p className="type-data text-muted">
+            © {new Date().getFullYear()} {tCommon("siteName")}
+          </p>
         </div>
-      </div>
-      <div className="border-t border-border py-4 text-center text-xs text-muted">
-        © {new Date().getFullYear()} {siteConfig.name}
-      </div>
+      </Container>
     </footer>
   );
 }

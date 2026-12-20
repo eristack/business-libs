@@ -1,0 +1,10 @@
+{
+  "docsHub": {
+    "subLibraries": "Sub-library"
+  },
+  "callout": {
+    "note": "Catatan",
+    "warning": "Peringatan",
+    "tip": "Tip"
+  }
+}

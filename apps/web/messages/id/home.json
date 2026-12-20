@@ -1,0 +1,62 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Open source · TypeScript · oleh Erista",
+      "title": "Bagian membosankan dari software bisnis, dikerjakan sekali dengan benar.",
+      "subtitle": "Money, auth, ledger, document number. {packages} package dan {subpaths} entry point, diuji pada database nyata, ditulis agar manusia dan AI agent bisa memakainya tanpa menebak.",
+      "getStarted": "Mulai",
+      "viewGithub": "Lihat di GitHub"
+    },
+    "proof": {
+      "packages": "package",
+      "entryPoints": "entry point",
+      "docPages": "halaman docs",
+      "skills": "agent skill",
+      "footnote": "Dibuat dari repositori pada setiap build."
+    },
+    "problem": {
+      "title": "Setiap tim ERP membangun ulang matematika ledger yang sama.",
+      "body": "Pembulatan yang meleset satu sen. Refresh token yang tidak pernah dirotasi. Document number yang bentrok. Agent menyalin literal float dari Stack Overflow. Bugnya terasa familiar karena kodenya juga familiar.",
+      "commonLabel": "Umum",
+      "eristackLabel": "Eristack"
+    },
+    "targets": {
+      "cheap": {
+        "title": "Murah diimplementasi",
+        "description": "Selesaikan integrasi dalam beberapa file: satu skill, satu panduan, satu halaman adapter opsional."
+      },
+      "predictable": {
+        "title": "Prediktif",
+        "description": "Core yang sama di form, API, dan tes. Money string-first, default eksplisit, tanpa koersi diam-diam."
+      },
+      "reliable": {
+        "title": "Andal",
+        "description": "Drizzle dan database nyata secara default, integration test nyata, ledger hash-chained di mana audit penting."
+      },
+      "boundaries": {
+        "title": "Batas jelas",
+        "description": "Kami mengekspor apa yang biasanya Anda salin. Aplikasi Anda punya tabel, UX, dan aturan produk sendiri."
+      }
+    },
+    "packages": {
+      "title": "{packages} package. Pilih yang Anda butuhkan."
+    },
+    "agents": {
+      "title": "Ditulis untuk manusia dan agent.",
+      "body": "Setiap package menyertakan skill dan recipe yang coding agent muat sebelum menulis kode, agar mereka memakai library ini alih-alih menciptakan ulang.",
+      "skillsCount": "{skills} agent skill"
+    },
+    "closing": {
+      "useIt": {
+        "title": "Pakai",
+        "body": "Mulai dari docs. Semuanya terbuka dan gratis.",
+        "button": "Baca docs"
+      },
+      "workWith": {
+        "title": "Kerja sama dengan tim di baliknya",
+        "body": "Eristack dibangun oleh Erista. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami."
+      },
+      "communityLink": "Komunitas"
+    }
+  }
+}

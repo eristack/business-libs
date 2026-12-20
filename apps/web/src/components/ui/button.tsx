@@ -4,27 +4,32 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm border font-mono text-[13px] uppercase tracking-[0.06em] transition-colors duration-120 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-neutral disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 font-semibold",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        primary:
+          "border-foreground bg-foreground text-neutral hover:border-[var(--brand-primary-action)] hover:bg-[var(--brand-primary-action)] hover:text-on-primary",
+        accent:
+          "border-[var(--brand-primary-action)] bg-[var(--brand-primary-action)] text-on-primary hover:underline",
         outline:
-          "border border-border bg-card text-foreground hover:bg-accent",
-        ghost: "text-foreground/80 hover:bg-accent hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-neutral",
+        link: "h-auto border-transparent bg-transparent p-0 text-[var(--brand-primary)] underline underline-offset-[3px] hover:text-foreground normal-case tracking-normal",
+        default:
+          "border-foreground bg-foreground text-neutral hover:border-[var(--brand-primary-action)] hover:bg-[var(--brand-primary-action)] hover:text-on-primary",
+        ghost:
+          "border-transparent bg-transparent text-foreground hover:underline normal-case",
+        secondary:
+          "border-border bg-transparent text-foreground hover:bg-foreground hover:text-neutral",
       },
       size: {
-        sm: "h-8 px-3 text-xs",
-        md: "h-10 px-4 py-2",
-        lg: "h-11 px-6 text-base",
+        md: "h-11 px-5",
+        sm: "h-9 px-4 text-[12px]",
+        lg: "h-11 px-5",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "primary",
       size: "md",
     },
   },
@@ -41,10 +46,12 @@ function Button({
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot : "button";
+  const resolvedVariant =
+    variant === "default" ? "primary" : variant === "ghost" ? "link" : variant;
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant: resolvedVariant, size, className }))}
       {...props}
     />
   );

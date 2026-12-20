@@ -1,0 +1,62 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Open source · TypeScript · by Erista",
+      "title": "The boring parts of business software, done once and done right.",
+      "subtitle": "Money, auth, ledgers, document numbers. {packages} packages and {subpaths} entry points, tested against a real database, written so people and AI agents can use them without guessing.",
+      "getStarted": "Get started",
+      "viewGithub": "View on GitHub"
+    },
+    "proof": {
+      "packages": "packages",
+      "entryPoints": "entry points",
+      "docPages": "doc pages",
+      "skills": "agent skills",
+      "footnote": "Generated from the repository on every build."
+    },
+    "problem": {
+      "title": "Every ERP team rebuilds the same ledger math.",
+      "body": "Rounding that drifts by a cent. Refresh tokens that never rotate. Document numbers that collide. Agents copy float literals from Stack Overflow. The bugs look familiar because the code is familiar.",
+      "commonLabel": "Common",
+      "eristackLabel": "Eristack"
+    },
+    "targets": {
+      "cheap": {
+        "title": "Cheap to implement",
+        "description": "Finish an integration in a few files: one skill, one guide, an optional adapter page."
+      },
+      "predictable": {
+        "title": "Predictable",
+        "description": "The same core in forms, APIs and tests. String-first money, explicit defaults, no silent coercion."
+      },
+      "reliable": {
+        "title": "Reliable",
+        "description": "Drizzle and a real database by default, real integration tests, hash-chained ledgers where audit matters."
+      },
+      "boundaries": {
+        "title": "Clear boundaries",
+        "description": "We export what you would otherwise copy. Your app owns its tables, UX and product rules."
+      }
+    },
+    "packages": {
+      "title": "{packages} packages. Pick the one you need."
+    },
+    "agents": {
+      "title": "Written for people and agents.",
+      "body": "Every package ships skills and recipes that coding agents load before writing code, so they reach for the library instead of reinventing it.",
+      "skillsCount": "{skills} agent skills"
+    },
+    "closing": {
+      "useIt": {
+        "title": "Use it",
+        "body": "Start with the docs. Everything is open and free.",
+        "button": "Read the docs"
+      },
+      "workWith": {
+        "title": "Work with the team behind it",
+        "body": "Eristack is built by Erista. If you want this level of care in your product, talk to us."
+      },
+      "communityLink": "Community"
+    }
+  }
+}

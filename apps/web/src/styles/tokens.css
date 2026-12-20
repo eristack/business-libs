@@ -1,0 +1,36 @@
+/* The Ledger — paper (light) and ink (dark) */
+:root {
+  --canvas: #f3f0e8;
+  --surface: #eae6db;
+  --surface-raised: #f8f6f0;
+  --foreground: #14130f;
+  --muted: #5a574d;
+  --border: #d3cebf;
+  --rule: #14130f;
+  --brand-primary: #b93511;
+  --brand-primary-action: #c93a14;
+  --on-primary: #ffffff;
+  --specimen-bg: #14130f;
+  --specimen-fg: #edeae0;
+  --band-bg: #14130f;
+  --band-fg: #f3f0e8;
+  --color-scheme: light;
+}
+
+.dark {
+  --canvas: #0e0e0c;
+  --surface: #161614;
+  --surface-raised: #1d1d1a;
+  --foreground: #edeae0;
+  --muted: #a39f93;
+  --border: #2b2a26;
+  --rule: #edeae0;
+  --brand-primary: #ff7a4d;
+  --brand-primary-action: #ff6a3d;
+  --on-primary: #14130f;
+  --specimen-bg: #1b1b18;
+  --specimen-fg: #edeae0;
+  --band-bg: #edeae0;
+  --band-fg: #0e0e0c;
+  --color-scheme: dark;
+}

@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "docs": "Docs",
+    "agents": "Agents",
+    "philosophy": "Filosofi",
+    "blog": "Blog",
+    "community": "Komunitas",
+    "roadmap": "Roadmap",
+    "menu": "Menu",
+    "close": "Tutup",
+    "locale": "Bahasa"
+  },
+  "footer": {
+    "builtByErista": "Dibangun oleh Erista",
+    "github": "GitHub",
+    "npm": "npm",
+    "workWithUs": "Kerja sama",
+    "merch": "Merch",
+    "roadmap": "Roadmap",
+    "community": "Komunitas",
+    "docs": "Docs",
+    "agents": "Agents",
+    "philosophy": "Filosofi",
+    "blog": "Blog",
+    "contributing": "Kontribusi",
+    "llmsTxt": "llms.txt",
+    "rss": "RSS",
+    "columns": {
+      "product": "Produk",
+      "company": "Perusahaan",
+      "openSource": "Open source",
+      "misc": "Lainnya"
+    }
+  },
+  "cta": {
+    "workWithErista": "Kerja sama dengan Erista →"
+  },
+  "common": {
+    "siteName": "Eristack",
+    "byErista": "oleh Erista",
+    "localeEn": "EN",
+    "localeId": "ID",
+    "localeEnFull": "English",
+    "localeIdFull": "Bahasa Indonesia",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "skipToContent": "Lompat ke konten",
+    "copyCode": "Salin",
+    "copiedCode": "Disalin"
+  },
+  "meta": {
+    "siteTagline": "Library bisnis enterprise untuk TypeScript",
+    "homeTitle": "Eristack — Library bisnis enterprise untuk TypeScript",
+    "homeDescription": "Library enterprise open source untuk money, timestamp, auth, document number, upload file S3, workflow AI, dan blok domain lain yang biasanya harus dibangun ulang di setiap stack bisnis.",
+    "philosophyTitle": "Cara kami membangun — Eristack",
+    "philosophyDescription": "Empat keyakinan dan tiga tradeoff jujur di balik library bisnis TypeScript Eristack."
+  }
+}

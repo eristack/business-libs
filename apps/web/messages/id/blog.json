@@ -1,0 +1,10 @@
+{
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Artikel panjang untuk tim yang menilai @eristack — bukan kebisingan changelog.",
+    "readMore": "Baca artikel",
+    "backToBlog": "Blog",
+    "englishOnly": "Hanya bahasa Inggris",
+    "empty": "Belum ada artikel."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "philosophy": {
+    "title": "Cara kami membangun.",
+    "intro": "Empat keyakinan dan tiga tradeoff jujur.",
+    "tenetsHeading": "Keyakinan",
+    "tradeoffsHeading": "Tradeoff",
+    "tenets": {
+      "one": {
+        "title": "Kebenaran bisnis di atas API yang pintar",
+        "body": "Money, session, dan kredensial punya hukumnya. Kami memilih benar dan membosankan, bukan yang pintar."
+      },
+      "two": {
+        "title": "Inject, jangan absorb",
+        "body": "Adapter memakai database, host, storage, dan rahasia Anda. Package tidak pernah memuat env atau membuka koneksi untuk Anda."
+      },
+      "three": {
+        "title": "Library, bukan platform",
+        "body": "Kami mengirim library yang tajam. Keputusan produk, UI chrome, dan infrastruktur tetap di aplikasi Anda."
+      },
+      "four": {
+        "title": "Dokumentasikan kontraknya",
+        "body": "Panduan hidup di samping kode. Jika perilaku tidak tertulis, berarti belum selesai. Rilis disengaja, berversi, dan dijelaskan."
+      }
+    },
+    "tradeoffs": {
+      "opinionated": {
+        "title": "Stack yang opinionated",
+        "body": "TypeScript, Drizzle, TanStack. Kami tidak mengejar setiap framework."
+      },
+      "early": {
+        "title": "Versi awal",
+        "body": "Package masih 0.x. Pin range, baca changelog. Perubahan breaking dikirim dengan pemetaan tertulis dari yang lama ke yang baru."
+      },
+      "product": {
+        "title": "Produk milik Anda",
+        "body": "Kami mengirim primitif dan kapabilitas, bukan ERP lengkap. Tabel dan kebijakan tetap milik Anda."
+      }
+    }
+  }
+}

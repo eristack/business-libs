@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "docs": "Docs",
+    "agents": "Agents",
+    "philosophy": "Philosophy",
+    "blog": "Blog",
+    "community": "Community",
+    "roadmap": "Roadmap",
+    "menu": "Menu",
+    "close": "Close",
+    "locale": "Language"
+  },
+  "footer": {
+    "builtByErista": "Built by Erista",
+    "github": "GitHub",
+    "npm": "npm",
+    "workWithUs": "Work with us",
+    "merch": "Merch",
+    "roadmap": "Roadmap",
+    "community": "Community",
+    "docs": "Docs",
+    "agents": "Agents",
+    "philosophy": "Philosophy",
+    "blog": "Blog",
+    "contributing": "Contributing",
+    "llmsTxt": "llms.txt",
+    "rss": "RSS",
+    "columns": {
+      "product": "Product",
+      "company": "Company",
+      "openSource": "Open source",
+      "misc": "Misc"
+    }
+  },
+  "cta": {
+    "workWithErista": "Work with Erista →"
+  },
+  "common": {
+    "siteName": "Eristack",
+    "byErista": "by Erista",
+    "localeEn": "EN",
+    "localeId": "ID",
+    "localeEnFull": "English",
+    "localeIdFull": "Bahasa Indonesia",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "skipToContent": "Skip to content",
+    "copyCode": "Copy",
+    "copiedCode": "Copied"
+  },
+  "meta": {
+    "siteTagline": "Enterprise business libraries for TypeScript",
+    "homeTitle": "Eristack — Enterprise business libraries for TypeScript",
+    "homeDescription": "Open enterprise libraries for money, timestamps, auth, document numbers, S3 file uploads, AI workflow, and the other domain building blocks business stacks take for granted.",
+    "philosophyTitle": "How we build — Eristack",
+    "philosophyDescription": "Four beliefs and three honest tradeoffs behind Eristack's TypeScript business libraries."
+  }
+}

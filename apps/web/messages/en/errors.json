@@ -1,0 +1,13 @@
+{
+  "notFound": {
+    "title": "Page not found.",
+    "body": "That page does not exist or has moved.",
+    "goHome": "Go home",
+    "viewDocs": "View docs"
+  },
+  "error": {
+    "title": "Something went wrong.",
+    "body": "This page hit an unexpected error. You can try again.",
+    "retry": "Try again"
+  }
+}
