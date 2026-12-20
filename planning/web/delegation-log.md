@@ -13,3 +13,8 @@ Purpose: data on how much work Composer takes off Claude for the web renewal.
 ## Runs
 | # | Task | Spec file | Composer in/out tokens | Diff (files, +lines) | Est. Claude spec tokens | Est. Claude review tokens | Est. avoided Claude output tokens | Corrections | Result |
 |---|------|-----------|------------------------|----------------------|-------------------------|---------------------------|-----------------------------------|-------------|--------|
+| 1 | Foundation: next-intl en/id, shadcn-style ui kit, configurable site and contact, shell, localized SEO | `spec1.md` (5,230 chars) | in 45,649 / out 19,538 (4,783 reasoning); cache read 1,511,680 | 40 files, 1,073 lines added (lockfile excluded), ~34.5k chars | ~1,300 | ~7,000 (acceptance reruns, `pnpm build`, read of 8 core files, eslint fix) | ~8,600 | 0 Composer corrections; 1 Claude fix (restored `eslint-config-next/typescript` rules dropped by the config rewrite) | typecheck, lint, test, build green |
+
+## Reading the data
+- Run 1: on output tokens alone the saving is small (about 8.6k avoided vs about 8.3k spent on spec and review). The real saving is elsewhere: Composer did the exploration and file moves (about 1.5M cache-read tokens that Claude never carried), and Composer tokens are cheaper than Claude tokens. Treat the net benefit as cost and context, not output tokens.
+- Delegation pays more as specs get reused (same pattern across many pages) and less for one-off scaffolding like this.
