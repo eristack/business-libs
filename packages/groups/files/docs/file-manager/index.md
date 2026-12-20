@@ -27,5 +27,5 @@ Production: **Drizzle + Postgres + S3**. Memory driver/store is **tests and Back
 3. [Production wiring](./wiring-production.md) — Postgres + S3 + Express + Vite  
 4. [Security](./security.md) + [Production checklist](./production-checklist.md) before go-live  
 
-Adapters: [HTTP](./http.md) · [Dev tools (React)](./dev-tools.md) · [Backseat](./backseat.md)
+Adapters: [HTTP](./http.md) · [Dev tools (React)](./dev-tools.md) · [Backseat](/docs/backseat/modules/file-manager)
 

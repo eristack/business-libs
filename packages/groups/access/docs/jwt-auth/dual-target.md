@@ -129,7 +129,7 @@ TanStack Query data hooks should call `await client.ensureAccessToken()` (or use
 ## Related
 
 - [Client & React](./client-and-react.md) — full client API
-- [Backseat adapter](./backseat.md) — store factories
+- [Backseat adapter](/docs/backseat/modules/jwt-auth) — store factories
 - [HTTP adapters](./http.md) — REST semantics
 - `@eristack/ai-knowledge#backseat-then-backend` — Horizon A/B overview
 

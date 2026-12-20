@@ -17,5 +17,5 @@ description: Package-unique defaults — full Backseat matrix in ai-knowledge up
 | Default `basePath` | `/epoch` |
 | Collection | `epoch.counters` |
 
-Wiring example: [Getting started — Backseat](./getting-started.md#backseat-prototype).
+Wiring example: [Getting started — Backseat](/docs/runtime/epoch/getting-started).
 

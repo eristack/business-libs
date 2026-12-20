@@ -60,4 +60,4 @@ pnpm dlx @tanstack/intent@latest load @eristack/ai-ticket-generator#ai-ticket-su
 3. Load package skills (`jwt-auth-core`, `qups-line`, …)
 4. On maintainer-bound bugs → ai-ticket-generator
 
-See [agent-workflow](./agent-workflow.md) for design targets and docs sync rules.
+See skill `@eristack/ai-knowledge#agent-workflow` for design targets and docs sync rules.

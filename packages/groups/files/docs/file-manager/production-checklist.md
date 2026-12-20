@@ -45,5 +45,5 @@ Before shipping file uploads to production:
 - [ ] Integration tests use `@eristack/files/file-manager/testing` — not memory in prod config
 - [ ] Staging bucket separate from production
 
-Horizon A: Backseat memory driver is **not** this checklist — see [Backseat](./backseat.md).
+Horizon A: Backseat memory driver is **not** this checklist — see [Backseat](/docs/backseat/modules/file-manager).
 
