@@ -112,6 +112,14 @@
       "sponsor": "Sponsor or contribute"
     }
   },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Long-form posts for teams evaluating @eristack — not changelog noise.",
+    "readMore": "Read post",
+    "backToBlog": "Blog",
+    "englishOnly": "English only",
+    "empty": "No posts yet."
+  },
   "philosophy": {
     "title": "How we build.",
     "intro": "Four beliefs and three honest tradeoffs.",

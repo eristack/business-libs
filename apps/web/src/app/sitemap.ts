@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { listBlogPosts } from "@/lib/blog";
+import { getBlogStore } from "@/lib/blog";
 import { getDocPackages, listDocs } from "@/lib/docs";
 import {
   absoluteSiteUrl,
@@ -31,7 +31,7 @@ const staticPaths = [
   "/roadmap",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries = staticPaths.flatMap((path) =>
     localizedEntries(path, {
       lastModified: new Date(),
@@ -40,11 +40,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  const posts = listBlogPosts().flatMap((post) =>
-    localizedEntries(post.href, {
-      lastModified: post.date ? new Date(post.date) : new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
+  const store = getBlogStore();
+  const slugPairs = await store.slugs();
+  const postEntries: MetadataRoute.Sitemap = await Promise.all(
+    slugPairs.map(async ({ locale, slug }) => {
+      const path = `blog/${slug}`;
+      const post = await store.get(locale, slug);
+      return {
+        url: absoluteSiteUrl(localePath(locale, path)),
+        alternates: { languages: languageAlternates(path) },
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+        lastModified: post?.date ? new Date(post.date) : new Date(),
+      };
     }),
   );
 
@@ -62,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   });
 
-  return [...staticEntries, ...posts, ...docEntries];
+  return [...staticEntries, ...postEntries, ...docEntries];
 }
