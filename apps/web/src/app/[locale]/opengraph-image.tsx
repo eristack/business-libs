@@ -46,7 +46,7 @@ export default async function OgImage({ params }: OgImageProps) {
           style={{
             marginTop: 16,
             width: 120,
-            height: 3,
+            height: 2,
             backgroundColor: brandColors.light.brandPrimary,
           }}
         />
@@ -54,7 +54,7 @@ export default async function OgImage({ params }: OgImageProps) {
           style={{
             marginTop: 24,
             maxWidth: 900,
-            fontSize: 32,
+            fontSize: 30,
             lineHeight: 1.35,
             color: brandColors.light.foreground,
           }}
@@ -64,7 +64,9 @@ export default async function OgImage({ params }: OgImageProps) {
         <div
           style={{
             marginTop: 48,
-            fontSize: 22,
+            fontSize: 18,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
             color: brandColors.light.muted,
           }}
         >

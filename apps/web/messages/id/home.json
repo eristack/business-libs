@@ -1,11 +1,27 @@
 {
   "home": {
+    "sections": {
+      "problem": "01 / Masalahnya",
+      "targets": "02 / Standar yang kami pegang",
+      "packages": "03 / Package",
+      "agents": "04 / Untuk agent"
+    },
     "hero": {
-      "eyebrow": "Open source · TypeScript · oleh Erista",
+      "eyebrow": "Open source / TypeScript / oleh Erista",
       "title": "Bagian membosankan dari software bisnis, dikerjakan sekali dengan benar.",
       "subtitle": "Money, auth, ledger, document number. {packages} package dan {subpaths} entry point, diuji pada database nyata, ditulis agar manusia dan AI agent bisa memakainya tanpa menebak.",
       "getStarted": "Mulai",
-      "viewGithub": "Lihat di GitHub"
+      "viewGithub": "Lihat di GitHub",
+      "specimenCaption": "Fig. 1 / money.ts",
+      "result": {
+        "caption": "Hasil",
+        "line": "Baris",
+        "usd": "USD",
+        "net": "Net",
+        "tax": "Pajak 11%",
+        "total": "Total",
+        "allocate": "Alokasi / 3"
+      }
     },
     "proof": {
       "packages": "package",
@@ -39,24 +55,23 @@
       }
     },
     "packages": {
-      "title": "{packages} package. Pilih yang Anda butuhkan."
+      "title": "{packages} package. Pilih yang Anda butuhkan.",
+      "colPackage": "Package",
+      "colDescription": "Untuk apa",
+      "colVersion": "Versi",
+      "colEntryPoints": "Entry point"
     },
     "agents": {
       "title": "Ditulis untuk manusia dan agent.",
       "body": "Setiap package menyertakan skill dan recipe yang coding agent muat sebelum menulis kode, agar mereka memakai library ini alih-alih menciptakan ulang.",
-      "skillsCount": "{skills} agent skill"
+      "skillsCount": "agent skill",
+      "specimenCaption": "intent load",
+      "llmsLink": "llms.txt"
     },
     "closing": {
-      "useIt": {
-        "title": "Pakai",
-        "body": "Mulai dari docs. Semuanya terbuka dan gratis.",
-        "button": "Baca docs"
-      },
-      "workWith": {
-        "title": "Kerja sama dengan tim di baliknya",
-        "body": "Eristack dibangun oleh Erista. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami."
-      },
-      "communityLink": "Komunitas"
+      "sectionLabel": "05 / Kerja sama dengan kami",
+      "title": "Ingin standar perawatan ini di produk Anda?",
+      "sponsorLink": "Sponsor atau kontribusi"
     }
   }
 }

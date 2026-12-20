@@ -1,21 +1,27 @@
 import { getTranslations } from "next-intl/server";
 import { ContactCta } from "@/components/contact-cta";
+import { Section } from "@/components/ui/section";
 import { siteConfig } from "@/lib/site-config";
 
 export async function WorkClosing() {
   const t = await getTranslations("work.closing");
 
   return (
-    <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <ContactCta className="h-11 px-6 text-base" />
-      <a
-        href={siteConfig.erista}
-        className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-        target="_blank"
-        rel="noreferrer"
-      >
-        {t("eristaLink")}
-      </a>
-    </div>
+    <Section tone="inverted" strong={false}>
+      <h2 className="type-display-l text-band-fg max-w-[20ch]">
+        {t("title")}
+      </h2>
+      <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+        <ContactCta size="md" />
+        <a
+          href={siteConfig.erista}
+          className="type-data text-band-fg/80 hover:text-band-fg hover:underline"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t("eristaLink")} →
+        </a>
+      </div>
+    </Section>
   );
 }

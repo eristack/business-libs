@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { LedgerErrorPage } from "@/components/ledger-error-page";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import { Link } from "@/i18n/navigation";
 
 type LocaleErrorProps = {
   error: Error & { digest?: string };
@@ -13,14 +14,19 @@ export default function LocaleError({ reset }: LocaleErrorProps) {
   const t = useTranslations("error");
 
   return (
-    <Container className="py-16 sm:py-24">
-      <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-        {t("title")}
-      </h1>
-      <p className="mt-4 max-w-xl text-muted-foreground">{t("body")}</p>
-      <Button type="button" className="mt-8" onClick={() => reset()}>
-        {t("retry")}
-      </Button>
-    </Container>
+    <LedgerErrorPage
+      display={t("display")}
+      body={t("body")}
+      actions={
+        <>
+          <Button type="button" variant="link" size="md" onClick={() => reset()}>
+            {t("retry")}
+          </Button>
+          <Button variant="link" size="md" asChild>
+            <Link href="/">{t("goHome")}</Link>
+          </Button>
+        </>
+      }
+    />
   );
 }

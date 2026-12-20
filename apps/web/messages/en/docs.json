@@ -1,8 +1,48 @@
 {
+  "docsMeta": {
+    "hubTitle": "Documentation — Eristack",
+    "hubDescription": "Package guides from the monorepo — open a library for overview, install lines, and every markdown page the site renders in production."
+  },
   "docsHub": {
+    "label": "Docs",
+    "title": "Documentation.",
+    "lede": "Markdown lives next to each package under packages/*/docs. Pick a library below — same source the site renders in production.",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "npm": "npm",
+    "empty": "No published docs found in the monorepo.",
     "subLibraries": "Sub-libraries"
   },
+  "docsPackage": {
+    "installCaption": "Install",
+    "metaVersion": "v{version}",
+    "metaPages": "{count, plural, one {# page} other {# pages}}",
+    "metaSkills": "{count, plural, one {# skill} other {# skills}}",
+    "subLibrariesTitle": "Sub-libraries",
+    "tableName": "Name",
+    "tableGuide": "Guide",
+    "tablePages": "Pages"
+  },
+  "docsArticle": {
+    "breadcrumbDocs": "Docs",
+    "editGitHub": "Edit on GitHub",
+    "viewMarkdown": "View as markdown",
+    "overviewNav": "Overview"
+  },
+  "docsNav": {
+    "allPackages": "All packages",
+    "contents": "Contents",
+    "close": "Close",
+    "pagesLabel": "Pages in this library"
+  },
+  "docsPager": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "docsOnPage": {
+    "title": "On this page"
+  },
   "callout": {
+    "agent": "Agent",
     "note": "Note",
     "warning": "Warning",
     "tip": "Tip"

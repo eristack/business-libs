@@ -4,6 +4,8 @@
     "metaDescription": "Principles and open backlog items for @eristack packages. Direction, not a calendar.",
     "title": "Roadmap.",
     "subtitle": "Direction, not a calendar.",
+    "sectionPrinciples": "01 / Principles",
+    "sectionOpenWork": "02 / Open work",
     "principlesHeading": "Principles",
     "openWorkHeading": "Open work",
     "principles": {
@@ -30,7 +32,14 @@
     },
     "openWork": {
       "priorityLabel": "Priority {priority}",
-      "footnote": "Generated from the repository backlog on every build."
+      "footnote": "Generated from the repository backlog on every build.",
+      "columns": {
+        "priority": "Priority",
+        "id": "ID",
+        "title": "Title",
+        "kind": "Kind",
+        "package": "Package"
+      }
     }
   }
 }

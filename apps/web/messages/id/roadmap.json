@@ -4,6 +4,8 @@
     "metaDescription": "Prinsip dan item backlog terbuka untuk package @eristack. Arah, bukan kalender.",
     "title": "Roadmap.",
     "subtitle": "Arah, bukan kalender.",
+    "sectionPrinciples": "01 / Prinsip",
+    "sectionOpenWork": "02 / Pekerjaan terbuka",
     "principlesHeading": "Prinsip",
     "openWorkHeading": "Pekerjaan terbuka",
     "principles": {
@@ -30,7 +32,14 @@
     },
     "openWork": {
       "priorityLabel": "Prioritas {priority}",
-      "footnote": "Dibuat dari backlog repositori pada setiap build."
+      "footnote": "Dibuat dari backlog repositori pada setiap build.",
+      "columns": {
+        "priority": "Prioritas",
+        "id": "ID",
+        "title": "Judul",
+        "kind": "Jenis",
+        "package": "Package"
+      }
     }
   }
 }

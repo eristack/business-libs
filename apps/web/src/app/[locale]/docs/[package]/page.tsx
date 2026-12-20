@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { DocsArticle } from "@/components/docs/docs-article";
+import { DocsPackageIndex } from "@/components/docs/docs-package-index";
 import type { AppLocale } from "@/i18n/routing";
-import { DocsPackageFolders } from "@/components/docs/docs-package-folders";
 import { getDoc, isDocPackageSlug, listDocsInNavOrder } from "@/lib/docs";
 import { getPackage } from "@/lib/site-data";
 import { docsPageMetadata } from "@/lib/seo";
@@ -34,17 +33,14 @@ export default async function DocsPackageIndexPage({ params }: PageProps) {
   const pkg = getPackage(packageSlug)!;
 
   return (
-    <>
-      <DocsArticle
-        locale={locale as AppLocale}
-        packageSlug={packageSlug}
-        title={doc.title}
-        description={doc.description}
-        slug={doc.slug}
-        content={doc.content}
-        pages={listDocsInNavOrder(packageSlug)}
-      />
-      <DocsPackageFolders packageSlug={packageSlug} nav={pkg.nav} />
-    </>
+    <DocsPackageIndex
+      locale={locale as AppLocale}
+      packageSlug={packageSlug}
+      title={doc.title}
+      description={doc.description}
+      content={doc.content}
+      pages={listDocsInNavOrder(packageSlug)}
+      nav={pkg.nav}
+    />
   );
 }

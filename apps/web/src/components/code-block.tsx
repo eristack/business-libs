@@ -28,20 +28,15 @@ export async function CodeBlock({
 
   return (
     <figure
-      className={cn(
-        "marketing-code-block docs-code-block overflow-hidden rounded-xl border border-border bg-card shadow-sm",
-        className,
-      )}
+      className={cn("specimen docs-code-block overflow-hidden", className)}
     >
       {label ? (
-        <div className="border-b border-border bg-surface-raised/80 px-4 py-2 font-mono text-xs text-muted-foreground">
-          {label}
-        </div>
+        <figcaption className="specimen__caption px-5 pt-4">{label}</figcaption>
       ) : null}
       <div className="relative">
         <CodeBlockCopy code={source} />
         <div
-          className="marketing-code-block__inner overflow-x-auto p-4 text-[13.5px] leading-[1.7]"
+          className="overflow-x-auto px-5 pb-5 text-[13.5px] leading-[1.7]"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>

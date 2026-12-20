@@ -5,14 +5,14 @@ export async function MerchTeaser() {
   const t = await getTranslations("community.merchTeaser");
 
   return (
-    <p className="text-center text-sm text-muted-foreground">
-      {t("text")}{" "}
+    <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5">
+      <p className="text-sm text-muted">{t("text")}</p>
       <Link
         href="/merch"
-        className="font-medium text-foreground underline-offset-4 hover:underline"
+        className="type-data text-[var(--brand-primary)] hover:underline"
       >
-        {t("link")}
+        {t("link")} →
       </Link>
-    </p>
+    </div>
   );
 }

@@ -1,10 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { maintainers } from "@/lib/community-content";
 import { siteConfig } from "@/lib/site-config";
 
@@ -12,44 +6,50 @@ export async function WhoBehind() {
   const t = await getTranslations("community.behind");
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t("erista.title")}</CardTitle>
-          <CardDescription className="text-[15px] leading-relaxed">
-            {t("erista.body")}
-          </CardDescription>
+    <ul className="divide-y divide-border">
+      <li className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12 sm:gap-6">
+        <div className="sm:col-span-3">
+          <p className="type-display-m text-[1.75rem]">{t("erista.title")}</p>
+          <p className="type-data mt-1 text-muted">{t("erista.role")}</p>
+        </div>
+        <p className="text-base leading-relaxed text-muted sm:col-span-7">
+          {t("erista.body")}
+        </p>
+        <p className="type-data sm:col-span-2 sm:text-right">
           <a
             href={siteConfig.erista}
-            className="mt-2 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="text-[var(--brand-primary)] hover:underline"
             target="_blank"
             rel="noreferrer"
           >
             erista.id
           </a>
-        </CardHeader>
-      </Card>
+        </p>
+      </li>
       {maintainers.map((person) => (
-        <Card key={person.name}>
-          <CardHeader>
-            <CardTitle className="text-base">{person.name}</CardTitle>
-            <CardDescription className="text-sm">
-              {person.role} · {person.company}
-            </CardDescription>
-            <CardDescription className="text-[15px] leading-relaxed">
-              {t(person.bioKey)}
-            </CardDescription>
+        <li
+          key={person.name}
+          className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12 sm:gap-6"
+        >
+          <div className="sm:col-span-3">
+            <p className="type-display-m text-[1.75rem]">{person.name}</p>
+            <p className="type-data mt-1 text-muted">{person.role}</p>
+          </div>
+          <p className="text-base leading-relaxed text-muted sm:col-span-7">
+            {t(person.bioKey)}
+          </p>
+          <p className="type-data sm:col-span-2 sm:text-right">
             <a
               href={person.github}
-              className="mt-2 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+              className="text-[var(--brand-primary)] hover:underline"
               target="_blank"
               rel="noreferrer"
             >
               github.com/eristack
             </a>
-          </CardHeader>
-        </Card>
+          </p>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

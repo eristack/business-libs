@@ -4,6 +4,9 @@
     "metaDescription": "Erista builds websites, apps, and custom software from Surabaya. Engagements from discovery through handover.",
     "title": "Work with the team behind Eristack.",
     "subtitle": "Eristack is built by Erista, a software studio in Surabaya, Indonesia. If you want this level of care in your product, talk to us.",
+    "sectionBuilds": "01 / What Erista builds",
+    "sectionEngagement": "02 / How an engagement works",
+    "sectionTrust": "03 / Why trust it",
     "buildsHeading": "What Erista builds",
     "engagementHeading": "How an engagement works",
     "trustHeading": "Why trust it",
@@ -52,11 +55,17 @@
       }
     },
     "trust": {
+      "strip": {
+        "packages": "packages",
+        "docPages": "doc pages",
+        "skills": "agent skills"
+      },
       "packages": "{packages} open packages, tested against a real database.",
       "docs": "Documentation and agent skills generated from the code.",
       "opensource": "Everything on this site is open source."
     },
     "closing": {
+      "title": "Want this level of care in your product?",
       "eristaLink": "erista.id"
     }
   }

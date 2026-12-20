@@ -15,6 +15,7 @@ import {
 } from "@/lib/doc-links.mjs";
 import { rehypeDocsCallouts } from "@/lib/rehype-docs-callouts";
 import { rehypeDocsDiagram } from "@/lib/rehype-docs-diagram";
+import { rehypeProseHeadingAnchors } from "@/lib/rehype-prose-heading-anchors";
 import { cn } from "@/lib/cn";
 import siteDataJson from "@/generated/site-data.json";
 import type { AppLocale } from "@/i18n/routing";
@@ -82,6 +83,31 @@ function normalizeDocHeadingTitle(value: string) {
     .toLowerCase();
 }
 
+function rehypeSpecimenCodeFigures() {
+  return (tree: Root) => {
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "figure") return;
+      const props = node.properties ?? {};
+      const isPretty =
+        props.dataRehypePrettyCodeFigure !== undefined ||
+        props["data-rehype-pretty-code-figure"] !== undefined;
+      if (!isPretty) return;
+
+      const existing = props.className;
+      const classes: string[] = [];
+      if (Array.isArray(existing)) {
+        for (const item of existing) classes.push(String(item));
+      } else if (existing != null) {
+        classes.push(String(existing));
+      }
+      node.properties = {
+        ...props,
+        className: [...new Set([...classes, "specimen", "docs-code-block"])],
+      };
+    });
+  };
+}
+
 /** The page header renders the only h1: drop a body h1 that repeats the title, demote any other body h1 (fence-aware). */
 export function stripDuplicateLeadingH1(content: string, pageTitle: string) {
   const lines = content.split("\n");
@@ -129,6 +155,7 @@ export async function Markdown({
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(rehypeProseHeadingAnchors)
     .use(rehypeRewriteDocLinks, linkContext)
     .use(rehypeDocsCallouts)
     .use(rehypeDocsDiagram)
@@ -137,9 +164,10 @@ export async function Markdown({
         dark: codeTheme.dark,
         light: codeTheme.light,
       },
-      keepBackground: true,
+      keepBackground: false,
       defaultLang: "ts",
     })
+    .use(rehypeSpecimenCodeFigures)
     .use(rehypeStringify)
     .process(content);
 

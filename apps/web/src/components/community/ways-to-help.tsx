@@ -1,14 +1,9 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { DefinitionList } from "@/components/ui/definition-list";
 import { siteConfig } from "@/lib/site-config";
 
-const CARD_KEYS = ["star", "contribute", "ticket", "sponsor"] as const;
+const ITEM_KEYS = ["star", "contribute", "ticket", "sponsor"] as const;
 
 export async function WaysToHelp() {
   const t = await getTranslations("community.ways");
@@ -17,7 +12,7 @@ export async function WaysToHelp() {
     contributing: (chunks: ReactNode) => (
       <a
         href={`${siteConfig.github}/blob/main/CONTRIBUTING.md`}
-        className="text-primary underline-offset-4 hover:underline"
+        className="text-[var(--brand-primary)] underline-offset-2 hover:underline"
         target="_blank"
         rel="noreferrer"
       >
@@ -27,7 +22,7 @@ export async function WaysToHelp() {
     issues: (chunks: ReactNode) => (
       <a
         href={`${siteConfig.github}/issues`}
-        className="text-primary underline-offset-4 hover:underline"
+        className="text-[var(--brand-primary)] underline-offset-2 hover:underline"
         target="_blank"
         rel="noreferrer"
       >
@@ -35,14 +30,14 @@ export async function WaysToHelp() {
       </a>
     ),
     ticketgen: (chunks: ReactNode) => (
-      <code className="rounded bg-surface-raised px-1 py-0.5 font-mono text-xs">
+      <code className="rounded-sm bg-surface px-1.5 py-0.5 font-mono text-[0.9em]">
         {chunks}
       </code>
     ),
     email: (chunks: ReactNode) => (
       <a
         href={`mailto:${siteConfig.partnersEmail}`}
-        className="text-primary underline-offset-4 hover:underline"
+        className="text-[var(--brand-primary)] underline-offset-2 hover:underline"
       >
         {chunks}
       </a>
@@ -50,7 +45,7 @@ export async function WaysToHelp() {
     github: (chunks: ReactNode) => (
       <a
         href={siteConfig.github}
-        className="text-primary underline-offset-4 hover:underline"
+        className="text-[var(--brand-primary)] underline-offset-2 hover:underline"
         target="_blank"
         rel="noreferrer"
       >
@@ -60,7 +55,7 @@ export async function WaysToHelp() {
     npm: (chunks: ReactNode) => (
       <a
         href={siteConfig.npmOrg}
-        className="text-primary underline-offset-4 hover:underline"
+        className="text-[var(--brand-primary)] underline-offset-2 hover:underline"
         target="_blank"
         rel="noreferrer"
       >
@@ -69,18 +64,60 @@ export async function WaysToHelp() {
     ),
   };
 
+  const asideFor = (key: (typeof ITEM_KEYS)[number]) => {
+    switch (key) {
+      case "star":
+        return (
+          <a
+            href={siteConfig.github}
+            className="text-[var(--brand-primary)] uppercase hover:underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t(`${key}.action`)}
+          </a>
+        );
+      case "contribute":
+        return (
+          <a
+            href={`${siteConfig.github}/blob/main/CONTRIBUTING.md`}
+            className="text-[var(--brand-primary)] uppercase hover:underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t(`${key}.action`)}
+          </a>
+        );
+      case "ticket":
+        return (
+          <a
+            href={`${siteConfig.github}/issues`}
+            className="text-[var(--brand-primary)] uppercase hover:underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t(`${key}.action`)}
+          </a>
+        );
+      case "sponsor":
+        return (
+          <a
+            href={`mailto:${siteConfig.partnersEmail}`}
+            className="text-[var(--brand-primary)] uppercase hover:underline"
+          >
+            {t(`${key}.action`)}
+          </a>
+        );
+    }
+  };
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {CARD_KEYS.map((key) => (
-        <Card key={key}>
-          <CardHeader>
-            <CardTitle className="text-base">{t(`${key}.title`)}</CardTitle>
-            <CardDescription className="text-[15px] leading-relaxed">
-              {t.rich(`${key}.body`, linkTags)}
-            </CardDescription>
-          </CardHeader>
-        </Card>
-      ))}
-    </div>
+    <DefinitionList
+      items={ITEM_KEYS.map((key) => ({
+        term: t(`${key}.title`),
+        body: t.rich(`${key}.body`, linkTags),
+        aside: asideFor(key),
+      }))}
+    />
   );
 }

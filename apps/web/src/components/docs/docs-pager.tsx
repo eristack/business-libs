@@ -1,14 +1,23 @@
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocMeta } from "@/lib/docs";
 import { pageNavLabel } from "@/lib/doc-nav";
 
 type DocsPagerProps = {
   pages: DocMeta[];
   currentSlug: string;
+  overviewLabel?: string;
 };
 
-export function DocsPager({ pages, currentSlug }: DocsPagerProps) {
+export async function DocsPager({
+  pages,
+  currentSlug,
+  overviewLabel,
+}: DocsPagerProps) {
+  const t = await getTranslations("docsPager");
+  const tArticle = await getTranslations("docsArticle");
+  const overview = overviewLabel ?? tArticle("overviewNav");
+
   const index = pages.findIndex((page) => page.slug === currentSlug);
   if (index === -1) return null;
 
@@ -18,35 +27,30 @@ export function DocsPager({ pages, currentSlug }: DocsPagerProps) {
   if (!prev && !next) return null;
 
   return (
-    <nav className="mt-12 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+    <nav
+      aria-label="Documentation pages"
+      className="mt-12 border-t border-rule pt-0"
+    >
       {prev ? (
         <Link
           href={prev.href}
-          className="group rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/30"
+          className="group flex flex-col gap-1 border-b border-border py-5 transition-colors duration-120 hover:underline"
         >
-          <p className="flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-muted">
-            <ArrowLeft className="size-3" aria-hidden />
-            Previous
-          </p>
-          <p className="mt-1 text-sm font-semibold text-foreground">
-            {pageNavLabel(prev)}
-          </p>
+          <span className="type-label">{t("previous")}</span>
+          <span className="font-serif text-xl leading-snug text-foreground">
+            {pageNavLabel(prev, overview)}
+          </span>
         </Link>
-      ) : (
-        <div />
-      )}
+      ) : null}
       {next ? (
         <Link
           href={next.href}
-          className="group rounded-xl border border-border bg-surface p-4 text-right transition-colors hover:border-primary/30 sm:justify-self-end"
+          className="group flex flex-col gap-1 border-b border-border py-5 text-right transition-colors duration-120 hover:underline"
         >
-          <p className="flex items-center justify-end gap-1 text-xs font-medium uppercase tracking-wide text-muted">
-            Next
-            <ArrowRight className="size-3" aria-hidden />
-          </p>
-          <p className="mt-1 text-sm font-semibold text-foreground">
-            {pageNavLabel(next)}
-          </p>
+          <span className="type-label">{t("next")}</span>
+          <span className="font-serif text-xl leading-snug text-foreground">
+            {pageNavLabel(next, overview)}
+          </span>
         </Link>
       ) : null}
     </nav>

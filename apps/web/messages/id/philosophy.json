@@ -2,8 +2,12 @@
   "philosophy": {
     "title": "Cara kami membangun.",
     "intro": "Empat keyakinan dan tiga tradeoff jujur.",
-    "tenetsHeading": "Keyakinan",
-    "tradeoffsHeading": "Tradeoff",
+    "sections": {
+      "beliefs": "01 / Keyakinan",
+      "tradeoffs": "02 / Tradeoff"
+    },
+    "tradeoffsColTitle": "Tradeoff",
+    "tradeoffsColBody": "Artinya",
     "tenets": {
       "one": {
         "title": "Kebenaran bisnis di atas API yang pintar",

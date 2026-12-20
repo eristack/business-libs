@@ -1,5 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TCell,
+  THead,
+  THeaderCell,
+  TRow,
+} from "@/components/ui/data-table";
 import { siteData } from "@/lib/site-data";
 
 export async function RoadmapOpenWork() {
@@ -14,35 +21,43 @@ export async function RoadmapOpenWork() {
   const priorities = [...byPriority.keys()].sort((a, b) => a - b);
 
   return (
-    <div className="flex flex-col gap-10">
-      {priorities.map((priority) => (
-        <section key={priority}>
-          <h3 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-            {t("priorityLabel", { priority })}
-          </h3>
-          <ul className="mt-4 flex flex-col gap-3">
+    <div className="flex flex-col gap-6">
+      <Table>
+        <THead>
+          <tr>
+            <THeaderCell>{t("columns.priority")}</THeaderCell>
+            <THeaderCell>{t("columns.id")}</THeaderCell>
+            <THeaderCell>{t("columns.title")}</THeaderCell>
+            <THeaderCell className="hidden md:table-cell">
+              {t("columns.kind")}
+            </THeaderCell>
+            <THeaderCell className="hidden md:table-cell">
+              {t("columns.package")}
+            </THeaderCell>
+          </tr>
+        </THead>
+        {priorities.map((priority, groupIndex) => (
+          <tbody
+            key={priority}
+            className={groupIndex > 0 ? "border-t-2 border-rule" : undefined}
+          >
             {byPriority.get(priority)!.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-xl border border-border bg-card px-4 py-3"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary">{item.kind}</Badge>
-                  {item.package ? (
-                    <Badge variant="outline" className="font-mono text-xs">
-                      {item.package}
-                    </Badge>
-                  ) : null}
-                </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-foreground">
-                  {item.title}
-                </p>
-              </li>
+              <TRow key={item.id}>
+                <TCell className="type-data text-muted">{priority}</TCell>
+                <TCell className="font-mono text-[13px]">{item.id}</TCell>
+                <TCell className="text-foreground">{item.title}</TCell>
+                <TCell priority="low">
+                  <Badge>{item.kind}</Badge>
+                </TCell>
+                <TCell priority="low" className="font-mono text-[13px] text-muted">
+                  {item.package ?? "—"}
+                </TCell>
+              </TRow>
             ))}
-          </ul>
-        </section>
-      ))}
-      <p className="text-sm text-muted-foreground">{t("footnote")}</p>
+          </tbody>
+        ))}
+      </Table>
+      <p className="text-sm text-muted">{t("footnote")}</p>
     </div>
   );
 }

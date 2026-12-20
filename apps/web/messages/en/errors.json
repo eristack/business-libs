@@ -1,13 +1,16 @@
 {
   "notFound": {
+    "display": "404",
     "title": "Page not found.",
     "body": "That page does not exist or has moved.",
     "goHome": "Go home",
     "viewDocs": "View docs"
   },
   "error": {
+    "display": "Error",
     "title": "Something went wrong.",
     "body": "This page hit an unexpected error. You can try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "goHome": "Go home"
   }
 }

@@ -1,53 +1,54 @@
 "use client";
 
+import * as Dialog from "@radix-ui/react-dialog";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Menu } from "lucide-react";
-import { DocsLibraryPicker } from "@/components/docs/docs-library-picker";
+import { Button } from "@/components/ui/button";
 import { DocsNavTree } from "@/components/docs/docs-nav-tree";
-import type { DocsLibraryOption } from "@/components/docs/docs-library-picker";
 import type { DocNavSection } from "@/lib/docs";
 
 type DocsMobileNavProps = {
-  packageSlug: string;
-  packageTitle: string;
   sections: DocNavSection[];
-  libraryOptions: DocsLibraryOption[];
-  version: string;
-  npmHref: string;
+  overviewLabel: string;
 };
 
 export function DocsMobileNav({
-  packageSlug,
-  packageTitle,
   sections,
-  libraryOptions,
-  version,
-  npmHref,
+  overviewLabel,
 }: DocsMobileNavProps) {
+  const t = useTranslations("docsNav");
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mb-6 lg:hidden">
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between rounded-xl border border-border bg-surface px-3 py-2.5 text-sm font-medium text-foreground"
-      >
-        <span>{packageTitle} · On this page</span>
-        <Menu className="size-4 text-muted" aria-hidden />
-      </button>
-      {open ? (
-        <div className="mt-3 space-y-4 rounded-xl border border-border bg-surface-raised p-4">
-          <DocsLibraryPicker
-            packageSlug={packageSlug}
-            options={libraryOptions}
-            version={version}
-            npmHref={npmHref}
-            className="max-w-full"
-          />
-          <DocsNavTree sections={sections} onNavigate={() => setOpen(false)} />
-        </div>
-      ) : null}
+    <div className="mb-8 lg:hidden">
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Trigger asChild>
+          <Button variant="outline" size="sm" className="w-full justify-between">
+            {t("contents")}
+          </Button>
+        </Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-neutral/80" />
+          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto border-t border-rule bg-neutral p-5 outline-none">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <Dialog.Title className="type-label">{t("contents")}</Dialog.Title>
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  className="type-label text-[var(--brand-primary)] hover:underline"
+                >
+                  {t("close")}
+                </button>
+              </Dialog.Close>
+            </div>
+            <DocsNavTree
+              sections={sections}
+              overviewLabel={overviewLabel}
+              onNavigate={() => setOpen(false)}
+            />
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   );
 }

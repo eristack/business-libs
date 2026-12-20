@@ -1,11 +1,27 @@
 {
   "home": {
+    "sections": {
+      "problem": "01 / The problem",
+      "targets": "02 / What we hold ourselves to",
+      "packages": "03 / Packages",
+      "agents": "04 / For agents"
+    },
     "hero": {
-      "eyebrow": "Open source · TypeScript · by Erista",
+      "eyebrow": "Open source / TypeScript / by Erista",
       "title": "The boring parts of business software, done once and done right.",
       "subtitle": "Money, auth, ledgers, document numbers. {packages} packages and {subpaths} entry points, tested against a real database, written so people and AI agents can use them without guessing.",
       "getStarted": "Get started",
-      "viewGithub": "View on GitHub"
+      "viewGithub": "View on GitHub",
+      "specimenCaption": "Fig. 1 / money.ts",
+      "result": {
+        "caption": "Result",
+        "line": "Line",
+        "usd": "USD",
+        "net": "Net",
+        "tax": "Tax 11%",
+        "total": "Total",
+        "allocate": "Allocate / 3"
+      }
     },
     "proof": {
       "packages": "packages",
@@ -39,24 +55,23 @@
       }
     },
     "packages": {
-      "title": "{packages} packages. Pick the one you need."
+      "title": "{packages} packages. Pick the one you need.",
+      "colPackage": "Package",
+      "colDescription": "What it is for",
+      "colVersion": "Version",
+      "colEntryPoints": "Entry points"
     },
     "agents": {
       "title": "Written for people and agents.",
       "body": "Every package ships skills and recipes that coding agents load before writing code, so they reach for the library instead of reinventing it.",
-      "skillsCount": "{skills} agent skills"
+      "skillsCount": "agent skills",
+      "specimenCaption": "intent load",
+      "llmsLink": "llms.txt"
     },
     "closing": {
-      "useIt": {
-        "title": "Use it",
-        "body": "Start with the docs. Everything is open and free.",
-        "button": "Read the docs"
-      },
-      "workWith": {
-        "title": "Work with the team behind it",
-        "body": "Eristack is built by Erista. If you want this level of care in your product, talk to us."
-      },
-      "communityLink": "Community"
+      "sectionLabel": "05 / Work with us",
+      "title": "Want this level of care in your product?",
+      "sponsorLink": "Sponsor or contribute"
     }
   }
 }

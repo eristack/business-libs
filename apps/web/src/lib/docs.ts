@@ -181,3 +181,43 @@ export function allMdStaticParams(): Array<{
   }
   return params;
 }
+
+export type DocHeading = {
+  id: string;
+  text: string;
+  level: 2 | 3;
+};
+
+/** h2/h3 from markdown body (fence-aware); ids match rehype-slug (github-slugger style is close enough for in-page nav). */
+export function extractDocHeadings(markdown: string): DocHeading[] {
+  const headings: DocHeading[] = [];
+  const lines = markdown.split("\n");
+  let inFence = false;
+
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+
+    const match = line.match(/^(#{2,3})\s+(.+?)\s*$/);
+    if (!match) continue;
+
+    const level = match[1].length as 2 | 3;
+    const text = match[2].replace(/\s+#*\s*$/, "").trim();
+    const id = slugifyHeading(text);
+    if (id) headings.push({ id, text, level });
+  }
+
+  return headings;
+}
+
+function slugifyHeading(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}

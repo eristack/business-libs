@@ -4,35 +4,48 @@
     "metaDescription": "Ways to help, who stewards the monorepo, and support options for teams using Eristack in production.",
     "title": "Community.",
     "subtitle": "Eristack is built in the open. Here is how to be part of it.",
+    "sectionWays": "01 / Ways to help",
+    "sectionBehind": "02 / Who is behind it",
+    "sectionSupport": "03 / Support",
     "waysHeading": "Ways to help",
     "behindHeading": "Who is behind it",
     "supportHeading": "Support",
     "ways": {
       "star": {
         "title": "Star and share",
-        "body": "Stars and npm downloads help other teams find the libraries. Share <github>GitHub</github> or <npm>npm</npm> when Eristack fits your stack."
+        "body": "Stars and npm downloads help other teams find the libraries. Share <github>GitHub</github> or <npm>npm</npm> when Eristack fits your stack.",
+        "action": "GitHub"
       },
       "contribute": {
         "title": "Contribute",
-        "body": "Read <contributing>CONTRIBUTING.md</contributing>, run pnpm check, and open a focused PR. Docs and skills stay in the same branch as code."
+        "body": "Read <contributing>CONTRIBUTING.md</contributing>, run pnpm check, and open a focused PR. Docs and skills stay in the same branch as code.",
+        "action": "Contributing"
       },
       "ticket": {
         "title": "File a clear ticket",
-        "body": "Use <issues>GitHub issues</issues> with repro steps. <ticketgen>@eristack/ai-ticket-generator</ticketgen> writes portable bug and suggestion reports agents can act on."
+        "body": "Use <issues>GitHub issues</issues> with repro steps. <ticketgen>@eristack/ai-ticket-generator</ticketgen> writes portable bug and suggestion reports agents can act on.",
+        "action": "Issues"
       },
       "sponsor": {
         "title": "Sponsor or partner",
-        "body": "Fund roadmap work, co-marketing, or integration enablement. Email <email>partners@eristack.dev</email> with what you are building."
+        "body": "Fund roadmap work, co-marketing, or integration enablement. Email <email>partners@eristack.dev</email> with what you are building.",
+        "action": "Email"
       }
     },
     "behind": {
       "erista": {
         "title": "Erista",
+        "role": "Steward",
         "body": "Stewards the monorepo, documentation, agent knowledge, and releases."
       },
       "michaelBio": "Builds and stewards Eristack, open business libraries extracted from real product work at Erista."
     },
     "support": {
+      "columns": {
+        "tier": "Tier",
+        "includes": "What you get",
+        "action": "Action"
+      },
       "tiers": {
         "community": {
           "name": "Community",

@@ -2,8 +2,12 @@
   "philosophy": {
     "title": "How we build.",
     "intro": "Four beliefs and three honest tradeoffs.",
-    "tenetsHeading": "Beliefs",
-    "tradeoffsHeading": "Tradeoffs",
+    "sections": {
+      "beliefs": "01 / Beliefs",
+      "tradeoffs": "02 / Tradeoffs"
+    },
+    "tradeoffsColTitle": "Tradeoff",
+    "tradeoffsColBody": "What it means",
     "tenets": {
       "one": {
         "title": "Business truth over clever APIs",

@@ -1,5 +1,5 @@
 import type { DocMeta } from "@/lib/docs";
 
-export function pageNavLabel(page: DocMeta) {
-  return page.slug === "index" ? "Overview" : page.title;
+export function pageNavLabel(page: DocMeta, overviewLabel = "Overview") {
+  return page.slug === "index" ? overviewLabel : page.title;
 }

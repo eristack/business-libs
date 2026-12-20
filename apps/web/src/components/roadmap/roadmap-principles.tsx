@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { DefinitionList } from "@/components/ui/definition-list";
 
 const PRINCIPLE_KEYS = [
   "spine",
@@ -12,24 +13,19 @@ export async function RoadmapPrinciples() {
   const t = await getTranslations("roadmap.principles");
 
   return (
-    <ol className="flex flex-col gap-3">
-      {PRINCIPLE_KEYS.map((key, index) => (
-        <li
-          key={key}
-          className="rounded-xl border border-border bg-card px-4 py-3 sm:px-5"
-        >
-          <p className="text-[15px] leading-relaxed text-foreground">
-            <span className="mr-2 font-mono text-sm text-primary">
-              {index + 1}.
-            </span>
-            <span className="font-semibold">{t(`${key}.title`)}</span>
-            <span className="text-muted-foreground">
-              {" "}
-              — {t(`${key}.body`)}
-            </span>
-          </p>
-        </li>
-      ))}
-    </ol>
+    <DefinitionList
+      numbered
+      items={PRINCIPLE_KEYS.map((key) => ({
+        term: t(`${key}.title`),
+        body: (
+          <>
+            <p className="type-display-m text-[1.75rem] text-foreground">
+              {t(`${key}.title`)}
+            </p>
+            <p className="mt-2">{t(`${key}.body`)}</p>
+          </>
+        ),
+      }))}
+    />
   );
 }

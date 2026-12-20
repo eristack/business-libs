@@ -4,35 +4,48 @@
     "metaDescription": "Cara membantu, siapa yang mengurus monorepo, dan opsi dukungan untuk tim yang memakai Eristack di production.",
     "title": "Komunitas.",
     "subtitle": "Eristack dibangun terbuka. Ini cara ikut serta.",
+    "sectionWays": "01 / Cara membantu",
+    "sectionBehind": "02 / Siapa di baliknya",
+    "sectionSupport": "03 / Dukungan",
     "waysHeading": "Cara membantu",
     "behindHeading": "Siapa di baliknya",
     "supportHeading": "Dukungan",
     "ways": {
       "star": {
         "title": "Star dan bagikan",
-        "body": "Star dan unduhan npm membantu tim lain menemukan library ini. Bagikan <github>GitHub</github> atau <npm>npm</npm> ketika Eristack cocok dengan stack Anda."
+        "body": "Star dan unduhan npm membantu tim lain menemukan library ini. Bagikan <github>GitHub</github> atau <npm>npm</npm> ketika Eristack cocok dengan stack Anda.",
+        "action": "GitHub"
       },
       "contribute": {
         "title": "Kontribusi",
-        "body": "Baca <contributing>CONTRIBUTING.md</contributing>, jalankan pnpm check, dan buka PR yang fokus. Docs dan skill tetap di branch yang sama dengan kode."
+        "body": "Baca <contributing>CONTRIBUTING.md</contributing>, jalankan pnpm check, dan buka PR yang fokus. Docs dan skill tetap di branch yang sama dengan kode.",
+        "action": "Contributing"
       },
       "ticket": {
         "title": "Buat tiket yang jelas",
-        "body": "Gunakan <issues>GitHub issues</issues> dengan langkah reproduksi. <ticketgen>@eristack/ai-ticket-generator</ticketgen> menulis laporan bug dan saran yang bisa ditindaklanjuti agent."
+        "body": "Gunakan <issues>GitHub issues</issues> dengan langkah reproduksi. <ticketgen>@eristack/ai-ticket-generator</ticketgen> menulis laporan bug dan saran yang bisa ditindaklanjuti agent.",
+        "action": "Issues"
       },
       "sponsor": {
         "title": "Sponsor atau partner",
-        "body": "Danai pekerjaan roadmap, co-marketing, atau enablement integrasi. Email <email>partners@eristack.dev</email> dengan apa yang sedang Anda bangun."
+        "body": "Danai pekerjaan roadmap, co-marketing, atau enablement integrasi. Email <email>partners@eristack.dev</email> dengan apa yang sedang Anda bangun.",
+        "action": "Email"
       }
     },
     "behind": {
       "erista": {
         "title": "Erista",
+        "role": "Pengurus",
         "body": "Mengurus monorepo, dokumentasi, agent knowledge, dan rilis."
       },
       "michaelBio": "Membangun dan mengurus Eristack, library bisnis open source yang diekstrak dari pekerjaan produk nyata di Erista."
     },
     "support": {
+      "columns": {
+        "tier": "Tingkat",
+        "includes": "Yang Anda dapat",
+        "action": "Tindakan"
+      },
       "tiers": {
         "community": {
           "name": "Community",

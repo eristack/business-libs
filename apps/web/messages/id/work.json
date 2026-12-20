@@ -4,6 +4,9 @@
     "metaDescription": "Erista membangun website, aplikasi, dan custom software dari Surabaya. Engagement dari discovery sampai handover.",
     "title": "Kerja sama dengan tim di balik Eristack.",
     "subtitle": "Eristack dibangun oleh Erista, studio software di Surabaya, Indonesia. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami.",
+    "sectionBuilds": "01 / Apa yang dibangun Erista",
+    "sectionEngagement": "02 / Cara engagement berjalan",
+    "sectionTrust": "03 / Mengapa percaya",
     "buildsHeading": "Apa yang dibangun Erista",
     "engagementHeading": "Cara engagement berjalan",
     "trustHeading": "Mengapa percaya",
@@ -52,11 +55,17 @@
       }
     },
     "trust": {
+      "strip": {
+        "packages": "package",
+        "docPages": "halaman docs",
+        "skills": "agent skill"
+      },
       "packages": "{packages} package open source, diuji pada database nyata.",
       "docs": "Dokumentasi dan agent skill dibuat dari kode.",
       "opensource": "Semua yang ada di situs ini open source."
     },
     "closing": {
+      "title": "Ingin standar perawatan ini di produk Anda?",
       "eristaLink": "erista.id"
     }
   }
