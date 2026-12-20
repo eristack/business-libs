@@ -1,4 +1,4 @@
-import { scrypt } from "@noble/hashes/scrypt";
+import { scrypt } from "@noble/hashes/scrypt.js";
 import {
   base64UrlToBytes,
   bytesToBase64Url,

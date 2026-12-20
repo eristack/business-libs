@@ -39,7 +39,7 @@
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-rehype": "^11.1.2",
-    "shiki": "^3.23.0",
+    "shiki": "^4.6.1",
     "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
