@@ -14,7 +14,7 @@
     "start": "next start --hostname 127.0.0.1 --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node scripts/check-brand-contrast.mjs && node scripts/check-messages.mjs"
+    "test": "node scripts/check-brand-contrast.mjs && node scripts/check-messages.mjs && node scripts/check-site-data.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.6",

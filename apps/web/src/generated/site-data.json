@@ -1,0 +1,3878 @@
+{
+  "packages": [
+    {
+      "name": "@eristack/access",
+      "slug": "access",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
+      "subpaths": [
+        "./abac",
+        "./abac/express",
+        "./abac/nest",
+        "./abac/react",
+        "./abac/testing",
+        "./api-key",
+        "./jwt-auth",
+        "./jwt-auth/client",
+        "./jwt-auth/drizzle",
+        "./jwt-auth/express",
+        "./jwt-auth/nest",
+        "./jwt-auth/react",
+        "./jwt-auth/rest",
+        "./jwt-auth/session-grid",
+        "./jwt-auth/testing",
+        "./jwt-auth/zod",
+        "./oauth",
+        "./oauth/client",
+        "./oauth/drizzle",
+        "./oauth/express",
+        "./oauth/nest",
+        "./oauth/provider",
+        "./oauth/rest",
+        "./oauth/testing",
+        "./oauth/zod",
+        "./pbac",
+        "./pbac/express",
+        "./pbac/nest",
+        "./pbac/react",
+        "./pbac/testing",
+        "./rbac",
+        "./rbac/drizzle",
+        "./rbac/express",
+        "./rbac/nest",
+        "./rbac/react",
+        "./rbac/testing"
+      ],
+      "docPages": [
+        {
+          "slug": "abac",
+          "title": "Overview",
+          "description": "Attribute policies that return true or false"
+        },
+        {
+          "slug": "abac/adapters",
+          "title": "Adapters",
+          "description": "Express, Nest, React — context factories, 403 mapping, guard order"
+        },
+        {
+          "slug": "abac/attributes",
+          "title": "Attributes",
+          "description": "Paths, attrs helpers, and stacking with RBAC"
+        },
+        {
+          "slug": "abac/choosing-access-control",
+          "title": "Choosing access control",
+          "description": "Decision tree for RBAC vs ABAC vs PBAC"
+        },
+        {
+          "slug": "abac/concepts",
+          "title": "Concepts",
+          "description": "Policies, attribute context, and decisions"
+        },
+        {
+          "slug": "abac/edge-cases",
+          "title": "Edge cases",
+          "description": "Missing attrs, empty combinators, floats, and other sharp edges"
+        },
+        {
+          "slug": "abac/getting-started",
+          "title": "Getting started",
+          "description": "Register and evaluate attribute policies"
+        },
+        {
+          "slug": "abac/recipes",
+          "title": "Recipes",
+          "description": "Limits, scopes, combinators, and full RBAC + ABAC + PBAC gates"
+        },
+        {
+          "slug": "api-key",
+          "title": "Overview",
+          "description": "Generate partner API keys, store only a peppered SHA-256 hash, and verify in constant time — the B2B credential for machine-to-machine routes that jwt-auth does not cover."
+        },
+        {
+          "slug": "api-key/getting-started",
+          "title": "Getting started",
+          "description": "App-owned api_keys table, Express authentication middleware, admin mint/rotate/revoke, and the rate-limit → api-key → idempotency guard chain."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/access",
+          "description": "Group package for authN/authZ — consume by subpath only."
+        },
+        {
+          "slug": "jwt-auth",
+          "title": "Introduction",
+          "description": "JWT access tokens, rotating opaque refresh tokens, and optional username/password credentials"
+        },
+        {
+          "slug": "jwt-auth/client-and-react",
+          "title": "Client & React",
+          "description": "A headless token state machine for browsers, plus TanStack Query and Form bindings"
+        },
+        {
+          "slug": "jwt-auth/concepts",
+          "title": "Concepts",
+          "description": "Users, credentials, refresh families, sessions, and the injection rule"
+        },
+        {
+          "slug": "jwt-auth/credentials",
+          "title": "Credentials",
+          "description": "Register, log in, change passwords, and disable logins with scrypt-hashed credentials"
+        },
+        {
+          "slug": "jwt-auth/database",
+          "title": "Database (Drizzle)",
+          "description": "Refresh-token and credential tables for pgsql, mysql, and sqlite — and the foreign key you own"
+        },
+        {
+          "slug": "jwt-auth/dual-target",
+          "title": "Dual-target auth client",
+          "description": "Same login client against Backseat (Horizon A) or Express (Horizon B)"
+        },
+        {
+          "slug": "jwt-auth/getting-started",
+          "title": "Getting started",
+          "description": "Install, wire memory stores, and run register → login → verify → refresh → revoke"
+        },
+        {
+          "slug": "jwt-auth/http",
+          "title": "HTTP adapters",
+          "description": "REST actions, the full route table, refresh-token transports, error mapping, Express and Nest"
+        },
+        {
+          "slug": "jwt-auth/recipes",
+          "title": "Recipes",
+          "description": "End-to-end patterns for signup, SSO, SPAs, sessions UI, and framework wiring"
+        },
+        {
+          "slug": "jwt-auth/security",
+          "title": "Security",
+          "description": "Production hardening for issue, refresh reuse, cookies, storage, and password change"
+        },
+        {
+          "slug": "jwt-auth/sessions",
+          "title": "Sessions",
+          "description": "List active devices with data-grid, mark the current one, and revoke by session id"
+        },
+        {
+          "slug": "jwt-auth/tokens-and-refresh",
+          "title": "Tokens & refresh",
+          "description": "Issuing token pairs, rotation, reuse detection, claims, and JWT configuration"
+        },
+        {
+          "slug": "jwt-auth/wiring-production",
+          "title": "Production wiring",
+          "description": "End-to-end Drizzle + Express + React path for jwt-auth"
+        },
+        {
+          "slug": "oauth",
+          "title": "OAuth",
+          "description": "OAuth2 client drivers (Google, Microsoft, GitHub, …) and authorization-server provider."
+        },
+        {
+          "slug": "oauth/database",
+          "title": "Database",
+          "description": "Drizzle tables for pending logins and provider artifacts."
+        },
+        {
+          "slug": "oauth/drivers",
+          "title": "IdP drivers",
+          "description": "Preset OAuth2/OIDC drivers — Google, Microsoft, GitHub, Apple, enterprise IdPs, and custom OIDC."
+        },
+        {
+          "slug": "oauth/getting-started",
+          "title": "Getting started",
+          "description": "Multi-IdP login with PKCE, Express, Drizzle, jwt-auth issueTokens."
+        },
+        {
+          "slug": "oauth/jwt-auth-handoff",
+          "title": "jwt-auth handoff",
+          "description": "OAuth proves identity; jwt-auth issues your app session."
+        },
+        {
+          "slug": "oauth/provider",
+          "title": "OAuth provider",
+          "description": "Your API as authorization server — clients, PKCE, token endpoint."
+        },
+        {
+          "slug": "pbac",
+          "title": "Overview",
+          "description": "Software policies over business documents"
+        },
+        {
+          "slug": "pbac/adapters",
+          "title": "Adapters",
+          "description": "Express, Nest, React shells"
+        },
+        {
+          "slug": "pbac/concepts",
+          "title": "Concepts",
+          "description": "Document policies vs roles vs attributes"
+        },
+        {
+          "slug": "pbac/document-policies",
+          "title": "Document policies",
+          "description": "Status transitions, 409 semantics, and documents helpers"
+        },
+        {
+          "slug": "pbac/edge-cases",
+          "title": "Edge cases",
+          "description": "Locked docs, zero outstanding, missing fields, stacked policies"
+        },
+        {
+          "slug": "pbac/getting-started",
+          "title": "Getting started",
+          "description": "Register document policies and check()"
+        },
+        {
+          "slug": "pbac/recipes",
+          "title": "Recipes",
+          "description": "Stack RBAC + ABAC + PBAC and common document gates"
+        },
+        {
+          "slug": "rbac",
+          "title": "Overview",
+          "description": "Boolean role-based permissions for Eristack services"
+        },
+        {
+          "slug": "rbac/adapters",
+          "title": "Adapters",
+          "description": "Drizzle, Express, Nest, React shells"
+        },
+        {
+          "slug": "rbac/concepts",
+          "title": "Concepts",
+          "description": "Subjects, roles, boolean permissions, and the injection rule"
+        },
+        {
+          "slug": "rbac/edge-cases",
+          "title": "Edge cases",
+          "description": "Unknown permissions, empty roles, direct grants"
+        },
+        {
+          "slug": "rbac/getting-started",
+          "title": "Getting started",
+          "description": "Define permissions, roles, and check can()"
+        },
+        {
+          "slug": "rbac/permissions-model",
+          "title": "Permissions model",
+          "description": "Subject / role / permission graph as a child of users"
+        },
+        {
+          "slug": "rbac/recipes",
+          "title": "Recipes",
+          "description": "Seed roles, admin UI, and stack with ABAC / PBAC"
+        }
+      ],
+      "skills": [
+        "abac-adapters",
+        "abac-core",
+        "api-key-core",
+        "jwt-auth-adapters",
+        "jwt-auth-core",
+        "oauth-client-core",
+        "oauth-provider-core",
+        "pbac-adapters",
+        "pbac-core",
+        "rbac-adapters",
+        "rbac-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/access"
+    },
+    {
+      "name": "@eristack/ai-knowledge",
+      "slug": "ai-knowledge",
+      "category": "ai",
+      "version": "0.1.28",
+      "description": "Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync",
+      "subpaths": [
+        "."
+      ],
+      "docPages": [
+        {
+          "slug": "ai-toolbox-decision-tree",
+          "title": "AI toolbox decision tree",
+          "description": "When to use ai-knowledge vs ai-ticket-generator"
+        },
+        {
+          "slug": "app-wiring",
+          "title": "App wiring",
+          "description": "Composition root for Express, Nest, and React apps — one DB, package stores, auth, data-grid lists, idempotent creates."
+        },
+        {
+          "slug": "architecture",
+          "title": "Architecture",
+          "description": "Canon app stack for Eristack consumers — layers, TypeScript, Drizzle, TanStack"
+        },
+        {
+          "slug": "authoring",
+          "title": "Authoring",
+          "description": "Add recipes and keep skills discoverable"
+        },
+        {
+          "slug": "backseat-then-backend",
+          "title": "Backseat-first ERP, then derive backend",
+          "description": "Canonical guide — read this file only for Horizon A → B on document/cost-sheet ERPs (jobs, invoices, forwarding, services)."
+        },
+        {
+          "slug": "collection-declaration-horizon-b",
+          "title": "Collection declaration (Horizon B)",
+          "description": "defineErpCollection manifests for Backseat and Drizzle, CollectionDocumentStore port, and dual-target routesSnapshot mirror CI."
+        },
+        {
+          "slug": "dev-conventions",
+          "title": "Development conventions",
+          "description": "Conventions for apps consuming Eristack — design targets, core vs adapters, testing, versions, and reporting issues."
+        },
+        {
+          "slug": "document-lines-erp",
+          "title": "Document-with-lines ERP (header + QUPS lines)",
+          "description": "Canonical guide for job orders, cost sheets, invoices, forwarding — header document + priced lines."
+        },
+        {
+          "slug": "drizzle-app-database",
+          "title": "Drizzle app database",
+          "description": "App-owned openDrizzle boot for sqlite and Postgres, env dialect resolution, migrations, and health — Eristack table packages never open connections."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "recommend(), loadPlan(), and Intent skill loads"
+        },
+        {
+          "slug": "http-errors",
+          "title": "HTTP error envelope (409 and friends)",
+          "description": "Canonical guide for JSON error bodies across Backseat mock handlers, Express/Nest adapters, and TanStack Query clients."
+        },
+        {
+          "slug": "idempotency-and-outbox",
+          "title": "Idempotency and outbox",
+          "description": "One guide for duplicate POSTs, serverless races, ledger retries, and async side effects."
+        },
+        {
+          "slug": "index",
+          "title": "Introduction",
+          "description": "Route product asks to @eristack packages — do not invent parallel libraries"
+        },
+        {
+          "slug": "ledger-first",
+          "title": "Ledger-first apps (cashbook / household GL)",
+          "description": "Canonical guide for personal finance and cashbook products that post journals to @eristack/financial-ledger — not document-with-lines ERP."
+        },
+        {
+          "slug": "optimistic-document-version",
+          "title": "Optimistic document version",
+          "description": "expectedVersion + 409 CONFLICT_VERSION — distinct from epoch cache"
+        },
+        {
+          "slug": "package-relationships",
+          "title": "Package relationships",
+          "description": "One map of how @eristack/* packages depend on each other and which guide to load first."
+        },
+        {
+          "slug": "party-and-platform-compose",
+          "title": "Party and platform compose (Wave 13)",
+          "description": "One guide for multi-package pipelines approved in Wave 13 — party normalizers, measures, finance posting, API edge guards, and outbound render/export."
+        },
+        {
+          "slug": "print-layout-default-vs-document",
+          "title": "Print layout default vs document",
+          "description": "Company print defaults vs nullable per-document field masks for AR/AP print — app-owned, not a package"
+        },
+        {
+          "slug": "rbac-permissions",
+          "title": "RBAC permission naming",
+          "description": "resource.action convention for roles and middleware"
+        },
+        {
+          "slug": "recipes",
+          "title": "Recipes",
+          "description": "Product-language maps from recipes.yaml to @eristack packages"
+        },
+        {
+          "slug": "recommend",
+          "title": "Recommend API",
+          "description": "Tokenization, scoring, unmatched goals, and loadPlan"
+        },
+        {
+          "slug": "skills",
+          "title": "Skills",
+          "description": "Intent skills shipped by ai-knowledge and recommended load order"
+        },
+        {
+          "slug": "stack-defaults",
+          "title": "Stack defaults",
+          "description": "Prefer these defaults when wiring Eristack packages into an app. Deviate only when the product requires it."
+        },
+        {
+          "slug": "sync",
+          "title": "Catalog sync",
+          "description": "pnpm sync, generated files, and the CI drift check"
+        },
+        {
+          "slug": "tiga-sekawan-3ss-adoption",
+          "title": "Tiga Sekawan 3ss adoption",
+          "description": "Consumer checklist mapping 3ss platform seam rows to @eristack packages and Tiga Sekawan file paths after business-libs ships the library work."
+        },
+        {
+          "slug": "ui-package-stack",
+          "title": "ERP UI package stack",
+          "description": "Canonical map for styled React in packages/ui/ — list pages, document shells, line grids, and domain inputs."
+        },
+        {
+          "slug": "upgrading",
+          "title": "Upgrading @eristack packages",
+          "description": "Canonical guide — read this file only. Do not open per-package docs/backseat.md files for upgrades or Backseat wiring; everything needed is below."
+        }
+      ],
+      "skills": [
+        "agent-workflow",
+        "ai-toolbox",
+        "app-wiring",
+        "architecture-recommend",
+        "backseat-then-backend",
+        "collection-declaration-horizon-b",
+        "dev-conventions",
+        "document-lines-erp",
+        "drizzle-app-database",
+        "http-errors",
+        "idempotency-and-outbox",
+        "ledger-first",
+        "optimistic-document-version",
+        "package-relationships",
+        "party-and-platform-compose",
+        "print-layout-default",
+        "recommend-eristack",
+        "stack-defaults",
+        "tiga-sekawan-3ss-adoption",
+        "ui-package-stack",
+        "upgrading-eristack"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/ai/ai-knowledge"
+    },
+    {
+      "name": "@eristack/ai-ticket-generator",
+      "slug": "ai-ticket-generator",
+      "category": "ai",
+      "version": "0.1.3",
+      "description": "Generate bug and suggestion reports for @eristack packages — GitHub issue bodies, optional portable markdown, feasibility gates, and agent handoff checklists",
+      "subpaths": [
+        "."
+      ],
+      "docPages": [
+        {
+          "slug": "bug-tickets",
+          "title": "Bug tickets",
+          "description": "Logs, scenario, repro, and fix plan for maintainer agents"
+        },
+        {
+          "slug": "concepts",
+          "title": "Concepts",
+          "description": "Portable files, feasibility gates, and agent handoff"
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "ticket.yaml, bug vs suggest skills, and ticket:check"
+        },
+        {
+          "slug": "github-issues",
+          "title": "GitHub issues",
+          "description": "Use eristack-ticket as a report generator, then gh issue create on business-libs"
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "Portable maintainer tickets for every @eristack package"
+        },
+        {
+          "slug": "recipes",
+          "title": "Recipes",
+          "description": "End-to-end patterns for generating and consuming tickets"
+        },
+        {
+          "slug": "subscription",
+          "title": "Subscription",
+          "description": "Mandatory ticket.yaml for every @eristack package"
+        },
+        {
+          "slug": "suggestion-tickets",
+          "title": "Suggestion tickets",
+          "description": "Feasibility-first feature ideas for maintainer agents"
+        },
+        {
+          "slug": "ticket-schema",
+          "title": "Ticket schema",
+          "description": "Fields, validation errors, and markdown shape"
+        },
+        {
+          "slug": "workflow",
+          "title": "Workflow",
+          "description": "Agent handoff, ticket:check, and the fixer-upper loop"
+        }
+      ],
+      "skills": [
+        "ai-ticket-bug",
+        "ai-ticket-suggest"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/ai/ai-ticket-generator"
+    },
+    {
+      "name": "@eristack/backseat",
+      "slug": "backseat",
+      "category": "infrastructure",
+      "version": "0.1.12",
+      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
+      "subpaths": [
+        ".",
+        "./modules/abac",
+        "./modules/abac/store",
+        "./modules/data-grid",
+        "./modules/data-grid/store",
+        "./modules/doc-number",
+        "./modules/doc-number/store",
+        "./modules/epoch",
+        "./modules/epoch/store",
+        "./modules/file-manager",
+        "./modules/file-manager/store",
+        "./modules/hash-chained-ledger",
+        "./modules/hash-chained-ledger/store",
+        "./modules/jwt-auth",
+        "./modules/jwt-auth/store",
+        "./modules/pbac",
+        "./modules/pbac/store",
+        "./modules/qups",
+        "./modules/qups/store",
+        "./modules/rbac",
+        "./modules/rbac/store",
+        "./react",
+        "./seeds",
+        "./store",
+        "./testing",
+        "./workshop"
+      ],
+      "docPages": [
+        {
+          "slug": "api-reference",
+          "title": "API reference",
+          "description": "createBackseat, store, handlers, routes, actions, and React hooks"
+        },
+        {
+          "slug": "architecture",
+          "title": "Architecture",
+          "description": "Store, router, and controller responsibilities"
+        },
+        {
+          "slug": "controllers",
+          "title": "Controllers",
+          "description": "Custom routes, named actions, and ERP-style patterns"
+        },
+        {
+          "slug": "devtools",
+          "title": "Devtools",
+          "description": "Inspect and mutate Backseat data during frontend-first development"
+        },
+        {
+          "slug": "drizzle-workshop",
+          "title": "Drizzle store and workshop server",
+          "description": "Horizon B — createDrizzleBackseatStore with staged atomic() and bootWorkshopServer"
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Wire Backseat into a React + TanStack Query app"
+        },
+        {
+          "slug": "graduation",
+          "title": "Graduation",
+          "description": "Hand off from Backseat prototype to real backend"
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "In-browser mock REST backend for TanStack Query prototypes"
+        },
+        {
+          "slug": "modules/abac",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/data-grid",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/doc-number",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/epoch",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full Backseat matrix in ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/file-manager",
+          "title": "Backseat (Horizon A)",
+          "description": "In-browser mock /files routes and fileManager.files collection."
+        },
+        {
+          "slug": "modules/hash-chained-ledger",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/jwt-auth",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/pbac",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/qups",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "modules/rbac",
+          "title": "Backseat adapter",
+          "description": "Package-unique defaults — full guide is ai-knowledge upgrading §3"
+        },
+        {
+          "slug": "package-adapters",
+          "title": "Backseat adapters",
+          "description": "Redirect — full spine matrix lives in ai-knowledge upgrading guide"
+        },
+        {
+          "slug": "vision",
+          "title": "Vision",
+          "description": "Design constraints for the Backseat engine"
+        }
+      ],
+      "skills": [
+        "backseat-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/backseat"
+    },
+    {
+      "name": "@eristack/business",
+      "slug": "business",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
+      "subpaths": [
+        "./doc-number",
+        "./doc-number/client",
+        "./doc-number/drizzle",
+        "./doc-number/express",
+        "./doc-number/nest",
+        "./doc-number/react",
+        "./doc-number/rest",
+        "./doc-number/testing",
+        "./doc-number/zod",
+        "./doc-transitions",
+        "./financial-ledger",
+        "./financial-ledger/drizzle",
+        "./financial-ledger/testing",
+        "./hash-chained-ledger",
+        "./hash-chained-ledger/drizzle",
+        "./hash-chained-ledger/testing",
+        "./opinion",
+        "./opinion/express",
+        "./opinion/nest",
+        "./opinion/openapi",
+        "./qups",
+        "./qups/drizzle",
+        "./qups/testing",
+        "./rounding-policy",
+        "./stock-movement",
+        "./stock-movement/drizzle",
+        "./stock-movement/testing",
+        "./tax",
+        "./valuations",
+        "./valuations/drizzle",
+        "./valuations/testing"
+      ],
+      "docPages": [
+        {
+          "slug": "doc-number",
+          "title": "Introduction",
+          "description": "Document numbers — token patterns, period resets, and sequence allocation"
+        },
+        {
+          "slug": "doc-number/api-reference",
+          "title": "API reference",
+          "description": "Every export, by entry point"
+        },
+        {
+          "slug": "doc-number/concepts",
+          "title": "Concepts",
+          "description": "entityKey, active formats, period buckets, prefixes, clocks, and allocators"
+        },
+        {
+          "slug": "doc-number/format",
+          "title": "Format DSL",
+          "description": "Tokens, padding, validation rules, and parse semantics"
+        },
+        {
+          "slug": "doc-number/formats-and-listing",
+          "title": "Formats & listing",
+          "description": "register, update, read, and list formats on the data-grid envelope"
+        },
+        {
+          "slug": "doc-number/getting-started",
+          "title": "Getting started",
+          "description": "From a formatted string to a persisted, period-resetting invoice number"
+        },
+        {
+          "slug": "doc-number/http-and-ui",
+          "title": "HTTP & UI adapters",
+          "description": "REST, Express, Nest, the HTTP client, and headless React hooks"
+        },
+        {
+          "slug": "doc-number/recipes",
+          "title": "Recipes",
+          "description": "Monthly invoices, per-tenant series, Redis allocation, and admin settings screens"
+        },
+        {
+          "slug": "doc-number/sequencing",
+          "title": "Sequencing",
+          "description": "Reset periods, allocation, peeking, historical periods, and concurrency"
+        },
+        {
+          "slug": "doc-number/stores",
+          "title": "Stores & Drizzle",
+          "description": "FormatStore, SequenceStore, memory and Drizzle implementations, and locking"
+        },
+        {
+          "slug": "doc-number/wiring-production",
+          "title": "Production wiring",
+          "description": "End-to-end Drizzle + Express + React path for doc-number"
+        },
+        {
+          "slug": "doc-transitions",
+          "title": "@eristack/business/doc-transitions",
+          "description": "Canonical ERP document status graphs for PBAC transition policies"
+        },
+        {
+          "slug": "doc-transitions/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "doc-transitions/concepts",
+          "title": "Concepts",
+          "description": ""
+        },
+        {
+          "slug": "doc-transitions/getting-started",
+          "title": "Getting started",
+          "description": "Install doc-transitions with PBAC, pick a preset, register one policy, and authorize before mutating status."
+        },
+        {
+          "slug": "doc-transitions/gotchas",
+          "title": "Gotchas",
+          "description": "PBAC assertValidTransitionTable rejects rows with zero actions."
+        },
+        {
+          "slug": "doc-transitions/presets-reference",
+          "title": "Presets reference",
+          "description": "Full state/action tables for each built-in preset. Action names are the :action segment on PATCH /:id/:action."
+        },
+        {
+          "slug": "doc-transitions/recipes",
+          "title": "Recipes",
+          "description": "Use transitionCatalog to seed internal docs or a settings screen — not for runtime BPM editing in v0.1."
+        },
+        {
+          "slug": "doc-transitions/wiring-http",
+          "title": "Wiring HTTP",
+          "description": "Status mutations use PATCH /:id/:action — not ambiguous PUT body flags. Load @eristack/business/opinion for the route map."
+        },
+        {
+          "slug": "doc-transitions/wiring-pbac",
+          "title": "Wiring PBAC",
+          "description": ""
+        },
+        {
+          "slug": "financial-ledger",
+          "title": "Overview",
+          "description": "Hash-chained GL by account and currency"
+        },
+        {
+          "slug": "financial-ledger/concepts",
+          "title": "Concepts",
+          "description": "Account streams, Money, signs, period close"
+        },
+        {
+          "slug": "financial-ledger/getting-started",
+          "title": "Getting started",
+          "description": "Post Money amounts to an account chain"
+        },
+        {
+          "slug": "financial-ledger/recipes",
+          "title": "Recipes",
+          "description": "Double-entry style posts, FX, period close"
+        },
+        {
+          "slug": "hash-chained-ledger",
+          "title": "Overview",
+          "description": "Append-only hash-chained ledger building block"
+        },
+        {
+          "slug": "hash-chained-ledger/adapters",
+          "title": "Adapters",
+          "description": "Drizzle tables and store — the production default"
+        },
+        {
+          "slug": "hash-chained-ledger/concepts",
+          "title": "Concepts",
+          "description": "Chains, equation, snapshots, meta"
+        },
+        {
+          "slug": "hash-chained-ledger/getting-started",
+          "title": "Getting started",
+          "description": "Wire Drizzle and append your first chain"
+        },
+        {
+          "slug": "hash-chained-ledger/hashing",
+          "title": "Hashing & tamper",
+          "description": "Canonical payload, SHA-256, verify vs check"
+        },
+        {
+          "slug": "hash-chained-ledger/recipes",
+          "title": "Recipes",
+          "description": "Multi-entry posts, audit jobs, custom chain ids"
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/business",
+          "description": "Group package for QUPS, tax, doc numbers, ledgers, valuations, and ERP route tables — consume by subpath only."
+        },
+        {
+          "slug": "opinion",
+          "title": "@eristack/business/opinion",
+          "description": "Opinionated ERP REST route map on @eristack/runtime/rest"
+        },
+        {
+          "slug": "opinion/adapters-express-nest",
+          "title": "Express & Nest adapters",
+          "description": "mountOpinionRouter dispatches to @eristack/runtime/rest router — same pattern as other eristack Express mounts."
+        },
+        {
+          "slug": "opinion/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "opinion/concepts",
+          "title": "Concepts",
+          "description": "opinion is strict about shape, loose about implementation — omit handlers you have not built; routes are not registered until you supply a handler."
+        },
+        {
+          "slug": "opinion/errors-and-epoch",
+          "title": "Errors & epoch",
+          "description": "Use @eristack/runtime/rest / adapter jsonError envelopes — see @eristack/ai-knowledge#http-errors."
+        },
+        {
+          "slug": "opinion/getting-started",
+          "title": "Getting started",
+          "description": "Opinionated ERP HTTP — install, mount Express routes, wire list + transition handlers."
+        },
+        {
+          "slug": "opinion/gotchas",
+          "title": "Gotchas",
+          "description": "Routes without handlers are not registered. Clients calling unimplemented roles get 404 from parent app — document rollout order in API changelog."
+        },
+        {
+          "slug": "opinion/openapi-compose",
+          "title": "OpenAPI compose",
+          "description": "Emit document route fragments and merge with other @eristack/* OpenAPI helpers."
+        },
+        {
+          "slug": "opinion/recipes",
+          "title": "Recipes",
+          "description": "See OpenAPI compose — merge invoice + PO + doc-number format routes."
+        },
+        {
+          "slug": "opinion/route-map",
+          "title": "Route map",
+          "description": "Canonical ERP document/master REST shape. All paths are suffixes after basePath."
+        },
+        {
+          "slug": "qups",
+          "title": "Overview",
+          "description": "Line pricing calculator for forms and the business layer"
+        },
+        {
+          "slug": "qups/concepts",
+          "title": "Concepts",
+          "description": "Two-of-three SoT, Money, layers, roles, and the form/BE boundary"
+        },
+        {
+          "slug": "qups/form-and-be",
+          "title": "Form & backend",
+          "description": "calculateLine / patchLine with TanStack Form and BE insert"
+        },
+        {
+          "slug": "qups/getting-started",
+          "title": "Getting started",
+          "description": "Install @eristack/business/qups and calculate your first pricing line"
+        },
+        {
+          "slug": "qups/gotchas",
+          "title": "Gotchas",
+          "description": "Common QUPS mistakes and how to avoid them"
+        },
+        {
+          "slug": "qups/modifiers",
+          "title": "Modifiers",
+          "description": "Stacked discounts and surcharges on the QUPS subtotal"
+        },
+        {
+          "slug": "qups/qups",
+          "title": "QUPS",
+          "description": "Quantity, unit price, subtotal — exactly 2-of-3 sources of truth"
+        },
+        {
+          "slug": "qups/recipes",
+          "title": "Recipes",
+          "description": "End-to-end patterns for forms, BE, tax modes, and Drizzle"
+        },
+        {
+          "slug": "qups/stores",
+          "title": "Stores & Drizzle",
+          "description": "Injectable QUPS columns and optional profile/line stores"
+        },
+        {
+          "slug": "qups/tax",
+          "title": "Tax",
+          "description": "Exclusive and inclusive line tax on Money"
+        },
+        {
+          "slug": "rounding-policy",
+          "title": "Overview",
+          "description": "Name your company's rounding rules once (\"invoice\", \"payroll\", \"fx\") and resolve them to @eristack/primitives/money Rounding operators per currency — instead of scattering scale/mode literals through services."
+        },
+        {
+          "slug": "rounding-policy/getting-started",
+          "title": "Getting started",
+          "description": "Store rounding policies in a table, hydrate the registry, and round invoice, tax, and ledger amounts once at the posting boundary."
+        },
+        {
+          "slug": "stock-movement",
+          "title": "Overview",
+          "description": "Hash-chained inventory quantity by location and lot"
+        },
+        {
+          "slug": "stock-movement/concepts",
+          "title": "Concepts",
+          "description": "Chains, owner field, snapshots, transfers"
+        },
+        {
+          "slug": "stock-movement/getting-started",
+          "title": "Getting started",
+          "description": "Compose a location and post receipts/issues"
+        },
+        {
+          "slug": "stock-movement/locations",
+          "title": "Locations",
+          "description": "Dynamic location parts → stable locationId"
+        },
+        {
+          "slug": "stock-movement/recipes",
+          "title": "Recipes",
+          "description": "Transfers, adjustments, stocktake, multi-dimension locations"
+        },
+        {
+          "slug": "tax",
+          "title": "Overview",
+          "description": "Registry of tax codes with effective-dated rate schedules — resolve \"VAT-STD as of 2026-03-15\" to a percent string and compute the tax amount with @eristack/primitives/money."
+        },
+        {
+          "slug": "tax/getting-started",
+          "title": "Getting started",
+          "description": "Persist tax codes and effective-dated schedules in Drizzle, hydrate the registry, compute and round line tax at posting, and keep credit notes on the original rate."
+        },
+        {
+          "slug": "valuations",
+          "title": "Overview",
+          "description": "Canon inventory costing with hash-chained qty and value"
+        },
+        {
+          "slug": "valuations/concepts",
+          "title": "Concepts",
+          "description": "Layers, dual chains, methods, stores"
+        },
+        {
+          "slug": "valuations/getting-started",
+          "title": "Getting started",
+          "description": "FIFO receive/issue with Postgres stores"
+        },
+        {
+          "slug": "valuations/methods",
+          "title": "Methods",
+          "description": "FIFO through specific identification"
+        },
+        {
+          "slug": "valuations/recipes",
+          "title": "Recipes",
+          "description": "FEFO, specific ID, averages, verify before close"
+        }
+      ],
+      "skills": [
+        "doc-number-adapters",
+        "doc-number-core",
+        "doc-transitions-core",
+        "financial-ledger-adapters",
+        "financial-ledger-core",
+        "hash-chained-ledger-adapters",
+        "hash-chained-ledger-core",
+        "opinion-core",
+        "qups-adapters",
+        "qups-core",
+        "qups-line",
+        "rounding-policy-core",
+        "stock-movement-adapters",
+        "stock-movement-core",
+        "tax-core",
+        "valuations-adapters",
+        "valuations-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/business"
+    },
+    {
+      "name": "@eristack/drizzle",
+      "slug": "drizzle",
+      "category": "groups",
+      "version": "0.1.1",
+      "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
+      "subpaths": [
+        ".",
+        "./kit-helpers",
+        "./schema"
+      ],
+      "docPages": [
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install openDrizzle, resolve sqlite vs Postgres from env, run dialect-specific migrations, and wire health checks with a redacted location string."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/drizzle",
+          "description": "openDrizzle app boot, schema helpers, and drizzle-kit config fragments."
+        },
+        {
+          "slug": "kit-helpers",
+          "title": "Overview",
+          "description": "Shared drizzle-kit config fragments — Postgres for production, SQLite for tests — so every Eristack app's drizzle.config.ts reads the same env vars and writes migrations to the same folders."
+        },
+        {
+          "slug": "kit-helpers/getting-started",
+          "title": "Getting started",
+          "description": "A schema.ts that composes Eristack package tables with your own, pg and sqlite drizzle-kit configs, package scripts, a CI drift check, and how to keep one schema valid for both dialects."
+        },
+        {
+          "slug": "schema",
+          "title": "Schema helpers",
+          "description": "Dialect column builders and createEristackSpineTables for sqlite and Postgres app schema.ts files."
+        }
+      ],
+      "skills": [
+        "drizzle-core",
+        "drizzle-kit-helpers-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/drizzle"
+    },
+    {
+      "name": "@eristack/files",
+      "slug": "files",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
+      "subpaths": [
+        "./file-manager",
+        "./file-manager/client",
+        "./file-manager/drizzle",
+        "./file-manager/express",
+        "./file-manager/nest",
+        "./file-manager/react",
+        "./file-manager/rest",
+        "./file-manager/s3",
+        "./file-manager/testing",
+        "./file-manager/zod",
+        "./pdf-render",
+        "./spreadsheet-render"
+      ],
+      "docPages": [
+        {
+          "slug": "file-manager",
+          "title": "File Manager",
+          "description": "S3 uploads, presigned URLs, FileRef for Drizzle, REST and React dev tools."
+        },
+        {
+          "slug": "file-manager/concepts",
+          "title": "Concepts",
+          "description": "FileRef, upload lifecycle, storage driver, and how apps attach files to entities."
+        },
+        {
+          "slug": "file-manager/database",
+          "title": "Database",
+          "description": "file_manager_files table and how to store FileRef on entity rows."
+        },
+        {
+          "slug": "file-manager/dev-tools",
+          "title": "Dev tools (React)",
+          "description": "FileUploadDropzone and FileManagerDevPanel for local admin UIs."
+        },
+        {
+          "slug": "file-manager/getting-started",
+          "title": "Getting started",
+          "description": "Wire S3, Drizzle, Express, and a browser upload in three files."
+        },
+        {
+          "slug": "file-manager/http",
+          "title": "HTTP",
+          "description": "REST routes mounted by createFileManagerRouter."
+        },
+        {
+          "slug": "file-manager/production-checklist",
+          "title": "Production checklist",
+          "description": "Pre-launch verification for S3 uploads and file metadata."
+        },
+        {
+          "slug": "file-manager/s3-and-presigned",
+          "title": "S3 and presigned URLs",
+          "description": "createS3StorageDriver, PUT/GET presign, MinIO/R2 endpoint option."
+        },
+        {
+          "slug": "file-manager/security",
+          "title": "Security",
+          "description": "Auth, CORS, bucket policy, presign limits, and secrets handling."
+        },
+        {
+          "slug": "file-manager/wiring-production",
+          "title": "Production wiring",
+          "description": "Postgres + S3 + Express + Vite client — end-to-end production path."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/files",
+          "description": "Group package for uploads, PDF drivers, and spreadsheet export — consume by subpath only."
+        },
+        {
+          "slug": "pdf-render",
+          "title": "Overview",
+          "description": "A two-method HTML→PDF driver contract so invoices, delivery notes, and statements render the same way in Express, workers, and tests — Puppeteer/Playwright/Gotenberg stay in the app."
+        },
+        {
+          "slug": "pdf-render/getting-started",
+          "title": "Getting started",
+          "description": "Wire a Puppeteer or Gotenberg driver behind createPdfRenderer, render invoices in an outbox worker, store bytes with file-manager, and serve downloads from Express."
+        },
+        {
+          "slug": "spreadsheet-render",
+          "title": "Overview",
+          "description": "A declarative workbook model (sheets → columns → string rows) and a render-driver seam for xlsx/csv exports — CSV works out of the box, ExcelJS/SheetJS plug in behind the same interface."
+        },
+        {
+          "slug": "spreadsheet-render/getting-started",
+          "title": "Getting started",
+          "description": "Export a data-grid list to CSV/XLSX from Express, write an ExcelJS driver behind the renderer seam, build multi-sheet workbooks, and move big exports to a worker."
+        }
+      ],
+      "skills": [
+        "file-manager-adapters",
+        "file-manager-core",
+        "pdf-render-core",
+        "spreadsheet-render-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/files"
+    },
+    {
+      "name": "@eristack/id-wilayah",
+      "slug": "id-wilayah",
+      "category": "registries",
+      "version": "0.1.0",
+      "description": "Indonesia official admin division codes — provinces through villages, unit kinds through hamlet, community block, and neighborhood",
+      "subpaths": [
+        ".",
+        "./bundled",
+        "./zod"
+      ],
+      "docPages": [
+        {
+          "slug": "concepts",
+          "title": "Concepts",
+          "description": "Code lengths, unit kinds, bundled data vs app masters, errors, and refresh policy."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install, normalize official codes, bundled registry, custom rows, Zod, and address pairing for Indonesia ERP."
+        },
+        {
+          "slug": "index",
+          "title": "Indonesia administrative divisions",
+          "description": "Official numeric admin codes, bundled national registry, and unit kinds through neighborhood level."
+        }
+      ],
+      "skills": [
+        "id-wilayah-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/registries/id-wilayah"
+    },
+    {
+      "name": "@eristack/iso-3166",
+      "slug": "iso-3166",
+      "category": "registries",
+      "version": "0.1.0",
+      "description": "ISO 3166-1 country codes and ISO 3166-2 subdivision normalization — assigned alpha-2/alpha-3 registry",
+      "subpaths": [
+        ".",
+        "./zod"
+      ],
+      "docPages": [
+        {
+          "slug": "concepts",
+          "title": "Concepts",
+          "description": "Assigned vs format-only validation, shipped data, errors."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install, validate country codes on API input, subdivisions, Zod, and address pairing."
+        },
+        {
+          "slug": "index",
+          "title": "ISO 3166",
+          "description": "Assigned ISO 3166-1/2 country and subdivision codes — validate, normalize, alpha-3 convert."
+        }
+      ],
+      "skills": [
+        "iso-3166-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/registries/iso-3166"
+    },
+    {
+      "name": "@eristack/local-monorepo-versioning",
+      "slug": "local-monorepo-versioning",
+      "category": "infrastructure",
+      "version": "0.1.1",
+      "description": "Headless version.lock.json bump math for private pnpm monorepos without Changesets or npm publish",
+      "subpaths": [
+        ".",
+        "./node"
+      ],
+      "docPages": [
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "version.lock.json bump math for private monorepos without Changesets or npm publish."
+        },
+        {
+          "slug": "index",
+          "title": "Local monorepo versioning",
+          "description": "Headless version.lock.json rules for private pnpm monorepos without Changesets."
+        }
+      ],
+      "skills": [
+        "local-monorepo-versioning-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/local-monorepo-versioning"
+    },
+    {
+      "name": "@eristack/messaging",
+      "slug": "messaging",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
+      "subpaths": [
+        "./comms",
+        "./comms/drizzle",
+        "./comms/express",
+        "./comms/mailgun",
+        "./comms/meta-whatsapp",
+        "./comms/nest",
+        "./comms/postmark",
+        "./comms/resend",
+        "./comms/rest",
+        "./comms/sendgrid",
+        "./comms/testing",
+        "./comms/twilio",
+        "./comms/vonage",
+        "./comms/zod",
+        "./email-template"
+      ],
+      "docPages": [
+        {
+          "slug": "comms",
+          "title": "Comms",
+          "description": "Transactional email, SMS, and WhatsApp — SendGrid, Twilio, Postmark, and more."
+        },
+        {
+          "slug": "comms/database",
+          "title": "Database",
+          "description": "Drizzle tables for messages and delivery events."
+        },
+        {
+          "slug": "comms/getting-started",
+          "title": "Getting started",
+          "description": "createCommsHub, SendGrid + Twilio drivers, Drizzle store, Express send route."
+        },
+        {
+          "slug": "comms/vendors",
+          "title": "Vendor drivers",
+          "description": "SendGrid, Postmark, Mailgun, Resend, Twilio, Vonage, Meta WhatsApp — channels and factories."
+        },
+        {
+          "slug": "comms/webhooks",
+          "title": "Webhooks",
+          "description": "Delivery events — Twilio signature, SendGrid event payload, status updates."
+        },
+        {
+          "slug": "email-template",
+          "title": "Overview",
+          "description": "{{var}} substitution for transactional email bodies with optional HTML escaping and key extraction — small enough to be safe for tenant-editable templates, paired with @eristack/messaging/comms."
+        },
+        {
+          "slug": "email-template/getting-started",
+          "title": "Getting started",
+          "description": "Store tenant templates, declare the variable contract per message type, validate on save with extractTemplateKeys, and render HTML + text in an outbox worker that hands off to @eristack/messaging/comms."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/messaging",
+          "description": "Group package for outbound email/SMS/WhatsApp and logic-free email templates — consume by subpath only."
+        }
+      ],
+      "skills": [
+        "comms-adapters",
+        "comms-core",
+        "email-template-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/messaging"
+    },
+    {
+      "name": "@eristack/payments",
+      "slug": "payments",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
+      "subpaths": [
+        "./payment-manager",
+        "./payment-manager/client",
+        "./payment-manager/drizzle",
+        "./payment-manager/express",
+        "./payment-manager/nest",
+        "./payment-manager/react",
+        "./payment-manager/rest",
+        "./payment-manager/stripe",
+        "./payment-manager/testing",
+        "./payment-manager/xendit",
+        "./payment-manager/zod"
+      ],
+      "docPages": [
+        {
+          "slug": "index",
+          "title": "@eristack/payments",
+          "description": "Group package for payment intents, Stripe/Xendit drivers, and Drizzle history — consume by subpath only."
+        },
+        {
+          "slug": "payment-manager",
+          "title": "Payment Manager",
+          "description": "Headless payment intents, Stripe/Xendit drivers, webhooks, Drizzle history."
+        },
+        {
+          "slug": "payment-manager/concepts",
+          "title": "Concepts",
+          "description": "Intents, drivers, idempotency, gateway events."
+        },
+        {
+          "slug": "payment-manager/database",
+          "title": "Database",
+          "description": "Drizzle tables and columns."
+        },
+        {
+          "slug": "payment-manager/getting-started",
+          "title": "Getting started",
+          "description": "Wire Drizzle, Stripe or Xendit, Express, and React in a few files — pairs with payment-instrument."
+        },
+        {
+          "slug": "payment-manager/http",
+          "title": "HTTP",
+          "description": "REST routes mounted by createPaymentManagerRouter."
+        },
+        {
+          "slug": "payment-manager/security",
+          "title": "Security",
+          "description": "Webhooks, secrets, PCI boundaries."
+        },
+        {
+          "slug": "payment-manager/wiring-production",
+          "title": "Wiring production",
+          "description": "Drizzle migrations, drivers, invoice FK pattern."
+        }
+      ],
+      "skills": [
+        "payment-manager-adapters",
+        "payment-manager-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/payments"
+    },
+    {
+      "name": "@eristack/primitives",
+      "slug": "primitives",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
+      "subpaths": [
+        "./address",
+        "./address/zod",
+        "./business-calendar",
+        "./business-calendar/zod",
+        "./checksum",
+        "./contact",
+        "./currency-pair",
+        "./currency-pair/zod",
+        "./dimension",
+        "./dimension/zod",
+        "./email-address",
+        "./email-address/zod",
+        "./entity-id",
+        "./entity-id/drizzle",
+        "./entity-id/zod",
+        "./fiscal-calendar",
+        "./fiscal-calendar/zod",
+        "./fraction",
+        "./fraction/zod",
+        "./geo",
+        "./geo/zod",
+        "./money",
+        "./money/client",
+        "./money/drizzle",
+        "./money/express",
+        "./money/nest",
+        "./money/react",
+        "./money/react/fields",
+        "./money/rest",
+        "./money/zod",
+        "./payment-instrument",
+        "./payment-instrument/express",
+        "./payment-instrument/zod",
+        "./percent",
+        "./percent/react",
+        "./percent/zod",
+        "./person",
+        "./person/zod",
+        "./phone",
+        "./phone/zod",
+        "./timestamp",
+        "./timestamp/client",
+        "./timestamp/drizzle",
+        "./timestamp/express",
+        "./timestamp/nest",
+        "./timestamp/react",
+        "./timestamp/react/fields",
+        "./timestamp/rest",
+        "./timestamp/zod",
+        "./uom",
+        "./uom/zod"
+      ],
+      "docPages": [
+        {
+          "slug": "address",
+          "title": "@eristack/primitives/address",
+          "description": "Normalized postal addresses with ISO country codes"
+        },
+        {
+          "slug": "address/api-reference",
+          "title": "API reference",
+          "description": "No exports for geocoding, country name lookup, or postal authority validation. App owns partner tables and Drizzle columns."
+        },
+        {
+          "slug": "address/concepts",
+          "title": "Concepts",
+          "description": "All values are strings. No structured street parsing — apps that need it layer validation on top."
+        },
+        {
+          "slug": "address/country-and-regions",
+          "title": "Country & regions",
+          "description": ""
+        },
+        {
+          "slug": "address/getting-started",
+          "title": "Getting started",
+          "description": "Normalize postal addresses and format for labels or print."
+        },
+        {
+          "slug": "address/gotchas",
+          "title": "Gotchas",
+          "description": "Only ISO alpha-2 — \"USA\", \"IND\", numeric codes throw AddressParseError. Map legacy data in migrations before calling normalizeAddress."
+        },
+        {
+          "slug": "address/recipes",
+          "title": "Recipes",
+          "description": ""
+        },
+        {
+          "slug": "address/zod",
+          "title": "Zod",
+          "description": "Peer dependency zod ^4."
+        },
+        {
+          "slug": "business-calendar",
+          "title": "Overview",
+          "description": "Business-day math on YYYY-MM-DD wall dates — weekends, holidays, next/add business days — with no time zones and no Date objects leaking into your domain."
+        },
+        {
+          "slug": "business-calendar/getting-started",
+          "title": "Getting started",
+          "description": "Load holidays from a tenant table, build one calendar per request, compute due dates, and guard posting dates alongside fiscal periods."
+        },
+        {
+          "slug": "checksum",
+          "title": "Overview",
+          "description": "SHA-256 hex digests, normalization, and constant-time comparison for file refs, exports, and webhook signatures."
+        },
+        {
+          "slug": "checksum/getting-started",
+          "title": "Getting started",
+          "description": "Hash uploads and exports, store the digest with the row, and verify client-supplied checksums safely."
+        },
+        {
+          "slug": "contact",
+          "title": "Overview",
+          "description": "Normalize a party's contact channels — roles, one primary, at least one reachable field — as a plain JSON value the app stores on its own partner/customer rows."
+        },
+        {
+          "slug": "contact/getting-started",
+          "title": "Getting started",
+          "description": "Compose phone, email, and contact at the request handler, persist ContactList as JSON or rows, and pick the primary channel for outbound messages."
+        },
+        {
+          "slug": "currency-pair",
+          "title": "Overview",
+          "description": "Validate base/quote currency pairs against the money registry and produce canonical \"USD/IDR\" keys — no rates."
+        },
+        {
+          "slug": "currency-pair/getting-started",
+          "title": "Getting started",
+          "description": "Key an FX rate table by canonical pair, validate API params with Zod, and hand the rate to @eristack/primitives/money for conversion."
+        },
+        {
+          "slug": "dimension",
+          "title": "Overview",
+          "description": "Length × width × height as positive decimal strings with an optional unit label — normalise once, compute cubic volume at an explicit scale, format for display, validate with Zod. Unit conversion stays in @eristack/primitives/uom."
+        },
+        {
+          "slug": "dimension/getting-started",
+          "title": "Getting started",
+          "description": "Persist Dimension triples in Drizzle, validate with dimensionSchema, compute volumetric weight with a carrier divisor, convert units through @eristack/primitives/uom, and run bin fit checks — all with decimal strings."
+        },
+        {
+          "slug": "email-address",
+          "title": "Overview",
+          "description": "Normalize email addresses to lower-case local@domain once at the API boundary so contact lookups, uniqueness, and dedup are plain string compares."
+        },
+        {
+          "slug": "email-address/getting-started",
+          "title": "Getting started",
+          "description": "Normalize once in the request schema, store the canonical string, and let a plain unique index do the rest."
+        },
+        {
+          "slug": "entity-id",
+          "title": "Overview",
+          "description": "Sortable UUID v7 strings for primary keys — generate, parse, compare, and optional Drizzle $defaultFn."
+        },
+        {
+          "slug": "entity-id/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "entity-id/concepts",
+          "title": "Concepts",
+          "description": "normalizeEntityId / parseEntityId enforce both."
+        },
+        {
+          "slug": "entity-id/drizzle",
+          "title": "Drizzle",
+          "description": "Pass optional { sqlName: \"partner_id\" } when the property name differs from the SQL column."
+        },
+        {
+          "slug": "entity-id/getting-started",
+          "title": "Getting started",
+          "description": "Optional peers: drizzle-orm, zod."
+        },
+        {
+          "slug": "entity-id/gotchas",
+          "title": "Gotchas",
+          "description": "parseEntityId rejects UUID v4. Migrate legacy rows in the app before enforcing on APIs."
+        },
+        {
+          "slug": "entity-id/recipes",
+          "title": "Recipes",
+          "description": "Recipe id: entity-id-v7-primary-key (ai-knowledge catalog)."
+        },
+        {
+          "slug": "entity-id/zod",
+          "title": "Zod",
+          "description": "Peer: zod ^4."
+        },
+        {
+          "slug": "fiscal-calendar",
+          "title": "@eristack/primitives/fiscal-calendar",
+          "description": "Fiscal years and periods with open/closed flags on wall dates"
+        },
+        {
+          "slug": "fiscal-calendar/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "fiscal-calendar/concepts",
+          "title": "Concepts",
+          "description": "Period start and end are inclusive wall dates. No Date objects in the domain model — same string-first style as @eristack/primitives/money amounts."
+        },
+        {
+          "slug": "fiscal-calendar/getting-started",
+          "title": "Getting started",
+          "description": "Define a fiscal calendar, resolve posting dates to periods, and guard closed periods."
+        },
+        {
+          "slug": "fiscal-calendar/gotchas",
+          "title": "Gotchas",
+          "description": "findPeriodForDate matches the wall clock's local calendar date (YYYY-MM-DD), not time-of-day."
+        },
+        {
+          "slug": "fiscal-calendar/periods-and-status",
+          "title": "Periods & status",
+          "description": "Status lives on each FiscalPeriod row. Update it when finance completes period close — typically in the same transaction that runs final GL reconciliation."
+        },
+        {
+          "slug": "fiscal-calendar/recipes",
+          "title": "Recipes",
+          "description": "Call before @eristack/business/financial-ledger post in the same transaction."
+        },
+        {
+          "slug": "fiscal-calendar/zod",
+          "title": "Zod",
+          "description": "Peer dependency zod ^4."
+        },
+        {
+          "slug": "fraction",
+          "title": "Overview",
+          "description": "Exact rational numbers as reduced fractions — integer string numerators and denominators, BigInt normalization, no JS float literals."
+        },
+        {
+          "slug": "fraction/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "fraction/approximate",
+          "title": "Approximation",
+          "description": "Do not use approximation for values that are already exact rationals — use parseFraction."
+        },
+        {
+          "slug": "fraction/concepts",
+          "title": "Concepts",
+          "description": "A fraction in this library is always a rational number — ratio of two integers. Operations stay exact until you choose to approximate or convert to decimal."
+        },
+        {
+          "slug": "fraction/getting-started",
+          "title": "Getting started",
+          "description": ""
+        },
+        {
+          "slug": "fraction/zod",
+          "title": "Zod",
+          "description": "Optional peer: zod ^4."
+        },
+        {
+          "slug": "geo",
+          "title": "Overview",
+          "description": "Latitude/longitude as canonical decimal strings — range-checked normalisation, haversine great-circle distance in km with configurable scale, display formatting, and a Zod schema. No geocoding, no maps."
+        },
+        {
+          "slug": "geo/getting-started",
+          "title": "Getting started",
+          "description": "Store GeoPoints in Drizzle, validate with geoPointSchema, run nearest-depot and radius checks with geoDistanceKm, choose precision, and keep geocoding at the app boundary."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/primitives",
+          "description": "Group package for money, time, measures, party fields, and calendars — consume by subpath only."
+        },
+        {
+          "slug": "money",
+          "title": "@eristack/primitives/money",
+          "description": "JSR 354–inspired money primitives for ERP and business software"
+        },
+        {
+          "slug": "money/adapters",
+          "title": "Adapters overview",
+          "description": "Subpath exports — wire JSON vs SQL columns vs hash-chained text"
+        },
+        {
+          "slug": "money/advanced-arithmetic",
+          "title": "Advanced arithmetic",
+          "description": "Totals, percentages, discounts, tax helpers, and ratios"
+        },
+        {
+          "slug": "money/allocate",
+          "title": "Allocate & split",
+          "description": "Split money across parties or invoices without losing or inventing cents"
+        },
+        {
+          "slug": "money/amounts",
+          "title": "Amounts",
+          "description": "Creating Money values, NumberValue, comparison, and equality"
+        },
+        {
+          "slug": "money/api-reference",
+          "title": "API reference",
+          "description": "Public exports cheat-sheet for @eristack/primitives/money"
+        },
+        {
+          "slug": "money/arithmetic",
+          "title": "Arithmetic",
+          "description": "Add, subtract, multiply, divide, and related money operations"
+        },
+        {
+          "slug": "money/client",
+          "title": "Client adapter",
+          "description": "@eristack/primitives/money/client — revive MoneyJSON to Money after HTTP fetch"
+        },
+        {
+          "slug": "money/concepts",
+          "title": "Concepts",
+          "description": "Immutability, currency safety, the adaptive engine, and operators"
+        },
+        {
+          "slug": "money/conversion",
+          "title": "Currency conversion",
+          "description": "Convert amounts with rates your application supplies — no bundled market feeds"
+        },
+        {
+          "slug": "money/currency",
+          "title": "Currency",
+          "description": "ISO 4217 currency units and custom currency registration"
+        },
+        {
+          "slug": "money/drizzle",
+          "title": "Drizzle adapter",
+          "description": "@eristack/primitives/money/drizzle — SQL columns, pack/unpack, naming config"
+        },
+        {
+          "slug": "money/express",
+          "title": "Express adapter",
+          "description": "@eristack/primitives/money/express — readMoney and sendMoney for Express routes"
+        },
+        {
+          "slug": "money/formatting",
+          "title": "Formatting",
+          "description": "Locale-aware format and parse helpers"
+        },
+        {
+          "slug": "money/getting-started",
+          "title": "Getting started",
+          "description": "Install @eristack/primitives/money and create your first monetary amount"
+        },
+        {
+          "slug": "money/gotchas",
+          "title": "Gotchas",
+          "description": "Rejected constructors, mixed currencies, JSON numbers, scale -1, and other sharp edges"
+        },
+        {
+          "slug": "money/nest",
+          "title": "Nest adapter",
+          "description": "@eristack/primitives/money/nest — ParseMoneyPipe for @Body parameters"
+        },
+        {
+          "slug": "money/react",
+          "title": "React adapter",
+          "description": "@eristack/primitives/money/react — TanStack Form money field helpers"
+        },
+        {
+          "slug": "money/recipes",
+          "title": "ERP recipes",
+          "description": "End-to-end invoice, payment, tax, FX, and custom-unit workflows"
+        },
+        {
+          "slug": "money/rest",
+          "title": "REST adapter",
+          "description": "@eristack/primitives/money/rest — parse and serialize MoneyJSON at HTTP boundaries"
+        },
+        {
+          "slug": "money/rounding",
+          "title": "Rounding",
+          "description": "Rounding modes, currency-default rounding, and where ledger boundaries belong"
+        },
+        {
+          "slug": "money/serialization",
+          "title": "Serialization",
+          "description": "JSON shape for APIs and persistence"
+        },
+        {
+          "slug": "money/wiring-production",
+          "title": "Production wiring",
+          "description": "End-to-end SQL + HTTP + React path for money amounts"
+        },
+        {
+          "slug": "money/zod",
+          "title": "Zod adapter",
+          "description": "@eristack/primitives/money/zod — Zod 4 schemas for MoneyJSON and Money"
+        },
+        {
+          "slug": "payment-instrument",
+          "title": "Payment instrument",
+          "description": "Token-safe card display and gateway refs — PAN transient only, PCI-minded guards."
+        },
+        {
+          "slug": "payment-instrument/getting-started",
+          "title": "Getting started",
+          "description": "Persist tokens after PSP tokenization, transient CardPan, Express PAN guard, Zod."
+        },
+        {
+          "slug": "payment-instrument/security",
+          "title": "Security & PCI scope",
+          "description": "What to store, library enforcement, app responsibilities, payment-manager boundary."
+        },
+        {
+          "slug": "percent",
+          "title": "@eristack/primitives/percent",
+          "description": "Percent and basis-point ratios as strings for tax and discounts"
+        },
+        {
+          "slug": "percent/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "percent/arithmetic",
+          "title": "Arithmetic",
+          "description": ""
+        },
+        {
+          "slug": "percent/basis-points",
+          "title": "Basis points",
+          "description": "Finance and ERP tables often store basis points (bps) — 1 bps = 0.01%."
+        },
+        {
+          "slug": "percent/concepts",
+          "title": "Concepts",
+          "description": ""
+        },
+        {
+          "slug": "percent/getting-started",
+          "title": "Getting started",
+          "description": "Parse and apply tax/discount rates without float literals."
+        },
+        {
+          "slug": "percent/gotchas",
+          "title": "Gotchas",
+          "description": "@eristack/primitives/money percentOf(money, \"7\") means 7 percent points. @eristack/primitives/percent stores ratio 0.07. Convert explicitly."
+        },
+        {
+          "slug": "percent/recipes",
+          "title": "Recipes",
+          "description": ""
+        },
+        {
+          "slug": "percent/zod",
+          "title": "Zod",
+          "description": "Peer zod ^4."
+        },
+        {
+          "slug": "person",
+          "title": "Overview",
+          "description": "Structured person names (given/family/middle/prefix/suffix) and an optional gender identity enum, normalised once and formatted for display or sorting — the party primitive for contacts and employees, not an HRIS."
+        },
+        {
+          "slug": "person/getting-started",
+          "title": "Getting started",
+          "description": "Persist Person in Drizzle (structured columns + gender CHECK), validate with personSchema, compose person + phone + email in one party handler, render display vs. sortable names in lists, and handle gender identity correctly."
+        },
+        {
+          "slug": "phone",
+          "title": "Overview",
+          "description": "Normalize phone numbers to strict E.164 (\"+14155550100\") at the API boundary — no country inference, no libphonenumber."
+        },
+        {
+          "slug": "phone/getting-started",
+          "title": "Getting started",
+          "description": "Wire E.164 normalization into request schemas and Drizzle columns, handle national-number forms, and use the branded type to prove normalization."
+        },
+        {
+          "slug": "timestamp",
+          "title": "@eristack/primitives/timestamp",
+          "description": "UTC instants for facts, wall-clock for schedules — IANA timezones, DST-safe"
+        },
+        {
+          "slug": "timestamp/adapters",
+          "title": "Adapters overview",
+          "description": "Subpath exports mirroring @eristack/primitives/money — wire JSON vs SQL vs HTTP"
+        },
+        {
+          "slug": "timestamp/api-reference",
+          "title": "API reference",
+          "description": "Complete core export reference for @eristack/primitives/timestamp"
+        },
+        {
+          "slug": "timestamp/client",
+          "title": "Client adapter",
+          "description": "@eristack/primitives/timestamp/client — revive TimestampJSON after fetch"
+        },
+        {
+          "slug": "timestamp/concepts",
+          "title": "Concepts",
+          "description": "Two modes, timezone role, Temporal policy, adapter boundaries"
+        },
+        {
+          "slug": "timestamp/drizzle",
+          "title": "Drizzle adapter",
+          "description": "@eristack/primitives/timestamp/drizzle — SQL columns, pack/unpack for instant and wall"
+        },
+        {
+          "slug": "timestamp/express",
+          "title": "Express adapter",
+          "description": "@eristack/primitives/timestamp/express — readTimestamp and sendTimestamp for Express routes"
+        },
+        {
+          "slug": "timestamp/getting-started",
+          "title": "Getting started",
+          "description": "End-to-end wiring — install, modes, wire JSON, tests, production path"
+        },
+        {
+          "slug": "timestamp/gotchas",
+          "title": "Gotchas",
+          "description": "Anti-patterns, DST, Date interop, storage mistakes"
+        },
+        {
+          "slug": "timestamp/instant",
+          "title": "Instant mode",
+          "description": "UTC facts — posted_at, occurred_at, transaction_date derivation"
+        },
+        {
+          "slug": "timestamp/nest",
+          "title": "Nest adapter",
+          "description": "@eristack/primitives/timestamp/nest — ParseTimestampPipe for @Body parameters"
+        },
+        {
+          "slug": "timestamp/react",
+          "title": "React adapter",
+          "description": "@eristack/primitives/timestamp/react — TanStack Form helpers for TimestampJSON fields"
+        },
+        {
+          "slug": "timestamp/recipes",
+          "title": "Recipes",
+          "description": "ERP field naming, mode choice, doc-number and ledger patterns"
+        },
+        {
+          "slug": "timestamp/rest",
+          "title": "REST adapter",
+          "description": "@eristack/primitives/timestamp/rest — parse and serialize TimestampJSON at HTTP boundaries"
+        },
+        {
+          "slug": "timestamp/serialization",
+          "title": "Serialization",
+          "description": "TimestampJSON wire contract, validation rules, round-trip"
+        },
+        {
+          "slug": "timestamp/timezone",
+          "title": "Timezone",
+          "description": "IANA ids, validation, entity zone, offsets vs zones"
+        },
+        {
+          "slug": "timestamp/wall",
+          "title": "Wall mode",
+          "description": "Local intent — due dates, appointments, DST gaps and overlaps"
+        },
+        {
+          "slug": "timestamp/zod",
+          "title": "Zod adapter",
+          "description": "@eristack/primitives/timestamp/zod — Zod 4 schemas for TimestampJSON and parsed Timestamp"
+        },
+        {
+          "slug": "uom",
+          "title": "@eristack/primitives/uom",
+          "description": "Unit-of-measure quantities with fixed-ratio conversion"
+        },
+        {
+          "slug": "uom/api-reference",
+          "title": "API reference",
+          "description": ""
+        },
+        {
+          "slug": "uom/catalog-and-dimensions",
+          "title": "Catalog & dimensions",
+          "description": "Source: BUILTIN_UOM export."
+        },
+        {
+          "slug": "uom/concepts",
+          "title": "Concepts",
+          "description": "Construct with uomQty(amount, unit) — validates known unit and normalizes decimal formatting via decimal.js."
+        },
+        {
+          "slug": "uom/conversion",
+          "title": "Conversion",
+          "description": "Returns new UomQuantity — does not mutate input."
+        },
+        {
+          "slug": "uom/getting-started",
+          "title": "Getting started",
+          "description": "Convert quantities with string decimals — no float literals."
+        },
+        {
+          "slug": "uom/gotchas",
+          "title": "Gotchas",
+          "description": "uomQty rejects negative amounts. Use absolute qty with uom; apply sign in stock-movement or app ledger."
+        },
+        {
+          "slug": "uom/recipes",
+          "title": "Recipes",
+          "description": ""
+        },
+        {
+          "slug": "uom/zod",
+          "title": "Zod",
+          "description": "Peer dependency zod ^4."
+        }
+      ],
+      "skills": [
+        "address-core",
+        "business-calendar-core",
+        "checksum-core",
+        "contact-core",
+        "currency-pair-core",
+        "dimension-core",
+        "email-address-core",
+        "entity-id-core",
+        "fiscal-calendar-core",
+        "fraction-core",
+        "geo-core",
+        "money-adapters",
+        "money-amounts",
+        "money-ledger",
+        "payment-instrument-core",
+        "percent-core",
+        "person-core",
+        "phone-core",
+        "timestamp-adapters",
+        "timestamp-core",
+        "uom-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/primitives"
+    },
+    {
+      "name": "@eristack/runtime",
+      "slug": "runtime",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
+      "subpaths": [
+        "./data-grid",
+        "./data-grid/client",
+        "./data-grid/drizzle",
+        "./data-grid/express",
+        "./data-grid/nest",
+        "./data-grid/react",
+        "./data-grid/rest",
+        "./data-grid/testing",
+        "./data-grid/zod",
+        "./epoch",
+        "./epoch/client",
+        "./epoch/drizzle",
+        "./epoch/express",
+        "./epoch/logger",
+        "./epoch/nest",
+        "./epoch/react",
+        "./epoch/rest",
+        "./epoch/testing",
+        "./epoch/zod",
+        "./health",
+        "./health/express",
+        "./health/nest",
+        "./idempotency",
+        "./idempotency/client",
+        "./idempotency/drizzle",
+        "./idempotency/express",
+        "./idempotency/nest",
+        "./idempotency/testing",
+        "./idempotency/zod",
+        "./logger",
+        "./logger/express",
+        "./logger/nest",
+        "./outbox",
+        "./outbox/drizzle",
+        "./rate-limit",
+        "./rest",
+        "./rest/express",
+        "./rest/nest",
+        "./store",
+        "./store/adapters",
+        "./store/atomic",
+        "./store/client",
+        "./store/drizzle",
+        "./store/express",
+        "./store/nest",
+        "./vercel-adapters"
+      ],
+      "docPages": [
+        {
+          "slug": "data-grid",
+          "title": "Introduction",
+          "description": "Schema-aware list queries for filters, search, sort, and pagination"
+        },
+        {
+          "slug": "data-grid/concepts",
+          "title": "Concepts",
+          "description": "Schema, query, result, and the advanced vs search modes"
+        },
+        {
+          "slug": "data-grid/database",
+          "title": "Database (Drizzle)",
+          "description": "Projections, joins, aggregates, and executeDrizzleList"
+        },
+        {
+          "slug": "data-grid/edge-cases",
+          "title": "Edge cases",
+          "description": "Mode mixing, invalid ops, empty pages, and other sharp edges"
+        },
+        {
+          "slug": "data-grid/getting-started",
+          "title": "Getting started",
+          "description": "Install, define a schema, and return your first DataGridResult"
+        },
+        {
+          "slug": "data-grid/http-and-ui",
+          "title": "HTTP & UI adapters",
+          "description": "REST, Express, Nest, HTTP client, and TanStack React hooks"
+        },
+        {
+          "slug": "data-grid/querying",
+          "title": "Querying",
+          "description": "Filters, operators, search mode, sorting, and pagination"
+        },
+        {
+          "slug": "data-grid/recipes",
+          "title": "Recipes",
+          "description": "End-to-end patterns for real list screens"
+        },
+        {
+          "slug": "data-grid/url-search",
+          "title": "URL & TanStack Router",
+          "description": "JSON search params, serialize helpers, and validateSearch"
+        },
+        {
+          "slug": "data-grid/wiring-production",
+          "title": "Production wiring",
+          "description": "End-to-end Drizzle + Express + React path for data-grid lists"
+        },
+        {
+          "slug": "epoch",
+          "title": "Overview",
+          "description": "Headless data-version epochs for cache invalidation (use-cache vs refetch)"
+        },
+        {
+          "slug": "epoch/adapters",
+          "title": "Adapters",
+          "description": "Express, Nest, REST, client, React — copy-paste wiring"
+        },
+        {
+          "slug": "epoch/concepts",
+          "title": "Concepts",
+          "description": "Epoch scopes, cache policy, optimistic bumps"
+        },
+        {
+          "slug": "epoch/getting-started",
+          "title": "Getting started",
+          "description": "End-to-end epoch wiring — core, Drizzle, HTTP, React Query, Backseat"
+        },
+        {
+          "slug": "health",
+          "title": "Overview",
+          "description": "Liveness and readiness endpoints for Kubernetes, Vercel, and load balancers — register named checks (database, queue, S3), get one aggregate status with the right HTTP code."
+        },
+        {
+          "slug": "health/getting-started",
+          "title": "Getting started",
+          "description": "A production check set (Postgres, outbox lag, S3), timeouts around slow checks, Express and Nest mounting with correct 503s, and probe settings."
+        },
+        {
+          "slug": "idempotency",
+          "title": "Overview",
+          "description": "Idempotency-Key guard for HTTP and domain operations — claim a scoped key with a lease, run once, replay the stored result, reject reuse with a different body — with Drizzle store and Express/Nest/client adapters."
+        },
+        {
+          "slug": "idempotency/getting-started",
+          "title": "Getting started",
+          "description": "Production wiring — Drizzle tables and migrations, tenant-scoped Express and Nest guards, the browser fetch helper, lease tuning for serverless, domain UNIQUE pairing, and record cleanup."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/runtime",
+          "description": "Group package for HTTP and service runtime — consume by subpath only."
+        },
+        {
+          "slug": "logger",
+          "title": "Overview",
+          "description": "JSON-lines structured logger for Eristack APIs — createLogger with levels, child context (requestId/userId/tenantId), error normalisation, pluggable sink, plus Express middleware and a Nest interceptor that emit request.start/finish with durations."
+        },
+        {
+          "slug": "logger/getting-started",
+          "title": "Getting started",
+          "description": "Wire JSON-lines logging in Express (middleware + error handler) and Nest (LoggerModule + APP_INTERCEPTOR), add user/tenant context, log domain events and errors, use child loggers in workers, redact secrets, and capture lines in tests."
+        },
+        {
+          "slug": "outbox",
+          "title": "Overview",
+          "description": "Transactional outbox — enqueue side-effect messages in the same database transaction as the domain write, then a worker delivers them to comms, payments, PDFs with idempotent keys. Drizzle store for pgsql/mysql/sqlite; memory store for tests."
+        },
+        {
+          "slug": "outbox/getting-started",
+          "title": "Getting started",
+          "description": "Production wiring — Drizzle tables, a same-transaction enqueue helper, the worker loop, retry and stuck-message sweeps, why one worker per table, and an admin view."
+        },
+        {
+          "slug": "rate-limit",
+          "title": "Overview",
+          "description": "Fixed-window, in-process rate limiter with a one-method API — check(key) → { allowed, remaining, resetAt } — for single-instance APIs, dev, and as the contract a Redis adapter implements."
+        },
+        {
+          "slug": "rate-limit/getting-started",
+          "title": "Getting started",
+          "description": "Express middleware with X-RateLimit headers, per-IP and per-API-key limiters, memory growth control, and swapping in a Redis implementation behind the same RateLimiter contract."
+        },
+        {
+          "slug": "rest",
+          "title": "Overview",
+          "description": "Declarative REST routes as data — one route table dispatched on Express 4/5 or NestJS, handlers that return { status, body, headers } instead of touching req/res, and minimal OpenAPI 3.1 emit + merge for codegen."
+        },
+        {
+          "slug": "rest/getting-started",
+          "title": "Getting started",
+          "description": "Define a typed route table with Zod bodies, mount it on Express 5 (middleware), Express 4 (Router) or Nest (RestModule), order auth and logging before it, unit-test handlers with dispatch(), and emit merged OpenAPI 3.1."
+        },
+        {
+          "slug": "vercel-adapters",
+          "title": "Overview",
+          "description": "Run an Express app as a Vercel Node function — a typed handler wrapper plus the deployment notes (durations, body limits, cold starts, singletons) that stop serverless ERP APIs from misbehaving."
+        },
+        {
+          "slug": "vercel-adapters/getting-started",
+          "title": "Getting started",
+          "description": "Project layout for an Express + Drizzle ERP API on Vercel — module-scope singletons, lazy pool, body limits, cron-driven outbox, health endpoints, and local parity with `vercel dev`."
+        }
+      ],
+      "skills": [
+        "data-grid-adapters",
+        "data-grid-core",
+        "epoch-adapters",
+        "epoch-core",
+        "health-core",
+        "idempotency-adapters",
+        "idempotency-core",
+        "logger-core",
+        "outbox-core",
+        "rate-limit-core",
+        "rest-core",
+        "vercel-adapters-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/runtime"
+    },
+    {
+      "name": "@eristack/ui",
+      "slug": "ui",
+      "category": "groups",
+      "version": "0.1.0",
+      "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
+      "subpaths": [
+        "./command-palette",
+        "./design-system",
+        "./design-system/react",
+        "./design-system/tokens.css",
+        "./doc-shell",
+        "./feedback",
+        "./feedback/react",
+        "./filter-builder",
+        "./form-ui",
+        "./line-grid",
+        "./list-shell",
+        "./master-detail",
+        "./multitab",
+        "./multitab/react",
+        "./multitab/react/tanstack",
+        "./policy-ui",
+        "./spreadsheet-operator",
+        "./spreadsheet-operator/react"
+      ],
+      "docPages": [
+        {
+          "slug": "command-palette",
+          "title": "Overview",
+          "description": "Headless Cmd/Ctrl+K state hook plus a minimal accessible dialog shell for ERP command palettes — you supply commands, search, and styling; the package supplies open/close state and `erista-command-palette*` markup."
+        },
+        {
+          "slug": "command-palette/getting-started",
+          "title": "Getting started",
+          "description": "Mount a Cmd/Ctrl+K palette — global shortcut, command manifest from TanStack Router routes, search + arrow-key list inside CommandPaletteDialog, Escape/backdrop close, and token-based CSS."
+        },
+        {
+          "slug": "design-system",
+          "title": "Overview",
+          "description": "Erista design tokens as CSS variables (HSL colour triplets, radius, density gaps), a Tailwind preset mapping them to semantic classes, and a React DensityProvider — the base every @eristack/ui-* package styles against."
+        },
+        {
+          "slug": "design-system/getting-started",
+          "title": "Getting started",
+          "description": "Load Erista tokens (CSS import or SSR injection), wire the Tailwind preset, add a density switch with DensityProvider/useDensity, theme per tenant or dark mode by overriding variables, and map tokens for Tailwind v4."
+        },
+        {
+          "slug": "doc-shell",
+          "title": "Overview",
+          "description": "Presentational shell for ERP document detail pages — header, action bar, and body slots with stable `erista-doc-*` CSS hooks. Document state, pbac, and routing stay in the app."
+        },
+        {
+          "slug": "doc-shell/getting-started",
+          "title": "Getting started",
+          "description": "Wire DocShell, DocHeader, and DocActionBar into an invoice route — status badges, policy-gated actions, QUPS lines, multitab, and the CSS you own."
+        },
+        {
+          "slug": "feedback",
+          "title": "Overview",
+          "description": "Headless busy lock and confirm-run-success sequencing for ERP shells"
+        },
+        {
+          "slug": "feedback/getting-started",
+          "title": "Getting started",
+          "description": "Wire busy lock and confirm-run-success in a React ERP shell without shipping one visual"
+        },
+        {
+          "slug": "filter-builder",
+          "title": "Overview",
+          "description": "Presentational chip bar and filter sheet for @eristack/runtime/data-grid lists — the app maps controller filter rows to chips and form-ui inputs; the package gives the two containers stable markup and CSS hooks."
+        },
+        {
+          "slug": "filter-builder/getting-started",
+          "title": "Getting started",
+          "description": "Bind FilterChipBar and FilterSheet to the @eristack/runtime/data-grid controller — draft rows, field/op pickers, form-ui value editors, Apply/Reset, chips with remove, and Router search sync."
+        },
+        {
+          "slug": "form-ui",
+          "title": "Overview",
+          "description": "Native React inputs for Eristack domain values — MoneyInput (blur-normalised decimal string), PercentInput, TimestampWallInput (YYYY-MM-DD), FormField label/hint/error wrapper — string-first so form state equals API body."
+        },
+        {
+          "slug": "form-ui/getting-started",
+          "title": "Getting started",
+          "description": "Wire MoneyInput, PercentInput, TimestampWallInput, SearchableSelect, and FormField into TanStack Form with money/percent/timestamp validators, handle blur normalisation and currency changes, style with shadcn classes, and test."
+        },
+        {
+          "slug": "index",
+          "title": "@eristack/ui",
+          "description": "Group package for the ERP UI stack — consume by subpath only."
+        },
+        {
+          "slug": "line-grid",
+          "title": "Overview",
+          "description": "A single-line QUPS editor table and a recalculation hook that call @eristack/business/qups calculateLine/patchLine — the same string math the API runs — so quantity, unit price, subtotal, modifiers, and tax stay consistent between form and server."
+        },
+        {
+          "slug": "line-grid/getting-started",
+          "title": "Getting started",
+          "description": "Build an invoice lines editor with useLineGridRecalc + LineGrid — multiple lines, truth-mode switching, discount and tax cells, document totals with Money.sum, TanStack Form, and the identical patchLine call on the server insert."
+        },
+        {
+          "slug": "list-shell",
+          "title": "Overview",
+          "description": "Presentational list page layout — toolbar, query state banner, body — for @eristack/runtime/data-grid + TanStack Query lists, with stable `erista-list-*` CSS hooks and no fetching or filter logic."
+        },
+        {
+          "slug": "list-shell/getting-started",
+          "title": "Getting started",
+          "description": "A complete list route — data-grid client + useDataGridList, ListPageLayout/ListToolbar/QueryStateBanner, sort and page controls, TanStack Router search sync, and minimal CSS."
+        },
+        {
+          "slug": "master-detail",
+          "title": "Overview",
+          "description": "Two-pane master list + detail layout for picker and workspace flows — one component, two slots, stable `erista-master-detail` CSS hooks; selection state and responsive collapse belong to the app."
+        },
+        {
+          "slug": "master-detail/getting-started",
+          "title": "Getting started",
+          "description": "Build a partners workspace with MasterDetailLayout — list-shell master pane, URL-driven selection, TanStack Query detail, empty state, mobile collapse CSS, and reuse inside a picker dialog."
+        },
+        {
+          "slug": "multitab",
+          "title": "Overview",
+          "description": "Headless multi-tab ERP workspace"
+        },
+        {
+          "slug": "multitab/api-reference",
+          "title": "API reference",
+          "description": "Core and React exports"
+        },
+        {
+          "slug": "multitab/architecture",
+          "title": "Architecture",
+          "description": "Core vs React vs TanStack Router responsibilities"
+        },
+        {
+          "slug": "multitab/getting-started",
+          "title": "Getting started",
+          "description": "Wire multitab into a TanStack Router ERP shell"
+        },
+        {
+          "slug": "multitab/router-recipe",
+          "title": "TanStack Router recipe",
+          "description": "Full-file wiring for MultitabRouterProvider in an ERP shell"
+        },
+        {
+          "slug": "multitab/vision",
+          "title": "Vision",
+          "description": "Tab workspace behavior contract"
+        },
+        {
+          "slug": "policy-ui",
+          "title": "Overview",
+          "description": "Two React gate components — `Can` for RBAC permissions and `BusinessPolicyGate` for pbac document rules — that render children or a fallback from a boolean. Decisions stay in @eristack/access/rbac and @eristack/access/pbac."
+        },
+        {
+          "slug": "policy-ui/getting-started",
+          "title": "Getting started",
+          "description": "Feed RBAC and pbac booleans into Can and BusinessPolicyGate — from React hooks or a server-computed allowedActions list — with loading handling and the 409 fallback path."
+        },
+        {
+          "slug": "spreadsheet-operator",
+          "title": "Overview",
+          "description": "Headless Excel-like keyboard operator for in-browser ERP grids — one active grid per scope, cell coordinates, Enter/Tab/Esc state machine, React adapter."
+        },
+        {
+          "slug": "spreadsheet-operator/getting-started",
+          "title": "Getting started",
+          "description": "Wire Excel-like keyboard navigation into React tables — descriptors, the state machine, commit → QUPS patchLine, custom cell editors, div grids, styling, gotchas, and headless tests."
+        }
+      ],
+      "skills": [
+        "command-palette-core",
+        "design-system-core",
+        "doc-shell-core",
+        "feedback-core",
+        "filter-builder-core",
+        "form-ui-core",
+        "line-grid-core",
+        "list-shell-core",
+        "master-detail-core",
+        "multitab-core",
+        "policy-ui-core",
+        "spreadsheet-operator-adapters",
+        "spreadsheet-operator-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/ui"
+    },
+    {
+      "name": "@eristack/unlocode",
+      "slug": "unlocode",
+      "category": "registries",
+      "version": "0.1.0",
+      "description": "UN/LOCODE port and place codes — normalize five-character locodes with ISO 3166 country validation",
+      "subpaths": [
+        ".",
+        "./zod"
+      ],
+      "docPages": [
+        {
+          "slug": "concepts",
+          "title": "Concepts",
+          "description": "LOCODE shape, format vs UN membership, iso-3166 dependency."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Normalize port codes, display, sample list, Zod, and app master pattern."
+        },
+        {
+          "slug": "index",
+          "title": "UN/LOCODE",
+          "description": "Five-character trade location codes — normalize, parse, display; country via iso-3166."
+        }
+      ],
+      "skills": [
+        "unlocode-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/registries/unlocode"
+    }
+  ],
+  "stats": {
+    "packages": 16,
+    "subpaths": 260,
+    "docPages": 383,
+    "skills": 113,
+    "mappedSpecifiers": 267,
+    "changesets": 24
+  },
+  "mapping": [
+    {
+      "old": "@eristack/abac",
+      "new": "@eristack/access/abac",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/abac/backseat",
+      "new": "@eristack/backseat/modules/abac",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/abac/backseat/store",
+      "new": "@eristack/backseat/modules/abac/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/abac/express",
+      "new": "@eristack/access/abac/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/abac/nest",
+      "new": "@eristack/access/abac/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/abac/react",
+      "new": "@eristack/access/abac/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/abac/testing",
+      "new": "@eristack/access/abac/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/address",
+      "new": "@eristack/primitives/address",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/address/zod",
+      "new": "@eristack/primitives/address/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/ai-knowledge",
+      "new": "@eristack/ai-knowledge",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/ai-ticket-generator",
+      "new": "@eristack/ai-ticket-generator",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/api-key",
+      "new": "@eristack/access/api-key",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat",
+      "new": "@eristack/backseat (engine, B) + error/conflict types to @eristack/runtime/store (A); Stage 3 splits the 56 names",
+      "status": "planner-assigned-PLANNER-SPLIT"
+    },
+    {
+      "old": "@eristack/backseat/adapters",
+      "new": "@eristack/runtime/store/adapters",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/client",
+      "new": "@eristack/runtime/store/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/drizzle",
+      "new": "@eristack/runtime/store/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/express",
+      "new": "@eristack/runtime/store/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/nest",
+      "new": "@eristack/runtime/store/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/ports",
+      "new": "@eristack/runtime/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/react",
+      "new": "@eristack/backseat/react",
+      "status": "planner-assigned-B"
+    },
+    {
+      "old": "@eristack/backseat/seeds",
+      "new": "@eristack/backseat/seeds",
+      "status": "planner-assigned-B"
+    },
+    {
+      "old": "@eristack/backseat/store",
+      "new": "@eristack/backseat/store",
+      "status": "planner-assigned-B"
+    },
+    {
+      "old": "@eristack/backseat/testing",
+      "new": "@eristack/backseat/testing",
+      "status": "planner-assigned-B"
+    },
+    {
+      "old": "@eristack/backseat/workshop",
+      "new": "@eristack/backseat/workshop",
+      "status": "planner-assigned-B"
+    },
+    {
+      "old": "@eristack/business-calendar",
+      "new": "@eristack/primitives/business-calendar",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/business-calendar/zod",
+      "new": "@eristack/primitives/business-calendar/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/checksum",
+      "new": "@eristack/primitives/checksum",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/command-palette",
+      "new": "@eristack/ui/command-palette",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms",
+      "new": "@eristack/messaging/comms",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/drizzle",
+      "new": "@eristack/messaging/comms/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/express",
+      "new": "@eristack/messaging/comms/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/mailgun",
+      "new": "@eristack/messaging/comms/mailgun",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/meta-whatsapp",
+      "new": "@eristack/messaging/comms/meta-whatsapp",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/nest",
+      "new": "@eristack/messaging/comms/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/postmark",
+      "new": "@eristack/messaging/comms/postmark",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/resend",
+      "new": "@eristack/messaging/comms/resend",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/rest",
+      "new": "@eristack/messaging/comms/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/sendgrid",
+      "new": "@eristack/messaging/comms/sendgrid",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/testing",
+      "new": "@eristack/messaging/comms/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/twilio",
+      "new": "@eristack/messaging/comms/twilio",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/vonage",
+      "new": "@eristack/messaging/comms/vonage",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/comms/zod",
+      "new": "@eristack/messaging/comms/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/contact",
+      "new": "@eristack/primitives/contact",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/currency-pair",
+      "new": "@eristack/primitives/currency-pair",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/currency-pair/zod",
+      "new": "@eristack/primitives/currency-pair/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid",
+      "new": "@eristack/runtime/data-grid",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/backseat",
+      "new": "@eristack/backseat/modules/data-grid",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/backseat/store",
+      "new": "@eristack/backseat/modules/data-grid/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/client",
+      "new": "@eristack/runtime/data-grid/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/drizzle",
+      "new": "@eristack/runtime/data-grid/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/express",
+      "new": "@eristack/runtime/data-grid/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/nest",
+      "new": "@eristack/runtime/data-grid/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/react",
+      "new": "@eristack/runtime/data-grid/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/rest",
+      "new": "@eristack/runtime/data-grid/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/testing",
+      "new": "@eristack/runtime/data-grid/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/data-grid/zod",
+      "new": "@eristack/runtime/data-grid/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/design-system",
+      "new": "@eristack/ui/design-system",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/design-system/react",
+      "new": "@eristack/ui/design-system/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/design-system/tokens.css",
+      "new": "@eristack/ui/design-system/tokens.css",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/dimension",
+      "new": "@eristack/primitives/dimension",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/dimension/zod",
+      "new": "@eristack/primitives/dimension/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number",
+      "new": "@eristack/business/doc-number",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/backseat",
+      "new": "@eristack/backseat/modules/doc-number",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/backseat/store",
+      "new": "@eristack/backseat/modules/doc-number/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/client",
+      "new": "@eristack/business/doc-number/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/drizzle",
+      "new": "@eristack/business/doc-number/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/express",
+      "new": "@eristack/business/doc-number/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/nest",
+      "new": "@eristack/business/doc-number/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/react",
+      "new": "@eristack/business/doc-number/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/rest",
+      "new": "@eristack/business/doc-number/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/testing",
+      "new": "@eristack/business/doc-number/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-number/zod",
+      "new": "@eristack/business/doc-number/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-shell",
+      "new": "@eristack/ui/doc-shell",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/doc-transitions",
+      "new": "@eristack/business/doc-transitions",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/drizzle",
+      "new": "@eristack/drizzle",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/drizzle-kit-helpers",
+      "new": "@eristack/drizzle/kit-helpers",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/drizzle/schema",
+      "new": "@eristack/drizzle/schema",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/email-address",
+      "new": "@eristack/primitives/email-address",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/email-address/zod",
+      "new": "@eristack/primitives/email-address/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/email-template",
+      "new": "@eristack/messaging/email-template",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/entity-id",
+      "new": "@eristack/primitives/entity-id",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/entity-id/drizzle",
+      "new": "@eristack/primitives/entity-id/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/entity-id/zod",
+      "new": "@eristack/primitives/entity-id/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch",
+      "new": "@eristack/runtime/epoch",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/backseat",
+      "new": "@eristack/backseat/modules/epoch",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/backseat/store",
+      "new": "@eristack/backseat/modules/epoch/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/client",
+      "new": "@eristack/runtime/epoch/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/drizzle",
+      "new": "@eristack/runtime/epoch/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/express",
+      "new": "@eristack/runtime/epoch/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/logger",
+      "new": "@eristack/runtime/epoch/logger",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/nest",
+      "new": "@eristack/runtime/epoch/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/react",
+      "new": "@eristack/runtime/epoch/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/rest",
+      "new": "@eristack/runtime/epoch/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/testing",
+      "new": "@eristack/runtime/epoch/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/epoch/zod",
+      "new": "@eristack/runtime/epoch/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/feedback",
+      "new": "@eristack/ui/feedback",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/feedback/react",
+      "new": "@eristack/ui/feedback/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager",
+      "new": "@eristack/files/file-manager",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/backseat",
+      "new": "@eristack/backseat/modules/file-manager",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/backseat/store",
+      "new": "@eristack/backseat/modules/file-manager/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/client",
+      "new": "@eristack/files/file-manager/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/drizzle",
+      "new": "@eristack/files/file-manager/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/express",
+      "new": "@eristack/files/file-manager/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/nest",
+      "new": "@eristack/files/file-manager/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/react",
+      "new": "@eristack/files/file-manager/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/rest",
+      "new": "@eristack/files/file-manager/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/s3",
+      "new": "@eristack/files/file-manager/s3",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/testing",
+      "new": "@eristack/files/file-manager/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/file-manager/zod",
+      "new": "@eristack/files/file-manager/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/filter-builder",
+      "new": "@eristack/ui/filter-builder",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/financial-ledger",
+      "new": "@eristack/business/financial-ledger",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/financial-ledger/backseat",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/financial-ledger/backseat/store",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/financial-ledger/drizzle",
+      "new": "@eristack/business/financial-ledger/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/financial-ledger/testing",
+      "new": "@eristack/business/financial-ledger/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/fiscal-calendar",
+      "new": "@eristack/primitives/fiscal-calendar",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/fiscal-calendar/zod",
+      "new": "@eristack/primitives/fiscal-calendar/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/form-ui",
+      "new": "@eristack/ui/form-ui",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/fraction",
+      "new": "@eristack/primitives/fraction",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/fraction/zod",
+      "new": "@eristack/primitives/fraction/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/geo",
+      "new": "@eristack/primitives/geo",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/geo/zod",
+      "new": "@eristack/primitives/geo/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/hash-chained-ledger",
+      "new": "@eristack/business/hash-chained-ledger",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/hash-chained-ledger/backseat",
+      "new": "@eristack/backseat/modules/hash-chained-ledger",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/hash-chained-ledger/backseat/store",
+      "new": "@eristack/backseat/modules/hash-chained-ledger/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/hash-chained-ledger/drizzle",
+      "new": "@eristack/business/hash-chained-ledger/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/hash-chained-ledger/testing",
+      "new": "@eristack/business/hash-chained-ledger/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/health",
+      "new": "@eristack/runtime/health",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/health/express",
+      "new": "@eristack/runtime/health/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/health/nest",
+      "new": "@eristack/runtime/health/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/id-wilayah",
+      "new": "@eristack/id-wilayah",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/id-wilayah/bundled",
+      "new": "@eristack/id-wilayah/bundled",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/id-wilayah/zod",
+      "new": "@eristack/id-wilayah/zod",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/idempotency",
+      "new": "@eristack/runtime/idempotency",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/idempotency/client",
+      "new": "@eristack/runtime/idempotency/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/idempotency/drizzle",
+      "new": "@eristack/runtime/idempotency/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/idempotency/express",
+      "new": "@eristack/runtime/idempotency/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/idempotency/nest",
+      "new": "@eristack/runtime/idempotency/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/idempotency/testing",
+      "new": "@eristack/runtime/idempotency/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/idempotency/zod",
+      "new": "@eristack/runtime/idempotency/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/iso-3166",
+      "new": "@eristack/iso-3166",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/iso-3166/zod",
+      "new": "@eristack/iso-3166/zod",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/jwt-auth",
+      "new": "@eristack/access/jwt-auth",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/backseat",
+      "new": "@eristack/backseat/modules/jwt-auth",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/backseat/store",
+      "new": "@eristack/backseat/modules/jwt-auth/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/client",
+      "new": "@eristack/access/jwt-auth/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/drizzle",
+      "new": "@eristack/access/jwt-auth/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/express",
+      "new": "@eristack/access/jwt-auth/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/nest",
+      "new": "@eristack/access/jwt-auth/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/react",
+      "new": "@eristack/access/jwt-auth/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/rest",
+      "new": "@eristack/access/jwt-auth/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/session-grid",
+      "new": "@eristack/access/jwt-auth/session-grid",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/testing",
+      "new": "@eristack/access/jwt-auth/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/jwt-auth/zod",
+      "new": "@eristack/access/jwt-auth/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/line-grid",
+      "new": "@eristack/ui/line-grid",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/list-shell",
+      "new": "@eristack/ui/list-shell",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/local-monorepo-versioning",
+      "new": "@eristack/local-monorepo-versioning",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/local-monorepo-versioning/node",
+      "new": "@eristack/local-monorepo-versioning/node",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/logger",
+      "new": "@eristack/runtime/logger",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/logger/express",
+      "new": "@eristack/runtime/logger/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/logger/nest",
+      "new": "@eristack/runtime/logger/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/master-detail",
+      "new": "@eristack/ui/master-detail",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money",
+      "new": "@eristack/primitives/money",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/client",
+      "new": "@eristack/primitives/money/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/drizzle",
+      "new": "@eristack/primitives/money/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/express",
+      "new": "@eristack/primitives/money/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/nest",
+      "new": "@eristack/primitives/money/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/react",
+      "new": "@eristack/primitives/money/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/react/fields",
+      "new": "@eristack/primitives/money/react/fields",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/rest",
+      "new": "@eristack/primitives/money/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/money/zod",
+      "new": "@eristack/primitives/money/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/multitab",
+      "new": "@eristack/ui/multitab",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/multitab/react",
+      "new": "@eristack/ui/multitab/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/multitab/react/tanstack",
+      "new": "@eristack/ui/multitab/react/tanstack",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth",
+      "new": "@eristack/access/oauth",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/client",
+      "new": "@eristack/access/oauth/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/drizzle",
+      "new": "@eristack/access/oauth/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/express",
+      "new": "@eristack/access/oauth/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/nest",
+      "new": "@eristack/access/oauth/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/provider",
+      "new": "@eristack/access/oauth/provider",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/rest",
+      "new": "@eristack/access/oauth/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/testing",
+      "new": "@eristack/access/oauth/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/oauth/zod",
+      "new": "@eristack/access/oauth/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/opinion",
+      "new": "@eristack/business/opinion",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/opinion/express",
+      "new": "@eristack/business/opinion/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/opinion/nest",
+      "new": "@eristack/business/opinion/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/opinion/openapi",
+      "new": "@eristack/business/opinion/openapi",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/outbox",
+      "new": "@eristack/runtime/outbox",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/outbox/drizzle",
+      "new": "@eristack/runtime/outbox/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-instrument",
+      "new": "@eristack/primitives/payment-instrument",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-instrument/express",
+      "new": "@eristack/primitives/payment-instrument/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-instrument/zod",
+      "new": "@eristack/primitives/payment-instrument/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager",
+      "new": "@eristack/payments/payment-manager",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/backseat",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/payment-manager/client",
+      "new": "@eristack/payments/payment-manager/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/drizzle",
+      "new": "@eristack/payments/payment-manager/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/express",
+      "new": "@eristack/payments/payment-manager/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/nest",
+      "new": "@eristack/payments/payment-manager/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/react",
+      "new": "@eristack/payments/payment-manager/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/rest",
+      "new": "@eristack/payments/payment-manager/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/stripe",
+      "new": "@eristack/payments/payment-manager/stripe",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/testing",
+      "new": "@eristack/payments/payment-manager/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/xendit",
+      "new": "@eristack/payments/payment-manager/xendit",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/payment-manager/zod",
+      "new": "@eristack/payments/payment-manager/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac",
+      "new": "@eristack/access/pbac",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac/backseat",
+      "new": "@eristack/backseat/modules/pbac",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac/backseat/store",
+      "new": "@eristack/backseat/modules/pbac/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac/express",
+      "new": "@eristack/access/pbac/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac/nest",
+      "new": "@eristack/access/pbac/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac/react",
+      "new": "@eristack/access/pbac/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pbac/testing",
+      "new": "@eristack/access/pbac/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/pdf-render",
+      "new": "@eristack/files/pdf-render",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/percent",
+      "new": "@eristack/primitives/percent",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/percent/react",
+      "new": "@eristack/primitives/percent/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/percent/zod",
+      "new": "@eristack/primitives/percent/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/person",
+      "new": "@eristack/primitives/person",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/person/zod",
+      "new": "@eristack/primitives/person/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/phone",
+      "new": "@eristack/primitives/phone",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/phone/zod",
+      "new": "@eristack/primitives/phone/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/policy-ui",
+      "new": "@eristack/ui/policy-ui",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/qups",
+      "new": "@eristack/business/qups",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/qups/backseat",
+      "new": "@eristack/backseat/modules/qups",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/qups/backseat/store",
+      "new": "@eristack/backseat/modules/qups/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/qups/drizzle",
+      "new": "@eristack/business/qups/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/qups/testing",
+      "new": "@eristack/business/qups/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rate-limit",
+      "new": "@eristack/runtime/rate-limit",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac",
+      "new": "@eristack/access/rbac",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/backseat",
+      "new": "@eristack/backseat/modules/rbac",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/backseat/store",
+      "new": "@eristack/backseat/modules/rbac/store",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/drizzle",
+      "new": "@eristack/access/rbac/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/express",
+      "new": "@eristack/access/rbac/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/nest",
+      "new": "@eristack/access/rbac/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/react",
+      "new": "@eristack/access/rbac/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rbac/testing",
+      "new": "@eristack/access/rbac/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rest",
+      "new": "@eristack/runtime/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rest/express",
+      "new": "@eristack/runtime/rest/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rest/nest",
+      "new": "@eristack/runtime/rest/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/rounding-policy",
+      "new": "@eristack/business/rounding-policy",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/runtime/store/atomic",
+      "new": "@eristack/runtime/store/atomic",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/spreadsheet-operator",
+      "new": "@eristack/ui/spreadsheet-operator",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/spreadsheet-operator/react",
+      "new": "@eristack/ui/spreadsheet-operator/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/spreadsheet-render",
+      "new": "@eristack/files/spreadsheet-render",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/stock-movement",
+      "new": "@eristack/business/stock-movement",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/stock-movement/backseat",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/stock-movement/backseat/store",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/stock-movement/drizzle",
+      "new": "@eristack/business/stock-movement/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/stock-movement/testing",
+      "new": "@eristack/business/stock-movement/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/tax",
+      "new": "@eristack/business/tax",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp",
+      "new": "@eristack/primitives/timestamp",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/client",
+      "new": "@eristack/primitives/timestamp/client",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/drizzle",
+      "new": "@eristack/primitives/timestamp/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/express",
+      "new": "@eristack/primitives/timestamp/express",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/nest",
+      "new": "@eristack/primitives/timestamp/nest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/react",
+      "new": "@eristack/primitives/timestamp/react",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/react/fields",
+      "new": "@eristack/primitives/timestamp/react/fields",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/rest",
+      "new": "@eristack/primitives/timestamp/rest",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/timestamp/zod",
+      "new": "@eristack/primitives/timestamp/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/unlocode",
+      "new": "@eristack/unlocode",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/unlocode/zod",
+      "new": "@eristack/unlocode/zod",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/uom",
+      "new": "@eristack/primitives/uom",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/uom/zod",
+      "new": "@eristack/primitives/uom/zod",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/valuations",
+      "new": "@eristack/business/valuations",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/valuations/backseat",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/valuations/backseat/store",
+      "new": null,
+      "status": "dropped"
+    },
+    {
+      "old": "@eristack/valuations/drizzle",
+      "new": "@eristack/business/valuations/drizzle",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/valuations/testing",
+      "new": "@eristack/business/valuations/testing",
+      "status": "port"
+    },
+    {
+      "old": "@eristack/vercel-adapters",
+      "new": "@eristack/runtime/vercel-adapters",
+      "status": "port"
+    }
+  ],
+  "tenets": []
+}
