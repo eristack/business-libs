@@ -9,7 +9,9 @@ import { siteConfig } from "@/lib/site-config";
 const MONEY_EXAMPLE = `import { Money, Rounding } from "@eristack/primitives/money";
 
 const net = Money.of("120.00", "USD");
-const tax = net.percentOf("11").with(Rounding.currencyDefault());
+const tax = net
+  .percentOf("11")
+  .with(Rounding.currencyDefault());
 const total = Money.sum([net, tax]);
 
 total.toString(); // "133.2 USD"

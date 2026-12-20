@@ -4,7 +4,12 @@ import { Container } from "@/components/ui/container";
 
 const COMMON_CODE = `const total = 0.1 + 0.2; // 0.30000000000000004`;
 
-const ERISTACK_CODE = `Money.sum([Money.of("0.10", "USD"), Money.of("0.20", "USD")]).toString(); // "0.3 USD"`;
+const ERISTACK_CODE = `const total = Money.sum([
+  Money.of("0.10", "USD"),
+  Money.of("0.20", "USD"),
+]);
+
+total.toString(); // "0.3 USD"`;
 
 export async function HomeProblem() {
   const t = await getTranslations("home.problem");
