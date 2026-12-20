@@ -9,11 +9,7 @@ import {
 } from "@/lib/docs";
 import { getPackageRelease } from "@/lib/package-meta";
 import { siteConfig } from "@/lib/site-config";
-import {
-  getDocCategory,
-  getPackage,
-  packageDisplayTitle,
-} from "@/lib/site-data";
+import { getPackage, packageDisplayTitle } from "@/lib/site-data";
 
 type DocsArticleProps = {
   locale: AppLocale;
@@ -40,7 +36,6 @@ export async function DocsArticle({
 }: DocsArticleProps) {
   const body = stripLeadingH1(content);
   const pkg = getPackage(packageSlug);
-  const category = pkg ? getDocCategory(pkg.category) : null;
   const release = pkg ? getPackageRelease(pkg) : null;
   const sourcePath = docSourcePath(packageSlug, slug);
   const sourceUrl = `${siteConfig.github}/blob/main/${sourcePath}`;
@@ -53,12 +48,6 @@ export async function DocsArticle({
             Docs
           </Link>
           <span aria-hidden>/</span>
-          {category ? (
-            <>
-              <span>{category.label}</span>
-              <span aria-hidden>/</span>
-            </>
-          ) : null}
           <Link
             href={`/docs/${packageSlug}`}
             className="hover:text-foreground"

@@ -6,7 +6,7 @@ import {
   docSlugFromPathSegments,
   getDoc,
   isDocPackageSlug,
-  listDocs,
+  listDocsInNavOrder,
 } from "@/lib/docs";
 import { docsPageMetadata } from "@/lib/seo";
 
@@ -49,7 +49,7 @@ export default async function DocsSlugPage({ params }: PageProps) {
       description={doc.description}
       slug={doc.slug}
       content={doc.content}
-      pages={listDocs(packageSlug)}
+      pages={listDocsInNavOrder(packageSlug)}
     />
   );
 }

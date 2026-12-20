@@ -54,6 +54,47 @@ function main() {
           errors.push(`package ${label}: doc page ${page?.slug ?? "?"} missing title`);
         }
       }
+
+      if (!Array.isArray(pkg?.nav)) {
+        errors.push(`package ${label}: nav must be an array`);
+        continue;
+      }
+
+      const docSlugs = new Set(
+        pkg.docPages.map((page) => page?.slug).filter((slug) => typeof slug === "string"),
+      );
+      /** @type {Map<string, number>} */
+      const navSlugCounts = new Map();
+
+      for (const group of pkg.nav) {
+        if (typeof group?.label !== "string" || !group.label.trim()) {
+          errors.push(`package ${label}: nav group missing label`);
+        }
+        if (group?.folder !== null && typeof group?.folder !== "string") {
+          errors.push(`package ${label}: nav group folder must be string or null`);
+        }
+        if (!Array.isArray(group?.pages)) {
+          errors.push(`package ${label}: nav group pages must be an array`);
+          continue;
+        }
+        for (const slug of group.pages) {
+          if (typeof slug !== "string" || !slug.trim()) {
+            errors.push(`package ${label}: nav entry missing slug`);
+            continue;
+          }
+          if (!docSlugs.has(slug)) {
+            errors.push(`package ${label}: nav slug not in docPages: ${slug}`);
+          }
+          navSlugCounts.set(slug, (navSlugCounts.get(slug) ?? 0) + 1);
+        }
+      }
+
+      for (const slug of docSlugs) {
+        const count = navSlugCounts.get(slug) ?? 0;
+        if (count !== 1) {
+          errors.push(`package ${label}: doc page ${slug} must appear exactly once in nav (found ${count})`);
+        }
+      }
     }
   }
 

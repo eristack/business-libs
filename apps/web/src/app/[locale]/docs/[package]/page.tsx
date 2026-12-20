@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { DocsArticle } from "@/components/docs/docs-article";
 import type { AppLocale } from "@/i18n/routing";
-import { getDoc, isDocPackageSlug, listDocs } from "@/lib/docs";
+import { DocsPackageFolders } from "@/components/docs/docs-package-folders";
+import { getDoc, isDocPackageSlug, listDocsInNavOrder } from "@/lib/docs";
+import { getPackage } from "@/lib/site-data";
 import { docsPageMetadata } from "@/lib/seo";
 
 type PageProps = {
@@ -29,15 +31,20 @@ export default async function DocsPackageIndexPage({ params }: PageProps) {
   const doc = getDoc(packageSlug, "index");
   if (!doc) notFound();
 
+  const pkg = getPackage(packageSlug)!;
+
   return (
-    <DocsArticle
-      locale={locale as AppLocale}
-      packageSlug={packageSlug}
-      title={doc.title}
-      description={doc.description}
-      slug={doc.slug}
-      content={doc.content}
-      pages={listDocs(packageSlug)}
-    />
+    <>
+      <DocsArticle
+        locale={locale as AppLocale}
+        packageSlug={packageSlug}
+        title={doc.title}
+        description={doc.description}
+        slug={doc.slug}
+        content={doc.content}
+        pages={listDocsInNavOrder(packageSlug)}
+      />
+      <DocsPackageFolders packageSlug={packageSlug} nav={pkg.nav} />
+    </>
   );
 }

@@ -1,7 +1,11 @@
 import { Link } from "@/i18n/navigation";
 import { getDocPackages } from "@/lib/docs";
 import { pageMetadata } from "@/lib/seo";
-import { docPackageCategories, packageDisplayTitle } from "@/lib/site-data";
+import {
+  docPackageCategories,
+  getPackage,
+  packageDisplayTitle,
+} from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
@@ -62,24 +66,43 @@ export default function DocsHubPage() {
                   </h3>
                   <p className="mt-1 text-sm text-muted">{category.tagline}</p>
                   <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((pkg) => (
-                      <li key={pkg.slug}>
-                        <Link
-                          href={`/docs/${pkg.slug}`}
-                          className="block rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-primary/30 hover:bg-surface-raised"
+                    {items.map((pkg) => {
+                      const sitePkg = getPackage(pkg.slug);
+                      const subLibraries = (sitePkg?.nav ?? [])
+                        .filter((group) => group.folder !== null)
+                        .slice(0, 8);
+                      return (
+                        <li
+                          key={pkg.slug}
+                          className="rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-primary/30 hover:bg-surface-raised"
                         >
-                          <span className="font-medium text-foreground">
-                            {packageDisplayTitle(pkg)}
-                          </span>
-                          <span className="mt-0.5 block font-mono text-[11px] text-muted">
-                            {pkg.name}
-                          </span>
-                          <span className="mt-1 block text-xs text-muted">
-                            {pkg.pages.length} pages
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
+                          <Link href={`/docs/${pkg.slug}`} className="block">
+                            <span className="font-medium text-foreground">
+                              {packageDisplayTitle(pkg)}
+                            </span>
+                            <span className="mt-0.5 block font-mono text-[11px] text-muted">
+                              {pkg.name}
+                            </span>
+                            <span className="mt-1 block text-xs text-muted">
+                              {pkg.pages.length} pages
+                            </span>
+                          </Link>
+                          {subLibraries.length > 0 ? (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {subLibraries.map((group) => (
+                                <Link
+                                  key={group.folder}
+                                  href={`/docs/${pkg.slug}/${group.pages.includes(group.folder!) ? group.folder : group.pages[0]}`}
+                                  className="inline-block rounded-md border border-border/80 bg-surface-raised px-1.5 py-0.5 font-mono text-[10px] text-foreground/80 transition-colors hover:border-primary/30 hover:text-foreground"
+                                >
+                                  {group.label}
+                                </Link>
+                              ))}
+                            </div>
+                          ) : null}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               );

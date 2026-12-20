@@ -5,7 +5,7 @@ import { DocsNavTree } from "@/components/docs/docs-nav-tree";
 import type { DocsLibraryOption } from "@/components/docs/docs-library-picker";
 import type { DocNavSection } from "@/lib/docs";
 import { getPackageRelease } from "@/lib/package-meta";
-import { getDocCategory, getPackage } from "@/lib/site-data";
+import { getPackage, packageDisplayTitle } from "@/lib/site-data";
 
 type DocsSidebarProps = {
   packageSlug: string;
@@ -19,7 +19,6 @@ export function DocsSidebar({
   libraryOptions,
 }: DocsSidebarProps) {
   const pkg = getPackage(packageSlug)!;
-  const category = getDocCategory(pkg.category);
   const release = getPackageRelease(pkg);
 
   return (
@@ -38,7 +37,9 @@ export function DocsSidebar({
 
       <div className="flex shrink-0 items-center justify-between gap-2 rounded-lg border border-border/80 bg-surface px-3 py-2">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium text-primary">{category?.label}</p>
+          <p className="truncate text-sm font-semibold text-foreground">
+            {packageDisplayTitle(pkg)}
+          </p>
           <p className="font-mono text-[10px] text-muted">v{release.version}</p>
         </div>
         <a

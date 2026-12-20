@@ -26,6 +26,9 @@
     "localeEn": "English",
     "localeId": "Bahasa Indonesia"
   },
+  "docsHub": {
+    "subLibraries": "Sub-library"
+  },
   "meta": {
     "homeTitle": "Eristack — Library bisnis enterprise untuk TypeScript",
     "homeDescription": "Library enterprise open source untuk money, timestamp, auth, document number, upload file S3, workflow AI, dan blok domain lain yang biasanya harus dibangun ulang di setiap stack bisnis.",

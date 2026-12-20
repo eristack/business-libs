@@ -83,6 +83,126 @@ function discoverDocPages(docsDir, relPrefix = "") {
   return pages.sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
+/**
+ * @param {string} metaPath
+ * @returns {{ pages: string[]; sections: { label: string; pages: string[] }[] }}
+ */
+function readDocsMeta(metaPath) {
+  if (!fs.existsSync(metaPath)) return { pages: [], sections: [] };
+  let raw;
+  try {
+    raw = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+  } catch {
+    return { pages: [], sections: [] };
+  }
+  const pages = Array.isArray(raw.pages)
+    ? raw.pages.filter((s) => typeof s === "string")
+    : [];
+  const sections = Array.isArray(raw.sections)
+    ? raw.sections
+        .filter(
+          (section) =>
+            typeof section === "object" &&
+            section !== null &&
+            Array.isArray(section.pages),
+        )
+        .map((section) => ({
+          label: typeof section.label === "string" ? section.label : "",
+          pages: section.pages.filter((s) => typeof s === "string"),
+        }))
+    : [];
+  return { pages, sections };
+}
+
+/** @param {string | null} folderPrefix */
+function metaEntryToSlug(entry, folderPrefix) {
+  if (!folderPrefix) {
+    return entry === "index" ? "index" : entry;
+  }
+  return entry === "index" ? folderPrefix : `${folderPrefix}/${entry}`;
+}
+
+/**
+ * @param {{ pages: string[]; sections: { pages: string[] }[] }} meta
+ * @param {string | null} folderPrefix
+ * @param {Set<string>} availableSlugs
+ */
+function orderSlugsFromMeta(meta, folderPrefix, availableSlugs) {
+  /** @type {string[]} */
+  let orderEntries = [];
+  if (meta.pages.length > 0) {
+    orderEntries = meta.pages;
+  } else if (meta.sections.length > 0) {
+    orderEntries = meta.sections.flatMap((section) => section.pages);
+  }
+
+  /** @type {string[]} */
+  const ordered = [];
+  const seen = new Set();
+
+  for (const entry of orderEntries) {
+    const slug = metaEntryToSlug(entry, folderPrefix);
+    if (availableSlugs.has(slug) && !seen.has(slug)) {
+      ordered.push(slug);
+      seen.add(slug);
+    }
+  }
+
+  const missing = [...availableSlugs].filter((slug) => !seen.has(slug)).sort();
+  if (orderEntries.length === 0) {
+    if (missing.includes("index")) {
+      return ["index", ...missing.filter((slug) => slug !== "index")];
+    }
+    return missing;
+  }
+  return [...ordered, ...missing];
+}
+
+/** @param {string} docsDir @param {{ slug: string }[]} docPages */
+function buildPackageNav(docsDir, docPages) {
+  /** @type {string[]} */
+  const folders = [];
+  if (fs.existsSync(docsDir)) {
+    for (const entry of fs.readdirSync(docsDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && !entry.name.startsWith("_") && !SKIP_DIR_NAMES.has(entry.name)) {
+        folders.push(entry.name);
+      }
+    }
+  }
+  folders.sort();
+  const folderSet = new Set(folders);
+
+  const startAvailable = new Set(
+    docPages
+      .filter((page) => !page.slug.includes("/") && !folderSet.has(page.slug))
+      .map((page) => page.slug),
+  );
+
+  const rootMeta = readDocsMeta(path.join(docsDir, "_meta.json"));
+  const startPages = orderSlugsFromMeta(rootMeta, null, startAvailable);
+
+  /** @type {{ label: string; folder: string | null; pages: string[] }[]} */
+  const nav = [];
+  if (startPages.length > 0) {
+    nav.push({ label: "Start", folder: null, pages: startPages });
+  }
+
+  for (const folder of folders) {
+    const folderAvailable = new Set(
+      docPages
+        .filter((page) => page.slug === folder || page.slug.startsWith(`${folder}/`))
+        .map((page) => page.slug),
+    );
+    if (folderAvailable.size === 0) continue;
+
+    const folderMeta = readDocsMeta(path.join(docsDir, folder, "_meta.json"));
+    const folderPages = orderSlugsFromMeta(folderMeta, folder, folderAvailable);
+    nav.push({ label: folder, folder, pages: folderPages });
+  }
+
+  return nav;
+}
+
 /** @param {string} pkgDir */
 function listSkillDirNames(pkgDir) {
   const skillsDir = path.join(pkgDir, "skills");
@@ -138,7 +258,9 @@ function buildSiteData() {
     const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, "utf8"));
     if (pkgJson.private === true) continue;
 
-    const docPages = discoverDocPages(path.join(p.dir, "docs"));
+    const docsDir = path.join(p.dir, "docs");
+    const docPages = discoverDocPages(docsDir);
+    const nav = buildPackageNav(docsDir, docPages);
     const skills = listSkillDirNames(p.dir);
     const subpaths = subpathsFromExports(pkgJson);
 
@@ -152,6 +274,7 @@ function buildSiteData() {
       description: p.description ?? String(pkgJson.description ?? ""),
       subpaths,
       docPages,
+      nav,
       skills,
       hasTicket: p.hasTicket,
     };

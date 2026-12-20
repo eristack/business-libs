@@ -6,6 +6,12 @@ export type SiteDocPage = {
   description: string;
 };
 
+export type SiteNavGroup = {
+  label: string;
+  folder: string | null;
+  pages: string[];
+};
+
 export type SitePackage = {
   name: string;
   slug: string;
@@ -16,6 +22,7 @@ export type SitePackage = {
   homepage?: string;
   subpaths: string[];
   docPages: SiteDocPage[];
+  nav: SiteNavGroup[];
   skills: string[];
   hasTicket: boolean;
 };

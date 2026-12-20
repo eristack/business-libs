@@ -18,25 +18,15 @@ export type DocMeta = {
   sourcePath: string;
 };
 
-export type DocMetaSection = {
-  label: string;
-  pages: string[];
-};
-
 export type DocNavSection = {
   label: string;
+  folder: string | null;
   pages: DocMeta[];
 };
 
 export type DocPage = DocMeta & {
   content: string;
   packageSlug: DocPackageSlug;
-};
-
-type DocCatalogMeta = {
-  title?: string;
-  pages: string[];
-  sections: DocMetaSection[];
 };
 
 const repoRoot = path.resolve(process.cwd(), "../..");
@@ -54,49 +44,6 @@ function docFileRel(packageSlug: string, slug: string) {
 
 export function docSourcePath(packageSlug: string, slug: string) {
   return `${packageDirectory(packageSlug)}/docs/${docFileRel(packageSlug, slug)}`;
-}
-
-function readDocCatalogMeta(packageSlug: string): DocCatalogMeta | null {
-  const metaPath = path.join(docsDir(packageSlug), "_meta.json");
-  if (!fs.existsSync(metaPath)) return null;
-
-  const raw = JSON.parse(fs.readFileSync(metaPath, "utf8")) as Record<
-    string,
-    unknown
-  >;
-
-  const pages = Array.isArray(raw.pages)
-    ? raw.pages.filter((slug): slug is string => typeof slug === "string")
-    : Object.keys(raw).filter(
-        (key) =>
-          key !== "title" &&
-          key !== "pages" &&
-          key !== "sections" &&
-          typeof raw[key] === "string",
-      );
-
-  const sections = Array.isArray(raw.sections)
-    ? raw.sections
-        .filter(
-          (section): section is DocMetaSection =>
-            typeof section === "object" &&
-            section !== null &&
-            typeof (section as DocMetaSection).label === "string" &&
-            Array.isArray((section as DocMetaSection).pages),
-        )
-        .map((section) => ({
-          label: section.label,
-          pages: section.pages.filter(
-            (slug): slug is string => typeof slug === "string",
-          ),
-        }))
-    : [];
-
-  return {
-    title: typeof raw.title === "string" ? raw.title : undefined,
-    pages,
-    sections,
-  };
 }
 
 function docHref(packageSlug: string, slug: string) {
@@ -126,24 +73,31 @@ export function listDocs(packageSlug: DocPackageSlug): DocMeta[] {
 export function listDocNavSections(
   packageSlug: DocPackageSlug,
 ): DocNavSection[] {
+  const pkg = packageBySlug(packageSlug);
   const pages = listDocs(packageSlug);
-  const catalog = readDocCatalogMeta(packageSlug);
-  const sections = catalog?.sections ?? [];
-
-  if (sections.length === 0) {
-    return pages.length > 0 ? [{ label: "", pages }] : [];
-  }
+  if (pages.length === 0) return [];
 
   const bySlug = new Map(pages.map((page) => [page.slug, page]));
+  const navGroups = pkg?.nav ?? [];
 
-  return sections
-    .map((section) => ({
-      label: section.label,
-      pages: section.pages
+  if (navGroups.length === 0) {
+    return [{ label: "", folder: null, pages }];
+  }
+
+  return navGroups
+    .map((group) => ({
+      label: group.label,
+      folder: group.folder,
+      pages: group.pages
         .map((slug) => bySlug.get(slug))
         .filter((page): page is DocMeta => page !== undefined),
     }))
     .filter((section) => section.pages.length > 0);
+}
+
+/** Doc pages in sidebar nav order (prev/next pager). */
+export function listDocsInNavOrder(packageSlug: DocPackageSlug): DocMeta[] {
+  return listDocNavSections(packageSlug).flatMap((section) => section.pages);
 }
 
 export function getDoc(

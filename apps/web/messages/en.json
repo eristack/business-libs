@@ -26,6 +26,9 @@
     "localeEn": "English",
     "localeId": "Bahasa Indonesia"
   },
+  "docsHub": {
+    "subLibraries": "Sub-libraries"
+  },
   "meta": {
     "homeTitle": "Eristack — Enterprise business libraries for TypeScript",
     "homeDescription": "Open enterprise libraries for money, timestamps, auth, document numbers, S3 file uploads, AI workflow, and the other domain building blocks business stacks take for granted.",

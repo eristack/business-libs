@@ -267,6 +267,94 @@
           "description": "Seed roles, admin UI, and stack with ABAC / PBAC"
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "abac",
+          "folder": "abac",
+          "pages": [
+            "abac",
+            "abac/getting-started",
+            "abac/choosing-access-control",
+            "abac/concepts",
+            "abac/attributes",
+            "abac/edge-cases",
+            "abac/adapters",
+            "abac/recipes"
+          ]
+        },
+        {
+          "label": "api-key",
+          "folder": "api-key",
+          "pages": [
+            "api-key",
+            "api-key/getting-started"
+          ]
+        },
+        {
+          "label": "jwt-auth",
+          "folder": "jwt-auth",
+          "pages": [
+            "jwt-auth",
+            "jwt-auth/getting-started",
+            "jwt-auth/wiring-production",
+            "jwt-auth/concepts",
+            "jwt-auth/credentials",
+            "jwt-auth/tokens-and-refresh",
+            "jwt-auth/sessions",
+            "jwt-auth/http",
+            "jwt-auth/database",
+            "jwt-auth/client-and-react",
+            "jwt-auth/dual-target",
+            "jwt-auth/recipes",
+            "jwt-auth/security"
+          ]
+        },
+        {
+          "label": "oauth",
+          "folder": "oauth",
+          "pages": [
+            "oauth",
+            "oauth/getting-started",
+            "oauth/drivers",
+            "oauth/provider",
+            "oauth/jwt-auth-handoff",
+            "oauth/database"
+          ]
+        },
+        {
+          "label": "pbac",
+          "folder": "pbac",
+          "pages": [
+            "pbac",
+            "pbac/getting-started",
+            "pbac/concepts",
+            "pbac/document-policies",
+            "pbac/edge-cases",
+            "pbac/adapters",
+            "pbac/recipes"
+          ]
+        },
+        {
+          "label": "rbac",
+          "folder": "rbac",
+          "pages": [
+            "rbac",
+            "rbac/getting-started",
+            "rbac/concepts",
+            "rbac/permissions-model",
+            "rbac/edge-cases",
+            "rbac/adapters",
+            "rbac/recipes"
+          ]
+        }
+      ],
       "skills": [
         "abac-adapters",
         "abac-core",
@@ -430,6 +518,41 @@
           "description": "Canonical guide — read this file only. Do not open per-package docs/backseat.md files for upgrades or Backseat wiring; everything needed is below."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "app-wiring",
+            "upgrading",
+            "package-relationships",
+            "party-and-platform-compose",
+            "ui-package-stack",
+            "backseat-then-backend",
+            "document-lines-erp",
+            "optimistic-document-version",
+            "http-errors",
+            "ai-toolbox-decision-tree",
+            "recommend",
+            "authoring",
+            "architecture",
+            "stack-defaults",
+            "skills",
+            "sync",
+            "rbac-permissions",
+            "ledger-first",
+            "dev-conventions",
+            "idempotency-and-outbox",
+            "recipes",
+            "print-layout-default-vs-document",
+            "drizzle-app-database",
+            "tiga-sekawan-3ss-adoption",
+            "collection-declaration-horizon-b"
+          ]
+        }
+      ],
       "skills": [
         "agent-workflow",
         "ai-toolbox",
@@ -516,6 +639,24 @@
           "slug": "workflow",
           "title": "Workflow",
           "description": "Agent handoff, ticket:check, and the fixer-upper loop"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "github-issues",
+            "concepts",
+            "ticket-schema",
+            "bug-tickets",
+            "suggestion-tickets",
+            "subscription",
+            "workflow",
+            "recipes"
+          ]
         }
       ],
       "skills": [
@@ -660,6 +801,40 @@
           "slug": "vision",
           "title": "Vision",
           "description": "Design constraints for the Backseat engine"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "architecture",
+            "controllers",
+            "api-reference",
+            "devtools",
+            "graduation",
+            "drizzle-workshop",
+            "package-adapters",
+            "vision"
+          ]
+        },
+        {
+          "label": "modules",
+          "folder": "modules",
+          "pages": [
+            "modules/abac",
+            "modules/data-grid",
+            "modules/doc-number",
+            "modules/epoch",
+            "modules/file-manager",
+            "modules/hash-chained-ledger",
+            "modules/jwt-auth",
+            "modules/pbac",
+            "modules/qups",
+            "modules/rbac"
+          ]
         }
       ],
       "skills": [
@@ -1035,6 +1210,139 @@
           "description": "FEFO, specific ID, averages, verify before close"
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "doc-number",
+          "folder": "doc-number",
+          "pages": [
+            "doc-number",
+            "doc-number/getting-started",
+            "doc-number/wiring-production",
+            "doc-number/concepts",
+            "doc-number/format",
+            "doc-number/sequencing",
+            "doc-number/formats-and-listing",
+            "doc-number/stores",
+            "doc-number/http-and-ui",
+            "doc-number/recipes",
+            "doc-number/api-reference"
+          ]
+        },
+        {
+          "label": "doc-transitions",
+          "folder": "doc-transitions",
+          "pages": [
+            "doc-transitions",
+            "doc-transitions/getting-started",
+            "doc-transitions/concepts",
+            "doc-transitions/presets-reference",
+            "doc-transitions/wiring-pbac",
+            "doc-transitions/wiring-http",
+            "doc-transitions/gotchas",
+            "doc-transitions/recipes",
+            "doc-transitions/api-reference"
+          ]
+        },
+        {
+          "label": "financial-ledger",
+          "folder": "financial-ledger",
+          "pages": [
+            "financial-ledger",
+            "financial-ledger/getting-started",
+            "financial-ledger/concepts",
+            "financial-ledger/recipes"
+          ]
+        },
+        {
+          "label": "hash-chained-ledger",
+          "folder": "hash-chained-ledger",
+          "pages": [
+            "hash-chained-ledger",
+            "hash-chained-ledger/getting-started",
+            "hash-chained-ledger/concepts",
+            "hash-chained-ledger/hashing",
+            "hash-chained-ledger/adapters",
+            "hash-chained-ledger/recipes"
+          ]
+        },
+        {
+          "label": "opinion",
+          "folder": "opinion",
+          "pages": [
+            "opinion",
+            "opinion/getting-started",
+            "opinion/concepts",
+            "opinion/route-map",
+            "opinion/adapters-express-nest",
+            "opinion/openapi-compose",
+            "opinion/errors-and-epoch",
+            "opinion/gotchas",
+            "opinion/recipes",
+            "opinion/api-reference"
+          ]
+        },
+        {
+          "label": "qups",
+          "folder": "qups",
+          "pages": [
+            "qups",
+            "qups/getting-started",
+            "qups/concepts",
+            "qups/gotchas",
+            "qups/form-and-be",
+            "qups/qups",
+            "qups/modifiers",
+            "qups/tax",
+            "qups/stores",
+            "qups/recipes"
+          ]
+        },
+        {
+          "label": "rounding-policy",
+          "folder": "rounding-policy",
+          "pages": [
+            "rounding-policy/getting-started",
+            "rounding-policy"
+          ]
+        },
+        {
+          "label": "stock-movement",
+          "folder": "stock-movement",
+          "pages": [
+            "stock-movement",
+            "stock-movement/getting-started",
+            "stock-movement/locations",
+            "stock-movement/concepts",
+            "stock-movement/recipes"
+          ]
+        },
+        {
+          "label": "tax",
+          "folder": "tax",
+          "pages": [
+            "tax/getting-started",
+            "tax"
+          ]
+        },
+        {
+          "label": "valuations",
+          "folder": "valuations",
+          "pages": [
+            "valuations",
+            "valuations/getting-started",
+            "valuations/methods",
+            "valuations/concepts",
+            "valuations/recipes"
+          ]
+        }
+      ],
       "skills": [
         "doc-number-adapters",
         "doc-number-core",
@@ -1094,6 +1402,25 @@
           "slug": "schema",
           "title": "Schema helpers",
           "description": "Dialect column builders and createEristackSpineTables for sqlite and Postgres app schema.ts files."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "schema"
+          ]
+        },
+        {
+          "label": "kit-helpers",
+          "folder": "kit-helpers",
+          "pages": [
+            "kit-helpers",
+            "kit-helpers/getting-started"
+          ]
         }
       ],
       "skills": [
@@ -1201,6 +1528,47 @@
           "description": "Export a data-grid list to CSV/XLSX from Express, write an ExcelJS driver behind the renderer seam, build multi-sheet workbooks, and move big exports to a worker."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "file-manager",
+          "folder": "file-manager",
+          "pages": [
+            "file-manager",
+            "file-manager/getting-started",
+            "file-manager/concepts",
+            "file-manager/wiring-production",
+            "file-manager/database",
+            "file-manager/s3-and-presigned",
+            "file-manager/http",
+            "file-manager/security",
+            "file-manager/dev-tools",
+            "file-manager/production-checklist"
+          ]
+        },
+        {
+          "label": "pdf-render",
+          "folder": "pdf-render",
+          "pages": [
+            "pdf-render",
+            "pdf-render/getting-started"
+          ]
+        },
+        {
+          "label": "spreadsheet-render",
+          "folder": "spreadsheet-render",
+          "pages": [
+            "spreadsheet-render",
+            "spreadsheet-render/getting-started"
+          ]
+        }
+      ],
       "skills": [
         "file-manager-adapters",
         "file-manager-core",
@@ -1239,6 +1607,17 @@
           "description": "Official numeric admin codes, bundled national registry, and unit kinds through neighborhood level."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "concepts"
+          ]
+        }
+      ],
       "skills": [
         "id-wilayah-core"
       ],
@@ -1273,6 +1652,17 @@
           "description": "Assigned ISO 3166-1/2 country and subdivision codes — validate, normalize, alpha-3 convert."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "concepts"
+          ]
+        }
+      ],
       "skills": [
         "iso-3166-core"
       ],
@@ -1300,6 +1690,16 @@
           "slug": "index",
           "title": "Local monorepo versioning",
           "description": "Headless version.lock.json rules for private pnpm monorepos without Changesets."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started"
+          ]
         }
       ],
       "skills": [
@@ -1374,6 +1774,34 @@
           "description": "Group package for outbound email/SMS/WhatsApp and logic-free email templates — consume by subpath only."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "comms",
+          "folder": "comms",
+          "pages": [
+            "comms",
+            "comms/getting-started",
+            "comms/vendors",
+            "comms/webhooks",
+            "comms/database"
+          ]
+        },
+        {
+          "label": "email-template",
+          "folder": "email-template",
+          "pages": [
+            "email-template",
+            "email-template/getting-started"
+          ]
+        }
+      ],
       "skills": [
         "comms-adapters",
         "comms-core",
@@ -1442,6 +1870,28 @@
           "slug": "payment-manager/wiring-production",
           "title": "Wiring production",
           "description": "Drizzle migrations, drivers, invoice FK pattern."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "payment-manager",
+          "folder": "payment-manager",
+          "pages": [
+            "payment-manager",
+            "payment-manager/getting-started",
+            "payment-manager/concepts",
+            "payment-manager/wiring-production",
+            "payment-manager/database",
+            "payment-manager/http",
+            "payment-manager/security"
+          ]
         }
       ],
       "skills": [
@@ -2073,6 +2523,234 @@
           "description": "Peer dependency zod ^4."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "address",
+          "folder": "address",
+          "pages": [
+            "address",
+            "address/getting-started",
+            "address/concepts",
+            "address/country-and-regions",
+            "address/zod",
+            "address/gotchas",
+            "address/recipes",
+            "address/api-reference"
+          ]
+        },
+        {
+          "label": "business-calendar",
+          "folder": "business-calendar",
+          "pages": [
+            "business-calendar",
+            "business-calendar/getting-started"
+          ]
+        },
+        {
+          "label": "checksum",
+          "folder": "checksum",
+          "pages": [
+            "checksum",
+            "checksum/getting-started"
+          ]
+        },
+        {
+          "label": "contact",
+          "folder": "contact",
+          "pages": [
+            "contact",
+            "contact/getting-started"
+          ]
+        },
+        {
+          "label": "currency-pair",
+          "folder": "currency-pair",
+          "pages": [
+            "currency-pair",
+            "currency-pair/getting-started"
+          ]
+        },
+        {
+          "label": "dimension",
+          "folder": "dimension",
+          "pages": [
+            "dimension",
+            "dimension/getting-started"
+          ]
+        },
+        {
+          "label": "email-address",
+          "folder": "email-address",
+          "pages": [
+            "email-address",
+            "email-address/getting-started"
+          ]
+        },
+        {
+          "label": "entity-id",
+          "folder": "entity-id",
+          "pages": [
+            "entity-id",
+            "entity-id/getting-started",
+            "entity-id/concepts",
+            "entity-id/drizzle",
+            "entity-id/zod",
+            "entity-id/gotchas",
+            "entity-id/recipes",
+            "entity-id/api-reference"
+          ]
+        },
+        {
+          "label": "fiscal-calendar",
+          "folder": "fiscal-calendar",
+          "pages": [
+            "fiscal-calendar",
+            "fiscal-calendar/getting-started",
+            "fiscal-calendar/concepts",
+            "fiscal-calendar/periods-and-status",
+            "fiscal-calendar/zod",
+            "fiscal-calendar/gotchas",
+            "fiscal-calendar/recipes",
+            "fiscal-calendar/api-reference"
+          ]
+        },
+        {
+          "label": "fraction",
+          "folder": "fraction",
+          "pages": [
+            "fraction",
+            "fraction/getting-started",
+            "fraction/concepts",
+            "fraction/approximate",
+            "fraction/zod",
+            "fraction/api-reference"
+          ]
+        },
+        {
+          "label": "geo",
+          "folder": "geo",
+          "pages": [
+            "geo",
+            "geo/getting-started"
+          ]
+        },
+        {
+          "label": "money",
+          "folder": "money",
+          "pages": [
+            "money",
+            "money/getting-started",
+            "money/wiring-production",
+            "money/concepts",
+            "money/gotchas",
+            "money/currency",
+            "money/amounts",
+            "money/arithmetic",
+            "money/advanced-arithmetic",
+            "money/rounding",
+            "money/allocate",
+            "money/formatting",
+            "money/conversion",
+            "money/serialization",
+            "money/adapters",
+            "money/drizzle",
+            "money/rest",
+            "money/zod",
+            "money/express",
+            "money/nest",
+            "money/client",
+            "money/react",
+            "money/recipes",
+            "money/api-reference"
+          ]
+        },
+        {
+          "label": "payment-instrument",
+          "folder": "payment-instrument",
+          "pages": [
+            "payment-instrument",
+            "payment-instrument/getting-started",
+            "payment-instrument/security"
+          ]
+        },
+        {
+          "label": "percent",
+          "folder": "percent",
+          "pages": [
+            "percent",
+            "percent/getting-started",
+            "percent/concepts",
+            "percent/basis-points",
+            "percent/arithmetic",
+            "percent/zod",
+            "percent/gotchas",
+            "percent/recipes",
+            "percent/api-reference"
+          ]
+        },
+        {
+          "label": "person",
+          "folder": "person",
+          "pages": [
+            "person",
+            "person/getting-started"
+          ]
+        },
+        {
+          "label": "phone",
+          "folder": "phone",
+          "pages": [
+            "phone",
+            "phone/getting-started"
+          ]
+        },
+        {
+          "label": "timestamp",
+          "folder": "timestamp",
+          "pages": [
+            "timestamp",
+            "timestamp/getting-started",
+            "timestamp/concepts",
+            "timestamp/instant",
+            "timestamp/wall",
+            "timestamp/timezone",
+            "timestamp/gotchas",
+            "timestamp/serialization",
+            "timestamp/adapters",
+            "timestamp/drizzle",
+            "timestamp/rest",
+            "timestamp/zod",
+            "timestamp/express",
+            "timestamp/nest",
+            "timestamp/client",
+            "timestamp/react",
+            "timestamp/recipes",
+            "timestamp/api-reference"
+          ]
+        },
+        {
+          "label": "uom",
+          "folder": "uom",
+          "pages": [
+            "uom",
+            "uom/getting-started",
+            "uom/concepts",
+            "uom/catalog-and-dimensions",
+            "uom/conversion",
+            "uom/zod",
+            "uom/gotchas",
+            "uom/recipes",
+            "uom/api-reference"
+          ]
+        }
+      ],
       "skills": [
         "address-core",
         "business-calendar-core",
@@ -2301,6 +2979,97 @@
           "description": "Project layout for an Express + Drizzle ERP API on Vercel — module-scope singletons, lazy pool, body limits, cron-driven outbox, health endpoints, and local parity with `vercel dev`."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "data-grid",
+          "folder": "data-grid",
+          "pages": [
+            "data-grid",
+            "data-grid/getting-started",
+            "data-grid/wiring-production",
+            "data-grid/concepts",
+            "data-grid/querying",
+            "data-grid/url-search",
+            "data-grid/database",
+            "data-grid/http-and-ui",
+            "data-grid/edge-cases",
+            "data-grid/recipes"
+          ]
+        },
+        {
+          "label": "epoch",
+          "folder": "epoch",
+          "pages": [
+            "epoch",
+            "epoch/getting-started",
+            "epoch/concepts",
+            "epoch/adapters"
+          ]
+        },
+        {
+          "label": "health",
+          "folder": "health",
+          "pages": [
+            "health",
+            "health/getting-started"
+          ]
+        },
+        {
+          "label": "idempotency",
+          "folder": "idempotency",
+          "pages": [
+            "idempotency",
+            "idempotency/getting-started"
+          ]
+        },
+        {
+          "label": "logger",
+          "folder": "logger",
+          "pages": [
+            "logger/getting-started",
+            "logger"
+          ]
+        },
+        {
+          "label": "outbox",
+          "folder": "outbox",
+          "pages": [
+            "outbox",
+            "outbox/getting-started"
+          ]
+        },
+        {
+          "label": "rate-limit",
+          "folder": "rate-limit",
+          "pages": [
+            "rate-limit",
+            "rate-limit/getting-started"
+          ]
+        },
+        {
+          "label": "rest",
+          "folder": "rest",
+          "pages": [
+            "rest/getting-started",
+            "rest"
+          ]
+        },
+        {
+          "label": "vercel-adapters",
+          "folder": "vercel-adapters",
+          "pages": [
+            "vercel-adapters",
+            "vercel-adapters/getting-started"
+          ]
+        }
+      ],
       "skills": [
         "data-grid-adapters",
         "data-grid-core",
@@ -2492,6 +3261,115 @@
           "description": "Wire Excel-like keyboard navigation into React tables — descriptors, the state machine, commit → QUPS patchLine, custom cell editors, div grids, styling, gotchas, and headless tests."
         }
       ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        },
+        {
+          "label": "command-palette",
+          "folder": "command-palette",
+          "pages": [
+            "command-palette",
+            "command-palette/getting-started"
+          ]
+        },
+        {
+          "label": "design-system",
+          "folder": "design-system",
+          "pages": [
+            "design-system",
+            "design-system/getting-started"
+          ]
+        },
+        {
+          "label": "doc-shell",
+          "folder": "doc-shell",
+          "pages": [
+            "doc-shell",
+            "doc-shell/getting-started"
+          ]
+        },
+        {
+          "label": "feedback",
+          "folder": "feedback",
+          "pages": [
+            "feedback/getting-started",
+            "feedback"
+          ]
+        },
+        {
+          "label": "filter-builder",
+          "folder": "filter-builder",
+          "pages": [
+            "filter-builder",
+            "filter-builder/getting-started"
+          ]
+        },
+        {
+          "label": "form-ui",
+          "folder": "form-ui",
+          "pages": [
+            "form-ui",
+            "form-ui/getting-started"
+          ]
+        },
+        {
+          "label": "line-grid",
+          "folder": "line-grid",
+          "pages": [
+            "line-grid",
+            "line-grid/getting-started"
+          ]
+        },
+        {
+          "label": "list-shell",
+          "folder": "list-shell",
+          "pages": [
+            "list-shell",
+            "list-shell/getting-started"
+          ]
+        },
+        {
+          "label": "master-detail",
+          "folder": "master-detail",
+          "pages": [
+            "master-detail",
+            "master-detail/getting-started"
+          ]
+        },
+        {
+          "label": "multitab",
+          "folder": "multitab",
+          "pages": [
+            "multitab",
+            "multitab/getting-started",
+            "multitab/router-recipe",
+            "multitab/architecture",
+            "multitab/api-reference",
+            "multitab/vision"
+          ]
+        },
+        {
+          "label": "policy-ui",
+          "folder": "policy-ui",
+          "pages": [
+            "policy-ui",
+            "policy-ui/getting-started"
+          ]
+        },
+        {
+          "label": "spreadsheet-operator",
+          "folder": "spreadsheet-operator",
+          "pages": [
+            "spreadsheet-operator",
+            "spreadsheet-operator/getting-started"
+          ]
+        }
+      ],
       "skills": [
         "command-palette-core",
         "design-system-core",
@@ -2536,6 +3414,17 @@
           "slug": "index",
           "title": "UN/LOCODE",
           "description": "Five-character trade location codes — normalize, parse, display; country via iso-3166."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "concepts"
+          ]
         }
       ],
       "skills": [
