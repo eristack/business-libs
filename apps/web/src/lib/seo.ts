@@ -43,6 +43,47 @@ export function languageAlternates(path: string): Record<string, string> {
   return languages;
 }
 
+export function mdAlternateUrl(packageSlug: string, docSlug: string) {
+  const segments =
+    docSlug === "index" ? ["index"] : docSlug.split("/").filter(Boolean);
+  return absoluteSiteUrl(`/md/${packageSlug}/${segments.join("/")}`);
+}
+
+export function docsPageMetadata({
+  locale,
+  packageSlug,
+  docSlug,
+  title,
+  description,
+}: {
+  locale: string;
+  packageSlug: string;
+  docSlug: string;
+  title: string;
+  description?: string;
+}): Metadata {
+  const docPath =
+    docSlug === "index"
+      ? `docs/${packageSlug}`
+      : `docs/${packageSlug}/${docSlug}`;
+  const base = localizedMetadata({
+    locale,
+    path: docPath,
+    title,
+    description: description ?? title,
+  });
+
+  return {
+    ...base,
+    alternates: {
+      ...base.alternates,
+      types: {
+        "text/markdown": mdAlternateUrl(packageSlug, docSlug),
+      },
+    },
+  };
+}
+
 export function localizedMetadata({
   locale,
   path = "",

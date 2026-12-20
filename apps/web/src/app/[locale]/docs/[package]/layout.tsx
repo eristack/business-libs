@@ -7,7 +7,10 @@ import {
   listDocNavSections,
   listDocs,
 } from "@/lib/docs";
-import { packages } from "@/lib/site";
+import {
+  getPackage,
+  packageDisplayTitle,
+} from "@/lib/site-data";
 
 type DocsPackageLayoutProps = {
   children: React.ReactNode;
@@ -24,12 +27,12 @@ export default async function DocsPackageLayout({
   const pages = listDocs(packageSlug);
   if (pages.length === 0) notFound();
 
-  const pkg = packages.find((item) => item.slug === packageSlug)!;
+  const pkg = getPackage(packageSlug)!;
   const sections = listDocNavSections(packageSlug);
 
   const libraryOptions = getDocPackages().map((item) => ({
     slug: item.slug,
-    title: item.title,
+    title: packageDisplayTitle(item),
     name: item.name,
     category: item.category,
   }));
@@ -49,7 +52,7 @@ export default async function DocsPackageLayout({
         <div className="min-w-0 flex-1 lg:max-w-[48rem] xl:max-w-[52rem]">
           <DocsMobileNav
             packageSlug={packageSlug}
-            packageTitle={pkg.title}
+            packageTitle={packageDisplayTitle(pkg)}
             sections={sections}
             libraryOptions={libraryOptions}
           />

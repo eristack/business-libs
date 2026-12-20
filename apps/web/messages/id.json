@@ -1,6 +1,7 @@
 {
   "nav": {
     "docs": "Docs",
+    "agents": "Agents",
     "philosophy": "Filosofi",
     "blog": "Blog",
     "community": "Komunitas",
@@ -26,6 +27,30 @@
     "homeDescription": "Library enterprise open source untuk money, timestamp, auth, document number, upload file S3, workflow AI, dan blok domain lain yang biasanya harus dibangun ulang di setiap stack bisnis.",
     "philosophyTitle": "Cara kami membangun — Eristack",
     "philosophyDescription": "Empat keyakinan dan tiga tradeoff jujur di balik library bisnis TypeScript Eristack."
+  },
+  "agents": {
+    "metaTitle": "Dibangun untuk agents — Eristack",
+    "metaDescription": "Agent menebak. Kami beri kontrak yang jelas.",
+    "title": "Dibangun untuk agents.",
+    "subtitle": "Agent menebak. Kami beri kontrak yang jelas.",
+    "stats": "{skills} skills di {packages} package.",
+    "entryPoints": {
+      "title": "Tiga pintu masuk",
+      "llmsTitle": "llms.txt",
+      "llmsBody": "Indeks polos setiap package dan halaman docs, plus raw markdown untuk masing-masing.",
+      "skillsTitle": "Skills",
+      "skillsBody": "Instruksi singkat dan berversi yang agent muat sebelum menulis kode.",
+      "recipesTitle": "Recipes",
+      "recipesBody": "Permintaan produk seperti \"login\" atau \"invoice totals\" dipetakan ke package yang tepat sebelum mencari di npm."
+    },
+    "prompt": {
+      "title": "Prompt yang bisa kamu tempel"
+    },
+    "humans": {
+      "title": "Manusia juga dipersilakan",
+      "body": "Semua ini dokumentasi biasa. Agent hanya mendapatkannya tanpa chrome situs.",
+      "cta": "Baca docs"
+    }
   },
   "home": {
     "hero": {

@@ -1,6 +1,7 @@
 {
   "nav": {
     "docs": "Docs",
+    "agents": "Agents",
     "philosophy": "Philosophy",
     "blog": "Blog",
     "community": "Community",
@@ -26,6 +27,30 @@
     "homeDescription": "Open enterprise libraries for money, timestamps, auth, document numbers, S3 file uploads, AI workflow, and the other domain building blocks business stacks take for granted.",
     "philosophyTitle": "How we build — Eristack",
     "philosophyDescription": "Four beliefs and three honest tradeoffs behind Eristack's TypeScript business libraries."
+  },
+  "agents": {
+    "metaTitle": "Built for agents — Eristack",
+    "metaDescription": "Agents guess. We give them contracts.",
+    "title": "Built for agents.",
+    "subtitle": "Agents guess. We give them contracts.",
+    "stats": "{skills} skills across {packages} packages.",
+    "entryPoints": {
+      "title": "Three entry points",
+      "llmsTitle": "llms.txt",
+      "llmsBody": "A plain index of every package and doc page, with raw markdown for each.",
+      "skillsTitle": "Skills",
+      "skillsBody": "Short, versioned instructions an agent loads before it writes code.",
+      "recipesTitle": "Recipes",
+      "recipesBody": "Product asks like \"login\" or \"invoice totals\" map to the right package before any npm search."
+    },
+    "prompt": {
+      "title": "A prompt you can paste"
+    },
+    "humans": {
+      "title": "Humans welcome too",
+      "body": "Everything here is ordinary documentation. Agents just get it without the chrome.",
+      "cta": "Read the docs"
+    }
   },
   "home": {
     "hero": {

@@ -5,7 +5,7 @@ import { DocsNavTree } from "@/components/docs/docs-nav-tree";
 import type { DocsLibraryOption } from "@/components/docs/docs-library-picker";
 import type { DocNavSection } from "@/lib/docs";
 import { getPackageRelease } from "@/lib/package-meta";
-import { getCategory, packages } from "@/lib/site";
+import { getDocCategory, getPackage } from "@/lib/site-data";
 
 type DocsSidebarProps = {
   packageSlug: string;
@@ -18,8 +18,8 @@ export function DocsSidebar({
   sections,
   libraryOptions,
 }: DocsSidebarProps) {
-  const pkg = packages.find((item) => item.slug === packageSlug)!;
-  const category = getCategory(pkg.category);
+  const pkg = getPackage(packageSlug)!;
+  const category = getDocCategory(pkg.category);
   const release = getPackageRelease(pkg);
 
   return (

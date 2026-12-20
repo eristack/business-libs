@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getDocPackages } from "@/lib/docs";
 import { pageMetadata } from "@/lib/seo";
-import { packageCategories } from "@/lib/site";
+import { docPackageCategories, packageDisplayTitle } from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
@@ -49,7 +49,7 @@ export default function DocsHubPage() {
         <div className="container-page py-12 sm:py-16">
           <h2 className="text-lg font-semibold text-foreground">By layer</h2>
           <div className="mt-8 space-y-10">
-            {packageCategories.map((category) => {
+            {docPackageCategories.map((category) => {
               const items = docPackages.filter(
                 (pkg) => pkg.category === category.id,
               );
@@ -69,7 +69,7 @@ export default function DocsHubPage() {
                           className="block rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-primary/30 hover:bg-surface-raised"
                         >
                           <span className="font-medium text-foreground">
-                            {pkg.title}
+                            {packageDisplayTitle(pkg)}
                           </span>
                           <span className="mt-0.5 block font-mono text-[11px] text-muted">
                             {pkg.name}

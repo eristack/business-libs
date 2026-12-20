@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { packageCategories } from "@/lib/site";
+import { docPackageCategories } from "@/lib/site-data";
 
 export type DocsLibraryOption = {
   slug: string;
@@ -44,7 +44,7 @@ export function DocsLibraryPicker({
   }, [options, query]);
 
   const grouped = useMemo(() => {
-    return packageCategories
+    return docPackageCategories
       .map((category) => ({
         category,
         items: filtered.filter((item) => item.category === category.id),

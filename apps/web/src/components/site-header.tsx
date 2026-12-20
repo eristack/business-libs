@@ -21,6 +21,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const navItems = [
   { key: "docs", href: "/docs" },
+  { key: "agents", href: "/agents" },
   { key: "philosophy", href: "/philosophy" },
   { key: "blog", href: "/blog" },
   { key: "community", href: "/sponsor" },

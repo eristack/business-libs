@@ -8,7 +8,11 @@ import {
 } from "@/lib/docs";
 import { getPackageRelease } from "@/lib/package-meta";
 import { siteConfig } from "@/lib/site-config";
-import { getCategory, packages } from "@/lib/site";
+import {
+  getDocCategory,
+  getPackage,
+  packageDisplayTitle,
+} from "@/lib/site-data";
 
 type DocsArticleProps = {
   packageSlug: DocPackageSlug;
@@ -32,8 +36,8 @@ export async function DocsArticle({
   pages,
 }: DocsArticleProps) {
   const body = stripLeadingH1(content);
-  const pkg = packages.find((item) => item.slug === packageSlug);
-  const category = pkg ? getCategory(pkg.category) : null;
+  const pkg = getPackage(packageSlug);
+  const category = pkg ? getDocCategory(pkg.category) : null;
   const release = pkg ? getPackageRelease(pkg) : null;
   const sourcePath = docSourcePath(packageSlug, slug);
   const sourceUrl = `${siteConfig.github}/blob/main/${sourcePath}`;
@@ -56,7 +60,7 @@ export async function DocsArticle({
             href={`/docs/${packageSlug}`}
             className="hover:text-foreground"
           >
-            {pkg?.title ?? packageSlug}
+            {pkg ? packageDisplayTitle(pkg) : packageSlug}
           </Link>
           {slug !== "index" ? (
             <>
