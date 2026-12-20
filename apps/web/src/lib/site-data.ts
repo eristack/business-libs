@@ -39,6 +39,7 @@ export type SiteData = {
   packages: SitePackage[];
   stats: SiteStats;
   mapping: SiteMappingEntry[];
+  roadmap: { id: string; title: string; kind: string; priority: number; package?: string }[];
   tenets: unknown[];
 };
 

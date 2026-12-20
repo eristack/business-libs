@@ -3890,5 +3890,52 @@
       "status": "port"
     }
   ],
+  "roadmap": [
+    {
+      "id": "adapter-seam-tests",
+      "title": "One render or Test.createTestingModule test per UI/Nest package that exports a provider",
+      "kind": "improvement",
+      "priority": 2
+    },
+    {
+      "id": "http-409-contract-test",
+      "title": "Table-driven 409 envelope contract test shared by packages that throw CONFLICT_VERSION / POLICY_DENIED / BUSINESS_POLICY_DENIED / STALE_EPOCH",
+      "kind": "improvement",
+      "priority": 2,
+      "package": "@eristack/ai-knowledge"
+    },
+    {
+      "id": "drizzle-store-vocabulary",
+      "title": "One Drizzle store vocabulary across adapters — createXTables(dialect) + createDrizzleXStore({ db, tables })",
+      "kind": "improvement",
+      "priority": 3
+    },
+    {
+      "id": "money-timestamp-doc-collapse",
+      "title": "Collapse money (25 pages) and timestamp (18 pages) docs to getting-started + wiring + deltas",
+      "kind": "improvement",
+      "priority": 3,
+      "package": "@eristack/money"
+    },
+    {
+      "id": "stub-ui-banners",
+      "title": "Getting-started banner on stub UI packages stating what the app must still build (state, focus trap, editors)",
+      "kind": "improvement",
+      "priority": 3,
+      "package": "@eristack/filter-builder"
+    },
+    {
+      "id": "examples-restart",
+      "title": "Start one runnable reference app from the app-wiring guide",
+      "kind": "chore",
+      "priority": 4
+    },
+    {
+      "id": "new-web",
+      "title": "Rebuild apps/web on a new pipeline",
+      "kind": "chore",
+      "priority": 4
+    }
+  ],
   "tenets": []
 }

@@ -11,6 +11,7 @@ import { listEristackPackages } from "../lib/packages.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outPath = path.join(repoRoot, "apps/web/src/generated/site-data.json");
+const backlogPath = path.join(repoRoot, "planning/backlog.yaml");
 const mappingPath = path.join(repoRoot, "planning/reorg/mapping.yaml");
 const changesetDir = path.join(repoRoot, ".changeset");
 const check = process.argv.includes("--check");
@@ -165,6 +166,11 @@ function buildSiteData() {
   packages.sort((a, b) => a.name.localeCompare(b.name));
 
   const mapping = loadMapping();
+  const backlog = parseYaml(fs.readFileSync(backlogPath, "utf8")) ?? {};
+  const roadmap = (backlog.items ?? [])
+    .filter((i) => i.status === "open")
+    .map((i) => ({ id: String(i.id), title: String(i.title), kind: String(i.kind), priority: Number(i.priority), ...(i.package ? { package: String(i.package) } : {}) }))
+    .sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
 
   let subpathCount = 0;
   let docPageCount = 0;
@@ -188,6 +194,7 @@ function buildSiteData() {
     packages,
     stats,
     mapping,
+    roadmap,
     tenets: [],
   };
 }
