@@ -79,3 +79,14 @@ With `DATABASE_URL`, run migrations in `drizzle/` (including `0001_page_views.sq
 | `pnpm test` | Contrast, i18n parity, site-data, blog, doc-link checks |
 | `pnpm db:generate` | Drizzle migration files |
 | `pnpm blog:ingest` | Import markdown blog into Postgres |
+
+## Local Postgres
+
+```bash
+createdb eristack_web
+printf 'DATABASE_URL=postgres://localhost:5432/eristack_web\nADMIN_PASSWORD=change-me\nADMIN_SESSION_SECRET=%s\n' "$(openssl rand -hex 24)" > .env.local
+pnpm db:migrate     # applies drizzle/*.sql, tracked in __web_migrations, safe to re-run
+pnpm dev            # /admin now stores analytics and posts locally
+```
+
+URLs whose host is `localhost`/`127.0.0.1` use node-postgres; any other host uses the Neon HTTP driver. Both the public blog and the admin use the same switch (`src/lib/db/connect.ts`).

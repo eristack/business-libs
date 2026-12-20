@@ -16,6 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node scripts/check-brand-contrast.mjs && node scripts/check-labels.mjs && node scripts/check-messages.mjs && node scripts/check-site-data.mjs && node scripts/check-blog-content.mjs && node scripts/check-doc-links.mjs && node scripts/check-admin.mjs",
     "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.mjs",
     "blog:ingest": "node scripts/blog-ingest.mjs"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "lucide-react": "^0.511.0",
     "next": "16.3.0",
     "next-intl": "^4.17.4",
+    "pg": "8.23.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "rehype-pretty-code": "^0.14.5",
@@ -48,6 +50,7 @@
     "@tailwindcss/postcss": "^4",
     "@types/hast": "^3.0.4",
     "@types/node": "^20",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
