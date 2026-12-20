@@ -75,7 +75,7 @@ export default async function AgentsPage({ params }: AgentsPageProps) {
       </div>
 
       <Section label={sections("entryPoints")}>
-        <ul className="grid gap-4">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 [&_code]:break-all">
           {entryRows.map((row) => (
             <li
               key={row.name}

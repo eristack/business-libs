@@ -160,7 +160,7 @@
   .prose-docs figure[data-rehype-pretty-code-figure],
   .prose-docs figure.specimen.docs-code-block {
     @apply my-6 overflow-hidden rounded-[var(--radius-code)] border border-border;
-    background: var(--shiki-dark-bg);
+    background: var(--specimen-bg);
   }
 
   .prose-docs figure[data-rehype-pretty-code-figure] pre,
@@ -181,7 +181,7 @@
   }
 
   .prose-docs figure[data-rehype-pretty-code-figure] pre[data-theme*=" "] {
-    background-color: var(--shiki-dark-bg) !important;
+    background-color: var(--specimen-bg) !important;
   }
 
   .prose-docs .docs-callout {
@@ -198,5 +198,18 @@
 
   .prose-docs .docs-callout__body > :first-child {
     @apply mt-0;
+  }
+}
+@layer components {
+  .prose-docs figure[data-rehype-pretty-code-figure] pre {
+    padding-right: 4.5rem;
+  }
+}
+
+@layer components {
+  .prose-docs table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 }
