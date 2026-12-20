@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createWorkshopClient } from "../src/client/index.js";
+import { createWorkshopClient } from "@eristack/runtime/store/client";
 
 describe("createWorkshopClient", () => {
   it("requires baseUrl for express mode", () => {

@@ -31,7 +31,7 @@ Do **not** use it for production auth, server validation, or deployed persistenc
 
 ## Deprecations
 
-- Store/contract root exports (errors, conflict JSON, store ports, list-filter helpers) move to `@eristack/runtime/store` with the group migration; import path unchanged until then.
+- Store contract (errors, conflict JSON, store ports, list-filter helpers, drizzle/express/nest/client/adapters) lives in `@eristack/runtime/store` — import part A only from there, not from `@eristack/backseat`.
 - Package adapters move to `@eristack/backseat/modules/<pkg>` with the group migration.
 - Dropped adapters (no replacement; Backseat is a frozen dev tool): `financial-ledger`, `stock-movement`, `valuations`, `payment-manager`.
 
@@ -43,7 +43,7 @@ Do **not** use it for production auth, server validation, or deployed persistenc
 | `@eristack/backseat/store` | `createIndexedDbBackseatStore` — **browser prototype default** |
 | `@eristack/backseat/react` | Provider, Query hooks, `<BackseatDevtools />` |
 | `@eristack/backseat/seeds` | `createErpDemoBackseat()`, `registerErpDemoControllers()`, `createErpDemoSnapshot()` |
-| `@eristack/backseat/adapters` | `registerRestLikeRoutes`, `asDate`, `asNullableDate`, `toRestLikeRequest` — **required by spine `./backseat` packages** |
+| `@eristack/runtime/store/adapters` | `registerRestLikeRoutes`, `asDate`, `asNullableDate`, `toRestLikeRequest` — **required by spine `./backseat` packages** |
 
 ## Mental model
 
@@ -181,3 +181,4 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 ```
 
 See [Getting started](./getting-started.md) for the full file layout and [Controllers](./controllers.md) for document workflow examples.
+

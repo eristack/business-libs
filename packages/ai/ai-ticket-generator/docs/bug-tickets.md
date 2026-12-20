@@ -29,7 +29,7 @@ A bug ticket is a portable repro + fix plan. Prefer observed facts over speculat
 
 ```bash
 pnpm eristack-ticket bug \
-  --package @eristack/jwt-auth \
+  --package @eristack/access \
   --title "Refresh reuse not revoked" \
   --summary "Second use of an old refresh tip still issued tokens" \
   --version 0.1.0 \
@@ -57,7 +57,7 @@ import {
 } from "@eristack/ai-ticket-generator";
 
 const ticket = createBugTicket({
-  package: "@eristack/jwt-auth",
+  package: "@eristack/access/jwt-auth",
   title: "Refresh reuse not revoked",
   summary: "Second use of an old refresh tip still issued tokens",
   version: "0.1.0",
@@ -104,3 +104,4 @@ The skill instructs the agent to interview for repro/logs, write the file, and *
 
 - [Workflow](./workflow.md) — maintainer fixer-upper
 - [Recipes](./recipes.md)
+

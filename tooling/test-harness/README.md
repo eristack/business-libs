@@ -8,7 +8,7 @@ Shared sqlite + Drizzle helpers for integration tests in publishable packages:
 - `execSql()` — run DDL fixtures in tests
 - `canUseBetterSqlite()` — skip integration tests when native bindings are missing
 
-Hash-chain ledger setup lives in `@eristack/hash-chained-ledger/testing` (not here) to avoid build cycles.
+Hash-chain ledger setup lives in `@eristack/business/hash-chained-ledger/testing` (not here) to avoid build cycles.
 
 **Consumers:** add `"@internal/test-harness": "workspace:*"` to `devDependencies` only.
 
@@ -16,3 +16,4 @@ Hash-chain ledger setup lives in `@eristack/hash-chained-ledger/testing` (not he
 pnpm --filter @internal/test-harness build
 pnpm test:integration
 ```
+

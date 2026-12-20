@@ -15,11 +15,11 @@ entries:
     tiga_used: null
   - old: "@eristack/doc-number/backseat"
     new: "@eristack/backseat/modules/doc-number"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/doc-number/backseat/store"
     new: "@eristack/backseat/modules/doc-number/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/doc-number/client"
     new: "@eristack/business/doc-number/client"
@@ -83,11 +83,11 @@ entries:
     tiga_used: null
   - old: "@eristack/qups/backseat"
     new: "@eristack/backseat/modules/qups"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/qups/backseat/store"
     new: "@eristack/backseat/modules/qups/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/qups/drizzle"
     new: "@eristack/business/qups/drizzle"
@@ -151,27 +151,31 @@ entries:
     tiga_used: null
   - old: "@eristack/backseat/adapters"
     new: "@eristack/runtime/store/adapters"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
+  - old: "@eristack/runtime/store/atomic"
+    new: "@eristack/runtime/store/atomic"
+    status: port
+    tiga_used: no
   - old: "@eristack/backseat/client"
     new: "@eristack/runtime/store/client"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/drizzle"
     new: "@eristack/runtime/store/drizzle"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/express"
     new: "@eristack/runtime/store/express"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/nest"
     new: "@eristack/runtime/store/nest"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/ports"
     new: "@eristack/runtime/store"
-    status: planner-assigned-A
+    status: port
     tiga_used: null
   - old: "@eristack/backseat/react"
     new: "@eristack/backseat/react"
@@ -479,11 +483,11 @@ entries:
     tiga_used: null
   - old: "@eristack/abac/backseat"
     new: "@eristack/backseat/modules/abac"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/abac/backseat/store"
     new: "@eristack/backseat/modules/abac/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/abac/express"
     new: "@eristack/access/abac/express"
@@ -506,59 +510,59 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/comms"
-    new: "@eristack/comms/comms"
+    new: "@eristack/messaging/comms"
     status: port
     tiga_used: null
   - old: "@eristack/comms/drizzle"
-    new: "@eristack/comms/comms/drizzle"
+    new: "@eristack/messaging/comms/drizzle"
     status: port
     tiga_used: null
   - old: "@eristack/comms/express"
-    new: "@eristack/comms/comms/express"
+    new: "@eristack/messaging/comms/express"
     status: port
     tiga_used: null
   - old: "@eristack/comms/mailgun"
-    new: "@eristack/comms/comms/mailgun"
+    new: "@eristack/messaging/comms/mailgun"
     status: port
     tiga_used: null
   - old: "@eristack/comms/meta-whatsapp"
-    new: "@eristack/comms/comms/meta-whatsapp"
+    new: "@eristack/messaging/comms/meta-whatsapp"
     status: port
     tiga_used: null
   - old: "@eristack/comms/nest"
-    new: "@eristack/comms/comms/nest"
+    new: "@eristack/messaging/comms/nest"
     status: port
     tiga_used: null
   - old: "@eristack/comms/postmark"
-    new: "@eristack/comms/comms/postmark"
+    new: "@eristack/messaging/comms/postmark"
     status: port
     tiga_used: null
   - old: "@eristack/comms/resend"
-    new: "@eristack/comms/comms/resend"
+    new: "@eristack/messaging/comms/resend"
     status: port
     tiga_used: null
   - old: "@eristack/comms/rest"
-    new: "@eristack/comms/comms/rest"
+    new: "@eristack/messaging/comms/rest"
     status: port
     tiga_used: null
   - old: "@eristack/comms/sendgrid"
-    new: "@eristack/comms/comms/sendgrid"
+    new: "@eristack/messaging/comms/sendgrid"
     status: port
     tiga_used: null
   - old: "@eristack/comms/testing"
-    new: "@eristack/comms/comms/testing"
+    new: "@eristack/messaging/comms/testing"
     status: port
     tiga_used: null
   - old: "@eristack/comms/twilio"
-    new: "@eristack/comms/comms/twilio"
+    new: "@eristack/messaging/comms/twilio"
     status: port
     tiga_used: null
   - old: "@eristack/comms/vonage"
-    new: "@eristack/comms/comms/vonage"
+    new: "@eristack/messaging/comms/vonage"
     status: port
     tiga_used: null
   - old: "@eristack/comms/zod"
-    new: "@eristack/comms/comms/zod"
+    new: "@eristack/messaging/comms/zod"
     status: port
     tiga_used: null
   - old: "@eristack/data-grid"
@@ -567,11 +571,11 @@ entries:
     tiga_used: null
   - old: "@eristack/data-grid/backseat"
     new: "@eristack/backseat/modules/data-grid"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/data-grid/backseat/store"
     new: "@eristack/backseat/modules/data-grid/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/data-grid/client"
     new: "@eristack/runtime/data-grid/client"
@@ -606,7 +610,7 @@ entries:
     status: port
     tiga_used: null
   - old: "@eristack/email-template"
-    new: "@eristack/comms/email-template"
+    new: "@eristack/messaging/email-template"
     status: port
     tiga_used: null
   - old: "@eristack/epoch"
@@ -615,11 +619,11 @@ entries:
     tiga_used: null
   - old: "@eristack/epoch/backseat"
     new: "@eristack/backseat/modules/epoch"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/epoch/backseat/store"
     new: "@eristack/backseat/modules/epoch/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/epoch/client"
     new: "@eristack/runtime/epoch/client"
@@ -663,11 +667,11 @@ entries:
     tiga_used: null
   - old: "@eristack/file-manager/backseat"
     new: "@eristack/backseat/modules/file-manager"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/file-manager/backseat/store"
     new: "@eristack/backseat/modules/file-manager/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/file-manager/client"
     new: "@eristack/files/file-manager/client"
@@ -711,11 +715,11 @@ entries:
     tiga_used: null
   - old: "@eristack/hash-chained-ledger/backseat"
     new: "@eristack/backseat/modules/hash-chained-ledger"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/backseat/store"
     new: "@eristack/backseat/modules/hash-chained-ledger/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/hash-chained-ledger/drizzle"
     new: "@eristack/business/hash-chained-ledger/drizzle"
@@ -771,11 +775,11 @@ entries:
     tiga_used: null
   - old: "@eristack/jwt-auth/backseat"
     new: "@eristack/backseat/modules/jwt-auth"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/jwt-auth/backseat/store"
     new: "@eristack/backseat/modules/jwt-auth/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/jwt-auth/client"
     new: "@eristack/access/jwt-auth/client"
@@ -927,11 +931,11 @@ entries:
     tiga_used: null
   - old: "@eristack/pbac/backseat"
     new: "@eristack/backseat/modules/pbac"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/pbac/backseat/store"
     new: "@eristack/backseat/modules/pbac/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/pbac/express"
     new: "@eristack/access/pbac/express"
@@ -963,11 +967,11 @@ entries:
     tiga_used: null
   - old: "@eristack/rbac/backseat"
     new: "@eristack/backseat/modules/rbac"
-    status: backseat-adapter
+    status: port
     tiga_used: yes
   - old: "@eristack/rbac/backseat/store"
     new: "@eristack/backseat/modules/rbac/store"
-    status: backseat-adapter
+    status: port
     tiga_used: no
   - old: "@eristack/rbac/drizzle"
     new: "@eristack/access/rbac/drizzle"

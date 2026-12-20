@@ -17,7 +17,7 @@ import { createBackseat } from "@eristack/backseat";
 | `baseUrl` | `"/api"` | Prefix for `handle()` / `fetch()` |
 | `collections` | — | Auto-register CRUD routes + `handlers` |
 | `seed` | — | Snapshot or factory for `reseed()` / devtools |
-| `idFactory` | `@eristack/entity-id` `entityIdFactory` | Used when `create()` body omits id |
+| `idFactory` | `@eristack/primitives/entity-id` `entityIdFactory` | Used when `create()` body omits id |
 
 Returns a `Backseat` instance.
 
@@ -154,7 +154,7 @@ Errors throw typed exceptions:
 Use `jsonError()` / `versionConflict()` for the standard `{ error: { code, message, details? } }` envelope — same shape as Express/PBAC handlers:
 
 ```ts
-import { jsonError, versionConflict, BackseatErrorCodes } from "@eristack/backseat";
+import { jsonError, versionConflict, BackseatErrorCodes } from "@eristack/runtime/store";
 
 return jsonError({ status: 403, code: BackseatErrorCodes.FORBIDDEN_SCOPE, message: "Out of scope" });
 return versionConflict("Job was modified");
@@ -290,7 +290,7 @@ See [Devtools](./devtools.md).
 
 ## Low-level utilities
 
-Exported from `@eristack/backseat`:
+Engine helpers from `@eristack/backseat`:
 
 ```ts
 import {
@@ -299,9 +299,8 @@ import {
   queryParam,
   queryParams,
   createCrudHandlers,
-  applyCollectionFilter,
-  parseListFilter,
 } from "@eristack/backseat";
 ```
 
-Use when building custom adapters or testing filter logic in isolation.
+List-filter helpers (`applyCollectionFilter`, `parseListFilter`) live on `@eristack/runtime/store`.
+

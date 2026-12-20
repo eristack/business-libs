@@ -1,0 +1,45 @@
+{
+  "roadmap": {
+    "metaTitle": "Roadmap — Eristack",
+    "metaDescription": "Principles and open backlog items for @eristack packages. Direction, not a calendar.",
+    "title": "Roadmap.",
+    "subtitle": "Direction, not a calendar.",
+    "sectionPrinciples": "01 / Principles",
+    "sectionOpenWork": "02 / Open work",
+    "principlesHeading": "Principles",
+    "openWorkHeading": "Open work",
+    "principles": {
+      "spine": {
+        "title": "Spine first",
+        "body": "Money, timestamps, auth, ledgers, and access control before vertical feature packages."
+      },
+      "drizzle": {
+        "title": "Drizzle-default",
+        "body": "Memory stores are for unit tests and browser demos only."
+      },
+      "onePackage": {
+        "title": "One sharp package",
+        "body": "Focused libraries, not a platform. Apps own tables, migrations, and product UX."
+      },
+      "docs": {
+        "title": "Docs + skills + recipes together",
+        "body": "Every package change updates agent knowledge in the same commit series."
+      },
+      "adapters": {
+        "title": "Thin adapters",
+        "body": "Express, Nest, React, and Drizzle shells over a framework-free core."
+      }
+    },
+    "openWork": {
+      "priorityLabel": "Priority {priority}",
+      "footnote": "Generated from the repository backlog on every build.",
+      "columns": {
+        "priority": "Priority",
+        "id": "ID",
+        "title": "Title",
+        "kind": "Kind",
+        "package": "Package"
+      }
+    }
+  }
+}

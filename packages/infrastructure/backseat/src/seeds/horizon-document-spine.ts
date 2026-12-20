@@ -1,6 +1,6 @@
 import type { Backseat } from "../core/types.js";
 
-/** Pass `createJwtAuth()` result from `@eristack/jwt-auth` (optional peer). */
+/** Pass `createJwtAuth()` result from `@eristack/access/jwt-auth` (optional peer). */
 export type HorizonDocumentSpineJwt = {
   jwtAuth: unknown;
   basePath?: string;
@@ -21,7 +21,7 @@ export type RegisterHorizonDocumentSpineOptions = {
 };
 
 export type HorizonDocumentSpineResult = {
-  /** `registerEpochBackseat()` return from `@eristack/epoch/backseat`. */
+  /** `registerEpochBackseat()` return from `@eristack/backseat/modules/epoch`. */
   epoch: unknown;
 };
 
@@ -33,9 +33,9 @@ export async function registerHorizonDocumentSpine(
   api: Backseat,
   options: RegisterHorizonDocumentSpineOptions,
 ): Promise<HorizonDocumentSpineResult> {
-  const { registerPbacBackseat } = await import("@eristack/pbac/backseat");
-  const { registerEpochBackseat } = await import("@eristack/epoch/backseat");
-  const { registerQupsBackseat } = await import("@eristack/qups/backseat");
+  const { registerPbacBackseat } = await import("../modules/pbac/index.js");
+  const { registerEpochBackseat } = await import("../modules/epoch/index.js");
+  const { registerQupsBackseat } = await import("../modules/qups/index.js");
 
   const paths = {
     pbac: options.basePath?.pbac ?? "/pbac",
@@ -51,7 +51,7 @@ export async function registerHorizonDocumentSpine(
   registerQupsBackseat(api, { basePath: paths.qups });
 
   if (options.jwt) {
-    const { registerJwtAuthBackseat } = await import("@eristack/jwt-auth/backseat");
+    const { registerJwtAuthBackseat } = await import("../modules/jwt-auth/index.js");
     registerJwtAuthBackseat(api, {
       basePath: options.jwt.basePath ?? "/auth",
       jwtAuth: options.jwt.jwtAuth as any,
@@ -65,3 +65,6 @@ export async function registerHorizonDocumentSpine(
 
   return { epoch };
 }
+
+
+

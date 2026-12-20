@@ -1,0 +1,632 @@
+{
+  "name": "@eristack/primitives",
+  "version": "0.1.0",
+  "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/primitives"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/primitives",
+  "type": "module",
+  "exports": {
+    "./address": {
+      "import": {
+        "types": "./dist/address/index.d.ts",
+        "default": "./dist/address/index.js"
+      },
+      "require": {
+        "types": "./dist/address/index.d.ts",
+        "default": "./dist/address/index.cjs"
+      }
+    },
+    "./address/zod": {
+      "import": {
+        "types": "./dist/address/zod/index.d.ts",
+        "default": "./dist/address/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/address/zod/index.d.ts",
+        "default": "./dist/address/zod/index.cjs"
+      }
+    },
+    "./business-calendar": {
+      "import": {
+        "types": "./dist/business-calendar/index.d.ts",
+        "default": "./dist/business-calendar/index.js"
+      },
+      "require": {
+        "types": "./dist/business-calendar/index.d.ts",
+        "default": "./dist/business-calendar/index.cjs"
+      }
+    },
+    "./business-calendar/zod": {
+      "import": {
+        "types": "./dist/business-calendar/zod/index.d.ts",
+        "default": "./dist/business-calendar/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/business-calendar/zod/index.d.ts",
+        "default": "./dist/business-calendar/zod/index.cjs"
+      }
+    },
+    "./checksum": {
+      "import": {
+        "types": "./dist/checksum/index.d.ts",
+        "default": "./dist/checksum/index.js"
+      },
+      "require": {
+        "types": "./dist/checksum/index.d.ts",
+        "default": "./dist/checksum/index.cjs"
+      }
+    },
+    "./contact": {
+      "import": {
+        "types": "./dist/contact/index.d.ts",
+        "default": "./dist/contact/index.js"
+      },
+      "require": {
+        "types": "./dist/contact/index.d.ts",
+        "default": "./dist/contact/index.cjs"
+      }
+    },
+    "./currency-pair": {
+      "import": {
+        "types": "./dist/currency-pair/index.d.ts",
+        "default": "./dist/currency-pair/index.js"
+      },
+      "require": {
+        "types": "./dist/currency-pair/index.d.ts",
+        "default": "./dist/currency-pair/index.cjs"
+      }
+    },
+    "./currency-pair/zod": {
+      "import": {
+        "types": "./dist/currency-pair/zod/index.d.ts",
+        "default": "./dist/currency-pair/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/currency-pair/zod/index.d.ts",
+        "default": "./dist/currency-pair/zod/index.cjs"
+      }
+    },
+    "./dimension": {
+      "import": {
+        "types": "./dist/dimension/index.d.ts",
+        "default": "./dist/dimension/index.js"
+      },
+      "require": {
+        "types": "./dist/dimension/index.d.ts",
+        "default": "./dist/dimension/index.cjs"
+      }
+    },
+    "./dimension/zod": {
+      "import": {
+        "types": "./dist/dimension/zod/index.d.ts",
+        "default": "./dist/dimension/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/dimension/zod/index.d.ts",
+        "default": "./dist/dimension/zod/index.cjs"
+      }
+    },
+    "./email-address": {
+      "import": {
+        "types": "./dist/email-address/index.d.ts",
+        "default": "./dist/email-address/index.js"
+      },
+      "require": {
+        "types": "./dist/email-address/index.d.ts",
+        "default": "./dist/email-address/index.cjs"
+      }
+    },
+    "./email-address/zod": {
+      "import": {
+        "types": "./dist/email-address/zod/index.d.ts",
+        "default": "./dist/email-address/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/email-address/zod/index.d.ts",
+        "default": "./dist/email-address/zod/index.cjs"
+      }
+    },
+    "./entity-id": {
+      "import": {
+        "types": "./dist/entity-id/index.d.ts",
+        "default": "./dist/entity-id/index.js"
+      },
+      "require": {
+        "types": "./dist/entity-id/index.d.ts",
+        "default": "./dist/entity-id/index.cjs"
+      }
+    },
+    "./entity-id/drizzle": {
+      "import": {
+        "types": "./dist/entity-id/drizzle/index.d.ts",
+        "default": "./dist/entity-id/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/entity-id/drizzle/index.d.ts",
+        "default": "./dist/entity-id/drizzle/index.cjs"
+      }
+    },
+    "./entity-id/zod": {
+      "import": {
+        "types": "./dist/entity-id/zod/index.d.ts",
+        "default": "./dist/entity-id/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/entity-id/zod/index.d.ts",
+        "default": "./dist/entity-id/zod/index.cjs"
+      }
+    },
+    "./fiscal-calendar": {
+      "import": {
+        "types": "./dist/fiscal-calendar/index.d.ts",
+        "default": "./dist/fiscal-calendar/index.js"
+      },
+      "require": {
+        "types": "./dist/fiscal-calendar/index.d.ts",
+        "default": "./dist/fiscal-calendar/index.cjs"
+      }
+    },
+    "./fiscal-calendar/zod": {
+      "import": {
+        "types": "./dist/fiscal-calendar/zod/index.d.ts",
+        "default": "./dist/fiscal-calendar/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/fiscal-calendar/zod/index.d.ts",
+        "default": "./dist/fiscal-calendar/zod/index.cjs"
+      }
+    },
+    "./fraction": {
+      "import": {
+        "types": "./dist/fraction/index.d.ts",
+        "default": "./dist/fraction/index.js"
+      },
+      "require": {
+        "types": "./dist/fraction/index.d.ts",
+        "default": "./dist/fraction/index.cjs"
+      }
+    },
+    "./fraction/zod": {
+      "import": {
+        "types": "./dist/fraction/zod/index.d.ts",
+        "default": "./dist/fraction/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/fraction/zod/index.d.ts",
+        "default": "./dist/fraction/zod/index.cjs"
+      }
+    },
+    "./geo": {
+      "import": {
+        "types": "./dist/geo/index.d.ts",
+        "default": "./dist/geo/index.js"
+      },
+      "require": {
+        "types": "./dist/geo/index.d.ts",
+        "default": "./dist/geo/index.cjs"
+      }
+    },
+    "./geo/zod": {
+      "import": {
+        "types": "./dist/geo/zod/index.d.ts",
+        "default": "./dist/geo/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/geo/zod/index.d.ts",
+        "default": "./dist/geo/zod/index.cjs"
+      }
+    },
+    "./money": {
+      "import": {
+        "types": "./dist/money/index.d.ts",
+        "default": "./dist/money/index.js"
+      },
+      "require": {
+        "types": "./dist/money/index.d.ts",
+        "default": "./dist/money/index.cjs"
+      }
+    },
+    "./money/client": {
+      "import": {
+        "types": "./dist/money/client/index.d.ts",
+        "default": "./dist/money/client/index.js"
+      },
+      "require": {
+        "types": "./dist/money/client/index.d.ts",
+        "default": "./dist/money/client/index.cjs"
+      }
+    },
+    "./money/drizzle": {
+      "import": {
+        "types": "./dist/money/drizzle/index.d.ts",
+        "default": "./dist/money/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/money/drizzle/index.d.ts",
+        "default": "./dist/money/drizzle/index.cjs"
+      }
+    },
+    "./money/express": {
+      "import": {
+        "types": "./dist/money/express/index.d.ts",
+        "default": "./dist/money/express/index.js"
+      },
+      "require": {
+        "types": "./dist/money/express/index.d.ts",
+        "default": "./dist/money/express/index.cjs"
+      }
+    },
+    "./money/nest": {
+      "import": {
+        "types": "./dist/money/nest/index.d.ts",
+        "default": "./dist/money/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/money/nest/index.d.ts",
+        "default": "./dist/money/nest/index.cjs"
+      }
+    },
+    "./money/react": {
+      "import": {
+        "types": "./dist/money/react/index.d.ts",
+        "default": "./dist/money/react/index.js"
+      },
+      "require": {
+        "types": "./dist/money/react/index.d.ts",
+        "default": "./dist/money/react/index.cjs"
+      }
+    },
+    "./money/react/fields": {
+      "import": {
+        "types": "./dist/money/react/fields/index.d.ts",
+        "default": "./dist/money/react/fields/index.js"
+      },
+      "require": {
+        "types": "./dist/money/react/fields/index.d.ts",
+        "default": "./dist/money/react/fields/index.cjs"
+      }
+    },
+    "./money/rest": {
+      "import": {
+        "types": "./dist/money/rest/index.d.ts",
+        "default": "./dist/money/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/money/rest/index.d.ts",
+        "default": "./dist/money/rest/index.cjs"
+      }
+    },
+    "./money/zod": {
+      "import": {
+        "types": "./dist/money/zod/index.d.ts",
+        "default": "./dist/money/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/money/zod/index.d.ts",
+        "default": "./dist/money/zod/index.cjs"
+      }
+    },
+    "./payment-instrument": {
+      "import": {
+        "types": "./dist/payment-instrument/index.d.ts",
+        "default": "./dist/payment-instrument/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-instrument/index.d.ts",
+        "default": "./dist/payment-instrument/index.cjs"
+      }
+    },
+    "./payment-instrument/express": {
+      "import": {
+        "types": "./dist/payment-instrument/express/index.d.ts",
+        "default": "./dist/payment-instrument/express/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-instrument/express/index.d.ts",
+        "default": "./dist/payment-instrument/express/index.cjs"
+      }
+    },
+    "./payment-instrument/zod": {
+      "import": {
+        "types": "./dist/payment-instrument/zod/index.d.ts",
+        "default": "./dist/payment-instrument/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-instrument/zod/index.d.ts",
+        "default": "./dist/payment-instrument/zod/index.cjs"
+      }
+    },
+    "./percent": {
+      "import": {
+        "types": "./dist/percent/index.d.ts",
+        "default": "./dist/percent/index.js"
+      },
+      "require": {
+        "types": "./dist/percent/index.d.ts",
+        "default": "./dist/percent/index.cjs"
+      }
+    },
+    "./percent/react": {
+      "import": {
+        "types": "./dist/percent/react/index.d.ts",
+        "default": "./dist/percent/react/index.js"
+      },
+      "require": {
+        "types": "./dist/percent/react/index.d.ts",
+        "default": "./dist/percent/react/index.cjs"
+      }
+    },
+    "./percent/zod": {
+      "import": {
+        "types": "./dist/percent/zod/index.d.ts",
+        "default": "./dist/percent/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/percent/zod/index.d.ts",
+        "default": "./dist/percent/zod/index.cjs"
+      }
+    },
+    "./person": {
+      "import": {
+        "types": "./dist/person/index.d.ts",
+        "default": "./dist/person/index.js"
+      },
+      "require": {
+        "types": "./dist/person/index.d.ts",
+        "default": "./dist/person/index.cjs"
+      }
+    },
+    "./person/zod": {
+      "import": {
+        "types": "./dist/person/zod/index.d.ts",
+        "default": "./dist/person/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/person/zod/index.d.ts",
+        "default": "./dist/person/zod/index.cjs"
+      }
+    },
+    "./phone": {
+      "import": {
+        "types": "./dist/phone/index.d.ts",
+        "default": "./dist/phone/index.js"
+      },
+      "require": {
+        "types": "./dist/phone/index.d.ts",
+        "default": "./dist/phone/index.cjs"
+      }
+    },
+    "./phone/zod": {
+      "import": {
+        "types": "./dist/phone/zod/index.d.ts",
+        "default": "./dist/phone/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/phone/zod/index.d.ts",
+        "default": "./dist/phone/zod/index.cjs"
+      }
+    },
+    "./timestamp": {
+      "import": {
+        "types": "./dist/timestamp/index.d.ts",
+        "default": "./dist/timestamp/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/index.d.ts",
+        "default": "./dist/timestamp/index.cjs"
+      }
+    },
+    "./timestamp/client": {
+      "import": {
+        "types": "./dist/timestamp/client/index.d.ts",
+        "default": "./dist/timestamp/client/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/client/index.d.ts",
+        "default": "./dist/timestamp/client/index.cjs"
+      }
+    },
+    "./timestamp/drizzle": {
+      "import": {
+        "types": "./dist/timestamp/drizzle/index.d.ts",
+        "default": "./dist/timestamp/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/drizzle/index.d.ts",
+        "default": "./dist/timestamp/drizzle/index.cjs"
+      }
+    },
+    "./timestamp/express": {
+      "import": {
+        "types": "./dist/timestamp/express/index.d.ts",
+        "default": "./dist/timestamp/express/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/express/index.d.ts",
+        "default": "./dist/timestamp/express/index.cjs"
+      }
+    },
+    "./timestamp/nest": {
+      "import": {
+        "types": "./dist/timestamp/nest/index.d.ts",
+        "default": "./dist/timestamp/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/nest/index.d.ts",
+        "default": "./dist/timestamp/nest/index.cjs"
+      }
+    },
+    "./timestamp/react": {
+      "import": {
+        "types": "./dist/timestamp/react/index.d.ts",
+        "default": "./dist/timestamp/react/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/react/index.d.ts",
+        "default": "./dist/timestamp/react/index.cjs"
+      }
+    },
+    "./timestamp/react/fields": {
+      "import": {
+        "types": "./dist/timestamp/react/fields/index.d.ts",
+        "default": "./dist/timestamp/react/fields/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/react/fields/index.d.ts",
+        "default": "./dist/timestamp/react/fields/index.cjs"
+      }
+    },
+    "./timestamp/rest": {
+      "import": {
+        "types": "./dist/timestamp/rest/index.d.ts",
+        "default": "./dist/timestamp/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/rest/index.d.ts",
+        "default": "./dist/timestamp/rest/index.cjs"
+      }
+    },
+    "./timestamp/zod": {
+      "import": {
+        "types": "./dist/timestamp/zod/index.d.ts",
+        "default": "./dist/timestamp/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/zod/index.d.ts",
+        "default": "./dist/timestamp/zod/index.cjs"
+      }
+    },
+    "./uom": {
+      "import": {
+        "types": "./dist/uom/index.d.ts",
+        "default": "./dist/uom/index.js"
+      },
+      "require": {
+        "types": "./dist/uom/index.d.ts",
+        "default": "./dist/uom/index.cjs"
+      }
+    },
+    "./uom/zod": {
+      "import": {
+        "types": "./dist/uom/zod/index.d.ts",
+        "default": "./dist/uom/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/uom/zod/index.d.ts",
+        "default": "./dist/uom/zod/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "@js-temporal/polyfill": "^0.5.1"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@tanstack/react-form": "catalog:",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "express": "^4.21.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@tanstack/react-form": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.0.12",
+    "@types/react": "^19.0.12",
+    "@tanstack/intent": "^0.3.6",
+    "react": "^19.0.0",
+    "@types/express": "^5.0.0",
+    "drizzle-orm": "^0.44.0",
+    "express": "^4.21.2",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "zod": "^4.0.0",
+    "@types/node": "^22.15.29"
+  },
+  "keywords": [
+    "address",
+    "basis-points",
+    "business-calendar",
+    "card",
+    "checksum",
+    "contact",
+    "coordinates",
+    "currency-pair",
+    "dimension",
+    "discount",
+    "drizzle",
+    "entity-id",
+    "eristack",
+    "erp",
+    "exact-math",
+    "export",
+    "fiscal-calendar",
+    "fiscal-period",
+    "fraction",
+    "fx",
+    "geo",
+    "logistics",
+    "name",
+    "payment",
+    "pci",
+    "percent",
+    "person",
+    "postal",
+    "primary-key",
+    "quantity",
+    "ratio",
+    "rational",
+    "sha256",
+    "tanstack-intent",
+    "tax",
+    "tokenization",
+    "unit-of-measure",
+    "uom",
+    "uuid",
+    "uuidv7",
+    "working-days"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

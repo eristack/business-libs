@@ -1,0 +1,205 @@
+{
+  "name": "@eristack/payments",
+  "version": "0.1.0",
+  "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/payments"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/payments",
+  "type": "module",
+  "exports": {
+    "./payment-manager": {
+      "import": {
+        "types": "./dist/payment-manager/index.d.ts",
+        "default": "./dist/payment-manager/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/index.d.ts",
+        "default": "./dist/payment-manager/index.cjs"
+      }
+    },
+    "./payment-manager/stripe": {
+      "import": {
+        "types": "./dist/payment-manager/stripe/index.d.ts",
+        "default": "./dist/payment-manager/stripe/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/stripe/index.d.ts",
+        "default": "./dist/payment-manager/stripe/index.cjs"
+      }
+    },
+    "./payment-manager/xendit": {
+      "import": {
+        "types": "./dist/payment-manager/xendit/index.d.ts",
+        "default": "./dist/payment-manager/xendit/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/xendit/index.d.ts",
+        "default": "./dist/payment-manager/xendit/index.cjs"
+      }
+    },
+    "./payment-manager/drizzle": {
+      "import": {
+        "types": "./dist/payment-manager/drizzle/index.d.ts",
+        "default": "./dist/payment-manager/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/drizzle/index.d.ts",
+        "default": "./dist/payment-manager/drizzle/index.cjs"
+      }
+    },
+    "./payment-manager/rest": {
+      "import": {
+        "types": "./dist/payment-manager/rest/index.d.ts",
+        "default": "./dist/payment-manager/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/rest/index.d.ts",
+        "default": "./dist/payment-manager/rest/index.cjs"
+      }
+    },
+    "./payment-manager/express": {
+      "import": {
+        "types": "./dist/payment-manager/express/index.d.ts",
+        "default": "./dist/payment-manager/express/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/express/index.d.ts",
+        "default": "./dist/payment-manager/express/index.cjs"
+      }
+    },
+    "./payment-manager/nest": {
+      "import": {
+        "types": "./dist/payment-manager/nest/index.d.ts",
+        "default": "./dist/payment-manager/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/nest/index.d.ts",
+        "default": "./dist/payment-manager/nest/index.cjs"
+      }
+    },
+    "./payment-manager/client": {
+      "import": {
+        "types": "./dist/payment-manager/client/index.d.ts",
+        "default": "./dist/payment-manager/client/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/client/index.d.ts",
+        "default": "./dist/payment-manager/client/index.cjs"
+      }
+    },
+    "./payment-manager/react": {
+      "import": {
+        "types": "./dist/payment-manager/react/index.d.ts",
+        "default": "./dist/payment-manager/react/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/react/index.d.ts",
+        "default": "./dist/payment-manager/react/index.cjs"
+      }
+    },
+    "./payment-manager/zod": {
+      "import": {
+        "types": "./dist/payment-manager/zod/index.d.ts",
+        "default": "./dist/payment-manager/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/zod/index.d.ts",
+        "default": "./dist/payment-manager/zod/index.cjs"
+      }
+    },
+    "./payment-manager/testing": {
+      "import": {
+        "types": "./dist/payment-manager/testing/index.d.ts",
+        "default": "./dist/payment-manager/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/testing/index.d.ts",
+        "default": "./dist/payment-manager/testing/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "payments",
+    "stripe",
+    "xendit",
+    "webhook",
+    "eristack"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "zod": "^4.0.0",
+    "@eristack/primitives": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@internal/test-harness": "workspace:*",
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@tanstack/react-query": "^5.90.2",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.0.12",
+    "@types/supertest": "^6.0.3",
+    "drizzle-orm": "^0.44.0",
+    "express": "^5.1.0",
+    "react": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.1.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "zod": "^4.4.3",
+    "@eristack/primitives": "workspace:*"
+  },
+  "license": "MIT"
+}

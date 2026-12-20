@@ -19,7 +19,7 @@ pnpm outdated '@eristack/*'
 
 # One package
 pnpm npm view @eristack/backseat version
-pnpm npm view @eristack/jwt-auth versions --json
+pnpm npm view @eristack/access versions --json
 ```
 
 | Source | URL / path |
@@ -36,7 +36,7 @@ pnpm npm view @eristack/jwt-auth versions --json
 
 ```bash
 pnpm add @eristack/backseat@^0.1.0
-pnpm add @eristack/jwt-auth@^0.4.0 @eristack/doc-number@^0.3.0  # examples — use npm/changelog for real floors
+pnpm add @eristack/access@^0.4.0 @eristack/business@^0.3.0  # examples — use npm/changelog for real floors
 ```
 
 ### Optional Backseat peer (when importing `@eristack/*/backseat`)
@@ -69,20 +69,20 @@ Several packages export memory stores and sqlite helpers on **`./testing`** — 
 
 | Package | `./testing` exports (examples) |
 | --- | --- |
-| `@eristack/hash-chained-ledger/testing` | `setupHclSqlite`, tamper helpers |
-| `@eristack/jwt-auth/testing` | memory credential + refresh stores |
-| `@eristack/qups/testing` | memory profile + line stores |
-| `@eristack/doc-number/testing` | memory format + sequence stores |
-| `@eristack/rbac/testing` | memory RBAC store |
-| `@eristack/epoch/testing` | memory epoch store |
-| `@eristack/file-manager/testing` | memory storage driver + file record store |
-| `@eristack/valuations/testing` | memory layer helpers |
-| `@eristack/financial-ledger/testing` | memory ledger re-exports |
-| `@eristack/stock-movement/testing` | memory store helpers |
+| `@eristack/business/hash-chained-ledger/testing` | `setupHclSqlite`, tamper helpers |
+| `@eristack/access/jwt-auth/testing` | memory credential + refresh stores |
+| `@eristack/business/qups/testing` | memory profile + line stores |
+| `@eristack/business/doc-number/testing` | memory format + sequence stores |
+| `@eristack/access/rbac/testing` | memory RBAC store |
+| `@eristack/runtime/epoch/testing` | memory epoch store |
+| `@eristack/files/file-manager/testing` | memory storage driver + file record store |
+| `@eristack/business/valuations/testing` | memory layer helpers |
+| `@eristack/business/financial-ledger/testing` | memory ledger re-exports |
+| `@eristack/business/stock-movement/testing` | memory store helpers |
 | `@eristack/backseat/testing` | `createMemoryBackseatStore` |
-| `@eristack/abac/testing` | `createAbac`, policy fixture harness |
-| `@eristack/pbac/testing` | `createPbac`, transition table validators |
-| `@eristack/data-grid/testing` | `executeInMemoryList` (Vitest list helper) |
+| `@eristack/access/abac/testing` | `createAbac`, policy fixture harness |
+| `@eristack/access/pbac/testing` | `createPbac`, transition table validators |
+| `@eristack/runtime/data-grid/testing` | `executeInMemoryList` (Vitest list helper) |
 
 Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package exports stay production-facing — migration from deep test imports is incremental (D-006).
 
@@ -90,40 +90,39 @@ Prefer **`./drizzle`** in apps; use **`./testing`** only in Vitest. Main package
 
 | Package | `./zod` exports (examples) |
 | --- | --- |
-| `@eristack/money/zod` | money JSON + form schemas |
-| `@eristack/timestamp/zod` | instant/wall JSON schemas |
-| `@eristack/jwt-auth/zod` | login/register/refresh bodies |
-| `@eristack/doc-number/zod` | register/update format bodies |
-| `@eristack/data-grid/zod` | search params + saved view JSON |
-| `@eristack/epoch/zod` | scope, bump body, cache-policy query |
+| `@eristack/primitives/money/zod` | money JSON + form schemas |
+| `@eristack/primitives/timestamp/zod` | instant/wall JSON schemas |
+| `@eristack/access/jwt-auth/zod` | login/register/refresh bodies |
+| `@eristack/business/doc-number/zod` | register/update format bodies |
+| `@eristack/runtime/data-grid/zod` | search params + saved view JSON |
+| `@eristack/runtime/epoch/zod` | scope, bump body, cache-policy query |
 
 Optional peer **`zod@^4`** — import `./zod` only when validating HTTP/forms.
 
 ### 2.3 ERP UI stack (first npm install)
 
-Nine new `@eristack/*` packages under **Layer UI** ship together as **`0.1.0`** (minor from monorepo `0.0.0`). `@eristack/multitab` was already published separately.
+The **UI layer** publishes as group package `@eristack/ui` **`0.1.0`** — import by subpath only (no root export).
 
 | Step | Command / doc |
 | --- | --- |
 | Map + compose | `@eristack/ai-knowledge#ui-package-stack` (one guide) |
-| Minimum shell | `pnpm add @eristack/design-system tailwindcss react` + tokens in root CSS |
-| List page | `list-shell` + `data-grid` + `@tanstack/react-query` |
-| Document + lines | `doc-shell` + `line-grid` + `form-ui` + `qups` |
-| In-browser spreadsheet keys | `spreadsheet-operator` (not `spreadsheet-render`) |
+| Minimum shell | `pnpm add @eristack/ui react tailwindcss` + `@eristack/ui/design-system/tokens.css` in root CSS |
+| List page | `@eristack/ui/list-shell` + `data-grid` + `@tanstack/react-query` |
+| Document + lines | `@eristack/ui/doc-shell` + `line-grid` + `form-ui` + `qups` |
+| In-browser spreadsheet keys | `@eristack/ui/spreadsheet-operator` (not `spreadsheet-render`) |
 
 ```bash
-pnpm add @eristack/design-system@^0.1.0 @eristack/form-ui@^0.1.0 @eristack/list-shell@^0.1.0
-pnpm add @eristack/data-grid@^0.2.0 @eristack/qups@^0.3.0 @tanstack/react-query@^5
+pnpm add @eristack/ui@^0.1.0 @eristack/runtime/data-grid@^0.2.0 @eristack/business@^0.3.0 @tanstack/react-query@^5 react
 ```
 
 | Gotcha | Fix |
 | --- | --- |
 | Peer **`^0.0.0`** on UI packages does **not** match **`0.1.0`** after publish | Use floors from each package’s `peerDependencies` (inter-UI peers are **`^0.1.0`**) |
-| Styled vs headless money fields | Headless: `@eristack/money/react/fields`; styled: `@eristack/form-ui` `MoneyInput` |
-| QUPS math in components | Only `@eristack/line-grid` → `patchLine`; never duplicate in app inputs |
+| Styled vs headless money fields | Headless: `@eristack/primitives/money/react/fields`; styled: `@eristack/ui/form-ui` `MoneyInput` |
+| QUPS math in components | Only `@eristack/ui/line-grid` → `patchLine`; never duplicate in app inputs |
 | shadcn components | App runs `shadcn add` locally — design-system is tokens + density only |
 
-Changelogs: `https://eristack.dev/design-system/changelog` (and sibling slugs). Pending release: `.changeset/ui-*-initial.md` in the monorepo.
+Changelog: `https://eristack.dev/ui/changelog`. Pending release: `.changeset/ui-initial.md` in the monorepo.
 
 ## 3. Backseat release train (what changed)
 
@@ -134,7 +133,7 @@ Changelogs: `https://eristack.dev/design-system/changelog` (and sibling slugs). 
 | `@eristack/<pkg>/backseat` | Memory store factories (tests) + `register*Backseat(api)` |
 | `@eristack/<pkg>/backseat/store` | `createIndexedDb*…()` for browser prototypes |
 
-Shared REST bridge: `@eristack/backseat/adapters` (`registerRestLikeRoutes`, date JSON helpers).
+Shared REST bridge: `@eristack/runtime/store/adapters` (`registerRestLikeRoutes`, date JSON helpers).
 
 ### 3.1 Engine exports (`@eristack/backseat`)
 
@@ -144,7 +143,7 @@ Shared REST bridge: `@eristack/backseat/adapters` (`registerRestLikeRoutes`, dat
 | `@eristack/backseat/testing` | `createMemoryBackseatStore` — Vitest only |
 | `@eristack/backseat/store` | `createIndexedDbBackseatStore({ dbName })` — **browser default** |
 | `@eristack/backseat/react` | `BackseatProvider`, `BackseatDevtools`, Query hooks |
-| `@eristack/backseat/adapters` | `registerRestLikeRoutes`, `toRestLikeRequest` |
+| `@eristack/runtime/store/adapters` | `registerRestLikeRoutes`, `toRestLikeRequest` |
 | `@eristack/backseat/seeds` | `createErpDemoSnapshot()` |
 
 Minimal engine:
@@ -177,19 +176,19 @@ Use **one shared** `dbName` across `createIndexedDb*…()` calls so all packages
 
 | Package | Memory factory `@…/backseat` | IndexedDB `@…/backseat/store` | Register | Default route prefix | Register needs |
 | --- | --- | --- | --- | --- | --- |
-| `@eristack/jwt-auth` | `createBackseatJwtAuthStores()` → `{ backseatStore, credentials, refreshTokens }` | `createIndexedDbJwtAuthStores({ dbName })` | `registerJwtAuthBackseat` | `/auth` | `RestAuthConfig`: `credentials`, `store` (refresh), secrets, + optional `basePath`, `paths` |
-| `@eristack/doc-number` | `createBackseatDocNumberStores()` → `{ backseatStore, formats, sequences }` | `createIndexedDbDocNumberStores({ dbName })` | `registerDocNumberBackseat` | `/doc-number` | `RestDocNumberConfig`: `formats`, `sequences`, + optional `basePath`, `paths` |
-| `@eristack/qups` | `createBackseatQupsStores()` → `{ backseatStore, profiles, lines }` | `createIndexedDbQupsStores({ dbName })` | `registerQupsBackseat` | `/qups` | `CreateQupsOptions` or prebuilt `qups`, + optional `basePath` |
-| `@eristack/stock-movement` | `createBackseatStockMovementStores()` → `{ backseatStore, ledger, movement }` | `createIndexedDbStockMovementStores({ dbName })` | `registerStockMovementBackseat` | `/stock-movement` | `movement` instance or built from stores, + optional `basePath` |
-| `@eristack/financial-ledger` | `createBackseatFinancialLedgerStores()` → `{ backseatStore, ledger, financialLedger }` | `createIndexedDbFinancialLedgerStores({ dbName })` | `registerFinancialLedgerBackseat` | `/financial-ledger` | `financialLedger` or built from ledger store, + optional `basePath` |
-| `@eristack/valuations` | `createBackseatValuationsStores()` → `{ backseatStore, ledger, layers }` | `createIndexedDbValuationsStores({ dbName })` | `registerValuationsBackseat` | `/valuations` | **`method`** (FIFO/LIFO/…), optional `engine`, + optional `basePath` |
-| `@eristack/hash-chained-ledger` | `createBackseatHashChainedLedgerStores()` → `{ backseatStore, ledger }` | `createIndexedDbHashChainedLedgerStores({ dbName })` | `registerHashChainedLedgerBackseat` | `/ledger` | optional `ledger` config, + optional `basePath` |
-| `@eristack/data-grid` | `createBackseatDataGridContext()` → `{ backseatStore }` | `createIndexedDbDataGridContext({ dbName })` | `registerDataGridBackseat` / `registerDataGridBackseatRoute` | per route | `{ routes: [{ path, name, loader }] }` — grid has no dedicated store |
-| `@eristack/rbac` | `createBackseatRbacStores()` → `{ backseatStore, rbac }` | `createIndexedDbRbacStores({ dbName })` | `registerRbacBackseat` | `/rbac` | `RbacConfig` fields or prebuilt `rbac`, + optional `basePath` |
-| `@eristack/abac` | `createBackseatAbacContext()` → `{ backseatStore }` | `createIndexedDbAbacContext({ dbName })` | `registerAbacBackseat` | `/abac` | `abac` instance (policies are code-registered), + optional `basePath` |
-| `@eristack/pbac` | `createBackseatPbacContext()` → `{ backseatStore }` | `createIndexedDbPbacContext({ dbName })` | `registerPbacBackseat` | `/pbac` | `pbac` instance, + optional `basePath` |
-| `@eristack/epoch` | `createBackseatEpochStores()` → `{ backseatStore, epochStore }` | `createIndexedDbEpochStores({ dbName })` | `registerEpochBackseat` | `/epoch` | optional prebuilt `epoch`, + optional `basePath` |
-| `@eristack/file-manager` | `createBackseatFileManagerStores()` → `{ backseatStore, fileManager, driver }` | `createIndexedDbFileManagerStores({ dbName })` | `registerFileManagerBackseat` | `/files` | optional prebuilt `fileManager`, + optional `basePath`, `maxPresignBytes` |
+| `@eristack/access/jwt-auth` | `createBackseatJwtAuthStores()` → `{ backseatStore, credentials, refreshTokens }` | `createIndexedDbJwtAuthStores({ dbName })` | `registerJwtAuthBackseat` | `/auth` | `RestAuthConfig`: `credentials`, `store` (refresh), secrets, + optional `basePath`, `paths` |
+| `@eristack/business/doc-number` | `createBackseatDocNumberStores()` → `{ backseatStore, formats, sequences }` | `createIndexedDbDocNumberStores({ dbName })` | `registerDocNumberBackseat` | `/doc-number` | `RestDocNumberConfig`: `formats`, `sequences`, + optional `basePath`, `paths` |
+| `@eristack/business/qups` | `createBackseatQupsStores()` → `{ backseatStore, profiles, lines }` | `createIndexedDbQupsStores({ dbName })` | `registerQupsBackseat` | `/qups` | `CreateQupsOptions` or prebuilt `qups`, + optional `basePath` |
+| `@eristack/business/stock-movement` | `createBackseatStockMovementStores()` → `{ backseatStore, ledger, movement }` | `createIndexedDbStockMovementStores({ dbName })` | `registerStockMovementBackseat` | `/stock-movement` | `movement` instance or built from stores, + optional `basePath` |
+| `@eristack/business/financial-ledger` | `createBackseatFinancialLedgerStores()` → `{ backseatStore, ledger, financialLedger }` | `createIndexedDbFinancialLedgerStores({ dbName })` | `registerFinancialLedgerBackseat` | `/financial-ledger` | `financialLedger` or built from ledger store, + optional `basePath` |
+| `@eristack/business/valuations` | `createBackseatValuationsStores()` → `{ backseatStore, ledger, layers }` | `createIndexedDbValuationsStores({ dbName })` | `registerValuationsBackseat` | `/valuations` | **`method`** (FIFO/LIFO/…), optional `engine`, + optional `basePath` |
+| `@eristack/business/hash-chained-ledger` | `createBackseatHashChainedLedgerStores()` → `{ backseatStore, ledger }` | `createIndexedDbHashChainedLedgerStores({ dbName })` | `registerHashChainedLedgerBackseat` | `/ledger` | optional `ledger` config, + optional `basePath` |
+| `@eristack/runtime/data-grid` | `createBackseatDataGridContext()` → `{ backseatStore }` | `createIndexedDbDataGridContext({ dbName })` | `registerDataGridBackseat` / `registerDataGridBackseatRoute` | per route | `{ routes: [{ path, name, loader }] }` — grid has no dedicated store |
+| `@eristack/access/rbac` | `createBackseatRbacStores()` → `{ backseatStore, rbac }` | `createIndexedDbRbacStores({ dbName })` | `registerRbacBackseat` | `/rbac` | `RbacConfig` fields or prebuilt `rbac`, + optional `basePath` |
+| `@eristack/access/abac` | `createBackseatAbacContext()` → `{ backseatStore }` | `createIndexedDbAbacContext({ dbName })` | `registerAbacBackseat` | `/abac` | `abac` instance (policies are code-registered), + optional `basePath` |
+| `@eristack/access/pbac` | `createBackseatPbacContext()` → `{ backseatStore }` | `createIndexedDbPbacContext({ dbName })` | `registerPbacBackseat` | `/pbac` | `pbac` instance, + optional `basePath` |
+| `@eristack/runtime/epoch` | `createBackseatEpochStores()` → `{ backseatStore, epochStore }` | `createIndexedDbEpochStores({ dbName })` | `registerEpochBackseat` | `/epoch` | optional prebuilt `epoch`, + optional `basePath` |
+| `@eristack/files/file-manager` | `createBackseatFileManagerStores()` → `{ backseatStore, fileManager, driver }` | `createIndexedDbFileManagerStores({ dbName })` | `registerFileManagerBackseat` | `/files` | optional prebuilt `fileManager`, + optional `basePath`, `maxPresignBytes` |
 
 **IndexedDB collection prefixes (debugging in Devtools):**
 
@@ -211,12 +210,12 @@ Single IndexedDB database (`dbName` must match across factories), jwt-auth + doc
 
 ```ts
 import { createBackseat } from "@eristack/backseat";
-import { createJwtAuth } from "@eristack/jwt-auth";
-import { createDocNumber } from "@eristack/doc-number";
-import { createIndexedDbJwtAuthStores } from "@eristack/jwt-auth/backseat/store";
-import { createIndexedDbDocNumberStores } from "@eristack/doc-number/backseat/store";
-import { registerJwtAuthBackseat } from "@eristack/jwt-auth/backseat";
-import { registerDocNumberBackseat } from "@eristack/doc-number/backseat";
+import { createJwtAuth } from "@eristack/access/jwt-auth";
+import { createDocNumber } from "@eristack/business/doc-number";
+import { createIndexedDbJwtAuthStores } from "@eristack/backseat/modules/jwt-auth/store";
+import { createIndexedDbDocNumberStores } from "@eristack/backseat/modules/doc-number/store";
+import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
+import { registerDocNumberBackseat } from "@eristack/backseat/modules/doc-number";
 
 const dbName = "my-erp";
 
@@ -262,7 +261,7 @@ export { jwtAuth, docNumber };
 ### 3.4 jwt-auth Backseat detail
 
 ```ts
-import { registerJwtAuthBackseat } from "@eristack/jwt-auth/backseat";
+import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
 
 registerJwtAuthBackseat(api, {
   credentials,
@@ -279,12 +278,12 @@ registerJwtAuthBackseat(api, {
 });
 ```
 
-Routes registered via `@eristack/backseat/adapters` REST bridge (same shapes as `@eristack/jwt-auth/rest`).
+Routes registered via `@eristack/runtime/store/adapters` REST bridge (same shapes as `@eristack/access/jwt-auth/rest`).
 
 ### 3.5 doc-number Backseat detail
 
 ```ts
-import { registerDocNumberBackseat } from "@eristack/doc-number/backseat";
+import { registerDocNumberBackseat } from "@eristack/backseat/modules/doc-number";
 
 registerDocNumberBackseat(api, {
   formats,
@@ -307,7 +306,7 @@ No persistence store — registers list routes that run your loader + `createDat
 import {
   registerDataGridBackseatRoute,
   registerDataGridBackseat,
-} from "@eristack/data-grid/backseat";
+} from "@eristack/backseat/modules/data-grid";
 
 registerDataGridBackseatRoute(api, {
   path: "/api/orders",
@@ -326,7 +325,7 @@ registerDataGridBackseat(api, { routes: [/* … */] });
 `registerValuationsBackseat` requires **`method`** (`"fifo" | "lifo" | …`):
 
 ```ts
-import { registerValuationsBackseat } from "@eristack/valuations/backseat";
+import { registerValuationsBackseat } from "@eristack/business/valuations/backseat";
 
 // Omit `engine` and Backseat builds createValuationEngine() over its own store.
 const engine = registerValuationsBackseat(api, { method: "fifo", basePath: "/valuations" });
@@ -371,7 +370,7 @@ Changesets copies **each file's body** into **every package** listed in that fil
 
 | Do | Don't |
 | --- | --- |
-| One `.changeset/*.md` per bumped package | One file listing `@eristack/money`, `@eristack/qups`, … |
+| One `.changeset/*.md` per bumped package | One file listing `@eristack/primitives/money`, `@eristack/business/qups`, … |
 | Body = bullets for **that package only** | `### @eristack/foo` sections for other packages |
 | `pnpm check --repo` before merge | Rely on review to catch mega-changelogs |
 
@@ -396,7 +395,7 @@ If your branch still has many `.changeset/*.md` files but **`main` already merge
 
 Pre-release `pnpm changeset status` may warn `0.0.0 vs ^0.1.0` until `@eristack/backseat@0.1.0` publishes — expected.
 
-**Export integrity:** after `pnpm build`, run `pnpm check`. CI enforces this — catches missing `./adapters` (and any undeclared subpath spine packages import). Published `@eristack/backseat@0.1.0` omitted `./adapters`; patch with `./adapters` in exports + dist required before spine `./backseat` works in Vite.
+**Export integrity:** after `pnpm build`, run `pnpm check`. Spine `./backseat` packages import `@eristack/runtime/store/adapters` — not `@eristack/backseat` shims.
 
 ### 5.3 Documenting releases (contributors)
 

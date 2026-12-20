@@ -34,11 +34,11 @@ function readStoredTheme(): Theme {
   } catch {
     /* ignore */
   }
-  return "system";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("system");
+  const [theme, setThemeState] = useState<Theme>("dark");
   const [resolved, setResolved] = useState<ResolvedTheme>("dark");
 
   const setTheme = useCallback((next: Theme) => {

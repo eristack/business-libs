@@ -1,0 +1,232 @@
+{
+  "name": "@eristack/messaging",
+  "version": "0.1.0",
+  "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/messaging"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/messaging",
+  "type": "module",
+  "exports": {
+    "./comms": {
+      "import": {
+        "types": "./dist/comms/index.d.ts",
+        "default": "./dist/comms/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/index.d.ts",
+        "default": "./dist/comms/index.cjs"
+      }
+    },
+    "./comms/sendgrid": {
+      "import": {
+        "types": "./dist/comms/sendgrid/index.d.ts",
+        "default": "./dist/comms/sendgrid/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/sendgrid/index.d.ts",
+        "default": "./dist/comms/sendgrid/index.cjs"
+      }
+    },
+    "./comms/postmark": {
+      "import": {
+        "types": "./dist/comms/postmark/index.d.ts",
+        "default": "./dist/comms/postmark/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/postmark/index.d.ts",
+        "default": "./dist/comms/postmark/index.cjs"
+      }
+    },
+    "./comms/mailgun": {
+      "import": {
+        "types": "./dist/comms/mailgun/index.d.ts",
+        "default": "./dist/comms/mailgun/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/mailgun/index.d.ts",
+        "default": "./dist/comms/mailgun/index.cjs"
+      }
+    },
+    "./comms/resend": {
+      "import": {
+        "types": "./dist/comms/resend/index.d.ts",
+        "default": "./dist/comms/resend/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/resend/index.d.ts",
+        "default": "./dist/comms/resend/index.cjs"
+      }
+    },
+    "./comms/twilio": {
+      "import": {
+        "types": "./dist/comms/twilio/index.d.ts",
+        "default": "./dist/comms/twilio/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/twilio/index.d.ts",
+        "default": "./dist/comms/twilio/index.cjs"
+      }
+    },
+    "./comms/vonage": {
+      "import": {
+        "types": "./dist/comms/vonage/index.d.ts",
+        "default": "./dist/comms/vonage/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/vonage/index.d.ts",
+        "default": "./dist/comms/vonage/index.cjs"
+      }
+    },
+    "./comms/meta-whatsapp": {
+      "import": {
+        "types": "./dist/comms/meta-whatsapp/index.d.ts",
+        "default": "./dist/comms/meta-whatsapp/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/meta-whatsapp/index.d.ts",
+        "default": "./dist/comms/meta-whatsapp/index.cjs"
+      }
+    },
+    "./comms/drizzle": {
+      "import": {
+        "types": "./dist/comms/drizzle/index.d.ts",
+        "default": "./dist/comms/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/drizzle/index.d.ts",
+        "default": "./dist/comms/drizzle/index.cjs"
+      }
+    },
+    "./comms/rest": {
+      "import": {
+        "types": "./dist/comms/rest/index.d.ts",
+        "default": "./dist/comms/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/rest/index.d.ts",
+        "default": "./dist/comms/rest/index.cjs"
+      }
+    },
+    "./comms/express": {
+      "import": {
+        "types": "./dist/comms/express/index.d.ts",
+        "default": "./dist/comms/express/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/express/index.d.ts",
+        "default": "./dist/comms/express/index.cjs"
+      }
+    },
+    "./comms/nest": {
+      "import": {
+        "types": "./dist/comms/nest/index.d.ts",
+        "default": "./dist/comms/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/nest/index.d.ts",
+        "default": "./dist/comms/nest/index.cjs"
+      }
+    },
+    "./comms/testing": {
+      "import": {
+        "types": "./dist/comms/testing/index.d.ts",
+        "default": "./dist/comms/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/testing/index.d.ts",
+        "default": "./dist/comms/testing/index.cjs"
+      }
+    },
+    "./comms/zod": {
+      "import": {
+        "types": "./dist/comms/zod/index.d.ts",
+        "default": "./dist/comms/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/zod/index.d.ts",
+        "default": "./dist/comms/zod/index.cjs"
+      }
+    },
+    "./email-template": {
+      "import": {
+        "types": "./dist/email-template/index.d.ts",
+        "default": "./dist/email-template/index.js"
+      },
+      "require": {
+        "types": "./dist/email-template/index.d.ts",
+        "default": "./dist/email-template/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "email",
+    "sms",
+    "whatsapp",
+    "sendgrid",
+    "resend",
+    "twilio",
+    "template",
+    "comms",
+    "eristack"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "zod": "^4.0.0",
+    "@eristack/primitives": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    },
+    "@eristack/primitives": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@internal/test-harness": "workspace:*",
+    "@tanstack/intent": "^0.3.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.29",
+    "@types/supertest": "^6.0.3",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.44.0",
+    "express": "^5.1.0",
+    "supertest": "^7.1.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "zod": "^4.4.3",
+    "@eristack/primitives": "workspace:*"
+  },
+  "license": "MIT"
+}

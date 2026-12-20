@@ -1,0 +1,50 @@
+{
+  "docsMeta": {
+    "hubTitle": "Dokumentasi — Eristack",
+    "hubDescription": "Panduan paket dari monorepo — buka sebuah library untuk ringkasan, perintah instalasi, dan setiap halaman markdown yang dirender situs di produksi."
+  },
+  "docsHub": {
+    "label": "Docs",
+    "title": "Dokumentasi.",
+    "lede": "Markdown ada di samping setiap paket di packages/*/docs. Pilih library di bawah — sumber yang sama yang dirender situs di produksi.",
+    "pages": "{count, plural, one {# halaman} other {# halaman}}",
+    "npm": "npm",
+    "empty": "Tidak ada dokumentasi yang dipublikasikan di monorepo.",
+    "subLibraries": "Sub-library"
+  },
+  "docsPackage": {
+    "installCaption": "Instal",
+    "metaVersion": "v{version}",
+    "metaPages": "{count, plural, one {# halaman} other {# halaman}}",
+    "metaSkills": "{count, plural, one {# skill} other {# skill}}",
+    "subLibrariesTitle": "Sub-library",
+    "tableName": "Nama",
+    "tableGuide": "Panduan",
+    "tablePages": "Halaman"
+  },
+  "docsArticle": {
+    "breadcrumbDocs": "Docs",
+    "editGitHub": "Edit di GitHub",
+    "viewMarkdown": "Lihat sebagai markdown",
+    "overviewNav": "Ringkasan"
+  },
+  "docsNav": {
+    "allPackages": "Semua paket",
+    "contents": "Daftar isi",
+    "close": "Tutup",
+    "pagesLabel": "Halaman di library ini"
+  },
+  "docsPager": {
+    "previous": "Sebelumnya",
+    "next": "Berikutnya"
+  },
+  "docsOnPage": {
+    "title": "Di halaman ini"
+  },
+  "callout": {
+    "agent": "Agen",
+    "note": "Catatan",
+    "warning": "Peringatan",
+    "tip": "Tip"
+  }
+}

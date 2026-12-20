@@ -2,11 +2,16 @@ import type { Recipe, RecommendationMatch } from "./types.js";
 
 export type RecommendProductProfile = "document-lines-erp";
 
-/** Packages not loaded by default for document-with-lines products. */
+/** Group package name surfaced in load plans when inventory/GL recipes are filtered. */
 export const DOCUMENT_LINES_SUPPRESSED_PACKAGES = [
-  "@eristack/stock-movement",
-  "@eristack/valuations",
-  "@eristack/financial-ledger",
+  "@eristack/business",
+] as const;
+
+/** Skills not loaded by default for document-with-lines products (group package `@eristack/business`). */
+export const DOCUMENT_LINES_SUPPRESSED_SKILLS = [
+  "stock-movement-core",
+  "valuations-core",
+  "financial-ledger-core",
 ] as const;
 
 const EXPLICIT_INVENTORY_GL_TOKENS = [
@@ -35,8 +40,8 @@ export function tokensExplicitlyRequestInventoryOrGl(
 
 export function recipeUsesSuppressedPackage(recipe: Recipe): boolean {
   return recipe.packages.some((pkg) =>
-    (DOCUMENT_LINES_SUPPRESSED_PACKAGES as readonly string[]).includes(
-      pkg.name,
+    pkg.skills.some((skill) =>
+      (DOCUMENT_LINES_SUPPRESSED_SKILLS as readonly string[]).includes(skill),
     ),
   );
 }
@@ -53,8 +58,8 @@ export function applyDocumentLinesProductProfile(
 
 export function documentLinesProductNote(): string {
   return (
-    "Product profile document-lines-erp: suppressed default matches for " +
-    DOCUMENT_LINES_SUPPRESSED_PACKAGES.join(", ") +
-    ". Mention inventory/GL explicitly to opt in."
+    "Product profile document-lines-erp: suppressed default matches for inventory/GL skills on @eristack/business (" +
+    DOCUMENT_LINES_SUPPRESSED_SKILLS.join(", ") +
+    "). Mention inventory/GL explicitly to opt in."
   );
 }

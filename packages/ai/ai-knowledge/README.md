@@ -22,7 +22,7 @@ console.log(result.matches.map((m) => m.recipe.id));
 const plan = loadPlan(result);
 for (const step of plan.steps) {
   console.log(step.loadCommand);
-  // pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
+  // pnpm dlx @tanstack/intent@latest load @eristack/primitives#money-amounts
 }
 ```
 

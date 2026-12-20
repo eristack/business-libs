@@ -176,11 +176,11 @@ idAdminUnitKindSchema.parse("rural_village");
 
 ## 8. With country and address
 
-Indonesia country code validation stays on `@eristack/iso-3166`. Postal **shape** stays on `@eristack/address`. This package owns **admin division codes** only:
+Indonesia country code validation stays on `@eristack/iso-3166`. Postal **shape** stays on `@eristack/primitives/address`. This package owns **admin division codes** only:
 
 ```ts
 import { normalizeAlpha2 } from "@eristack/iso-3166";
-import { normalizeAddress } from "@eristack/address";
+import { normalizeAddress } from "@eristack/primitives/address";
 import { normalizeAdminDivisionCode } from "@eristack/id-wilayah";
 
 const countryCode = normalizeAlpha2("ID");
@@ -190,7 +190,7 @@ const addr = normalizeAddress({
   countryCode,
   region: undefined, // or ISO 3166-2 ID-JK when you use subdivisions separately
 });
-// Store villageCode on your partner/site row — not in @eristack/address core
+// Store villageCode on your partner/site row — not in @eristack/primitives/address core
 ```
 
 ## 9. Refresh bundled data (maintainers)
@@ -216,5 +216,8 @@ Commit updated `src/bundled/official-registry-2024.json.gz` and release a patch.
 | Need | Package |
 | --- | --- |
 | Country `ID` / ISO 3166-2 | `@eristack/iso-3166` |
-| Postal address normalize | `@eristack/address` |
-| List UI / filters | `@eristack/data-grid`, `@eristack/form-ui` |
+| Postal address normalize | `@eristack/primitives/address` |
+| List UI / filters | `@eristack/runtime/data-grid`, `@eristack/ui/form-ui` |
+
+
+

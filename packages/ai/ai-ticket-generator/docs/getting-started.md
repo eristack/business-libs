@@ -34,7 +34,7 @@ pnpm eristack-ticket --help                  # CLI alias
 Each publishable package commits `packages/<category>/<name>/ticket.yaml`:
 
 ```yaml
-package: "@eristack/jwt-auth"
+package: "@eristack/access/jwt-auth"
 title: jwt-auth
 maintainers:
   - support@eristack.dev
@@ -133,7 +133,7 @@ Full workflow: [Workflow](./workflow.md).
 ```ts
 import { createBugTicket, validateTicket, writeTicketFile } from "@eristack/ai-ticket-generator";
 
-const ticket = createBugTicket({ packageName: "@eristack/qups", title: "…", … });
+const ticket = createBugTicket({ packageName: "@eristack/business/qups", title: "…", … });
 const issues = validateTicket(ticket);
 await writeTicketFile(ticket);
 ```
@@ -174,3 +174,5 @@ Examples: `money` string amounts → **possible**; new FIFO method in valuations
 - [Bug tickets](./bug-tickets.md) — required sections
 - [Suggestion tickets](./suggestion-tickets.md) — feasibility
 - [Recipes](./recipes.md) — when recommend() should load ticket skills
+
+

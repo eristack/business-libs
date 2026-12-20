@@ -1,36 +1,36 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
 import { useMounted, useTheme } from "@/components/theme-provider";
-import type { Theme } from "@/lib/theme";
+import { cn } from "@/lib/cn";
+import { useTranslations } from "next-intl";
 
-const LABELS: Record<Theme, string> = {
-  system: "System theme",
-  light: "Light theme",
-  dark: "Dark theme",
+type ThemeToggleProps = {
+  className?: string;
 };
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: ThemeToggleProps) {
   const mounted = useMounted();
-  const { theme, cycleTheme } = useTheme();
-  const label = mounted ? LABELS[theme] : LABELS.system;
+  const { resolved, setTheme } = useTheme();
+  const t = useTranslations("common");
+
+  const isDark = mounted ? resolved === "dark" : true;
+
+  const toggle = () => {
+    setTheme(isDark ? "light" : "dark");
+  };
 
   return (
     <button
       type="button"
-      className="inline-flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-foreground/10 hover:text-foreground"
-      aria-label={`${label}. Click to cycle.`}
-      title={label}
-      onClick={cycleTheme}
+      className={cn(
+        "rounded-full border-0 bg-transparent px-2 py-1 text-sm text-muted transition-colors duration-120 hover:bg-surface hover:text-foreground",
+        className,
+      )}
+      onClick={toggle}
+      aria-label={isDark ? t("themeLight") : t("themeDark")}
       suppressHydrationWarning
     >
-      {!mounted || theme === "system" ? (
-        <Monitor className="size-[18px]" aria-hidden />
-      ) : theme === "light" ? (
-        <Sun className="size-[18px]" aria-hidden />
-      ) : (
-        <Moon className="size-[18px]" aria-hidden />
-      )}
+      {mounted ? (isDark ? t("themeLight") : t("themeDark")) : t("themeLight")}
     </button>
   );
 }

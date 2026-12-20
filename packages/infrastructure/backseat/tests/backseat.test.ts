@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createBackseat } from "../src/core/create-backseat.js";
 import { createMemoryBackseatStore } from "../src/testing/index.js";
-import { applyCollectionFilter, parseListFilter } from "../src/core/filter.js";
+import { applyCollectionFilter, parseListFilter } from "@eristack/runtime/store";
 import { createErpDemoSnapshot } from "../src/seeds/erp-demo.js";
 
 describe("createMemoryBackseatStore", () => {
@@ -189,7 +189,7 @@ describe("createBackseat", () => {
   });
 
   it("jsonError and versionConflict return standard envelope", async () => {
-    const { jsonError, versionConflict } = await import("../src/core/json-error.js");
+    const { jsonError, versionConflict } = await import("@eristack/runtime/store");
     const err = jsonError({
       status: 403,
       code: "FORBIDDEN_SCOPE",

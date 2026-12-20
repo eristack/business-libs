@@ -7,6 +7,6 @@ scope: >
   normalization; static registry in-package; optional Zod 4.
 outOfScope: >
   Country display names, full subdivision membership tables, UN/LOCODE, geocoding,
-  Drizzle columns (app-owned), replacing @eristack/address postal model.
+  Drizzle columns (app-owned), replacing @eristack/primitives/address postal model.
 skills:
   - iso-3166-core

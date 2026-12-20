@@ -1,0 +1,17 @@
+{
+  "title": "@eristack/primitives/phone",
+  "pages": [
+    "index",
+    "getting-started"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "index",
+        "getting-started"
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,268 @@
+{
+  "name": "@eristack/ui",
+  "version": "0.1.0",
+  "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/ui"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/ui",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./command-palette": {
+      "import": {
+        "types": "./dist/command-palette/index.d.ts",
+        "default": "./dist/command-palette/index.js"
+      },
+      "require": {
+        "types": "./dist/command-palette/index.d.ts",
+        "default": "./dist/command-palette/index.cjs"
+      }
+    },
+    "./design-system": {
+      "import": {
+        "types": "./dist/design-system/index.d.ts",
+        "default": "./dist/design-system/index.js"
+      },
+      "require": {
+        "types": "./dist/design-system/index.d.ts",
+        "default": "./dist/design-system/index.cjs"
+      }
+    },
+    "./design-system/react": {
+      "import": {
+        "types": "./dist/design-system/react/index.d.ts",
+        "default": "./dist/design-system/react/index.js"
+      },
+      "require": {
+        "types": "./dist/design-system/react/index.d.ts",
+        "default": "./dist/design-system/react/index.cjs"
+      }
+    },
+    "./design-system/tokens.css": "./src/design-system/tokens.css",
+    "./doc-shell": {
+      "import": {
+        "types": "./dist/doc-shell/index.d.ts",
+        "default": "./dist/doc-shell/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-shell/index.d.ts",
+        "default": "./dist/doc-shell/index.cjs"
+      }
+    },
+    "./feedback": {
+      "import": {
+        "types": "./dist/feedback/index.d.ts",
+        "default": "./dist/feedback/index.js"
+      },
+      "require": {
+        "types": "./dist/feedback/index.d.ts",
+        "default": "./dist/feedback/index.cjs"
+      }
+    },
+    "./feedback/react": {
+      "import": {
+        "types": "./dist/feedback/react/index.d.ts",
+        "default": "./dist/feedback/react/index.js"
+      },
+      "require": {
+        "types": "./dist/feedback/react/index.d.ts",
+        "default": "./dist/feedback/react/index.cjs"
+      }
+    },
+    "./filter-builder": {
+      "import": {
+        "types": "./dist/filter-builder/index.d.ts",
+        "default": "./dist/filter-builder/index.js"
+      },
+      "require": {
+        "types": "./dist/filter-builder/index.d.ts",
+        "default": "./dist/filter-builder/index.cjs"
+      }
+    },
+    "./form-ui": {
+      "import": {
+        "types": "./dist/form-ui/index.d.ts",
+        "default": "./dist/form-ui/index.js"
+      },
+      "require": {
+        "types": "./dist/form-ui/index.d.ts",
+        "default": "./dist/form-ui/index.cjs"
+      }
+    },
+    "./line-grid": {
+      "import": {
+        "types": "./dist/line-grid/index.d.ts",
+        "default": "./dist/line-grid/index.js"
+      },
+      "require": {
+        "types": "./dist/line-grid/index.d.ts",
+        "default": "./dist/line-grid/index.cjs"
+      }
+    },
+    "./list-shell": {
+      "import": {
+        "types": "./dist/list-shell/index.d.ts",
+        "default": "./dist/list-shell/index.js"
+      },
+      "require": {
+        "types": "./dist/list-shell/index.d.ts",
+        "default": "./dist/list-shell/index.cjs"
+      }
+    },
+    "./master-detail": {
+      "import": {
+        "types": "./dist/master-detail/index.d.ts",
+        "default": "./dist/master-detail/index.js"
+      },
+      "require": {
+        "types": "./dist/master-detail/index.d.ts",
+        "default": "./dist/master-detail/index.cjs"
+      }
+    },
+    "./multitab": {
+      "import": {
+        "types": "./dist/multitab/index.d.ts",
+        "default": "./dist/multitab/index.js"
+      },
+      "require": {
+        "types": "./dist/multitab/index.d.ts",
+        "default": "./dist/multitab/index.cjs"
+      }
+    },
+    "./multitab/react": {
+      "import": {
+        "types": "./dist/multitab/react/index.d.ts",
+        "default": "./dist/multitab/react/index.js"
+      },
+      "require": {
+        "types": "./dist/multitab/react/index.d.ts",
+        "default": "./dist/multitab/react/index.cjs"
+      }
+    },
+    "./multitab/react/tanstack": {
+      "import": {
+        "types": "./dist/multitab/react/tanstack.d.ts",
+        "default": "./dist/multitab/react/tanstack.js"
+      },
+      "require": {
+        "types": "./dist/multitab/react/tanstack.d.ts",
+        "default": "./dist/multitab/react/tanstack.cjs"
+      }
+    },
+    "./policy-ui": {
+      "import": {
+        "types": "./dist/policy-ui/index.d.ts",
+        "default": "./dist/policy-ui/index.js"
+      },
+      "require": {
+        "types": "./dist/policy-ui/index.d.ts",
+        "default": "./dist/policy-ui/index.cjs"
+      }
+    },
+    "./spreadsheet-operator": {
+      "import": {
+        "types": "./dist/spreadsheet-operator/index.d.ts",
+        "default": "./dist/spreadsheet-operator/index.js"
+      },
+      "require": {
+        "types": "./dist/spreadsheet-operator/index.d.ts",
+        "default": "./dist/spreadsheet-operator/index.cjs"
+      }
+    },
+    "./spreadsheet-operator/react": {
+      "import": {
+        "types": "./dist/spreadsheet-operator/react/index.d.ts",
+        "default": "./dist/spreadsheet-operator/react/index.js"
+      },
+      "require": {
+        "types": "./dist/spreadsheet-operator/react/index.d.ts",
+        "default": "./dist/spreadsheet-operator/react/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src/design-system/tokens.css",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "react",
+    "design-system",
+    "erp",
+    "eristack",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@eristack/runtime": "^0.1.0",
+    "@eristack/access": "^0.1.0",
+    "@eristack/business": "^0.1.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@tanstack/react-router": "^1.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "tailwindcss": "^3.0.0 || ^4.0.0",
+    "@eristack/primitives": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@eristack/runtime": {
+      "optional": true
+    },
+    "@eristack/access": {
+      "optional": true
+    },
+    "@eristack/business": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "@tanstack/react-router": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    },
+    "@eristack/primitives": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eristack/runtime": "workspace:*",
+    "@eristack/access": "workspace:*",
+    "@eristack/business": "workspace:*",
+    "@tanstack/intent": "^0.3.6",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "^1.121.0",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "@eristack/primitives": "workspace:*"
+  },
+  "license": "MIT"
+}

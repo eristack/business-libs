@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   createBackseatDocumentTables,
   createDrizzleBackseatStore,
-} from "../src/drizzle/index.js";
+} from "@eristack/runtime/store/drizzle";
 
 function createSqliteStore() {
   const sqlite = new Database(":memory:");

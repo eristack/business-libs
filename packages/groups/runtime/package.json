@@ -1,0 +1,590 @@
+{
+  "name": "@eristack/runtime",
+  "version": "0.1.0",
+  "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/runtime"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/runtime",
+  "type": "module",
+  "exports": {
+    "./rest": {
+      "import": {
+        "types": "./dist/rest/index.d.ts",
+        "default": "./dist/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/rest/index.d.ts",
+        "default": "./dist/rest/index.cjs"
+      }
+    },
+    "./rest/express": {
+      "import": {
+        "types": "./dist/rest/express/index.d.ts",
+        "default": "./dist/rest/express/index.js"
+      },
+      "require": {
+        "types": "./dist/rest/express/index.d.ts",
+        "default": "./dist/rest/express/index.cjs"
+      }
+    },
+    "./rest/nest": {
+      "import": {
+        "types": "./dist/rest/nest/index.d.ts",
+        "default": "./dist/rest/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/rest/nest/index.d.ts",
+        "default": "./dist/rest/nest/index.cjs"
+      }
+    },
+    "./logger": {
+      "import": {
+        "types": "./dist/logger/index.d.ts",
+        "default": "./dist/logger/index.js"
+      },
+      "require": {
+        "types": "./dist/logger/index.d.ts",
+        "default": "./dist/logger/index.cjs"
+      }
+    },
+    "./logger/express": {
+      "import": {
+        "types": "./dist/logger/express/index.d.ts",
+        "default": "./dist/logger/express/index.js"
+      },
+      "require": {
+        "types": "./dist/logger/express/index.d.ts",
+        "default": "./dist/logger/express/index.cjs"
+      }
+    },
+    "./logger/nest": {
+      "import": {
+        "types": "./dist/logger/nest/index.d.ts",
+        "default": "./dist/logger/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/logger/nest/index.d.ts",
+        "default": "./dist/logger/nest/index.cjs"
+      }
+    },
+    "./vercel-adapters": {
+      "import": {
+        "types": "./dist/vercel-adapters/index.d.ts",
+        "default": "./dist/vercel-adapters/index.js"
+      },
+      "require": {
+        "types": "./dist/vercel-adapters/index.d.ts",
+        "default": "./dist/vercel-adapters/index.cjs"
+      }
+    },
+    "./health": {
+      "import": {
+        "types": "./dist/health/index.d.ts",
+        "default": "./dist/health/index.js"
+      },
+      "require": {
+        "types": "./dist/health/index.d.ts",
+        "default": "./dist/health/index.cjs"
+      }
+    },
+    "./health/express": {
+      "import": {
+        "types": "./dist/health/express/index.d.ts",
+        "default": "./dist/health/express/index.js"
+      },
+      "require": {
+        "types": "./dist/health/express/index.d.ts",
+        "default": "./dist/health/express/index.cjs"
+      }
+    },
+    "./health/nest": {
+      "import": {
+        "types": "./dist/health/nest/index.d.ts",
+        "default": "./dist/health/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/health/nest/index.d.ts",
+        "default": "./dist/health/nest/index.cjs"
+      }
+    },
+    "./idempotency": {
+      "import": {
+        "types": "./dist/idempotency/index.d.ts",
+        "default": "./dist/idempotency/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/index.d.ts",
+        "default": "./dist/idempotency/index.cjs"
+      }
+    },
+    "./idempotency/drizzle": {
+      "import": {
+        "types": "./dist/idempotency/drizzle/index.d.ts",
+        "default": "./dist/idempotency/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/drizzle/index.d.ts",
+        "default": "./dist/idempotency/drizzle/index.cjs"
+      }
+    },
+    "./idempotency/express": {
+      "import": {
+        "types": "./dist/idempotency/express/index.d.ts",
+        "default": "./dist/idempotency/express/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/express/index.d.ts",
+        "default": "./dist/idempotency/express/index.cjs"
+      }
+    },
+    "./idempotency/nest": {
+      "import": {
+        "types": "./dist/idempotency/nest/index.d.ts",
+        "default": "./dist/idempotency/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/nest/index.d.ts",
+        "default": "./dist/idempotency/nest/index.cjs"
+      }
+    },
+    "./idempotency/client": {
+      "import": {
+        "types": "./dist/idempotency/client/index.d.ts",
+        "default": "./dist/idempotency/client/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/client/index.d.ts",
+        "default": "./dist/idempotency/client/index.cjs"
+      }
+    },
+    "./idempotency/zod": {
+      "import": {
+        "types": "./dist/idempotency/zod/index.d.ts",
+        "default": "./dist/idempotency/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/zod/index.d.ts",
+        "default": "./dist/idempotency/zod/index.cjs"
+      }
+    },
+    "./idempotency/testing": {
+      "import": {
+        "types": "./dist/idempotency/testing/index.d.ts",
+        "default": "./dist/idempotency/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/testing/index.d.ts",
+        "default": "./dist/idempotency/testing/index.cjs"
+      }
+    },
+    "./outbox": {
+      "import": {
+        "types": "./dist/outbox/index.d.ts",
+        "default": "./dist/outbox/index.js"
+      },
+      "require": {
+        "types": "./dist/outbox/index.d.ts",
+        "default": "./dist/outbox/index.cjs"
+      }
+    },
+    "./outbox/drizzle": {
+      "import": {
+        "types": "./dist/outbox/drizzle/index.d.ts",
+        "default": "./dist/outbox/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/outbox/drizzle/index.d.ts",
+        "default": "./dist/outbox/drizzle/index.cjs"
+      }
+    },
+    "./rate-limit": {
+      "import": {
+        "types": "./dist/rate-limit/index.d.ts",
+        "default": "./dist/rate-limit/index.js"
+      },
+      "require": {
+        "types": "./dist/rate-limit/index.d.ts",
+        "default": "./dist/rate-limit/index.cjs"
+      }
+    },
+    "./epoch": {
+      "import": {
+        "types": "./dist/epoch/index.d.ts",
+        "default": "./dist/epoch/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/index.d.ts",
+        "default": "./dist/epoch/index.cjs"
+      }
+    },
+    "./epoch/drizzle": {
+      "import": {
+        "types": "./dist/epoch/drizzle/index.d.ts",
+        "default": "./dist/epoch/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/drizzle/index.d.ts",
+        "default": "./dist/epoch/drizzle/index.cjs"
+      }
+    },
+    "./epoch/rest": {
+      "import": {
+        "types": "./dist/epoch/rest/index.d.ts",
+        "default": "./dist/epoch/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/rest/index.d.ts",
+        "default": "./dist/epoch/rest/index.cjs"
+      }
+    },
+    "./epoch/express": {
+      "import": {
+        "types": "./dist/epoch/express/index.d.ts",
+        "default": "./dist/epoch/express/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/express/index.d.ts",
+        "default": "./dist/epoch/express/index.cjs"
+      }
+    },
+    "./epoch/nest": {
+      "import": {
+        "types": "./dist/epoch/nest/index.d.ts",
+        "default": "./dist/epoch/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/nest/index.d.ts",
+        "default": "./dist/epoch/nest/index.cjs"
+      }
+    },
+    "./epoch/client": {
+      "import": {
+        "types": "./dist/epoch/client/index.d.ts",
+        "default": "./dist/epoch/client/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/client/index.d.ts",
+        "default": "./dist/epoch/client/index.cjs"
+      }
+    },
+    "./epoch/react": {
+      "import": {
+        "types": "./dist/epoch/react/index.d.ts",
+        "default": "./dist/epoch/react/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/react/index.d.ts",
+        "default": "./dist/epoch/react/index.cjs"
+      }
+    },
+    "./epoch/testing": {
+      "import": {
+        "types": "./dist/epoch/testing/index.d.ts",
+        "default": "./dist/epoch/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/testing/index.d.ts",
+        "default": "./dist/epoch/testing/index.cjs"
+      }
+    },
+    "./epoch/zod": {
+      "import": {
+        "types": "./dist/epoch/zod/index.d.ts",
+        "default": "./dist/epoch/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/zod/index.d.ts",
+        "default": "./dist/epoch/zod/index.cjs"
+      }
+    },
+    "./epoch/logger": {
+      "import": {
+        "types": "./dist/epoch/logger/index.d.ts",
+        "default": "./dist/epoch/logger/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/logger/index.d.ts",
+        "default": "./dist/epoch/logger/index.cjs"
+      }
+    },
+    "./data-grid": {
+      "import": {
+        "types": "./dist/data-grid/index.d.ts",
+        "default": "./dist/data-grid/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/index.d.ts",
+        "default": "./dist/data-grid/index.cjs"
+      }
+    },
+    "./data-grid/drizzle": {
+      "import": {
+        "types": "./dist/data-grid/drizzle/index.d.ts",
+        "default": "./dist/data-grid/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/drizzle/index.d.ts",
+        "default": "./dist/data-grid/drizzle/index.cjs"
+      }
+    },
+    "./data-grid/rest": {
+      "import": {
+        "types": "./dist/data-grid/rest/index.d.ts",
+        "default": "./dist/data-grid/rest/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/rest/index.d.ts",
+        "default": "./dist/data-grid/rest/index.cjs"
+      }
+    },
+    "./data-grid/express": {
+      "import": {
+        "types": "./dist/data-grid/express/index.d.ts",
+        "default": "./dist/data-grid/express/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/express/index.d.ts",
+        "default": "./dist/data-grid/express/index.cjs"
+      }
+    },
+    "./data-grid/nest": {
+      "import": {
+        "types": "./dist/data-grid/nest/index.d.ts",
+        "default": "./dist/data-grid/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/nest/index.d.ts",
+        "default": "./dist/data-grid/nest/index.cjs"
+      }
+    },
+    "./data-grid/client": {
+      "import": {
+        "types": "./dist/data-grid/client/index.d.ts",
+        "default": "./dist/data-grid/client/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/client/index.d.ts",
+        "default": "./dist/data-grid/client/index.cjs"
+      }
+    },
+    "./data-grid/react": {
+      "import": {
+        "types": "./dist/data-grid/react/index.d.ts",
+        "default": "./dist/data-grid/react/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/react/index.d.ts",
+        "default": "./dist/data-grid/react/index.cjs"
+      }
+    },
+    "./data-grid/testing": {
+      "import": {
+        "types": "./dist/data-grid/testing/index.d.ts",
+        "default": "./dist/data-grid/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/testing/index.d.ts",
+        "default": "./dist/data-grid/testing/index.cjs"
+      }
+    },
+    "./data-grid/zod": {
+      "import": {
+        "types": "./dist/data-grid/zod/index.d.ts",
+        "default": "./dist/data-grid/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/zod/index.d.ts",
+        "default": "./dist/data-grid/zod/index.cjs"
+      }
+    },
+    "./store": {
+      "import": {
+        "types": "./dist/store/index.d.ts",
+        "default": "./dist/store/index.js"
+      },
+      "require": {
+        "types": "./dist/store/index.d.ts",
+        "default": "./dist/store/index.cjs"
+      }
+    },
+    "./store/adapters": {
+      "import": {
+        "types": "./dist/store/adapters/index.d.ts",
+        "default": "./dist/store/adapters/index.js"
+      },
+      "require": {
+        "types": "./dist/store/adapters/index.d.ts",
+        "default": "./dist/store/adapters/index.cjs"
+      }
+    },
+    "./store/client": {
+      "import": {
+        "types": "./dist/store/client/index.d.ts",
+        "default": "./dist/store/client/index.js"
+      },
+      "require": {
+        "types": "./dist/store/client/index.d.ts",
+        "default": "./dist/store/client/index.cjs"
+      }
+    },
+    "./store/drizzle": {
+      "import": {
+        "types": "./dist/store/drizzle/index.d.ts",
+        "default": "./dist/store/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/store/drizzle/index.d.ts",
+        "default": "./dist/store/drizzle/index.cjs"
+      }
+    },
+    "./store/express": {
+      "import": {
+        "types": "./dist/store/express/index.d.ts",
+        "default": "./dist/store/express/index.js"
+      },
+      "require": {
+        "types": "./dist/store/express/index.d.ts",
+        "default": "./dist/store/express/index.cjs"
+      }
+    },
+    "./store/nest": {
+      "import": {
+        "types": "./dist/store/nest/index.d.ts",
+        "default": "./dist/store/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/store/nest/index.d.ts",
+        "default": "./dist/store/nest/index.cjs"
+      }
+    },
+    "./store/atomic": {
+      "import": {
+        "types": "./dist/store/atomic/index.d.ts",
+        "default": "./dist/store/atomic/index.js"
+      },
+      "require": {
+        "types": "./dist/store/atomic/index.d.ts",
+        "default": "./dist/store/atomic/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "cache",
+    "comms",
+    "data-grid",
+    "epoch",
+    "eristack",
+    "eristack",
+    "express",
+    "filter",
+    "health",
+    "idempotency",
+    "invalidation",
+    "json-lines",
+    "liveness",
+    "logging",
+    "middleware",
+    "nestjs",
+    "openapi",
+    "outbox",
+    "pagination",
+    "payments",
+    "rate-limit",
+    "readiness",
+    "rest",
+    "runtime",
+    "serverless",
+    "tanstack-intent",
+    "tanstack-intent",
+    "tanstack-query",
+    "vercel"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "rxjs": "^7.0.0",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "zod": "^4.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "@tanstack/react-query": "catalog:",
+    "react": "^18.0.0 || ^19.0.0",
+    "@tanstack/react-form": "catalog:",
+    "@eristack/primitives": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    },
+    "@nestjs/core": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "@tanstack/react-form": {
+      "optional": true
+    },
+    "@eristack/primitives": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tanstack/intent": "^0.3.6",
+    "@types/node": "^22.15.29",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "@internal/test-harness": "workspace:*",
+    "@nestjs/common": "^11.0.12",
+    "@types/express": "^5.0.1",
+    "express": "^5.1.0",
+    "rxjs": "^7.8.2",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.41.0",
+    "zod": "^4.0.0",
+    "@nestjs/core": "^11.0.12",
+    "@tanstack/react-query": "catalog:",
+    "@types/react": "^19.0.12",
+    "@types/better-sqlite3": "^7.6.13",
+    "react": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "@tanstack/react-form": "catalog:",
+    "@eristack/primitives": "workspace:*"
+  }
+}

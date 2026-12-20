@@ -1,0 +1,16 @@
+{
+  "notFound": {
+    "display": "404",
+    "title": "Halaman tidak ditemukan.",
+    "body": "Halaman itu tidak ada atau sudah dipindahkan.",
+    "goHome": "Ke beranda",
+    "viewDocs": "Lihat docs"
+  },
+  "error": {
+    "display": "Error",
+    "title": "Terjadi kesalahan.",
+    "body": "Halaman ini mengalami error yang tidak terduga. Anda bisa coba lagi.",
+    "retry": "Coba lagi",
+    "goHome": "Ke beranda"
+  }
+}

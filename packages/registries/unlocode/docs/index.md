@@ -17,7 +17,7 @@ description: Five-character trade location codes — normalize, parse, display; 
 
 - **Your company's enabled ports master** — app table + data-grid (which locodes you operate)
 - **Full UN/LOCODE database** — `@eristack/reference-data` (planned) for bulk seeds
-- **Geographic coordinates** — `@eristack/geo` (planned primitive)
+- **Geographic coordinates** — `@eristack/primitives/geo` (planned primitive)
 
 ## Depends on
 
@@ -35,7 +35,9 @@ description: Five-character trade location codes — normalize, parse, display; 
 | Need | Package |
 | --- | --- |
 | Country prefix validation | [`@eristack/iso-3166`](/docs/iso-3166/getting-started) (**peer**, install both) |
-| Enabled ports master list | App table + [`@eristack/data-grid`](/docs/data-grid) |
+| Enabled ports master list | App table + [`@eristack/runtime/data-grid`](/docs/data-grid) |
 | Document lines with ports | [`@eristack/ai-knowledge`](/docs/ai-knowledge) document-lines ERP spine |
 
 Next: [Getting started](./getting-started.md) · [Concepts](./concepts.md)
+
+

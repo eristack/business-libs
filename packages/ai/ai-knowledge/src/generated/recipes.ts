@@ -23,10 +23,10 @@ export const recipes = [
       "amount",
       "amounts"
     ],
-    "rationale": "Use @eristack/money for immutable currency-safe amounts. Never use JS number literals for money — prefer Money.of(\"19.99\", \"USD\"). Load @eristack/money#money-amounts.",
+    "rationale": "Use @eristack/primitives/money for immutable currency-safe amounts. Never use JS number literals for money — prefer Money.of(\"19.99\", \"USD\"). Load @eristack/primitives#money-amounts.",
     "packages": [
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -53,10 +53,10 @@ export const recipes = [
       "rounding",
       "serialize money"
     ],
-    "rationale": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize amounts as decimal strings. For SQL columns and HTTP validation load money-adapters (drizzle.md / rest.md / zod.md). Load @eristack/money#money-ledger.",
+    "rationale": "Round at ledger boundaries, allocate without losing cents, convert with app-supplied FX rates, and serialize amounts as decimal strings. For SQL columns and HTTP validation load money-adapters (drizzle.md / rest.md / zod.md). Load @eristack/primitives#money-ledger.",
     "packages": [
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-ledger",
           "money-amounts"
@@ -77,10 +77,10 @@ export const recipes = [
       "money schema",
       "zod money"
     ],
-    "rationale": "Use @eristack/money/drizzle (docs/drizzle.md) for SQL columns; ./rest or ./zod for wire MoneyJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/money#money-adapters.",
+    "rationale": "Use @eristack/primitives/money/drizzle (docs/drizzle.md) for SQL columns; ./rest or ./zod for wire MoneyJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/primitives#money-adapters.",
     "packages": [
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-adapters",
           "money-ledger"
@@ -102,10 +102,10 @@ export const recipes = [
       "occurred_at",
       "business date"
     ],
-    "rationale": "Use @eristack/timestamp instant mode: UTC instant + IANA timezone for local transaction_date labels. Not raw Date or server timezone. Load @eristack/timestamp#timestamp-core.",
+    "rationale": "Use @eristack/primitives/timestamp instant mode: UTC instant + IANA timezone for local transaction_date labels. Not raw Date or server timezone. Load @eristack/primitives#timestamp-core.",
     "packages": [
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
@@ -127,10 +127,10 @@ export const recipes = [
       "dst",
       "timezone schedule"
     ],
-    "rationale": "Use @eristack/timestamp wall mode for local wall-clock intent (DST-safe). Convert to UTC only via wallToInstantOnce for single occurrences. Load @eristack/timestamp#timestamp-core.",
+    "rationale": "Use @eristack/primitives/timestamp wall mode for local wall-clock intent (DST-safe). Convert to UTC only via wallToInstantOnce for single occurrences. Load @eristack/primitives#timestamp-core.",
     "packages": [
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
@@ -153,10 +153,10 @@ export const recipes = [
       "zod timestamp",
       "parse postedat"
     ],
-    "rationale": "Use @eristack/timestamp/drizzle (docs/drizzle.md) for instant/wall SQL columns; ./rest or ./zod for TimestampJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/timestamp#timestamp-adapters.",
+    "rationale": "Use @eristack/primitives/timestamp/drizzle (docs/drizzle.md) for instant/wall SQL columns; ./rest or ./zod for TimestampJSON; ./express or ./nest for HTTP. Hub: docs/adapters.md. Load @eristack/primitives#timestamp-adapters.",
     "packages": [
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-adapters",
           "timestamp-core"
@@ -191,10 +191,10 @@ export const recipes = [
       "cell patch",
       "spreadsheet cell edit"
     ],
-    "rationale": "Use @eristack/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/qups#qups-core.",
+    "rationale": "Use @eristack/business/qups calculateLine/patchLine for quantity/unit-price/subtotal (exact ratio when UP+S), modifiers, and tax — same math in TanStack Form and on the BE. Import QUPS_TRUTH_MODES and isQupsTruthMode — do not copy the three truth strings; qupsRolesFor(truth) for required SoT fields. Flat amount + row currency: createAmountOnlyFieldValidators from @eristack/primitives/money/react (not nested MoneyJSON). Inject qupsLineColumns into detail tables; withQupsColumns for inserts. See qups stores.md + money drizzle.md. Load @eristack/business#qups-core.",
     "packages": [
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-core",
           "qups-line",
@@ -203,7 +203,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts",
           "money-ledger",
@@ -232,10 +232,10 @@ export const recipes = [
       "sign in",
       "sign-in"
     ],
-    "rationale": "Use @eristack/jwt-auth for JWT access + opaque refresh with rotation. Credentials are a child of your app users table — do not invent a second users model. Load @eristack/jwt-auth#jwt-auth-core.",
+    "rationale": "Use @eristack/access/jwt-auth for JWT access + opaque refresh with rotation. Credentials are a child of your app users table — do not invent a second users model. Load @eristack/access#jwt-auth-core.",
     "packages": [
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -257,10 +257,10 @@ export const recipes = [
       "require auth",
       "auth guard"
     ],
-    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells; full composition root in #app-wiring. Load @eristack/jwt-auth#jwt-auth-adapters.",
+    "rationale": "Persist refresh tokens and credentials with Drizzle; expose headless REST/Express/Nest/client/React shells; full composition root in #app-wiring. Load @eristack/access#jwt-auth-adapters.",
     "packages": [
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters",
           "jwt-auth-core"
@@ -286,10 +286,10 @@ export const recipes = [
       "period reset",
       "yearly reset"
     ],
-    "rationale": "Use @eristack/doc-number for token patterns ({YYYY}/{SEQ:n}), period resets, and atomic sequence allocation. Load @eristack/doc-number#doc-number-core.",
+    "rationale": "Use @eristack/business/doc-number for token patterns ({YYYY}/{SEQ:n}), period resets, and atomic sequence allocation. Load @eristack/business#doc-number-core.",
     "packages": [
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core"
         ],
@@ -309,10 +309,10 @@ export const recipes = [
       "doc number react",
       "format crud"
     ],
-    "rationale": "Drizzle FormatStore/SequenceStore plus REST/Express/Nest/client/React format-config shells. App injects db + createDocNumber instance. Load @eristack/doc-number#doc-number-adapters.",
+    "rationale": "Drizzle FormatStore/SequenceStore plus REST/Express/Nest/client/React format-config shells. App injects db + createDocNumber instance. Load @eristack/business#doc-number-adapters.",
     "packages": [
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-adapters",
           "doc-number-core"
@@ -349,10 +349,10 @@ export const recipes = [
       "comparewallvalues",
       "decimal string"
     ],
-    "rationale": "Use @eristack/data-grid for schema-aware list queries. For decimal money columns (unitPrice, amounts as strings) set schema type decimal or money — applyInMemory sort/filter without Number(). Use type number only for true numeric columns (qty counts). Prefer advanced filters and search mode as separate modes. Skip data-grid on tiny household registers (~20 rows) — Query + table only. Load @eristack/data-grid#data-grid-core.",
+    "rationale": "Use @eristack/runtime/data-grid for schema-aware list queries. For decimal money columns (unitPrice, amounts as strings) set schema type decimal or money — applyInMemory sort/filter without Number(). Use type number only for true numeric columns (qty counts). Prefer advanced filters and search mode as separate modes. Skip data-grid on tiny household registers (~20 rows) — Query + table only. Load @eristack/runtime#data-grid-core.",
     "packages": [
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core",
           "data-grid-adapters"
@@ -371,13 +371,13 @@ export const recipes = [
       "commerce backend",
       "order management"
     ],
-    "rationale": "Auth + money + numbering without the full document-lines spine: load @eristack/ai-knowledge#package-relationships first, then jwt-auth, money, doc-number, data-grid core skills. For header + QUPS lines use #document-lines-erp instead. Load @eristack/jwt-auth#jwt-auth-core.",
+    "rationale": "Auth + money + numbering without the full document-lines spine: load @eristack/ai-knowledge#package-relationships first, then jwt-auth, money, doc-number, data-grid core skills. For header + QUPS lines use #document-lines-erp instead. Load @eristack/access#jwt-auth-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
     "packages": [
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core",
           "jwt-auth-adapters"
@@ -385,7 +385,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts",
           "money-ledger"
@@ -393,7 +393,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core",
           "doc-number-adapters"
@@ -401,7 +401,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
@@ -422,10 +422,10 @@ export const recipes = [
       "toast error message",
       "feedback sequence"
     ],
-    "rationale": "Platform seams: @eristack/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/backseat/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/feedback#feedback-core.",
+    "rationale": "Platform seams: @eristack/ui/feedback createBusy/runFeedbackSequence for confirm→run→toast; @eristack/runtime/store/express createErrorCatalog for HTTP + client disposition. Load feedback-core and #http-errors — not a second mapHandlerError. Load @eristack/ui#feedback-core.",
     "packages": [
       {
-        "name": "@eristack/feedback",
+        "name": "@eristack/ui",
         "skills": [
           "feedback-core"
         ],
@@ -455,10 +455,10 @@ export const recipes = [
       "tanstack query invalidate",
       "bumpmany"
     ],
-    "rationale": "Use @eristack/epoch for headless per-scope version counters: bump after mutations, resolveCachePolicy returns use-cache vs refetch for TanStack Query; useEpochInvalidation(scope, queryKey, { exact: true }) binds a detail query without prefix refetch. Drizzle default; client/react/express/backseat adapters. Read docs/getting-started.md only. Load @eristack/epoch#epoch-core.",
+    "rationale": "Use @eristack/runtime/epoch for headless per-scope version counters: bump after mutations, resolveCachePolicy returns use-cache vs refetch for TanStack Query; useEpochInvalidation(scope, queryKey, { exact: true }) binds a detail query without prefix refetch. Drizzle default; client/react/express/backseat adapters. Read docs/getting-started.md only. Load @eristack/runtime#epoch-core.",
     "packages": [
       {
-        "name": "@eristack/epoch",
+        "name": "@eristack/runtime",
         "skills": [
           "epoch-core",
           "epoch-adapters"
@@ -493,17 +493,17 @@ export const recipes = [
       "partner api tokens",
       "sso login"
     ],
-    "rationale": "Use @eristack/oauth for IdP login — preset drivers (Google, Microsoft, GitHub, Apple, Okta, Auth0, Keycloak, …) in docs/drivers.md — PKCE, Drizzle pending logins, then @eristack/jwt-auth issueTokens. Use /provider for third-party clients. Load oauth-client-core (drivers.md) + oauth-provider-core only when needed. Load @eristack/oauth#oauth-client-core.",
+    "rationale": "Use @eristack/access/oauth for IdP login — preset drivers (Google, Microsoft, GitHub, Apple, Okta, Auth0, Keycloak, …) in docs/drivers.md — PKCE, Drizzle pending logins, then @eristack/access/jwt-auth issueTokens. Use /provider for third-party clients. Load oauth-client-core (drivers.md) + oauth-provider-core only when needed. Load @eristack/access#oauth-client-core.",
     "packages": [
       {
-        "name": "@eristack/oauth",
+        "name": "@eristack/access",
         "skills": [
           "oauth-client-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -529,10 +529,10 @@ export const recipes = [
       "notification email",
       "magic link email"
     ],
-    "rationale": "Use @eristack/comms for idempotent outbound messaging — SendGrid/Postmark/Mailgun/Resend email, Twilio/Vonage SMS, Twilio/Meta WhatsApp. Drizzle delivery log; Express send + webhooks. Load comms-core + comms-adapters; docs/vendors.md for driver pick. Pair with jwt-auth for magic-link session minting, not message transport. Load @eristack/comms#comms-core.",
+    "rationale": "Use @eristack/messaging/comms for idempotent outbound messaging — SendGrid/Postmark/Mailgun/Resend email, Twilio/Vonage SMS, Twilio/Meta WhatsApp. Drizzle delivery log; Express send + webhooks. Load comms-core + comms-adapters; docs/vendors.md for driver pick. Pair with jwt-auth for magic-link session minting, not message transport. Load @eristack/messaging#comms-core.",
     "packages": [
       {
-        "name": "@eristack/comms",
+        "name": "@eristack/messaging",
         "skills": [
           "comms-core",
           "comms-adapters"
@@ -554,10 +554,10 @@ export const recipes = [
       "capture payment",
       "online payment"
     ],
-    "rationale": "Use @eristack/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payment-manager#payment-manager-core.",
+    "rationale": "Use @eristack/payments/payment-manager for intents, webhooks, and Drizzle history with Stripe/Xendit drivers. Amounts via @eristack/primitives/money; saved cards via payment-instrument. Load payment-manager-core + payment-manager-adapters — docs/getting-started.md only. Load @eristack/payments#payment-manager-core.",
     "packages": [
       {
-        "name": "@eristack/payment-manager",
+        "name": "@eristack/payments",
         "skills": [
           "payment-manager-core",
           "payment-manager-adapters"
@@ -565,14 +565,14 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/payment-instrument",
+        "name": "@eristack/primitives",
         "skills": [
           "payment-instrument-core"
         ],
         "role": "companion"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -593,10 +593,10 @@ export const recipes = [
       "card on file",
       "pci token"
     ],
-    "rationale": "Use @eristack/payment-instrument for token-safe display + gateway refs in Postgres. Never store PAN/CVV. Load payment-instrument-core; pair with payment-manager-core when wiring Stripe/Xendit checkout. Load @eristack/payment-instrument#payment-instrument-core.",
+    "rationale": "Use @eristack/primitives/payment-instrument for token-safe display + gateway refs in Postgres. Never store PAN/CVV. Load payment-instrument-core; pair with payment-manager-core when wiring Stripe/Xendit checkout. Load @eristack/primitives#payment-instrument-core.",
     "packages": [
       {
-        "name": "@eristack/payment-instrument",
+        "name": "@eristack/primitives",
         "skills": [
           "payment-instrument-core"
         ],
@@ -650,7 +650,7 @@ export const recipes = [
       "region code",
       "validate country"
     ],
-    "rationale": "Use @eristack/iso-3166 for assigned ISO 3166-1 alpha-2/alpha-3 and ISO 3166-2 subdivision format. Pair with @eristack/address for postal shape. Load iso-3166-core — docs/getting-started.md only. Load @eristack/iso-3166#iso-3166-core.",
+    "rationale": "Use @eristack/iso-3166 for assigned ISO 3166-1 alpha-2/alpha-3 and ISO 3166-2 subdivision format. Pair with @eristack/primitives/address for postal shape. Load iso-3166-core — docs/getting-started.md only. Load @eristack/iso-3166#iso-3166-core.",
     "packages": [
       {
         "name": "@eristack/iso-3166",
@@ -718,10 +718,10 @@ export const recipes = [
       "content disposition",
       "img src s3"
     ],
-    "rationale": "Use @eristack/file-manager for S3 presigned browser PUT, server uploads, FileRef JSON or fileId on Drizzle rows, and Express /files routes. resolveDownloadUrl(fileId) is inline by default (img/iframe/video); pass downloadFilename only for Save-as attachment. Load file-manager-core then file-manager-adapters — docs/getting-started.md only. Load @eristack/file-manager#file-manager-core.",
+    "rationale": "Use @eristack/files/file-manager for S3 presigned browser PUT, server uploads, FileRef JSON or fileId on Drizzle rows, and Express /files routes. resolveDownloadUrl(fileId) is inline by default (img/iframe/video); pass downloadFilename only for Save-as attachment. Load file-manager-core then file-manager-adapters — docs/getting-started.md only. Load @eristack/files#file-manager-core.",
     "packages": [
       {
-        "name": "@eristack/file-manager",
+        "name": "@eristack/files",
         "skills": [
           "file-manager-core",
           "file-manager-adapters"
@@ -811,14 +811,14 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-adapters"
         ],
@@ -857,21 +857,21 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-line"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters"
         ],
@@ -961,21 +961,21 @@ export const recipes = [
         "role": "supporting"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-adapters"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-adapters"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/idempotency",
+        "name": "@eristack/runtime",
         "skills": [
           "idempotency-adapters"
         ],
@@ -1003,16 +1003,10 @@ export const recipes = [
       {
         "name": "@eristack/drizzle",
         "skills": [
-          "drizzle-core"
-        ],
-        "role": "primary"
-      },
-      {
-        "name": "@eristack/drizzle-kit-helpers",
-        "skills": [
+          "drizzle-core",
           "drizzle-kit-helpers-core"
         ],
-        "role": "supporting"
+        "role": "primary"
       }
     ]
   },
@@ -1052,34 +1046,34 @@ export const recipes = [
       "logistics erp",
       "partner master"
     ],
-    "rationale": "Header + QUPS lines products: load @eristack/ai-knowledge#document-lines-erp and read knowledge/document-lines-erp.md only. qups + money + doc-number + data-grid + pbac + backseat — not stock-movement/valuations/financial-ledger. Partner/product masters app-owned — do not invent @eristack/feature-* packages. Load @eristack/qups#qups-line.",
+    "rationale": "Header + QUPS lines products: load @eristack/ai-knowledge#document-lines-erp and read knowledge/document-lines-erp.md only. qups + money + doc-number + data-grid + pbac + backseat — not stock-movement/valuations/financial-ledger. Partner/product masters app-owned — do not invent @eristack/feature-* packages. Load @eristack/business#qups-line.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#document-lines-erp"
     ],
     "packages": [
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-line"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
@@ -1147,7 +1141,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/epoch",
+        "name": "@eristack/runtime",
         "skills": [
           "epoch-core"
         ],
@@ -1174,10 +1168,10 @@ export const recipes = [
       "persist search per tab",
       "tab cache search"
     ],
-    "rationale": "Load @eristack/multitab#multitab-core. Headless ERP tab chrome: pathname = tab id, TanStack Router search cached per tab (searchByTabId) and restored on tab switch, MRU close, and optional storageKey reload; /new/{uuid} placeholders, adjacent insert, closeGuard. MultitabRouterProvider keeps URL source of truth — do not duplicate a parallel pathname-only cache for validateSearch document routes. App owns tab bar UI.",
+    "rationale": "Load @eristack/ui#multitab-core. Headless ERP tab chrome: pathname = tab id, TanStack Router search cached per tab (searchByTabId) and restored on tab switch, MRU close, and optional storageKey reload; /new/{uuid} placeholders, adjacent insert, closeGuard. MultitabRouterProvider keeps URL source of truth — do not duplicate a parallel pathname-only cache for validateSearch document routes. App owns tab bar UI.",
     "packages": [
       {
-        "name": "@eristack/multitab",
+        "name": "@eristack/ui",
         "skills": [
           "multitab-core"
         ],
@@ -1198,10 +1192,10 @@ export const recipes = [
       "vercel logs",
       "log drain"
     ],
-    "rationale": "Use @eristack/logger for JSON-lines server logging with injectable requestId, userId, and tenantId context. Express: createLoggerMiddleware. Nest: LoggerModule.forRoot + LoggingInterceptor. Alpha infra — see repo planning/ideas.md. Load @eristack/logger#logger-core.",
+    "rationale": "Use @eristack/runtime/logger for JSON-lines server logging with injectable requestId, userId, and tenantId context. Express: createLoggerMiddleware. Nest: LoggerModule.forRoot + LoggingInterceptor. Alpha infra — see repo planning/ideas.md. Load @eristack/runtime#logger-core.",
     "packages": [
       {
-        "name": "@eristack/logger",
+        "name": "@eristack/runtime",
         "skills": [
           "logger-core"
         ],
@@ -1220,10 +1214,10 @@ export const recipes = [
       "express route table",
       "nest route module"
     ],
-    "rationale": "Use @eristack/rest to define HTTP routes as data, mount on Express or Nest, and emit minimal OpenAPI 3.1 paths. Compose with jwt-auth guards and data-grid list handlers in app modules. Load @eristack/rest#rest-core.",
+    "rationale": "Use @eristack/runtime/rest to define HTTP routes as data, mount on Express or Nest, and emit minimal OpenAPI 3.1 paths. Compose with jwt-auth guards and data-grid list handlers in app modules. Load @eristack/runtime#rest-core.",
     "packages": [
       {
-        "name": "@eristack/rest",
+        "name": "@eristack/runtime",
         "skills": [
           "rest-core"
         ],
@@ -1254,10 +1248,10 @@ export const recipes = [
       "assignmentpairmatch",
       "document transition"
     ],
-    "rationale": "Use @eristack/rbac for boolean role permissions, @eristack/abac for attribute policies (e.g. max book value), and @eristack/pbac for document software policies (e.g. PO outstanding > 0). Pair with jwt-auth for identity. Load @eristack/rbac#rbac-core.",
+    "rationale": "Use @eristack/access/rbac for boolean role permissions, @eristack/access/abac for attribute policies (e.g. max book value), and @eristack/access/pbac for document software policies (e.g. PO outstanding > 0). Pair with jwt-auth for identity. Load @eristack/access#rbac-core.",
     "packages": [
       {
-        "name": "@eristack/rbac",
+        "name": "@eristack/access",
         "skills": [
           "rbac-core",
           "rbac-adapters"
@@ -1265,7 +1259,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/abac",
+        "name": "@eristack/access",
         "skills": [
           "abac-core",
           "abac-adapters"
@@ -1273,7 +1267,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core",
           "pbac-adapters"
@@ -1281,7 +1275,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -1302,17 +1296,17 @@ export const recipes = [
       "publicationgraph",
       "journalgraph"
     ],
-    "rationale": "Load @eristack/doc-transitions#doc-transitions-core for preset status graphs wired to @eristack/pbac documents.transitions() — not copy-paste tables.",
+    "rationale": "Load @eristack/business#doc-transitions-core for preset status graphs wired to @eristack/access/pbac documents.transitions() — not copy-paste tables.",
     "packages": [
       {
-        "name": "@eristack/doc-transitions",
+        "name": "@eristack/business",
         "skills": [
           "doc-transitions-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core"
         ],
@@ -1331,24 +1325,24 @@ export const recipes = [
       "document api scaffold",
       "patch /:id/:action"
     ],
-    "rationale": "Use @eristack/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/rest. Load @eristack/opinion#opinion-core.",
+    "rationale": "Use @eristack/business/opinion for the canonical document REST map (options, data-grid, CRUD, PATCH /:id/:action) mounted via @eristack/runtime/rest. Load @eristack/business#opinion-core.",
     "packages": [
       {
-        "name": "@eristack/opinion",
+        "name": "@eristack/business",
         "skills": [
           "opinion-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/rest",
+        "name": "@eristack/runtime",
         "skills": [
           "rest-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-transitions",
+        "name": "@eristack/business",
         "skills": [
           "doc-transitions-core"
         ],
@@ -1369,10 +1363,10 @@ export const recipes = [
       "receive uom",
       "alternate uom"
     ],
-    "rationale": "Load @eristack/uom#uom-core for string qty + fixed-ratio conversion (kg/g/L/pcs) before qups or stock-movement — not float math or hand-rolled factors.",
+    "rationale": "Load @eristack/primitives#uom-core for string qty + fixed-ratio conversion (kg/g/L/pcs) before qups or stock-movement — not float math or hand-rolled factors.",
     "packages": [
       {
-        "name": "@eristack/uom",
+        "name": "@eristack/primitives",
         "skills": [
           "uom-core"
         ],
@@ -1392,17 +1386,17 @@ export const recipes = [
       "markup rate",
       "ratio string"
     ],
-    "rationale": "Load @eristack/percent#percent-core for ratio/bps parsing and percentOf on strings; round with @eristack/money at ledger boundaries.",
+    "rationale": "Load @eristack/primitives#percent-core for ratio/bps parsing and percentOf on strings; round with @eristack/primitives/money at ledger boundaries.",
     "packages": [
       {
-        "name": "@eristack/percent",
+        "name": "@eristack/primitives",
         "skills": [
           "percent-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -1424,10 +1418,10 @@ export const recipes = [
       "irrational approximation",
       "sqrt approximation"
     ],
-    "rationale": "Load @eristack/fraction#fraction-core for exact num/den arithmetic; approximateFraction for decimals/irrationals with maxDenominator — not @eristack/percent for VAT rates.",
+    "rationale": "Load @eristack/primitives#fraction-core for exact num/den arithmetic; approximateFraction for decimals/irrationals with maxDenominator — not @eristack/primitives/percent for VAT rates.",
     "packages": [
       {
-        "name": "@eristack/fraction",
+        "name": "@eristack/primitives",
         "skills": [
           "fraction-core"
         ],
@@ -1447,41 +1441,41 @@ export const recipes = [
       "journal posting",
       "general ledger cashbook"
     ],
-    "rationale": "Load @eristack/ai-knowledge#ledger-first and read knowledge/ledger-first.md only. financial-ledger + money + timestamp + fiscal-calendar + epoch — not qups or document-lines-erp. Load @eristack/financial-ledger#financial-ledger-core.",
+    "rationale": "Load @eristack/ai-knowledge#ledger-first and read knowledge/ledger-first.md only. financial-ledger + money + timestamp + fiscal-calendar + epoch — not qups or document-lines-erp. Load @eristack/business#financial-ledger-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#ledger-first"
     ],
     "packages": [
       {
-        "name": "@eristack/financial-ledger",
+        "name": "@eristack/business",
         "skills": [
           "financial-ledger-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-ledger"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/fiscal-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "fiscal-calendar-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/epoch",
+        "name": "@eristack/runtime",
         "skills": [
           "epoch-core"
         ],
@@ -1500,24 +1494,24 @@ export const recipes = [
       "posting period",
       "closed period"
     ],
-    "rationale": "Load @eristack/fiscal-calendar#fiscal-calendar-core for findPeriodForDate(calendar, wallClock) then assertPeriodOpen(period) on @eristack/timestamp wall dates — pair with doc-transitions lockGraph.",
+    "rationale": "Load @eristack/primitives#fiscal-calendar-core for findPeriodForDate(calendar, wallClock) then assertPeriodOpen(period) on @eristack/primitives/timestamp wall dates — pair with doc-transitions lockGraph.",
     "packages": [
       {
-        "name": "@eristack/fiscal-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "fiscal-calendar-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/timestamp",
+        "name": "@eristack/primitives",
         "skills": [
           "timestamp-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-transitions",
+        "name": "@eristack/business",
         "skills": [
           "doc-transitions-core"
         ],
@@ -1536,10 +1530,10 @@ export const recipes = [
       "billing address format",
       "partner address"
     ],
-    "rationale": "Load @eristack/address#address-core for postal shape (trim, any two-letter country). Assigned ISO codes: supporting @eristack/iso-3166#iso-3166-core normalizeAlpha2 before normalizeAddress. App owns partner tables and geocoding.",
+    "rationale": "Load @eristack/primitives#address-core for postal shape (trim, any two-letter country). Assigned ISO codes: supporting @eristack/iso-3166#iso-3166-core normalizeAlpha2 before normalizeAddress. App owns partner tables and geocoding.",
     "packages": [
       {
-        "name": "@eristack/address",
+        "name": "@eristack/primitives",
         "skills": [
           "address-core"
         ],
@@ -1568,10 +1562,10 @@ export const recipes = [
       "goods issue",
       "on hand"
     ],
-    "rationale": "Use @eristack/stock-movement on @eristack/hash-chained-ledger for qty ledgers with composable locations, lots, snapshots, and tamper checks. Load @eristack/stock-movement#stock-movement-core.",
+    "rationale": "Use @eristack/business/stock-movement on @eristack/business/hash-chained-ledger for qty ledgers with composable locations, lots, snapshots, and tamper checks. Load @eristack/business#stock-movement-core.",
     "packages": [
       {
-        "name": "@eristack/stock-movement",
+        "name": "@eristack/business",
         "skills": [
           "stock-movement-core",
           "stock-movement-adapters"
@@ -1579,7 +1573,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -1599,10 +1593,10 @@ export const recipes = [
       "journal entry",
       "financial ledger"
     ],
-    "rationale": "Use @eristack/financial-ledger for accountId+currency hash-chained balances with @eristack/money amounts. Load @eristack/financial-ledger#financial-ledger-core.",
+    "rationale": "Use @eristack/business/financial-ledger for accountId+currency hash-chained balances with @eristack/primitives/money amounts. Load @eristack/business#financial-ledger-core.",
     "packages": [
       {
-        "name": "@eristack/financial-ledger",
+        "name": "@eristack/business",
         "skills": [
           "financial-ledger-core",
           "financial-ledger-adapters"
@@ -1610,14 +1604,14 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -1640,10 +1634,10 @@ export const recipes = [
       "costing",
       "cost layers"
     ],
-    "rationale": "Use @eristack/valuations for canon costing methods with qty+value hash-chained ledgers. Load @eristack/valuations#valuations-core.",
+    "rationale": "Use @eristack/business/valuations for canon costing methods with qty+value hash-chained ledgers. Load @eristack/business#valuations-core.",
     "packages": [
       {
-        "name": "@eristack/valuations",
+        "name": "@eristack/business",
         "skills": [
           "valuations-core",
           "valuations-adapters"
@@ -1651,7 +1645,7 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -1672,13 +1666,13 @@ export const recipes = [
       "work order",
       "bill of materials"
     ],
-    "rationale": "No @eristack/feature-* vertical packages — apps own document families. Read @eristack/ai-knowledge#package-relationships (knowledge/package-relationships.md) for the dependency map. Implement header + QUPS lines via #document-lines-erp or #backseat-then-backend — not this recipe alone. Default compose: qups, doc-number, pbac, data-grid, jwt-auth; add stock-movement, financial-ledger, valuations only when inventory or GL is explicitly in scope. Load @eristack/qups#qups-core.",
+    "rationale": "No @eristack/feature-* vertical packages — apps own document families. Read @eristack/ai-knowledge#package-relationships (knowledge/package-relationships.md) for the dependency map. Implement header + QUPS lines via #document-lines-erp or #backseat-then-backend — not this recipe alone. Default compose: qups, doc-number, pbac, data-grid, jwt-auth; add stock-movement, financial-ledger, valuations only when inventory or GL is explicitly in scope. Load @eristack/business#qups-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#package-relationships"
     ],
     "packages": [
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-core",
           "qups-line"
@@ -1686,28 +1680,28 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/pbac",
+        "name": "@eristack/access",
         "skills": [
           "pbac-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/doc-number",
+        "name": "@eristack/business",
         "skills": [
           "doc-number-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/data-grid",
+        "name": "@eristack/runtime",
         "skills": [
           "data-grid-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/jwt-auth",
+        "name": "@eristack/access",
         "skills": [
           "jwt-auth-core"
         ],
@@ -1728,10 +1722,10 @@ export const recipes = [
       "append-only ledger",
       "immutable log"
     ],
-    "rationale": "Use @eristack/hash-chained-ledger for SHA-256 chained append-only entries. Stock, financial, and valuation packages compose this primitive in production. Load @eristack/hash-chained-ledger#hash-chained-ledger-core.",
+    "rationale": "Use @eristack/business/hash-chained-ledger for SHA-256 chained append-only entries. Stock, financial, and valuation packages compose this primitive in production. Load @eristack/business#hash-chained-ledger-core.",
     "packages": [
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -1777,10 +1771,10 @@ export const recipes = [
       "file digest",
       "export integrity"
     ],
-    "rationale": "@eristack/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/file-manager metadata in the app. Load @eristack/checksum#checksum-core.",
+    "rationale": "@eristack/primitives/checksum sha256Hex and checksumEquals for download/export verification; pair with @eristack/files/file-manager metadata in the app. Load @eristack/primitives#checksum-core.",
     "packages": [
       {
-        "name": "@eristack/checksum",
+        "name": "@eristack/primitives",
         "skills": [
           "checksum-core"
         ],
@@ -1798,10 +1792,10 @@ export const recipes = [
       "fx pair",
       "usd/idr"
     ],
-    "rationale": "@eristack/currency-pair validates ISO codes via @eristack/money — formatPairKey for rate table PKs until fx-table ships. Load @eristack/currency-pair#currency-pair-core.",
+    "rationale": "@eristack/primitives/currency-pair validates ISO codes via @eristack/primitives/money — formatPairKey for rate table PKs until fx-table ships. Load @eristack/primitives#currency-pair-core.",
     "packages": [
       {
-        "name": "@eristack/currency-pair",
+        "name": "@eristack/primitives",
         "skills": [
           "currency-pair-core"
         ],
@@ -1820,10 +1814,10 @@ export const recipes = [
       "depot radius",
       "distance km"
     ],
-    "rationale": "Use @eristack/geo for lat/lng decimal strings and geoDistanceKm. Geocode in the app; postal addresses stay on @eristack/address. Load @eristack/geo#geo-core.",
+    "rationale": "Use @eristack/primitives/geo for lat/lng decimal strings and geoDistanceKm. Geocode in the app; postal addresses stay on @eristack/primitives/address. Load @eristack/primitives#geo-core.",
     "packages": [
       {
-        "name": "@eristack/geo",
+        "name": "@eristack/primitives",
         "skills": [
           "geo-core"
         ],
@@ -1842,10 +1836,10 @@ export const recipes = [
       "cubic volume",
       "package dimensions"
     ],
-    "rationale": "Use @eristack/dimension for length/width/height decimal strings and dimensionVolume. Optional unit label — validate units with @eristack/uom in the app. Load @eristack/dimension#dimension-core.",
+    "rationale": "Use @eristack/primitives/dimension for length/width/height decimal strings and dimensionVolume. Optional unit label — validate units with @eristack/primitives/uom in the app. Load @eristack/primitives#dimension-core.",
     "packages": [
       {
-        "name": "@eristack/dimension",
+        "name": "@eristack/primitives",
         "skills": [
           "dimension-core"
         ],
@@ -1865,10 +1859,10 @@ export const recipes = [
       "sortable primary key",
       "primary key uuid"
     ],
-    "rationale": "Use @eristack/entity-id for RFC 9562 UUID v7 generate/parse, Drizzle entityIdColumn, and zod entityIdSchema — not ad hoc uuid v4 or serial ids on app-facing tables. Load @eristack/entity-id#entity-id-core.",
+    "rationale": "Use @eristack/primitives/entity-id for RFC 9562 UUID v7 generate/parse, Drizzle entityIdColumn, and zod entityIdSchema — not ad hoc uuid v4 or serial ids on app-facing tables. Load @eristack/primitives#entity-id-core.",
     "packages": [
       {
-        "name": "@eristack/entity-id",
+        "name": "@eristack/primitives",
         "skills": [
           "entity-id-core"
         ],
@@ -1922,10 +1916,10 @@ export const recipes = [
       "gender identity",
       "contact name form"
     ],
-    "rationale": "Use @eristack/person normalizePerson and formatPersonDisplay — app owns person rows. Load @eristack/person#person-core.",
+    "rationale": "Use @eristack/primitives/person normalizePerson and formatPersonDisplay — app owns person rows. Load @eristack/primitives#person-core.",
     "packages": [
       {
-        "name": "@eristack/person",
+        "name": "@eristack/primitives",
         "skills": [
           "person-core"
         ],
@@ -1944,34 +1938,34 @@ export const recipes = [
       "e.164",
       "normalize email"
     ],
-    "rationale": "Chain @eristack/person, phone, email-address, and contact at the API boundary. Handler order in #party-and-platform-compose. Load @eristack/contact#contact-core.",
+    "rationale": "Chain @eristack/primitives/person, phone, email-address, and contact at the API boundary. Handler order in #party-and-platform-compose. Load @eristack/primitives#contact-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
     "packages": [
       {
-        "name": "@eristack/contact",
+        "name": "@eristack/primitives",
         "skills": [
           "contact-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/person",
+        "name": "@eristack/primitives",
         "skills": [
           "person-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/phone",
+        "name": "@eristack/primitives",
         "skills": [
           "phone-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/email-address",
+        "name": "@eristack/primitives",
         "skills": [
           "email-address-core"
         ],
@@ -1989,24 +1983,24 @@ export const recipes = [
       "b2b api",
       "idempotency store"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — middleware order rate-limit → api-key → idempotency → handler; Drizzle idempotency store in prod (memory tests only). Load @eristack/rate-limit#rate-limit-core.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — middleware order rate-limit → api-key → idempotency → handler; Drizzle idempotency store in prod (memory tests only). Load @eristack/runtime#rate-limit-core.",
     "packages": [
       {
-        "name": "@eristack/rate-limit",
+        "name": "@eristack/runtime",
         "skills": [
           "rate-limit-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/api-key",
+        "name": "@eristack/access",
         "skills": [
           "api-key-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/idempotency",
+        "name": "@eristack/runtime",
         "skills": [
           "idempotency-core"
         ],
@@ -2024,10 +2018,10 @@ export const recipes = [
       "duplicate payment post",
       "idempotency middleware"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — Drizzle store, scoped runScoped, wrapIdempotentHandler; memory store unit tests only. Load @eristack/idempotency#idempotency-adapters.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — Drizzle store, scoped runScoped, wrapIdempotentHandler; memory store unit tests only. Load @eristack/runtime#idempotency-adapters.",
     "packages": [
       {
-        "name": "@eristack/idempotency",
+        "name": "@eristack/runtime",
         "skills": [
           "idempotency-adapters"
         ],
@@ -2044,10 +2038,10 @@ export const recipes = [
       "ledger retry",
       "idempotent append"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — hash-chained-ledger idempotencyKey; stock-movement, financial-ledger, valuations pass keys through. Load @eristack/hash-chained-ledger#hash-chained-ledger-core.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — hash-chained-ledger idempotencyKey; stock-movement, financial-ledger, valuations pass keys through. Load @eristack/business#hash-chained-ledger-core.",
     "packages": [
       {
-        "name": "@eristack/hash-chained-ledger",
+        "name": "@eristack/business",
         "skills": [
           "hash-chained-ledger-core"
         ],
@@ -2064,10 +2058,10 @@ export const recipes = [
       "reliable email",
       "po confirmation email"
     ],
-    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — @eristack/outbox enqueue in TX; comms/payment claim-before-vendor; derived idempotency keys in workers. Load @eristack/outbox#outbox-core.",
+    "rationale": "Load @eristack/ai-knowledge#idempotency-and-outbox — @eristack/runtime/outbox enqueue in TX; comms/payment claim-before-vendor; derived idempotency keys in workers. Load @eristack/runtime#outbox-core.",
     "packages": [
       {
-        "name": "@eristack/outbox",
+        "name": "@eristack/runtime",
         "skills": [
           "outbox-core"
         ],
@@ -2084,10 +2078,10 @@ export const recipes = [
       "partner b2b key",
       "verify api key"
     ],
-    "rationale": "@eristack/api-key generateApiKey, hashApiKey, verifyApiKey with optional pepper — persist hash in Drizzle; show raw key once. Load @eristack/api-key#api-key-core.",
+    "rationale": "@eristack/access/api-key generateApiKey, hashApiKey, verifyApiKey with optional pepper — persist hash in Drizzle; show raw key once. Load @eristack/access#api-key-core.",
     "packages": [
       {
-        "name": "@eristack/api-key",
+        "name": "@eristack/access",
         "skills": [
           "api-key-core"
         ],
@@ -2104,10 +2098,10 @@ export const recipes = [
       "throttle api",
       "too many requests"
     ],
-    "rationale": "@eristack/rate-limit createRateLimiter — memory for tests/dev; Redis at app edge in prod. Load @eristack/rate-limit#rate-limit-core.",
+    "rationale": "@eristack/runtime/rate-limit createRateLimiter — memory for tests/dev; Redis at app edge in prod. Load @eristack/runtime#rate-limit-core.",
     "packages": [
       {
-        "name": "@eristack/rate-limit",
+        "name": "@eristack/runtime",
         "skills": [
           "rate-limit-core"
         ],
@@ -2124,10 +2118,10 @@ export const recipes = [
       "invoice pdf",
       "pdf render driver"
     ],
-    "rationale": "@eristack/pdf-render createPdfRenderer(driver) — stub for tests; Puppeteer/Playwright in app. Load @eristack/pdf-render#pdf-render-core.",
+    "rationale": "@eristack/files/pdf-render createPdfRenderer(driver) — stub for tests; Puppeteer/Playwright in app. Load @eristack/files#pdf-render-core.",
     "packages": [
       {
-        "name": "@eristack/pdf-render",
+        "name": "@eristack/files",
         "skills": [
           "pdf-render-core"
         ],
@@ -2146,7 +2140,7 @@ export const recipes = [
       "period closed",
       "fiscal period post"
     ],
-    "rationale": "Compose @eristack/fiscal-calendar and @eristack/business-calendar with timestamp wall dates at the app boundary. Load #party-and-platform-compose (finance pipeline).",
+    "rationale": "Compose @eristack/primitives/fiscal-calendar and @eristack/primitives/business-calendar with timestamp wall dates at the app boundary. Load #party-and-platform-compose (finance pipeline).",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
@@ -2159,14 +2153,14 @@ export const recipes = [
         "role": "primary"
       },
       {
-        "name": "@eristack/business-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "business-calendar-core"
         ],
         "role": "secondary"
       },
       {
-        "name": "@eristack/fiscal-calendar",
+        "name": "@eristack/primitives",
         "skills": [
           "fiscal-calendar-core"
         ],
@@ -2185,24 +2179,24 @@ export const recipes = [
       "vat rate",
       "sales tax rate"
     ],
-    "rationale": "@eristack/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/qups line math; @eristack/money Tax ops. Load @eristack/tax#tax-core.",
+    "rationale": "@eristack/business/tax createTaxRegistry() → registry.resolveTaxRate({ code, asOf }) + registry.applyTaxToAmount(net, ratePercent) (unrounded tax portion); @eristack/business/qups line math; @eristack/primitives/money Tax ops. Load @eristack/business#tax-core.",
     "packages": [
       {
-        "name": "@eristack/tax",
+        "name": "@eristack/business",
         "skills": [
           "tax-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/qups",
+        "name": "@eristack/business",
         "skills": [
           "qups-line"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-amounts"
         ],
@@ -2220,17 +2214,17 @@ export const recipes = [
       "ledger rounding",
       "half even policy"
     ],
-    "rationale": "@eristack/rounding-policy createRoundingPolicyRegistry() → registry.roundingFor({ policyId, currency }) → money.with at post time; pair with tax and qups totals. Load @eristack/rounding-policy#rounding-policy-core.",
+    "rationale": "@eristack/business/rounding-policy createRoundingPolicyRegistry() → registry.roundingFor({ policyId, currency }) → money.with at post time; pair with tax and qups totals. Load @eristack/business#rounding-policy-core.",
     "packages": [
       {
-        "name": "@eristack/rounding-policy",
+        "name": "@eristack/business",
         "skills": [
           "rounding-policy-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/money",
+        "name": "@eristack/primitives",
         "skills": [
           "money-ledger"
         ],
@@ -2249,10 +2243,10 @@ export const recipes = [
       "render email body",
       "{{var}} email"
     ],
-    "rationale": "@eristack/email-template renderEmailTemplate and extractTemplateKeys — HTML escape for HTML parts; send via @eristack/comms in the app. Load @eristack/email-template#email-template-core.",
+    "rationale": "@eristack/messaging/email-template renderEmailTemplate and extractTemplateKeys — HTML escape for HTML parts; send via @eristack/messaging/comms in the app. Load @eristack/messaging#email-template-core.",
     "packages": [
       {
-        "name": "@eristack/email-template",
+        "name": "@eristack/messaging",
         "skills": [
           "email-template-core"
         ],
@@ -2270,13 +2264,13 @@ export const recipes = [
       "invoice email pdf",
       "message render pipeline"
     ],
-    "rationale": "App pipeline: email-template → comms send; optional pdf-render attachment. Load @eristack/ai-knowledge#party-and-platform-compose for compose rules. Load @eristack/email-template#email-template-core.",
+    "rationale": "App pipeline: email-template → comms send; optional pdf-render attachment. Load @eristack/ai-knowledge#party-and-platform-compose for compose rules. Load @eristack/messaging#email-template-core.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#party-and-platform-compose"
     ],
     "packages": [
       {
-        "name": "@eristack/email-template",
+        "name": "@eristack/messaging",
         "skills": [
           "email-template-core"
         ],
@@ -2298,10 +2292,10 @@ export const recipes = [
       "spreadsheet operator",
       "two grids keyboard"
     ],
-    "rationale": "Load @eristack/spreadsheet-operator#spreadsheet-operator-core then /react adapters. Not spreadsheet-render (xlsx export) and not data-grid (HTTP lists). Commit → patchLine.",
+    "rationale": "Load @eristack/ui#spreadsheet-operator-core then /react adapters. Not spreadsheet-render (xlsx export) and not data-grid (HTTP lists). Commit → patchLine.",
     "packages": [
       {
-        "name": "@eristack/spreadsheet-operator",
+        "name": "@eristack/ui",
         "skills": [
           "spreadsheet-operator-core",
           "spreadsheet-operator-adapters"
@@ -2321,10 +2315,10 @@ export const recipes = [
       "excel export",
       "download list excel"
     ],
-    "rationale": "App maps data-grid list rows to string cells, then @eristack/spreadsheet-render driver. Optional @eristack/checksum for file-manager downloads. Load @eristack/spreadsheet-render#spreadsheet-render-core.",
+    "rationale": "App maps data-grid list rows to string cells, then @eristack/files/spreadsheet-render driver. Optional @eristack/primitives/checksum for file-manager downloads. Load @eristack/files#spreadsheet-render-core.",
     "packages": [
       {
-        "name": "@eristack/spreadsheet-render",
+        "name": "@eristack/files",
         "skills": [
           "spreadsheet-render-core"
         ],
@@ -2342,10 +2336,10 @@ export const recipes = [
       "liveness probe",
       "k8s health"
     ],
-    "rationale": "@eristack/health createHealthRegistry + express/nest handlers — app registers Drizzle ping checks. Load @eristack/health#health-core.",
+    "rationale": "@eristack/runtime/health createHealthRegistry + express/nest handlers — app registers Drizzle ping checks. Load @eristack/runtime#health-core.",
     "packages": [
       {
-        "name": "@eristack/health",
+        "name": "@eristack/runtime",
         "skills": [
           "health-core"
         ],
@@ -2384,10 +2378,10 @@ export const recipes = [
       "drizzle migrate monorepo",
       "sqlite test drizzle"
     ],
-    "rationale": "@eristack/drizzle-kit-helpers defineEristackDrizzleConfig and pg/sqlite templates. Load @eristack/drizzle-kit-helpers#drizzle-kit-helpers-core.",
+    "rationale": "@eristack/drizzle/kit-helpers defineEristackDrizzleConfig and pg/sqlite templates. Load @eristack/drizzle#drizzle-kit-helpers-core.",
     "packages": [
       {
-        "name": "@eristack/drizzle-kit-helpers",
+        "name": "@eristack/drizzle",
         "skills": [
           "drizzle-kit-helpers-core"
         ],
@@ -2404,10 +2398,10 @@ export const recipes = [
       "serverless express handler",
       "vercel adapter"
     ],
-    "rationale": "@eristack/vercel-adapters createVercelExpressHandler — pair with @eristack/logger requestId. Load @eristack/vercel-adapters#vercel-adapters-core.",
+    "rationale": "@eristack/runtime/vercel-adapters createVercelExpressHandler — pair with @eristack/runtime/logger requestId. Load @eristack/runtime#vercel-adapters-core.",
     "packages": [
       {
-        "name": "@eristack/vercel-adapters",
+        "name": "@eristack/runtime",
         "skills": [
           "vercel-adapters-core"
         ],
@@ -2425,10 +2419,10 @@ export const recipes = [
       "tailwind preset erp",
       "density compact comfortable"
     ],
-    "rationale": "Load @eristack/design-system#design-system-core — ERISTACK_CSS_VARS, tailwindPreset, DensityProvider.",
+    "rationale": "Load @eristack/ui#design-system-core — ERISTACK_CSS_VARS, tailwindPreset, DensityProvider.",
     "packages": [
       {
-        "name": "@eristack/design-system",
+        "name": "@eristack/ui",
         "skills": [
           "design-system-core"
         ],
@@ -2448,38 +2442,38 @@ export const recipes = [
       "command palette erp",
       "filter builder data grid"
     ],
-    "rationale": "UI stack: form-ui, list-shell, filter-builder, line-grid, spreadsheet-operator, doc-shell, policy-ui, master-detail, command-palette — load package skill getting-started per task. Load @eristack/form-ui#form-ui-core.",
+    "rationale": "UI stack: form-ui, list-shell, filter-builder, line-grid, spreadsheet-operator, doc-shell, policy-ui, master-detail, command-palette — load package skill getting-started per task. Load @eristack/ui#form-ui-core.",
     "packages": [
       {
-        "name": "@eristack/form-ui",
+        "name": "@eristack/ui",
         "skills": [
           "form-ui-core"
         ],
         "role": "primary"
       },
       {
-        "name": "@eristack/list-shell",
+        "name": "@eristack/ui",
         "skills": [
           "list-shell-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/line-grid",
+        "name": "@eristack/ui",
         "skills": [
           "line-grid-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/spreadsheet-operator",
+        "name": "@eristack/ui",
         "skills": [
           "spreadsheet-operator-core"
         ],
         "role": "supporting"
       },
       {
-        "name": "@eristack/doc-shell",
+        "name": "@eristack/ui",
         "skills": [
           "doc-shell-core"
         ],

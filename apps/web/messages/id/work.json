@@ -1,0 +1,72 @@
+{
+  "work": {
+    "metaTitle": "Kerja sama — Eristack",
+    "metaDescription": "Erista membangun website, aplikasi, dan custom software dari Surabaya. Engagement dari discovery sampai handover.",
+    "title": "Kerja sama dengan tim di balik Eristack.",
+    "subtitle": "Eristack dibangun oleh Erista, studio software di Surabaya, Indonesia. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami.",
+    "sectionBuilds": "01 / Apa yang dibangun Erista",
+    "sectionEngagement": "02 / Cara engagement berjalan",
+    "sectionTrust": "03 / Mengapa percaya",
+    "buildsHeading": "Apa yang dibangun Erista",
+    "engagementHeading": "Cara engagement berjalan",
+    "trustHeading": "Mengapa percaya",
+    "builds": {
+      "websites": {
+        "title": "Website",
+        "body": "Situs marketing dan produk."
+      },
+      "mobile": {
+        "title": "Aplikasi mobile",
+        "body": "Aplikasi iOS dan Android."
+      },
+      "ecommerce": {
+        "title": "E-commerce",
+        "body": "Katalog, checkout, dan alur fulfillment dengan penanganan uang yang benar."
+      },
+      "custom": {
+        "title": "Custom software",
+        "body": "Tools internal dan produk customer-facing yang dibangun sesuai bisnis Anda."
+      },
+      "takeover": {
+        "title": "Project takeover",
+        "body": "Kami menilai codebase yang ada dan menyelesaikannya."
+      },
+      "dedicated": {
+        "title": "Dedicated team",
+        "body": "Engineer yang menyatu dengan tim produk Anda untuk scope yang disepakati."
+      }
+    },
+    "engagement": {
+      "discovery": {
+        "title": "Discovery",
+        "body": "Kami memetakan tujuan, batasan, dan apa yang sudah di production."
+      },
+      "planning": {
+        "title": "Planning",
+        "body": "Kami sepakat scope, milestone, dan cara handover akan berjalan."
+      },
+      "development": {
+        "title": "Development",
+        "body": "Kami membangun dalam langkah kecil yang mudah ditinjau."
+      },
+      "handover": {
+        "title": "Handover",
+        "body": "Anda mendapat repo, docs, dan jalur jelas untuk menjalankannya tanpa kami."
+      }
+    },
+    "trust": {
+      "strip": {
+        "packages": "package",
+        "docPages": "halaman docs",
+        "skills": "agent skill"
+      },
+      "packages": "{packages} package open source, diuji pada database nyata.",
+      "docs": "Dokumentasi dan agent skill dibuat dari kode.",
+      "opensource": "Semua yang ada di situs ini open source."
+    },
+    "closing": {
+      "title": "Ingin standar perawatan ini di produk Anda?",
+      "eristaLink": "erista.id"
+    }
+  }
+}

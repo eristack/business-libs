@@ -1,0 +1,215 @@
+@layer components {
+  .prose-docs {
+    @apply max-w-[68ch] text-base leading-[1.7] text-foreground;
+  }
+
+  .prose-docs > :first-child {
+    @apply mt-0;
+  }
+
+  .prose-docs .prose-heading {
+    position: relative;
+  }
+
+  .prose-docs .prose-heading-anchor {
+    position: absolute;
+    right: 100%;
+    margin-right: 0.5rem;
+    padding-right: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 120ms ease, color 120ms ease;
+  }
+
+  .prose-docs .prose-heading:hover .prose-heading-anchor,
+  .prose-docs .prose-heading:focus-within .prose-heading-anchor {
+    opacity: 1;
+  }
+
+  .prose-docs .prose-heading-anchor:hover {
+    color: var(--accent-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prose-docs .prose-heading-anchor {
+      transition: none;
+    }
+  }
+
+  .prose-docs h2 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+    @apply text-foreground;
+  }
+
+  .prose-docs h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    @apply text-foreground;
+  }
+
+  .prose-docs h4 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .prose-docs p {
+    @apply my-4;
+  }
+
+  .prose-docs a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .prose-docs ul,
+  .prose-docs ol {
+    @apply my-4 pl-5;
+    list-style: disc;
+  }
+
+  .prose-docs ol {
+    list-style: decimal;
+  }
+
+  .prose-docs li {
+    @apply my-2;
+  }
+
+  .prose-docs :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 6px;
+  }
+
+  .prose-docs blockquote {
+    border-left: 3px solid var(--border);
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    margin: 1.25rem 0;
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .prose-docs hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  .prose-docs strong {
+    @apply font-semibold text-foreground;
+  }
+
+  .prose-docs table {
+    @apply my-6 w-full border-collapse overflow-hidden rounded-[var(--radius-card)] border border-border text-sm;
+  }
+
+  .prose-docs th,
+  .prose-docs td {
+    @apply border-b border-border px-3 py-2.5 text-left align-baseline;
+  }
+
+  .prose-docs th {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .prose-docs tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .prose-docs figure.docs-diagram {
+    @apply my-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface;
+  }
+
+  .prose-docs figure.docs-diagram::before {
+    content: "Diagram";
+    display: block;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .prose-docs figure.docs-diagram pre {
+    @apply m-0 overflow-x-auto bg-transparent p-4 text-[13px] leading-relaxed;
+    font-family: var(--font-mono);
+  }
+
+  .prose-docs figure[data-rehype-pretty-code-figure],
+  .prose-docs figure.specimen.docs-code-block {
+    @apply my-6 overflow-hidden rounded-[var(--radius-code)] border border-border;
+    background: var(--specimen-bg);
+  }
+
+  .prose-docs figure[data-rehype-pretty-code-figure] pre,
+  .prose-docs figure.specimen.docs-code-block pre {
+    @apply m-0 overflow-x-auto px-5 pb-5 text-[13.5px] leading-[1.7];
+    font-family: var(--font-mono);
+    background: transparent !important;
+  }
+
+  .prose-docs figure[data-rehype-pretty-code-figure] code {
+    @apply bg-transparent p-0 font-[inherit] text-[inherit];
+  }
+
+  .prose-docs figure[data-rehype-pretty-code-figure] code[data-theme*=" "],
+  .prose-docs figure[data-rehype-pretty-code-figure] code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+    background-color: transparent;
+  }
+
+  .prose-docs figure[data-rehype-pretty-code-figure] pre[data-theme*=" "] {
+    background-color: var(--specimen-bg) !important;
+  }
+
+  .prose-docs .docs-callout {
+    @apply my-6 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-3 text-[15px] leading-6;
+  }
+
+  .prose-docs .docs-callout__label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .prose-docs .docs-callout__body > :first-child {
+    @apply mt-0;
+  }
+}
+@layer components {
+  .prose-docs figure[data-rehype-pretty-code-figure] pre {
+    padding-right: 4.5rem;
+  }
+}
+
+@layer components {
+  .prose-docs table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

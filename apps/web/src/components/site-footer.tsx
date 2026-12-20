@@ -1,73 +1,102 @@
-import Link from "next/link";
-import { BrandLogo } from "@/components/brand-logo";
+import { getTranslations } from "next-intl/server";
+import { Container } from "@/components/ui/container";
+import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site-config";
 
-export function SiteFooter() {
+const COLUMNS = [
+  {
+    labelKey: "columns.product" as const,
+    links: [
+      { key: "docs" as const, href: "/docs" },
+      { key: "agents" as const, href: "/agents" },
+      { key: "roadmap" as const, href: "/roadmap" },
+    ],
+  },
+  {
+    labelKey: "columns.company" as const,
+    links: [
+      { key: "philosophy" as const, href: "/philosophy" },
+      { key: "blog" as const, href: "/blog" },
+      { key: "community" as const, href: "/community" },
+      { key: "workWithUs" as const, href: "/work-with-us" },
+    ],
+  },
+  {
+    labelKey: "columns.openSource" as const,
+    links: [
+      { key: "github" as const, href: siteConfig.github, external: true },
+      { key: "npm" as const, href: siteConfig.npmOrg, external: true },
+      {
+        key: "contributing" as const,
+        href: `${siteConfig.github}/blob/main/CONTRIBUTING.md`,
+        external: true,
+      },
+    ],
+  },
+  {
+    labelKey: "columns.misc" as const,
+    links: [
+      { key: "merch" as const, href: "/merch" },
+      { key: "llmsTxt" as const, href: "/llms.txt", external: true },
+      { key: "rss" as const, href: "/feed.xml", external: true },
+    ],
+  },
+] as const;
+
+export async function SiteFooter() {
+  const t = await getTranslations("footer");
+  const tCommon = await getTranslations("common");
+
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-3">
-        <div>
-          <p className="text-lg font-semibold text-foreground">{siteConfig.name}</p>
-          <p className="mt-2 max-w-sm text-sm text-muted">
-            {siteConfig.tagline}. Open source on GitHub, published on npm as
-            @eristack/*.
+    <footer className="mt-24 border-t border-border pt-14 pb-8">
+      <Container>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          {COLUMNS.map((column) => (
+            <div key={column.labelKey}>
+              <p className="section-eyebrow mb-3 font-medium text-foreground">
+                {t(column.labelKey)}
+              </p>
+              <ul className="flex flex-col gap-2">
+                {column.links.map((link) => (
+                  <li key={link.key}>
+                    {"external" in link && link.external ? (
+                      <a
+                        href={link.href}
+                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t(link.key)}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground"
+                      >
+                        {t(link.key)}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href={siteConfig.erista}
+            className="text-sm text-muted no-underline hover:text-foreground"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("builtByErista")}
+          </a>
+          <p className="type-data text-muted">
+            © {new Date().getFullYear()} {tCommon("siteName")}
           </p>
         </div>
-        <div className="flex flex-col gap-2 text-sm">
-          <p className="font-medium text-foreground">Explore</p>
-          <Link href="/get-started" className="text-muted hover:text-foreground">
-            Get started
-          </Link>
-          <Link href="/products" className="text-muted hover:text-foreground">
-            Products
-          </Link>
-          <Link href="/story" className="text-muted hover:text-foreground">
-            Story
-          </Link>
-          <Link href="/sponsor" className="text-muted hover:text-foreground">
-            Sponsors
-          </Link>
-          <Link href="/support" className="text-muted hover:text-foreground">
-            Enterprise & consultation
-          </Link>
-          <Link href="/blog" className="text-muted hover:text-foreground">
-            Blog
-          </Link>
-          <Link href="/docs" className="text-muted hover:text-foreground">
-            Docs
-          </Link>
-        </div>
-        <div className="flex flex-col gap-2 text-sm">
-          <p className="font-medium text-foreground">Connect</p>
-          <a
-            href={siteConfig.github}
-            className="inline-flex items-center gap-2 text-muted hover:text-foreground"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <BrandLogo icon="github" size={16} variant="brand" />
-            GitHub
-          </a>
-          <a
-            href={siteConfig.npmOrg}
-            className="inline-flex items-center gap-2 text-muted hover:text-foreground"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <BrandLogo icon="npm" size={16} variant="brand" />
-            npm
-          </a>
-          <a
-            href={`mailto:${siteConfig.supportEmail}`}
-            className="text-muted hover:text-foreground"
-          >
-            {siteConfig.supportEmail}
-          </a>
-        </div>
-      </div>
-      <div className="border-t border-border py-6 text-center text-xs text-muted">
-        © {new Date().getFullYear()} {siteConfig.name}
-      </div>
+      </Container>
     </footer>
   );
 }

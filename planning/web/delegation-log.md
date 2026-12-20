@@ -1,0 +1,54 @@
+# Delegation log (Claude to Cursor Composer)
+
+Purpose: data on how much work Composer takes off Claude for the web renewal.
+
+## Method
+- **Composer tokens:** exact, from the `usage` block of `cursor-agent --output-format json`.
+- **Claude spec tokens:** estimated from the spec file size (characters / 4).
+- **Claude review tokens:** estimated from what Claude read back (diff stat lines read, commands rerun); rough.
+- **Avoided Claude output tokens:** estimated as diff characters added / 4, the cost of Claude writing the same diff itself.
+- Claude's own totals are not directly observable, so every Claude figure is an estimate. Composer figures are exact.
+- Review is never skipped: acceptance commands are rerun by Claude and source changes are read.
+
+## Runs
+| # | Task | Spec file | Composer in/out tokens | Diff (files, +lines) | Est. Claude spec tokens | Est. Claude review tokens | Est. avoided Claude output tokens | Corrections | Result |
+|---|------|-----------|------------------------|----------------------|-------------------------|---------------------------|-----------------------------------|-------------|--------|
+| 1 | Foundation: next-intl en/id, shadcn-style ui kit, configurable site and contact, shell, localized SEO | `spec1.md` (5,230 chars) | in 45,649 / out 19,538 (4,783 reasoning); cache read 1,511,680 | 40 files, 1,073 lines added (lockfile excluded), ~34.5k chars | ~1,300 | ~7,000 (acceptance reruns, `pnpm build`, read of 8 core files, eslint fix) | ~8,600 | 0 Composer corrections; 1 Claude fix (restored `eslint-config-next/typescript` rules dropped by the config rewrite) | typecheck, lint, test, build green |
+| 2 | Generated site-data layer (packages, docs index, mapping, stats) + sync wiring | `spec2.md` (3,253 chars) | in 41,884 / out 6,963 (2,558 reasoning); cache read 453,120 | 5 files, 346 lines (JSON excluded), ~10.5k chars | ~800 | ~3,000 (reran sync/check, validated JSON, read stats, wired sync.mjs myself) | ~2,600 | 0 Composer corrections | sync --check, pnpm check, typecheck green |
+| 3 | Home + Philosophy pages (en/id), CodeBlock, copy from spec | `spec3.md` (6,179 chars) | in 28,607 / out 13,403 (3,535 reasoning); cache read 597,632 | 16 files, 733 lines, ~28.2k chars | ~1,500 | ~4,500 (verified the code samples by running them, build, curl en/id/hreflang, read hero + id messages) | ~7,000 | 0 Composer corrections; 3 Claude fixes (2 wrong output comments in my own spec, nav link to /philosophy) | typecheck, lint, test, build green; en/id 200 |
+| 4 | Docs pipeline on site-data, llms.txt, /md raw endpoints, Agents page (en/id) | `spec4.md` (4,079 chars) | in 40,657 / out 14,389 (4,740 reasoning); cache read 850,048 | 18 files, 542 lines | ~1,000 | ~5,000 (curl of 766 doc URLs, 404 diagnosis, build, lint) | ~5,500 | 0 Composer corrections; 1 Claude fix (folder-index docs like `money/index.md` returned 404) | typecheck, lint, test, build green; 766/766 doc URLs 200 |
+| 5 | Blog: store interface, Neon/Drizzle store + schema + migration, markdown fallback, ingest, en/id pages, RSS, sitemap, JSON-LD | `spec5.md` (4,791 chars) | in 32,370 / out 15,389 (2,865 reasoning); cache read 675,712 | 21 files, 1,098 lines | ~1,300 | ~6,500 (read store, migration, ingest; build; crawl of blog, feed, sitemap) | ~6,500 | 0 Composer corrections; 0 Claude fixes | typecheck, lint, test, build green; blog/feed/sitemap/JSON-LD verified (markdown path; DB path untested: no database available) |
+| 6 | Community, Work with us, Roadmap, Merch pages (en/id); retire 6 old route trees, marketing components and site.ts | `spec6.md` (5,254 chars) | in 57,428 / out 19,190 (2,895 reasoning); cache read 1,435,136 | 49 files, +1,166/-2,738 lines | ~1,500 | ~9,000 (build, full-site link crawl of 639 URLs, tooling fix for deleted site.ts) | ~9,000 (new code only) plus ~11k of deletions Claude never had to read | 0 Composer corrections; 2 Claude fixes (tooling check still required site.ts; found link bugs, see run 7) | typecheck, lint, test, build green; old paths 308 to new |
+| 7 | Doc link resolver (locale-aware, relative, legacy slugs, no /index) + check script | `spec7.md` (3,376 chars) | in 32,606 / out 12,450 (5,036 reasoning); cache read 799,744 | 15 files, +482/-27 | ~850 | ~8,000 (crawls, diagnosing 11 source-doc breaks, fixing them, sync regenerating my edits, turbo race fix) | ~3,000 | 0 Composer corrections; 4 Claude fixes (11 broken links in package docs, ai-knowledge docs are generated from knowledge/ so first edit was overwritten by sync, typecheck/build race in turbo, docs hub links) | check, typecheck, lint, test, build green; crawl 806 URLs, 0 non-redirect failures |
+| 8 | Generated docs navigation for sub-libraries (nav in site-data, collapsible sidebar, hub chips, folder grid) | `spec8.md` (3,528 chars) | in 36,205 / out 12,329 (3,586 reasoning); cache read 663,040 | 17 files, +1,292/-149 (incl. generated JSON) | ~900 | ~6,000 (screenshots, crawl, found 3 invalid _meta.json and a chip 404 myself) | ~4,500 | 0 Composer corrections; 2 Claude fixes (3 business _meta.json with trailing commas, hub chips linking to folders without an index page) | check, typecheck, lint, test, build green; crawl 791 URLs |
+| 9 | Polish: 404/error, OG image, skip link, headers, layout consistency, deploy README, docs sidebar polish, duplicate h1 | `spec9.md` (4,332 chars) | in 62,876 / out 16,033 (4,133 reasoning); cache read 1,521,408 | 35 files, +457/-134 | ~1,100 | ~10,000 (build, crawl of 789 URLs, header check, OG, screenshots, found catch-all 404, h1 bugs on 383 pages, stale backseat notes, unsupported Erista copy) | ~4,000 | 0 Composer corrections; 5 Claude fixes | check, typecheck, lint, test, build green; 383/383 doc pages 200 with exactly one h1 |
+
+## Totals after run 9
+- Composer (exact): input 378,282 / output 129,684 / cache read 8,507,520 tokens across 9 runs.
+- Claude (estimates): spec writing ~10,250, review and fixing ~59,000. Avoided output (diff size / 4): ~52,700.
+- Net on Claude output tokens alone: about break-even to slightly negative (~69k spent vs ~53k avoided). The benefit is not output tokens: Composer carried the exploration (about 8.5M cache-read tokens Claude never held) and its tokens are cheaper. Verification (crawls, screenshots, fixing) dominated Claude time and is not delegable.
+- Practical rule: delegate large, repetitive, well-specified generation; keep verification and anything where the spec itself needs facts checked.
+
+## Reading the data
+- Run 1: on output tokens alone the saving is small (about 8.6k avoided vs about 8.3k spent on spec and review). The real saving is elsewhere: Composer did the exploration and file moves (about 1.5M cache-read tokens that Claude never carried), and Composer tokens are cheaper than Claude tokens. Treat the net benefit as cost and context, not output tokens.
+- Run 3: verifying the code samples by running them caught two errors in my own spec (`toString()` prints `133.2 USD`, not `133.20 USD`). Specs I write need the same verification as code Composer writes.
+- Run 4: green typecheck/lint/test hid broken pages (folder-index docs returned 404). Only a crawl of every URL found it: `notFound()` never fails a build. Crawl-based acceptance is now part of every web step.
+- Run 7: the delegated part was small and correct; most of the effort was verification and fixing what the crawl exposed. Crawl-style acceptance (every link, every locale) is what actually protects quality here, and it is Claude work, not Composer work.
+- Run 8: the first screenshot of a docs page showed a sidebar with one entry for a 112-page package. No test would have caught it; only looking did. Headless-Chrome screenshots (desktop and a 390px iframe for mobile) are now part of review.
+- Delegation pays more as specs get reused (same pattern across many pages) and less for one-off scaffolding like this.
+
+## Redesign runs (The Ledger)
+| Run | Scope | Composer exact tokens | Claude fixes |
+|---|---|---|---|
+| 11 | W1 foundation (tokens, fonts, split messages, primitives, shell) | in 94,083 / out 28,774; cache read 3,194,496 | 0 |
+| 12a | Home, Philosophy, Agents | in 40,785 / out 14,190; cache 666,752 | 0 |
+| 12b | Docs | in 69,521 / out 20,151; cache 1,272,320 | 1 (code block theme scoping) |
+| 12c | Blog, Community, Work, Roadmap, Merch | in 47,854 / out 19,220; cache 1,081,088 | 0 |
+| 12d | 404, error, OG, anchors, cleanup | in 33,707 / out 9,712; cache 1,099,264 | 0 |
+
+Redesign total (Composer exact): input 285,950 / output 92,047 / cache read 7,313,920 across 5 runs. Claude spent about 4 short specs plus one CSS fix and screenshot review; the whole-site rebuild needed no correction runs. Acceptance: typecheck, lint, test, build green; 818 sitemap URLs all 200 with exactly one h1.
+Lesson: a stale `next start` on the same port served old assets and an unstyled page; kill the old server by port before re-screenshotting. Shiki dual themes need explicit scoping: inline code follows the page theme, fenced code is always the dark specimen.
+
+## Run 13: restyle to design v3 ("normal, with a signature")
+Feedback: The Ledger was too eccentric; wanted a conventional look closer to erista.id with some uniqueness. One Composer run restyled the whole site (tokens, primitives, shell, all pages): in 91,024 / out 28,876; cache read 1,890,688. Claude: one short spec plus DESIGN-v3.md, screenshot review; 0 correction runs. 818 URLs 200, one h1 each; typecheck, lint, test, build green.
+Lesson: token-driven primitives made a total visual change a single run. Show the user a rendered reference earlier: one screenshot of the sibling site would have avoided the eccentric round.

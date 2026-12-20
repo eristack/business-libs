@@ -1,0 +1,45 @@
+{
+  "roadmap": {
+    "metaTitle": "Roadmap — Eristack",
+    "metaDescription": "Prinsip dan item backlog terbuka untuk package @eristack. Arah, bukan kalender.",
+    "title": "Roadmap.",
+    "subtitle": "Arah, bukan kalender.",
+    "sectionPrinciples": "01 / Prinsip",
+    "sectionOpenWork": "02 / Pekerjaan terbuka",
+    "principlesHeading": "Prinsip",
+    "openWorkHeading": "Pekerjaan terbuka",
+    "principles": {
+      "spine": {
+        "title": "Spine first",
+        "body": "Money, timestamp, auth, ledger, dan access control sebelum package fitur vertikal."
+      },
+      "drizzle": {
+        "title": "Drizzle-default",
+        "body": "Memory store hanya untuk unit test dan demo browser."
+      },
+      "onePackage": {
+        "title": "One sharp package",
+        "body": "Library fokus, bukan platform. Aplikasi punya tabel, migrasi, dan UX produk sendiri."
+      },
+      "docs": {
+        "title": "Docs + skills + recipes together",
+        "body": "Setiap perubahan package memperbarui agent knowledge dalam rangkaian commit yang sama."
+      },
+      "adapters": {
+        "title": "Thin adapters",
+        "body": "Shell Express, Nest, React, dan Drizzle di atas core bebas framework."
+      }
+    },
+    "openWork": {
+      "priorityLabel": "Prioritas {priority}",
+      "footnote": "Dibuat dari backlog repositori pada setiap build.",
+      "columns": {
+        "priority": "Prioritas",
+        "id": "ID",
+        "title": "Judul",
+        "kind": "Jenis",
+        "package": "Package"
+      }
+    }
+  }
+}

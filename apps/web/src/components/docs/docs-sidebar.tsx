@@ -1,66 +1,48 @@
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
-import { DocsLibraryPicker } from "@/components/docs/docs-library-picker";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { DocsNavTree } from "@/components/docs/docs-nav-tree";
-import type { DocsLibraryOption } from "@/components/docs/docs-library-picker";
 import type { DocNavSection } from "@/lib/docs";
-import { getPackageRelease } from "@/lib/package-meta";
-import { getCategory, packages } from "@/lib/site";
+import { getPackage, packageDisplayTitle } from "@/lib/site-data";
 
 type DocsSidebarProps = {
   packageSlug: string;
   sections: DocNavSection[];
-  libraryOptions: DocsLibraryOption[];
 };
 
-export function DocsSidebar({
+export async function DocsSidebar({
   packageSlug,
   sections,
-  libraryOptions,
 }: DocsSidebarProps) {
-  const pkg = packages.find((item) => item.slug === packageSlug)!;
-  const category = getCategory(pkg.category);
-  const release = getPackageRelease(pkg);
+  const t = await getTranslations("docsNav");
+  const tArticle = await getTranslations("docsArticle");
+  const pkg = getPackage(packageSlug)!;
+  const packageTitle = packageDisplayTitle(pkg);
 
   return (
-    <aside className="flex max-h-[calc(100dvh-6rem)] min-w-0 flex-col gap-4">
+    <aside className="flex max-h-[calc(100dvh-5rem)] min-w-0 w-[264px] flex-col gap-6">
       <Link
         href="/docs"
-        className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
+        className="shrink-0 text-sm text-muted transition-colors duration-120 hover:text-foreground"
       >
-        <ChevronLeft className="size-4" aria-hidden />
-        All libraries
+        {t("allPackages")}
       </Link>
 
-      <div className="relative z-20 min-w-0 shrink-0">
-        <DocsLibraryPicker packageSlug={packageSlug} options={libraryOptions} />
+      <div className="min-w-0">
+        <p className="text-lg font-semibold leading-tight tracking-tight text-foreground">
+          {packageTitle}
+        </p>
+        <p className="mt-1 type-data text-muted">{pkg.name}</p>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-2 rounded-lg border border-border/80 bg-surface px-3 py-2">
-        <div className="min-w-0">
-          <p className="text-[11px] font-medium text-primary">{category?.label}</p>
-          <p className="font-mono text-[10px] text-muted">v{release.version}</p>
-        </div>
-        <a
-          href={release.npmHref}
-          target="_blank"
-          rel="noreferrer"
-          className="shrink-0 text-[11px] font-medium text-primary hover:underline"
-        >
-          npm
-        </a>
-      </div>
-
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-        <div className="shrink-0 border-b border-border bg-surface-raised/80 px-3 py-2.5">
-          <p className="text-[10px] font-bold tracking-[0.12em] text-foreground/80 uppercase">
-            Contents
-          </p>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-2.5 [-webkit-overflow-scrolling:touch]">
-          <DocsNavTree sections={sections} />
-        </div>
-      </div>
+      <nav
+        aria-label={t("pagesLabel")}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2 [-webkit-overflow-scrolling:touch]"
+      >
+        <DocsNavTree
+          sections={sections}
+          overviewLabel={tArticle("overviewNav")}
+        />
+      </nav>
     </aside>
   );
 }

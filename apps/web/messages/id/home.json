@@ -1,0 +1,77 @@
+{
+  "home": {
+    "sections": {
+      "problem": "01 / Masalahnya",
+      "targets": "02 / Standar yang kami pegang",
+      "packages": "03 / Package",
+      "agents": "04 / Untuk agent"
+    },
+    "hero": {
+      "eyebrow": "Open source / TypeScript / oleh Erista",
+      "title": "Bagian membosankan dari software bisnis, dikerjakan sekali dengan benar.",
+      "subtitle": "Money, auth, ledger, document number. {packages} package dan {subpaths} entry point, diuji pada database nyata, ditulis agar manusia dan AI agent bisa memakainya tanpa menebak.",
+      "getStarted": "Mulai",
+      "viewGithub": "Lihat di GitHub",
+      "specimenCaption": "Fig. 1 / money.ts",
+      "result": {
+        "caption": "Hasil",
+        "line": "Baris",
+        "usd": "USD",
+        "net": "Net",
+        "tax": "Pajak 11%",
+        "total": "Total",
+        "allocate": "Alokasi / 3"
+      }
+    },
+    "proof": {
+      "packages": "package",
+      "entryPoints": "entry point",
+      "docPages": "halaman docs",
+      "skills": "agent skill",
+      "footnote": "Dibuat dari repositori pada setiap build."
+    },
+    "problem": {
+      "title": "Setiap tim ERP membangun ulang matematika ledger yang sama.",
+      "body": "Pembulatan yang meleset satu sen. Refresh token yang tidak pernah dirotasi. Document number yang bentrok. Agent menyalin literal float dari Stack Overflow. Bugnya terasa familiar karena kodenya juga familiar.",
+      "commonLabel": "Umum",
+      "eristackLabel": "Eristack"
+    },
+    "targets": {
+      "cheap": {
+        "title": "Murah diimplementasi",
+        "description": "Selesaikan integrasi dalam beberapa file: satu skill, satu panduan, satu halaman adapter opsional."
+      },
+      "predictable": {
+        "title": "Prediktif",
+        "description": "Core yang sama di form, API, dan tes. Money string-first, default eksplisit, tanpa koersi diam-diam."
+      },
+      "reliable": {
+        "title": "Andal",
+        "description": "Drizzle dan database nyata secara default, integration test nyata, ledger hash-chained di mana audit penting."
+      },
+      "boundaries": {
+        "title": "Batas jelas",
+        "description": "Kami mengekspor apa yang biasanya Anda salin. Aplikasi Anda punya tabel, UX, dan aturan produk sendiri."
+      }
+    },
+    "packages": {
+      "title": "{packages} package. Pilih yang Anda butuhkan.",
+      "colPackage": "Package",
+      "colDescription": "Untuk apa",
+      "colVersion": "Versi",
+      "colEntryPoints": "Entry point"
+    },
+    "agents": {
+      "title": "Ditulis untuk manusia dan agent.",
+      "body": "Setiap package menyertakan skill dan recipe yang coding agent muat sebelum menulis kode, agar mereka memakai library ini alih-alih menciptakan ulang.",
+      "skillsCount": "agent skill",
+      "specimenCaption": "intent load",
+      "llmsLink": "llms.txt"
+    },
+    "closing": {
+      "sectionLabel": "05 / Kerja sama dengan kami",
+      "title": "Ingin standar perawatan ini di produk Anda?",
+      "sponsorLink": "Sponsor atau kontribusi"
+    }
+  }
+}

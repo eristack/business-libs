@@ -1,0 +1,22 @@
+package: "@eristack/runtime"
+title: runtime
+maintainers:
+  - support@eristack.dev
+scope: >
+  HTTP route tables (rest), JSON logging, health probes, idempotency guards, transactional outbox,
+  in-process rate limiting, epoch cache versioning, and data-grid list/query — runtime service spine.
+outOfScope: >
+  Auth policy (access group), ERP route opinions (business group), or Backseat engine internals.
+skills:
+  - rest-core
+  - logger-core
+  - vercel-adapters-core
+  - health-core
+  - idempotency-core
+  - idempotency-adapters
+  - outbox-core
+  - rate-limit-core
+  - epoch-core
+  - epoch-adapters
+  - data-grid-core
+  - data-grid-adapters

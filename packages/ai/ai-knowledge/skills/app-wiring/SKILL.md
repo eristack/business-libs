@@ -23,5 +23,6 @@ Full copy-paste guide: `knowledge/app-wiring.md` (Express, Nest, React, tests).
 4. **Lists** — app writes the join/aggregate subquery; `executeDrizzleList` + `columnsFromSource` do filter/sort/count/page; `createDataGridMiddleware` parses the query; errors via `toDataGridErrorResponse`.
 5. **Creates** — HTTP guard replays duplicates; domain `UNIQUE(idempotency_key)` catches races — on unique violation return the winning row. Client: one `Idempotency-Key` per submit intent via `createIdempotencyClientFetch`, cleared on success.
 6. **React** — app owns base URL, token storage, `QueryClient`; wrap in `JwtAuthProvider`.
-7. **Secrets** from env with no fallback; money as minor integers or decimal strings formatted with `@eristack/money`.
+7. **Secrets** from env with no fallback; money as minor integers or decimal strings formatted with `@eristack/primitives/money`.
 8. **Tests** — real schema on SQLite `:memory:`; same key twice → one row.
+

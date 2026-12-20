@@ -1,0 +1,15 @@
+package: "@eristack/files"
+title: files
+maintainers:
+  - support@eristack.dev
+scope: >
+  S3 presigned uploads, FileRef columns, browser/server upload flows; HTML→PDF
+  driver seam; declarative xlsx/csv workbook rendering.
+outOfScope: >
+  Owning blob storage accounts, Puppeteer/ExcelJS binaries, or document UX —
+  apps supply drivers and auth.
+skills:
+  - file-manager-core
+  - file-manager-adapters
+  - pdf-render-core
+  - spreadsheet-render-core

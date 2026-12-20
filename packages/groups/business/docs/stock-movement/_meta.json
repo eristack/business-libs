@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "index",
+    "getting-started",
+    "locations",
+    "concepts",
+    "recipes"
+  ],
+  "index": "Overview",
+  "getting-started": "Getting started",
+  "locations": "Locations",
+  "concepts": "Concepts",
+  "recipes": "Recipes",
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "index",
+        "getting-started"
+      ]
+    },
+    {
+      "label": "Guides",
+      "pages": [
+        "locations",
+        "concepts"
+      ]
+    },
+    {
+      "label": "Reference",
+      "pages": [
+        "recipes"
+      ]
+    }
+  ]
+}

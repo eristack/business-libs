@@ -1,0 +1,10 @@
+{
+  "title": "@eristack/files",
+  "pages": ["index"],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": ["index"]
+    }
+  ]
+}

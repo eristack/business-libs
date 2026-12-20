@@ -14,7 +14,7 @@ sidebar_position: 3
 pnpm dlx @tanstack/intent@latest load @eristack/ai-ticket-generator#ai-ticket-bug
 
 pnpm eristack-ticket bug \
-  --package @eristack/percent \
+  --package @eristack/primitives \
   --title "parsePercent accepts NaN%" \
   --summary "…" \
   --version 0.1.2 \

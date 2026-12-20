@@ -29,7 +29,7 @@ Backseat is an **in-browser backend sketch pad**:
 | Non-goal | Instead |
 | --- | --- |
 | Production persistence | Drizzle + Postgres |
-| Real auth / RBAC | `@eristack/jwt-auth`, `@eristack/rbac` |
+| Real auth / RBAC | `@eristack/access/jwt-auth`, `@eristack/access/rbac` |
 | Server-side validation | App + capability packages on real API |
 | Schema migrations | Snapshots during prototype; Drizzle migrations in prod |
 | Rigid CRUD-only API | Collections are optional shortcuts |
@@ -91,3 +91,4 @@ Backseat succeeds when:
 - [Graduation](./graduation.md) — prototype → production workflow
 - [Architecture](./architecture.md) — technical layering
 - [Controllers](./controllers.md) — where business logic lives
+

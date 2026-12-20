@@ -1,0 +1,44 @@
+{
+  "philosophy": {
+    "title": "How we build.",
+    "intro": "Four beliefs and three honest tradeoffs.",
+    "sections": {
+      "beliefs": "01 / Beliefs",
+      "tradeoffs": "02 / Tradeoffs"
+    },
+    "tradeoffsColTitle": "Tradeoff",
+    "tradeoffsColBody": "What it means",
+    "tenets": {
+      "one": {
+        "title": "Business truth over clever APIs",
+        "body": "Money, sessions and credentials have laws. We choose correct and boring over clever."
+      },
+      "two": {
+        "title": "Inject, don't absorb",
+        "body": "Adapters take your database, host, storage and secrets. A package never loads env or opens a connection for you."
+      },
+      "three": {
+        "title": "Libraries, not platforms",
+        "body": "We ship sharp libraries. Product decisions, UI chrome and infrastructure stay with your application."
+      },
+      "four": {
+        "title": "Document the contract",
+        "body": "Guides live next to the code. If behavior is not written down, it is not done. Releases are deliberate, versioned and explained."
+      }
+    },
+    "tradeoffs": {
+      "opinionated": {
+        "title": "Opinionated stack",
+        "body": "TypeScript, Drizzle, TanStack. We do not chase every framework."
+      },
+      "early": {
+        "title": "Early versions",
+        "body": "Packages are 0.x. Pin ranges, read changelogs. Breaking moves ship with a written mapping from old to new."
+      },
+      "product": {
+        "title": "You own the product",
+        "body": "We ship primitives and capabilities, not a full ERP. Your tables and policies stay yours."
+      }
+    }
+  }
+}

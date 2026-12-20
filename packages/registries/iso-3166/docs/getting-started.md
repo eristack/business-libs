@@ -47,12 +47,12 @@ const region = normalizeSubdivisionCode("ID", "jk"); // "ID-JK"
 
 The library checks **format + country prefix**, not whether `ID-JK` exists in the official subdivision table (use `@eristack/reference-data` later for membership).
 
-## 4. With @eristack/address
+## 4. With @eristack/primitives/address
 
-`@eristack/address` uppercases any two-letter country. Use **iso-3166** when you need **assigned-code** validation:
+`@eristack/primitives/address` uppercases any two-letter country. Use **iso-3166** when you need **assigned-code** validation:
 
 ```ts
-import { normalizeAddress } from "@eristack/address";
+import { normalizeAddress } from "@eristack/primitives/address";
 import { normalizeAlpha2 } from "@eristack/iso-3166";
 
 const countryCode = normalizeAlpha2(input.countryCode);
@@ -73,3 +73,4 @@ countryAlpha2Schema.parse("id"); // "ID"
 | --- | --- |
 | UN/LOCODE ports | `@eristack/unlocode` |
 | Bulk country/port seeds | `@eristack/reference-data` (planned) |
+

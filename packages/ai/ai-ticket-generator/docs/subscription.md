@@ -17,7 +17,7 @@ Without it, generators cannot know scope, skills, or owners — and suggestion f
 ## Shape
 
 ```yaml
-package: "@eristack/money"
+package: "@eristack/primitives/money"
 title: money
 maintainers:
   - support@eristack.dev
@@ -46,7 +46,7 @@ skills:
 pnpm eristack-ticket subscribe --all
 
 # One package
-pnpm eristack-ticket subscribe --package @eristack/money
+pnpm eristack-ticket subscribe --package @eristack/primitives
 
 # CI / local check
 pnpm exec eristack-ticket check
@@ -89,3 +89,4 @@ New packages land often. Without a check, half of them silently drop out of the 
 
 - [Workflow](./workflow.md) — check in CI + fixer flow
 - [Suggestion tickets](./suggestion-tickets.md) — how scope feeds feasibility
+

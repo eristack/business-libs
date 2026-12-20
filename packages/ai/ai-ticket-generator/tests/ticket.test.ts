@@ -14,7 +14,7 @@ import {
 describe("bug tickets", () => {
   it("renders a portable maintainer file with fix plan and handoff", () => {
     const ticket = createBugTicket({
-      package: "@eristack/money",
+      package: "@eristack/primitives/money",
       title: "Money.sum drops currency check",
       summary: "summing mixed currencies did not throw",
       version: "0.1.0",
@@ -32,7 +32,7 @@ describe("bug tickets", () => {
 
     const md = renderTicketMarkdown(ticket);
     expect(md).toContain("# Bug: Money.sum drops currency check");
-    expect(md).toContain("@eristack/money");
+    expect(md).toContain("@eristack/primitives/money");
     expect(md).toContain("## Fix plan");
     expect(md).toContain("## Agent handoff");
     expect(validateTicket(ticket).ok).toBe(true);
@@ -40,7 +40,7 @@ describe("bug tickets", () => {
 
   it("renders a GitHub issue body with checklist handoff", () => {
     const ticket = createBugTicket({
-      package: "@eristack/percent",
+      package: "@eristack/primitives/percent",
       title: "parsePercent accepts NaN",
       summary: "Non-finite ratios should throw PercentParseError",
       version: "0.1.2",
@@ -49,7 +49,9 @@ describe("bug tickets", () => {
       actual: "{ ratio: 'NaN' }",
     });
     const draft = draftGitHubIssue(ticket);
-    expect(draft.title).toBe("[@eristack/percent] parsePercent accepts NaN");
+    expect(draft.title).toBe(
+      "[@eristack/primitives/percent] parsePercent accepts NaN",
+    );
     expect(draft.labels).toEqual(["bug"]);
     const body = renderGitHubIssueBody(ticket);
     expect(body).toContain("### Steps to reproduce");
@@ -69,13 +71,13 @@ describe("suggestion tickets", () => {
 
   it("marks additive asks as possible and fills rationale", () => {
     const input = {
-      package: "@eristack/data-grid",
+      package: "@eristack/runtime/data-grid",
       title: "Export filter DSL helpers",
       summary: "Public helper to stringify filter rows for tests",
       proposedApi: "export function formatFilterRow(row)",
     };
     const assessment = assessFeasibility(input, {
-      package: "@eristack/data-grid",
+      package: "@eristack/runtime/data-grid",
       scope: "List query parse/serialize and adapters",
       skills: ["data-grid-core"],
     });
@@ -105,3 +107,5 @@ describe("subscriptions", () => {
     expect(result.checked).toBeGreaterThanOrEqual(6);
   });
 });
+
+

@@ -1,0 +1,14 @@
+{
+  "title": "access",
+  "pages": [
+    "index"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "index"
+      ]
+    }
+  ]
+}

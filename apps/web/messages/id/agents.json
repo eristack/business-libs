@@ -1,0 +1,27 @@
+{
+  "agents": {
+    "metaTitle": "Dibangun untuk agents — Eristack",
+    "metaDescription": "Agent menebak. Kami beri kontrak yang jelas.",
+    "title": "Dibangun untuk agents.",
+    "subtitle": "Agent menebak. Kami beri kontrak yang jelas.",
+    "stats": "{skills} skills di {packages} package.",
+    "sections": {
+      "entryPoints": "01 / Pintu masuk",
+      "prompt": "02 / Prompt yang bisa ditempel",
+      "humans": "03 / Manusia juga dipersilakan"
+    },
+    "entryPoints": {
+      "llmsTitle": "llms.txt",
+      "llmsBody": "Indeks polos setiap package dan halaman docs, plus raw markdown untuk masing-masing.",
+      "skillsTitle": "Skills",
+      "skillsBody": "Instruksi singkat dan berversi yang agent muat sebelum menulis kode.",
+      "recipesTitle": "Recipes",
+      "recipesBody": "Permintaan produk seperti \"login\" atau \"invoice totals\" dipetakan ke package yang tepat sebelum mencari di npm.",
+      "recipesAction": "Jelajahi docs"
+    },
+    "humans": {
+      "body": "Semua ini dokumentasi biasa. Agent hanya mendapatkannya tanpa chrome situs.",
+      "cta": "Baca docs"
+    }
+  }
+}

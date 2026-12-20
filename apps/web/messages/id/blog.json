@@ -1,0 +1,11 @@
+{
+  "blog": {
+    "pageLabel": "Blog",
+    "title": "Tulisan.",
+    "subtitle": "Artikel panjang untuk tim yang menilai @eristack — bukan kebisingan changelog.",
+    "readMore": "Baca artikel",
+    "backToBlog": "Kembali ke blog",
+    "englishOnly": "Hanya bahasa Inggris",
+    "empty": "Belum ada artikel."
+  }
+}

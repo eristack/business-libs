@@ -1,5 +1,5 @@
 /**
- * WCAG AA contrast for light + dark marketing surfaces.
+ * WCAG AA contrast for design v3 light + dark marketing surfaces.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -29,51 +29,65 @@ function contrast(hexA, hexB) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-function parseHex(src, key) {
-  const re = new RegExp(`${key}:\\s*"(#[0-9a-fA-F]{6})"`);
-  const match = src.match(re);
-  if (!match) throw new Error(`Missing ${key} in brand-tokens.ts`);
-  return match[1];
+const src = fs.readFileSync(tokensPath, "utf8");
+
+function fromLight(key) {
+  const re = new RegExp(`light:\\s*\\{([^}]+)\\}`, "s");
+  const inner = src.match(re)?.[1];
+  if (!inner) throw new Error("Missing light block");
+  const m = inner.match(new RegExp(`${key}:\\s*"(#[0-9a-fA-F]{6})"`));
+  if (!m) throw new Error(`Missing light.${key}`);
+  return m[1];
 }
 
-const src = fs.readFileSync(tokensPath, "utf8");
-const primary = parseHex(src, "primary");
-const primaryOnLight = parseHex(src, "primaryOnLight");
-const secondary = parseHex(src, "secondary");
-const tertiary = parseHex(src, "tertiary");
-const onPrimary = parseHex(src, "onPrimary");
-const onPrimaryLight = parseHex(src, "onPrimaryLight");
-const primaryActionLight = parseHex(src, "primaryActionLight");
-const onDark = parseHex(src, "onDark");
-
-const darkCanvas = parseHex(src, "neutral");
-const darkSurface = parseHex(src, "surface");
-const darkForeground = parseHex(src, "foreground");
-const darkMuted = parseHex(src, "muted");
-
-const lightBlock = src.match(/light:\s*\{([^}]+)\}/s);
-if (!lightBlock) throw new Error("Missing light { } in brand-tokens.ts");
-const lightInner = lightBlock[1];
-const lightCanvas = lightInner.match(/canvas:\s*"(#[0-9a-fA-F]{6})"/)?.[1];
-const lightForeground = lightInner.match(/foreground:\s*"(#[0-9a-fA-F]{6})"/)?.[1];
-if (!lightCanvas || !lightForeground) {
-  throw new Error("Missing light.canvas or light.foreground in brand-tokens.ts");
+function fromDark(key) {
+  const re = new RegExp(`dark:\\s*\\{([^}]+)\\}`, "s");
+  const inner = src.match(re)?.[1];
+  if (!inner) throw new Error("Missing dark block");
+  const m = inner.match(new RegExp(`${key}:\\s*"(#[0-9a-fA-F]{6})"`));
+  if (!m) throw new Error(`Missing dark.${key}`);
+  return m[1];
 }
 
 const checks = [
-  ["dark foreground on canvas", darkForeground, darkCanvas, MIN_BODY],
-  ["dark foreground on surface", darkForeground, darkSurface, MIN_BODY],
-  ["dark muted on canvas", darkMuted, darkCanvas, MIN_BODY],
-  ["light foreground on canvas", lightForeground, lightCanvas, MIN_BODY],
-  ["onPrimary on primary", onPrimary, primary, MIN_BODY],
-  ["onDark on dark canvas", onDark, darkCanvas, MIN_BODY],
-  ["primary on dark canvas (accent)", primary, darkCanvas, MIN_ACCENT],
-  ["secondary on dark canvas (accent)", secondary, darkCanvas, MIN_ACCENT],
-  ["primaryOnLight on light canvas (accent)", primaryOnLight, lightCanvas, MIN_ACCENT],
+  ["light ink on canvas", fromLight("foreground"), fromLight("canvas"), MIN_BODY],
+  ["light muted on canvas", fromLight("muted"), fromLight("canvas"), MIN_BODY],
   [
-    "onPrimaryLight on primaryActionLight (light buttons)",
-    onPrimaryLight,
-    primaryActionLight,
+    "light accent on canvas",
+    fromLight("brandPrimary"),
+    fromLight("canvas"),
+    MIN_ACCENT,
+  ],
+  [
+    "light accent on surface",
+    fromLight("brandPrimary"),
+    fromLight("surface"),
+    MIN_ACCENT,
+  ],
+  [
+    "light on-primary on action fill",
+    fromLight("onPrimary"),
+    fromLight("brandPrimaryAction"),
+    MIN_BODY,
+  ],
+  ["dark ink on canvas", fromDark("foreground"), fromDark("canvas"), MIN_BODY],
+  ["dark muted on canvas", fromDark("muted"), fromDark("canvas"), MIN_BODY],
+  [
+    "dark accent on canvas",
+    fromDark("brandPrimary"),
+    fromDark("canvas"),
+    MIN_ACCENT,
+  ],
+  [
+    "dark accent on surface",
+    fromDark("brandPrimary"),
+    fromDark("surface"),
+    MIN_ACCENT,
+  ],
+  [
+    "dark on-primary on action fill",
+    fromDark("onPrimary"),
+    fromDark("brandPrimaryAction"),
     MIN_BODY,
   ],
 ];

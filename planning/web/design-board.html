@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eristack design board: The Ledger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#F3F0E8;--surface:#EAE6DB;--raised:#F8F6F0;--fg:#14130F;--muted:#5A574D;--border:#D3CEBF;--rule:#14130F;--accent:#B93511;--action:#C93A14;--on:#fff;--spec-bg:#14130F;--spec-fg:#EDEAE0;--band-bg:#14130F;--band-fg:#F3F0E8;}
+.dark{--canvas:#0E0E0C;--surface:#161614;--raised:#1D1D1A;--fg:#EDEAE0;--muted:#A39F93;--border:#2B2A26;--rule:#EDEAE0;--accent:#FF7A4D;--action:#FF6A3D;--on:#14130F;--spec-bg:#1B1B18;--spec-fg:#EDEAE0;--band-bg:#EDEAE0;--band-fg:#0E0E0C;}
+*{box-sizing:border-box}body{margin:0;background:#bdb8aa;font-family:Geist,system-ui,sans-serif;color:#222}
+.board{width:1280px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:24px}
+.tag{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#4a473f;margin:8px 0 6px}
+.frame{background:var(--canvas);color:var(--fg);border:1px solid #8a8576;overflow:hidden}
+.pad{padding:32px 48px}
+h1,h2,h3,p{margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.mono{font-family:"Geist Mono",monospace}
+.label{font:400 12px/1.2 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;font:500 13px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;border:1px solid var(--fg);text-decoration:none;color:var(--fg);background:transparent}
+.btn.primary{background:var(--fg);color:var(--canvas)}.btn.accent{background:var(--action);border-color:var(--action);color:var(--on)}
+.btn.link{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:0}
+.badge{display:inline-block;font:400 11px "Geist Mono",monospace;border:1px solid var(--border);padding:2px 6px;border-radius:2px;color:var(--muted)}
+.rule{border-top:1px solid var(--rule)}.hair{border-top:1px solid var(--border)}
+.hdr{display:flex;align-items:center;height:64px;padding:0 48px;border-bottom:1px solid var(--rule);gap:32px}
+.wm{font:italic 400 26px "Instrument Serif",serif}
+.nav{display:flex;gap:22px;font-size:14px}.nav span{color:var(--fg)}
+.grow{flex:1}
+.hero{padding:72px 48px 48px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,color-mix(in srgb,var(--fg) 6%,transparent) 31px,color-mix(in srgb,var(--fg) 6%,transparent) 32px)}
+.h1{font:400 92px/1 "Instrument Serif",serif;letter-spacing:-.02em;max-width:980px;margin:18px 0 24px}
+.h2{font:400 48px/1.05 "Instrument Serif",serif;letter-spacing:-.015em}
+.lede{font-size:18px;line-height:1.55;max-width:560px;color:var(--muted)}
+.leaders{display:flex;gap:0;align-items:baseline;font:400 13px "Geist Mono",monospace;margin-top:40px;flex-wrap:nowrap}
+.leaders .it{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.leaders .it b{font:400 34px "Instrument Serif",serif}
+.leaders .dots{flex:1;border-bottom:1px dotted var(--muted);margin:0 14px;transform:translateY(-4px);min-width:20px}
+.spec{background:var(--spec-bg);color:var(--spec-fg);border:1px solid var(--border);border-radius:2px;font:400 13.5px/1.7 "Geist Mono",monospace;padding:18px 20px;white-space:pre}
+.spec .k{color:#9aa0a6}.spec .s{color:#f0a37e}.spec .c{color:#8b8878}
+.cap{font:400 12px "Geist Mono",monospace;color:var(--muted);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:400 11px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+td{padding:14px 0;border-bottom:1px solid var(--border);vertical-align:baseline}
+td.n{font-family:"Geist Mono",monospace;font-size:13.5px}td.r{text-align:right;font-family:"Geist Mono",monospace;font-size:13px}
+.sec{display:grid;grid-template-columns:3fr 9fr;gap:24px;padding:64px 48px;border-top:1px solid var(--rule)}
+.band{background:var(--band-bg);color:var(--band-fg);padding:88px 48px}
+.band .btn.accent{margin-right:24px}.band a{color:var(--band-fg)}
+.row{display:grid;grid-template-columns:3fr 9fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--border)}
+.num{font:400 56px/1 "Instrument Serif",serif;color:var(--muted)}
+.sw{display:flex;gap:0}.sw div{flex:1;height:84px;padding:8px;font:400 11px "Geist Mono",monospace;display:flex;align-items:flex-end}
+.docs{display:grid;grid-template-columns:264px 1fr 200px;gap:40px;padding:32px 48px}
+.side a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:6px 0 6px 12px;border-left:2px solid transparent}
+.side a.cur{color:var(--fg);border-left-color:var(--fg)}
+.side .g{font:400 11px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 6px;display:flex;justify-content:space-between}
+.prose h2{font:400 32px/1.1 "Instrument Serif",serif;margin:44px 0 14px}.prose p{font-size:16px;line-height:1.7;margin:0 0 16px;max-width:68ch}
+code.i{font:400 .9em "Geist Mono",monospace;background:var(--surface);padding:2px 5px;border-radius:2px}
+.callout{border-left:2px solid var(--fg);padding:4px 0 4px 16px;margin:20px 0;color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}.two>div{padding:0 32px}.two>div:first-child{padding-left:0;border-right:1px solid var(--border)}.two>div:last-child{padding-right:0}
+.mobile{width:390px;border:1px solid #8a8576}
+.m-h1{font:400 52px/1 "Instrument Serif",serif;letter-spacing:-.02em;margin:14px 0 18px}
+.cols{display:flex;gap:24px;align-items:flex-start}
+.foot{padding:56px 48px 28px;border-top:1px solid var(--rule)}.foot .big{font:italic 400 160px/1 "Instrument Serif",serif;color:color-mix(in srgb,var(--fg) 9%,transparent);margin-bottom:24px}
+</style>
+</head>
+<body>
+<div class="board">
+
+<div><div class="tag">1 / Palette: paper (light) and ink (dark)</div>
+<div class="frame"><div class="sw">
+<div style="background:#F3F0E8;color:#14130F">canvas #F3F0E8</div><div style="background:#EAE6DB;color:#14130F">surface #EAE6DB</div><div style="background:#14130F;color:#F3F0E8">ink #14130F</div><div style="background:#5A574D;color:#fff">muted #5A574D</div><div style="background:#D3CEBF;color:#14130F">hairline #D3CEBF</div><div style="background:#B93511;color:#fff">accent #B93511</div><div style="background:#C93A14;color:#fff">action #C93A14</div></div>
+<div class="sw"><div style="background:#0E0E0C;color:#EDEAE0">canvas #0E0E0C</div><div style="background:#161614;color:#EDEAE0">surface #161614</div><div style="background:#EDEAE0;color:#0E0E0C">ink #EDEAE0</div><div style="background:#A39F93;color:#0E0E0C">muted #A39F93</div><div style="background:#2B2A26;color:#EDEAE0">hairline #2B2A26</div><div style="background:#FF7A4D;color:#0E0E0C">accent #FF7A4D</div><div style="background:#FF6A3D;color:#0E0E0C">action #FF6A3D</div></div></div></div>
+
+<div><div class="tag">2 / Type and controls</div>
+<div class="frame pad cols">
+<div style="flex:1.4"><div class="label">display-xl / Instrument Serif</div><div class="serif" style="font-size:64px;line-height:1;letter-spacing:-.02em;margin:8px 0 22px">Done once, <i>done right.</i></div>
+<div class="label">display-l</div><div class="h2" style="margin:8px 0 22px">Every ERP team rebuilds the same ledger math.</div>
+<div class="label">title / body / data</div><h3 style="font-size:18px;margin:8px 0 6px">Predictable results</h3><p style="max-width:56ch;line-height:1.65">The same core in forms, APIs and tests. String-first money, explicit defaults, no silent coercion. <a href="#">Read the contract</a>.</p><p class="mono" style="font-size:13px;margin-top:10px">@eristack/primitives &nbsp; v0.1.0 &nbsp; 260 entry points</p></div>
+<div style="flex:1"><div class="label">buttons</div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:10px 0 24px"><a class="btn primary" href="#">Get started</a><a class="btn" href="#">View on GitHub</a><a class="btn accent" href="#">Work with Erista &rarr;</a><a class="btn link" href="#">Sponsor or contribute</a></div><div class="label">badges</div><div style="display:flex;gap:8px;margin-top:10px"><span class="badge">v0.1.0</span><span class="badge">English only</span><span class="badge">P2</span></div></div>
+</div></div>
+
+<div><div class="tag">3 / Home, light (header, hero, ledger strip, specimen, sections, table, closing band, footer)</div>
+<div class="frame">
+<div class="hdr"><span class="wm">Eristack</span><span class="label">by Erista</span><div class="nav"><span>Docs</span><span>Agents</span><span>Philosophy</span><span>Blog</span><span>Community</span><span>Roadmap</span></div><div class="grow"></div><span class="mono" style="font-size:12px">EN / ID</span><span class="mono" style="font-size:12px">Light</span><a class="btn accent" style="height:36px" href="#">Work with Erista &rarr;</a></div>
+<div class="hero"><div class="label">Open source / TypeScript / by Erista</div>
+<h1 class="h1">The boring parts of business software, done once and done right.</h1>
+<p class="lede">Money, auth, ledgers, document numbers. Written so people and AI agents can use them without guessing.</p>
+<div style="display:flex;gap:12px;margin-top:28px"><a class="btn primary" href="#">Get started</a><a class="btn" href="#">View on GitHub</a></div>
+<div class="leaders"><span class="it"><b>16</b> packages</span><span class="dots"></span><span class="it"><b>260</b> entry points</span><span class="dots"></span><span class="it"><b>383</b> doc pages</span><span class="dots"></span><span class="it"><b>113</b> agent skills</span></div>
+<div class="cols" style="margin-top:44px"><div style="flex:1.5"><div class="cap">Fig. 1 / money.ts</div><div class="spec"><span class="k">import</span> { Money, Rounding } <span class="k">from</span> <span class="s">"@eristack/primitives/money"</span>;
+
+<span class="k">const</span> net = Money.of(<span class="s">"120.00"</span>, <span class="s">"USD"</span>);
+<span class="k">const</span> tax = net
+  .percentOf(<span class="s">"11"</span>)
+  .with(Rounding.currencyDefault());
+<span class="k">const</span> total = Money.sum([net, tax]);
+
+total.toString(); <span class="c">// "133.2 USD"</span></div></div>
+<div style="flex:1"><div class="cap">Result</div><table><thead><tr><th>Line</th><th style="text-align:right">USD</th></tr></thead><tbody><tr><td>Net</td><td class="r">120.00</td></tr><tr><td>Tax 11%</td><td class="r">13.20</td></tr><tr><td><b>Total</b></td><td class="r"><b>133.20</b></td></tr><tr><td>Allocate / 3</td><td class="r">44.40 + 44.40 + 44.40</td></tr></tbody></table></div></div></div>
+<div class="sec"><div class="label">01 / The problem</div><div><div class="h2" style="max-width:760px">Every ERP team rebuilds the same ledger math.</div><p class="lede" style="margin:18px 0 32px">Rounding that drifts by a cent. Refresh tokens that never rotate. Agents copy float literals from Stack Overflow.</p>
+<div class="two"><div><div class="cap">Common</div><div class="spec">const total = 0.1 + 0.2;
+<span class="c">// 0.30000000000000004</span></div></div><div><div class="cap">Eristack</div><div class="spec">Money.sum([
+  Money.of(<span class="s">"0.10"</span>, <span class="s">"USD"</span>),
+  Money.of(<span class="s">"0.20"</span>, <span class="s">"USD"</span>),
+]) <span class="c">// "0.3 USD"</span></div></div></div></div></div>
+<div class="sec"><div class="label">02 / What we hold ourselves to</div><div>
+<div class="row" style="grid-template-columns:90px 1fr 1.3fr"><span class="num">1</span><span class="serif" style="font-size:30px">Cheap to implement</span><span class="muted">Finish an integration in a few files: one skill, one guide, an optional adapter page.</span></div>
+<div class="row" style="grid-template-columns:90px 1fr 1.3fr"><span class="num">2</span><span class="serif" style="font-size:30px">Predictable</span><span class="muted">The same core in forms, APIs and tests. String-first money, explicit defaults.</span></div>
+<div class="row" style="grid-template-columns:90px 1fr 1.3fr"><span class="num">3</span><span class="serif" style="font-size:30px">Reliable</span><span class="muted">Drizzle and a real database by default, real integration tests.</span></div></div></div>
+<div class="sec"><div class="label">03 / Packages</div><div><table><thead><tr><th>Package</th><th>What it is for</th><th style="text-align:right">Version</th><th style="text-align:right">Entry points</th><th></th></tr></thead><tbody>
+<tr><td class="n">@eristack/primitives</td><td>Money, timestamps, party fields, calendars</td><td class="r">0.1.0</td><td class="r">112</td><td class="r">&rarr;</td></tr>
+<tr><td class="n">@eristack/business</td><td>QUPS pricing, tax, doc numbers, ledgers</td><td class="r">0.1.0</td><td class="r">65</td><td class="r">&rarr;</td></tr>
+<tr><td class="n">@eristack/access</td><td>RBAC, ABAC, PBAC, JWT auth, OAuth, API keys</td><td class="r">0.1.0</td><td class="r">44</td><td class="r">&rarr;</td></tr>
+<tr><td class="n">@eristack/runtime</td><td>REST, logging, health, idempotency, outbox</td><td class="r">0.1.0</td><td class="r">29</td><td class="r">&rarr;</td></tr></tbody></table></div></div>
+<div class="band"><div class="label" style="color:inherit;opacity:.7">05 / Work with us</div><div class="h2" style="font-size:64px;max-width:860px;margin:14px 0 32px">Want this level of care in your product?</div><a class="btn accent" href="#">Work with Erista &rarr;</a><a href="#">Sponsor or contribute</a></div>
+<div class="foot"><div class="big">Eristack</div><div class="label">Built by Erista &nbsp;/&nbsp; &copy; 2026 Eristack</div></div>
+</div></div>
+
+<div><div class="tag">4 / Home, dark (hero + band)</div>
+<div class="frame dark">
+<div class="hdr"><span class="wm">Eristack</span><span class="label">by Erista</span><div class="nav"><span>Docs</span><span>Agents</span><span>Philosophy</span><span>Blog</span><span>Community</span><span>Roadmap</span></div><div class="grow"></div><span class="mono" style="font-size:12px">EN / ID</span><span class="mono" style="font-size:12px">Dark</span><a class="btn accent" style="height:36px" href="#">Work with Erista &rarr;</a></div>
+<div class="hero"><div class="label">Open source / TypeScript / by Erista</div><h1 class="h1" style="font-size:80px">The boring parts of business software, done once and done right.</h1><div style="display:flex;gap:12px"><a class="btn primary" href="#">Get started</a><a class="btn" href="#">View on GitHub</a></div>
+<div class="leaders"><span class="it"><b>16</b> packages</span><span class="dots"></span><span class="it"><b>260</b> entry points</span><span class="dots"></span><span class="it"><b>383</b> doc pages</span><span class="dots"></span><span class="it"><b>113</b> agent skills</span></div></div>
+<div class="band" style="padding:56px 48px"><div class="h2" style="font-size:48px;max-width:760px;margin-bottom:24px">Want this level of care in your product?</div><a class="btn accent" href="#">Work with Erista &rarr;</a><a href="#">Sponsor or contribute</a></div></div></div>
+
+<div><div class="tag">5 / Docs page (xl: sidebar | 68ch content | on this page)</div>
+<div class="frame"><div class="hdr"><span class="wm">Eristack</span><span class="label">by Erista</span><div class="nav"><span style="text-decoration:underline">Docs</span><span>Agents</span><span>Philosophy</span><span>Blog</span><span>Community</span><span>Roadmap</span></div><div class="grow"></div><a class="btn accent" style="height:36px" href="#">Work with Erista &rarr;</a></div>
+<div class="docs"><div class="side"><a href="#" style="padding-left:0">&larr; All packages</a><div class="serif" style="font-size:22px;margin:10px 0 4px">primitives</div><div class="label" style="margin-bottom:8px">v0.1.0 / npm</div><a href="#">Overview</a>
+<div class="g"><span>address</span><span>+</span></div><div class="g"><span>geo</span><span>+</span></div><div class="g" style="color:var(--fg)"><span>money</span><span>&minus;</span></div><a href="#">Money overview</a><a class="cur" href="#">Getting started</a><a href="#">Production wiring</a><a href="#">Concepts</a><a href="#">Gotchas</a><div class="g"><span>percent</span><span>+</span></div></div>
+<div class="prose"><div class="label">Docs / primitives / money</div><h1 class="serif" style="font-size:52px;line-height:1.02;letter-spacing:-.015em;margin:12px 0 12px">Getting started</h1><p class="lede" style="font-size:17px">Install @eristack/primitives/money and create your first monetary amount.</p><p class="mono" style="font-size:12px;margin:14px 0 0"><span>v0.1.0</span> &nbsp;/&nbsp; <a href="#">Edit on GitHub</a> &nbsp;/&nbsp; <a href="#">View as markdown</a></p><div class="rule" style="margin:22px 0 0"></div>
+<h2>Install</h2><div class="spec">pnpm add @eristack/primitives
+<span class="c"># or: npm install @eristack/primitives</span></div><h2>First amount</h2><p>Amounts are strings. Call <code class="i">Money.of("19.99", usd)</code> and round with <code class="i">Rounding.currencyDefault()</code>.</p><div class="callout"><div class="label" style="margin-bottom:4px">Note</div>Never construct money from a JavaScript number.</div></div>
+<div><div class="label" style="margin-bottom:10px">On this page</div><div class="side"><a class="cur" href="#">Install</a><a href="#">First amount</a><a href="#">ERP hello-world</a></div></div></div></div></div>
+
+<div><div class="tag">6 / List pages: blog, work with us, roadmap (rows and tables, never cards)</div>
+<div class="frame pad">
+<div class="label">Blog</div><div class="serif" style="font-size:72px;line-height:1;margin:8px 0 24px">Writing.</div>
+<div class="rule"></div>
+<div class="row" style="grid-template-columns:3fr 7fr 2fr"><span class="mono" style="font-size:12px;color:var(--muted)">2026-08-10</span><div><div class="serif" style="font-size:32px;line-height:1.1">Credentials are not users</div><p class="muted" style="margin-top:6px">Why jwt-auth stores username and password hash in a child table.</p></div><span class="badge" style="align-self:start;justify-self:end">auth</span></div>
+<div class="row" style="grid-template-columns:3fr 7fr 2fr"><span class="mono" style="font-size:12px;color:var(--muted)">2026-08-01</span><div><div class="serif" style="font-size:32px;line-height:1.1">Why business primitives</div><p class="muted" style="margin-top:6px">Node teams keep re-implementing money and sessions.</p></div><span class="badge" style="align-self:start;justify-self:end">essay</span></div>
+<div style="height:40px"></div><div class="label">Roadmap / 02 Open work</div><div style="margin-top:12px"><table><thead><tr><th>Priority</th><th>Id</th><th>Title</th><th>Kind</th></tr></thead><tbody><tr><td class="n">P2</td><td class="n">http-409-contract-test</td><td>Table-driven 409 envelope contract test shared by packages</td><td><span class="badge">improvement</span></td></tr><tr><td class="n">P3</td><td class="n">stub-ui-banners</td><td>Getting-started banner on stub UI packages</td><td><span class="badge">improvement</span></td></tr></tbody></table></div></div></div>
+
+<div><div class="tag">7 / Mobile (390px): hero, menu</div>
+<div class="cols">
+<div class="frame mobile"><div class="hdr" style="padding:0 20px;gap:12px"><span class="wm">Eristack</span><div class="grow"></div><span class="mono" style="font-size:12px;border:1px solid var(--fg);padding:8px 12px;border-radius:2px">MENU</span></div>
+<div class="hero" style="padding:40px 20px 28px"><div class="label">Open source / TypeScript</div><h1 class="m-h1">The boring parts of business software, done once and done right.</h1><p class="lede" style="font-size:16px">Money, auth, ledgers, document numbers.</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:22px"><a class="btn primary" href="#">Get started</a><a class="btn" href="#">View on GitHub</a></div>
+<div style="margin-top:28px;font:400 13px/2.1 'Geist Mono',monospace"><div style="display:flex"><b class="serif" style="font-size:28px;font-weight:400;margin-right:8px">16</b>packages<span style="flex:1;border-bottom:1px dotted var(--muted);margin:0 8px 8px"></span></div><div style="display:flex"><b class="serif" style="font-size:28px;font-weight:400;margin-right:8px">260</b>entry points<span style="flex:1;border-bottom:1px dotted var(--muted);margin:0 8px 8px"></span></div></div></div></div>
+<div class="frame mobile dark" style="min-height:460px"><div class="hdr" style="padding:0 20px"><span class="wm">Eristack</span><div class="grow"></div><span class="mono" style="font-size:12px">CLOSE</span></div><div style="padding:24px 20px"><div class="serif" style="font-size:44px;line-height:1.25">Docs<br>Agents<br>Philosophy<br>Blog<br>Community<br>Roadmap</div><div class="rule" style="margin:20px 0 16px"></div><div class="mono" style="font-size:12px;margin-bottom:16px">EN / ID &nbsp;&nbsp; Light &nbsp;&nbsp; Dark</div><a class="btn accent" style="width:100%;justify-content:center" href="#">Work with Erista &rarr;</a></div></div>
+</div></div>
+
+</div>
+</body>
+</html>

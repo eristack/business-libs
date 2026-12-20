@@ -1,0 +1,89 @@
+@layer components {
+  .specimen {
+    background: var(--specimen-bg);
+    color: var(--specimen-fg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-code);
+    font-family: var(--font-mono);
+    font-size: 0.84375rem;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  .specimen__caption {
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .specimen__body {
+    padding: 1.125rem 1.25rem;
+    white-space: pre;
+  }
+
+  .specimen__copy {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: var(--specimen-fg);
+    cursor: pointer;
+  }
+
+  .docs-code-block {
+    position: relative;
+  }
+
+  .marketing-code-block pre {
+    @apply m-0 bg-transparent p-0 font-mono;
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  .marketing-code-block pre code {
+    @apply bg-transparent font-[inherit] text-[inherit];
+  }
+
+  .marketing-code-block code[data-theme*=" "],
+  .marketing-code-block code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+    background-color: var(--shiki-dark-bg);
+  }
+
+  .marketing-code-block pre[data-theme*=" "] {
+    background-color: var(--shiki-dark-bg) !important;
+  }
+
+  .docs-code-copy-anchor {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    z-index: 3;
+  }
+
+  .docs-code-copy {
+    @apply inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border/70 bg-surface/95 px-2 py-1 text-xs text-muted;
+    @apply transition-colors duration-100 hover:border-border hover:text-foreground;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+    font-family: var(--font-mono);
+    opacity: 0;
+  }
+
+  .docs-code-copy[data-copied="true"] {
+    @apply text-foreground opacity-100;
+  }
+
+  .docs-code-block:hover .docs-code-copy,
+  .docs-code-block:focus-within .docs-code-copy,
+  .docs-code-copy[data-copied="true"] {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .docs-code-copy {
+      opacity: 0.9;
+    }
+  }
+}

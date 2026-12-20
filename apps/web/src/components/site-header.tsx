@@ -1,111 +1,63 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/cn";
-import { BrandLogo } from "@/components/brand-logo";
+import { useTranslations } from "next-intl";
+import { ContactCta } from "@/components/contact-cta";
+import { LocaleSwitch } from "@/components/locale-switch";
+import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { siteConfig } from "@/lib/site-config";
+import { Link, usePathname } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 
-const nav = [
-  { href: "/get-started", label: "Get started" },
-  { href: "/products", label: "Products" },
-  { href: "/story", label: "Story" },
-  { href: "/sponsor", label: "Sponsor" },
-  { href: "/support", label: "Services" },
-  { href: "/blog", label: "Blog" },
-  { href: "/docs", label: "Docs" },
+const navItems = [
+  { key: "docs", href: "/docs" },
+  { key: "agents", href: "/agents" },
+  { key: "philosophy", href: "/philosophy" },
+  { key: "blog", href: "/blog" },
+  { key: "community", href: "/community" },
+  { key: "roadmap", href: "/roadmap" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-neutral/90 backdrop-blur-md supports-[backdrop-filter]:bg-neutral/80">
-      <div className="container-page flex h-14 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-border bg-neutral/90 backdrop-blur-md">
+      <div className="container-page flex h-16 items-center gap-6 lg:gap-8">
         <Link
           href="/"
-          className="flex items-center gap-2 font-semibold tracking-tight text-foreground"
+          className="inline-flex shrink-0 items-center gap-2 text-foreground no-underline"
         >
-          <span
-            className="inline-flex size-8 items-center justify-center rounded-lg bg-primary-action text-sm font-bold text-on-primary shadow-sm"
-            aria-hidden
-          >
-            E
-          </span>
-          {siteConfig.name}
+          <span className="text-lg font-semibold tracking-tight">{tCommon("siteName")}</span>
+          <span className="hidden text-sm text-muted sm:inline">{tCommon("byErista")}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
-          {nav.map((item) => {
+        <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
+          {navItems.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-foreground/10 text-foreground"
-                    : "text-muted hover:text-foreground",
+                  "rounded-full px-3 py-2 text-sm text-muted no-underline transition-colors duration-120 hover:bg-surface hover:text-foreground",
+                  active && "bg-surface text-foreground",
                 )}
               >
-                {item.label}
+                {tNav(item.key)}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5">
-          <ThemeToggle />
-          <a
-            href={siteConfig.github}
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-border hover:bg-surface-raised"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-          >
-            <BrandLogo
-              icon="github"
-              size={20}
-              variant="brand"
-              className="text-[#24292f] dark:text-[#f0f6fc]"
-            />
-          </a>
-          <a
-            href={siteConfig.npmOrg}
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-transparent text-foreground transition-colors hover:border-border hover:bg-surface-raised"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="npm"
-          >
-            <BrandLogo
-              icon="npm"
-              size={20}
-              variant="brand"
-              className="text-[#c4302b] dark:text-[#cb3837]"
-            />
-          </a>
-          <Link href="/products" className="btn btn-primary ml-1 text-sm">
-            Browse libraries
-          </Link>
+        <div className="ml-auto flex items-center gap-3 lg:gap-4">
+          <LocaleSwitch className="hidden sm:inline-flex" />
+          <ThemeToggle className="hidden sm:inline" />
+          <ContactCta className="hidden lg:inline-flex" variant="accent" size="sm" />
+          <MobileMenu className="lg:hidden" />
         </div>
       </div>
-
-      <nav
-        className="container-page flex gap-1 overflow-x-auto border-t border-border/60 py-2 sm:hidden"
-        aria-label="Mobile"
-      >
-        {nav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="shrink-0 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }

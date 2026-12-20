@@ -4,7 +4,7 @@ import {
   isConflictVersionBody,
   patchDocumentWithExpectedVersion,
   withExpectedVersion,
-} from "../src/client/document-version.js";
+} from "@eristack/runtime/store/client";
 
 describe("document-version client helpers", () => {
   it("builds PATCH body with expectedVersion", () => {

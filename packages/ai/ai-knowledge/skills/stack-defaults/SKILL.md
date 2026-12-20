@@ -18,7 +18,7 @@ Eristack **package** wiring defaults. For full app architecture (Vite, TanStack 
 
 Read the Eristack-focused guide: `knowledge/stack-defaults.md`.
 
-Every row below is an **installed `@eristack/*` package**, not a pattern to re-implement: `pnpm add @eristack/money @eristack/jwt-auth @eristack/doc-number drizzle-orm zod` — required `@eristack/*` peers (`entity-id`, `data-grid`, `timestamp`) are pulled in by pnpm / npm 7+ peer auto-install; add them explicitly if your installer does not.
+Every row below is an **installed `@eristack/*` package**, not a pattern to re-implement: `pnpm add @eristack/primitives/money @eristack/access/jwt-auth @eristack/business/doc-number drizzle-orm zod` — required `@eristack/*` peers (`entity-id`, `data-grid`, `timestamp`) are pulled in by pnpm / npm 7+ peer auto-install; add them explicitly if your installer does not.
 
 ## Defaults to apply
 
@@ -29,10 +29,10 @@ Every row below is an **installed `@eristack/*` package**, not a pattern to re-i
 | Deploy | **Vercel** + hosted Postgres (not process memory) |
 | Stores | Drizzle adapters in prod; `createMemory*` only for tests/demos |
 | Users | App-owned `users` table; Eristack tables are children |
-| Money | `@eristack/money` via `Money.of("…")` / `Money.ofMinor` |
+| Money | `@eristack/primitives/money` via `Money.of("…")` / `Money.ofMinor` |
 | Validation | **Zod 4 only** — peer `^4.0.0`; import `"zod"` or `"zod/v4"`; no Zod 3 adapters |
-| Auth | `@eristack/jwt-auth` access JWT + opaque refresh |
-| Doc numbers | `@eristack/doc-number` token patterns + stores |
+| Auth | `@eristack/access/jwt-auth` access JWT + opaque refresh |
+| Doc numbers | `@eristack/business/doc-number` token patterns + stores |
 | Express / Nest / React | Headless routers/modules/hooks from package adapters |
 
 ## Framework wiring
@@ -57,3 +57,6 @@ Do not invent alternate adapter shapes.
 - Round at ledger boundaries; FX rates are app-supplied
 - Refresh tokens stored hashed; reuse detection matters
 - Use `next` to allocate document numbers; `peekNext`/`preview` for dry runs
+
+
+

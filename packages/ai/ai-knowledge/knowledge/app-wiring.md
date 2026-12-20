@@ -13,9 +13,9 @@ How an app wires `@eristack/*` packages end to end: **one DB handle → package 
 
 ```ts
 import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/entity-id/drizzle";
-import { createCredentialsTable, createRefreshTokenTable } from "@eristack/jwt-auth/drizzle";
-import { createIdempotencyTables } from "@eristack/idempotency/drizzle";
+import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
+import { createCredentialsTable, createRefreshTokenTable } from "@eristack/access/jwt-auth/drizzle";
+import { createIdempotencyTables } from "@eristack/runtime/idempotency/drizzle";
 
 export const users = sqliteTable("users", {
   id: entityIdColumn("sqlite", "id").primaryKey(),
@@ -40,7 +40,7 @@ export const orders = sqliteTable(
 );
 ```
 
-Postgres: same factories with `"pgsql"` and `pgTable`. Generate migrations with `drizzle-kit` (`@eristack/drizzle-kit-helpers` for config).
+Postgres: same factories with `"pgsql"` and `pgTable`. Generate migrations with `drizzle-kit` (`@eristack/drizzle/kit-helpers` for config).
 
 ## DB boot (`src/db/client.ts`)
 
@@ -59,13 +59,13 @@ export function bootAppDatabase(sqlitePath = process.env.SQLITE_PATH) {
 
 ```ts
 import express from "express";
-import { createLogger } from "@eristack/logger";
-import { createLoggerMiddleware } from "@eristack/logger/express";
-import { createJwtAuth } from "@eristack/jwt-auth";
-import { createDrizzleCredentialStore, createDrizzleRefreshTokenStore } from "@eristack/jwt-auth/drizzle";
-import { createExpressRequireAuth, createJwtAuthRouter, type AuthedRequest } from "@eristack/jwt-auth/express";
-import { createIdempotencyGuard } from "@eristack/idempotency";
-import { createDrizzleIdempotencyStore } from "@eristack/idempotency/drizzle";
+import { createLogger } from "@eristack/runtime/logger";
+import { createLoggerMiddleware } from "@eristack/runtime/logger/express";
+import { createJwtAuth } from "@eristack/access/jwt-auth";
+import { createDrizzleCredentialStore, createDrizzleRefreshTokenStore } from "@eristack/access/jwt-auth/drizzle";
+import { createExpressRequireAuth, createJwtAuthRouter, type AuthedRequest } from "@eristack/access/jwt-auth/express";
+import { createIdempotencyGuard } from "@eristack/runtime/idempotency";
+import { createDrizzleIdempotencyStore } from "@eristack/runtime/idempotency/drizzle";
 import { bootAppDatabase } from "./db/client.js";
 import * as schema from "./db/schema.js";
 import { createOrdersRouter } from "./orders/router.js";
@@ -105,7 +105,7 @@ The app writes the joins and aggregates once as a Drizzle subquery; `executeDriz
 
 ```ts
 // src/orders/grid.ts — shared with the React client (export from a shared package or duplicate the schema object only)
-import type { DataGridSchema } from "@eristack/data-grid";
+import type { DataGridSchema } from "@eristack/runtime/data-grid";
 export const orderGridSchema = {
   fields: [
     { name: "number", type: "string", filterable: true, sortable: true, searchable: true },
@@ -120,8 +120,8 @@ export const orderGridSchema = {
 
 // src/orders/list-orders.ts
 import { eq } from "drizzle-orm";
-import { columnsFromSource, executeDrizzleList } from "@eristack/data-grid/drizzle";
-import { Money, formatMoney } from "@eristack/money";
+import { columnsFromSource, executeDrizzleList } from "@eristack/runtime/data-grid/drizzle";
+import { Money, formatMoney } from "@eristack/primitives/money";
 
 export function listOrders(db: AppDb, query: DataGridQuery) {
   const source = db
@@ -141,9 +141,9 @@ export function listOrders(db: AppDb, query: DataGridQuery) {
 ```ts
 // src/orders/router.ts
 import { Router, type Request } from "express";
-import { createDataGridMiddleware, toDataGridBody, toDataGridErrorResponse, applyRestResponse } from "@eristack/data-grid/express";
-import { wrapIdempotentHandler } from "@eristack/idempotency/express";
-import { createExpressRequireAuth, type AuthedRequest } from "@eristack/jwt-auth/express";
+import { createDataGridMiddleware, toDataGridBody, toDataGridErrorResponse, applyRestResponse } from "@eristack/runtime/data-grid/express";
+import { wrapIdempotentHandler } from "@eristack/runtime/idempotency/express";
+import { createExpressRequireAuth, type AuthedRequest } from "@eristack/access/jwt-auth/express";
 
 export function createOrdersRouter({ db, jwtAuth, idempotencyGuard }: Deps): Router {
   const router = Router();
@@ -174,7 +174,7 @@ export function createOrdersRouter({ db, jwtAuth, idempotencyGuard }: Deps): Rou
 
 ```ts
 import { eq } from "drizzle-orm";
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 export async function createOrder(db: AppDb, input: { customerId: string; idempotencyKey: string }) {
   const existing = await findByKey(db, input.idempotencyKey);
@@ -193,7 +193,7 @@ export async function createOrder(db: AppDb, input: { customerId: string; idempo
 // isUniqueViolation: sqlite code SQLITE_CONSTRAINT_UNIQUE; postgres code "23505".
 ```
 
-Use `@eristack/doc-number` instead of the `ORD-<id>` placeholder for real document numbers.
+Use `@eristack/business/doc-number` instead of the `ORD-<id>` placeholder for real document numbers.
 
 ## Nest variant
 
@@ -202,9 +202,9 @@ The app's `DatabaseModule` provides the DB under an app token; package modules t
 ```ts
 import { Module } from "@nestjs/common";
 import { APP_INTERCEPTOR } from "@nestjs/core";
-import { LoggerModule, LoggingInterceptor } from "@eristack/logger/nest";
-import { JwtAuthModule } from "@eristack/jwt-auth/nest";
-import { DataGridModule } from "@eristack/data-grid/nest";
+import { LoggerModule, LoggingInterceptor } from "@eristack/runtime/logger/nest";
+import { JwtAuthModule } from "@eristack/access/jwt-auth/nest";
+import { DataGridModule } from "@eristack/runtime/data-grid/nest";
 
 @Module({
   imports: [
@@ -229,7 +229,7 @@ import { DataGridModule } from "@eristack/data-grid/nest";
 export class AppModule {}
 ```
 
-Controllers protect routes with `@UseGuards(JwtAuthGuard)` from `@eristack/jwt-auth/nest` and read the parsed grid query via `@eristack/data-grid/nest` (`#jwt-auth-adapters`, `#data-grid-adapters`).
+Controllers protect routes with `@UseGuards(JwtAuthGuard)` from `@eristack/access/jwt-auth/nest` and read the parsed grid query via `@eristack/runtime/data-grid/nest` (`#jwt-auth-adapters`, `#data-grid-adapters`).
 
 ## React client
 
@@ -237,9 +237,9 @@ The app owns the base URL, token storage, and `QueryClient`; providers come from
 
 ```tsx
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createJwtAuthClient, createLocalStorageTokenStorage } from "@eristack/jwt-auth/client";
-import { JwtAuthProvider, useJwtAuth } from "@eristack/jwt-auth/react";
-import { createIdempotencyClientFetch } from "@eristack/idempotency/client";
+import { createJwtAuthClient, createLocalStorageTokenStorage } from "@eristack/access/jwt-auth/client";
+import { JwtAuthProvider, useJwtAuth } from "@eristack/access/jwt-auth/react";
+import { createIdempotencyClientFetch } from "@eristack/runtime/idempotency/client";
 
 const auth = createJwtAuthClient({
   baseUrl: () => import.meta.env.VITE_API_BASE_URL ?? "",
@@ -274,14 +274,20 @@ function useCreateOrder() {
 }
 ```
 
-List screens serialize grid state with `@eristack/data-grid` search-param helpers (`#data-grid-core`) and render with `@eristack/list-shell` + `@eristack/filter-builder` (`#ui-package-stack`).
+List screens serialize grid state with `@eristack/runtime/data-grid` search-param helpers (`#data-grid-core`) and render with `@eristack/ui/list-shell` + `@eristack/ui/filter-builder` (`#ui-package-stack`).
 
 ## Before a backend exists
 
-Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-then-backend`), then swap the base URL. Document totals in Backseat handlers still go through `@eristack/qups` / `@eristack/money` — never `Number(line.total)` sums.
+Prototype the same routes in the browser with `@eristack/backseat` (`#backseat-then-backend`), then swap the base URL. Document totals in Backseat handlers still go through `@eristack/business/qups` / `@eristack/primitives/money` — never `Number(line.total)` sums.
 
 ## Tests
 
 - Persistence: boot the real schema on SQLite (`bootAppDatabase(":memory:")` with `APP_DB_DIALECT=sqlite`) and exercise the store-backed routes with `supertest` or direct handler calls.
 - Idempotency: send the same `Idempotency-Key` twice → one row, same body; two keys racing → one row via UNIQUE.
 - Do not swap in `/testing` memory stores for the production path test.
+
+
+
+
+
+

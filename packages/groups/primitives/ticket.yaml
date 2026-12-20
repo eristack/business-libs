@@ -1,0 +1,33 @@
+package: "@eristack/primitives"
+title: primitives
+maintainers:
+  - support@eristack.dev
+scope: >
+  Pure TypeScript ERP primitives: money, percent, fraction, timestamp, UOM, dimension, geo,
+  party fields (address, phone, email, person, contact), checksum, entity-id, currency-pair,
+  business and fiscal calendars, payment-instrument display types. Import by subpath only.
+outOfScope: >
+  Business documents, stock/GL, auth, HTTP routers beyond adapter subpaths, registry datasets
+  (iso-3166, id-wilayah), and cross-primitive runtime coupling in core layers.
+skills:
+  - money-amounts
+  - money-ledger
+  - money-adapters
+  - percent-core
+  - fraction-core
+  - timestamp-core
+  - timestamp-adapters
+  - uom-core
+  - dimension-core
+  - geo-core
+  - address-core
+  - phone-core
+  - email-address-core
+  - person-core
+  - contact-core
+  - checksum-core
+  - entity-id-core
+  - currency-pair-core
+  - business-calendar-core
+  - fiscal-calendar-core
+  - payment-instrument-core

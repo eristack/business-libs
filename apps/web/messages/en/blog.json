@@ -1,0 +1,11 @@
+{
+  "blog": {
+    "pageLabel": "Blog",
+    "title": "Writing.",
+    "subtitle": "Long-form posts for teams evaluating @eristack — not changelog noise.",
+    "readMore": "Read post",
+    "backToBlog": "Back to blog",
+    "englishOnly": "English only",
+    "empty": "No posts yet."
+  }
+}

@@ -8,31 +8,66 @@ import { visit } from "unist-util-visit";
 import type { Root } from "hast";
 import { ProseWithCopy } from "@/components/docs/prose-with-copy";
 import { codeTheme } from "@/lib/code-theme";
+import {
+  buildDocIndex,
+  localeDocHref,
+  resolveDocLink,
+} from "@/lib/doc-links.mjs";
 import { rehypeDocsCallouts } from "@/lib/rehype-docs-callouts";
 import { rehypeDocsDiagram } from "@/lib/rehype-docs-diagram";
+import { rehypeProseHeadingAnchors } from "@/lib/rehype-prose-heading-anchors";
 import { cn } from "@/lib/cn";
+import siteDataJson from "@/generated/site-data.json";
+import type { AppLocale } from "@/i18n/routing";
 
-function rewriteDocHref(href: string, packageSlug?: string) {
-  if (!packageSlug) return href;
-  if (href.startsWith("http") || href.startsWith("#") || href.startsWith("/")) {
-    return href;
-  }
+const docLinkIndex = buildDocIndex(siteDataJson);
+const brokenLinkWarnings = new Set<string>();
 
-  const cleaned = href.replace(/^\.\//, "").replace(/\.md$/, "");
-  if (cleaned === "index" || cleaned === "") {
-    return `/docs/${packageSlug}`;
-  }
-  return `/docs/${packageSlug}/${cleaned}`;
-}
+type RehypeDocLinkContext = {
+  packageSlug?: string;
+  docSlug?: string;
+  locale?: AppLocale;
+};
 
-function rehypeRewriteDocLinks(packageSlug?: string) {
+function rehypeRewriteDocLinks(context: RehypeDocLinkContext) {
+  const { packageSlug, docSlug, locale } = context;
   return (tree: Root) => {
-    if (!packageSlug) return;
+    if (!packageSlug || !docSlug) return;
     visit(tree, "element", (node) => {
       if (node.tagName !== "a") return;
       const href = node.properties?.href;
       if (typeof href !== "string") return;
-      node.properties.href = rewriteDocHref(href, packageSlug);
+
+      const resolved = resolveDocLink({
+        href,
+        packageSlug,
+        docSlug,
+        index: docLinkIndex,
+      });
+
+      if (resolved.kind === "external") {
+        if (href.startsWith("http")) {
+          node.properties.target = "_blank";
+          node.properties.rel = ["noreferrer"];
+        }
+        return;
+      }
+
+      if (resolved.kind === "broken") {
+        const key = `${packageSlug}/${docSlug}:${href}`;
+        if (!brokenLinkWarnings.has(key)) {
+          brokenLinkWarnings.add(key);
+          console.warn(
+            `[doc-links] broken link in ${packageSlug}/${docSlug}: ${href} (${resolved.reason})`,
+          );
+        }
+        node.tagName = "span";
+        delete node.properties.href;
+        return;
+      }
+
+      const localized = localeDocHref(resolved, locale) ?? resolved.path;
+      node.properties.href = localized;
       if (String(node.properties.href).startsWith("http")) {
         node.properties.target = "_blank";
         node.properties.rel = ["noreferrer"];
@@ -41,22 +76,87 @@ function rehypeRewriteDocLinks(packageSlug?: string) {
   };
 }
 
+function normalizeDocHeadingTitle(value: string) {
+  return value
+    .replace(/^@eristack\//i, "")
+    .trim()
+    .toLowerCase();
+}
+
+function rehypeSpecimenCodeFigures() {
+  return (tree: Root) => {
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "figure") return;
+      const props = node.properties ?? {};
+      const isPretty =
+        props.dataRehypePrettyCodeFigure !== undefined ||
+        props["data-rehype-pretty-code-figure"] !== undefined;
+      if (!isPretty) return;
+
+      const existing = props.className;
+      const classes: string[] = [];
+      if (Array.isArray(existing)) {
+        for (const item of existing) classes.push(String(item));
+      } else if (existing != null) {
+        classes.push(String(existing));
+      }
+      node.properties = {
+        ...props,
+        className: [...new Set([...classes, "specimen", "docs-code-block"])],
+      };
+    });
+  };
+}
+
+/** The page header renders the only h1: drop a body h1 that repeats the title, demote any other body h1 (fence-aware). */
+export function stripDuplicateLeadingH1(content: string, pageTitle: string) {
+  const lines = content.split("\n");
+  let inFence = false;
+  let dropped = false;
+  const out: string[] = [];
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      out.push(line);
+      continue;
+    }
+    const h1 = !inFence ? line.match(/^#\s+(.+?)\s*$/) : null;
+    if (!h1) {
+      out.push(line);
+      continue;
+    }
+    if (!dropped && normalizeDocHeadingTitle(h1[1]) === normalizeDocHeadingTitle(pageTitle)) {
+      dropped = true;
+      continue;
+    }
+    out.push(`#${line}`);
+  }
+  return out.join("\n");
+}
+
 type MarkdownProps = {
   content: string;
   packageSlug?: string;
+  docSlug?: string;
+  locale?: AppLocale;
   className?: string;
 };
 
 export async function Markdown({
   content,
   packageSlug,
+  docSlug,
+  locale,
   className,
 }: MarkdownProps) {
+  const linkContext: RehypeDocLinkContext = { packageSlug, docSlug, locale };
+
   const file = await remark()
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSlug)
-    .use(rehypeRewriteDocLinks, packageSlug)
+    .use(rehypeProseHeadingAnchors)
+    .use(rehypeRewriteDocLinks, linkContext)
     .use(rehypeDocsCallouts)
     .use(rehypeDocsDiagram)
     .use(rehypePrettyCode, {
@@ -64,9 +164,10 @@ export async function Markdown({
         dark: codeTheme.dark,
         light: codeTheme.light,
       },
-      keepBackground: true,
+      keepBackground: false,
       defaultLang: "ts",
     })
+    .use(rehypeSpecimenCodeFigures)
     .use(rehypeStringify)
     .process(content);
 

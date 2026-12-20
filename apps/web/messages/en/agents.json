@@ -1,0 +1,27 @@
+{
+  "agents": {
+    "metaTitle": "Built for agents — Eristack",
+    "metaDescription": "Agents guess. We give them contracts.",
+    "title": "Built for agents.",
+    "subtitle": "Agents guess. We give them contracts.",
+    "stats": "{skills} skills across {packages} packages.",
+    "sections": {
+      "entryPoints": "01 / Entry points",
+      "prompt": "02 / A prompt you can paste",
+      "humans": "03 / Humans welcome too"
+    },
+    "entryPoints": {
+      "llmsTitle": "llms.txt",
+      "llmsBody": "A plain index of every package and doc page, with raw markdown for each.",
+      "skillsTitle": "Skills",
+      "skillsBody": "Short, versioned instructions an agent loads before it writes code.",
+      "recipesTitle": "Recipes",
+      "recipesBody": "Product asks like \"login\" or \"invoice totals\" map to the right package before any npm search.",
+      "recipesAction": "Browse docs"
+    },
+    "humans": {
+      "body": "Everything here is ordinary documentation. Agents just get it without the chrome.",
+      "cta": "Read the docs"
+    }
+  }
+}

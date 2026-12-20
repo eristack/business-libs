@@ -1,0 +1,72 @@
+{
+  "work": {
+    "metaTitle": "Work with us — Eristack",
+    "metaDescription": "Erista builds websites, apps, and custom software from Surabaya. Engagements from discovery through handover.",
+    "title": "Work with the team behind Eristack.",
+    "subtitle": "Eristack is built by Erista, a software studio in Surabaya, Indonesia. If you want this level of care in your product, talk to us.",
+    "sectionBuilds": "01 / What Erista builds",
+    "sectionEngagement": "02 / How an engagement works",
+    "sectionTrust": "03 / Why trust it",
+    "buildsHeading": "What Erista builds",
+    "engagementHeading": "How an engagement works",
+    "trustHeading": "Why trust it",
+    "builds": {
+      "websites": {
+        "title": "Websites",
+        "body": "Marketing and product websites."
+      },
+      "mobile": {
+        "title": "Mobile apps",
+        "body": "iOS and Android apps."
+      },
+      "ecommerce": {
+        "title": "E-commerce",
+        "body": "Catalogs, checkout, and fulfillment flows with real money handling."
+      },
+      "custom": {
+        "title": "Custom software",
+        "body": "Internal tools and customer-facing products built around your business."
+      },
+      "takeover": {
+        "title": "Project takeover",
+        "body": "We assess an existing codebase and finish it."
+      },
+      "dedicated": {
+        "title": "Dedicated team",
+        "body": "Engineers embedded with your product team for a defined scope."
+      }
+    },
+    "engagement": {
+      "discovery": {
+        "title": "Discovery",
+        "body": "We map goals, constraints, and what is already in production."
+      },
+      "planning": {
+        "title": "Planning",
+        "body": "We agree on scope, milestones, and how handover will work."
+      },
+      "development": {
+        "title": "Development",
+        "body": "We build in small, reviewable steps."
+      },
+      "handover": {
+        "title": "Handover",
+        "body": "You get the repo, docs, and a clear path to run it without us."
+      }
+    },
+    "trust": {
+      "strip": {
+        "packages": "packages",
+        "docPages": "doc pages",
+        "skills": "agent skills"
+      },
+      "packages": "{packages} open packages, tested against a real database.",
+      "docs": "Documentation and agent skills generated from the code.",
+      "opensource": "Everything on this site is open source."
+    },
+    "closing": {
+      "title": "Want this level of care in your product?",
+      "eristaLink": "erista.id"
+    }
+  }
+}

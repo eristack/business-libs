@@ -27,7 +27,7 @@ Use **lowercase**, **dot-separated** segments, **verb last**. Match Express/Nest
 - **Resource** — entity family the app owns (`orders`, `invoices`, `users`, `settings.formats`)
 - **Action** — coarse verb (`read`, `create`, `update`, `delete`, `post`, `approve`, `manage`)
 
-Document **software** gates (status, outstanding) belong in `@eristack/pbac`, not RBAC.
+Document **software** gates (status, outstanding) belong in `@eristack/access/pbac`, not RBAC.
 
 ## Role bundles
 
@@ -54,5 +54,5 @@ See [http-errors](./http-errors.md).
 
 ## Related
 
-- `@eristack/rbac#rbac-adapters` — `createRequirePermission`
-- `@eristack/rbac#rbac-core` — `definePermission`, `can`
+- `@eristack/access#rbac-adapters` — `createRequirePermission`
+- `@eristack/access#rbac-core` — `definePermission`, `can`

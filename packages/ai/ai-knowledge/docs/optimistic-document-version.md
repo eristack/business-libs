@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # Optimistic document version (expectedVersion)
 
-**Canonical pattern** for ERP document aggregates (job, cost sheet, invoice). **Not** a package — app-owned `version` column + handler check. Distinct from `@eristack/epoch` (cache invalidation only).
+**Canonical pattern** for ERP document aggregates (job, cost sheet, invoice). **Not** a package — app-owned `version` column + handler check. Distinct from `@eristack/runtime/epoch` (cache invalidation only).
 
 Load: `@eristack/ai-knowledge#optimistic-document-version`. For 409 envelope details see [http-errors](./http-errors.md).
 
@@ -19,7 +19,7 @@ Every mutable aggregate carries integer `version` (starts at `1`). Commands incl
 | Mechanism | Purpose |
 | --- | --- |
 | `version` + `expectedVersion` | Write conflict (two editors) |
-| `@eristack/epoch` | TanStack Query cache freshness |
+| `@eristack/runtime/epoch` | TanStack Query cache freshness |
 
 Do not use epoch as a substitute for optimistic locking.
 
@@ -62,7 +62,7 @@ Same shape in Backseat and Express:
 Backseat helpers:
 
 ```ts
-import { jsonError, versionConflict, BackseatVersionConflictError } from "@eristack/backseat";
+import { jsonError, versionConflict, BackseatVersionConflictError } from "@eristack/runtime/store";
 
 return versionConflict("Job was modified");
 throw new BackseatVersionConflictError("Job was modified");
@@ -96,7 +96,7 @@ Typical job PATCH with status action, line recalc elsewhere, epoch bump after co
 ## Backseat handler (Horizon A)
 
 ```ts
-import { jsonError, versionConflict } from "@eristack/backseat";
+import { jsonError, versionConflict } from "@eristack/runtime/store";
 
 async function patchJob(ctx) {
   const { expectedVersion, action, ...patch } = await ctx.json();
@@ -249,10 +249,10 @@ On successful save, replace local state with response body (new `version`).
 
 ### TanStack Query helper
 
-Use `@eristack/backseat/client` so partial saves (print settings, one section) read version from cache, refetch on conflict, and do not throw away in-progress edits:
+Use `@eristack/runtime/store/client` so partial saves (print settings, one section) read version from cache, refetch on conflict, and do not throw away in-progress edits:
 
 ```ts
-import { patchDocumentWithExpectedVersion } from "@eristack/backseat/client";
+import { patchDocumentWithExpectedVersion } from "@eristack/runtime/store/client";
 
 const result = await patchDocumentWithExpectedVersion({
   cached: queryClient.getQueryData(["invoice", id]),
@@ -270,7 +270,7 @@ if (result.ok) queryClient.setQueryData(["invoice", id], result.data);
 ## Related
 
 - [http-errors](./http-errors.md) — unified 409 JSON canon
-- `@eristack/backseat` — `jsonError`, `versionConflict`
+- `@eristack/runtime/store` — `jsonError`, `versionConflict`
 - `@eristack/ai-knowledge#document-lines-erp` — aggregate shapes
-- `@eristack/pbac` — business rules (separate from version conflict)
-- `@eristack/epoch` — list cache after writes
+- `@eristack/access/pbac` — business rules (separate from version conflict)
+- `@eristack/runtime/epoch` — list cache after writes

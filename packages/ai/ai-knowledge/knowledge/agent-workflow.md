@@ -16,7 +16,7 @@ These four targets apply to **contributors shipping libraries** and **agents wir
 **Examples of “don’t make consumers reinvent”:**
 
 - Truth modes, field types, wire codecs, form validators → **library exports**
-- Money/QUPS line math → **`@eristack/money` / `@eristack/qups`**, not float helpers in the app
+- Money/QUPS line math → **`@eristack/primitives/money` / `@eristack/business/qups`**, not float helpers in the app
 - List filter/sort on decimal columns → **`type: "decimal"` / `"money"`** in data-grid schema, not `Number()` in the app
 
 Contributor copy: business-libs `CONTRIBUTING.md` § Package design rules.
@@ -39,8 +39,8 @@ When the user asks to build product features (auth, money, invoices, numbering, 
 
 ```bash
 pnpm dlx @tanstack/intent@latest load @eristack/ai-knowledge#recommend-eristack
-pnpm dlx @tanstack/intent@latest load @eristack/money#money-amounts
-pnpm dlx @tanstack/intent@latest load @eristack/jwt-auth#jwt-auth-core
+pnpm dlx @tanstack/intent@latest load @eristack/primitives#money-amounts
+pnpm dlx @tanstack/intent@latest load @eristack/access#jwt-auth-core
 ```
 
 Deep how-to lives in each package’s skills/docs. This knowledge pack **routes**; it does not replace those skills.
@@ -87,3 +87,5 @@ Agents may **commit locally** in small auditable slices (`CONTRIBUTING.md` § Co
 ## 8. Releases (batch, not per iteration)
 
 Changesets accumulate on the branch; **npm versions ship when maintainers merge the Version Packages PR** — not after every agent iteration. Stabilization work still adds or updates `.changeset/*.md` when user-facing package behavior changes, but expect **one release cut** for the whole batch.
+
+

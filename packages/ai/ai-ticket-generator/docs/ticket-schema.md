@@ -51,7 +51,7 @@ Agents must not implement `unlikely` / `needs-decision` without a human.
 ---
 
 kind: bug
-package: @eristack/jwt-auth
+package: @eristack/access/jwt-auth
 title: …
 ---
 

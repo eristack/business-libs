@@ -1,0 +1,67 @@
+import { defineConfig } from "tsup";
+import { eristackTsupOptions } from "../../../tooling/config/tsup.mjs";
+
+export default defineConfig(
+  eristackTsupOptions({
+    entry: {
+          "api-key/index": "src/api-key/index.ts",
+          "abac/index": "src/abac/index.ts",
+          "abac/express/index": "src/abac/express/index.ts",
+          "abac/nest/index": "src/abac/nest/index.ts",
+          "abac/react/index": "src/abac/react/index.ts",
+          "abac/testing/index": "src/abac/testing/index.ts",          "pbac/index": "src/pbac/index.ts",
+          "pbac/express/index": "src/pbac/express/index.ts",
+          "pbac/nest/index": "src/pbac/nest/index.ts",
+          "pbac/react/index": "src/pbac/react/index.ts",
+          "pbac/testing/index": "src/pbac/testing/index.ts",          "rbac/index": "src/rbac/index.ts",
+          "rbac/drizzle/index": "src/rbac/drizzle/index.ts",
+          "rbac/express/index": "src/rbac/express/index.ts",
+          "rbac/nest/index": "src/rbac/nest/index.ts",
+          "rbac/react/index": "src/rbac/react/index.ts",
+          "rbac/testing/index": "src/rbac/testing/index.ts",          "jwt-auth/index": "src/jwt-auth/index.ts",
+          "jwt-auth/drizzle/index": "src/jwt-auth/drizzle/index.ts",
+          "jwt-auth/rest/index": "src/jwt-auth/rest/index.ts",
+          "jwt-auth/express/index": "src/jwt-auth/express/index.ts",
+          "jwt-auth/nest/index": "src/jwt-auth/nest/index.ts",
+          "jwt-auth/client/index": "src/jwt-auth/client/index.ts",
+          "jwt-auth/react/index": "src/jwt-auth/react/index.ts",
+          "jwt-auth/zod/index": "src/jwt-auth/zod/index.ts",
+          "jwt-auth/testing/index": "src/jwt-auth/testing/index.ts",
+          "jwt-auth/session-grid/index": "src/jwt-auth/session-grid/index.ts",          "oauth/index": "src/oauth/index.ts",
+          "oauth/client/index": "src/oauth/client/index.ts",
+          "oauth/provider/index": "src/oauth/provider/index.ts",
+          "oauth/drizzle/index": "src/oauth/drizzle/index.ts",
+          "oauth/rest/index": "src/oauth/rest/index.ts",
+          "oauth/express/index": "src/oauth/express/index.ts",
+          "oauth/nest/index": "src/oauth/nest/index.ts",
+          "oauth/testing/index": "src/oauth/testing/index.ts",
+          "oauth/zod/index": "src/oauth/zod/index.ts"
+    },
+    external: [
+          "@eristack/runtime/store/adapters",
+          "@eristack/runtime/data-grid",
+          "@eristack/primitives/entity-id",
+          "@eristack/primitives/entity-id/drizzle",
+          "@nestjs/common",
+          "@nestjs/core",
+          "@noble/hashes",
+          "@noble/hashes/scrypt",
+          "@noble/hashes/sha2",
+          "@noble/hashes/utils",
+          "@tanstack/react-form",
+          "@tanstack/react-query",
+          "drizzle-orm",
+          "drizzle-orm/mysql-core",
+          "drizzle-orm/pg-core",
+          "drizzle-orm/sqlite-core",
+          "express",
+          "jose",
+          "react",
+          "reflect-metadata",
+          "rxjs",
+          "zod"
+    ],
+  }),
+);
+
+

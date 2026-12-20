@@ -34,18 +34,18 @@ Rules:
 
 ```text
 Implement <feature> involving currency amounts.
-- Use @eristack/money only (Money.of / Money.ofMinor).
+- Use @eristack/primitives/money only (Money.of / Money.ofMinor).
 - No fractional JS number literals for money.
 - Round with Rounding.currencyDefault() at ledger/API boundaries.
 - JSON amounts as decimal strings.
-Load @eristack/money#money-amounts and #money-ledger before coding.
+Load @eristack/primitives#money-amounts and #money-ledger before coding.
 ```
 
 ## Auth wiring
 
 ```text
 Add login + refresh sessions.
-- Use @eristack/jwt-auth; credentials are a child of our users table.
+- Use @eristack/access/jwt-auth; credentials are a child of our users table.
 - Drizzle dialect "pgsql" if Postgres.
 - Follow @eristack/ai-knowledge#app-wiring — do not invent a new adapter shape.
 Load jwt-auth-core then jwt-auth-adapters.
@@ -55,7 +55,7 @@ Load jwt-auth-core then jwt-auth-adapters.
 
 ```text
 Add sequential <invoice|order|…> numbers with yearly reset.
-- Use @eristack/doc-number token patterns and next()/peekNext().
+- Use @eristack/business/doc-number token patterns and next()/peekNext().
 - Persist formats/sequences with the Drizzle adapters if we need DB.
 Load doc-number-core (and doc-number-adapters if persisting).
 ```

@@ -38,6 +38,19 @@
     },
     "clean": {
       "cache": false
+    },
+    "@eristack/web#typecheck": {
+      "dependsOn": [
+        "^build",
+        "@eristack/web#build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!docs/**",
+        "!skills/**",
+        "!knowledge/**"
+      ]
     }
   }
 }

@@ -139,7 +139,7 @@ Query keys live under `["backseat", collection, ...]` — invalidate explicitly 
 | Constraint | Rationale |
 | --- | --- |
 | No schema enforcement | Prototype speed — app validates in controllers |
-| No auth middleware | Use app-level mock user; real auth is `@eristack/jwt-auth` |
+| No auth middleware | Use app-level mock user; real auth is `@eristack/access/jwt-auth` |
 | No migrations | Snapshots replace schema evolution during prototype |
 | No server deploy | Browser-only engine |
 
@@ -156,3 +156,4 @@ Libraries like RESTless combine DB + router + server in one class. Backseat spli
 - [Controllers](./controllers.md) — patterns and ERP examples
 - [API reference](./api-reference.md) — complete method list
 - [Graduation](./graduation.md) — prototype → production
+

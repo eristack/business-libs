@@ -25,7 +25,7 @@ Frontend-first **fake backend** in the browser — store + router + **your** con
 ## When not to use
 
 - Production persistence → Drizzle + Postgres
-- Auth → `@eristack/jwt-auth`
+- Auth → `@eristack/access/jwt-auth`
 - Rigid CRUD-only assumption → use custom controllers for workflows
 
 ## Package map
@@ -33,16 +33,16 @@ Frontend-first **fake backend** in the browser — store + router + **your** con
 | Import | Use |
 | --- | --- |
 | `@eristack/backseat` | `createBackseat`, types, CRUD helpers |
-| `@eristack/backseat/adapters` | `registerRestLikeRoutes`, REST bridge helpers |
+| `@eristack/runtime/store/adapters` | `registerRestLikeRoutes`, REST bridge helpers |
 | `@eristack/backseat/store` | `createIndexedDbBackseatStore()` — **browser default** |
-| `@eristack/backseat/drizzle` | `createDrizzleBackseatStore` — Horizon B; sqlite needs `runSyncTransaction` + `sqlite` for `atomic()` |
+| `@eristack/runtime/store/drizzle` | `createDrizzleBackseatStore` — Horizon B; sqlite needs `runSyncTransaction` + `sqlite` for `atomic()` |
 | `@eristack/backseat/workshop` | `bootWorkshopServer` — headless API boot (no Vite import) |
-| `@eristack/backseat/express` | `createMapDomainError`, `createErrorCatalog`, `createAsyncHandler` — Horizon B error envelope |
-| `@eristack/backseat/nest` | `createDomainErrorExceptionFilter` — same mapping for Nest |
+| `@eristack/runtime/store/express` | `createMapDomainError`, `createErrorCatalog`, `createAsyncHandler` — Horizon B error envelope |
+| `@eristack/runtime/store/nest` | `createDomainErrorExceptionFilter` — same mapping for Nest |
 | `@eristack/backseat/testing` | Memory store; `assertRoutesSnapshotsEqual`, `assertDataGridEnvelope` for API mirror CI |
 | `@eristack/backseat/react` | Provider, hooks, `BackseatDevtools` |
 | `@eristack/backseat/seeds` | `createErpDemoBackseat()`, `createErpDemoSnapshot()` |
-| `@eristack/backseat/client` | `patchDocumentWithExpectedVersion`, `withExpectedVersion` — optimistic PATCH from TanStack Query cache |
+| `@eristack/runtime/store/client` | `patchDocumentWithExpectedVersion`, `withExpectedVersion` — optimistic PATCH from TanStack Query cache |
 
 ## Default wiring
 
@@ -108,3 +108,5 @@ Reset, re-seed (`createBackseat({ seed })`), insert JSON docs, export/import sna
 Swap `queryFn` to real REST client; keep query keys. Agents read `controllers.ts` + snapshots — **no** shared OpenAPI contract from Backseat.
 
 Full guides: `docs/controllers.md`, `docs/graduation.md`, `docs/api-reference.md`.
+
+

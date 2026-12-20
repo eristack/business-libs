@@ -32,26 +32,26 @@ Cross-cutting companions: [package-relationships](./package-relationships.md), [
 | Layer | Packages |
 | --- | --- |
 | Engine | `@eristack/backseat` IndexedDB + `registerRoute` / `store.atomic()` / `listRoutes()` / `jsonError()` |
-| Auth | `@eristack/jwt-auth/backseat` — see jwt-auth dual-target |
-| Lines / pricing | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
-| Money / dates | `@eristack/money`, `@eristack/timestamp` (wall mode — never `Date` for ETD/due) |
-| Numbers | `@eristack/doc-number` (`timezone` on yearly formats) |
-| Lists | `@eristack/data-grid/backseat` — `executeBackseatList` + `type: wall` |
-| Access | `@eristack/rbac`, `@eristack/abac` (`attrs.assignmentPairMatch`), `@eristack/pbac` |
-| Cache | `@eristack/epoch` — `bumpMany` after writes |
+| Auth | `@eristack/backseat/modules/jwt-auth` — see jwt-auth dual-target |
+| Lines / pricing | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
+| Money / dates | `@eristack/primitives/money`, `@eristack/primitives/timestamp` (wall mode — never `Date` for ETD/due) |
+| Numbers | `@eristack/business/doc-number` (`timezone` on yearly formats) |
+| Lists | `@eristack/backseat/modules/data-grid` — `executeBackseatList` + `type: wall` |
+| Access | `@eristack/access/rbac`, `@eristack/access/abac` (`attrs.assignmentPairMatch`), `@eristack/access/pbac` |
+| Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` on aggregates — `versionConflict()` on PATCH |
-| Workspace | `@eristack/multitab` (optional) |
+| Workspace | `@eristack/ui/multitab` (optional) |
 
 ### Skill load order (Horizon A)
 
 1. `@eristack/ai-knowledge#backseat-then-backend` (this file)
 2. `@eristack/backseat#backseat-core`
-3. `@eristack/qups#qups-line`
-4. `@eristack/money#money-amounts` + `#money-ledger`
-5. `@eristack/doc-number#doc-number-core`
-6. `@eristack/data-grid#data-grid-core`
-7. `@eristack/rbac#rbac-core`, `@eristack/abac#abac-core`, `@eristack/pbac#pbac-core`
-8. `@eristack/timestamp#timestamp-core`, `@eristack/epoch#epoch-core`
+3. `@eristack/business#qups-line`
+4. `@eristack/primitives#money-amounts` + `#money-ledger`
+5. `@eristack/business#doc-number-core`
+6. `@eristack/runtime/data-grid#data-grid-core`
+7. `@eristack/access#rbac-core`, `@eristack/access#abac-core`, `@eristack/access#pbac-core`
+8. `@eristack/primitives#timestamp-core`, `@eristack/runtime/epoch#epoch-core`
 9. `@eristack/ai-knowledge#optimistic-document-version`, `#http-errors`
 
 ### Bootstrap sketch
@@ -63,7 +63,7 @@ Mount pbac + epoch + qups (+ optional jwt) in one call; app routes, doc-number, 
 ```ts
 import { createBackseat } from "@eristack/backseat";
 import { registerHorizonDocumentSpine, loadHorizonASeedV1 } from "@eristack/backseat/seeds";
-import { createPbac } from "@eristack/pbac";
+import { createPbac } from "@eristack/access/pbac";
 
 const api = createBackseat({ store, baseUrl: "/api" });
 const pbac = createPbac();
@@ -82,7 +82,7 @@ await registerHorizonDocumentSpine(api, {
 await api.store.importSnapshot(loadHorizonASeedV1());
 ```
 
-Install optional peers you register (`@eristack/pbac`, `@eristack/epoch`, `@eristack/qups`, `@eristack/jwt-auth`, `@eristack/doc-number`, `@eristack/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
+Install optional peers you register (`@eristack/access/pbac`, `@eristack/runtime/epoch`, `@eristack/business/qups`, `@eristack/access/jwt-auth`, `@eristack/business/doc-number`, `@eristack/runtime/data-grid`). Do **not** add workspace devDeps on `@eristack/backseat` for spine packages — turbo build cycle.
 
 ---
 
@@ -105,7 +105,7 @@ Epoch bumps **after** atomic — separate store. Same order in Express transacti
 Wire one resource end-to-end so graduation keeps behavior:
 
 ```ts
-import { jsonError, versionConflict } from "@eristack/backseat";
+import { jsonError, versionConflict } from "@eristack/runtime/store";
 
 api.registerRoute({
   method: "PATCH",
@@ -144,7 +144,7 @@ Client test: open two tabs, save both → second gets `CONFLICT_VERSION`. See [h
 Enforce Role × Branch × Trade on the **list source**, not only the React sidebar:
 
 ```ts
-import { matchesAssignmentPair } from "@eristack/abac";
+import { matchesAssignmentPair } from "@eristack/access/abac";
 
 executeBackseatList({
   store,
@@ -207,7 +207,7 @@ Document seed ids in README so agents replay PATCH demos consistently.
 
 | Horizon A | Horizon B |
 | --- | --- |
-| `createIndexedDbBackseatStore` | `createDrizzleBackseatStore` (`@eristack/backseat/drizzle`) + `bootWorkshopServer` (`@eristack/backseat/workshop`) |
+| `createIndexedDbBackseatStore` | `createDrizzleBackseatStore` (`@eristack/runtime/store/drizzle`) + `bootWorkshopServer` (`@eristack/backseat/workshop`) |
 | `register*Backseat(api)` | `create*Router` / Nest modules |
 | `executeBackseatList` | `executeDrizzleList` |
 | `withQupsFields` | `withQupsColumns` + migrations |
@@ -215,10 +215,10 @@ Document seed ids in README so agents replay PATCH demos consistently.
 
 Production wiring guides (copy-paste end-to-end):
 
-- `@eristack/jwt-auth` → `docs/wiring-production.md`
-- `@eristack/doc-number` → `docs/wiring-production.md`
-- `@eristack/money` → `docs/wiring-production.md`
-- `@eristack/data-grid` → `docs/wiring-production.md`
+- `@eristack/access/jwt-auth` → `docs/wiring-production.md`
+- `@eristack/business/doc-number` → `docs/wiring-production.md`
+- `@eristack/primitives/money` → `docs/wiring-production.md`
+- `@eristack/runtime/data-grid` → `docs/wiring-production.md`
 
 Load `@eristack/ai-knowledge#upgrading-eristack` for adapter matrix and semver.
 
@@ -232,7 +232,7 @@ Use this when Express proxies the same routes as Backseat (a **workshop mirror**
 
 | Layer | Horizon A | Horizon B (phase 1) |
 | --- | --- | --- |
-| Canonical JSON docs | IndexedDB collections | `backseat_documents` (or app table) via `@eristack/backseat/drizzle` |
+| Canonical JSON docs | IndexedDB collections | `backseat_documents` (or app table) via `@eristack/runtime/store/drizzle` |
 | Register / grid rows | `executeBackseatList` + in-memory joins | Denormalized `*_register_rows` + `executeDrizzleList` |
 | Scope | `assignmentScopePrefilter` on prefilter | `assignmentScopeWhere` AND grid `where` |
 
@@ -265,13 +265,13 @@ const [baseline, candidate] = process.argv.slice(2).map((p) => parseRoutesSnapsh
 assertRoutesSnapshotsEqual(baseline, candidate); // throws with the route diff
 ```
 
-Load `@eristack/backseat/drizzle` + `@eristack/backseat/workshop` for server boot; `@eristack/backseat/testing` for snapshot diff and grid envelope asserts.
+Load `@eristack/runtime/store/drizzle` + `@eristack/backseat/workshop` for server boot; `@eristack/backseat/testing` for snapshot diff and grid envelope asserts.
 
 ### Domain document store port
 
-Hexagonal use cases should depend on **`CollectionDocumentStore`** (alias `DocumentStore`) — same methods as `BackseatStore` list/get/create/update/delete/`atomic`. Import types from `@eristack/backseat` or `@eristack/backseat/ports`; wire `createDrizzleBackseatStore` / IndexedDB as adapters. Do not fork `TransactionalStore` shapes in app domain.
+Hexagonal use cases should depend on **`CollectionDocumentStore`** (alias `DocumentStore`) — same methods as `BackseatStore` list/get/create/update/delete/`atomic`. Import types from `@eristack/runtime/store`; wire `createDrizzleBackseatStore` / IndexedDB as adapters. Do not fork `TransactionalStore` shapes in app domain.
 
-Dual-target React transport: `createWorkshopClient` from `@eristack/backseat/client` (`mode: 'backseat' | 'express'`).
+Dual-target React transport: `createWorkshopClient` from `@eristack/runtime/store/client` (`mode: 'backseat' | 'express'`).
 
 ### Drizzle app spine bundle (maintainer ADR)
 
@@ -296,7 +296,7 @@ A single “bootstrap all ERP tables” export is **not** shipped yet — compos
 
 For job/cost-sheet/invoice products, **do not** default to:
 
-- `@eristack/stock-movement`, `@eristack/valuations`, `@eristack/financial-ledger`
+- `@eristack/business/stock-movement`, `@eristack/business/valuations`, `@eristack/business/financial-ledger`
 - Vertical `@eristack/feature-*` packages — apps compose the spine
 
 Add inventory/GL only when product goals explicitly include warehouse or accounting.
@@ -307,7 +307,7 @@ Add inventory/GL only when product goals explicitly include warehouse or account
 
 | Don't | Do |
 | --- | --- |
-| `new Date(wall.local)` for filters | `type: wall` + `@eristack/timestamp` |
+| `new Date(wall.local)` for filters | `type: wall` + `@eristack/primitives/timestamp` |
 | Sequential `store.create` for job + cost sheet | `store.atomic()` |
 | Scope only in UI nav | `prefilter` / ABAC on list + get |
 | Duplicate QUPS field names in IndexedDB | `withQupsFields(line)` |

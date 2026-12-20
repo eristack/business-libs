@@ -10,19 +10,19 @@ Load: `@eristack/ai-knowledge#document-lines-erp` · Package map: [package-relat
 
 | Concern | Package |
 | --- | --- |
-| Lines / GP | `@eristack/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
-| Grid keyboard | `@eristack/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
-| Money / FX | `@eristack/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
-| Document numbers | `@eristack/doc-number` — `{YYYY}` + optional `scope` per branch |
-| Lists | `@eristack/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
-| Status rules | `@eristack/pbac` — `documents.transitions()` |
-| Access | `@eristack/rbac` + `@eristack/abac` (`assignmentPairMatch`) |
+| Lines / GP | `@eristack/business/qups` — `calculateLine`, `patchLine`, `applyCellPatch`, `withQupsFields` |
+| Grid keyboard | `@eristack/ui/spreadsheet-operator` — active cell / Enter / Tab; not xlsx (`spreadsheet-render`) |
+| Money / FX | `@eristack/primitives/money` — strings only; `convertAtQuotePerBase` for quote-per-base |
+| Document numbers | `@eristack/business/doc-number` — `{YYYY}` + optional `scope` per branch |
+| Lists | `@eristack/runtime/data-grid` — `type: wall`, `executeBackseatList` / `executeDrizzleList` |
+| Status rules | `@eristack/access/pbac` — `documents.transitions()` |
+| Access | `@eristack/access/rbac` + `@eristack/access/abac` (`assignmentPairMatch`) |
 | Mock API | `@eristack/backseat` — `atomic()`, `listRoutes()`, `jsonError()` |
-| Dates | `@eristack/timestamp` — wall mode for ETD/due; instant for posted_at |
-| Cache | `@eristack/epoch` — `bumpMany` after writes |
+| Dates | `@eristack/primitives/timestamp` — wall mode for ETD/due; instant for posted_at |
+| Cache | `@eristack/runtime/epoch` — `bumpMany` after writes |
 | Version | App `version` + `expectedVersion` on PATCH |
 
-**Do not default:** `@eristack/stock-movement`, `@eristack/valuations`, `@eristack/financial-ledger` unless inventory/accounting is in scope.
+**Do not default:** `@eristack/business/stock-movement`, `@eristack/business/valuations`, `@eristack/business/financial-ledger` unless inventory/accounting is in scope.
 
 ---
 
@@ -82,7 +82,7 @@ const next = applyCellPatch(line, "unitPrice", edited);
 const calculated = calculateLine(next, { truthMode: "unitPrice" });
 ```
 
-Keyboard / active cell: `@eristack/spreadsheet-operator` emits commit; then `applyCellPatch` as above. Do not copy arrow-key logic into the app.
+Keyboard / active cell: `@eristack/ui/spreadsheet-operator` emits commit; then `applyCellPatch` as above. Do not copy arrow-key logic into the app.
 
 On document save (header + lines array):
 
@@ -103,7 +103,7 @@ POST /jobs               → { header fields }
 ```
 
 ```ts
-import { generateEntityId } from "@eristack/entity-id";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 
 await api.store.atomic(async (tx) => {
   const jobId = generateEntityId();
@@ -159,8 +159,8 @@ Epoch bumps **after** atomic — separate store.
 ## List with wall ETD + ABAC scope
 
 ```ts
-import { executeBackseatList } from "@eristack/data-grid/backseat";
-import { matchesAssignmentPair } from "@eristack/abac";
+import { executeBackseatList } from "@eristack/backseat/modules/data-grid";
+import { matchesAssignmentPair } from "@eristack/access/abac";
 
 const result = await executeBackseatList({
   store: api.store,
@@ -265,7 +265,7 @@ Package-specific production guides:
 Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tables.
 
 - Add nullable `attachmentFileId` (uuid) or `attachmentFileRef` (jsonb `FileRef` v1) on your header table.
-- Upload via `@eristack/file-manager` presign flow; persist returned `FileRef` on save.
+- Upload via `@eristack/files/file-manager` presign flow; persist returned `FileRef` on save.
 - **Preview:** `resolveDownloadUrl(fileId)` (no options) — safe for `<img src>`. **Download:** `{ downloadFilename }` or `GET /files/:id/download-url?downloadFilename=` — do not default attachment on every URL.
 - Horizon A: `registerFileManagerBackseat` + same `dbName` as jwt-auth/doc-number IndexedDB factories.
 
@@ -276,4 +276,10 @@ Store **metadata in Postgres**, bytes in **S3** — not BLOB columns on line tab
 - [backseat-then-backend](./backseat-then-backend.md) — Horizon A → B
 - [optimistic-document-version](./optimistic-document-version.md) — `expectedVersion` / 409
 - [http-errors](./http-errors.md) — unified error envelope
-- `@eristack/qups#qups-line`, `@eristack/pbac#pbac-core`
+- `@eristack/business#qups-line`, `@eristack/access#pbac-core`
+
+
+
+
+
+

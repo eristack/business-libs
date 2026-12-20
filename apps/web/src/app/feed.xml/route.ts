@@ -1,28 +1,32 @@
-import { listBlogPosts } from "@/lib/blog";
+import { getBlogStore } from "@/lib/blog";
+import { absoluteSiteUrl, localePath } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 export async function GET() {
-  const posts = listBlogPosts();
-  const base = siteConfig.url.replace(/\/$/, "");
+  const store = getBlogStore();
+  const posts = await store.list("en");
 
   const items = posts
-    .map(
-      (post) => `
+    .map((post) => {
+      const link = absoluteSiteUrl(localePath("en", `blog/${post.slug}`));
+      return `
     <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${base}${post.href}</link>
-      <guid>${base}${post.href}</guid>
+      <link>${link}</link>
+      <guid>${link}</guid>
       <pubDate>${post.date ? new Date(post.date).toUTCString() : new Date().toUTCString()}</pubDate>
       <description>${escapeXml(post.description)}</description>
-    </item>`,
-    )
+    </item>`;
+    })
     .join("");
+
+  const channelLink = absoluteSiteUrl(localePath("en", "blog"));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
     <title>${escapeXml(siteConfig.name)} Blog</title>
-    <link>${base}/blog</link>
+    <link>${channelLink}</link>
     <description>${escapeXml(siteConfig.description)}</description>
     ${items}
   </channel>
