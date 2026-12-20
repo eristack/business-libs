@@ -23,6 +23,106 @@
   },
   "meta": {
     "homeTitle": "Eristack — Library bisnis enterprise untuk TypeScript",
-    "homeDescription": "Library enterprise open source untuk money, timestamp, auth, document number, upload file S3, workflow AI, dan blok domain lain yang biasanya harus dibangun ulang di setiap stack bisnis."
+    "homeDescription": "Library enterprise open source untuk money, timestamp, auth, document number, upload file S3, workflow AI, dan blok domain lain yang biasanya harus dibangun ulang di setiap stack bisnis.",
+    "philosophyTitle": "Cara kami membangun — Eristack",
+    "philosophyDescription": "Empat keyakinan dan tiga tradeoff jujur di balik library bisnis TypeScript Eristack."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Open source · TypeScript · oleh Erista",
+      "title": "Bagian membosankan dari software bisnis, dikerjakan sekali dengan benar.",
+      "subtitle": "Money, auth, ledger, document number. {packages} package dan {subpaths} entry point, diuji pada database nyata, ditulis agar manusia dan AI agent bisa memakainya tanpa menebak.",
+      "getStarted": "Mulai",
+      "viewGithub": "Lihat di GitHub"
+    },
+    "proof": {
+      "packages": "package",
+      "entryPoints": "entry point",
+      "docPages": "halaman docs",
+      "skills": "agent skill",
+      "footnote": "Dibuat dari repositori pada setiap build."
+    },
+    "problem": {
+      "title": "Setiap tim ERP membangun ulang matematika ledger yang sama.",
+      "body": "Pembulatan yang meleset satu sen. Refresh token yang tidak pernah dirotasi. Document number yang bentrok. Agent menyalin literal float dari Stack Overflow. Bugnya terasa familiar karena kodenya juga familiar.",
+      "commonLabel": "Umum",
+      "eristackLabel": "Eristack"
+    },
+    "targets": {
+      "cheap": {
+        "title": "Murah diimplementasi",
+        "description": "Selesaikan integrasi dalam beberapa file: satu skill, satu panduan, satu halaman adapter opsional."
+      },
+      "predictable": {
+        "title": "Prediktif",
+        "description": "Core yang sama di form, API, dan tes. Money string-first, default eksplisit, tanpa koersi diam-diam."
+      },
+      "reliable": {
+        "title": "Andal",
+        "description": "Drizzle dan database nyata secara default, integration test nyata, ledger hash-chained di mana audit penting."
+      },
+      "boundaries": {
+        "title": "Batas jelas",
+        "description": "Kami mengekspor apa yang biasanya Anda salin. Aplikasi Anda punya tabel, UX, dan aturan produk sendiri."
+      }
+    },
+    "packages": {
+      "title": "{packages} package. Pilih yang Anda butuhkan."
+    },
+    "agents": {
+      "title": "Ditulis untuk manusia dan agent.",
+      "body": "Setiap package menyertakan skill dan recipe yang coding agent muat sebelum menulis kode, agar mereka memakai library ini alih-alih menciptakan ulang.",
+      "skillsCount": "{skills} agent skill"
+    },
+    "closing": {
+      "useIt": {
+        "title": "Pakai",
+        "body": "Mulai dari docs. Semuanya terbuka dan gratis.",
+        "button": "Baca docs"
+      },
+      "workWith": {
+        "title": "Kerja sama dengan tim di baliknya",
+        "body": "Eristack dibangun oleh Erista. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami."
+      },
+      "sponsor": "Sponsor atau kontribusi"
+    }
+  },
+  "philosophy": {
+    "title": "Cara kami membangun.",
+    "intro": "Empat keyakinan dan tiga tradeoff jujur.",
+    "tenetsHeading": "Keyakinan",
+    "tradeoffsHeading": "Tradeoff",
+    "tenets": {
+      "one": {
+        "title": "Kebenaran bisnis di atas API yang pintar",
+        "body": "Money, session, dan kredensial punya hukumnya. Kami memilih benar dan membosankan, bukan yang pintar."
+      },
+      "two": {
+        "title": "Inject, jangan absorb",
+        "body": "Adapter memakai database, host, storage, dan rahasia Anda. Package tidak pernah memuat env atau membuka koneksi untuk Anda."
+      },
+      "three": {
+        "title": "Library, bukan platform",
+        "body": "Kami mengirim library yang tajam. Keputusan produk, UI chrome, dan infrastruktur tetap di aplikasi Anda."
+      },
+      "four": {
+        "title": "Dokumentasikan kontraknya",
+        "body": "Panduan hidup di samping kode. Jika perilaku tidak tertulis, berarti belum selesai. Rilis disengaja, berversi, dan dijelaskan."
+      }
+    },
+    "tradeoffs": {
+      "opinionated": {
+        "title": "Stack yang opinionated",
+        "body": "TypeScript, Drizzle, TanStack. Kami tidak mengejar setiap framework."
+      },
+      "early": {
+        "title": "Versi awal",
+        "body": "Package masih 0.x. Pin range, baca changelog. Perubahan breaking dikirim dengan pemetaan tertulis dari yang lama ke yang baru."
+      },
+      "product": {
+        "title": "Produk milik Anda",
+        "body": "Kami mengirim primitif dan kapabilitas, bukan ERP lengkap. Tabel dan kebijakan tetap milik Anda."
+      }
+    }
   }
 }
