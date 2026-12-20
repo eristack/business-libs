@@ -3,10 +3,10 @@
 Run ONLY after the new groups are published at 0.1.0 and each old package has its last release.
 
 ```sh
-npm deprecate "@eristack/doc-number@*" "Moved to @eristack/business, @eristack/backseat. See @eristack/ai-knowledge#upgrading-eristack."
+npm deprecate "@eristack/doc-number@*" "Moved to @eristack/business/doc-number (Backseat adapter: @eristack/backseat/modules/doc-number). See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/doc-transitions@*" "Moved to @eristack/business. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/financial-ledger@*" "Moved to @eristack/business. See @eristack/ai-knowledge#upgrading-eristack."
-npm deprecate "@eristack/qups@*" "Moved to @eristack/business, @eristack/backseat. See @eristack/ai-knowledge#upgrading-eristack."
+npm deprecate "@eristack/qups@*" "Moved to @eristack/business/qups (Backseat adapter: @eristack/backseat/modules/qups). See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/rounding-policy@*" "Moved to @eristack/business. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/stock-movement@*" "Moved to @eristack/business. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/tax@*" "Moved to @eristack/business. See @eristack/ai-knowledge#upgrading-eristack."
@@ -33,10 +33,10 @@ npm deprecate "@eristack/person@*" "Moved to @eristack/primitives. See @eristack
 npm deprecate "@eristack/phone@*" "Moved to @eristack/primitives. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/timestamp@*" "Moved to @eristack/primitives. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/uom@*" "Moved to @eristack/primitives. See @eristack/ai-knowledge#upgrading-eristack."
-npm deprecate "@eristack/abac@*" "Moved to @eristack/access, @eristack/backseat. See @eristack/ai-knowledge#upgrading-eristack."
+npm deprecate "@eristack/abac@*" "Moved to @eristack/access/abac (Backseat adapter: @eristack/backseat/modules/abac). See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/api-key@*" "Moved to @eristack/access. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/comms@*" "Moved to @eristack/messaging. See @eristack/ai-knowledge#upgrading-eristack."
-npm deprecate "@eristack/data-grid@*" "Moved to @eristack/runtime, @eristack/backseat. See @eristack/ai-knowledge#upgrading-eristack."
+npm deprecate "@eristack/data-grid@*" "Moved to @eristack/runtime/data-grid (Backseat adapter: @eristack/backseat/modules/data-grid). See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/email-template@*" "Moved to @eristack/messaging. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/epoch@*" "Moved to @eristack/runtime, @eristack/backseat. See @eristack/ai-knowledge#upgrading-eristack."
 npm deprecate "@eristack/file-manager@*" "Moved to @eristack/files, @eristack/backseat. See @eristack/ai-knowledge#upgrading-eristack."
