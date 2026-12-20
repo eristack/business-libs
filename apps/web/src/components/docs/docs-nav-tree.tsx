@@ -1,5 +1,6 @@
 "use client";
 
+import { folderLabel } from "@/lib/labels";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { DocNavSection } from "@/lib/docs";
@@ -126,7 +127,7 @@ export function DocsNavTree({
                 "outline-none focus-visible:ring-2 focus-visible:ring-ring",
               )}
             >
-              <span className={summaryClass}>{section.label}</span>
+              <span className={summaryClass}>{folderLabel(section.label)}</span>
               <span className="type-data text-muted group-open:hidden">+</span>
               <span className="type-data hidden text-muted group-open:inline">−</span>
             </summary>
