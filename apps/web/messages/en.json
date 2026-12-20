@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "docs": "Docs",
+    "philosophy": "Philosophy",
+    "blog": "Blog",
+    "community": "Community",
+    "roadmap": "Roadmap",
+    "menu": "Menu",
+    "locale": "Language"
+  },
+  "footer": {
+    "builtByErista": "Built by Erista",
+    "github": "GitHub",
+    "npm": "npm"
+  },
+  "cta": {
+    "workWithErista": "Work with Erista"
+  },
+  "common": {
+    "siteName": "Eristack",
+    "localeEn": "English",
+    "localeId": "Bahasa Indonesia"
+  },
+  "meta": {
+    "homeTitle": "Eristack — Enterprise business libraries for TypeScript",
+    "homeDescription": "Open enterprise libraries for money, timestamps, auth, document numbers, S3 file uploads, AI workflow, and the other domain building blocks business stacks take for granted."
+  }
+}

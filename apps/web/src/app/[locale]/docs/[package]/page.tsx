@@ -3,7 +3,7 @@ import { DocsArticle } from "@/components/docs/docs-article";
 import { getDoc, isDocPackageSlug, listDocs } from "@/lib/docs";
 
 type PageProps = {
-  params: Promise<{ package: string }>;
+  params: Promise<{ locale: string; package: string }>;
 };
 
 export async function generateMetadata({ params }: PageProps) {

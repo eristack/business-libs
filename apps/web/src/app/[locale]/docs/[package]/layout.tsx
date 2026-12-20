@@ -11,7 +11,7 @@ import { packages } from "@/lib/site";
 
 type DocsPackageLayoutProps = {
   children: React.ReactNode;
-  params: Promise<{ package: string }>;
+  params: Promise<{ locale: string; package: string }>;
 };
 
 export default async function DocsPackageLayout({

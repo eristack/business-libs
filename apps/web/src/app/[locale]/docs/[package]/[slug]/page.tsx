@@ -10,7 +10,7 @@ import {
 import { packages } from "@/lib/site";
 
 type PageProps = {
-  params: Promise<{ package: string; slug: string }>;
+  params: Promise<{ locale: string; package: string; slug: string }>;
 };
 
 export async function generateStaticParams() {

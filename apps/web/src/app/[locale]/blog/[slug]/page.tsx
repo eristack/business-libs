@@ -5,7 +5,7 @@ import { getBlogPost, listBlogPosts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export async function generateStaticParams() {

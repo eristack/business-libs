@@ -1,5 +1,8 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const repoRoot = path.join(__dirname, "../..");
 
@@ -9,27 +12,27 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/relationship",
-        destination: "/",
+        destination: "/en",
         permanent: true,
       },
       {
         source: "/support-us",
-        destination: "/sponsor",
+        destination: "/en/sponsor",
         permanent: true,
       },
       {
         source: "/start",
-        destination: "/get-started",
+        destination: "/en/get-started",
         permanent: true,
       },
     ];
   },
   outputFileTracingIncludes: {
-    "/blog": ["./content/blog/**/*"],
-    "/blog/[slug]": ["./content/blog/**/*"],
-    "/docs/[package]": ["../../packages/**/docs/**/*"],
-    "/docs/[package]/[slug]": ["../../packages/**/docs/**/*"],
+    "/[locale]/blog": ["./content/blog/**/*"],
+    "/[locale]/blog/[slug]": ["./content/blog/**/*"],
+    "/[locale]/docs/[package]": ["../../packages/**/docs/**/*"],
+    "/[locale]/docs/[package]/[slug]": ["../../packages/**/docs/**/*"],
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

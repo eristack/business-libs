@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 /* Semantic surfaces — soft light, default dark */
 :root {
@@ -30,10 +31,24 @@
 }
 
 @theme {
-  --color-primary: var(--brand-primary);
+  --color-background: var(--canvas);
+  --color-card: var(--surface);
+  --color-popover: var(--surface-raised);
+  --color-primary: var(--brand-primary-action);
+  --color-primary-foreground: var(--on-primary);
   --color-primary-action: var(--brand-primary-action);
   --color-on-primary: var(--on-primary);
   --color-secondary: #6366f1;
+  --color-secondary-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-raised);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-ring: var(--brand-primary);
+  --color-input: var(--border);
+  --color-card-foreground: var(--foreground);
+  --color-popover-foreground: var(--foreground);
   --color-tertiary: #f59e0b;
   --color-neutral: var(--canvas);
   --color-surface: var(--surface);
