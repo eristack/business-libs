@@ -1,6 +1,6 @@
 {
   "name": "@eristack/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
   "repository": {
     "type": "git",
