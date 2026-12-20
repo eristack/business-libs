@@ -48,7 +48,7 @@ items:
     priority: 4
     status: open
     title: Rebuild apps/web on a new pipeline
-    notes: Planned by maintainer; scope not set. apps/web stays the shipped site until then.
+    notes: Scope and build order in planning/web/PLAN.md. apps/web stays the shipped site until the new one replaces it.
 
   - id: examples-restart
     kind: chore
