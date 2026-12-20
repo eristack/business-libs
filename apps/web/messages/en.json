@@ -24,12 +24,25 @@
   "common": {
     "siteName": "Eristack",
     "localeEn": "English",
-    "localeId": "Bahasa Indonesia"
+    "localeId": "Bahasa Indonesia",
+    "skipToContent": "Skip to content"
+  },
+  "notFound": {
+    "title": "Page not found.",
+    "body": "That page does not exist or has moved.",
+    "goHome": "Go home",
+    "viewDocs": "View docs"
+  },
+  "error": {
+    "title": "Something went wrong.",
+    "body": "This page hit an unexpected error. You can try again.",
+    "retry": "Try again"
   },
   "docsHub": {
     "subLibraries": "Sub-libraries"
   },
   "meta": {
+    "siteTagline": "Enterprise business libraries for TypeScript",
     "homeTitle": "Eristack — Enterprise business libraries for TypeScript",
     "homeDescription": "Open enterprise libraries for money, timestamps, auth, document numbers, S3 file uploads, AI workflow, and the other domain building blocks business stacks take for granted.",
     "philosophyTitle": "How we build — Eristack",
@@ -253,11 +266,11 @@
     "builds": {
       "websites": {
         "title": "Websites",
-        "body": "Marketing and product sites with performance and SEO baked in."
+        "body": "Marketing and product websites."
       },
       "mobile": {
         "title": "Mobile apps",
-        "body": "iOS and Android apps wired to the same APIs as your web stack."
+        "body": "iOS and Android apps."
       },
       "ecommerce": {
         "title": "E-commerce",
@@ -265,7 +278,7 @@
       },
       "custom": {
         "title": "Custom software",
-        "body": "Internal tools and customer-facing products on TypeScript stacks we can maintain."
+        "body": "Internal tools and customer-facing products built around your business."
       },
       "takeover": {
         "title": "Project takeover",
@@ -287,7 +300,7 @@
       },
       "development": {
         "title": "Development",
-        "body": "We ship in small slices with reviewable PRs and documented contracts."
+        "body": "We build in small, reviewable steps."
       },
       "handover": {
         "title": "Handover",

@@ -7,10 +7,8 @@ import {
   listDocNavSections,
   listDocs,
 } from "@/lib/docs";
-import {
-  getPackage,
-  packageDisplayTitle,
-} from "@/lib/site-data";
+import { getPackageRelease } from "@/lib/package-meta";
+import { getPackage, packageDisplayTitle } from "@/lib/site-data";
 
 type DocsPackageLayoutProps = {
   children: React.ReactNode;
@@ -28,6 +26,7 @@ export default async function DocsPackageLayout({
   if (pages.length === 0) notFound();
 
   const pkg = getPackage(packageSlug)!;
+  const release = getPackageRelease(pkg);
   const sections = listDocNavSections(packageSlug);
 
   const libraryOptions = getDocPackages().map((item) => ({
@@ -55,6 +54,8 @@ export default async function DocsPackageLayout({
             packageTitle={packageDisplayTitle(pkg)}
             sections={sections}
             libraryOptions={libraryOptions}
+            version={release.version}
+            npmHref={release.npmHref}
           />
           {children}
         </div>

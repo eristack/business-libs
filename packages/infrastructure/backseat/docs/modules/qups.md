@@ -3,8 +3,6 @@ title: Backseat adapter
 description: Package-unique defaults — full guide is ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/backseat/modules/qups` moves to `@eristack/backseat/modules/qups` with the group migration; it keeps working until then.
-
 
 # Backseat adapter
 

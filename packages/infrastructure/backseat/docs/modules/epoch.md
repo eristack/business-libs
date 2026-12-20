@@ -3,8 +3,6 @@ title: Backseat adapter
 description: Package-unique defaults — full Backseat matrix in ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/backseat/modules/epoch` moves to `@eristack/backseat/modules/epoch` with the group migration; it keeps working until then.
-
 # Backseat adapter
 
 **Canonical Backseat guide:** [Upgrading §3 Backseat](/docs/ai-knowledge/upgrading) · `@eristack/ai-knowledge#upgrading-eristack`.

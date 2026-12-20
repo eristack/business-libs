@@ -25,7 +25,7 @@ export default async function RoadmapPage({ params }: PageProps) {
   return (
     <>
       <header className="border-b border-border py-12 sm:py-16">
-        <Container className="max-w-3xl">
+        <Container>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {t("title")}
           </h1>
@@ -34,7 +34,7 @@ export default async function RoadmapPage({ params }: PageProps) {
       </header>
 
       <section className="py-12 sm:py-16">
-        <Container className="max-w-3xl">
+        <Container>
           <h2 className="text-xl font-semibold text-foreground">
             {t("principlesHeading")}
           </h2>
@@ -45,7 +45,7 @@ export default async function RoadmapPage({ params }: PageProps) {
       </section>
 
       <section className="border-t border-border bg-surface-raised/50 py-12 sm:py-16">
-        <Container className="max-w-3xl">
+        <Container>
           <h2 className="text-xl font-semibold text-foreground">
             {t("openWorkHeading")}
           </h2>

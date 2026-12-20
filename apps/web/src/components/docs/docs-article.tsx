@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { Markdown } from "@/components/markdown";
+import { Markdown, stripDuplicateLeadingH1 } from "@/components/markdown";
 import type { AppLocale } from "@/i18n/routing";
 import { DocsPager } from "@/components/docs/docs-pager";
 import {
@@ -21,10 +21,6 @@ type DocsArticleProps = {
   pages: DocMeta[];
 };
 
-function stripLeadingH1(content: string) {
-  return content.replace(/^#\s+.+\n+/, "");
-}
-
 export async function DocsArticle({
   locale,
   packageSlug,
@@ -34,7 +30,7 @@ export async function DocsArticle({
   content,
   pages,
 }: DocsArticleProps) {
-  const body = stripLeadingH1(content);
+  const body = stripDuplicateLeadingH1(content, title);
   const pkg = getPackage(packageSlug);
   const release = pkg ? getPackageRelease(pkg) : null;
   const sourcePath = docSourcePath(packageSlug, slug);

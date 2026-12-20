@@ -12,6 +12,8 @@ type DocsMobileNavProps = {
   packageTitle: string;
   sections: DocNavSection[];
   libraryOptions: DocsLibraryOption[];
+  version: string;
+  npmHref: string;
 };
 
 export function DocsMobileNav({
@@ -19,6 +21,8 @@ export function DocsMobileNav({
   packageTitle,
   sections,
   libraryOptions,
+  version,
+  npmHref,
 }: DocsMobileNavProps) {
   const [open, setOpen] = useState(false);
 
@@ -37,6 +41,8 @@ export function DocsMobileNav({
           <DocsLibraryPicker
             packageSlug={packageSlug}
             options={libraryOptions}
+            version={version}
+            npmHref={npmHref}
             className="max-w-full"
           />
           <DocsNavTree sections={sections} onNavigate={() => setOpen(false)} />

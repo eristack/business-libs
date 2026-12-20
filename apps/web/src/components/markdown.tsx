@@ -75,6 +75,39 @@ function rehypeRewriteDocLinks(context: RehypeDocLinkContext) {
   };
 }
 
+function normalizeDocHeadingTitle(value: string) {
+  return value
+    .replace(/^@eristack\//i, "")
+    .trim()
+    .toLowerCase();
+}
+
+/** The page header renders the only h1: drop a body h1 that repeats the title, demote any other body h1 (fence-aware). */
+export function stripDuplicateLeadingH1(content: string, pageTitle: string) {
+  const lines = content.split("\n");
+  let inFence = false;
+  let dropped = false;
+  const out: string[] = [];
+  for (const line of lines) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      out.push(line);
+      continue;
+    }
+    const h1 = !inFence ? line.match(/^#\s+(.+?)\s*$/) : null;
+    if (!h1) {
+      out.push(line);
+      continue;
+    }
+    if (!dropped && normalizeDocHeadingTitle(h1[1]) === normalizeDocHeadingTitle(pageTitle)) {
+      dropped = true;
+      continue;
+    }
+    out.push(`#${line}`);
+  }
+  return out.join("\n");
+}
+
 type MarkdownProps = {
   content: string;
   packageSlug?: string;

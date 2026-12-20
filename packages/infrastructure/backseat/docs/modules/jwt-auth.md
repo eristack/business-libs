@@ -3,8 +3,6 @@ title: Backseat adapter
 description: Package-unique defaults — full guide is ai-knowledge upgrading §3
 ---
 
-> **Deprecated path.** `@eristack/backseat/modules/jwt-auth` moves to `@eristack/backseat/modules/jwt-auth` with the group migration; it keeps working until then.
-
 # Backseat adapter
 
 **Canonical guide:** [Upgrading §3 Backseat](/docs/ai-knowledge/upgrading) · `@eristack/ai-knowledge#upgrading-eristack`.

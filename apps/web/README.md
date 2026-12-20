@@ -1,54 +1,71 @@
 # @eristack/web
 
-Marketing-first public site for Eristack (Next.js 16 + Tailwind 4).
+Public marketing site for [Eristack](https://eristack.dev): open TypeScript business libraries, generated docs, blog, and agent entry points (`llms.txt`, raw markdown). English and Indonesian (`/en`, `/id`). Built by [Erista](https://erista.id).
 
-## Documentation source of truth
+## Local development
 
-**Library guides are not duplicated in this app.** The site renders markdown from the monorepo:
-
-```text
-packages/<category>/<name>/docs/*.md
-packages/<category>/<name>/docs/_meta.json   ← sidebar order / sections
-```
-
-- URLs: `/docs/<package-slug>/<page-slug>` (e.g. `/docs/payment-manager/getting-started`)
-- Registry: `src/lib/site.ts` — run `pnpm sync` from the repo root after adding packages or changing `_meta.json`
-- CI: `pnpm sync --check`
-
-
-## Dev
-
-From repo root (preferred):
+From the monorepo root:
 
 ```bash
 pnpm web
-# or: pnpm --filter @eristack/web dev
 ```
 
-From this directory use **pnpm**, not npm (workspace deps live at the monorepo root):
+From this directory:
 
 ```bash
-cd apps/web && pnpm dev
+pnpm install   # run from repo root with full permissions
+pnpm dev       # http://127.0.0.1:3000 (webpack; see package.json for turbo/clean variants)
 ```
 
-Dev binds to **http://127.0.0.1:3000**. Default **`pnpm dev` uses webpack** (`--webpack`) because Next 16 Turbopack can panic while compiling `/` (`inner_of_upper_lost_follower` — upstream bug). Opt into Turbopack with `pnpm dev:turbo` when you want to test it.
+## Environment variables
 
-**Won’t start / stuck on “Compiling /”?**
+Copy `.env.example` to `.env.local` and adjust:
 
-1. **Turbopack crash** — use `pnpm dev` (webpack), not `next dev` alone. Then `pnpm dev:clean` and retry.
-2. **Port in use** — `lsof -i :3000`, kill the PID, or `pnpm dev:3001`.
-3. **Stale dev lock** — `pnpm dev:clean`, kill leftover node on 3000, `pnpm dev`.
-4. **Root `pnpm dev`** — monorepo Turbo watches all packages; use `pnpm web` for this app only.
+| Variable | Purpose |
+| -------- | ------- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL for metadata, sitemap, RSS |
+| `NEXT_PUBLIC_CONTACT_KIND` | `link`, `mailto`, or `form` for the contact CTA |
+| `NEXT_PUBLIC_CONTACT_HREF` | Target URL or `mailto:` for the CTA |
+| `DATABASE_URL` | Optional Neon Postgres for blog when not using markdown-only |
 
-## Content
+Constants also live in `src/lib/site-config.ts` with the same env keys.
 
-- Blog: `content/blog/*.md` (frontmatter: title, description, date, author)
-- Package registry for `docs:check`: `src/lib/site.ts` (sync via `pnpm sync`)
-- Site-only pages: get-started, story, philosophy, layer landing copy in `src/lib/site.ts` and `ecosystem-content.ts`
+## Generated data
 
-## Design
+- **Site catalog & stats:** from the repo root, `pnpm sync` writes `src/generated/site-data.json` (packages, doc index, proof numbers, backlog). The web app imports that file; run sync after adding packages or changing docs `_meta.json`.
+- **Library docs:** rendered from `packages/<category>/<name>/docs/` (not copied into this app). URLs: `/docs/<slug>/<page>`.
+- **Blog:** markdown in `content/blog/*.md`. Optional DB: set `DATABASE_URL`, run `pnpm db:generate` (Drizzle migrations in this app), then `pnpm blog:ingest` to load posts.
 
-- Fonts: Inter, JetBrains Mono
-- **Themes:** system default (respects OS), toggle in header (system → light → dark). Soft light canvas `#e9edf3` / surfaces `#f3f5f8`; dark canvas `#11151d` / surfaces `#171b26` / `#1e2433`.
-- Accents: primary `#10b981`, secondary `#6366f1`, tertiary `#f59e0b`
-- Nav: Products · Story · Sponsor · Services · Blog · Docs; home has feedback, adopters, tech stack
+## Vercel
+
+- **Root Directory:** `apps/web`
+- Enable **Include source files outside of the Root Directory** (docs and sync trace into `packages/`).
+- **Node.js:** 22
+- **Build command:** `pnpm build` (run from `apps/web`; monorepo install at root)
+- Env: set the variables from `.env.example`; add `DATABASE_URL` for production blog if needed.
+
+## Checklists
+
+**New package on the site**
+
+1. Add or update the package in the monorepo and its `docs/` + `_meta.json`.
+2. From repo root: `pnpm sync`.
+3. Confirm the package appears under `/docs` and in `llms.txt`.
+
+**New blog post**
+
+1. Add `content/blog/<slug>.md` with frontmatter (`title`, `description`, `date`, `author`).
+2. For DB-backed deploy: `pnpm blog:ingest` with `DATABASE_URL` set.
+3. Post appears at `/[locale]/blog/<slug>` and in `/feed.xml`.
+
+## Scripts
+
+| Script | Purpose |
+| ------ | ------- |
+| `pnpm dev` | Dev server (webpack) |
+| `pnpm build` | Production build |
+| `pnpm typecheck` | `next typegen` + `tsc` |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Contrast, i18n parity, site-data, blog, doc-link checks |
+| `pnpm db:generate` | Drizzle migration files |
+| `pnpm blog:ingest` | Import markdown blog into Postgres |

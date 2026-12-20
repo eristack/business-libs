@@ -24,12 +24,25 @@
   "common": {
     "siteName": "Eristack",
     "localeEn": "English",
-    "localeId": "Bahasa Indonesia"
+    "localeId": "Bahasa Indonesia",
+    "skipToContent": "Lompat ke konten"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan.",
+    "body": "Halaman itu tidak ada atau sudah dipindahkan.",
+    "goHome": "Ke beranda",
+    "viewDocs": "Lihat docs"
+  },
+  "error": {
+    "title": "Terjadi kesalahan.",
+    "body": "Halaman ini mengalami error yang tidak terduga. Anda bisa coba lagi.",
+    "retry": "Coba lagi"
   },
   "docsHub": {
     "subLibraries": "Sub-library"
   },
   "meta": {
+    "siteTagline": "Library bisnis enterprise untuk TypeScript",
     "homeTitle": "Eristack — Library bisnis enterprise untuk TypeScript",
     "homeDescription": "Library enterprise open source untuk money, timestamp, auth, document number, upload file S3, workflow AI, dan blok domain lain yang biasanya harus dibangun ulang di setiap stack bisnis.",
     "philosophyTitle": "Cara kami membangun — Eristack",
@@ -253,11 +266,11 @@
     "builds": {
       "websites": {
         "title": "Website",
-        "body": "Situs marketing dan produk dengan performa dan SEO yang disiapkan dari awal."
+        "body": "Situs marketing dan produk."
       },
       "mobile": {
         "title": "Aplikasi mobile",
-        "body": "Aplikasi iOS dan Android terhubung ke API yang sama dengan stack web Anda."
+        "body": "Aplikasi iOS dan Android."
       },
       "ecommerce": {
         "title": "E-commerce",
@@ -265,7 +278,7 @@
       },
       "custom": {
         "title": "Custom software",
-        "body": "Tools internal dan produk customer-facing di stack TypeScript yang bisa kami maintain."
+        "body": "Tools internal dan produk customer-facing yang dibangun sesuai bisnis Anda."
       },
       "takeover": {
         "title": "Project takeover",
@@ -287,7 +300,7 @@
       },
       "development": {
         "title": "Development",
-        "body": "Kami mengirim dalam irisan kecil dengan PR yang bisa direview dan kontrak yang terdokumentasi."
+        "body": "Kami membangun dalam langkah kecil yang mudah ditinjau."
       },
       "handover": {
         "title": "Handover",

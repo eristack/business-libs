@@ -5,7 +5,7 @@ import { DocsNavTree } from "@/components/docs/docs-nav-tree";
 import type { DocsLibraryOption } from "@/components/docs/docs-library-picker";
 import type { DocNavSection } from "@/lib/docs";
 import { getPackageRelease } from "@/lib/package-meta";
-import { getPackage, packageDisplayTitle } from "@/lib/site-data";
+import { getPackage } from "@/lib/site-data";
 
 type DocsSidebarProps = {
   packageSlug: string;
@@ -32,24 +32,12 @@ export function DocsSidebar({
       </Link>
 
       <div className="relative z-20 min-w-0 shrink-0">
-        <DocsLibraryPicker packageSlug={packageSlug} options={libraryOptions} />
-      </div>
-
-      <div className="flex shrink-0 items-center justify-between gap-2 rounded-lg border border-border/80 bg-surface px-3 py-2">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground">
-            {packageDisplayTitle(pkg)}
-          </p>
-          <p className="font-mono text-[10px] text-muted">v{release.version}</p>
-        </div>
-        <a
-          href={release.npmHref}
-          target="_blank"
-          rel="noreferrer"
-          className="shrink-0 text-[11px] font-medium text-primary hover:underline"
-        >
-          npm
-        </a>
+        <DocsLibraryPicker
+          packageSlug={packageSlug}
+          options={libraryOptions}
+          version={release.version}
+          npmHref={release.npmHref}
+        />
       </div>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm">

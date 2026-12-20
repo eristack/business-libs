@@ -26,14 +26,23 @@ export default async function MerchPage({ params }: PageProps) {
   const t = await getTranslations("merch");
 
   return (
-    <Container className="max-w-2xl py-16 sm:py-24">
-      <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-        {t("title")}
-      </h1>
-      <p className="mt-4 text-lg text-muted-foreground">{t("body")}</p>
-      <Button asChild className="mt-8" size="lg">
-        <Link href="/community">{t("cta")}</Link>
-      </Button>
-    </Container>
+    <>
+      <header className="border-b border-border py-12 sm:py-16">
+        <Container>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            {t("title")}
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">{t("body")}</p>
+        </Container>
+      </header>
+
+      <section className="py-12 sm:py-16">
+        <Container>
+          <Button asChild size="lg">
+            <Link href="/community">{t("cta")}</Link>
+          </Button>
+        </Container>
+      </section>
+    </>
   );
 }
