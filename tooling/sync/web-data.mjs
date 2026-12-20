@@ -146,6 +146,7 @@ function buildSiteData() {
       name: p.name,
       slug: p.slug,
       category: p.category,
+      directory: p.relDir,
       version: p.version ?? String(pkgJson.version ?? ""),
       description: p.description ?? String(pkgJson.description ?? ""),
       subpaths,

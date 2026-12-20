@@ -10,6 +10,7 @@ export type SitePackage = {
   name: string;
   slug: string;
   category: string;
+  directory: string;
   version: string;
   description: string;
   homepage?: string;
