@@ -15,6 +15,8 @@ pnpm add @eristack/runtime drizzle-orm express
 
 ## 1. Tables and migration
 
+### Drizzle
+
 ```ts
 // schema.ts — export so drizzle-kit generates the migration
 import { createIdempotencyTables } from "@eristack/runtime/idempotency/drizzle";
@@ -25,6 +27,16 @@ export const idempotency = createIdempotencyTables("pgsql");   // { records }
 ```bash
 pnpm drizzle-kit generate && pnpm drizzle-kit migrate
 ```
+
+### Prisma
+
+```bash
+pnpm add @eristack/prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/idempotency/prisma/schema.prisma
+pnpm prisma generate
+```
+
+Wire `createPrismaIdempotencyStore(prisma)` — table `idempotency_records` matches the Drizzle adapter (`@@map` / `@map` identical). Migrate between ORMs without renames.
 
 Columns: `storage_key` (PK), `state`, `request_hash`, `response_json`, `error_message`, `lease_expires_at`, `created_at`, `updated_at`.
 
@@ -38,6 +50,7 @@ import { idempotency } from "./schema.js";
 
 export const guard = createIdempotencyGuard({
   store: createDrizzleIdempotencyStore({ db, tables: idempotency }),
+  // Prisma: createPrismaIdempotencyStore(prisma)
   defaultLeaseMs: 60_000,   // ≥ your slowest handler + function timeout
   waitPollMs: 50,
   waitOnPending: true,      // second caller waits for the first instead of 409

@@ -1,0 +1,31 @@
+model EristackHclEntry {
+  id             String  @id
+  chainId        String  @map("chain_id")
+  sequence       Int
+  openingBalance String  @map("opening_balance")
+  inAmount       String  @map("in_amount")
+  outAmount      String  @map("out_amount")
+  adjustment     String  @map("adjustment")
+  closingBalance String  @map("closing_balance")
+  entryType      String  @map("entry_type")
+  entryTypeId    String  @map("entry_type_id")
+  occurredAt     String  @map("occurred_at")
+  prevHash       String? @map("prev_hash")
+  entryHash      String  @map("entry_hash")
+  metaJson       String? @map("meta_json")
+  idempotencyKey String? @map("idempotency_key")
+
+  @@unique([chainId, sequence], map: "hcl_entries_chain_seq_uq")
+  @@unique([chainId, idempotencyKey], map: "hcl_entries_idem_uq")
+  @@map("hcl_entries")
+}
+
+model EristackHclSnapshot {
+  chainId   String @id @map("chain_id")
+  sequence  Int
+  balance   String
+  entryHash String @map("entry_hash")
+  updatedAt String @map("updated_at")
+
+  @@map("hcl_snapshots")
+}

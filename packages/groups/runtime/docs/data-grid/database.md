@@ -153,12 +153,36 @@ const scoped = and(eq(source.tenantId, tenantId), where);
 
 For many apps, baking `tenantId` into the projection subquery (parameterized CTE / filtered view) is cleaner than remembering to `and()` it on every call.
 
+## Prisma (`executePrismaList`)
+
+No package schema fragment — your app owns list models. Pass a model **delegate** (`findMany` / `count`) plus a field → Prisma property map:
+
+```ts
+import {
+  columnsFromPrismaFields,
+  executePrismaList,
+} from "@eristack/runtime/data-grid/prisma";
+
+const result = await executePrismaList({
+  dialect: "pgsql",
+  delegate: prisma.order,
+  tableName: "orders",
+  dbColumnForField: (f) => ORDER_DB_COLUMNS[f],
+  columns: columnsFromPrismaFields({ name: true, transactionDate: true, total: true }, orderGridSchema),
+  prisma,
+  query,
+  schema: orderGridSchema,
+});
+```
+
+**Decimal / money string fields:** when filters or sorts touch `decimal` schema fields, the adapter uses `$queryRawUnsafe` with `CAST` (`sqlite` → `real`, `pgsql` → `numeric`, `mysql` → `decimal`) because Prisma `where`/`orderBy` cannot compare string amounts numerically. Other field types use `findMany`/`count`.
+
 ## In-memory vs SQL
 
 | Path | Use when |
 | --- | --- |
 | `applyInMemory` | Small, already-scoped collections (sessions for one user) |
-| `executeDrizzleList` | Tables that should not be loaded whole |
+| `executeDrizzleList` / `executePrismaList` | Tables that should not be loaded whole |
 
 Do not load 50k orders into Node to filter them. Push predicates to SQL.
 

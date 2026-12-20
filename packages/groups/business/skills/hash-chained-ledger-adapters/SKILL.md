@@ -19,3 +19,13 @@ const store = createDrizzleLedgerStore({ db, tables });
 
 Entries table ships **UNIQUE `(chain_id, sequence)`** — `append()` retries on contention. Migrate existing apps with `{prefix}_entries_chain_seq_uq`.
 
+## Prisma
+
+```ts
+import { createPrismaLedgerStore } from "@eristack/business/hash-chained-ledger/prisma";
+
+const store = createPrismaLedgerStore(prisma);
+```
+
+Fragment: `@eristack/business/hash-chained-ledger/prisma/schema.prisma` (`hcl_*` default prefix).
+

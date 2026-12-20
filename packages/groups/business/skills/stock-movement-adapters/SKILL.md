@@ -13,7 +13,7 @@ sources:
 
 # Stock movement adapters
 
-Store tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here.
+Store tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here. Prisma: `createPrismaLedgerStore` from `@eristack/business/stock-movement/prisma`.
 
 ```ts
 import { createStockMovement } from "@eristack/business/stock-movement";

@@ -1,0 +1,12 @@
+model EristackIdempotencyRecord {
+  storageKey     String  @id @map("storage_key")
+  state          String
+  requestHash    String  @map("request_hash")
+  responseJson   String? @map("response_json")
+  errorMessage   String? @map("error_message")
+  leaseExpiresAt String? @map("lease_expires_at")
+  createdAt      String  @map("created_at")
+  updatedAt      String  @map("updated_at")
+
+  @@map("idempotency_records")
+}

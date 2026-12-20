@@ -15,6 +15,8 @@ pnpm add @eristack/runtime @eristack/primitives drizzle-orm
 
 ## 1. Tables
 
+### Drizzle
+
 ```ts
 // schema.ts
 import { createOutboxTables } from "@eristack/runtime/outbox/drizzle";
@@ -24,6 +26,16 @@ export const outboxTables = createOutboxTables("pgsql");    // outbox_messages
 ```bash
 pnpm drizzle-kit generate && pnpm drizzle-kit migrate
 ```
+
+### Prisma
+
+```bash
+pnpm add @eristack/prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/outbox/prisma/schema.prisma
+pnpm prisma generate
+```
+
+`createPrismaOutboxStore(prisma)` accepts a transaction client — call `outboxIn(tx)` the same way as Drizzle (pass the `tx` from `$transaction`).
 
 Columns: `id` (entity id PK), `aggregate_type`, `aggregate_id`, `message_type`, `payload_json`, `idempotency_key` (unique), `status`, `attempts`, `last_error`, `created_at`, `updated_at`.
 
@@ -42,6 +54,7 @@ type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 export function outboxIn(tx: Tx | typeof db) {
   return createOutbox(createDrizzleOutboxStore({ db: tx, tables: outboxTables }));
+  // Prisma: createOutbox(createPrismaOutboxStore(tx))
 }
 
 export function enqueueInput(input: Omit<EnqueueOutboxInput, "id" | "payloadJson"> & { payload: unknown }): EnqueueOutboxInput {

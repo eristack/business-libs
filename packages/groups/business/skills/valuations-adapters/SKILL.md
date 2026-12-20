@@ -13,7 +13,7 @@ sources:
 
 # Valuations adapters
 
-Chain tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here. Layer tables are valuations-only.
+Chain tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here. Layer tables are valuations-only. Prisma: compose hash-chained + valuations fragments; `createPrismaLedgerStore` + `createPrismaLayerStore` from `@eristack/business/valuations/prisma`.
 
 ```ts
 import {

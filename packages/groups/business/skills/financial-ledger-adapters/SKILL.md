@@ -13,7 +13,7 @@ sources:
 
 # Financial ledger adapters
 
-Store tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here.
+Store tables and `createDrizzleLedgerStore` are `@eristack/business/hash-chained-ledger/drizzle`, re-exported here. Prisma: `createPrismaLedgerStore` from `@eristack/business/financial-ledger/prisma`.
 
 ```ts
 import { createFinancialLedger } from "@eristack/business/financial-ledger";

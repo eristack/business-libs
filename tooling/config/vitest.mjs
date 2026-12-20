@@ -7,6 +7,9 @@
 export function eristackTest(overrides = {}) {
   return {
     environment: "node",
+    // Prisma-backed suites run `prisma generate` once per file; give them headroom when turbo runs packages in parallel.
+    testTimeout: 60_000,
+    hookTimeout: 120_000,
     ...overrides,
   };
 }

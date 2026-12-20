@@ -37,6 +37,22 @@ const docNumber = createDocNumber({
 });
 ```
 
+## Prisma
+
+`eristack-prisma schema sync @eristack/business/doc-number/prisma` → `prisma generate`.
+
+```ts
+import {
+  createPrismaFormatStore,
+  createPrismaSequenceStore,
+} from "@eristack/business/doc-number/prisma";
+
+const docNumber = createDocNumber({
+  formats: createPrismaFormatStore(prisma),
+  sequences: createPrismaSequenceStore({ prisma }),
+});
+```
+
 ## Format configuration HTTP
 
 Headless REST for settings UIs (not document allocation). Mount behind your auth.

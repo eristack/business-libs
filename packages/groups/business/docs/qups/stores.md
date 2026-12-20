@@ -130,6 +130,32 @@ calc. Load Intent skill `qups-adapters` when you need them.
 `PricingLineRecord` uses the same field names as injectable columns (`currency`,
 `unitPriceAmount`, …).
 
+## Prisma
+
+Fragment `@eristack/business/qups/prisma/schema.prisma` — profile + side tables only
+(lines stay on **your** models).
+
+```ts
+import {
+  createPrismaPricingProfileStore,
+  createPrismaPricingLineStore,
+  qupsLineFieldLines,
+} from "@eristack/business/qups/prisma";
+
+// Paste into your line model during schema design:
+// qupsLineFieldLines({ includeProfileId: true })
+
+const profiles = createPrismaPricingProfileStore(prisma);
+const lines = createPrismaPricingLineStore({
+  prisma: { ...prisma, line: prisma.invoiceLine },
+  ownerKeyColumn: "invoiceId",
+});
+```
+
+Sync: `eristack-prisma schema sync @eristack/business/qups/prisma`. Amount columns
+use `String` via `@eristack/primitives/money/prisma` field-line helpers (same SQL names
+as `qupsLineColumns`).
+
 ## Testing
 
 - SQLite dialect columns for unit tests; Postgres in prod (`qupsLineColumns("sqlite" | "pgsql")`).

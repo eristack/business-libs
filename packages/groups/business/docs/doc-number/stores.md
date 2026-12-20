@@ -67,6 +67,25 @@ import {
 
 They are complete implementations, ideal for unit tests, examples, and CLI scripts — and unusable across processes, because the state dies with the Node instance.
 
+## Prisma
+
+Fragments: `@eristack/business/doc-number/prisma/schema.prisma` (`doc_number_formats`, `doc_number_sequences`).
+
+```ts
+import { createDocNumber } from "@eristack/business/doc-number";
+import {
+  createPrismaFormatStore,
+  createPrismaSequenceStore,
+} from "@eristack/business/doc-number/prisma";
+
+const docNumber = createDocNumber({
+  formats: createPrismaFormatStore(prisma),
+  sequences: createPrismaSequenceStore({ prisma }),
+});
+```
+
+Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma` then `prisma generate`. SQLite timestamps are `Int` (epoch ms) to match Drizzle `timestamp_ms` columns. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
+
 ## Drizzle
 
 ```ts

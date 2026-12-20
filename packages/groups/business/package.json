@@ -30,6 +30,17 @@
         "default": "./dist/doc-number/drizzle/index.cjs"
       }
     },
+    "./doc-number/prisma": {
+      "import": {
+        "types": "./dist/doc-number/prisma/index.d.ts",
+        "default": "./dist/doc-number/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/prisma/index.d.ts",
+        "default": "./dist/doc-number/prisma/index.cjs"
+      }
+    },
+    "./doc-number/prisma/schema.prisma": "./prisma/doc-number.prisma",
     "./doc-number/rest": {
       "import": {
         "types": "./dist/doc-number/rest/index.d.ts",
@@ -130,6 +141,17 @@
         "default": "./dist/financial-ledger/drizzle/index.cjs"
       }
     },
+    "./financial-ledger/prisma": {
+      "import": {
+        "types": "./dist/financial-ledger/prisma/index.d.ts",
+        "default": "./dist/financial-ledger/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/financial-ledger/prisma/index.d.ts",
+        "default": "./dist/financial-ledger/prisma/index.cjs"
+      }
+    },
+    "./financial-ledger/prisma/schema.prisma": "./prisma/hash-chained-ledger.prisma",
     "./financial-ledger/testing": {
       "import": {
         "types": "./dist/financial-ledger/testing/index.d.ts",
@@ -160,6 +182,17 @@
         "default": "./dist/qups/drizzle/index.cjs"
       }
     },
+    "./qups/prisma": {
+      "import": {
+        "types": "./dist/qups/prisma/index.d.ts",
+        "default": "./dist/qups/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/prisma/index.d.ts",
+        "default": "./dist/qups/prisma/index.cjs"
+      }
+    },
+    "./qups/prisma/schema.prisma": "./prisma/qups.prisma",
     "./qups/testing": {
       "import": {
         "types": "./dist/qups/testing/index.d.ts",
@@ -200,6 +233,17 @@
         "default": "./dist/stock-movement/drizzle/index.cjs"
       }
     },
+    "./stock-movement/prisma": {
+      "import": {
+        "types": "./dist/stock-movement/prisma/index.d.ts",
+        "default": "./dist/stock-movement/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/stock-movement/prisma/index.d.ts",
+        "default": "./dist/stock-movement/prisma/index.cjs"
+      }
+    },
+    "./stock-movement/prisma/schema.prisma": "./prisma/hash-chained-ledger.prisma",
     "./stock-movement/testing": {
       "import": {
         "types": "./dist/stock-movement/testing/index.d.ts",
@@ -240,6 +284,17 @@
         "default": "./dist/valuations/drizzle/index.cjs"
       }
     },
+    "./valuations/prisma": {
+      "import": {
+        "types": "./dist/valuations/prisma/index.d.ts",
+        "default": "./dist/valuations/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/valuations/prisma/index.d.ts",
+        "default": "./dist/valuations/prisma/index.cjs"
+      }
+    },
+    "./valuations/prisma/schema.prisma": "./prisma/valuations.prisma",
     "./valuations/testing": {
       "import": {
         "types": "./dist/valuations/testing/index.d.ts",
@@ -270,6 +325,17 @@
         "default": "./dist/hash-chained-ledger/drizzle/index.cjs"
       }
     },
+    "./hash-chained-ledger/prisma": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/prisma/index.d.ts",
+        "default": "./dist/hash-chained-ledger/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/prisma/index.d.ts",
+        "default": "./dist/hash-chained-ledger/prisma/index.cjs"
+      }
+    },
+    "./hash-chained-ledger/prisma/schema.prisma": "./prisma/hash-chained-ledger.prisma",
     "./hash-chained-ledger/testing": {
       "import": {
         "types": "./dist/hash-chained-ledger/testing/index.d.ts",
@@ -324,6 +390,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -352,6 +419,7 @@
   },
   "peerDependencies": {
     "@eristack/access": "^0.1.0",
+    "@eristack/prisma": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
     "@internal/test-harness": "^0.0.0",
@@ -404,10 +472,14 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
     "@eristack/access": "workspace:*",
+    "@eristack/prisma": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",

@@ -872,6 +872,8 @@
         "./doc-number/drizzle",
         "./doc-number/express",
         "./doc-number/nest",
+        "./doc-number/prisma",
+        "./doc-number/prisma/schema.prisma",
         "./doc-number/react",
         "./doc-number/rest",
         "./doc-number/testing",
@@ -879,9 +881,13 @@
         "./doc-transitions",
         "./financial-ledger",
         "./financial-ledger/drizzle",
+        "./financial-ledger/prisma",
+        "./financial-ledger/prisma/schema.prisma",
         "./financial-ledger/testing",
         "./hash-chained-ledger",
         "./hash-chained-ledger/drizzle",
+        "./hash-chained-ledger/prisma",
+        "./hash-chained-ledger/prisma/schema.prisma",
         "./hash-chained-ledger/testing",
         "./opinion",
         "./opinion/express",
@@ -889,14 +895,20 @@
         "./opinion/openapi",
         "./qups",
         "./qups/drizzle",
+        "./qups/prisma",
+        "./qups/prisma/schema.prisma",
         "./qups/testing",
         "./rounding-policy",
         "./stock-movement",
         "./stock-movement/drizzle",
+        "./stock-movement/prisma",
+        "./stock-movement/prisma/schema.prisma",
         "./stock-movement/testing",
         "./tax",
         "./valuations",
         "./valuations/drizzle",
+        "./valuations/prisma",
+        "./valuations/prisma/schema.prisma",
         "./valuations/testing"
       ],
       "docPages": [
@@ -1459,6 +1471,8 @@
         "./file-manager/drizzle",
         "./file-manager/express",
         "./file-manager/nest",
+        "./file-manager/prisma",
+        "./file-manager/prisma/schema.prisma",
         "./file-manager/react",
         "./file-manager/rest",
         "./file-manager/s3",
@@ -1481,7 +1495,7 @@
         {
           "slug": "file-manager/database",
           "title": "Database",
-          "description": "file_manager_files table and how to store FileRef on entity rows."
+          "description": "file_manager_files table (Drizzle or Prisma) and how to store FileRef on entity rows."
         },
         {
           "slug": "file-manager/dev-tools",
@@ -2882,6 +2896,7 @@
         "./data-grid/drizzle",
         "./data-grid/express",
         "./data-grid/nest",
+        "./data-grid/prisma",
         "./data-grid/react",
         "./data-grid/rest",
         "./data-grid/testing",
@@ -2906,6 +2921,8 @@
         "./idempotency/drizzle",
         "./idempotency/express",
         "./idempotency/nest",
+        "./idempotency/prisma",
+        "./idempotency/prisma/schema.prisma",
         "./idempotency/testing",
         "./idempotency/zod",
         "./logger",
@@ -2913,6 +2930,8 @@
         "./logger/nest",
         "./outbox",
         "./outbox/drizzle",
+        "./outbox/prisma",
+        "./outbox/prisma/schema.prisma",
         "./rate-limit",
         "./rest",
         "./rest/express",
@@ -2924,6 +2943,8 @@
         "./store/drizzle",
         "./store/express",
         "./store/nest",
+        "./store/prisma",
+        "./store/prisma/schema.prisma",
         "./vercel-adapters"
       ],
       "docPages": [
@@ -3063,6 +3084,11 @@
           "description": "Define a typed route table with Zod bodies, mount it on Express 5 (middleware), Express 4 (Router) or Nest (RestModule), order auth and logging before it, unit-test handlers with dispatch(), and emit merged OpenAPI 3.1."
         },
         {
+          "slug": "store/getting-started",
+          "title": "Getting started",
+          "description": "Horizon B Backseat document store — Drizzle or Prisma persistence for workshop mirrors"
+        },
+        {
           "slug": "vercel-adapters",
           "title": "Overview",
           "description": "Run an Express app as a Vercel Node function — a typed handler wrapper plus the deployment notes (durations, body limits, cold starts, singletons) that stop serverless ERP APIs from misbehaving."
@@ -3153,6 +3179,13 @@
           "pages": [
             "rest/getting-started",
             "rest"
+          ]
+        },
+        {
+          "label": "store",
+          "folder": "store",
+          "pages": [
+            "store/getting-started"
           ]
         },
         {
@@ -3539,11 +3572,11 @@
   ],
   "stats": {
     "packages": 17,
-    "subpaths": 283,
-    "docPages": 392,
+    "subpaths": 304,
+    "docPages": 393,
     "skills": 115,
-    "mappedSpecifiers": 274,
-    "changesets": 10
+    "mappedSpecifiers": 311,
+    "changesets": 13
   },
   "mapping": [
     {
@@ -3580,6 +3613,36 @@
       "old": "@eristack/abac/testing",
       "new": "@eristack/access/abac/testing",
       "status": "port"
+    },
+    {
+      "old": "@eristack/access/jwt-auth/prisma",
+      "new": "@eristack/access/jwt-auth/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/jwt-auth/prisma/schema.prisma",
+      "new": "@eristack/access/jwt-auth/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/oauth/prisma",
+      "new": "@eristack/access/oauth/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/oauth/prisma/schema.prisma",
+      "new": "@eristack/access/oauth/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/rbac/prisma",
+      "new": "@eristack/access/rbac/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/rbac/prisma/schema.prisma",
+      "new": "@eristack/access/rbac/prisma/schema.prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/address",
@@ -3690,6 +3753,66 @@
       "old": "@eristack/business-calendar/zod",
       "new": "@eristack/primitives/business-calendar/zod",
       "status": "port"
+    },
+    {
+      "old": "@eristack/business/doc-number/prisma",
+      "new": "@eristack/business/doc-number/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/doc-number/prisma/schema.prisma",
+      "new": "@eristack/business/doc-number/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/financial-ledger/prisma",
+      "new": "@eristack/business/financial-ledger/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/financial-ledger/prisma/schema.prisma",
+      "new": "@eristack/business/financial-ledger/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/hash-chained-ledger/prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/hash-chained-ledger/prisma/schema.prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/qups/prisma",
+      "new": "@eristack/business/qups/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/qups/prisma/schema.prisma",
+      "new": "@eristack/business/qups/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/stock-movement/prisma",
+      "new": "@eristack/business/stock-movement/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/stock-movement/prisma/schema.prisma",
+      "new": "@eristack/business/stock-movement/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/valuations/prisma",
+      "new": "@eristack/business/valuations/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/valuations/prisma/schema.prisma",
+      "new": "@eristack/business/valuations/prisma/schema.prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/checksum",
@@ -4107,6 +4230,16 @@
       "status": "port"
     },
     {
+      "old": "@eristack/files/file-manager/prisma",
+      "new": "@eristack/files/file-manager/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/files/file-manager/prisma/schema.prisma",
+      "new": "@eristack/files/file-manager/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/filter-builder",
       "new": "@eristack/ui/filter-builder",
       "status": "port"
@@ -4372,6 +4505,16 @@
       "status": "port"
     },
     {
+      "old": "@eristack/messaging/comms/prisma",
+      "new": "@eristack/messaging/comms/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/messaging/comms/prisma/schema.prisma",
+      "new": "@eristack/messaging/comms/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/money",
       "new": "@eristack/primitives/money",
       "status": "port"
@@ -4582,6 +4725,16 @@
       "status": "port"
     },
     {
+      "old": "@eristack/payments/payment-manager/prisma",
+      "new": "@eristack/payments/payment-manager/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/payments/payment-manager/prisma/schema.prisma",
+      "new": "@eristack/payments/payment-manager/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/pbac",
       "new": "@eristack/access/pbac",
       "status": "port"
@@ -4660,6 +4813,21 @@
       "old": "@eristack/policy-ui",
       "new": "@eristack/ui/policy-ui",
       "status": "port"
+    },
+    {
+      "old": "@eristack/primitives/entity-id/prisma",
+      "new": "@eristack/primitives/entity-id/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/primitives/money/prisma",
+      "new": "@eristack/primitives/money/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/primitives/timestamp/prisma",
+      "new": "@eristack/primitives/timestamp/prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/prisma",
@@ -4762,6 +4930,11 @@
       "status": "port"
     },
     {
+      "old": "@eristack/runtime/data-grid/prisma",
+      "new": "@eristack/runtime/data-grid/prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/runtime/epoch/prisma",
       "new": "@eristack/runtime/epoch/prisma",
       "status": "unchanged"
@@ -4772,9 +4945,39 @@
       "status": "unchanged"
     },
     {
+      "old": "@eristack/runtime/idempotency/prisma",
+      "new": "@eristack/runtime/idempotency/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/idempotency/prisma/schema.prisma",
+      "new": "@eristack/runtime/idempotency/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/outbox/prisma",
+      "new": "@eristack/runtime/outbox/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/outbox/prisma/schema.prisma",
+      "new": "@eristack/runtime/outbox/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/runtime/store/atomic",
       "new": "@eristack/runtime/store/atomic",
       "status": "port"
+    },
+    {
+      "old": "@eristack/runtime/store/prisma",
+      "new": "@eristack/runtime/store/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/store/prisma/schema.prisma",
+      "new": "@eristack/runtime/store/prisma/schema.prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/spreadsheet-operator",
@@ -4865,6 +5068,21 @@
       "old": "@eristack/timestamp/zod",
       "new": "@eristack/primitives/timestamp/zod",
       "status": "port"
+    },
+    {
+      "old": "@eristack/ui/command-palette/hotkeys",
+      "new": "@eristack/ui/command-palette/hotkeys",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/ui/form-ui/pacer",
+      "new": "@eristack/ui/form-ui/pacer",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/ui/spreadsheet-operator/react/virtual",
+      "new": "@eristack/ui/spreadsheet-operator/react/virtual",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/unlocode",

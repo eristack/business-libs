@@ -130,6 +130,17 @@
         "default": "./dist/idempotency/drizzle/index.cjs"
       }
     },
+    "./idempotency/prisma": {
+      "import": {
+        "types": "./dist/idempotency/prisma/index.d.ts",
+        "default": "./dist/idempotency/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/idempotency/prisma/index.d.ts",
+        "default": "./dist/idempotency/prisma/index.cjs"
+      }
+    },
+    "./idempotency/prisma/schema.prisma": "./prisma/idempotency.prisma",
     "./idempotency/express": {
       "import": {
         "types": "./dist/idempotency/express/index.d.ts",
@@ -200,6 +211,17 @@
         "default": "./dist/outbox/drizzle/index.cjs"
       }
     },
+    "./outbox/prisma": {
+      "import": {
+        "types": "./dist/outbox/prisma/index.d.ts",
+        "default": "./dist/outbox/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/outbox/prisma/index.d.ts",
+        "default": "./dist/outbox/prisma/index.cjs"
+      }
+    },
+    "./outbox/prisma/schema.prisma": "./prisma/outbox.prisma",
     "./rate-limit": {
       "import": {
         "types": "./dist/rate-limit/index.d.ts",
@@ -341,6 +363,16 @@
         "default": "./dist/data-grid/drizzle/index.cjs"
       }
     },
+    "./data-grid/prisma": {
+      "import": {
+        "types": "./dist/data-grid/prisma/index.d.ts",
+        "default": "./dist/data-grid/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/data-grid/prisma/index.d.ts",
+        "default": "./dist/data-grid/prisma/index.cjs"
+      }
+    },
     "./data-grid/rest": {
       "import": {
         "types": "./dist/data-grid/rest/index.d.ts",
@@ -451,6 +483,17 @@
         "default": "./dist/store/drizzle/index.cjs"
       }
     },
+    "./store/prisma": {
+      "import": {
+        "types": "./dist/store/prisma/index.d.ts",
+        "default": "./dist/store/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/store/prisma/index.d.ts",
+        "default": "./dist/store/prisma/index.cjs"
+      }
+    },
+    "./store/prisma/schema.prisma": "./prisma/store.prisma",
     "./store/express": {
       "import": {
         "types": "./dist/store/express/index.d.ts",

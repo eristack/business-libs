@@ -1097,3 +1097,151 @@ entries:
     new: "@eristack/runtime/epoch/prisma/schema.prisma"
     status: unchanged
     tiga_used: null
+  - old: "@eristack/access/jwt-auth/prisma"
+    new: "@eristack/access/jwt-auth/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/jwt-auth/prisma/schema.prisma"
+    new: "@eristack/access/jwt-auth/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/oauth/prisma"
+    new: "@eristack/access/oauth/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/oauth/prisma/schema.prisma"
+    new: "@eristack/access/oauth/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/rbac/prisma"
+    new: "@eristack/access/rbac/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/rbac/prisma/schema.prisma"
+    new: "@eristack/access/rbac/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/doc-number/prisma"
+    new: "@eristack/business/doc-number/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/doc-number/prisma/schema.prisma"
+    new: "@eristack/business/doc-number/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/financial-ledger/prisma"
+    new: "@eristack/business/financial-ledger/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/financial-ledger/prisma/schema.prisma"
+    new: "@eristack/business/financial-ledger/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/hash-chained-ledger/prisma"
+    new: "@eristack/business/hash-chained-ledger/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/hash-chained-ledger/prisma/schema.prisma"
+    new: "@eristack/business/hash-chained-ledger/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/qups/prisma"
+    new: "@eristack/business/qups/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/qups/prisma/schema.prisma"
+    new: "@eristack/business/qups/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/stock-movement/prisma"
+    new: "@eristack/business/stock-movement/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/stock-movement/prisma/schema.prisma"
+    new: "@eristack/business/stock-movement/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/valuations/prisma"
+    new: "@eristack/business/valuations/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/valuations/prisma/schema.prisma"
+    new: "@eristack/business/valuations/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma"
+    new: "@eristack/files/file-manager/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma/schema.prisma"
+    new: "@eristack/files/file-manager/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma"
+    new: "@eristack/messaging/comms/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma/schema.prisma"
+    new: "@eristack/messaging/comms/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma"
+    new: "@eristack/payments/payment-manager/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma/schema.prisma"
+    new: "@eristack/payments/payment-manager/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/primitives/entity-id/prisma"
+    new: "@eristack/primitives/entity-id/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/primitives/money/prisma"
+    new: "@eristack/primitives/money/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/primitives/timestamp/prisma"
+    new: "@eristack/primitives/timestamp/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/data-grid/prisma"
+    new: "@eristack/runtime/data-grid/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma"
+    new: "@eristack/runtime/idempotency/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma/schema.prisma"
+    new: "@eristack/runtime/idempotency/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma"
+    new: "@eristack/runtime/outbox/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma/schema.prisma"
+    new: "@eristack/runtime/outbox/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma"
+    new: "@eristack/runtime/store/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma/schema.prisma"
+    new: "@eristack/runtime/store/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/ui/command-palette/hotkeys"
+    new: "@eristack/ui/command-palette/hotkeys"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/ui/form-ui/pacer"
+    new: "@eristack/ui/form-ui/pacer"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/ui/spreadsheet-operator/react/virtual"
+    new: "@eristack/ui/spreadsheet-operator/react/virtual"
+    status: unchanged
+    tiga_used: null

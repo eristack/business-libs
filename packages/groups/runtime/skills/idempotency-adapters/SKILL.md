@@ -1,8 +1,8 @@
 ---
 name: idempotency-adapters
 description: >
-  @eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore
-  (production store), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200
+  @eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore,
+  prisma createPrismaIdempotencyStore (+ schema fragment), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200
   / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client
   createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the
   guard into HTTP and the browser; no header means the handler runs unguarded.
@@ -39,10 +39,11 @@ idempotentFetch(url, { method: "POST", body, idempotencyKey });   // hold ONE ke
 ## Checklist
 
 1. `./drizzle`: `createIdempotencyTables(dialect, prefix?)` in `schema.ts`; `createDrizzleIdempotencyStore({ db, tables })`.
-2. Express/Nest: pass a scope with `tenantId`; require the header on partner routes (400 if missing) — absent header = unguarded.
-3. Client: key lives in form state for one submit; reset after success. Full flow: `@eristack/ai-knowledge#app-wiring`.
-4. Guard chain: `@eristack/runtime/rate-limit` → `@eristack/access/api-key` → idempotency → handler.
-5. Validate wire input with `idempotencyKeySchema` (1–255 chars) from `./zod`.
+2. `./prisma`: sync `@eristack/runtime/idempotency/prisma/schema.prisma`; `createPrismaIdempotencyStore(prisma)`.
+3. Express/Nest: pass a scope with `tenantId`; require the header on partner routes (400 if missing) — absent header = unguarded.
+4. Client: key lives in form state for one submit; reset after success. Full flow: `@eristack/ai-knowledge#app-wiring`.
+5. Guard chain: `@eristack/runtime/rate-limit` → `@eristack/access/api-key` → idempotency → handler.
+6. Validate wire input with `idempotencyKeySchema` (1–255 chars) from `./zod`.
 
 ## Do not
 

@@ -37,6 +37,25 @@ const ledger = createHashChainedLedger({
 Implement `LedgerEntryStore` if you need Redis/etc. Drizzle is the supported
 path. Do **not** default to `createMemoryLedgerStore`.
 
+## Prisma (ORM-first)
+
+Fragment: `@eristack/business/hash-chained-ledger/prisma/schema.prisma` (`hcl_entries`, `hcl_snapshots`).
+
+1. `eristack-prisma schema sync @eristack/business/hash-chained-ledger/prisma`
+2. `prisma generate`
+3. Wire at the app composition root:
+
+```ts
+import { createHashChainedLedger } from "@eristack/business/hash-chained-ledger";
+import { createPrismaLedgerStore } from "@eristack/business/hash-chained-ledger/prisma";
+
+const ledger = createHashChainedLedger({
+  store: createPrismaLedgerStore(prisma),
+});
+```
+
+Table names match the Drizzle factory default prefix `hcl`. Custom Drizzle prefixes require app-owned models or a forked fragment — Prisma publishes the default `hcl_*` names only. `append()` still retries on `P2002` / UNIQUE sequence conflicts.
+
 ## Memory (tests only)
 
 ```ts

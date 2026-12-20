@@ -40,6 +40,17 @@
         "default": "./dist/file-manager/drizzle/index.cjs"
       }
     },
+    "./file-manager/prisma": {
+      "import": {
+        "types": "./dist/file-manager/prisma/index.d.ts",
+        "default": "./dist/file-manager/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/file-manager/prisma/index.d.ts",
+        "default": "./dist/file-manager/prisma/index.cjs"
+      }
+    },
+    "./file-manager/prisma/schema.prisma": "./prisma/file-manager.prisma",
     "./file-manager/rest": {
       "import": {
         "types": "./dist/file-manager/rest/index.d.ts",
@@ -134,6 +145,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -159,6 +171,7 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
+    "@eristack/prisma": "^0.1.0",
     "@aws-sdk/client-s3": "^3.0.0",
     "@aws-sdk/s3-request-presigner": "^3.0.0",
     "@eristack/primitives": "^0.1.0",
@@ -204,9 +217,13 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/prisma": "workspace:*",
     "@aws-sdk/client-s3": "^3.1194.0",
     "@aws-sdk/s3-request-presigner": "^3.1194.0",
     "@eristack/primitives": "workspace:*",

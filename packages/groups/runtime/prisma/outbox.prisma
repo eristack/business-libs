@@ -1,0 +1,15 @@
+model EristackOutboxMessage {
+  id             String @id
+  aggregateType  String @map("aggregate_type")
+  aggregateId    String @map("aggregate_id")
+  messageType    String @map("message_type")
+  payloadJson    String @map("payload_json")
+  idempotencyKey String @unique @map("idempotency_key")
+  status         String
+  attempts       Int    @default(0)
+  lastError      String? @map("last_error")
+  createdAt      String @map("created_at")
+  updatedAt      String @map("updated_at")
+
+  @@map("outbox_messages")
+}

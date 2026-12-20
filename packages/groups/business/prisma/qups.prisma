@@ -1,0 +1,58 @@
+model EristackQupsPricingProfile {
+  id                    String @id
+  entityKey             String @map("entity_key")
+  defaultTruth          String @map("default_truth")
+  defaultCurrencyCode   String @map("default_currency_code")
+  defaultTaxRatePercent String? @map("default_tax_rate_percent")
+  defaultTaxMode        String? @map("default_tax_mode")
+  active                Boolean
+  createdAt             Int    @map("created_at")
+  updatedAt             Int    @map("updated_at")
+
+  @@map("qups_pricing_profiles")
+}
+
+model EristackQupsPricingField {
+  id        String  @id
+  profileId String  @map("profile_id")
+  key       String
+  label     String?
+  kind      String
+  role      String
+  enabled   Boolean
+  required  Boolean?
+  position  Int
+
+  @@map("qups_pricing_fields")
+}
+
+model EristackQupsPricingProfileModifierKind {
+  profileId String @map("profile_id")
+  kind      String
+
+  @@id([profileId, kind])
+  @@map("qups_pricing_profile_modifier_kinds")
+}
+
+model EristackQupsPricingLineModifier {
+  id       String @id
+  lineId   String @map("line_id")
+  position Int
+  kind     String
+  type     String
+  percent  String?
+  amount   String?
+  currency String?
+
+  @@map("qups_pricing_line_modifiers")
+}
+
+model EristackQupsPricingLineFieldValue {
+  lineId   String @map("line_id")
+  fieldKey String @map("field_key")
+  value    String
+  currency String?
+
+  @@id([lineId, fieldKey])
+  @@map("qups_pricing_line_field_values")
+}

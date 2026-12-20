@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "bb52417ad447d48c",
+  "generatedAt": "decadb834d8fb1fb",
   "packages": [
     {
       "name": "@eristack/access",
@@ -236,6 +236,8 @@ export const catalog = {
         "doc-number/drizzle",
         "doc-number/express",
         "doc-number/nest",
+        "doc-number/prisma",
+        "doc-number/prisma/schema.prisma",
         "doc-number/react",
         "doc-number/rest",
         "doc-number/testing",
@@ -243,9 +245,13 @@ export const catalog = {
         "doc-transitions",
         "financial-ledger",
         "financial-ledger/drizzle",
+        "financial-ledger/prisma",
+        "financial-ledger/prisma/schema.prisma",
         "financial-ledger/testing",
         "hash-chained-ledger",
         "hash-chained-ledger/drizzle",
+        "hash-chained-ledger/prisma",
+        "hash-chained-ledger/prisma/schema.prisma",
         "hash-chained-ledger/testing",
         "opinion",
         "opinion/express",
@@ -253,14 +259,20 @@ export const catalog = {
         "opinion/openapi",
         "qups",
         "qups/drizzle",
+        "qups/prisma",
+        "qups/prisma/schema.prisma",
         "qups/testing",
         "rounding-policy",
         "stock-movement",
         "stock-movement/drizzle",
+        "stock-movement/prisma",
+        "stock-movement/prisma/schema.prisma",
         "stock-movement/testing",
         "tax",
         "valuations",
         "valuations/drizzle",
+        "valuations/prisma",
+        "valuations/prisma/schema.prisma",
         "valuations/testing"
       ],
       "skills": [
@@ -441,6 +453,8 @@ export const catalog = {
         "file-manager/drizzle",
         "file-manager/express",
         "file-manager/nest",
+        "file-manager/prisma",
+        "file-manager/prisma/schema.prisma",
         "file-manager/react",
         "file-manager/rest",
         "file-manager/s3",
@@ -454,7 +468,7 @@ export const catalog = {
           "id": "file-manager-adapters",
           "name": "file-manager-adapters",
           "packageName": "@eristack/files",
-          "description": "@eristack/files/file-manager adapters: drizzle tables/store, REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
+          "description": "@eristack/files/file-manager adapters: Drizzle tables/store, Prisma createPrismaFileRecordStore (sync schema.prisma), REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#file-manager-adapters"
         },
@@ -894,6 +908,7 @@ export const catalog = {
         "data-grid/drizzle",
         "data-grid/express",
         "data-grid/nest",
+        "data-grid/prisma",
         "data-grid/react",
         "data-grid/rest",
         "data-grid/testing",
@@ -918,6 +933,8 @@ export const catalog = {
         "idempotency/drizzle",
         "idempotency/express",
         "idempotency/nest",
+        "idempotency/prisma",
+        "idempotency/prisma/schema.prisma",
         "idempotency/testing",
         "idempotency/zod",
         "logger",
@@ -925,6 +942,8 @@ export const catalog = {
         "logger/nest",
         "outbox",
         "outbox/drizzle",
+        "outbox/prisma",
+        "outbox/prisma/schema.prisma",
         "rate-limit",
         "rest",
         "rest/express",
@@ -936,6 +955,8 @@ export const catalog = {
         "store/drizzle",
         "store/express",
         "store/nest",
+        "store/prisma",
+        "store/prisma/schema.prisma",
         "vercel-adapters"
       ],
       "skills": [
@@ -943,7 +964,7 @@ export const catalog = {
           "id": "data-grid-adapters",
           "name": "data-grid-adapters",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource (app owns joins/aggregates; library runs filter/sort/count/page), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList. Use when wiring list HTTP/SQL/UI shells.",
+          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList. Use when wiring list HTTP/SQL/UI shells.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-adapters"
         },
@@ -983,7 +1004,7 @@ export const catalog = {
           "id": "idempotency-adapters",
           "name": "idempotency-adapters",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore (production store), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200 / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the guard into HTTP and the browser; no header means the handler runs unguarded.",
+          "description": "@eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore, prisma createPrismaIdempotencyStore (+ schema fragment), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200 / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the guard into HTTP and the browser; no header means the handler runs unguarded.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#idempotency-adapters"
         },
@@ -1007,7 +1028,7 @@ export const catalog = {
           "id": "outbox-core",
           "name": "outbox-core",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType, aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep; one worker per table. Drizzle store production, memory store tests only.",
+          "description": "@eristack/runtime/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType, aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep; one worker per table. Drizzle or Prisma store production, memory store tests only.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#outbox-core"
         },

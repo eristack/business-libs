@@ -34,4 +34,8 @@ const line = calculateLine({ truth: "quantity+unitPrice", currency: "USD", quant
 await db.insert(invoiceLines).values(withQupsColumns({ id, itemId: "SKU-1" }, line));
 ```
 
+## Prisma
+
+`qupsLineFieldLines()` from `@eristack/business/qups/prisma` for app line models; catalog tables via `createPrismaPricingProfileStore` / `createPrismaPricingLineStore({ prisma: { ...prisma, line: prisma.invoiceLine } })`.
+
 
