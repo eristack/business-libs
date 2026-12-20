@@ -1,10 +1,24 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/markdown";
+import { BlogPostFooter } from "@/components/blog/blog-post-footer";
+import {
+  BlogPostTocAside,
+  BlogPostTocMobile,
+} from "@/components/blog/blog-post-toc";
+import { BlogTagChip } from "@/components/blog/blog-tag-chip";
+import {
+  adjacentPosts,
+  formatBlogDate,
+  normalizePostMeta,
+  normalizePosts,
+  relatedPosts,
+} from "@/components/blog/blog-utils";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { getBlogStore } from "@/lib/blog";
+import { extractHeadings, readingMinutes } from "@/lib/blog/reading";
 import { absoluteSiteUrl, localizedMetadata, localePath } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import type { AppLocale } from "@/i18n/routing";
@@ -36,8 +50,13 @@ export async function generateMetadata({ params }: PageProps) {
     ...base,
     openGraph: {
       ...base.openGraph,
+      type: "article",
       publishedTime: post.date,
       authors: [post.author],
+    },
+    twitter: {
+      ...base.twitter,
+      card: "summary_large_image",
     },
   };
 }
@@ -47,13 +66,21 @@ export default async function BlogPostPage({ params }: PageProps) {
   setRequestLocale(locale);
   const t = await getTranslations("blog");
   const store = getBlogStore();
-  const post = await store.get(locale, slug);
-  if (!post) notFound();
+  const raw = await store.get(locale, slug);
+  if (!raw) notFound();
+  const post = normalizePostMeta(raw);
+
+  const allPosts = normalizePosts(await store.list(locale));
+  const { previous, next } = adjacentPosts(allPosts, slug);
+  const related = relatedPosts(allPosts, post);
+  const minutes = readingMinutes(post.content);
+  const headings = extractHeadings(post.content);
 
   const canonicalPath = localePath(locale, `blog/${slug}`);
+  const articleUrl = absoluteSiteUrl(canonicalPath);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "Article",
     headline: post.title,
     description: post.description,
     datePublished: post.date,
@@ -61,7 +88,8 @@ export default async function BlogPostPage({ params }: PageProps) {
       "@type": "Person",
       name: post.author,
     },
-    url: absoluteSiteUrl(canonicalPath),
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
@@ -69,57 +97,69 @@ export default async function BlogPostPage({ params }: PageProps) {
     },
   };
 
-  const primaryTag = post.tags[0];
-
   return (
     <article className="py-12 lg:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Container className="max-w-[68ch]">
-        {primaryTag ? (
-          <p className="section-eyebrow">{primaryTag}</p>
-        ) : null}
-        <h1 className="type-display-xl mt-4 text-foreground">{post.title}</h1>
-        <p className="mt-5 text-lg leading-[1.55] text-muted">{post.description}</p>
-        <p className="type-data mt-5 text-muted">
-          <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-          <span aria-hidden> / </span>
-          <span>{post.author}</span>
-        </p>
-        {(post.fallback || post.tags.length > 1) && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {post.fallback ? <Badge>{t("englishOnly")}</Badge> : null}
-            {post.tags.slice(1).map((tag) => (
-              <Badge key={tag} variant="outline">
-                {tag}
-              </Badge>
-            ))}
+      <Container>
+        <div className="blog-post-layout">
+          <div className="min-w-0">
+            <header className="blog-post-main">
+              <nav className="blog-breadcrumb" aria-label={t("breadcrumbLabel")}>
+                <Link href="/blog">{t("breadcrumbBlog")}</Link>
+                <span aria-hidden>/</span>
+                <span className="min-w-0 text-foreground">{post.title}</span>
+              </nav>
+              <h1 className="type-display-l text-foreground">{post.title}</h1>
+              <p className="mt-5 text-lg leading-[1.55] text-muted">{post.description}</p>
+              <div className="mt-5 blog-post-meta">
+                <time dateTime={post.date}>{formatBlogDate(post.date, locale)}</time>
+                <span className="blog-post-meta__sep" aria-hidden>
+                  ·
+                </span>
+                <span>{t("minRead", { minutes })}</span>
+                <span className="blog-post-meta__sep" aria-hidden>
+                  ·
+                </span>
+                <span>{post.author}</span>
+              </div>
+              {(post.fallback || post.tags.length > 0) && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {post.fallback ? <Badge>{t("englishOnly")}</Badge> : null}
+                  {post.tags.map((tag) => (
+                    <BlogTagChip key={tag} tag={tag} />
+                  ))}
+                </div>
+              )}
+            </header>
+
+            <div className="blog-post-main mt-6">
+              <BlogPostTocMobile headings={headings} />
+            </div>
+
+            <div className="blog-post-main mt-10 min-w-0">
+              <Markdown
+                content={post.content}
+                locale={locale as AppLocale}
+                variant="blog"
+              />
+            </div>
+
+            <div className="blog-post-main">
+              <BlogPostFooter
+                url={articleUrl}
+                previous={previous}
+                next={next}
+                related={related}
+              />
+            </div>
           </div>
-        )}
-        <div className="mt-12">
-          <Markdown content={post.content} locale={locale as AppLocale} />
+
+          <BlogPostTocAside headings={headings} />
         </div>
-        <hr className="mt-12 border-0 border-t border-border" role="presentation" />
-        <p className="mt-6">
-          <Link
-            href="/blog"
-            className="type-data text-[var(--brand-primary)] hover:underline"
-          >
-            ← {t("backToBlog")}
-          </Link>
-        </p>
       </Container>
     </article>
   );
-}
-
-function formatDate(value: string, locale: string) {
-  if (!value) return "";
-  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(value));
 }

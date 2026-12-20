@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AdminLogin } from "@/components/admin/admin-login";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { DailyChart } from "@/components/admin/daily-chart";
+import { fetchDashboardTopPosts } from "@/lib/admin/blog-analytics";
 import {
   fetchDashboardStats,
   type AnalyticsRangeDays,
@@ -45,59 +47,84 @@ export default async function AdminDashboardPage({
   const range = parseRange(rangeParam);
   const sql = getSqlRunner();
   const stats =
-    sql && hasDatabase()
-      ? await fetchDashboardStats(sql, range)
-      : null;
+    sql && hasDatabase() ? await fetchDashboardStats(sql, range) : null;
+  const topPosts =
+    sql && hasDatabase() ? await fetchDashboardTopPosts(sql, range) : [];
 
   return (
-    <AdminShell>
-      <div className="flex flex-col gap-8">
-        <header>
-          <h1 className="type-display-sm">Traffic</h1>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            Page views from the public site beacon.
-          </p>
-        </header>
-        {!hasDatabase() ? (
-          <Notice>
-            Connect DATABASE_URL to store analytics. The beacon still returns 204.
-          </Notice>
-        ) : null}
-        <nav className="flex flex-wrap gap-2" aria-label="Date range">
-          {RANGES.map((days) => (
-            <Link
-              key={days}
-              href={`/admin?range=${days}`}
-              className={`rounded-[var(--radius-control)] px-3 py-1.5 text-sm ${
-                range === days
-                  ? "bg-[var(--brand-primary-action)] text-[var(--on-primary)]"
-                  : "border border-[var(--border)] hover:bg-[var(--surface-raised)]"
-              }`}
-            >
-              {days} days
-            </Link>
-          ))}
-        </nav>
-        {stats ? (
-          <>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <StatCard label="Total views" value={stats.totalViews} />
-              <StatCard label="Unique visitors" value={stats.uniqueVisitors} />
-              <StatCard
-                label="Avg views / visitor"
-                value={stats.avgViewsPerVisitor.toFixed(1)}
-              />
-            </div>
+    <AdminShell topBar={<p className="text-sm font-medium">Dashboard</p>}>
+      <AdminPageHeader
+        title="Traffic"
+        description="Page views from the public site beacon."
+        actions={
+          <Link
+            href="/admin/blog/analytics"
+            className="rounded-[var(--radius-control)] border border-[var(--border)] px-3 py-1.5 text-sm hover:bg-[var(--surface-raised)]"
+          >
+            Blog analytics
+          </Link>
+        }
+      />
+      {!hasDatabase() ? (
+        <Notice>
+          Connect DATABASE_URL to store analytics. The beacon still returns 204.
+        </Notice>
+      ) : null}
+      <nav className="flex flex-wrap gap-2" aria-label="Date range">
+        {RANGES.map((days) => (
+          <Link
+            key={days}
+            href={`/admin?range=${days}`}
+            className={`rounded-[var(--radius-control)] px-3 py-1.5 text-sm ${
+              range === days
+                ? "bg-[var(--brand-primary-action)] text-[var(--on-primary)]"
+                : "border border-[var(--border)] hover:bg-[var(--surface-raised)]"
+            }`}
+          >
+            {days} days
+          </Link>
+        ))}
+      </nav>
+      {stats ? (
+        <div className="mt-8 flex flex-col gap-8">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatCard label="Total views" value={stats.totalViews} />
+            <StatCard label="Unique visitors" value={stats.uniqueVisitors} />
+            <StatCard
+              label="Avg views / visitor"
+              value={stats.avgViewsPerVisitor.toFixed(1)}
+            />
+          </div>
+          <section>
+            <h2 className="mb-3 text-lg font-medium">Daily traffic</h2>
+            <DailyChart daily={stats.daily} days={range} />
+          </section>
+          {topPosts.length > 0 ? (
             <section>
-              <h2 className="mb-3 text-lg font-medium">Daily traffic</h2>
-              <DailyChart daily={stats.daily} days={range} />
+              <h2 className="mb-2 text-base font-medium">Top blog posts</h2>
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[var(--muted)]">
+                    <th className="py-1 font-normal">Post</th>
+                    <th className="py-1 font-normal">Views</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {topPosts.map((p) => (
+                    <tr key={p.path} className="border-b border-[var(--border)]/60">
+                      <td className="py-1.5 pr-2">{p.title}</td>
+                      <td className="py-1.5">{p.views}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </section>
-            <RankTables stats={stats} />
-          </>
-        ) : (
-          <Notice>No analytics data yet, or database unavailable.</Notice>
-        )}
-      </div>
+          ) : null}
+          <RankTables stats={stats} />
+        </div>
+      ) : (
+        <Notice>No analytics data yet, or database unavailable.</Notice>
+      )}
     </AdminShell>
   );
 }

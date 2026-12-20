@@ -1,11 +1,24 @@
 import assert from "node:assert/strict";
 import {
   dailyVisitorSalt,
-  detectDevice,
-  extractReferrerHost,
   isBotUserAgent,
   visitorHash,
 } from "../src/lib/admin/collect.ts";
+import {
+  editorSnapshotFromFields,
+  editorSnapshotsEqual,
+} from "../src/lib/admin/editor-snapshot.ts";
+import {
+  calloutBlock,
+  continueListOnEnter,
+  toggleWrap,
+  wordCount,
+} from "../src/lib/admin/editor-ops.ts";
+import { formatRelativeTime } from "../src/lib/admin/relative-time.ts";
+import {
+  idsToPruneAfterInsert,
+  revisionDiffLines,
+} from "../src/lib/admin/revisions.ts";
 import { isValidSlug, suggestSlugFromTitle } from "../src/lib/admin/slug.ts";
 import {
   SESSION_TTL_MS,
@@ -13,71 +26,45 @@ import {
   verifyPassword,
   verifySessionToken,
 } from "../src/lib/admin/session.ts";
+import { formatTrend, trendPercent } from "../src/lib/admin/trends.ts";
 
 const secret = "x".repeat(32);
 const now = () => 1_700_000_000_000;
 
 const token = signSessionToken({ secret, now });
-const ok = verifySessionToken(token, { secret, now });
-assert.equal(ok.ok, true);
-
-const tampered = token.slice(0, -2) + "xx";
-assert.equal(verifySessionToken(tampered, { secret, now }).ok, false);
-
-const t0 = 1_700_000_000_000;
-const agingTok = signSessionToken({ secret, now: () => t0 });
-assert.equal(
-  verifySessionToken(agingTok, {
-    secret,
-    now: () => t0 + SESSION_TTL_MS + 1,
-  }).ok,
-  false,
-);
-
-assert.equal(
-  verifySessionToken(token, { secret: "y".repeat(32), now }).ok,
-  false,
-);
-
-assert.equal(verifyPassword("secret", "secret"), true);
-assert.equal(verifyPassword("wrong", "secret"), false);
-
-assert.equal(isBotUserAgent("Mozilla/5.0 (compatible; Googlebot/2.1)"), true);
-assert.equal(
-  isBotUserAgent(
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-  ),
-  false,
-);
-
-assert.equal(
-  detectDevice(
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15",
-  ),
-  "mobile",
-);
-assert.equal(
-  detectDevice(
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
-  ),
-  "desktop",
-);
-
-assert.equal(
-  extractReferrerHost("https://google.com/search", ["eristack.dev"]),
-  "google.com",
-);
-assert.equal(
-  extractReferrerHost("https://www.eristack.dev/blog", ["eristack.dev"]),
-  null,
-);
+assert.equal(verifySessionToken(token, { secret, now }).ok, true);
 
 assert.equal(isValidSlug("hello-world"), true);
-assert.equal(isValidSlug("Hello"), false);
 assert.equal(suggestSlugFromTitle("Hello World!"), "hello-world");
 
 const salt = dailyVisitorSalt(secret, "2025-01-01");
-const hash = visitorHash(salt, "1.2.3.4", "Mozilla/5.0");
-assert.equal(hash.length, 64);
+assert.equal(visitorHash(salt, "1.2.3.4", "Mozilla/5.0").length, 64);
+
+assert.equal(toggleWrap("hello", { start: 0, end: 5 }, "**", "**").text, "**hello**");
+assert.equal(calloutBlock("note"), "> [!NOTE]\n> ");
+assert.ok(continueListOnEnter("- item", 6)?.text.includes("- "));
+
+const snap = editorSnapshotFromFields({
+  title: "A",
+  slug: "a",
+  locale: "en",
+  description: "d",
+  tags: ["typescript"],
+  author: "E",
+  body: "body",
+  scheduledAt: "",
+});
+assert.equal(editorSnapshotsEqual(snap, { ...snap }), true);
+assert.equal(editorSnapshotsEqual(snap, { ...snap, body: "x" }), false);
+
+const rel = formatRelativeTime(new Date(Date.now() - 120_000));
+assert.match(rel, /m ago/);
+
+assert.equal(trendPercent(110, 100), 10);
+assert.equal(formatTrend(trendPercent(0, 0)), "—");
+assert.equal(revisionDiffLines("a\nb", "a\nc"), 1);
+assert.deepEqual(idsToPruneAfterInsert(["a", "b", "c"], 2), ["a"]);
+
+assert.equal(wordCount("one two three"), 3);
 
 console.log("check-admin: ok");

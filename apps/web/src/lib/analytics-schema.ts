@@ -6,6 +6,7 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
+import { blogPosts } from "@/lib/blog/schema";
 
 export const pageViews = pgTable(
   "page_views",
@@ -25,5 +26,24 @@ export const pageViews = pgTable(
   (table) => [
     index("page_views_day_idx").on(table.day),
     index("page_views_path_day_idx").on(table.path, table.day),
+  ],
+);
+
+export const blogPostRevisions = pgTable(
+  "blog_post_revisions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    postId: uuid("post_id")
+      .notNull()
+      .references(() => blogPosts.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    description: text("description").notNull(),
+    bodyMd: text("body_md").notNull(),
+    savedAt: timestamp("saved_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("blog_post_revisions_post_saved_idx").on(table.postId, table.savedAt),
   ],
 );

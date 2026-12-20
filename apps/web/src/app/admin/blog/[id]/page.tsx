@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import { AdminLogin } from "@/components/admin/admin-login";
+import { AdminBreadcrumbs } from "@/components/admin/admin-breadcrumbs";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { BlogEditor } from "@/components/admin/blog-editor";
+import { fetchPostAnalytics } from "@/lib/admin/blog-analytics";
 import { getBlogPostById } from "@/lib/admin/blog-admin";
 import { getAdminConfig, hasDatabase } from "@/lib/admin/config";
 import { readAdminSession } from "@/lib/admin/cookies";
@@ -32,7 +35,7 @@ export default async function AdminBlogEditPage({ params }: PageProps) {
 
   if (!hasDatabase()) {
     return (
-      <AdminShell>
+      <AdminShell topBar={<p className="text-sm font-medium">Edit post</p>}>
         <p className="text-sm text-[var(--muted)]">Connect DATABASE_URL to edit posts.</p>
       </AdminShell>
     );
@@ -44,9 +47,27 @@ export default async function AdminBlogEditPage({ params }: PageProps) {
   const post = await getBlogPostById(sql, id);
   if (!post) notFound();
 
+  const otherLocale = post.locale === "en" ? "id" : "en";
+  const trans = await sql.query(
+    `SELECT id FROM blog_posts WHERE slug = $1 AND locale = $2 LIMIT 1`,
+    [post.slug, otherLocale],
+  );
+
+  const analytics = await fetchPostAnalytics(sql, post.locale, post.slug);
+
   return (
-    <AdminShell>
-      <h1 className="type-display-sm mb-6">Edit post</h1>
+    <AdminShell topBar={<p className="truncate text-sm font-medium">{post.title}</p>}>
+      <AdminPageHeader
+        title="Edit post"
+        breadcrumbs={
+          <AdminBreadcrumbs
+            items={[
+              { label: "Posts", href: "/admin/blog" },
+              { label: post.title },
+            ]}
+          />
+        }
+      />
       <BlogEditor
         initial={{
           id: post.id,
@@ -54,9 +75,12 @@ export default async function AdminBlogEditPage({ params }: PageProps) {
           slug: post.slug,
           locale: post.locale,
           description: post.description,
-          tags: post.tags.join(", "),
+          tags: post.tags,
           author: post.author,
           body_md: post.body_md,
+          published_at: post.published_at?.toISOString() ?? null,
+          analytics,
+          translationId: trans[0] ? String(trans[0].id) : null,
         }}
       />
     </AdminShell>

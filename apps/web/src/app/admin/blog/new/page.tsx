@@ -1,10 +1,16 @@
 import { AdminLogin } from "@/components/admin/admin-login";
+import { AdminBreadcrumbs } from "@/components/admin/admin-breadcrumbs";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { BlogEditor } from "@/components/admin/blog-editor";
 import { getAdminConfig, hasDatabase } from "@/lib/admin/config";
 import { readAdminSession } from "@/lib/admin/cookies";
 
-export default async function AdminBlogNewPage() {
+export default async function AdminBlogNewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string; locale?: string }>;
+}) {
   const config = getAdminConfig();
   if (config.mode === "disabled") {
     return (
@@ -23,24 +29,43 @@ export default async function AdminBlogNewPage() {
     );
   }
 
-  return (
-    <AdminShell>
-      <h1 className="type-display-sm mb-6">New post</h1>
-      {!hasDatabase() ? (
+  if (!hasDatabase()) {
+    return (
+      <AdminShell topBar={<p className="text-sm font-medium">New post</p>}>
         <p className="text-sm text-[var(--muted)]">Connect DATABASE_URL to create posts.</p>
-      ) : (
-        <BlogEditor
-          initial={{
-            title: "",
-            slug: "",
-            locale: "en",
-            description: "",
-            tags: "",
-            author: "Eristack",
-            body_md: "",
-          }}
-        />
-      )}
+      </AdminShell>
+    );
+  }
+
+  const sp = await searchParams;
+  const locale = sp.locale === "id" ? "id" : "en";
+
+  return (
+    <AdminShell topBar={<p className="text-sm font-medium">New post</p>}>
+      <AdminPageHeader
+        title="New post"
+        breadcrumbs={
+          <AdminBreadcrumbs
+            items={[
+              { label: "Posts", href: "/admin/blog" },
+              { label: "New" },
+            ]}
+          />
+        }
+      />
+      <BlogEditor
+        initial={{
+          title: "",
+          slug: sp.slug ?? "",
+          locale,
+          description: "",
+          tags: [],
+          author: "Eristack",
+          body_md: "",
+          published_at: null,
+          translationId: null,
+        }}
+      />
     </AdminShell>
   );
 }

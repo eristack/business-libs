@@ -14,9 +14,11 @@ import {
   resolveDocLink,
 } from "@/lib/doc-links.mjs";
 import { rehypeDocsCallouts } from "@/lib/rehype-docs-callouts";
+import { rehypeTableWrap } from "@/lib/rehype-table-wrap";
 import { rehypeDocsDiagram } from "@/lib/rehype-docs-diagram";
 import { rehypeProseHeadingAnchors } from "@/lib/rehype-prose-heading-anchors";
 import { cn } from "@/lib/cn";
+import { demoteBlogHeadings } from "@/lib/blog/reading";
 import siteDataJson from "@/generated/site-data.json";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -140,6 +142,7 @@ type MarkdownProps = {
   docSlug?: string;
   locale?: AppLocale;
   className?: string;
+  variant?: "docs" | "blog";
 };
 
 export async function Markdown({
@@ -148,8 +151,10 @@ export async function Markdown({
   docSlug,
   locale,
   className,
+  variant = "docs",
 }: MarkdownProps) {
   const linkContext: RehypeDocLinkContext = { packageSlug, docSlug, locale };
+  const source = variant === "blog" ? demoteBlogHeadings(content) : content;
 
   const file = await remark()
     .use(remarkGfm)
@@ -158,6 +163,7 @@ export async function Markdown({
     .use(rehypeProseHeadingAnchors)
     .use(rehypeRewriteDocLinks, linkContext)
     .use(rehypeDocsCallouts)
+    .use(rehypeTableWrap)
     .use(rehypeDocsDiagram)
     .use(rehypePrettyCode, {
       theme: {
@@ -169,12 +175,12 @@ export async function Markdown({
     })
     .use(rehypeSpecimenCodeFigures)
     .use(rehypeStringify)
-    .process(content);
+    .process(source);
 
   return (
     <ProseWithCopy
       html={String(file)}
-      className={cn("prose-docs", className)}
+      className={cn("prose-docs", variant === "blog" && "blog-prose", className)}
     />
   );
 }

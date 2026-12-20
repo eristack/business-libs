@@ -3,9 +3,24 @@
     "pageLabel": "Blog",
     "title": "Writing.",
     "subtitle": "Long-form posts for teams evaluating @eristack — not changelog noise.",
+    "postCount": "{count, plural, =0 {No posts yet} one {# post} other {# posts}}",
     "readMore": "Read post",
     "backToBlog": "Back to blog",
     "englishOnly": "English only",
-    "empty": "No posts yet."
+    "empty": "No posts yet.",
+    "allTags": "All",
+    "tagFilterLabel": "Filter by tag",
+    "filteredEmpty": "No posts with tag “{tag}”.",
+    "clearFilter": "Clear filter",
+    "minRead": "{minutes} min read",
+    "onThisPage": "On this page",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "previousPost": "Previous",
+    "nextPost": "Next",
+    "relatedPosts": "Related posts",
+    "postNavLabel": "Post navigation",
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbBlog": "Blog"
   }
 }

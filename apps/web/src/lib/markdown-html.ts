@@ -8,6 +8,7 @@ import { visit } from "unist-util-visit";
 import type { Root } from "hast";
 import { codeTheme } from "@/lib/code-theme";
 import { rehypeDocsCallouts } from "@/lib/rehype-docs-callouts";
+import { rehypeTableWrap } from "@/lib/rehype-table-wrap";
 import { rehypeDocsDiagram } from "@/lib/rehype-docs-diagram";
 import { rehypeProseHeadingAnchors } from "@/lib/rehype-prose-heading-anchors";
 
@@ -44,6 +45,7 @@ export async function renderBlogMarkdownHtml(content: string): Promise<string> {
     .use(rehypeSlug)
     .use(rehypeProseHeadingAnchors)
     .use(rehypeDocsCallouts)
+    .use(rehypeTableWrap)
     .use(rehypeDocsDiagram)
     .use(rehypePrettyCode, {
       theme: {

@@ -1,21 +1,18 @@
+import { fillDailySeries } from "@/lib/admin/chart-series";
+
 type DailyPoint = { day: string; views: number; visitors: number };
 
 export function DailyChart({ daily, days }: { daily: DailyPoint[]; days: number }) {
-  if (daily.length === 0) {
+  const series = fillDailySeries(daily, days).map((d) => ({
+    day: d.day,
+    views: d.views,
+    visitors: d.visitors ?? 0,
+  }));
+
+  if (series.every((d) => d.views === 0 && d.visitors === 0)) {
     return (
       <p className="text-sm text-[var(--muted)]">No page views in this range yet.</p>
     );
-  }
-
-  const byDay = new Map(daily.map((d) => [d.day, d]));
-  const end = new Date();
-  end.setUTCHours(0, 0, 0, 0);
-  const series: DailyPoint[] = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const dt = new Date(end);
-    dt.setUTCDate(end.getUTCDate() - i);
-    const key = dt.toISOString().slice(0, 10);
-    series.push(byDay.get(key) ?? { day: key, views: 0, visitors: 0 });
   }
 
   const rawMax = Math.max(...series.map((d) => d.views), 1);

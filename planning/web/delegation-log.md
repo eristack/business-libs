@@ -57,3 +57,13 @@ Lesson: token-driven primitives made a total visual change a single run. Show th
 Composer: in 70,340 / out 31,269; cache read 1,165,824. One run, 0 correction runs. Claude: spec, verification, 2 UI fixes (daily chart axes/zero-filled days, table column headers).
 Verification that mattered: Composer's SQL layer was written against a `SqlRunner` interface, so I ran every analytics/blog-admin function against a real local Postgres (migrations 0000+0001 applied, 240 seeded views, create/duplicate-slug/publish/update/delete) and drove login, dashboard and editor in headless Chrome by temporarily swapping the runner for `pg`. Neon HTTP itself was not exercised.
 Polish: hand-written labels (src/lib/labels.ts + check-labels.mjs) replace slug-derived titles; theme toggle is an icon.
+
+## Runs 15-16: public blog polish and admin overhaul (parallel)
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 15 | public blog (index, post, tags, TOC, related), tags.ts/reading.ts | in 59,715 / out 29,454; cache 1,784,064 |
+| 16 | admin shell, posts list, editor with toolbar/revisions/autosave, blog analytics, migration 0002 | in 94,865 / out 48,874; cache 2,219,136 |
+| 16b | corrections (shared tag helpers, dirty-state snapshot, icon toolbar, duplicate headings) | in 32,128 / out 13,849; cache 2,467,712 (resumed session) |
+Claude fixes: callout plugin skipped whitespace text nodes (blockquote `[!NOTE]` never matched; also affected docs), table wrapper plugin replacing my earlier `display:block` hack, deleted stray seed row.
+Verification: local Postgres with seeded posts/views, headless Chrome through login, list, editor (type, autosave, revision row), analytics, mobile overflow 390px (0), public post and tag filter.
+Lesson: parallel agents need a signature contract for shared modules (tags.ts) or they duplicate; the contract held for the public side but the admin agent duplicated helpers because the file did not exist yet. Create shared stubs first next time.

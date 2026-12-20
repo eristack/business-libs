@@ -50,7 +50,7 @@ Constants also live in `src/lib/site-config.ts` with the same env keys.
 
 Private English-only area at `/admin` (not in the sitemap; `robots: noindex`). Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (at least 32 characters) in Vercel and `.env.local`. Without both, admin shows a disabled notice.
 
-With `DATABASE_URL`, run migrations in `drizzle/` (including `0001_page_views.sql`) against Neon, then use the dashboard for traffic (7/30/90 days) and **Blog** to create or edit posts. Without `DATABASE_URL`, the site keeps working: analytics collection is a no-op (still `204`), admin shows a connect-database notice, and the public blog stays markdown-only.
+With `DATABASE_URL`, run migrations in `drizzle/` (`0001_page_views.sql`, `0002_blog_revisions.sql` for editor history) against Neon, then use **Dashboard** for site traffic, **Blog analytics** for post metrics, and **Posts** for the markdown editor (toolbar, preview, autosave, revisions). Without `DATABASE_URL`, the site keeps working: analytics collection is a no-op (still `204`), admin shows a connect-database notice, and the public blog stays markdown-only.
 
 **Privacy:** the collect beacon does not store IP or full user-agent. Visitors are counted with a daily-rotating `visitor_hash` (SHA-256 of salt + IP + UA). `navigator.doNotTrack === "1"` skips collection; bots are dropped. Beacon is off in `development`.
 
