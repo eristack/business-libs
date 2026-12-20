@@ -25,8 +25,8 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.13",
-    "better-sqlite3": "^11.10.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
     "tsup": "catalog:",
     "typescript": "catalog:"

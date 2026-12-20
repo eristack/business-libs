@@ -569,7 +569,7 @@
     }
   },
   "devDependencies": {
-    "@nestjs/common": "^11.0.12",
+    "@nestjs/common": "^12.7.3",
     "@tanstack/intent": "^0.5.7",
     "@types/express": "^5.0.0",
     "@types/node": "^22.15.29",
