@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { DocNavSection } from "@/lib/docs";
 import { pageNavLabel } from "@/lib/doc-nav";

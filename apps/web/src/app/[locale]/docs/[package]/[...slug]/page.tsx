@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { DocsArticle } from "@/components/docs/docs-article";
+import type { AppLocale } from "@/i18n/routing";
 import {
   allDocStaticParams,
   docSlugFromPathSegments,
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function DocsSlugPage({ params }: PageProps) {
-  const { package: packageSlug, slug: slugSegments } = await params;
+  const { locale, package: packageSlug, slug: slugSegments } = await params;
   if (!isDocPackageSlug(packageSlug)) notFound();
 
   const docSlug = docSlugFromPathSegments(slugSegments);
@@ -42,6 +43,7 @@ export default async function DocsSlugPage({ params }: PageProps) {
 
   return (
     <DocsArticle
+      locale={locale as AppLocale}
       packageSlug={packageSlug}
       title={doc.title}
       description={doc.description}

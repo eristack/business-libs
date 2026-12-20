@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ChevronLeft } from "lucide-react";
 import { DocsLibraryPicker } from "@/components/docs/docs-library-picker";
 import { DocsNavTree } from "@/components/docs/docs-nav-tree";

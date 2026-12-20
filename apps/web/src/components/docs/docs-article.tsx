@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Markdown } from "@/components/markdown";
+import type { AppLocale } from "@/i18n/routing";
 import { DocsPager } from "@/components/docs/docs-pager";
 import {
   docSourcePath,
@@ -15,6 +16,7 @@ import {
 } from "@/lib/site-data";
 
 type DocsArticleProps = {
+  locale: AppLocale;
   packageSlug: DocPackageSlug;
   title: string;
   description?: string;
@@ -28,6 +30,7 @@ function stripLeadingH1(content: string) {
 }
 
 export async function DocsArticle({
+  locale,
   packageSlug,
   title,
   description,
@@ -97,7 +100,12 @@ export async function DocsArticle({
       </header>
 
       <div className="docs-article-body py-8">
-        <Markdown content={body} packageSlug={packageSlug} />
+        <Markdown
+          content={body}
+          packageSlug={packageSlug}
+          docSlug={slug}
+          locale={locale}
+        />
       </div>
 
       <DocsPager pages={pages} currentSlug={slug} />

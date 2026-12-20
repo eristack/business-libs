@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getDocPackages } from "@/lib/docs";
 import { pageMetadata } from "@/lib/seo";
 import { docPackageCategories, packageDisplayTitle } from "@/lib/site-data";

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { DocsArticle } from "@/components/docs/docs-article";
+import type { AppLocale } from "@/i18n/routing";
 import { getDoc, isDocPackageSlug, listDocs } from "@/lib/docs";
 import { docsPageMetadata } from "@/lib/seo";
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function DocsPackageIndexPage({ params }: PageProps) {
-  const { package: packageSlug } = await params;
+  const { locale, package: packageSlug } = await params;
   if (!isDocPackageSlug(packageSlug)) notFound();
 
   const doc = getDoc(packageSlug, "index");
@@ -30,6 +31,7 @@ export default async function DocsPackageIndexPage({ params }: PageProps) {
 
   return (
     <DocsArticle
+      locale={locale as AppLocale}
       packageSlug={packageSlug}
       title={doc.title}
       description={doc.description}
