@@ -25,9 +25,13 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@types/better-sqlite3": "^9.6.0",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
+    "prisma": "^7.10.1",
     "tsup": "catalog:",
     "typescript": "catalog:"
   },
