@@ -259,6 +259,39 @@ const store = createDrizzleRefreshTokenStore({ dialect: "sqlite", db, table });
 
 `@eristack/ai-knowledge#app-wiring` shows the second pattern end to end.
 
+## Prisma
+
+ORM-first sibling to Drizzle — same physical tables (`jwt_auth_refresh_tokens`, `jwt_auth_credentials`).
+
+```bash
+pnpm add @eristack/prisma @prisma/client
+```
+
+1. `eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.prisma` (copy the fragment into your schema folder).
+2. `prisma generate` in the app.
+3. Wire stores at the composition root:
+
+```ts
+import { openPrisma } from "@eristack/prisma";
+import { createJwtAuth } from "@eristack/access/jwt-auth";
+import {
+  createPrismaCredentialStore,
+  createPrismaRefreshTokenStore,
+} from "@eristack/access/jwt-auth/prisma";
+
+const { prisma } = openPrisma({ PrismaClient });
+
+const auth = createJwtAuth({
+  accessSecret: appConfig.jwtAccessSecret,
+  store: createPrismaRefreshTokenStore(prisma),
+  credentials: createPrismaCredentialStore(prisma),
+});
+```
+
+The fragment keeps scalar `subject` (your user id). Add `@relation` to your `users` model in app-owned schema files — the library fragment does not reference app tables.
+
+**vs Drizzle:** no table factories; dates on sqlite integration paths use epoch-ms `Int` columns matching the published fragment. Postgres apps using `timestamptz` in Drizzle migrations should align column types with the fragment or extend models in owned files. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
+
 ## Next steps
 
 - [HTTP adapters](./http.md) — expose the routes over Express or Nest

@@ -15,7 +15,7 @@ import type {
 import { isLedgerUniqueViolation } from "./idempotency.js";
 import { assertChainIntact, verifyEntries } from "./verify.js";
 
-const MAX_SEQUENCE_CONTENTION_RETRIES = 8;
+const MAX_SEQUENCE_CONTENTION_RETRIES = 32;
 
 export function createHashChainedLedger(
   options: CreateHashChainedLedgerOptions,

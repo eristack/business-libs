@@ -100,6 +100,17 @@
         "default": "./dist/comms/drizzle/index.cjs"
       }
     },
+    "./comms/prisma": {
+      "import": {
+        "types": "./dist/comms/prisma/index.d.ts",
+        "default": "./dist/comms/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/prisma/index.d.ts",
+        "default": "./dist/comms/prisma/index.cjs"
+      }
+    },
+    "./comms/prisma/schema.prisma": "./prisma/comms.prisma",
     "./comms/rest": {
       "import": {
         "types": "./dist/comms/rest/index.d.ts",
@@ -164,6 +175,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -192,6 +204,7 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
+    "@eristack/prisma": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
     "express": "^4.0.0 || ^5.0.0",
@@ -209,9 +222,13 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/prisma": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@tanstack/intent": "^0.5.7",

@@ -65,3 +65,12 @@ Permission naming: `@eristack/ai-knowledge` → `knowledge/rbac-permissions.md`.
 - Express expects `req.subject` / `req.auth.subject`
 - React: `useCan({ rbac, subject, permission })`
 
+## Prisma
+
+```ts
+import { createPrismaRbacStore } from "@eristack/access/rbac/prisma";
+
+const rbac = createRbac({ store: createPrismaRbacStore(prisma) });
+// eristack-prisma schema sync @eristack/access/rbac/prisma/schema.prisma
+```
+

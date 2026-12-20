@@ -117,7 +117,7 @@ describe("buildDrizzleQuery SQL snapshots", () => {
           5,
           5,
         ],
-        "sql": "select "name", "transaction_date", "total" from "orders" where "orders"."total" >= ? order by "orders"."total" desc limit ? offset ?",
+        "sql": "select "name", "transaction_date", "total" from "orders" where cast("orders"."total" as real) >= ? order by cast("orders"."total" as real) desc limit ? offset ?",
       }
     `);
   });

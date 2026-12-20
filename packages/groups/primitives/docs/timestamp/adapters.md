@@ -14,7 +14,7 @@ Core `@eristack/primitives/timestamp` is framework-free. **Adapters** are option
 | **HTTP frameworks** | Same wire shape on `req.body` / DTO params | [Express](./express.md) · [Nest](./nest.md) |
 | **Browser fetch** | Revive JSON → typed `Timestamp` after HTTP | [Client](./client.md) |
 | **TanStack Form** | `TimestampJSON` in field state | [React](./react.md) |
-| **App SQL tables** | Instant: `timestamptz` + zone; wall: `local text` + zone | [Drizzle](./drizzle.md) |
+| **App SQL tables** | Instant: `timestamptz` + zone; wall: `local text` + zone | [Drizzle](./drizzle.md) · [Prisma](./prisma.md) |
 | **Hash-chained ledger** | UTC ISO in hash payload | Core serialize — prefer **instant** at post |
 
 Wire rules: [Serialization](./serialization.md). Mode choice: [Recipes](./recipes.md).
@@ -25,6 +25,7 @@ Wire rules: [Serialization](./serialization.md). Mode choice: [Recipes](./recipe
 @eristack/primitives/timestamp                         core — instantOf, wallOf, parse, compare
         │
         ├── /drizzle                        instantField, wallField, pack/unpack
+        ├── /prisma                         field lines + to/from row codecs
         ├── /rest                           parseTimestampJSON / serializeTimestamp
         ├── /zod                            Zod 4 schemas (peer zod ^4)
         ├── /express                        readTimestamp / sendTimestamp → /rest

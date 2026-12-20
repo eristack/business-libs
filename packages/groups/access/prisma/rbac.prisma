@@ -1,0 +1,37 @@
+model EristackRbacPermission {
+  name        String  @id
+  description String?
+
+  @@map("rbac_permissions")
+}
+
+model EristackRbacRole {
+  name        String  @id
+  description String?
+
+  @@map("rbac_roles")
+}
+
+model EristackRbacRolePermission {
+  role       String
+  permission String
+
+  @@id([role, permission])
+  @@map("rbac_role_permissions")
+}
+
+model EristackRbacSubjectRole {
+  subject String
+  role    String
+
+  @@id([subject, role])
+  @@map("rbac_subject_roles")
+}
+
+model EristackRbacSubjectPermission {
+  subject    String
+  permission String
+
+  @@id([subject, permission])
+  @@map("rbac_subject_permissions")
+}

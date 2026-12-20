@@ -38,3 +38,11 @@ await provider.registerClient({
 
 Express: `createOAuthProviderRouter` — POST `/token`.
 
+### Prisma provider store
+
+```ts
+import { createPrismaOAuthProviderStore } from "@eristack/access/oauth/prisma";
+
+store: createPrismaOAuthProviderStore(prisma),
+```
+

@@ -1,6 +1,6 @@
 ---
 title: Database
-description: Drizzle tables and columns.
+description: Drizzle or Prisma tables and columns for payment intents and gateway events.
 ---
 
 # Database
@@ -12,6 +12,8 @@ description: Drizzle tables and columns.
 | `{prefix}_payment_intents` | Intent status, amount JSON, gateway refs, idempotency |
 | `{prefix}_gateway_events` | Append-only webhook payloads |
 
+Default prefix: `payment_manager`.
+
 ## Intent columns
 
 | Column | Notes |
@@ -21,11 +23,32 @@ description: Drizzle tables and columns.
 | `client_secret` | Stripe Elements / action URL — treat as secret in transit only |
 | `gateway_intent_id` | Indexed lookup for webhooks |
 
-## API
+## Drizzle
 
 ```ts
-createPaymentManagerTables(dialect: "pgsql" | "mysql" | "sqlite", prefix?: string)
-createDrizzlePaymentManagerStore({ db, tables })
+import {
+  createPaymentManagerTables,
+  createDrizzlePaymentManagerStore,
+} from "@eristack/payments/payment-manager/drizzle";
+
+const tables = createPaymentManagerTables("pgsql", "payment_manager");
+const store = createDrizzlePaymentManagerStore({ db, tables });
 ```
 
-SQLite dialect is for integration tests (`@internal/test-harness` — see `tests/drizzle.integration.test.ts`).
+## Prisma
+
+```bash
+pnpm add @eristack/payments/payment-manager/prisma @eristack/prisma
+eristack-prisma schema sync @eristack/payments/payment-manager/prisma/schema.prisma
+pnpm exec prisma generate
+```
+
+```ts
+import { createPrismaPaymentManagerStore } from "@eristack/payments/payment-manager/prisma";
+
+const store = createPrismaPaymentManagerStore(prisma);
+```
+
+`@@map` / `@map` match the Drizzle adapter (`payment_manager_payment_intents`, `amount_json`, …) so one database works with either ORM.
+
+SQLite dialect is for integration tests (`@internal/test-harness` — see `tests/payment-manager/drizzle.integration.test.ts` and `tests/payment-manager/prisma.integration.test.ts`).

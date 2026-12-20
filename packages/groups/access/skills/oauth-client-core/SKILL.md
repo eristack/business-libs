@@ -43,5 +43,14 @@ const consumer = createOAuthConsumer({
 
 Custom OIDC: `createOidcOAuthDriver` or async `createOidcOAuthDriverFromIssuer`. Custom OAuth2 APIs: `createOAuth2Driver` + `resolveProfile`.
 
+### Prisma pending store
+
+```ts
+import { createPrismaOAuthPendingStore } from "@eristack/access/oauth/prisma";
+// eristack-prisma schema sync @eristack/access/oauth/prisma/schema.prisma
+
+pendingStore: createPrismaOAuthPendingStore(prisma),
+```
+
 Load `oauth-provider-core` only for authorization-server mode.
 

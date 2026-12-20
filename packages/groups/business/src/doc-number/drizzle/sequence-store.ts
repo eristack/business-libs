@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { normalizeScope } from "../core/scope.js";
 import type { SequenceStore } from "../core/types.js";
 import type { AnyDocNumberSequenceTable } from "./sequence-table.js";
@@ -13,11 +13,7 @@ export interface CreateDrizzleSequenceStoreOptions {
   idFactory?: () => string;
 }
 
-/**
- * Drizzle sequence store using read-then-update.
- * For stronger concurrency, wrap allocateNext in a DB transaction with row locks
- * (e.g. SELECT … FOR UPDATE on Postgres) in the application layer.
- */
+/** Drizzle sequence store: atomic upsert-increment per (formatId, periodKey, scope). */
 export function createDrizzleSequenceStore(
   options: CreateDrizzleSequenceStoreOptions,
 ): SequenceStore {
@@ -42,29 +38,34 @@ export function createDrizzleSequenceStore(
     async allocateNext(input) {
       const scope = normalizeScope(input.scope);
       const { formatId, periodKey } = input;
-      const existing = await findRow(formatId, periodKey, scope);
       const now = new Date();
 
-      if (!existing) {
-        const next = 1;
-        await db.insert(table).values({
+      const rows = (await db
+        .insert(table)
+        .values({
           id: idFactory(),
           formatId,
           periodKey,
           scope,
-          currentValue: next,
+          currentValue: 1,
           updatedAt: now,
-        });
-        return next;
-      }
+        })
+        .onConflictDoUpdate({
+          target: [table.formatId, table.periodKey, table.scope],
+          set: {
+            currentValue: sql`${table.currentValue} + 1`,
+            updatedAt: now,
+          },
+        })
+        .returning({ currentValue: table.currentValue })) as Array<{
+        currentValue: number;
+      }>;
 
-      const next = Number(existing.currentValue) + 1;
-      await db
-        .update(table)
-        .set({ currentValue: next, updatedAt: now })
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .where(eq(table.id as any, String(existing.id)));
-      return next;
+      const row = rows[0];
+      if (!row) {
+        throw new Error("doc-number allocateNext: upsert returned no row");
+      }
+      return Number(row.currentValue);
     },
 
     async getCurrent(input) {

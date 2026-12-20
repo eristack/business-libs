@@ -13,6 +13,7 @@ Service-layer orchestration for **payment intents**: create charges at a PSP, pe
 | `@eristack/payments/payment-manager/stripe` | `createStripePaymentDriver` |
 | `@eristack/payments/payment-manager/xendit` | `createXenditPaymentDriver` |
 | `@eristack/payments/payment-manager/drizzle` | Tables + `createDrizzlePaymentManagerStore` |
+| `@eristack/payments/payment-manager/prisma` | `createPrismaPaymentManagerStore` + schema fragment |
 | `@eristack/payments/payment-manager/express` | `createPaymentManagerRouter` |
 | `@eristack/payments/payment-manager/client` | `createPaymentManagerClient` |
 | `@eristack/payments/payment-manager/react` | `usePaymentIntent`, `useCreatePaymentIntent` |

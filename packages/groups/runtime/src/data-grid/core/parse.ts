@@ -205,13 +205,21 @@ export function fromSearch(
     filters = parseFilterNode(raw.filters, schema);
   }
 
+  const embeddedPage =
+    raw.page &&
+    typeof raw.page === "object" &&
+    !Array.isArray(raw.page) &&
+    "mode" in raw.page
+      ? (raw.page as DataGridPage)
+      : undefined;
+
   return normalizeQuery(
     {
       mode,
       filters,
       search: mode === "search" ? (raw.q ?? "") : undefined,
       sorts: parseSorts(raw.sorts, schema),
-      page: parsePageFromSearch(raw, schema),
+      page: embeddedPage ?? parsePageFromSearch(raw, schema),
     },
     schema,
   );

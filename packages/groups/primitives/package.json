@@ -150,6 +150,16 @@
         "default": "./dist/entity-id/drizzle/index.cjs"
       }
     },
+    "./entity-id/prisma": {
+      "import": {
+        "types": "./dist/entity-id/prisma/index.d.ts",
+        "default": "./dist/entity-id/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/entity-id/prisma/index.d.ts",
+        "default": "./dist/entity-id/prisma/index.cjs"
+      }
+    },
     "./entity-id/zod": {
       "import": {
         "types": "./dist/entity-id/zod/index.d.ts",
@@ -248,6 +258,16 @@
       "require": {
         "types": "./dist/money/drizzle/index.d.ts",
         "default": "./dist/money/drizzle/index.cjs"
+      }
+    },
+    "./money/prisma": {
+      "import": {
+        "types": "./dist/money/prisma/index.d.ts",
+        "default": "./dist/money/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/money/prisma/index.d.ts",
+        "default": "./dist/money/prisma/index.cjs"
       }
     },
     "./money/express": {
@@ -440,6 +460,16 @@
         "default": "./dist/timestamp/drizzle/index.cjs"
       }
     },
+    "./timestamp/prisma": {
+      "import": {
+        "types": "./dist/timestamp/prisma/index.d.ts",
+        "default": "./dist/timestamp/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/timestamp/prisma/index.d.ts",
+        "default": "./dist/timestamp/prisma/index.cjs"
+      }
+    },
     "./timestamp/express": {
       "import": {
         "types": "./dist/timestamp/express/index.d.ts",
@@ -569,11 +599,13 @@
     }
   },
   "devDependencies": {
+    "@internal/test-harness": "workspace:*",
     "@nestjs/common": "^12.7.3",
     "@tanstack/intent": "^0.5.7",
     "@types/express": "^5.0.0",
     "@types/node": "^22.15.29",
     "@types/react": "^19.3.4",
+    "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
     "react": "^19.3.1",

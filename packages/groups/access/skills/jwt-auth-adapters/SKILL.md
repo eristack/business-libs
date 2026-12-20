@@ -60,6 +60,24 @@ createCredentialsTable("pgsql" | "mysql" | "sqlite");
 
 Dialect name is `pgsql`, not `pg`. Default credentials table: `jwt_auth_credentials`.
 
+### Prisma (production)
+
+```ts
+import {
+  createPrismaCredentialStore,
+  createPrismaRefreshTokenStore,
+} from "@eristack/access/jwt-auth/prisma";
+// eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.prisma
+
+const auth = createJwtAuth({
+  accessSecret: process.env.JWT_ACCESS_SECRET!,
+  store: createPrismaRefreshTokenStore(prisma),
+  credentials: createPrismaCredentialStore(prisma),
+});
+```
+
+Fragment: scalar `subject` only — add `@relation` to app `users` in owned schema files.
+
 ### Headless REST then framework shells
 
 ```ts

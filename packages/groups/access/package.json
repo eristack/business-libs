@@ -140,6 +140,17 @@
         "default": "./dist/rbac/drizzle/index.cjs"
       }
     },
+    "./rbac/prisma": {
+      "import": {
+        "types": "./dist/rbac/prisma/index.d.ts",
+        "default": "./dist/rbac/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/prisma/index.d.ts",
+        "default": "./dist/rbac/prisma/index.cjs"
+      }
+    },
+    "./rbac/prisma/schema.prisma": "./prisma/rbac.prisma",
     "./rbac/express": {
       "import": {
         "types": "./dist/rbac/express/index.d.ts",
@@ -200,6 +211,17 @@
         "default": "./dist/jwt-auth/drizzle/index.cjs"
       }
     },
+    "./jwt-auth/prisma": {
+      "import": {
+        "types": "./dist/jwt-auth/prisma/index.d.ts",
+        "default": "./dist/jwt-auth/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/prisma/index.d.ts",
+        "default": "./dist/jwt-auth/prisma/index.cjs"
+      }
+    },
+    "./jwt-auth/prisma/schema.prisma": "./prisma/jwt-auth.prisma",
     "./jwt-auth/rest": {
       "import": {
         "types": "./dist/jwt-auth/rest/index.d.ts",
@@ -320,6 +342,17 @@
         "default": "./dist/oauth/drizzle/index.cjs"
       }
     },
+    "./oauth/prisma": {
+      "import": {
+        "types": "./dist/oauth/prisma/index.d.ts",
+        "default": "./dist/oauth/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/prisma/index.d.ts",
+        "default": "./dist/oauth/prisma/index.cjs"
+      }
+    },
+    "./oauth/prisma/schema.prisma": "./prisma/oauth.prisma",
     "./oauth/rest": {
       "import": {
         "types": "./dist/oauth/rest/index.d.ts",
@@ -374,6 +407,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -411,6 +445,7 @@
     "jose": "^6.3.1"
   },
   "peerDependencies": {
+    "@eristack/prisma": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
@@ -452,9 +487,13 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/prisma": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",

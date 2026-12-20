@@ -22,3 +22,22 @@ Stores: `createDrizzleOAuthPendingStore`, `createDrizzleOAuthProviderStore`. CI:
 
 Tests: `@eristack/access/oauth/testing` memory stores only.
 
+## Prisma
+
+```bash
+pnpm add @eristack/prisma @prisma/client
+```
+
+```ts
+import {
+  createPrismaOAuthPendingStore,
+  createPrismaOAuthProviderStore,
+} from "@eristack/access/oauth/prisma";
+
+// eristack-prisma schema sync @eristack/access/oauth/prisma/schema.prisma
+const pendingStore = createPrismaOAuthPendingStore(prisma);
+const providerStore = createPrismaOAuthProviderStore(prisma);
+```
+
+Table names match `createOAuthTables("pgsql")` defaults (`oauth_*`). ISO timestamp columns are `String` in the fragment (same as sqlite text storage). `consume` / `consumeAuthorizationCode` use `$transaction` for read-delete atomicity.
+

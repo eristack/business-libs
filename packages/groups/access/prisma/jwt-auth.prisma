@@ -1,0 +1,25 @@
+model EristackJwtAuthRefreshToken {
+  id                String  @id
+  subject           String
+  tokenHash         String  @unique @map("token_hash")
+  familyId          String  @map("family_id")
+  expiresAt         Int     @map("expires_at")
+  revokedAt         Int?    @map("revoked_at")
+  createdAt         Int     @map("created_at")
+  replacedByTokenId String? @map("replaced_by_token_id")
+  claims            String?
+
+  @@map("jwt_auth_refresh_tokens")
+}
+
+model EristackJwtAuthCredential {
+  id           String @id
+  subject      String @unique
+  username     String @unique
+  passwordHash String @map("password_hash")
+  createdAt    Int    @map("created_at")
+  updatedAt    Int    @map("updated_at")
+  disabledAt   Int?   @map("disabled_at")
+
+  @@map("jwt_auth_credentials")
+}

@@ -1,0 +1,29 @@
+model EristackPaymentManagerPaymentIntent {
+  id              String  @id
+  status          String
+  gateway         String
+  idempotencyKey  String  @map("idempotency_key")
+  amountJson      String  @map("amount_json")
+  gatewayIntentId String? @map("gateway_intent_id")
+  clientSecret    String? @map("client_secret")
+  metadataJson    String? @map("metadata_json")
+  ownerId         String? @map("owner_id")
+  createdAt       String  @map("created_at")
+  updatedAt       String  @map("updated_at")
+
+  @@unique([gateway, idempotencyKey], map: "payment_manager_intent_idem_uq")
+  @@map("payment_manager_payment_intents")
+}
+
+model EristackPaymentManagerGatewayEvent {
+  id             String  @id
+  gateway        String
+  eventType      String  @map("event_type")
+  gatewayEventId String? @map("gateway_event_id")
+  payloadJson    String  @map("payload_json")
+  intentId       String? @map("intent_id")
+  receivedAt     String  @map("received_at")
+
+  @@unique([gateway, gatewayEventId], map: "payment_manager_gateway_evt_uq")
+  @@map("payment_manager_gateway_events")
+}

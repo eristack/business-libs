@@ -13,6 +13,7 @@ export default defineConfig(
       "src/comms/vonage/index.ts",
       "src/comms/meta-whatsapp/index.ts",
       "src/comms/drizzle/index.ts",
+      "src/comms/prisma/index.ts",
       "src/comms/rest/index.ts",
       "src/comms/express/index.ts",
       "src/comms/nest/index.ts",
@@ -21,6 +22,7 @@ export default defineConfig(
       "src/email-template/index.ts",
     ],
     external: [
+      "@eristack/prisma",
       "@eristack/primitives/entity-id",
       "@eristack/primitives/entity-id/drizzle",
       "drizzle-orm",

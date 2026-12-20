@@ -1,0 +1,162 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  canUseBetterSqlite,
+  canUsePrisma,
+  createPrismaSqliteTestClient,
+  createTestSqliteDb,
+  execSql,
+} from "@internal/test-harness";
+import { createPaymentManager } from "../../src/payment-manager/index.js";
+import {
+  createDrizzlePaymentManagerStore,
+  createPaymentManagerTables,
+} from "../../src/payment-manager/drizzle/index.js";
+import { createPrismaPaymentManagerStore } from "../../src/payment-manager/prisma/index.js";
+import { createMemoryPaymentDriver } from "../../src/payment-manager/testing/index.js";
+
+const PAYMENT_MANAGER_FRAGMENT = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../prisma/payment-manager.prisma",
+);
+
+const DDL = [
+  `CREATE TABLE payment_manager_payment_intents (
+    id TEXT PRIMARY KEY,
+    status TEXT NOT NULL,
+    gateway TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    amount_json TEXT NOT NULL,
+    gateway_intent_id TEXT,
+    client_secret TEXT,
+    metadata_json TEXT,
+    owner_id TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE UNIQUE INDEX payment_manager_intent_idem_uq ON payment_manager_payment_intents (gateway, idempotency_key)`,
+  `CREATE TABLE payment_manager_gateway_events (
+    id TEXT PRIMARY KEY,
+    gateway TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    gateway_event_id TEXT,
+    payload_json TEXT NOT NULL,
+    intent_id TEXT,
+    received_at TEXT NOT NULL
+  )`,
+  `CREATE UNIQUE INDEX payment_manager_gateway_evt_uq ON payment_manager_gateway_events (gateway, gateway_event_id)`,
+];
+
+describe.skipIf(!canUsePrisma())("payment-manager prisma integration", () => {
+  let client: Awaited<ReturnType<typeof createPrismaSqliteTestClient>>;
+
+  afterEach(() => {
+    client?.cleanup();
+  });
+
+  it("persists intent and webhook event", async () => {
+    client = await createPrismaSqliteTestClient({ fragments: [PAYMENT_MANAGER_FRAGMENT] });
+    const paymentManager = createPaymentManager({
+      store: createPrismaPaymentManagerStore(client.prisma),
+      drivers: { memory: createMemoryPaymentDriver("memory") },
+    });
+
+    const intent = await paymentManager.createIntent({
+      gateway: "memory",
+      amount: { currency: "USD", amount: "88.50" },
+      idempotencyKey: "prisma-int-1",
+      ownerId: "cust-1",
+    });
+    expect(intent.gatewayIntentId).toBeDefined();
+
+    const replay = await paymentManager.createIntent({
+      gateway: "memory",
+      amount: { currency: "USD", amount: "88.50" },
+      idempotencyKey: "prisma-int-1",
+    });
+    expect(replay.id).toBe(intent.id);
+
+    await paymentManager.handleWebhook({
+      gateway: "memory",
+      rawBody: JSON.stringify({
+        gatewayIntentId: intent.gatewayIntentId,
+        status: "succeeded",
+      }),
+      headers: { get: () => null },
+    });
+
+    const loaded = await paymentManager.getIntent(intent.id);
+    expect(loaded.status).toBe("succeeded");
+
+    const events = await paymentManager.listGatewayEvents(intent.id);
+    expect(events.length).toBe(1);
+    expect(events[0]?.intentId).toBe(intent.id);
+
+    const listed = await paymentManager.listIntents({ ownerId: "cust-1" });
+    expect(listed).toHaveLength(1);
+  });
+
+  it("dedupes parallel gateway event inserts on the same gateway event id", async () => {
+    client = await createPrismaSqliteTestClient({ fragments: [PAYMENT_MANAGER_FRAGMENT] });
+    const store = createPrismaPaymentManagerStore(client.prisma);
+    const paymentManager = createPaymentManager({
+      store,
+      drivers: { memory: createMemoryPaymentDriver("memory") },
+    });
+    const intent = await paymentManager.createIntent({
+      gateway: "memory",
+      amount: { currency: "USD", amount: "10.00" },
+      idempotencyKey: "par-webhook",
+    });
+
+    const results = await Promise.all(
+      Array.from({ length: 6 }, (_, i) =>
+        store.appendGatewayEvent({
+          id: `evt-${i}`,
+          gateway: "memory",
+          eventType: "test",
+          gatewayEventId: "gw-evt-dup",
+          payloadJson: "{}",
+          intentId: intent.id,
+        }),
+      ),
+    );
+    expect(new Set(results.map((r) => r.id)).size).toBe(1);
+  });
+
+  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
+    it("reads intents written by the Drizzle adapter", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "pay-parity-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      for (const sql of DDL) execSql(drizzleHandle.sqlite, [sql]);
+
+      const tables = createPaymentManagerTables("sqlite");
+      const drizzlePm = createPaymentManager({
+        store: createDrizzlePaymentManagerStore({ db: drizzleHandle.db, tables }),
+        drivers: { memory: createMemoryPaymentDriver("memory") },
+      });
+      const intent = await drizzlePm.createIntent({
+        gateway: "memory",
+        amount: { currency: "IDR", amount: "1000.00" },
+        idempotencyKey: "parity-intent",
+        ownerId: "owner-parity",
+      });
+      drizzleHandle.close();
+
+      client = await createPrismaSqliteTestClient({
+        fragments: [PAYMENT_MANAGER_FRAGMENT],
+        sqlitePath: dbFile,
+        applySchema: false,
+      });
+      const prismaStore = createPrismaPaymentManagerStore(client.prisma);
+      const loaded = await prismaStore.findIntentByIdempotencyKey("memory", "parity-intent");
+      expect(loaded?.id).toBe(intent.id);
+      expect(loaded?.amount).toEqual({ currency: "IDR", amount: "1000.00" });
+      expect(loaded?.ownerId).toBe("owner-parity");
+    });
+  });
+});

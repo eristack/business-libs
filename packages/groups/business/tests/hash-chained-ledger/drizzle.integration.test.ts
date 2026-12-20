@@ -3,13 +3,12 @@ import {
   ChainTamperedError,
   HashChainedLedgerError,
 } from "../../src/hash-chained-ledger/index.js";
+import { canUseBetterSqlite } from "@internal/test-harness";
 import {
   setupHclSqlite,
   tamperHclEntryHash,
   type HclHarness,
-} from "@eristack/business/hash-chained-ledger/testing";
-
-import { canUseBetterSqlite } from "@internal/test-harness";
+} from "../../src/hash-chained-ledger/testing/index.js";
 
 describe.skipIf(!canUseBetterSqlite())("hash-chained-ledger drizzle integration", () => {
   let harness: HclHarness;

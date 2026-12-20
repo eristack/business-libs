@@ -50,6 +50,17 @@
         "default": "./dist/payment-manager/drizzle/index.cjs"
       }
     },
+    "./payment-manager/prisma": {
+      "import": {
+        "types": "./dist/payment-manager/prisma/index.d.ts",
+        "default": "./dist/payment-manager/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/payment-manager/prisma/index.d.ts",
+        "default": "./dist/payment-manager/prisma/index.cjs"
+      }
+    },
+    "./payment-manager/prisma/schema.prisma": "./prisma/payment-manager.prisma",
     "./payment-manager/rest": {
       "import": {
         "types": "./dist/payment-manager/rest/index.d.ts",
@@ -124,6 +135,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -148,6 +160,7 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
+    "@eristack/prisma": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0",
@@ -178,9 +191,13 @@
     },
     "zod": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/prisma": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@nestjs/common": "^12.7.3",
