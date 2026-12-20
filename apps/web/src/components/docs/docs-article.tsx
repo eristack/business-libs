@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { Markdown } from "@/components/markdown";
+import { Link } from "@/i18n/navigation";
+import { Markdown, stripDuplicateLeadingH1 } from "@/components/markdown";
+import type { AppLocale } from "@/i18n/routing";
 import { DocsPager } from "@/components/docs/docs-pager";
 import {
   docSourcePath,
@@ -8,9 +9,10 @@ import {
 } from "@/lib/docs";
 import { getPackageRelease } from "@/lib/package-meta";
 import { siteConfig } from "@/lib/site-config";
-import { getCategory, packages } from "@/lib/site";
+import { getPackage, packageDisplayTitle } from "@/lib/site-data";
 
 type DocsArticleProps = {
+  locale: AppLocale;
   packageSlug: DocPackageSlug;
   title: string;
   description?: string;
@@ -19,11 +21,8 @@ type DocsArticleProps = {
   pages: DocMeta[];
 };
 
-function stripLeadingH1(content: string) {
-  return content.replace(/^#\s+.+\n+/, "");
-}
-
 export async function DocsArticle({
+  locale,
   packageSlug,
   title,
   description,
@@ -31,9 +30,8 @@ export async function DocsArticle({
   content,
   pages,
 }: DocsArticleProps) {
-  const body = stripLeadingH1(content);
-  const pkg = packages.find((item) => item.slug === packageSlug);
-  const category = pkg ? getCategory(pkg.category) : null;
+  const body = stripDuplicateLeadingH1(content, title);
+  const pkg = getPackage(packageSlug);
   const release = pkg ? getPackageRelease(pkg) : null;
   const sourcePath = docSourcePath(packageSlug, slug);
   const sourceUrl = `${siteConfig.github}/blob/main/${sourcePath}`;
@@ -46,17 +44,11 @@ export async function DocsArticle({
             Docs
           </Link>
           <span aria-hidden>/</span>
-          {category ? (
-            <>
-              <span>{category.label}</span>
-              <span aria-hidden>/</span>
-            </>
-          ) : null}
           <Link
             href={`/docs/${packageSlug}`}
             className="hover:text-foreground"
           >
-            {pkg?.title ?? packageSlug}
+            {pkg ? packageDisplayTitle(pkg) : packageSlug}
           </Link>
           {slug !== "index" ? (
             <>
@@ -93,7 +85,12 @@ export async function DocsArticle({
       </header>
 
       <div className="docs-article-body py-8">
-        <Markdown content={body} packageSlug={packageSlug} />
+        <Markdown
+          content={body}
+          packageSlug={packageSlug}
+          docSlug={slug}
+          locale={locale}
+        />
       </div>
 
       <DocsPager pages={pages} currentSlug={slug} />

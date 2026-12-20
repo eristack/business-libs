@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 /* Semantic surfaces — soft light, default dark */
 :root {
@@ -30,10 +31,24 @@
 }
 
 @theme {
-  --color-primary: var(--brand-primary);
+  --color-background: var(--canvas);
+  --color-card: var(--surface);
+  --color-popover: var(--surface-raised);
+  --color-primary: var(--brand-primary-action);
+  --color-primary-foreground: var(--on-primary);
   --color-primary-action: var(--brand-primary-action);
   --color-on-primary: var(--on-primary);
   --color-secondary: #6366f1;
+  --color-secondary-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-raised);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-ring: var(--brand-primary);
+  --color-input: var(--border);
+  --color-card-foreground: var(--foreground);
+  --color-popover-foreground: var(--foreground);
   --color-tertiary: #f59e0b;
   --color-neutral: var(--canvas);
   --color-surface: var(--surface);
@@ -56,12 +71,40 @@
     font-family: var(--font-sans);
   }
 
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-primary/40 ring-offset-2 ring-offset-neutral;
+  }
+
   ::selection {
     background: color-mix(in srgb, var(--color-primary) 35%, transparent);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 @layer components {
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[100] focus:rounded-lg focus:border focus:border-border focus:bg-surface focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-md;
+  }
+
   .prose {
     @apply text-[17px] leading-relaxed text-foreground/90;
   }
@@ -238,6 +281,35 @@
 
   .docs-code-block {
     position: relative;
+  }
+
+  .marketing-code-block pre {
+    @apply m-0 bg-transparent p-0 font-mono;
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  .marketing-code-block pre code {
+    @apply bg-transparent font-[inherit] text-[inherit];
+  }
+
+  .marketing-code-block code[data-theme*=" "],
+  .marketing-code-block code[data-theme*=" "] span {
+    color: var(--shiki-light);
+    background-color: var(--shiki-light-bg);
+  }
+
+  .dark .marketing-code-block code[data-theme*=" "],
+  .dark .marketing-code-block code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+    background-color: var(--shiki-dark-bg);
+  }
+
+  .marketing-code-block pre[data-theme*=" "] {
+    background-color: var(--shiki-light-bg) !important;
+  }
+
+  .dark .marketing-code-block pre[data-theme*=" "] {
+    background-color: var(--shiki-dark-bg) !important;
   }
 
   .docs-code-copy-anchor {

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { packages, type PackageSlug } from "@/lib/site";
+import { getPackage, siteData } from "@/lib/site-data";
 
 const repoRoot = path.resolve(process.cwd(), "../..");
 
@@ -70,8 +70,8 @@ export function readPackageChangelog(directory: string): string | null {
   return fs.readFileSync(changelogFile, "utf8");
 }
 
-export function getReleaseBySlug(slug: PackageSlug | string) {
-  const pkg = packages.find((item) => item.slug === slug);
+export function getReleaseBySlug(slug: string) {
+  const pkg = getPackage(slug);
   if (!pkg) return null;
   return { pkg, release: getPackageRelease(pkg) };
 }
@@ -82,7 +82,7 @@ export function allPackageReleases(): Record<
   Pick<PackageRelease, "version" | "changelogHref" | "hasChangelog">
 > {
   return Object.fromEntries(
-    packages.map((pkg) => {
+    siteData.packages.map((pkg) => {
       const release = getPackageRelease(pkg);
       return [
         pkg.slug,

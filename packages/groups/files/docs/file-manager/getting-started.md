@@ -82,5 +82,5 @@ import { registerFileManagerBackseat } from "@eristack/backseat/modules/file-man
 registerFileManagerBackseat(api, { basePath: "/files" });
 ```
 
-Details: [Backseat](./backseat.md).
+Details: [Backseat](/docs/backseat/modules/file-manager).
 

@@ -11,7 +11,6 @@ import {
   validateMeta,
 } from "../lib/doc-meta.mjs";
 import { listDocPackages } from "../lib/doc-packages.mjs";
-import { checkWebSitePackages } from "../lib/web-site.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DOC_PACKAGES = listDocPackages(repoRoot);
@@ -55,34 +54,15 @@ function main() {
     }
   }
 
-  const webSite = checkWebSitePackages();
-  if (!webSite.ok) {
-    failed = true;
-    if (webSite.missing.length > 0) {
-      console.error("✗ site.ts missing packages:");
-      for (const slug of webSite.missing) {
-        console.error(`    - ${slug}`);
-      }
-    }
-    if (webSite.extra.length > 0) {
-      console.error("✗ site.ts extra packages:");
-      for (const slug of webSite.extra) {
-        console.error(`    - ${slug}`);
-      }
-    }
-  } else {
-    console.log(`✓ web site.ts (${webSite.total} packages)`);
-  }
-
   if (failed) {
     console.error(
-      "\nRun `pnpm sync` to fix pages/sections, update site.ts for new packages, then commit.",
+      "\nRun `pnpm sync` to fix pages/sections, then commit.",
     );
     process.exit(1);
   }
 
   console.log(
-    `\nOK — ${DOC_PACKAGES.length} doc catalogs + ${webSite.total} web packages validated`,
+    `\nOK — ${DOC_PACKAGES.length} doc catalogs validated`,
   );
 }
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocMeta } from "@/lib/docs";
 import { pageNavLabel } from "@/lib/doc-nav";

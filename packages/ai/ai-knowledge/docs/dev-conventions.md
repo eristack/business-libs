@@ -9,7 +9,7 @@ Conventions for **apps consuming Eristack**. Contributing to the business-libs m
 
 ## Design targets
 
-Every `@eristack/*` package is built to four targets; apps get the benefit only if they use the library instead of re-implementing it (details: [`agent-workflow.md`](./agent-workflow.md) § Design targets):
+Every `@eristack/*` package is built to four targets; apps get the benefit only if they use the library instead of re-implementing it (details: skill `@eristack/ai-knowledge#agent-workflow` § Design targets):
 
 1. **Cheap to integrate** — one skill + one getting-started page (≤3 files). If you are copying constants, validators, or compare/sort logic into the app, the library already exports it — or should (file a suggestion with `@eristack/ai-ticket-generator`).
 2. **Predictable** — the same core runs in React forms and on the server. Money, decimals, and QUPS line fields are **strings**; never `Number()` them or use float literals.

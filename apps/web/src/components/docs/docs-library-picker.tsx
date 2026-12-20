@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { packageCategories } from "@/lib/site";
+import { docPackageCategories } from "@/lib/site-data";
 
 export type DocsLibraryOption = {
   slug: string;
@@ -16,12 +16,16 @@ export type DocsLibraryOption = {
 type DocsLibraryPickerProps = {
   packageSlug: string;
   options: DocsLibraryOption[];
+  version?: string;
+  npmHref?: string;
   className?: string;
 };
 
 export function DocsLibraryPicker({
   packageSlug,
   options,
+  version,
+  npmHref,
   className,
 }: DocsLibraryPickerProps) {
   const [open, setOpen] = useState(false);
@@ -44,7 +48,7 @@ export function DocsLibraryPicker({
   }, [options, query]);
 
   const grouped = useMemo(() => {
-    return packageCategories
+    return docPackageCategories
       .map((category) => ({
         category,
         items: filtered.filter((item) => item.category === category.id),
@@ -92,6 +96,22 @@ export function DocsLibraryPicker({
           <p className="truncate font-mono text-[11px] text-muted">
             {current?.name ?? "—"}
           </p>
+          {version ? (
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] text-muted">
+              <span>v{version}</span>
+              {npmHref ? (
+                <a
+                  href={npmHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-sans font-medium text-primary hover:underline"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  npm
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         <ChevronsUpDown className="size-4 shrink-0 text-muted" aria-hidden />
       </button>

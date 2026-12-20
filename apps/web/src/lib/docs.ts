@@ -1,9 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseFrontmatter } from "@/lib/frontmatter";
-import { packageDirectory, packages } from "@/lib/site";
+import {
+  packageBySlug,
+  packageDirectory,
+  packagesWithDocs,
+  type SitePackageSlug,
+} from "@/lib/site-data";
 
-export type DocPackageSlug = (typeof packages)[number]["slug"];
+export type DocPackageSlug = SitePackageSlug;
 
 export type DocMeta = {
   title: string;
@@ -13,13 +18,9 @@ export type DocMeta = {
   sourcePath: string;
 };
 
-export type DocMetaSection = {
-  label: string;
-  pages: string[];
-};
-
 export type DocNavSection = {
   label: string;
+  folder: string | null;
   pages: DocMeta[];
 };
 
@@ -28,214 +29,155 @@ export type DocPage = DocMeta & {
   packageSlug: DocPackageSlug;
 };
 
-type DocCatalogMeta = {
-  title?: string;
-  pages: string[];
-  sections: DocMetaSection[];
-};
-
 const repoRoot = path.resolve(process.cwd(), "../..");
 
 function docsDir(packageSlug: string) {
   return path.join(repoRoot, packageDirectory(packageSlug), "docs");
 }
 
+/** Relative file for a doc slug: `slug.md`, or `slug/index.md` for folder indexes. */
+function docFileRel(packageSlug: string, slug: string) {
+  const flat = `${slug}.md`;
+  if (fs.existsSync(path.join(docsDir(packageSlug), flat))) return flat;
+  return `${slug}/index.md`;
+}
+
 export function docSourcePath(packageSlug: string, slug: string) {
-  return `${packageDirectory(packageSlug)}/docs/${slug}.md`;
+  return `${packageDirectory(packageSlug)}/docs/${docFileRel(packageSlug, slug)}`;
 }
 
-function readDocCatalogMeta(packageSlug: string): DocCatalogMeta | null {
-  const metaPath = path.join(docsDir(packageSlug), "_meta.json");
-  if (!fs.existsSync(metaPath)) return null;
-
-  const raw = JSON.parse(fs.readFileSync(metaPath, "utf8")) as Record<
-    string,
-    unknown
-  >;
-
-  const pages = Array.isArray(raw.pages)
-    ? raw.pages.filter((slug): slug is string => typeof slug === "string")
-    : Object.keys(raw).filter(
-        (key) =>
-          key !== "title" &&
-          key !== "pages" &&
-          key !== "sections" &&
-          typeof raw[key] === "string",
-      );
-
-  const sections = Array.isArray(raw.sections)
-    ? raw.sections
-        .filter(
-          (section): section is DocMetaSection =>
-            typeof section === "object" &&
-            section !== null &&
-            typeof (section as DocMetaSection).label === "string" &&
-            Array.isArray((section as DocMetaSection).pages),
-        )
-        .map((section) => ({
-          label: section.label,
-          pages: section.pages.filter(
-            (slug): slug is string => typeof slug === "string",
-          ),
-        }))
-    : [];
-
-  return {
-    title: typeof raw.title === "string" ? raw.title : undefined,
-    pages,
-    sections,
-  };
-}
-
-function titleFromMeta(packageSlug: string, slug: string): string | undefined {
-  const metaPath = path.join(docsDir(packageSlug), "_meta.json");
-  if (!fs.existsSync(metaPath)) return undefined;
-
-  const raw = JSON.parse(fs.readFileSync(metaPath, "utf8")) as Record<
-    string,
-    unknown
-  >;
-  const label = raw[slug];
-  return typeof label === "string" ? label : undefined;
-}
-
-function titleFromHeading(content: string): string | undefined {
-  const match = content.match(/^#\s+(.+?)\s*$/m);
-  return match?.[1]?.replace(/`/g, "").trim() || undefined;
-}
-
-/** `getting-started` → `Getting started`; `api-reference` → `API reference`. */
-function humanizeSlug(slug: string): string {
-  if (slug === "index") return "Overview";
-  const words = slug.split("-").filter(Boolean);
-  return words
-    .map((word, i) => {
-      if (/^(api|http|rest|sql|jwt|oauth|pbac|rbac|abac|s3|zod|erp|ui)$/i.test(word)) {
-        return word.toUpperCase();
-      }
-      return i === 0 ? word[0].toUpperCase() + word.slice(1) : word;
-    })
-    .join(" ");
-}
-
-/** Frontmatter `title` is the contract (enforced by `pnpm sync --check`); the rest are safety nets. */
-function resolveDocTitle(
-  packageSlug: string,
-  slug: string,
-  data: Record<string, string>,
-  content: string,
-): string {
-  return (
-    data.title ||
-    titleFromMeta(packageSlug, slug) ||
-    titleFromHeading(content) ||
-    humanizeSlug(slug)
-  );
+function docHref(packageSlug: string, slug: string) {
+  return slug === "index" ? `/docs/${packageSlug}` : `/docs/${packageSlug}/${slug}`;
 }
 
 export function getDocPackages() {
-  return packages
-    .map((pkg) => ({
-      ...pkg,
-      pages: listDocs(pkg.slug),
-    }))
-    .filter((pkg) => pkg.pages.length > 0);
+  return packagesWithDocs().map((pkg) => ({
+    ...pkg,
+    pages: listDocs(pkg.slug),
+  }));
 }
 
 export function listDocs(packageSlug: DocPackageSlug): DocMeta[] {
-  const dir = docsDir(packageSlug);
-  if (!fs.existsSync(dir)) return [];
+  const pkg = packageBySlug(packageSlug);
+  if (!pkg || pkg.docPages.length === 0) return [];
 
-  const files = fs
-    .readdirSync(dir)
-    .filter((file) => file.endsWith(".md") && !file.startsWith("_"));
-
-  const catalog = readDocCatalogMeta(packageSlug);
-  const order = catalog?.pages ?? [];
-  const bySlug = new Map(
-    files.map((file) => {
-      const slug = file.replace(/\.md$/, "");
-      const raw = fs.readFileSync(path.join(dir, file), "utf8");
-      const { data, content } = parseFrontmatter(raw);
-      const title = resolveDocTitle(packageSlug, slug, data, content);
-      return [
-        slug,
-        {
-          slug,
-          title,
-          description: data.description,
-          href:
-            slug === "index"
-              ? `/docs/${packageSlug}`
-              : `/docs/${packageSlug}/${slug}`,
-          sourcePath: docSourcePath(packageSlug, slug),
-        } satisfies DocMeta,
-      ] as const;
-    }),
-  );
-
-  const ordered: DocMeta[] = [];
-  for (const slug of order) {
-    const page = bySlug.get(slug);
-    if (page) {
-      ordered.push(page);
-      bySlug.delete(slug);
-    }
-  }
-
-  for (const page of bySlug.values()) {
-    ordered.push(page);
-  }
-
-  return ordered;
+  return pkg.docPages.map((page) => ({
+    slug: page.slug,
+    title: page.title,
+    description: page.description || undefined,
+    href: docHref(packageSlug, page.slug),
+    sourcePath: docSourcePath(packageSlug, page.slug),
+  }));
 }
 
 export function listDocNavSections(
   packageSlug: DocPackageSlug,
 ): DocNavSection[] {
+  const pkg = packageBySlug(packageSlug);
   const pages = listDocs(packageSlug);
-  const catalog = readDocCatalogMeta(packageSlug);
-  const sections = catalog?.sections ?? [];
-
-  if (sections.length === 0) {
-    return pages.length > 0 ? [{ label: "", pages }] : [];
-  }
+  if (pages.length === 0) return [];
 
   const bySlug = new Map(pages.map((page) => [page.slug, page]));
+  const navGroups = pkg?.nav ?? [];
 
-  return sections
-    .map((section) => ({
-      label: section.label,
-      pages: section.pages
+  if (navGroups.length === 0) {
+    return [{ label: "", folder: null, pages }];
+  }
+
+  return navGroups
+    .map((group) => ({
+      label: group.label,
+      folder: group.folder,
+      pages: group.pages
         .map((slug) => bySlug.get(slug))
         .filter((page): page is DocMeta => page !== undefined),
     }))
     .filter((section) => section.pages.length > 0);
 }
 
+/** Doc pages in sidebar nav order (prev/next pager). */
+export function listDocsInNavOrder(packageSlug: DocPackageSlug): DocMeta[] {
+  return listDocNavSections(packageSlug).flatMap((section) => section.pages);
+}
+
 export function getDoc(
   packageSlug: DocPackageSlug,
   slug = "index",
 ): DocPage | null {
-  const filePath = path.join(docsDir(packageSlug), `${slug}.md`);
+  const pkg = packageBySlug(packageSlug);
+  if (!pkg) return null;
+
+  const catalogPage = pkg.docPages.find((page) => page.slug === slug);
+  if (!catalogPage) return null;
+
+  const filePath = path.join(docsDir(packageSlug), docFileRel(packageSlug, slug));
   if (!fs.existsSync(filePath)) return null;
 
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = parseFrontmatter(raw);
-  const title = resolveDocTitle(packageSlug, slug, data, content);
+  const title = catalogPage.title || data.title || slug;
 
   return {
     packageSlug,
     slug,
     title,
-    description: data.description,
-    href:
-      slug === "index" ? `/docs/${packageSlug}` : `/docs/${packageSlug}/${slug}`,
+    description: catalogPage.description || data.description,
+    href: docHref(packageSlug, slug),
     sourcePath: docSourcePath(packageSlug, slug),
     content,
   };
 }
 
+export function docSlugFromPathSegments(segments: string[] | undefined): string {
+  if (!segments || segments.length === 0) return "index";
+  return segments.join("/");
+}
+
+export function docPathSegments(slug: string): string[] {
+  if (slug === "index") return ["index"];
+  return slug.split("/").filter(Boolean);
+}
+
+export function rawDocMarkdown(doc: DocPage): string {
+  const hasH1 = /^#\s+.+\s*$/m.test(doc.content);
+  if (hasH1) return doc.content;
+  return `# ${doc.title}\n\n${doc.content}`;
+}
+
 export function isDocPackageSlug(value: string): value is DocPackageSlug {
-  return packages.some((pkg) => pkg.slug === value);
+  const pkg = packageBySlug(value);
+  return pkg !== undefined && pkg.docPages.length > 0;
+}
+
+export function allDocStaticParams(): Array<{
+  package: string;
+  slug: string[];
+}> {
+  const params: Array<{ package: string; slug: string[] }> = [];
+  for (const pkg of packagesWithDocs()) {
+    for (const page of pkg.docPages) {
+      if (page.slug === "index") continue;
+      params.push({
+        package: pkg.slug,
+        slug: docPathSegments(page.slug),
+      });
+    }
+  }
+  return params;
+}
+
+export function allMdStaticParams(): Array<{
+  package: string;
+  slug: string[];
+}> {
+  const params: Array<{ package: string; slug: string[] }> = [];
+  for (const pkg of packagesWithDocs()) {
+    for (const page of pkg.docPages) {
+      params.push({
+        package: pkg.slug,
+        slug: docPathSegments(page.slug),
+      });
+    }
+  }
+  return params;
 }

@@ -157,7 +157,7 @@ import { registerFileManagerBackseat } from "@eristack/backseat/modules/file-man
 registerFileManagerBackseat(api, { basePath: "/files" });
 ```
 
-See [Backseat](./backseat.md). Graduate to §2–4 for production.
+See [Backseat](/docs/backseat/modules/file-manager). Graduate to §2–4 for production.
 
 ---
 

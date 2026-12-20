@@ -1,28 +1,47 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/cn";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
+import { ContactCta } from "@/components/contact-cta";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { routing, type Locale } from "@/i18n/routing";
+import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/site-config";
 
-const nav = [
-  { href: "/get-started", label: "Get started" },
-  { href: "/products", label: "Products" },
-  { href: "/story", label: "Story" },
-  { href: "/sponsor", label: "Sponsor" },
-  { href: "/support", label: "Services" },
-  { href: "/blog", label: "Blog" },
-  { href: "/docs", label: "Docs" },
+const navItems = [
+  { key: "docs", href: "/docs" },
+  { key: "agents", href: "/agents" },
+  { key: "philosophy", href: "/philosophy" },
+  { key: "blog", href: "/blog" },
+  { key: "community", href: "/community" },
+  { key: "roadmap", href: "/roadmap" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router = useRouter();
+  const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const switchLocale = (locale: Locale) => {
+    router.replace(pathname, { locale });
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-neutral/90 backdrop-blur-md supports-[backdrop-filter]:bg-neutral/80">
-      <div className="container-page flex h-14 items-center justify-between gap-4">
+      <div className="container-page flex h-14 items-center justify-between gap-3">
         <Link
           href="/"
           className="flex items-center gap-2 font-semibold tracking-tight text-foreground"
@@ -36,8 +55,8 @@ export function SiteHeader() {
           {siteConfig.name}
         </Link>
 
-        <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
-          {nav.map((item) => {
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          {navItems.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
               <Link
@@ -50,13 +69,36 @@ export function SiteHeader() {
                     : "text-muted hover:text-foreground",
                 )}
               >
-                {item.label}
+                {t(item.key)}
               </Link>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-1.5">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="hidden sm:inline-flex"
+                aria-label={t("locale")}
+              >
+                {t("locale")}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {routing.locales.map((locale) => (
+                <DropdownMenuItem
+                  key={locale}
+                  onSelect={() => switchLocale(locale)}
+                >
+                  {locale === "en" ? tCommon("localeEn") : tCommon("localeId")}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <ThemeToggle />
           <a
             href={siteConfig.github}
@@ -86,26 +128,74 @@ export function SiteHeader() {
               className="text-[#c4302b] dark:text-[#cb3837]"
             />
           </a>
-          <Link href="/products" className="btn btn-primary ml-1 text-sm">
-            Browse libraries
-          </Link>
+          <ContactCta className="hidden sm:inline-flex" />
+
+          <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
+            <Dialog.Trigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="lg:hidden"
+                aria-label={t("menu")}
+              >
+                <Menu className="size-5" aria-hidden />
+              </Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out" />
+              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(100%,20rem)] flex-col border-l border-border bg-popover p-4 shadow-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out">
+                <div className="flex items-center justify-between gap-2">
+                  <Dialog.Title className="text-sm font-semibold text-foreground">
+                    {t("menu")}
+                  </Dialog.Title>
+                  <Dialog.Close asChild>
+                    <Button variant="ghost" size="sm" aria-label="Close menu">
+                      <X className="size-5" aria-hidden />
+                    </Button>
+                  </Dialog.Close>
+                </div>
+                <nav
+                  className="mt-4 flex flex-col gap-1"
+                  aria-label="Mobile"
+                >
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
+                    >
+                      {t(item.key)}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+                  <p className="text-xs font-medium text-muted-foreground">
+                    {t("locale")}
+                  </p>
+                  {routing.locales.map((locale) => (
+                    <Button
+                      key={locale}
+                      variant="outline"
+                      size="sm"
+                      className="justify-start"
+                      onClick={() => {
+                        switchLocale(locale);
+                        setMobileOpen(false);
+                      }}
+                    >
+                      {locale === "en"
+                        ? tCommon("localeEn")
+                        : tCommon("localeId")}
+                    </Button>
+                  ))}
+                  <ContactCta className="w-full" />
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </div>
-
-      <nav
-        className="container-page flex gap-1 overflow-x-auto border-t border-border/60 py-2 sm:hidden"
-        aria-label="Mobile"
-      >
-        {nav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="shrink-0 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }

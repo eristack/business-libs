@@ -104,7 +104,7 @@ Rare: internal tools with no roles, only attribute rules. Most apps still want R
 | [`@eristack/access/rbac`](/docs/rbac) | [Permissions model](/docs/rbac/permissions-model) |
 | [`@eristack/access/abac`](./index.md) | [Attributes](./attributes.md) |
 | [`@eristack/access/pbac`](/docs/pbac) | [Document policies](/docs/pbac/document-policies) |
-| PBAC copy of this tree | [/docs/pbac/choosing-access-control](/docs/pbac/choosing-access-control) |
+| PBAC copy of this tree | [/docs/access/abac/choosing-access-control](/docs/access/abac/choosing-access-control) |
 
 ## Next steps
 
