@@ -12,7 +12,11 @@
   "footer": {
     "builtByErista": "Built by Erista",
     "github": "GitHub",
-    "npm": "npm"
+    "npm": "npm",
+    "workWithUs": "Work with us",
+    "merch": "Merch",
+    "roadmap": "Roadmap",
+    "community": "Community"
   },
   "cta": {
     "workWithErista": "Work with Erista"
@@ -109,7 +113,7 @@
         "title": "Work with the team behind it",
         "body": "Eristack is built by Erista. If you want this level of care in your product, talk to us."
       },
-      "sponsor": "Sponsor or contribute"
+      "communityLink": "Community"
     }
   },
   "blog": {
@@ -157,5 +161,184 @@
         "body": "We ship primitives and capabilities, not a full ERP. Your tables and policies stay yours."
       }
     }
+  },
+  "community": {
+    "metaTitle": "Community — Eristack",
+    "metaDescription": "Ways to help, who stewards the monorepo, and support options for teams using Eristack in production.",
+    "title": "Community.",
+    "subtitle": "Eristack is built in the open. Here is how to be part of it.",
+    "waysHeading": "Ways to help",
+    "behindHeading": "Who is behind it",
+    "supportHeading": "Support",
+    "ways": {
+      "star": {
+        "title": "Star and share",
+        "body": "Stars and npm downloads help other teams find the libraries. Share <github>GitHub</github> or <npm>npm</npm> when Eristack fits your stack."
+      },
+      "contribute": {
+        "title": "Contribute",
+        "body": "Read <contributing>CONTRIBUTING.md</contributing>, run pnpm check, and open a focused PR. Docs and skills stay in the same branch as code."
+      },
+      "ticket": {
+        "title": "File a clear ticket",
+        "body": "Use <issues>GitHub issues</issues> with repro steps. <ticketgen>@eristack/ai-ticket-generator</ticketgen> writes portable bug and suggestion reports agents can act on."
+      },
+      "sponsor": {
+        "title": "Sponsor or partner",
+        "body": "Fund roadmap work, co-marketing, or integration enablement. Email <email>partners@eristack.dev</email> with what you are building."
+      }
+    },
+    "behind": {
+      "erista": {
+        "title": "Erista",
+        "body": "Stewards the monorepo, documentation, agent knowledge, and releases."
+      },
+      "michaelBio": "Builds and stewards Eristack, open business libraries extracted from real product work at Erista."
+    },
+    "support": {
+      "tiers": {
+        "community": {
+          "name": "Community",
+          "price": "Free",
+          "description": "GitHub issues, discussions, and docs for open-source usage.",
+          "features": {
+            "one": "Public issue tracker",
+            "two": "Documentation and examples",
+            "three": "Best-effort responses"
+          },
+          "cta": "Open an issue"
+        },
+        "enterprise": {
+          "name": "Enterprise support",
+          "price": "Custom",
+          "description": "Priority help for teams running Eristack libraries in production finance, ERP, and auth paths.",
+          "features": {
+            "one": "Private Slack or email channel",
+            "two": "Guaranteed response windows",
+            "three": "Upgrade and migration guidance",
+            "four": "Security advisory coordination"
+          },
+          "cta": "Talk to us"
+        },
+        "consultation": {
+          "name": "Consultation",
+          "price": "Engagement",
+          "description": "Architecture reviews and pairing when you are wiring money, sessions, or credentials into a greenfield or brownfield stack.",
+          "features": {
+            "one": "Domain modeling workshops",
+            "two": "Adapter and schema reviews",
+            "three": "Production readiness checklist",
+            "four": "Partner integration planning"
+          },
+          "cta": "Book a consult"
+        }
+      }
+    },
+    "merchTeaser": {
+      "text": "Stickers and shirts are on the list.",
+      "link": "Merch"
+    }
+  },
+  "work": {
+    "metaTitle": "Work with us — Eristack",
+    "metaDescription": "Erista builds websites, apps, and custom software from Surabaya. Engagements from discovery through handover.",
+    "title": "Work with the team behind Eristack.",
+    "subtitle": "Eristack is built by Erista, a software studio in Surabaya, Indonesia. If you want this level of care in your product, talk to us.",
+    "buildsHeading": "What Erista builds",
+    "engagementHeading": "How an engagement works",
+    "trustHeading": "Why trust it",
+    "builds": {
+      "websites": {
+        "title": "Websites",
+        "body": "Marketing and product sites with performance and SEO baked in."
+      },
+      "mobile": {
+        "title": "Mobile apps",
+        "body": "iOS and Android apps wired to the same APIs as your web stack."
+      },
+      "ecommerce": {
+        "title": "E-commerce",
+        "body": "Catalogs, checkout, and fulfillment flows with real money handling."
+      },
+      "custom": {
+        "title": "Custom software",
+        "body": "Internal tools and customer-facing products on TypeScript stacks we can maintain."
+      },
+      "takeover": {
+        "title": "Project takeover",
+        "body": "We assess an existing codebase and finish it."
+      },
+      "dedicated": {
+        "title": "Dedicated team",
+        "body": "Engineers embedded with your product team for a defined scope."
+      }
+    },
+    "engagement": {
+      "discovery": {
+        "title": "Discovery",
+        "body": "We map goals, constraints, and what is already in production."
+      },
+      "planning": {
+        "title": "Planning",
+        "body": "We agree on scope, milestones, and how handover will work."
+      },
+      "development": {
+        "title": "Development",
+        "body": "We ship in small slices with reviewable PRs and documented contracts."
+      },
+      "handover": {
+        "title": "Handover",
+        "body": "You get the repo, docs, and a clear path to run it without us."
+      }
+    },
+    "trust": {
+      "packages": "{packages} open packages, tested against a real database.",
+      "docs": "Documentation and agent skills generated from the code.",
+      "opensource": "Everything on this site is open source."
+    },
+    "closing": {
+      "eristaLink": "erista.id"
+    }
+  },
+  "roadmap": {
+    "metaTitle": "Roadmap — Eristack",
+    "metaDescription": "Principles and open backlog items for @eristack packages. Direction, not a calendar.",
+    "title": "Roadmap.",
+    "subtitle": "Direction, not a calendar.",
+    "principlesHeading": "Principles",
+    "openWorkHeading": "Open work",
+    "principles": {
+      "spine": {
+        "title": "Spine first",
+        "body": "Money, timestamps, auth, ledgers, and access control before vertical feature packages."
+      },
+      "drizzle": {
+        "title": "Drizzle-default",
+        "body": "Memory stores are for unit tests and browser demos only."
+      },
+      "onePackage": {
+        "title": "One sharp package",
+        "body": "Focused libraries, not a platform. Apps own tables, migrations, and product UX."
+      },
+      "docs": {
+        "title": "Docs + skills + recipes together",
+        "body": "Every package change updates agent knowledge in the same commit series."
+      },
+      "adapters": {
+        "title": "Thin adapters",
+        "body": "Express, Nest, React, and Drizzle shells over a framework-free core."
+      }
+    },
+    "openWork": {
+      "priorityLabel": "Priority {priority}",
+      "footnote": "Generated from the repository backlog on every build."
+    }
+  },
+  "merch": {
+    "metaTitle": "Merch — Eristack",
+    "metaDescription": "Stickers and shirts are on the list.",
+    "title": "Merch.",
+    "body": "Stickers and shirts are on the list. If you want one, tell us.",
+    "cta": "Go to Community"
   }
 }

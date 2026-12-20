@@ -31,8 +31,8 @@ export default function DocsHubPage() {
           renders in production.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/get-started" className="btn btn-primary">
-            Get started with agents
+          <Link href="/agents" className="btn btn-primary">
+            Built for agents
           </Link>
           <a
             href={siteConfig.github}

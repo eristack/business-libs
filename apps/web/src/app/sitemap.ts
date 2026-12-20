@@ -21,14 +21,13 @@ function localizedEntries(
 
 const staticPaths = [
   "",
-  "/get-started",
-  "/products",
-  "/story",
-  "/sponsor",
-  "/support",
+  "/community",
+  "/work-with-us",
+  "/roadmap",
+  "/agents",
+  "/philosophy",
   "/docs",
   "/blog",
-  "/roadmap",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

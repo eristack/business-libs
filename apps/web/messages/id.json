@@ -12,7 +12,11 @@
   "footer": {
     "builtByErista": "Dibangun oleh Erista",
     "github": "GitHub",
-    "npm": "npm"
+    "npm": "npm",
+    "workWithUs": "Kerja sama",
+    "merch": "Merch",
+    "roadmap": "Roadmap",
+    "community": "Komunitas"
   },
   "cta": {
     "workWithErista": "Kerja sama dengan Erista"
@@ -109,7 +113,7 @@
         "title": "Kerja sama dengan tim di baliknya",
         "body": "Eristack dibangun oleh Erista. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami."
       },
-      "sponsor": "Sponsor atau kontribusi"
+      "communityLink": "Komunitas"
     }
   },
   "blog": {
@@ -157,5 +161,184 @@
         "body": "Kami mengirim primitif dan kapabilitas, bukan ERP lengkap. Tabel dan kebijakan tetap milik Anda."
       }
     }
+  },
+  "community": {
+    "metaTitle": "Komunitas — Eristack",
+    "metaDescription": "Cara membantu, siapa yang mengurus monorepo, dan opsi dukungan untuk tim yang memakai Eristack di production.",
+    "title": "Komunitas.",
+    "subtitle": "Eristack dibangun terbuka. Ini cara ikut serta.",
+    "waysHeading": "Cara membantu",
+    "behindHeading": "Siapa di baliknya",
+    "supportHeading": "Dukungan",
+    "ways": {
+      "star": {
+        "title": "Star dan bagikan",
+        "body": "Star dan unduhan npm membantu tim lain menemukan library ini. Bagikan <github>GitHub</github> atau <npm>npm</npm> ketika Eristack cocok dengan stack Anda."
+      },
+      "contribute": {
+        "title": "Kontribusi",
+        "body": "Baca <contributing>CONTRIBUTING.md</contributing>, jalankan pnpm check, dan buka PR yang fokus. Docs dan skill tetap di branch yang sama dengan kode."
+      },
+      "ticket": {
+        "title": "Buat tiket yang jelas",
+        "body": "Gunakan <issues>GitHub issues</issues> dengan langkah reproduksi. <ticketgen>@eristack/ai-ticket-generator</ticketgen> menulis laporan bug dan saran yang bisa ditindaklanjuti agent."
+      },
+      "sponsor": {
+        "title": "Sponsor atau partner",
+        "body": "Danai pekerjaan roadmap, co-marketing, atau enablement integrasi. Email <email>partners@eristack.dev</email> dengan apa yang sedang Anda bangun."
+      }
+    },
+    "behind": {
+      "erista": {
+        "title": "Erista",
+        "body": "Mengurus monorepo, dokumentasi, agent knowledge, dan rilis."
+      },
+      "michaelBio": "Membangun dan mengurus Eristack, library bisnis open source yang diekstrak dari pekerjaan produk nyata di Erista."
+    },
+    "support": {
+      "tiers": {
+        "community": {
+          "name": "Community",
+          "price": "Gratis",
+          "description": "GitHub issues, diskusi, dan docs untuk pemakaian open source.",
+          "features": {
+            "one": "Issue tracker publik",
+            "two": "Dokumentasi dan contoh",
+            "three": "Respons best-effort"
+          },
+          "cta": "Buka issue"
+        },
+        "enterprise": {
+          "name": "Enterprise support",
+          "price": "Custom",
+          "description": "Bantuan prioritas untuk tim yang menjalankan library Eristack di jalur finance, ERP, dan auth production.",
+          "features": {
+            "one": "Kanal Slack atau email privat",
+            "two": "Jendela respons terjamin",
+            "three": "Panduan upgrade dan migrasi",
+            "four": "Koordinasi security advisory"
+          },
+          "cta": "Hubungi kami"
+        },
+        "consultation": {
+          "name": "Consultation",
+          "price": "Engagement",
+          "description": "Review arsitektur dan pairing saat Anda memasang money, session, atau kredensial ke stack greenfield atau brownfield.",
+          "features": {
+            "one": "Workshop pemodelan domain",
+            "two": "Review adapter dan schema",
+            "three": "Checklist kesiapan production",
+            "four": "Perencanaan integrasi partner"
+          },
+          "cta": "Booking konsultasi"
+        }
+      }
+    },
+    "merchTeaser": {
+      "text": "Stiker dan kaos ada dalam daftar.",
+      "link": "Merch"
+    }
+  },
+  "work": {
+    "metaTitle": "Kerja sama — Eristack",
+    "metaDescription": "Erista membangun website, aplikasi, dan custom software dari Surabaya. Engagement dari discovery sampai handover.",
+    "title": "Kerja sama dengan tim di balik Eristack.",
+    "subtitle": "Eristack dibangun oleh Erista, studio software di Surabaya, Indonesia. Jika Anda ingin standar perawatan ini di produk Anda, hubungi kami.",
+    "buildsHeading": "Apa yang dibangun Erista",
+    "engagementHeading": "Cara engagement berjalan",
+    "trustHeading": "Mengapa percaya",
+    "builds": {
+      "websites": {
+        "title": "Website",
+        "body": "Situs marketing dan produk dengan performa dan SEO yang disiapkan dari awal."
+      },
+      "mobile": {
+        "title": "Aplikasi mobile",
+        "body": "Aplikasi iOS dan Android terhubung ke API yang sama dengan stack web Anda."
+      },
+      "ecommerce": {
+        "title": "E-commerce",
+        "body": "Katalog, checkout, dan alur fulfillment dengan penanganan uang yang benar."
+      },
+      "custom": {
+        "title": "Custom software",
+        "body": "Tools internal dan produk customer-facing di stack TypeScript yang bisa kami maintain."
+      },
+      "takeover": {
+        "title": "Project takeover",
+        "body": "Kami menilai codebase yang ada dan menyelesaikannya."
+      },
+      "dedicated": {
+        "title": "Dedicated team",
+        "body": "Engineer yang menyatu dengan tim produk Anda untuk scope yang disepakati."
+      }
+    },
+    "engagement": {
+      "discovery": {
+        "title": "Discovery",
+        "body": "Kami memetakan tujuan, batasan, dan apa yang sudah di production."
+      },
+      "planning": {
+        "title": "Planning",
+        "body": "Kami sepakat scope, milestone, dan cara handover akan berjalan."
+      },
+      "development": {
+        "title": "Development",
+        "body": "Kami mengirim dalam irisan kecil dengan PR yang bisa direview dan kontrak yang terdokumentasi."
+      },
+      "handover": {
+        "title": "Handover",
+        "body": "Anda mendapat repo, docs, dan jalur jelas untuk menjalankannya tanpa kami."
+      }
+    },
+    "trust": {
+      "packages": "{packages} package open source, diuji pada database nyata.",
+      "docs": "Dokumentasi dan agent skill dibuat dari kode.",
+      "opensource": "Semua yang ada di situs ini open source."
+    },
+    "closing": {
+      "eristaLink": "erista.id"
+    }
+  },
+  "roadmap": {
+    "metaTitle": "Roadmap — Eristack",
+    "metaDescription": "Prinsip dan item backlog terbuka untuk package @eristack. Arah, bukan kalender.",
+    "title": "Roadmap.",
+    "subtitle": "Arah, bukan kalender.",
+    "principlesHeading": "Prinsip",
+    "openWorkHeading": "Pekerjaan terbuka",
+    "principles": {
+      "spine": {
+        "title": "Spine first",
+        "body": "Money, timestamp, auth, ledger, dan access control sebelum package fitur vertikal."
+      },
+      "drizzle": {
+        "title": "Drizzle-default",
+        "body": "Memory store hanya untuk unit test dan demo browser."
+      },
+      "onePackage": {
+        "title": "One sharp package",
+        "body": "Library fokus, bukan platform. Aplikasi punya tabel, migrasi, dan UX produk sendiri."
+      },
+      "docs": {
+        "title": "Docs + skills + recipes together",
+        "body": "Setiap perubahan package memperbarui agent knowledge dalam rangkaian commit yang sama."
+      },
+      "adapters": {
+        "title": "Thin adapters",
+        "body": "Shell Express, Nest, React, dan Drizzle di atas core bebas framework."
+      }
+    },
+    "openWork": {
+      "priorityLabel": "Prioritas {priority}",
+      "footnote": "Dibuat dari backlog repositori pada setiap build."
+    }
+  },
+  "merch": {
+    "metaTitle": "Merch — Eristack",
+    "metaDescription": "Stiker dan kaos ada dalam daftar.",
+    "title": "Merch.",
+    "body": "Stiker dan kaos ada dalam daftar. Jika Anda ingin satu, beri tahu kami.",
+    "cta": "Ke Komunitas"
   }
 }

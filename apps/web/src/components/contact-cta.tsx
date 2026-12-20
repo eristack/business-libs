@@ -13,7 +13,7 @@ export function ContactCta({ className }: { className?: string }) {
   if (kind === "form") {
     return (
       <Button asChild className={className} size="sm">
-        <Link href="/contact">{label}</Link>
+        <Link href="/work-with-us">{label}</Link>
       </Button>
     );
   }

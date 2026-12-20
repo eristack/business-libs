@@ -32,10 +32,10 @@ export async function HomeClosing() {
         </div>
         <p className="mt-12 text-center">
           <Link
-            href="/sponsor"
+            href="/community"
             className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            {t("sponsor")}
+            {t("communityLink")}
           </Link>
         </p>
       </Container>

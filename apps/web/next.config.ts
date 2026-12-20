@@ -17,12 +17,42 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/support-us",
-        destination: "/en/sponsor",
+        destination: "/en/community",
         permanent: true,
       },
       {
         source: "/start",
-        destination: "/en/get-started",
+        destination: "/en/docs",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|id)/products",
+        destination: "/:locale/docs",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|id)/story",
+        destination: "/:locale/philosophy",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|id)/support",
+        destination: "/:locale/community",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|id)/support-us",
+        destination: "/:locale/community",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|id)/sponsor",
+        destination: "/:locale/community",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|id)/get-started",
+        destination: "/:locale/docs",
         permanent: true,
       },
     ];
