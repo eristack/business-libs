@@ -672,9 +672,12 @@
       "category": "infrastructure",
       "directory": "packages/infrastructure/backseat",
       "version": "0.1.13",
-      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
+      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
       "subpaths": [
         ".",
+        "./db",
+        "./db/react",
+        "./devtools-plugin",
         "./modules/abac",
         "./modules/abac/store",
         "./modules/data-grid",
@@ -730,7 +733,7 @@
         {
           "slug": "getting-started",
           "title": "Getting started",
-          "description": "Wire Backseat into a React + TanStack Query app"
+          "description": "Wire Backseat with TanStack DB (and optional classic Query hooks)"
         },
         {
           "slug": "graduation",
@@ -798,6 +801,11 @@
           "description": "Redirect — full spine matrix lives in ai-knowledge upgrading guide"
         },
         {
+          "slug": "tanstack-db",
+          "title": "TanStack DB",
+          "description": "Backseat collections, live queries, and optimistic mutations"
+        },
+        {
           "slug": "vision",
           "title": "Vision",
           "description": "Design constraints for the Backseat engine"
@@ -810,6 +818,7 @@
           "pages": [
             "index",
             "getting-started",
+            "tanstack-db",
             "architecture",
             "controllers",
             "api-reference",
@@ -838,7 +847,8 @@
         }
       ],
       "skills": [
-        "backseat-core"
+        "backseat-core",
+        "backseat-db"
       ],
       "hasTicket": true,
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/backseat"
@@ -2778,6 +2788,57 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/primitives"
     },
     {
+      "name": "@eristack/prisma",
+      "slug": "prisma",
+      "category": "groups",
+      "directory": "packages/groups/prisma",
+      "version": "0.0.0",
+      "description": "App-owned Prisma boot (openPrisma), schema fragment composer, and shared helpers for the Prisma adapters of @eristack packages",
+      "subpaths": [
+        ".",
+        "./schema"
+      ],
+      "docPages": [
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install Prisma 7, sync schema fragments, generate the client, openPrisma once, and wire package stores"
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "ORM-first Prisma boot, schema fragment composer, and shared transaction helpers for @eristack Prisma adapters"
+        },
+        {
+          "slug": "schema-fragments",
+          "title": "Schema fragments",
+          "description": "Contract for published prisma/*.prisma assets — naming, collisions, and composition"
+        },
+        {
+          "slug": "testing",
+          "title": "Testing",
+          "description": "Repo test harness for Prisma integration tests without app-generated clients in packages"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "getting-started",
+            "index",
+            "schema-fragments",
+            "testing"
+          ]
+        }
+      ],
+      "skills": [
+        "prisma-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/prisma"
+    },
+    {
       "name": "@eristack/runtime",
       "slug": "runtime",
       "category": "groups",
@@ -2800,6 +2861,8 @@
         "./epoch/express",
         "./epoch/logger",
         "./epoch/nest",
+        "./epoch/prisma",
+        "./epoch/prisma/schema.prisma",
         "./epoch/react",
         "./epoch/rest",
         "./epoch/testing",
@@ -3435,12 +3498,12 @@
     }
   ],
   "stats": {
-    "packages": 16,
-    "subpaths": 260,
-    "docPages": 383,
-    "skills": 113,
-    "mappedSpecifiers": 267,
-    "changesets": 0
+    "packages": 17,
+    "subpaths": 267,
+    "docPages": 388,
+    "skills": 115,
+    "mappedSpecifiers": 274,
+    "changesets": 3
   },
   "mapping": [
     {
@@ -3517,6 +3580,21 @@
       "old": "@eristack/backseat/client",
       "new": "@eristack/runtime/store/client",
       "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/db",
+      "new": "@eristack/backseat/db",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/backseat/db/react",
+      "new": "@eristack/backseat/db/react",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/backseat/devtools-plugin",
+      "new": "@eristack/backseat/devtools-plugin",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/backseat/drizzle",
@@ -4544,6 +4622,16 @@
       "status": "port"
     },
     {
+      "old": "@eristack/prisma",
+      "new": "@eristack/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/prisma/schema",
+      "new": "@eristack/prisma/schema",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/qups",
       "new": "@eristack/business/qups",
       "status": "port"
@@ -4632,6 +4720,16 @@
       "old": "@eristack/rounding-policy",
       "new": "@eristack/business/rounding-policy",
       "status": "port"
+    },
+    {
+      "old": "@eristack/runtime/epoch/prisma",
+      "new": "@eristack/runtime/epoch/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/epoch/prisma/schema.prisma",
+      "new": "@eristack/runtime/epoch/prisma/schema.prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/runtime/store/atomic",

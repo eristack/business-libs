@@ -1,11 +1,11 @@
 # @eristack/backseat
 
-**Frontend-first fake backend** — store, router, flexible controllers, TanStack Query hooks, and devtools for in-browser ERP prototypes.
+**Frontend-first fake backend** — store, router, flexible controllers, **TanStack DB** collections + live queries, classic TanStack Query hooks, and devtools for in-browser ERP prototypes.
 
 ## Install
 
 ```bash
-pnpm add @eristack/backseat @tanstack/react-query
+pnpm add @eristack/backseat @tanstack/db @tanstack/react-db
 ```
 
 ## Quick example
@@ -24,18 +24,26 @@ export const api = createBackseat({
 
 await api.reseed();
 
-// TanStack Query
-const orders = await api.handlers.purchaseOrders.list({
-  where: { status: "approved" },
+import { backseatCollectionOptions, createBackseatDb } from "@eristack/backseat/db";
+
+const db = createBackseatDb(api, {
+  purchaseOrders: backseatCollectionOptions({
+    backseat: api,
+    collection: "purchaseOrders",
+  }),
 });
+await db.preloadAll();
 ```
 
 ```tsx
 import { BackseatProvider, BackseatDevtools } from "@eristack/backseat/react";
+import { BackseatDbProvider, useLiveQuery, eq } from "@eristack/backseat/db/react";
 
 <BackseatProvider backseat={api}>
-  <App />
-  {import.meta.env.DEV ? <BackseatDevtools /> : null}
+  <BackseatDbProvider db={db}>
+    <App />
+    {import.meta.env.DEV ? <BackseatDevtools /> : null}
+  </BackseatDbProvider>
 </BackseatProvider>
 ```
 
@@ -45,6 +53,7 @@ import { BackseatProvider, BackseatDevtools } from "@eristack/backseat/react";
 | --- | --- |
 | [Overview](./docs/index.md) | Mental model, exports, comparisons |
 | [Getting started](./docs/getting-started.md) | Full integration walkthrough |
+| [TanStack DB](./docs/tanstack-db.md) | Collections, live queries, mutations |
 | [Controllers](./docs/controllers.md) | Custom routes, actions, ERP patterns |
 | [API reference](./docs/api-reference.md) | Types, methods, hooks |
 | [Devtools](./docs/devtools.md) | Insert, reset, re-seed, snapshots |

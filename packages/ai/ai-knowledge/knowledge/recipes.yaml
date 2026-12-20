@@ -699,6 +699,25 @@ recipes:
           - backseat-core
         role: primary
 
+  - id: backseat-tanstack-db
+    title: Backseat TanStack DB collections and live queries
+    priority: 8
+    triggers:
+      - backseat db
+      - tanstack db backseat
+      - backseat collection
+      - uselivequery backseat
+      - backseatCollectionOptions
+      - createBackseatDb
+    rationale: >
+      Prototype ERP UI with TanStack DB collections backed by the in-browser Backseat engine.
+      Load @eristack/backseat#backseat-db.
+    packages:
+      - name: "@eristack/backseat"
+        skills:
+          - backseat-db
+        role: primary
+
   - id: backseat-mock-backend
     title: Frontend mock REST backend for prototypes
     priority: 8
@@ -858,6 +877,26 @@ recipes:
         skills:
           - idempotency-adapters
         role: supporting
+
+  - id: prisma-orm-first-persistence
+    title: Prisma / ORM-first persistence (openPrisma + fragment adapters)
+    priority: 19
+    triggers:
+      - prisma adapter
+      - orm-first
+      - openPrisma
+      - prisma schema fragment
+      - eristack-prisma schema sync
+    rationale: >
+      @eristack/prisma openPrisma + composePrismaSchema + package ./prisma stores mirroring Drizzle
+      table names. Load @eristack/prisma#prisma-core.
+    canonicalSkills:
+      - "@eristack/prisma#prisma-core"
+    packages:
+      - name: "@eristack/prisma"
+        skills:
+          - prisma-core
+        role: primary
 
   - id: drizzle-open-app-database
     title: Open Drizzle once at app compose (sqlite or Postgres)

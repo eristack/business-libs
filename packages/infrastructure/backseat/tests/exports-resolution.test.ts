@@ -26,6 +26,23 @@ describe("@eristack/backseat package exports", () => {
     expect(mod.BackseatProvider).toBeDefined();
   });
 
+  it("resolves ./db", async () => {
+    const mod = await import("@eristack/backseat/db");
+    expect(mod.createBackseatDb).toBeTypeOf("function");
+    expect(mod.backseatCollectionOptions).toBeTypeOf("function");
+  });
+
+  it("resolves ./db/react", async () => {
+    const mod = await import("@eristack/backseat/db/react");
+    expect(mod.useLiveQuery).toBeTypeOf("function");
+    expect(mod.BackseatDbProvider).toBeDefined();
+  });
+
+  it("resolves ./devtools-plugin", async () => {
+    const mod = await import("@eristack/backseat/devtools-plugin");
+    expect(mod.backseatDevtoolsPlugin).toBeTypeOf("function");
+  });
+
   it("resolves ./seeds", async () => {
     const mod = await import("@eristack/backseat/seeds");
     expect(mod.createErpDemoSnapshot).toBeTypeOf("function");

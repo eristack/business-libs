@@ -1,7 +1,7 @@
 {
   "name": "@eristack/backseat",
   "version": "0.1.13",
-  "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
+  "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
   "repository": {
     "type": "git",
     "url": "https://github.com/eristack/business-libs.git",
@@ -41,6 +41,36 @@
       "require": {
         "types": "./dist/react/index.d.ts",
         "default": "./dist/react/index.cjs"
+      }
+    },
+    "./db": {
+      "import": {
+        "types": "./dist/db/index.d.ts",
+        "default": "./dist/db/index.js"
+      },
+      "require": {
+        "types": "./dist/db/index.d.ts",
+        "default": "./dist/db/index.cjs"
+      }
+    },
+    "./db/react": {
+      "import": {
+        "types": "./dist/db/react/index.d.ts",
+        "default": "./dist/db/react/index.js"
+      },
+      "require": {
+        "types": "./dist/db/react/index.d.ts",
+        "default": "./dist/db/react/index.cjs"
+      }
+    },
+    "./devtools-plugin": {
+      "import": {
+        "types": "./dist/devtools-plugin/index.d.ts",
+        "default": "./dist/devtools-plugin/index.js"
+      },
+      "require": {
+        "types": "./dist/devtools-plugin/index.d.ts",
+        "default": "./dist/devtools-plugin/index.cjs"
       }
     },
     "./seeds": {
@@ -307,6 +337,11 @@
     "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@tanstack/db": "^1.0.0-rc.1.0",
+    "@tanstack/devtools": "^0.17.0",
+    "@tanstack/query-db-collection": "^1.5.0",
+    "@tanstack/react-db": "^1.0.0-rc.1.0",
+    "@tanstack/react-devtools": "^0.10.0",
     "@tanstack/react-query": "^5.0.0",
     "drizzle-orm": "^0.44.0",
     "express": "^4.0.0 || ^5.0.0",
@@ -327,6 +362,21 @@
       "optional": true
     },
     "drizzle-orm": {
+      "optional": true
+    },
+    "@tanstack/db": {
+      "optional": true
+    },
+    "@tanstack/react-db": {
+      "optional": true
+    },
+    "@tanstack/query-db-collection": {
+      "optional": true
+    },
+    "@tanstack/devtools": {
+      "optional": true
+    },
+    "@tanstack/react-devtools": {
       "optional": true
     },
     "@tanstack/react-query": {

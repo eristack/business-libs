@@ -32,6 +32,7 @@
     "@eristack/messaging": "workspace:*",
     "@eristack/payments": "workspace:*",
     "@eristack/primitives": "workspace:*",
+    "@eristack/prisma": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@eristack/ui": "workspace:*",
     "@eristack/unlocode": "workspace:*",
@@ -55,6 +56,7 @@
       "workspace:@eristack/messaging",
       "workspace:@eristack/payments",
       "workspace:@eristack/primitives",
+      "workspace:@eristack/prisma",
       "workspace:@eristack/runtime",
       "workspace:@eristack/ui",
       "workspace:@eristack/unlocode"

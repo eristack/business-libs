@@ -4,6 +4,8 @@ import { BackseatRouter, normalizeApiPath } from "./router.js";
 import { toBackseatErrorResponse } from "@eristack/runtime/store";
 import { buildRoutesSnapshot, listRoutesMeta } from "./routes-meta.js";
 import { entityIdFactory } from "@eristack/primitives/entity-id";
+import { createNotifyingBackseatStore } from "./notifying-store.js";
+import type { BackseatChangeListener } from "./change-events.js";
 import type {
   Backseat,
   BackseatActionHandler,
@@ -22,7 +24,16 @@ async function resolveSeed(source: BackseatSeedSource): Promise<BackseatSnapshot
 }
 
 export function createBackseat(options: CreateBackseatOptions): Backseat {
-  const store = options.store;
+  const listeners = new Set<BackseatChangeListener>();
+  const collectionIdFields: Record<string, string> = {};
+
+  function emit(event: import("./change-events.js").BackseatChangeEvent): void {
+    for (const listener of listeners) {
+      listener(event);
+    }
+  }
+
+  const store = createNotifyingBackseatStore(options.store, emit);
   const baseUrl = options.baseUrl ?? "/api";
   const idFactory = options.idFactory ?? entityIdFactory;
   const defaultSeed = options.seed;
@@ -37,6 +48,8 @@ export function createBackseat(options: CreateBackseatOptions): Backseat {
     collectionOptions: BackseatCollectionOptions = {},
   ): CrudHandlers {
     const path = collectionOptions.path ?? name;
+    const idField = collectionOptions.idField ?? "id";
+    collectionIdFields[name] = idField;
     const { handlers: crudHandlers, routes } = createCrudRouteHandlers({
       store,
       collection: name,
@@ -180,9 +193,20 @@ export function createBackseat(options: CreateBackseatOptions): Backseat {
     await store.clear();
   }
 
+  function subscribe(listener: BackseatChangeListener): () => void {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  }
+
+  function idFieldForCollection(collection: string): string {
+    return collectionIdFields[collection] ?? "id";
+  }
+
   Object.assign(backseatRef, {
     store,
     baseUrl,
+    subscribe,
+    idFieldForCollection,
     registerCollection,
     registerRoute,
     registerAction,

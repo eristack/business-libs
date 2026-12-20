@@ -34,11 +34,33 @@ Backseat exists so **frontend leads**. When Drizzle + Express/Nest is ready, the
    ├── @eristack/* spine (money, jwt-auth, stock-movement, …)
    └── App-owned domain tables
 
-4. Swap Query layer
-   └── queryFn: handlers → REST client (keep queryKey)
+4. Swap data layer
+   ├── TanStack DB: `backseatCollectionOptions` → `queryCollectionOptions` (REST) or Electric/etc.
+   └── Classic Query: `queryFn` handlers → REST (keep queryKey)
 ```
 
-## Swapping `queryFn`
+## Swapping TanStack DB collections
+
+Keep **collection names**, **live queries**, and **UI mutation calls** — change only the options factory:
+
+```ts
+// Prototype
+backseatCollectionOptions({ backseat: api, collection: "products" })
+
+// Production (example)
+queryCollectionOptions({
+  queryKey: ["products"],
+  queryFn: () => fetch("/api/products").then((r) => r.json()),
+  queryClient,
+  getKey: (row) => row.id,
+  onInsert: /* POST */,
+  // ...
+})
+```
+
+`useLiveQuery` and `useBackseatCollection("products")` stay the same when the production collection id matches.
+
+## Swapping `queryFn` (classic)
 
 **Before (Backseat):**
 

@@ -1,0 +1,9 @@
+package: "@eristack/prisma"
+title: prisma
+maintainers:
+  - support@eristack.dev
+scope: >
+  App-owned Prisma boot (openPrisma), schema fragment composer, prisma.config helpers, and shared
+  transaction/error utilities for @eristack Prisma adapters.
+skills:
+  - prisma-core

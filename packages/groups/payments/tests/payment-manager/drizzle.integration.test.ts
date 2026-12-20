@@ -42,7 +42,7 @@ describe.skipIf(!canUseBetterSqlite())("payment-manager drizzle integration", ()
 
   it("persists intent and webhook event", async () => {
     dbHandle = createTestSqliteDb();
-    for (const sql of DDL) execSql(dbHandle.sqlite, sql);
+    for (const sql of DDL) execSql(dbHandle.sqlite, [sql]);
 
     const tables = createPaymentManagerTables("sqlite");
     const paymentManager = createPaymentManager({

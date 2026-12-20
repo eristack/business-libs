@@ -15,6 +15,7 @@ Canonical end-to-end guide: [Getting started](./getting-started.md). This page l
 | Client | `@eristack/runtime/epoch/client` | `createEpochClient` |
 | React | `@eristack/runtime/epoch/react` | `useEpochCurrent`, `useEpochCachePolicy`, `useEpochInvalidation`, `epochCurrentQueryKey` |
 | Drizzle | `@eristack/runtime/epoch/drizzle` | `createEpochTables`, `createDrizzleEpochStore` |
+| Prisma | `@eristack/runtime/epoch/prisma` | `createPrismaEpochStore` (+ fragment `schema.prisma`) |
 
 ## REST actions (custom framework)
 

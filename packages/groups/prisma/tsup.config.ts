@@ -3,6 +3,16 @@ import { eristackTsupOptions } from "../../../tooling/config/tsup.mjs";
 
 export default defineConfig(
   eristackTsupOptions({
-    entry: ["src/index.ts"],
+    entry: {
+      index: "src/index.ts",
+      "schema/index": "src/schema/index.ts",
+      cli: "src/cli.ts",
+    },
+    external: [
+      "@prisma/adapter-better-sqlite3",
+      "@prisma/adapter-pg",
+      "@prisma/client",
+      "prisma/config",
+    ],
   }),
 );

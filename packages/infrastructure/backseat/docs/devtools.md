@@ -27,6 +27,17 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
 Requires `BackseatProvider` ancestor — uses `useBackseat()` internally.
 
+## TanStack Devtools plugin
+
+```tsx
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { backseatDevtoolsPlugin } from "@eristack/backseat/devtools-plugin";
+
+<TanStackDevtools plugins={[backseatDevtoolsPlugin(api)]} />
+```
+
+Mounts the same panel inside TanStack Devtools. Direct store edits still emit `subscribe` events so TanStack DB collections resync.
+
 ## Props
 
 | Prop | Default | Description |

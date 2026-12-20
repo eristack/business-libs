@@ -783,6 +783,29 @@ export const recipes = [
     ]
   },
   {
+    "id": "backseat-tanstack-db",
+    "title": "Backseat TanStack DB collections and live queries",
+    "priority": 8,
+    "triggers": [
+      "backseat db",
+      "tanstack db backseat",
+      "backseat collection",
+      "uselivequery backseat",
+      "backseatcollectionoptions",
+      "createbackseatdb"
+    ],
+    "rationale": "Prototype ERP UI with TanStack DB collections backed by the in-browser Backseat engine. Load @eristack/backseat#backseat-db.",
+    "packages": [
+      {
+        "name": "@eristack/backseat",
+        "skills": [
+          "backseat-db"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
     "id": "backseat-mock-backend",
     "title": "Frontend mock REST backend for prototypes",
     "priority": 8,
@@ -980,6 +1003,31 @@ export const recipes = [
           "idempotency-adapters"
         ],
         "role": "supporting"
+      }
+    ]
+  },
+  {
+    "id": "prisma-orm-first-persistence",
+    "title": "Prisma / ORM-first persistence (openPrisma + fragment adapters)",
+    "priority": 19,
+    "triggers": [
+      "prisma adapter",
+      "orm-first",
+      "openprisma",
+      "prisma schema fragment",
+      "eristack-prisma schema sync"
+    ],
+    "rationale": "@eristack/prisma openPrisma + composePrismaSchema + package ./prisma stores mirroring Drizzle table names. Load @eristack/prisma#prisma-core.",
+    "canonicalSkills": [
+      "@eristack/prisma#prisma-core"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/prisma",
+        "skills": [
+          "prisma-core"
+        ],
+        "role": "primary"
       }
     ]
   },

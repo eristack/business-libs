@@ -2,6 +2,7 @@
 name: epoch-adapters
 description: >
   Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore,
+  Prisma createPrismaEpochStore (sync @eristack/runtime/epoch/prisma/schema.prisma),
   Express createEpochRouter, Nest EpochModule, createEpochClient,
   useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.
 metadata:
@@ -22,6 +23,17 @@ import { createEpoch, createEpochTables, createDrizzleEpochStore } from "@erista
 const tables = createEpochTables("pgsql");
 const epoch = createEpoch({ store: createDrizzleEpochStore({ db, tables }) });
 ```
+
+## Prisma (production)
+
+```ts
+import { createPrismaEpochStore } from "@eristack/runtime/epoch/prisma";
+// eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.prisma
+
+const epoch = createEpoch({ store: createPrismaEpochStore(prisma) });
+```
+
+Table `epoch_counters` matches the Drizzle adapter — migrate between ORMs without renames.
 
 ## Express
 

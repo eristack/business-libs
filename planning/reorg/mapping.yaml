@@ -1069,3 +1069,31 @@ entries:
     new: "@eristack/ui/spreadsheet-operator/react"
     status: port
     tiga_used: null
+  - old: "@eristack/backseat/db"
+    new: "@eristack/backseat/db"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/backseat/db/react"
+    new: "@eristack/backseat/db/react"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/backseat/devtools-plugin"
+    new: "@eristack/backseat/devtools-plugin"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/prisma"
+    new: "@eristack/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/prisma/schema"
+    new: "@eristack/prisma/schema"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma"
+    new: "@eristack/runtime/epoch/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma/schema.prisma"
+    new: "@eristack/runtime/epoch/prisma/schema.prisma"
+    status: unchanged
+    tiga_used: null

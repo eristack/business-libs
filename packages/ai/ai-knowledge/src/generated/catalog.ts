@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "356dad62d565a2e1",
+  "generatedAt": "2e6b0bbc246ecafd",
   "packages": [
     {
       "name": "@eristack/access",
@@ -168,9 +168,12 @@ export const catalog = {
     {
       "name": "@eristack/backseat",
       "version": "0.1.13",
-      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
+      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
+        "db",
+        "db/react",
+        "devtools-plugin",
         "modules/abac",
         "modules/abac/store",
         "modules/data-grid",
@@ -205,6 +208,14 @@ export const catalog = {
           "description": "@eristack/backseat: frontend-first in-browser REST engine — flexible registerRoute controllers, registerAction, splat paths, IndexedDB store, BackseatDevtools. Memory store for tests only. Agents peek at handlers/snapshots when backend is built later.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/backseat#backseat-core"
+        },
+        {
+          "id": "backseat-db",
+          "name": "backseat-db",
+          "packageName": "@eristack/backseat",
+          "description": "@eristack/backseat/db: TanStack DB collections wired to the Backseat engine — backseatCollectionOptions sync + optimistic mutations, createBackseatDb, queryBackseatCollectionOptions for TanStack Query apps, subscribe-driven resync, and @eristack/backseat/db/react live queries.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/backseat#backseat-db"
         }
       ]
     },
@@ -841,6 +852,25 @@ export const catalog = {
       ]
     },
     {
+      "name": "@eristack/prisma",
+      "version": "0.0.0",
+      "description": "App-owned Prisma boot (openPrisma), schema fragment composer, and shared helpers for the Prisma adapters of @eristack packages",
+      "slug": "prisma",
+      "adapters": [
+        "schema"
+      ],
+      "skills": [
+        {
+          "id": "prisma-core",
+          "name": "prisma-core",
+          "packageName": "@eristack/prisma",
+          "description": "@eristack/prisma app-owned boot: openPrisma({ PrismaClient }) → { prisma, dialect, location, close } with lazy driver adapters, APP_DB_DIALECT / DATABASE_URL resolution, redacted Postgres URLs. @eristack/prisma/schema: composePrismaSchema, eristack-prisma schema sync, prisma.config helpers. Adapters never import app clients — structural PrismaClientLike only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/prisma#prisma-core"
+        }
+      ]
+    },
+    {
       "name": "@eristack/runtime",
       "version": "0.1.1",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
@@ -861,6 +891,8 @@ export const catalog = {
         "epoch/express",
         "epoch/logger",
         "epoch/nest",
+        "epoch/prisma",
+        "epoch/prisma/schema.prisma",
         "epoch/react",
         "epoch/rest",
         "epoch/testing",
@@ -914,7 +946,7 @@ export const catalog = {
           "id": "epoch-adapters",
           "name": "epoch-adapters",
           "packageName": "@eristack/runtime",
-          "description": "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
+          "description": "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync @eristack/runtime/epoch/prisma/schema.prisma), Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#epoch-adapters"
         },

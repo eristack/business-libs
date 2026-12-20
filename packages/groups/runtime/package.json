@@ -230,6 +230,17 @@
         "default": "./dist/epoch/drizzle/index.cjs"
       }
     },
+    "./epoch/prisma": {
+      "import": {
+        "types": "./dist/epoch/prisma/index.d.ts",
+        "default": "./dist/epoch/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/epoch/prisma/index.d.ts",
+        "default": "./dist/epoch/prisma/index.cjs"
+      }
+    },
+    "./epoch/prisma/schema.prisma": "./prisma/epoch.prisma",
     "./epoch/rest": {
       "import": {
         "types": "./dist/epoch/rest/index.d.ts",
@@ -474,6 +485,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -521,6 +533,7 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
+    "@eristack/prisma": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0",
@@ -562,9 +575,13 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/prisma": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@internal/test-harness": "workspace:*",
     "@nestjs/common": "^12.7.3",
