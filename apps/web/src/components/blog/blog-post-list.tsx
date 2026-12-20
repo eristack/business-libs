@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { BlogPostMeta } from "@/lib/blog";
 
 type BlogPostListProps = {
@@ -16,40 +17,30 @@ export async function BlogPostList({ posts, locale }: BlogPostListProps) {
   }
 
   return (
-    <ul className="divide-y divide-border">
+    <ul className="grid gap-4 sm:grid-cols-2">
       {posts.map((post) => (
         <li key={`${post.locale}-${post.slug}`}>
-          <article className="group grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6 sm:py-7">
-            <time
-              dateTime={post.date}
-              className="type-data text-muted sm:col-span-3"
-            >
-              {formatDate(post.date, locale)}
-            </time>
-            <div className="sm:col-span-7">
-              <h2 className="type-display-m text-[2rem] leading-[1.1]">
-                <Link
-                  href={post.href}
-                  className="text-foreground transition-colors duration-120 group-hover:underline"
-                >
-                  {post.title}
-                </Link>
-              </h2>
-              <p className="mt-2 text-base leading-relaxed text-muted">
-                {post.description}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-start gap-2 sm:col-span-2 sm:justify-end">
-              {post.fallback ? (
-                <Badge>{t("englishOnly")}</Badge>
-              ) : null}
-              {post.tags.map((tag) => (
-                <Badge key={tag} variant="outline">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </article>
+          <Link href={post.href} className="block h-full no-underline">
+            <Card className="flex h-full flex-col transition-colors hover:border-[var(--brand-primary-action)]/40">
+              <CardHeader className="gap-2 p-5 pb-0">
+                <time dateTime={post.date} className="type-data text-muted">
+                  {formatDate(post.date, locale)}
+                </time>
+                <CardTitle className="text-lg text-foreground">{post.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col p-5 pt-2">
+                <p className="text-[15px] leading-relaxed text-muted">{post.description}</p>
+                <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                  {post.fallback ? <Badge>{t("englishOnly")}</Badge> : null}
+                  {post.tags.map((tag) => (
+                    <Badge key={tag} variant="outline">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         </li>
       ))}
     </ul>

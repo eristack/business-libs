@@ -119,3 +119,12 @@ export type SitePackageSlug = SitePackage["slug"];
 export function packagesWithDocs(): SitePackage[] {
   return siteData.packages.filter((pkg) => pkg.docPages.length > 0);
 }
+
+/** Stack layer label for package cards (groups → folder name; else catalog category). */
+export function packageLayerId(pkg: SitePackage): string {
+  if (pkg.category === "groups") {
+    const match = pkg.directory.match(/packages\/groups\/([^/]+)/);
+    if (match?.[1]) return match[1];
+  }
+  return pkg.category;
+}

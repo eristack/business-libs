@@ -3,13 +3,11 @@ import { cn } from "@/lib/cn";
 
 type SectionProps = React.ComponentProps<"section"> & {
   label?: string;
-  strong?: boolean;
-  tone?: "default" | "inverted";
+  tone?: "default" | "inverted" | "cta";
 };
 
 function Section({
   label,
-  strong = true,
   tone = "default",
   className,
   children,
@@ -21,24 +19,20 @@ function Section({
       id={id}
       data-slot="section"
       className={cn(
-        strong ? "rule-strong" : "rule-hair",
-        "py-12 lg:py-[4.5rem]",
+        "py-12 lg:py-20",
         tone === "inverted" && "bg-band-bg text-band-fg",
+        tone === "cta" && "stack-grid cta-glow bg-band-bg text-band-fg",
         className,
       )}
       {...props}
     >
       <div className="container-page">
         {label ? (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-6">
-            <div className="lg:col-span-3">
-              <p className="section-label">{label}</p>
-            </div>
-            <div className="lg:col-span-9">{children}</div>
+          <div className="max-w-3xl">
+            <p className="section-eyebrow mb-4">{label}</p>
           </div>
-        ) : (
-          children
-        )}
+        ) : null}
+        <div className={label ? "mt-0" : undefined}>{children}</div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ export async function WorkClosing() {
   const t = await getTranslations("work.closing");
 
   return (
-    <Section tone="inverted" strong={false}>
+    <Section tone="cta">
       <h2 className="type-display-l text-band-fg max-w-[20ch]">
         {t("title")}
       </h2>

@@ -56,7 +56,7 @@ export async function DocsArticle({
           className="mb-6"
         />
 
-        <header className="border-b border-rule pb-8">
+        <header className="border-b border-border pb-8">
           <h1 className="type-display-l text-foreground">{title}</h1>
           {description ? (
             <p className="mt-4 max-w-[56ch] text-lg leading-[1.55] text-muted">

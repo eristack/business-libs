@@ -25,29 +25,27 @@ export function LocaleSwitch({ className }: LocaleSwitchProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 font-mono text-xs tracking-wide",
+        "inline-flex items-center gap-0.5 rounded-full border border-border bg-surface p-0.5 text-xs",
         className,
       )}
       role="group"
       aria-label={tNav("locale")}
     >
-      {routing.locales.map((loc, index) => (
-        <span key={loc} className="inline-flex items-center gap-1">
-          {index > 0 ? <span className="text-muted" aria-hidden>/</span> : null}
-          <button
-            type="button"
-            onClick={() => switchLocale(loc)}
-            className={cn(
-              "border-0 bg-transparent p-0 font-inherit text-inherit",
-              loc === locale
-                ? "text-foreground underline underline-offset-2"
-                : "text-muted hover:text-foreground",
-            )}
-            aria-current={loc === locale ? "true" : undefined}
-          >
-            {loc === "en" ? t("localeEn") : t("localeId")}
-          </button>
-        </span>
+      {routing.locales.map((loc) => (
+        <button
+          key={loc}
+          type="button"
+          onClick={() => switchLocale(loc)}
+          className={cn(
+            "rounded-full border-0 px-2.5 py-1 font-medium transition-colors",
+            loc === locale
+              ? "bg-surface-raised text-foreground shadow-sm"
+              : "bg-transparent text-muted hover:text-foreground",
+          )}
+          aria-current={loc === locale ? "true" : undefined}
+        >
+          {loc === "en" ? t("localeEn") : t("localeId")}
+        </button>
       ))}
     </div>
   );

@@ -29,26 +29,28 @@ export async function DocsPager({
   return (
     <nav
       aria-label="Documentation pages"
-      className="mt-12 border-t border-rule pt-0"
+      className="mt-12 grid gap-3 border-t border-border pt-8 sm:grid-cols-2"
     >
       {prev ? (
         <Link
           href={prev.href}
-          className="group flex flex-col gap-1 border-b border-border py-5 transition-colors duration-120 hover:underline"
+          className="group flex flex-col gap-1 rounded-[var(--radius-card)] border border-border bg-surface p-4 no-underline transition-colors hover:border-[var(--brand-primary-action)]/40"
         >
           <span className="type-label">{t("previous")}</span>
-          <span className="font-serif text-xl leading-snug text-foreground">
+          <span className="text-base font-medium leading-snug text-foreground">
             {pageNavLabel(prev, overview)}
           </span>
         </Link>
-      ) : null}
+      ) : (
+        <span />
+      )}
       {next ? (
         <Link
           href={next.href}
-          className="group flex flex-col gap-1 border-b border-border py-5 text-right transition-colors duration-120 hover:underline"
+          className="group flex flex-col gap-1 rounded-[var(--radius-card)] border border-border bg-surface p-4 text-right no-underline transition-colors hover:border-[var(--brand-primary-action)]/40 sm:col-start-2"
         >
           <span className="type-label">{t("next")}</span>
-          <span className="font-serif text-xl leading-snug text-foreground">
+          <span className="text-base font-medium leading-snug text-foreground">
             {pageNavLabel(next, overview)}
           </span>
         </Link>

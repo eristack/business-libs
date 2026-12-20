@@ -20,9 +20,9 @@ function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header data-slot="page-header" className={cn("pb-10", className)}>
+    <header data-slot="page-header" className={cn("pb-10 pt-4 lg:pt-8", className)}>
       <Container>
-        {label ? <p className="section-label mb-4">{label}</p> : null}
+        {label ? <p className="section-eyebrow mb-4">{label}</p> : null}
         <h1
           className={cn(
             "text-foreground",
@@ -37,7 +37,6 @@ function PageHeader({
           </p>
         ) : null}
         {meta ? <div className="mt-5 type-data text-muted">{meta}</div> : null}
-        <hr className="rule-strong mt-10" role="presentation" />
       </Container>
     </header>
   );

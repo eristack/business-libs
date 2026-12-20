@@ -3,13 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { LedgerStrip } from "@/components/ui/ledger-strip";
 import { Specimen } from "@/components/ui/specimen";
-import {
-  Table,
-  TCell,
-  THead,
-  THeaderCell,
-  TRow,
-} from "@/components/ui/data-table";
 import { Link } from "@/i18n/navigation";
 import { siteData } from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
@@ -31,10 +24,10 @@ export async function HomeHero() {
   const { packages, subpaths, docPages, skills } = siteData.stats;
 
   return (
-    <section className="rule-strong ledger-ruling py-12 lg:py-[4.5rem]">
+    <section className="stack-grid py-12 lg:py-24">
       <Container>
-        <p className="section-label">{th("eyebrow")}</p>
-        <h1 className="type-display-xl mt-4 max-w-[min(100%,56rem)] text-foreground lg:col-span-9">
+        <p className="section-eyebrow">{th("eyebrow")}</p>
+        <h1 className="type-display-xl mt-4 max-w-[min(100%,56rem)] text-foreground">
           {th("title")}
         </h1>
         <p className="mt-5 max-w-[56ch] text-lg leading-[1.55] text-muted">
@@ -60,7 +53,7 @@ export async function HomeHero() {
             ]}
           />
         </div>
-        <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-7">
             <Specimen
               code={MONEY_EXAMPLE}
@@ -69,39 +62,29 @@ export async function HomeHero() {
             />
           </div>
           <div className="min-w-0 lg:col-span-5">
-            <p className="type-label mb-3">{tr("caption")}</p>
-            <Table>
-              <THead>
-                <TRow>
-                  <THeaderCell>{tr("line")}</THeaderCell>
-                  <THeaderCell className="text-right">{tr("usd")}</THeaderCell>
-                </TRow>
-              </THead>
-              <tbody>
-                <TRow>
-                  <TCell>{tr("net")}</TCell>
-                  <TCell className="type-data text-right">120.00</TCell>
-                </TRow>
-                <TRow>
-                  <TCell>{tr("tax")}</TCell>
-                  <TCell className="type-data text-right">13.20</TCell>
-                </TRow>
-                <TRow>
-                  <TCell className="font-semibold text-foreground">
-                    {tr("total")}
-                  </TCell>
-                  <TCell className="type-data text-right font-semibold text-foreground">
-                    133.20
-                  </TCell>
-                </TRow>
-                <TRow>
-                  <TCell>{tr("allocate")}</TCell>
-                  <TCell className="type-data text-right">
+            <div className="receipt-panel">
+              <p className="mb-4 text-sm text-muted">{tr("caption")}</p>
+              <dl className="space-y-3 text-[15px]">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted">{tr("net")}</dt>
+                  <dd className="type-data text-foreground">120.00</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted">{tr("tax")}</dt>
+                  <dd className="type-data text-foreground">13.20</dd>
+                </div>
+                <div className="flex justify-between gap-4 border-t border-border pt-3 font-semibold text-foreground">
+                  <dt>{tr("total")}</dt>
+                  <dd className="type-data">133.20</dd>
+                </div>
+                <div className="flex justify-between gap-4 text-sm">
+                  <dt className="text-muted">{tr("allocate")}</dt>
+                  <dd className="type-data text-right text-muted">
                     44.40 + 44.40 + 44.40
-                  </TCell>
-                </TRow>
-              </tbody>
-            </Table>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
       </Container>

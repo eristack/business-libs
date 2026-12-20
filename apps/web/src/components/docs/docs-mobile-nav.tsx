@@ -29,7 +29,7 @@ export function DocsMobileNav({
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-neutral/80" />
-          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto border-t border-rule bg-neutral p-5 outline-none">
+          <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto border-t border-border bg-neutral p-5 outline-none">
             <div className="mb-4 flex items-center justify-between gap-4">
               <Dialog.Title className="type-label">{t("contents")}</Dialog.Title>
               <Dialog.Close asChild>

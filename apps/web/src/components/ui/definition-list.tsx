@@ -1,5 +1,6 @@
 import type * as React from "react";
 import { cn } from "@/lib/cn";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export type DefinitionListItem = {
   term: string;
@@ -21,28 +22,32 @@ function DefinitionList({
   return (
     <dl
       data-slot="definition-list"
-      className={cn("divide-y divide-border", className)}
+      className={cn("grid gap-4 sm:grid-cols-2", className)}
     >
       {items.map((item, index) => (
-        <div
-          key={item.term}
-          className="grid grid-cols-1 gap-4 py-5 sm:grid-cols-12 sm:gap-6"
-        >
-          <dt className="sm:col-span-3">
-            {numbered ? (
-              <span className="type-display-m text-muted tabular-nums">
-                {index + 1}
-              </span>
-            ) : (
-              <span className="type-display-m text-foreground">{item.term}</span>
-            )}
-          </dt>
-          <dd className="text-base leading-relaxed text-muted sm:col-span-6">
-            {item.body}
-          </dd>
-          {item.aside ? (
-            <dd className="type-data sm:col-span-3 sm:text-right">{item.aside}</dd>
-          ) : null}
+        <div key={item.term}>
+          <Card className="h-full">
+            <CardHeader className="p-5 pb-2">
+              <CardTitle className="text-base text-foreground">
+                {numbered ? (
+                  <span className="flex items-baseline gap-2">
+                    <span className="type-data text-muted tabular-nums">
+                      {index + 1}
+                    </span>
+                    {item.term}
+                  </span>
+                ) : (
+                  item.term
+                )}
+              </CardTitle>
+              {item.aside ? (
+                <p className="type-data text-muted">{item.aside}</p>
+              ) : null}
+            </CardHeader>
+            <CardContent className="p-5 pt-0 text-[15px] leading-relaxed text-muted">
+              {item.body}
+            </CardContent>
+          </Card>
         </div>
       ))}
     </dl>

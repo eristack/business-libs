@@ -13,7 +13,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolved, setTheme } = useTheme();
   const t = useTranslations("common");
 
-  const isDark = mounted ? resolved === "dark" : false;
+  const isDark = mounted ? resolved === "dark" : true;
 
   const toggle = () => {
     setTheme(isDark ? "light" : "dark");
@@ -23,14 +23,14 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       type="button"
       className={cn(
-        "border-0 bg-transparent p-0 font-mono text-xs text-muted transition-colors duration-120 hover:text-foreground",
+        "rounded-full border-0 bg-transparent px-2 py-1 text-sm text-muted transition-colors duration-120 hover:bg-surface hover:text-foreground",
         className,
       )}
       onClick={toggle}
       aria-label={isDark ? t("themeLight") : t("themeDark")}
       suppressHydrationWarning
     >
-      {mounted ? (isDark ? t("themeDark") : t("themeLight")) : t("themeLight")}
+      {mounted ? (isDark ? t("themeLight") : t("themeDark")) : t("themeLight")}
     </button>
   );
 }

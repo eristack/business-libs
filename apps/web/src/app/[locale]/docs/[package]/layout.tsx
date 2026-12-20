@@ -27,7 +27,7 @@ export default async function DocsPackageLayout({
   const tArticle = await getTranslations("docsArticle");
 
   return (
-    <div className="border-t border-rule bg-neutral">
+    <div className="border-t border-border bg-neutral">
       <div className="container-docs flex flex-col gap-6 py-8 lg:flex-row lg:gap-10 lg:py-12">
         <div className="hidden shrink-0 lg:block">
           <DocsSidebar packageSlug={packageSlug} sections={sections} />

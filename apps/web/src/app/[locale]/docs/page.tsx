@@ -9,6 +9,8 @@ import {
   getPackage,
   packageDisplayTitle,
 } from "@/lib/site-data";
+import { LayerChip } from "@/components/ui/layer-chip";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type DocsHubPageProps = {
   params: Promise<{ locale: string }>;
@@ -45,74 +47,72 @@ export default async function DocsHubPage({ params }: DocsHubPageProps) {
           {docPackages.length === 0 ? (
             <p className="text-muted">{t("empty")}</p>
           ) : (
-            <div className="border-t border-rule">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {docPackages.map((pkg) => {
                 const sitePkg = getPackage(pkg.slug)!;
                 const release = getPackageRelease(sitePkg);
+                const title = packageDisplayTitle(pkg);
                 const subLibraries = (sitePkg.nav ?? []).filter(
                   (group) => group.folder !== null,
                 );
-                const title = packageDisplayTitle(pkg);
 
                 return (
-                  <div
-                    key={pkg.slug}
-                    className="grid grid-cols-1 gap-4 border-b border-border py-8 md:grid-cols-12 md:gap-6"
-                  >
-                    <div className="min-w-0 md:col-span-3">
-                      <Link
-                        href={`/docs/${pkg.slug}`}
-                        className="group block hover:underline"
-                      >
-                        <h2 className="type-display-m font-serif text-foreground">
-                          {title}
-                        </h2>
-                      </Link>
-                      <p className="mt-2 type-data text-muted">
-                        v{release.version}
-                      </p>
-                    </div>
-                    <div className="min-w-0 md:col-span-6">
-                      <p className="text-[15px] leading-relaxed text-foreground">
-                        {pkg.description}
-                      </p>
-                      {subLibraries.length > 0 ? (
-                        <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
-                          {subLibraries.map((group) => {
-                            const indexSlug = group.pages.includes(
-                              group.folder!,
-                            )
-                              ? group.folder!
-                              : group.pages[0]!;
-                            return (
-                              <Link
-                                key={group.folder}
-                                href={`/docs/${pkg.slug}/${indexSlug}`}
-                                className="font-mono text-[13px] text-[var(--brand-primary)] hover:underline"
-                              >
-                                {group.label}
-                              </Link>
-                            );
-                          })}
+                  <li key={pkg.slug}>
+                    <Card className="flex h-full flex-col transition-colors hover:border-[var(--brand-primary-action)]/40">
+                      <CardHeader className="gap-3 p-5 pb-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <LayerChip pkg={sitePkg} />
+                          <span className="type-data text-muted">v{release.version}</span>
+                        </div>
+                        <CardTitle className="text-base">
+                          <Link
+                            href={`/docs/${pkg.slug}`}
+                            className="text-foreground no-underline hover:text-[var(--accent-text)]"
+                          >
+                            {title}
+                          </Link>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="flex flex-1 flex-col p-5 pt-2">
+                        <p className="text-[15px] leading-relaxed text-muted">
+                          {pkg.description}
                         </p>
-                      ) : null}
-                    </div>
-                    <div className="type-data flex flex-wrap items-start gap-x-3 text-muted md:col-span-3 md:justify-end md:text-right">
-                      <span>{t("pages", { count: pkg.pages.length })}</span>
-                      <span aria-hidden>·</span>
-                      <a
-                        href={release.npmHref}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[var(--brand-primary)] hover:underline"
-                      >
-                        {t("npm")}
-                      </a>
-                    </div>
-                  </div>
+                        {subLibraries.length > 0 ? (
+                          <p className="mt-3 flex flex-wrap gap-2">
+                            {subLibraries.map((group) => {
+                              const indexSlug = group.pages.includes(group.folder!)
+                                ? group.folder!
+                                : group.pages[0]!;
+                              return (
+                                <Link
+                                  key={group.folder}
+                                  href={`/docs/${pkg.slug}/${indexSlug}`}
+                                  className="text-xs text-[var(--accent-text)] hover:underline"
+                                >
+                                  {group.label}
+                                </Link>
+                              );
+                            })}
+                          </p>
+                        ) : null}
+                        <p className="mt-auto pt-4 type-data text-muted">
+                          {t("pages", { count: pkg.pages.length })}
+                          <span aria-hidden> · </span>
+                          <a
+                            href={release.npmHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[var(--accent-text)] hover:underline"
+                          >
+                            {t("npm")}
+                          </a>
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           )}
         </Container>
       </section>

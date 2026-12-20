@@ -16,6 +16,7 @@ export default async function OgImage({ params }: OgImageProps) {
   const t = await getTranslations({ locale, namespace: "meta" });
   const tCommon = await getTranslations({ locale, namespace: "common" });
   const tagline = t("siteTagline");
+  const colors = brandColors.dark;
 
   return new ImageResponse(
     (
@@ -27,16 +28,15 @@ export default async function OgImage({ params }: OgImageProps) {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          backgroundColor: brandColors.light.canvas,
+          backgroundColor: colors.canvas,
           fontFamily: "system-ui, sans-serif",
         }}
       >
         <div
           style={{
-            fontSize: 96,
-            fontWeight: 400,
-            fontStyle: "italic",
-            color: brandColors.light.foreground,
+            fontSize: 88,
+            fontWeight: 600,
+            color: colors.foreground,
             letterSpacing: "-0.03em",
           }}
         >
@@ -44,19 +44,20 @@ export default async function OgImage({ params }: OgImageProps) {
         </div>
         <div
           style={{
-            marginTop: 16,
-            width: 120,
-            height: 2,
-            backgroundColor: brandColors.light.brandPrimary,
+            marginTop: 20,
+            width: 80,
+            height: 6,
+            borderRadius: 999,
+            backgroundColor: colors.brandPrimaryAction,
           }}
         />
         <div
           style={{
-            marginTop: 24,
+            marginTop: 28,
             maxWidth: 900,
-            fontSize: 30,
+            fontSize: 28,
             lineHeight: 1.35,
-            color: brandColors.light.foreground,
+            color: colors.muted,
           }}
         >
           {tagline}
@@ -65,9 +66,7 @@ export default async function OgImage({ params }: OgImageProps) {
           style={{
             marginTop: 48,
             fontSize: 18,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: brandColors.light.muted,
+            color: colors.muted,
           }}
         >
           {tCommon("byErista")}

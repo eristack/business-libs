@@ -36,7 +36,7 @@ export default async function CommunityPage({ params }: PageProps) {
       <Section label={t("sectionWays")}>
         <WaysToHelp />
       </Section>
-      <Section label={t("sectionBehind")} strong={false}>
+      <Section label={t("sectionBehind")}>
         <WhoBehind />
       </Section>
       <Section label={t("sectionSupport")}>

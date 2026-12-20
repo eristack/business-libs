@@ -48,26 +48,21 @@ export async function SiteFooter() {
   const tCommon = await getTranslations("common");
 
   return (
-    <footer className="mt-24 border-t border-rule pt-14 pb-8">
+    <footer className="mt-24 border-t border-border pt-14 pb-8">
       <Container>
-        <p
-          className="pointer-events-none mb-10 font-serif text-[12vw] leading-none italic text-foreground/10 select-none"
-          aria-hidden
-        >
-          {tCommon("siteName")}
-        </p>
-
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map((column) => (
             <div key={column.labelKey}>
-              <p className="type-label mb-3">{t(column.labelKey)}</p>
+              <p className="section-eyebrow mb-3 font-medium text-foreground">
+                {t(column.labelKey)}
+              </p>
               <ul className="flex flex-col gap-2">
                 {column.links.map((link) => (
                   <li key={link.key}>
                     {"external" in link && link.external ? (
                       <a
                         href={link.href}
-                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground hover:underline hover:underline-offset-2"
+                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground"
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -76,7 +71,7 @@ export async function SiteFooter() {
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground hover:underline hover:underline-offset-2"
+                        className="text-sm text-muted no-underline transition-colors duration-120 hover:text-foreground"
                       >
                         {t(link.key)}
                       </Link>
@@ -88,12 +83,10 @@ export async function SiteFooter() {
           ))}
         </div>
 
-        <hr className="rule-strong mt-12 mb-6" role="presentation" />
-
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <a
             href={siteConfig.erista}
-            className="type-label normal-case text-muted no-underline hover:text-foreground"
+            className="text-sm text-muted no-underline hover:text-foreground"
             target="_blank"
             rel="noreferrer"
           >

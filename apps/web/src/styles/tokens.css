@@ -1,36 +1,41 @@
-/* The Ledger — paper (light) and ink (dark) */
+/* Design v3 — dark default, Geist sans, blue accent */
 :root {
-  --canvas: #f3f0e8;
-  --surface: #eae6db;
-  --surface-raised: #f8f6f0;
-  --foreground: #14130f;
-  --muted: #5a574d;
-  --border: #d3cebf;
-  --rule: #14130f;
-  --brand-primary: #b93511;
-  --brand-primary-action: #c93a14;
+  --canvas: #ffffff;
+  --surface: #f6f6f4;
+  --surface-raised: #ffffff;
+  --foreground: #0e0e12;
+  --muted: #5b5b66;
+  --border: #e6e5e0;
+  --brand-primary: #2646d6;
+  --brand-primary-action: #2d55e8;
   --on-primary: #ffffff;
-  --specimen-bg: #14130f;
-  --specimen-fg: #edeae0;
-  --band-bg: #14130f;
-  --band-fg: #f3f0e8;
+  --accent-text: #2646d6;
+  --glow: rgba(45, 85, 232, 0.28);
+  --specimen-bg: #131316;
+  --specimen-fg: #e8e8ed;
+  --band-bg: #0b0b0d;
+  --band-fg: #f5f3ec;
   --color-scheme: light;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-code: 14px;
 }
 
 .dark {
-  --canvas: #0e0e0c;
-  --surface: #161614;
-  --surface-raised: #1d1d1a;
-  --foreground: #edeae0;
-  --muted: #a39f93;
-  --border: #2b2a26;
-  --rule: #edeae0;
-  --brand-primary: #ff7a4d;
-  --brand-primary-action: #ff6a3d;
-  --on-primary: #14130f;
-  --specimen-bg: #1b1b18;
-  --specimen-fg: #edeae0;
-  --band-bg: #edeae0;
-  --band-fg: #0e0e0c;
+  --canvas: #0b0b0d;
+  --surface: #131316;
+  --surface-raised: #1a1a1f;
+  --foreground: #f5f3ec;
+  --muted: #a3a3ad;
+  --border: #27272d;
+  --brand-primary: #7fa0ff;
+  --brand-primary-action: #3b63f0;
+  --on-primary: #ffffff;
+  --accent-text: #7fa0ff;
+  --glow: rgba(59, 99, 240, 0.35);
+  --specimen-bg: #0e0e12;
+  --specimen-fg: #e8e8ed;
+  --band-bg: #131316;
+  --band-fg: #f5f3ec;
   --color-scheme: dark;
 }

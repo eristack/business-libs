@@ -32,15 +32,14 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-rule: var(--rule);
   --color-band-bg: var(--band-bg);
+  --color-accent-text: var(--accent-text);
   --color-band-fg: var(--band-fg);
   --color-specimen-bg: var(--specimen-bg);
   --color-specimen-fg: var(--specimen-fg);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-card);
+  --radius-lg: var(--radius-card);
 }

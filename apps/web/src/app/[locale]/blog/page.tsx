@@ -36,7 +36,7 @@ export default async function BlogIndexPage({ params }: BlogIndexPageProps) {
         size="xl"
         className="pt-12 lg:pt-16"
       />
-      <Section strong={false}>
+      <Section>
         <BlogPostList posts={posts} locale={locale} />
       </Section>
     </>

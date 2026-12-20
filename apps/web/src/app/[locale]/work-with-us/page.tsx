@@ -36,7 +36,7 @@ export default async function WorkWithUsPage({ params }: PageProps) {
       <Section label={t("sectionBuilds")}>
         <WhatEristaBuilds />
       </Section>
-      <Section label={t("sectionEngagement")} strong={false}>
+      <Section label={t("sectionEngagement")}>
         <HowEngagement />
       </Section>
       <Section label={t("sectionTrust")}>

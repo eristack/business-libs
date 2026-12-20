@@ -30,7 +30,7 @@
   }
 
   .prose-docs .prose-heading-anchor:hover {
-    color: var(--brand-primary);
+    color: var(--accent-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -40,10 +40,10 @@
   }
 
   .prose-docs h2 {
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    line-height: 1.1;
-    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     margin-top: 3.5rem;
     margin-bottom: 1rem;
     @apply text-foreground;
@@ -61,10 +61,8 @@
   .prose-docs h4 {
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.9375rem;
+    font-weight: 600;
     color: var(--muted);
   }
 
@@ -73,7 +71,7 @@
   }
 
   .prose-docs a {
-    color: var(--brand-primary);
+    color: var(--accent-text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -81,29 +79,11 @@
   .prose-docs ul,
   .prose-docs ol {
     @apply my-4 pl-5;
-    list-style: none;
-  }
-
-  .prose-docs ul li::marker,
-  .prose-docs ol li::marker {
-    font-family: var(--font-mono);
-    color: var(--muted);
-  }
-
-  .prose-docs ul li {
-    list-style-type: "– ";
+    list-style: disc;
   }
 
   .prose-docs ol {
-    counter-reset: prose-ol;
-  }
-
-  .prose-docs ol li {
-    counter-increment: prose-ol;
-  }
-
-  .prose-docs ol li::marker {
-    content: counter(prose-ol) ". ";
+    list-style: decimal;
   }
 
   .prose-docs li {
@@ -114,20 +94,23 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
     background: var(--surface);
-    border-radius: 2px;
-    padding: 2px 5px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 6px;
   }
 
   .prose-docs blockquote {
-    border-left: 2px solid var(--rule);
+    border-left: 3px solid var(--border);
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
     padding: 0.25rem 0 0.25rem 1rem;
     margin: 1.25rem 0;
+    background: var(--surface);
     color: var(--muted);
   }
 
   .prose-docs hr {
     border: none;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--border);
     margin: 3rem 0;
   }
 
@@ -136,23 +119,19 @@
   }
 
   .prose-docs table {
-    @apply my-6 w-full border-collapse text-sm;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    @apply my-6 w-full border-collapse overflow-hidden rounded-[var(--radius-card)] border border-border text-sm;
   }
 
   .prose-docs th,
   .prose-docs td {
-    @apply border-b border-border py-2.5 text-left align-baseline;
+    @apply border-b border-border px-3 py-2.5 text-left align-baseline;
   }
 
   .prose-docs th {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--muted);
-    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
   }
 
   .prose-docs tr:last-child td {
@@ -160,8 +139,7 @@
   }
 
   .prose-docs figure.docs-diagram {
-    @apply my-6 overflow-hidden rounded-sm border border-border bg-surface;
-    border-left: 2px solid var(--rule);
+    @apply my-6 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface;
   }
 
   .prose-docs figure.docs-diagram::before {
@@ -169,12 +147,9 @@
     display: block;
     border-bottom: 1px solid var(--border);
     padding: 0.5rem 1rem;
-    font-size: 0.6875rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--muted);
-    font-family: var(--font-mono);
   }
 
   .prose-docs figure.docs-diagram pre {
@@ -184,7 +159,8 @@
 
   .prose-docs figure[data-rehype-pretty-code-figure],
   .prose-docs figure.specimen.docs-code-block {
-    @apply my-6;
+    @apply my-6 overflow-hidden rounded-[var(--radius-code)] border border-border;
+    background: var(--shiki-dark-bg);
   }
 
   .prose-docs figure[data-rehype-pretty-code-figure] pre,
@@ -198,18 +174,6 @@
     @apply bg-transparent p-0 font-[inherit] text-[inherit];
   }
 
-  .prose-docs code[data-theme*=" "],
-  .prose-docs code[data-theme*=" "] span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
-  }
-
-  .dark .prose-docs code[data-theme*=" "],
-  .dark .prose-docs code[data-theme*=" "] span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-  }
-
   .prose-docs figure[data-rehype-pretty-code-figure] code[data-theme*=" "],
   .prose-docs figure[data-rehype-pretty-code-figure] code[data-theme*=" "] span {
     color: var(--shiki-dark);
@@ -220,35 +184,19 @@
     background-color: var(--shiki-dark-bg) !important;
   }
 
-  .dark .prose-docs figure[data-rehype-pretty-code-figure] pre[data-theme*=" "] {
-    background-color: var(--shiki-dark-bg) !important;
-  }
-
   .prose-docs .docs-callout {
-    @apply my-6 border-l-2 pl-4 text-[15px] leading-6;
-    border-left-color: var(--rule);
-    background: transparent;
+    @apply my-6 rounded-[var(--radius-card)] border border-border bg-surface px-4 py-3 text-[15px] leading-6;
   }
 
   .prose-docs .docs-callout__label {
     display: block;
     margin-bottom: 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--muted);
   }
 
   .prose-docs .docs-callout__body > :first-child {
     @apply mt-0;
-  }
-
-  .prose-docs .docs-callout--agent,
-  .prose-docs .docs-callout--note,
-  .prose-docs .docs-callout--warn,
-  .prose-docs .docs-callout--tip {
-    @apply border-l-2 bg-transparent;
-    border-left-color: var(--rule);
   }
 }

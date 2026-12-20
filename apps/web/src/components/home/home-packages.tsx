@@ -1,12 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
-import {
-  Table,
-  TCell,
-  THead,
-  THeaderCell,
-  TRow,
-} from "@/components/ui/data-table";
+import { LayerChip } from "@/components/ui/layer-chip";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { siteData } from "@/lib/site-data";
 
@@ -17,44 +12,32 @@ export async function HomePackages() {
 
   return (
     <Section label={label("packages")}>
-      <h2 className="type-display-m text-foreground">{t("title", { packages: count })}</h2>
-      <div className="mt-8 min-w-0">
-        <Table>
-          <THead>
-            <TRow>
-              <THeaderCell>{t("colPackage")}</THeaderCell>
-              <THeaderCell>{t("colDescription")}</THeaderCell>
-              <THeaderCell className="text-right">{t("colVersion")}</THeaderCell>
-              <THeaderCell className="text-right">{t("colEntryPoints")}</THeaderCell>
-              <THeaderCell className="w-10" aria-hidden />
-            </TRow>
-          </THead>
-          <tbody>
-            {siteData.packages.map((pkg) => (
-              <TRow key={pkg.slug} href={`/docs/${pkg.slug}`}>
-                <TCell>
-                  <Link
-                    href={`/docs/${pkg.slug}`}
-                    className="type-data text-foreground group-hover:underline"
-                  >
-                    {pkg.name}
-                  </Link>
-                </TCell>
-                <TCell className="text-muted">{pkg.description}</TCell>
-                <TCell priority="low" className="type-data text-right text-muted">
-                  {pkg.version}
-                </TCell>
-                <TCell priority="low" className="type-data text-right text-muted">
-                  {pkg.subpaths.length}
-                </TCell>
-                <TCell className="type-data text-right text-muted" aria-hidden>
-                  →
-                </TCell>
-              </TRow>
-            ))}
-          </tbody>
-        </Table>
-      </div>
+      <h2 className="type-display-l text-foreground">{t("title", { packages: count })}</h2>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {siteData.packages.map((pkg) => (
+          <li key={pkg.slug}>
+            <Link href={`/docs/${pkg.slug}`} className="block h-full no-underline">
+              <Card className="h-full transition-colors hover:border-[var(--brand-primary-action)]/40">
+                <CardHeader className="gap-3 p-5 pb-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <LayerChip pkg={pkg} />
+                    <span className="type-data text-muted">v{pkg.version}</span>
+                  </div>
+                  <CardTitle className="text-base text-foreground">{pkg.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-5 pt-2">
+                  <CardDescription className="line-clamp-3 text-[15px] leading-relaxed">
+                    {pkg.description}
+                  </CardDescription>
+                  <p className="mt-3 type-data text-muted">
+                    {t("colEntryPoints")}: {pkg.subpaths.length}
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

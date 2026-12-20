@@ -46,20 +46,20 @@ function NavPageList({
   onNavigate?: () => void;
 }) {
   return (
-    <ul className="flex flex-col">
+    <ul className="flex flex-col gap-0.5">
       {pages.map((page) => {
         const active = pathname === page.href;
         return (
-          <li key={page.slug} className="border-b border-border">
+          <li key={page.slug}>
             <Link
               href={page.href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-9 items-center py-2 pl-3 pr-2 text-sm leading-snug transition-colors duration-120",
+                "flex min-h-9 items-center rounded-[var(--radius-control)] px-3 py-2 text-sm leading-snug transition-colors duration-120",
                 active
-                  ? "border-l-2 border-rule font-medium text-foreground"
-                  : "border-l-2 border-transparent text-muted hover:text-foreground hover:underline",
+                  ? "bg-surface font-medium text-foreground"
+                  : "text-muted hover:bg-surface/60 hover:text-foreground",
               )}
             >
               {pageNavLabel(page, overviewLabel)}

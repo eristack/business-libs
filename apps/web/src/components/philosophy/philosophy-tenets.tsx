@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const TENET_KEYS = ["one", "two", "three", "four"] as const;
 
@@ -9,27 +10,20 @@ export async function PhilosophyTenets() {
 
   return (
     <Section label={label("beliefs")}>
-      <ol className="divide-y divide-border">
-        {TENET_KEYS.map((key, index) => (
-          <li
-            key={key}
-            className="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:gap-6 first:pt-0"
-          >
-            <span
-              className="font-serif text-[4rem] leading-none text-muted tabular-nums sm:col-span-2"
-              aria-hidden
-            >
-              {index + 1}
-            </span>
-            <div className="sm:col-span-10 lg:grid lg:grid-cols-2 lg:gap-8">
-              <h2 className="type-display-m text-foreground">{t(`tenets.${key}.title`)}</h2>
-              <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-muted lg:mt-0">
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {TENET_KEYS.map((key) => (
+          <li key={key}>
+            <Card className="h-full">
+              <CardHeader className="p-5 pb-2">
+                <CardTitle className="text-base">{t(`tenets.${key}.title`)}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-5 pt-0 text-[15px] leading-relaxed text-muted">
                 {t(`tenets.${key}.body`)}
-              </p>
-            </div>
+              </CardContent>
+            </Card>
           </li>
         ))}
-      </ol>
+      </ul>
     </Section>
   );
 }

@@ -18,11 +18,11 @@ export async function HomeProblem() {
     <Section label={label("problem")}>
       <h2 className="type-display-l max-w-[48rem] text-foreground">{t("title")}</h2>
       <p className="mt-5 max-w-[68ch] text-lg leading-[1.55] text-muted">{t("body")}</p>
-      <div className="mt-10 grid min-w-0 gap-0 md:grid-cols-2 md:divide-x md:divide-border">
-        <div className="min-w-0 pb-8 md:pb-0 md:pr-8">
+      <div className="mt-10 grid min-w-0 gap-6 md:grid-cols-2">
+        <div className="min-w-0">
           <Specimen code={COMMON_CODE} lang="ts" caption={t("commonLabel")} />
         </div>
-        <div className="min-w-0 pt-8 md:pt-0 md:pl-8">
+        <div className="min-w-0">
           <Specimen code={ERISTACK_CODE} lang="ts" caption={t("eristackLabel")} />
         </div>
       </div>

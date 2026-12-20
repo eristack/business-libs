@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const ITEM_KEYS = [
   "websites",
@@ -13,18 +14,17 @@ export async function WhatEristaBuilds() {
   const t = await getTranslations("work.builds");
 
   return (
-    <ul className="divide-y divide-border">
+    <ul className="grid gap-4 sm:grid-cols-2">
       {ITEM_KEYS.map((key) => (
-        <li
-          key={key}
-          className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
-        >
-          <p className="type-display-m text-[1.75rem] sm:col-span-4">
-            {t(`${key}.title`)}
-          </p>
-          <p className="text-base leading-relaxed text-muted sm:col-span-8">
-            {t(`${key}.body`)}
-          </p>
+        <li key={key}>
+          <Card className="h-full">
+            <CardHeader className="p-5 pb-2">
+              <CardTitle className="text-base">{t(`${key}.title`)}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-5 pt-0 text-[15px] leading-relaxed text-muted">
+              {t(`${key}.body`)}
+            </CardContent>
+          </Card>
         </li>
       ))}
     </ul>

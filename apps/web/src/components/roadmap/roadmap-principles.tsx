@@ -17,14 +17,7 @@ export async function RoadmapPrinciples() {
       numbered
       items={PRINCIPLE_KEYS.map((key) => ({
         term: t(`${key}.title`),
-        body: (
-          <>
-            <p className="type-display-m text-[1.75rem] text-foreground">
-              {t(`${key}.title`)}
-            </p>
-            <p className="mt-2">{t(`${key}.body`)}</p>
-          </>
-        ),
+        body: t(`${key}.body`),
       }))}
     />
   );

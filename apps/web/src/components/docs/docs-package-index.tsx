@@ -73,7 +73,7 @@ export async function DocsPackageIndex({
           className="mb-6"
         />
 
-        <header className="border-b border-rule pb-8">
+        <header className="border-b border-border pb-8">
           <h1 className="type-display-xl text-foreground">{packageTitle}</h1>
           {description ? (
             <p className="mt-4 max-w-[56ch] text-lg leading-[1.55] text-muted">
@@ -172,7 +172,7 @@ export async function DocsPackageIndex({
           </section>
         ) : null}
 
-        <div className="mt-12 border-t border-rule pt-10">
+        <div className="mt-12 border-t border-border pt-10">
           <Markdown
             content={body}
             packageSlug={packageSlug}

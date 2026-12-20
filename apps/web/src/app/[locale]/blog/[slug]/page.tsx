@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       />
       <Container className="max-w-[68ch]">
         {primaryTag ? (
-          <p className="section-label">{primaryTag}</p>
+          <p className="section-eyebrow">{primaryTag}</p>
         ) : null}
         <h1 className="type-display-xl mt-4 text-foreground">{post.title}</h1>
         <p className="mt-5 text-lg leading-[1.55] text-muted">{post.description}</p>
@@ -101,7 +101,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="mt-12">
           <Markdown content={post.content} locale={locale as AppLocale} />
         </div>
-        <hr className="rule-strong mt-12" role="presentation" />
+        <hr className="mt-12 border-0 border-t border-border" role="presentation" />
         <p className="mt-6">
           <Link
             href="/blog"

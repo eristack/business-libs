@@ -9,7 +9,7 @@ export async function WhyTrust() {
   const { packages, docPages, skills } = siteData.stats;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-8">
       <LedgerStrip
         items={[
           { value: String(packages), label: t("strip.packages") },
@@ -17,11 +17,11 @@ export async function WhyTrust() {
           { value: String(skills), label: t("strip.skills") },
         ]}
       />
-      <ul className="divide-y divide-border">
+      <ul className="grid gap-3">
         {BULLET_KEYS.map((key) => (
           <li
             key={key}
-            className="py-4 text-base leading-relaxed text-muted"
+            className="rounded-[var(--radius-card)] border border-border bg-surface-raised px-4 py-3 text-[15px] leading-relaxed text-muted"
           >
             {key === "packages" ? t(key, { packages }) : t(key)}
           </li>

@@ -1,5 +1,5 @@
 /**
- * WCAG AA contrast for The Ledger light + dark surfaces (DESIGN.md §3).
+ * WCAG AA contrast for design v3 light + dark marketing surfaces.
  */
 import fs from "node:fs";
 import path from "node:path";

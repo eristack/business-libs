@@ -22,13 +22,13 @@ export async function DocsSidebar({
     <aside className="flex max-h-[calc(100dvh-5rem)] min-w-0 w-[264px] flex-col gap-6">
       <Link
         href="/docs"
-        className="type-label shrink-0 text-muted transition-colors duration-120 hover:text-foreground hover:underline"
+        className="shrink-0 text-sm text-muted transition-colors duration-120 hover:text-foreground"
       >
         {t("allPackages")}
       </Link>
 
       <div className="min-w-0">
-        <p className="font-serif text-[1.375rem] leading-tight text-foreground">
+        <p className="text-lg font-semibold leading-tight tracking-tight text-foreground">
           {packageTitle}
         </p>
         <p className="mt-1 type-data text-muted">{pkg.name}</p>
@@ -36,7 +36,7 @@ export async function DocsSidebar({
 
       <nav
         aria-label={t("pagesLabel")}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-border pt-4 [-webkit-overflow-scrolling:touch]"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2 [-webkit-overflow-scrolling:touch]"
       >
         <DocsNavTree
           sections={sections}

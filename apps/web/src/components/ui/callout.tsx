@@ -17,11 +17,11 @@ async function Callout({ kind, children, className }: CalloutProps) {
     <aside
       data-slot="callout"
       className={cn(
-        "my-5 max-w-[68ch] border-l-2 border-rule py-1 pl-4 text-muted",
+        "my-5 max-w-[68ch] rounded-[var(--radius-card)] border border-border bg-surface px-4 py-3 text-muted",
         className,
       )}
     >
-      <p className="type-label mb-1">{t(kind)}</p>
+      <p className="mb-1 text-sm font-semibold text-foreground">{t(kind)}</p>
       <div className="text-base leading-relaxed">{children}</div>
     </aside>
   );

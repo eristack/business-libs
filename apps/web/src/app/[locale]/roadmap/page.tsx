@@ -34,7 +34,7 @@ export default async function RoadmapPage({ params }: PageProps) {
       <Section label={t("sectionPrinciples")}>
         <RoadmapPrinciples />
       </Section>
-      <Section label={t("sectionOpenWork")} strong={false}>
+      <Section label={t("sectionOpenWork")}>
         <RoadmapOpenWork />
       </Section>
     </>

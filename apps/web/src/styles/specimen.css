@@ -3,7 +3,7 @@
     background: var(--specimen-bg);
     color: var(--specimen-fg);
     border: 1px solid var(--border);
-    border-radius: 2px;
+    border-radius: var(--radius-code);
     font-family: var(--font-mono);
     font-size: 0.84375rem;
     line-height: 1.7;
@@ -11,11 +11,8 @@
   }
 
   .specimen__caption {
-    margin-bottom: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
     color: var(--muted);
   }
 
@@ -30,8 +27,6 @@
     padding: 0;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     text-decoration: underline;
     text-underline-offset: 2px;
     color: var(--specimen-fg);
@@ -53,21 +48,11 @@
 
   .marketing-code-block code[data-theme*=" "],
   .marketing-code-block code[data-theme*=" "] span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
-  }
-
-  .dark .marketing-code-block code[data-theme*=" "],
-  .dark .marketing-code-block code[data-theme*=" "] span {
     color: var(--shiki-dark);
     background-color: var(--shiki-dark-bg);
   }
 
   .marketing-code-block pre[data-theme*=" "] {
-    background-color: var(--shiki-light-bg) !important;
-  }
-
-  .dark .marketing-code-block pre[data-theme*=" "] {
     background-color: var(--shiki-dark-bg) !important;
   }
 
@@ -79,7 +64,7 @@
   }
 
   .docs-code-copy {
-    @apply inline-flex items-center justify-center rounded-sm border border-border/70 bg-surface/95 px-2 py-1 text-xs text-muted;
+    @apply inline-flex items-center justify-center rounded-[var(--radius-control)] border border-border/70 bg-surface/95 px-2 py-1 text-xs text-muted;
     @apply transition-colors duration-100 hover:border-border hover:text-foreground;
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
     font-family: var(--font-mono);

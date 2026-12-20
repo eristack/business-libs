@@ -39,7 +39,7 @@ export async function RoadmapOpenWork() {
         {priorities.map((priority, groupIndex) => (
           <tbody
             key={priority}
-            className={groupIndex > 0 ? "border-t-2 border-rule" : undefined}
+            className={groupIndex > 0 ? "border-t-2 border-border" : undefined}
           >
             {byPriority.get(priority)!.map((item) => (
               <TRow key={item.id}>

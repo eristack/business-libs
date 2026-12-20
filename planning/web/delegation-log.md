@@ -48,3 +48,7 @@ Purpose: data on how much work Composer takes off Claude for the web renewal.
 
 Redesign total (Composer exact): input 285,950 / output 92,047 / cache read 7,313,920 across 5 runs. Claude spent about 4 short specs plus one CSS fix and screenshot review; the whole-site rebuild needed no correction runs. Acceptance: typecheck, lint, test, build green; 818 sitemap URLs all 200 with exactly one h1.
 Lesson: a stale `next start` on the same port served old assets and an unstyled page; kill the old server by port before re-screenshotting. Shiki dual themes need explicit scoping: inline code follows the page theme, fenced code is always the dark specimen.
+
+## Run 13: restyle to design v3 ("normal, with a signature")
+Feedback: The Ledger was too eccentric; wanted a conventional look closer to erista.id with some uniqueness. One Composer run restyled the whole site (tokens, primitives, shell, all pages): in 91,024 / out 28,876; cache read 1,890,688. Claude: one short spec plus DESIGN-v3.md, screenshot review; 0 correction runs. 818 URLs 200, one h1 each; typecheck, lint, test, build green.
+Lesson: token-driven primitives made a total visual change a single run. Show the user a rendered reference earlier: one screenshot of the sibling site would have avoided the eccentric round.

@@ -34,7 +34,7 @@ export default async function MerchPage({ params }: PageProps) {
         size="l"
         className="pt-12 lg:pt-16"
       />
-      <Section strong={false}>
+      <Section>
         <Button asChild variant="outline">
           <Link href="/community">{t("cta")}</Link>
         </Button>

@@ -23,17 +23,17 @@ export function SiteHeader() {
   const tCommon = useTranslations("common");
 
   return (
-    <header className="border-b border-rule">
+    <header className="sticky top-0 z-50 border-b border-border bg-neutral/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center gap-6 lg:gap-8">
         <Link
           href="/"
-          className="inline-flex shrink-0 items-baseline gap-2 text-foreground no-underline"
+          className="inline-flex shrink-0 items-center gap-2 text-foreground no-underline"
         >
-          <span className="font-serif text-2xl italic">{tCommon("siteName")}</span>
-          <span className="type-label normal-case">{tCommon("byErista")}</span>
+          <span className="text-lg font-semibold tracking-tight">{tCommon("siteName")}</span>
+          <span className="hidden text-sm text-muted sm:inline">{tCommon("byErista")}</span>
         </Link>
 
-        <nav className="hidden flex-1 items-center gap-5 lg:flex" aria-label="Main">
+        <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
           {navItems.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
@@ -41,8 +41,8 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "text-sm text-foreground no-underline transition-colors duration-120 hover:underline hover:underline-offset-2",
-                  active && "underline underline-offset-2",
+                  "rounded-full px-3 py-2 text-sm text-muted no-underline transition-colors duration-120 hover:bg-surface hover:text-foreground",
+                  active && "bg-surface text-foreground",
                 )}
               >
                 {tNav(item.key)}
@@ -51,7 +51,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-4 lg:gap-5">
+        <div className="ml-auto flex items-center gap-3 lg:gap-4">
           <LocaleSwitch className="hidden sm:inline-flex" />
           <ThemeToggle className="hidden sm:inline" />
           <ContactCta className="hidden lg:inline-flex" variant="accent" size="sm" />

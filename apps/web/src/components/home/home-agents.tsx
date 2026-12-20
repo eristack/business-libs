@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { Specimen } from "@/components/ui/specimen";
-import { LedgerStrip } from "@/components/ui/ledger-strip";
 import { Button } from "@/components/ui/button";
 import { siteData } from "@/lib/site-data";
 
@@ -14,12 +13,16 @@ export async function HomeAgents() {
   const skills = siteData.stats.skills;
 
   return (
-    <Section label={label("agents")} strong={false}>
+    <Section label={label("agents")}>
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
-          <h2 className="type-display-m text-foreground">{t("title")}</h2>
+          <h2 className="type-display-l text-foreground">{t("title")}</h2>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-muted">
             {t("body")}
+          </p>
+          <p className="mt-6 stat-tile inline-flex flex-col">
+            <span className="type-display-m text-foreground tabular-nums">{skills}</span>
+            <span className="mt-1 text-sm text-muted">{t("skillsCount", { skills })}</span>
           </p>
         </div>
         <div className="min-w-0">
@@ -28,14 +31,9 @@ export async function HomeAgents() {
             lang="bash"
             caption={t("specimenCaption")}
           />
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <LedgerStrip
-              items={[{ value: String(skills), label: t("skillsCount", { skills }) }]}
-            />
-            <Button asChild variant="link" className="shrink-0">
-              <a href="/llms.txt">{t("llmsLink")}</a>
-            </Button>
-          </div>
+          <Button asChild variant="link" className="mt-6">
+            <a href="/llms.txt">{t("llmsLink")}</a>
+          </Button>
         </div>
       </div>
     </Section>

@@ -75,25 +75,21 @@ export default async function AgentsPage({ params }: AgentsPageProps) {
       </div>
 
       <Section label={sections("entryPoints")}>
-        <ul className="divide-y divide-border">
+        <ul className="grid gap-4">
           {entryRows.map((row) => (
             <li
               key={row.name}
-              className="grid gap-3 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+              className="rounded-[var(--radius-card)] border border-border bg-surface-raised p-5"
             >
-              <span className="type-data font-medium text-foreground sm:col-span-3">
-                {row.name}
-              </span>
-              <span className="text-base leading-relaxed text-muted sm:col-span-5">
-                {row.body}
-              </span>
-              <div className="min-w-0 sm:col-span-4 sm:text-right">{row.action}</div>
+              <p className="font-medium text-foreground">{row.name}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{row.body}</p>
+              <div className="mt-3 min-w-0">{row.action}</div>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section label={sections("prompt")} strong={false}>
+      <Section label={sections("prompt")}>
         <Specimen code={PASTE_PROMPT} lang="text" copy />
       </Section>
 
