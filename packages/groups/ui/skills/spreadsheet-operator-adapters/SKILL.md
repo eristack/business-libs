@@ -53,6 +53,7 @@ const grid = useMemo<GridDescriptor>(
 | `useSpreadsheetGrid(descriptor)` → `{ gridProps, activeAddress, editing, isGridActive }` | Spread `gridProps` on a div / TanStack Table container; wrap children in `SpreadsheetGridIdProvider { gridId }` |
 | `useSpreadsheetCellEditor({ address, readValue, writeValue?, onCommit?, onCancel?, focus?, selectAll? })` → `{ editing, seed }` | Register any editor (form-ui `MoneyInput`, Radix Select, date picker) |
 | `useSpreadsheetScope()` → `{ operator, state, registerEditor, commitActiveCell }` | Toolbars; `commitActiveCell(value?)` for select picks (same as Enter) |
+| `@eristack/ui/spreadsheet-operator/react/virtual` → `useVirtualGridRows`, `VirtualRows`, `planScrollToActiveRow` | Optional peer `@tanstack/react-virtual`; scroll-sync active row on arrow navigation (10k+ line bodies) |
 
 ## Checklist
 

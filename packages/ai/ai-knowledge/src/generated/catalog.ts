@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "2e6b0bbc246ecafd",
+  "generatedAt": "bb52417ad447d48c",
   "packages": [
     {
       "name": "@eristack/access",
@@ -23,6 +23,8 @@ export const catalog = {
         "jwt-auth/drizzle",
         "jwt-auth/express",
         "jwt-auth/nest",
+        "jwt-auth/prisma",
+        "jwt-auth/prisma/schema.prisma",
         "jwt-auth/react",
         "jwt-auth/rest",
         "jwt-auth/session-grid",
@@ -33,6 +35,8 @@ export const catalog = {
         "oauth/drizzle",
         "oauth/express",
         "oauth/nest",
+        "oauth/prisma",
+        "oauth/prisma/schema.prisma",
         "oauth/provider",
         "oauth/rest",
         "oauth/testing",
@@ -46,6 +50,8 @@ export const catalog = {
         "rbac/drizzle",
         "rbac/express",
         "rbac/nest",
+        "rbac/prisma",
+        "rbac/prisma/schema.prisma",
         "rbac/react",
         "rbac/testing"
       ],
@@ -549,6 +555,8 @@ export const catalog = {
         "comms/meta-whatsapp",
         "comms/nest",
         "comms/postmark",
+        "comms/prisma",
+        "comms/prisma/schema.prisma",
         "comms/resend",
         "comms/rest",
         "comms/sendgrid",
@@ -563,7 +571,7 @@ export const catalog = {
           "id": "comms-adapters",
           "name": "comms-adapters",
           "packageName": "@eristack/messaging",
-          "description": "@eristack/messaging/comms/express createCommsRouter — POST /send, GET /messages/:id, POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.",
+          "description": "@eristack/messaging/comms adapters: drizzle + prisma stores, express createCommsRouter — POST /send, GET /messages/:id, POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/messaging#comms-adapters"
         },
@@ -596,6 +604,8 @@ export const catalog = {
         "payment-manager/drizzle",
         "payment-manager/express",
         "payment-manager/nest",
+        "payment-manager/prisma",
+        "payment-manager/prisma/schema.prisma",
         "payment-manager/react",
         "payment-manager/rest",
         "payment-manager/stripe",
@@ -608,7 +618,7 @@ export const catalog = {
           "id": "payment-manager-adapters",
           "name": "payment-manager-adapters",
           "packageName": "@eristack/payments",
-          "description": "@eristack/payments/payment-manager adapters: drizzle tables/store, express createPaymentManagerRouter, stripe/xendit drivers, client, react hooks.",
+          "description": "@eristack/payments/payment-manager adapters: drizzle + prisma stores, express createPaymentManagerRouter, stripe/xendit drivers, client, react hooks.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payments#payment-manager-adapters"
         },
@@ -642,6 +652,7 @@ export const catalog = {
         "email-address/zod",
         "entity-id",
         "entity-id/drizzle",
+        "entity-id/prisma",
         "entity-id/zod",
         "fiscal-calendar",
         "fiscal-calendar/zod",
@@ -654,6 +665,7 @@ export const catalog = {
         "money/drizzle",
         "money/express",
         "money/nest",
+        "money/prisma",
         "money/react",
         "money/react/fields",
         "money/rest",
@@ -673,6 +685,7 @@ export const catalog = {
         "timestamp/drizzle",
         "timestamp/express",
         "timestamp/nest",
+        "timestamp/prisma",
         "timestamp/react",
         "timestamp/react/fields",
         "timestamp/rest",
@@ -1031,6 +1044,7 @@ export const catalog = {
       "slug": "ui",
       "adapters": [
         "command-palette",
+        "command-palette/hotkeys",
         "design-system",
         "design-system/react",
         "design-system/tokens.css",
@@ -1039,6 +1053,7 @@ export const catalog = {
         "feedback/react",
         "filter-builder",
         "form-ui",
+        "form-ui/pacer",
         "line-grid",
         "list-shell",
         "master-detail",
@@ -1047,7 +1062,8 @@ export const catalog = {
         "multitab/react/tanstack",
         "policy-ui",
         "spreadsheet-operator",
-        "spreadsheet-operator/react"
+        "spreadsheet-operator/react",
+        "spreadsheet-operator/react/virtual"
       ],
       "skills": [
         {
@@ -1102,7 +1118,7 @@ export const catalog = {
           "id": "line-grid-core",
           "name": "line-grid-core",
           "packageName": "@eristack/ui",
-          "description": "@eristack/ui/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header}, renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal; fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids or own table; keyboard via spreadsheet-operator.",
+          "description": "@eristack/ui/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header}, renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal; fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids or own table; keyboard via spreadsheet-operator; many rows → spreadsheet-operator/react/virtual.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#line-grid-core"
         },

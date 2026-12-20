@@ -46,19 +46,22 @@ export function queryBackseatCollectionOptions<
     getKey,
     syncMode: config.syncMode ?? "eager",
     onInsert: async ({ transaction }) => {
-      const mut = transaction.mutations[0];
-      await handlers.create(mut.modified as BackseatDocument);
+      for (const mut of transaction.mutations) {
+        await handlers.create(mut.modified as BackseatDocument);
+      }
     },
     onUpdate: async ({ transaction }) => {
-      const mut = transaction.mutations[0];
-      await handlers.patch(String(mut.key), {
-        ...mut.changes,
-        [idField]: mut.key,
-      } as BackseatDocument);
+      for (const mut of transaction.mutations) {
+        await handlers.patch(String(mut.key), {
+          ...mut.changes,
+          [idField]: mut.key,
+        } as BackseatDocument);
+      }
     },
     onDelete: async ({ transaction }) => {
-      const mut = transaction.mutations[0];
-      await handlers.delete(String(mut.key));
+      for (const mut of transaction.mutations) {
+        await handlers.delete(String(mut.key));
+      }
     },
   });
 }

@@ -60,6 +60,20 @@ useHotkey("mod+k", palette.togglePalette);
 - Skill: `pnpm dlx @tanstack/intent@latest load @eristack/ui#command-palette-core`
 - Recipe: `erp-ui-shell`. Composition: `@eristack/ai-knowledge#ui-package-stack`.
 
+## TanStack Hotkeys
+
+Optional peer `@tanstack/react-hotkeys` on `@eristack/ui/command-palette/hotkeys`:
+
+```tsx
+import { useCommandPalette } from "@eristack/ui/command-palette";
+import { useCommandPaletteHotkey } from "@eristack/ui/command-palette/hotkeys";
+
+const palette = useCommandPalette();
+useCommandPaletteHotkey(palette, { hotkey: "Mod+K", ignoreInputs: false });
+```
+
+`ignoreInputs: true` skips the shortcut while a text field is focused. Cross-package map: [TanStack integrations](../tanstack-integrations.md).
+
 ## Next
 
 - [Getting started](./getting-started.md) — global shortcut hook, command manifest from routes, search input + arrow-key list, Escape handling, CSS.

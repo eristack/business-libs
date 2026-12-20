@@ -170,4 +170,21 @@ describe("@eristack/backseat/db", () => {
     expect(plugin.name).toBe("Backseat");
     expect(plugin.render).toBeDefined();
   });
+
+  it("persists every mutation of a multi-row transaction", async () => {
+    const api = setupApi();
+    const db = createBackseatDb(api, {
+      products: backseatCollectionOptions({ backseat: api, collection: "products" }),
+    });
+    await waitForReady(db.collections.products);
+    const tx = db.collections.products.insert([
+      { id: "a", name: "A", active: true },
+      { id: "b", name: "B", active: true },
+      { id: "c", name: "C", active: false },
+    ]);
+    await tx.when("settled");
+    const rows = await api.handlers.products.list();
+    expect(rows.map((r) => r.id).sort()).toEqual(["a", "b", "c"]);
+    db.cleanup();
+  });
 });

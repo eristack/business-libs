@@ -33,21 +33,24 @@ export function backseatCollectionOptions<T extends BackseatDocument = BackseatD
     config.getKey ?? ((item: T) => String((item as BackseatDocument)[idField] ?? item.id));
 
   const onInsert: InsertMutationFn<T> = async ({ transaction }) => {
-    const mut = transaction.mutations[0];
-    await handlers.create(mut.modified as BackseatDocument);
+    for (const mut of transaction.mutations) {
+      await handlers.create(mut.modified as BackseatDocument);
+    }
   };
 
   const onUpdate: UpdateMutationFn<T> = async ({ transaction }) => {
-    const mut = transaction.mutations[0];
-    await handlers.patch(String(mut.key), {
-      ...mut.changes,
-      [idField]: mut.key,
-    } as BackseatDocument);
+    for (const mut of transaction.mutations) {
+      await handlers.patch(String(mut.key), {
+        ...mut.changes,
+        [idField]: mut.key,
+      } as BackseatDocument);
+    }
   };
 
   const onDelete: DeleteMutationFn<T> = async ({ transaction }) => {
-    const mut = transaction.mutations[0];
-    await handlers.delete(String(mut.key));
+    for (const mut of transaction.mutations) {
+      await handlers.delete(String(mut.key));
+    }
   };
 
   return {

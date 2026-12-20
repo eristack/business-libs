@@ -5,6 +5,7 @@ export default defineConfig(
   eristackTsupOptions({
     entry: {
       "command-palette/index": "src/command-palette/index.ts",
+      "command-palette/hotkeys": "src/command-palette/hotkeys.ts",
       "design-system/index": "src/design-system/index.ts",
       "design-system/react/index": "src/design-system/react/index.ts",
       "doc-shell/index": "src/doc-shell/index.ts",
@@ -12,6 +13,7 @@ export default defineConfig(
       "feedback/react/index": "src/feedback/react/index.ts",
       "filter-builder/index": "src/filter-builder/index.ts",
       "form-ui/index": "src/form-ui/index.ts",
+      "form-ui/pacer": "src/form-ui/pacer.ts",
       "line-grid/index": "src/line-grid/index.ts",
       "list-shell/index": "src/list-shell/index.ts",
       "master-detail/index": "src/master-detail/index.ts",
@@ -21,6 +23,7 @@ export default defineConfig(
       "policy-ui/index": "src/policy-ui/index.ts",
       "spreadsheet-operator/index": "src/spreadsheet-operator/index.ts",
       "spreadsheet-operator/react/index": "src/spreadsheet-operator/react/index.ts",
+      "spreadsheet-operator/react/virtual": "src/spreadsheet-operator/react/virtual.tsx",
     },
     external: [
       "@eristack/runtime/data-grid",
@@ -33,6 +36,10 @@ export default defineConfig(
       "@eristack/primitives/timestamp",
       "@tanstack/react-query",
       "@tanstack/react-router",
+      "@tanstack/react-hotkeys",
+      "@tanstack/react-pacer",
+      "@tanstack/react-pacer/debouncer",
+      "@tanstack/react-virtual",
       "react",
       "react-dom",
       "tailwindcss",

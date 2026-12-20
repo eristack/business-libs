@@ -23,6 +23,16 @@
         "default": "./dist/command-palette/index.cjs"
       }
     },
+    "./command-palette/hotkeys": {
+      "import": {
+        "types": "./dist/command-palette/hotkeys.d.ts",
+        "default": "./dist/command-palette/hotkeys.js"
+      },
+      "require": {
+        "types": "./dist/command-palette/hotkeys.d.ts",
+        "default": "./dist/command-palette/hotkeys.cjs"
+      }
+    },
     "./design-system": {
       "import": {
         "types": "./dist/design-system/index.d.ts",
@@ -92,6 +102,16 @@
       "require": {
         "types": "./dist/form-ui/index.d.ts",
         "default": "./dist/form-ui/index.cjs"
+      }
+    },
+    "./form-ui/pacer": {
+      "import": {
+        "types": "./dist/form-ui/pacer.d.ts",
+        "default": "./dist/form-ui/pacer.js"
+      },
+      "require": {
+        "types": "./dist/form-ui/pacer.d.ts",
+        "default": "./dist/form-ui/pacer.cjs"
       }
     },
     "./line-grid": {
@@ -183,6 +203,16 @@
         "types": "./dist/spreadsheet-operator/react/index.d.ts",
         "default": "./dist/spreadsheet-operator/react/index.cjs"
       }
+    },
+    "./spreadsheet-operator/react/virtual": {
+      "import": {
+        "types": "./dist/spreadsheet-operator/react/virtual.d.ts",
+        "default": "./dist/spreadsheet-operator/react/virtual.js"
+      },
+      "require": {
+        "types": "./dist/spreadsheet-operator/react/virtual.d.ts",
+        "default": "./dist/spreadsheet-operator/react/virtual.cjs"
+      }
     }
   },
   "files": [
@@ -217,8 +247,11 @@
     "@eristack/business": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
+    "@tanstack/react-hotkeys": "^1.0.0",
+    "@tanstack/react-pacer": "^0.24.0",
     "@tanstack/react-query": "^5.0.0",
     "@tanstack/react-router": "^1.0.0",
+    "@tanstack/react-virtual": "^3.15.0",
     "react": "^18.0.0 || ^19.0.0",
     "tailwindcss": "^3.0.0 || ^4.0.0"
   },
@@ -232,10 +265,19 @@
     "@eristack/business": {
       "optional": true
     },
+    "@tanstack/react-hotkeys": {
+      "optional": true
+    },
+    "@tanstack/react-pacer": {
+      "optional": true
+    },
     "@tanstack/react-query": {
       "optional": true
     },
     "@tanstack/react-router": {
+      "optional": true
+    },
+    "@tanstack/react-virtual": {
       "optional": true
     },
     "react": {
@@ -254,8 +296,11 @@
     "@eristack/primitives": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@tanstack/intent": "^0.5.7",
+    "@tanstack/react-hotkeys": "^1.0.1",
+    "@tanstack/react-pacer": "^0.24.1",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-virtual": "^3.15.4",
     "@types/node": "^22.15.29",
     "@types/react": "^19.3.4",
     "react": "^19.3.1",

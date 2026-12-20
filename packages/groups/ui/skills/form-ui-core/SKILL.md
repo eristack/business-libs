@@ -32,6 +32,7 @@ const money = createAmountOnlyFieldValidators({ currency, required: true });   /
 <PercentInput value={rate} onValueChange={setRate} />
 <TimestampWallInput value={due} onValueChange={setDue} />   // → wallOf(due, tz) at submit
 <SearchableSelect value={partnerId} onValueChange={setPartnerId} options={partnerOptions} loading={loading} aria-label="Partner" />
+// Server search: SearchableSelectWithDebouncedSearch from `@eristack/ui/form-ui/pacer` (`debounceMs`, peer `@tanstack/react-pacer`).
 ```
 
 ## Checklist

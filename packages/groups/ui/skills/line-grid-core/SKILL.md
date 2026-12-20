@@ -6,7 +6,7 @@ description: >
   renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line
   editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal;
   fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids
-  or own table; keyboard via spreadsheet-operator.
+  or own table; keyboard via spreadsheet-operator; many rows → spreadsheet-operator/react/virtual.
 metadata:
   author: eristack
   version: "0.1"

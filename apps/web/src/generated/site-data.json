@@ -19,6 +19,8 @@
         "./jwt-auth/drizzle",
         "./jwt-auth/express",
         "./jwt-auth/nest",
+        "./jwt-auth/prisma",
+        "./jwt-auth/prisma/schema.prisma",
         "./jwt-auth/react",
         "./jwt-auth/rest",
         "./jwt-auth/session-grid",
@@ -29,6 +31,8 @@
         "./oauth/drizzle",
         "./oauth/express",
         "./oauth/nest",
+        "./oauth/prisma",
+        "./oauth/prisma/schema.prisma",
         "./oauth/provider",
         "./oauth/rest",
         "./oauth/testing",
@@ -42,6 +46,8 @@
         "./rbac/drizzle",
         "./rbac/express",
         "./rbac/nest",
+        "./rbac/prisma",
+        "./rbac/prisma/schema.prisma",
         "./rbac/react",
         "./rbac/testing"
       ],
@@ -1733,6 +1739,8 @@
         "./comms/meta-whatsapp",
         "./comms/nest",
         "./comms/postmark",
+        "./comms/prisma",
+        "./comms/prisma/schema.prisma",
         "./comms/resend",
         "./comms/rest",
         "./comms/sendgrid",
@@ -1751,7 +1759,7 @@
         {
           "slug": "comms/database",
           "title": "Database",
-          "description": "Drizzle tables for messages and delivery events."
+          "description": "Drizzle or Prisma tables for messages and delivery events."
         },
         {
           "slug": "comms/getting-started",
@@ -1833,6 +1841,8 @@
         "./payment-manager/drizzle",
         "./payment-manager/express",
         "./payment-manager/nest",
+        "./payment-manager/prisma",
+        "./payment-manager/prisma/schema.prisma",
         "./payment-manager/react",
         "./payment-manager/rest",
         "./payment-manager/stripe",
@@ -1859,7 +1869,7 @@
         {
           "slug": "payment-manager/database",
           "title": "Database",
-          "description": "Drizzle tables and columns."
+          "description": "Drizzle or Prisma tables and columns for payment intents and gateway events."
         },
         {
           "slug": "payment-manager/getting-started",
@@ -1933,6 +1943,7 @@
         "./email-address/zod",
         "./entity-id",
         "./entity-id/drizzle",
+        "./entity-id/prisma",
         "./entity-id/zod",
         "./fiscal-calendar",
         "./fiscal-calendar/zod",
@@ -1945,6 +1956,7 @@
         "./money/drizzle",
         "./money/express",
         "./money/nest",
+        "./money/prisma",
         "./money/react",
         "./money/react/fields",
         "./money/rest",
@@ -1964,6 +1976,7 @@
         "./timestamp/drizzle",
         "./timestamp/express",
         "./timestamp/nest",
+        "./timestamp/prisma",
         "./timestamp/react",
         "./timestamp/react/fields",
         "./timestamp/rest",
@@ -2101,6 +2114,11 @@
           "slug": "entity-id/gotchas",
           "title": "Gotchas",
           "description": "parseEntityId rejects UUID v4. Migrate legacy rows in the app before enforcing on APIs."
+        },
+        {
+          "slug": "entity-id/prisma",
+          "title": "Prisma",
+          "description": "UUID v7 Prisma field lines and row codecs matching entityIdColumn SQL names"
         },
         {
           "slug": "entity-id/recipes",
@@ -2283,6 +2301,11 @@
           "description": "@eristack/primitives/money/nest — ParseMoneyPipe for @Body parameters"
         },
         {
+          "slug": "money/prisma",
+          "title": "Prisma adapter",
+          "description": "@eristack/primitives/money/prisma — Prisma field lines and row codecs matching Drizzle column names"
+        },
+        {
           "slug": "money/react",
           "title": "React adapter",
           "description": "@eristack/primitives/money/react — TanStack Form money field helpers"
@@ -2453,6 +2476,11 @@
           "description": "@eristack/primitives/timestamp/nest — ParseTimestampPipe for @Body parameters"
         },
         {
+          "slug": "timestamp/prisma",
+          "title": "Prisma adapter",
+          "description": "@eristack/primitives/timestamp/prisma — Prisma field lines and codecs aligned with Drizzle timestamp columns"
+        },
+        {
           "slug": "timestamp/react",
           "title": "React adapter",
           "description": "@eristack/primitives/timestamp/react — TanStack Form helpers for TimestampJSON fields"
@@ -2614,7 +2642,8 @@
             "entity-id/zod",
             "entity-id/gotchas",
             "entity-id/recipes",
-            "entity-id/api-reference"
+            "entity-id/api-reference",
+            "entity-id/prisma"
           ]
         },
         {
@@ -2678,7 +2707,8 @@
             "money/client",
             "money/react",
             "money/recipes",
-            "money/api-reference"
+            "money/api-reference",
+            "money/prisma"
           ]
         },
         {
@@ -2742,7 +2772,8 @@
             "timestamp/client",
             "timestamp/react",
             "timestamp/recipes",
-            "timestamp/api-reference"
+            "timestamp/api-reference",
+            "timestamp/prisma"
           ]
         },
         {
@@ -3159,6 +3190,7 @@
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
       "subpaths": [
         "./command-palette",
+        "./command-palette/hotkeys",
         "./design-system",
         "./design-system/react",
         "./design-system/tokens.css",
@@ -3167,6 +3199,7 @@
         "./feedback/react",
         "./filter-builder",
         "./form-ui",
+        "./form-ui/pacer",
         "./line-grid",
         "./list-shell",
         "./master-detail",
@@ -3175,7 +3208,8 @@
         "./multitab/react/tanstack",
         "./policy-ui",
         "./spreadsheet-operator",
-        "./spreadsheet-operator/react"
+        "./spreadsheet-operator/react",
+        "./spreadsheet-operator/react/virtual"
       ],
       "docPages": [
         {
@@ -3322,6 +3356,11 @@
           "slug": "spreadsheet-operator/getting-started",
           "title": "Getting started",
           "description": "Wire Excel-like keyboard navigation into React tables — descriptors, the state machine, commit → QUPS patchLine, custom cell editors, div grids, styling, gotchas, and headless tests."
+        },
+        {
+          "slug": "tanstack-integrations",
+          "title": "TanStack integrations",
+          "description": "Which TanStack libraries @eristack/ui uses, on which subpaths, and why each is optional."
         }
       ],
       "nav": [
@@ -3329,7 +3368,8 @@
           "label": "Start",
           "folder": null,
           "pages": [
-            "index"
+            "index",
+            "tanstack-integrations"
           ]
         },
         {
@@ -3499,11 +3539,11 @@
   ],
   "stats": {
     "packages": 17,
-    "subpaths": 267,
-    "docPages": 388,
+    "subpaths": 283,
+    "docPages": 392,
     "skills": 115,
     "mappedSpecifiers": 274,
-    "changesets": 3
+    "changesets": 10
   },
   "mapping": [
     {

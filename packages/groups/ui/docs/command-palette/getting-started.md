@@ -27,14 +27,14 @@ export function AppCommandPalette({ commands }: { commands: Command[] }) {
   const [q, setQ] = useState("");
   const [cursor, setCursor] = useState(0);
 
+  // Optional: `useCommandPaletteHotkey` from `@eristack/ui/command-palette/hotkeys` (TanStack Hotkeys).
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); togglePalette(); }
       if (e.key === "Escape" && open) closePalette();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, togglePalette, closePalette]);
+  }, [open, closePalette]);
 
   useEffect(() => { if (!open) { setQ(""); setCursor(0); } }, [open]);
 
