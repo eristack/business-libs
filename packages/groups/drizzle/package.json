@@ -1,6 +1,6 @@
 {
   "name": "@eristack/drizzle",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
   "repository": {
     "type": "git",

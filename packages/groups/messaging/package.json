@@ -1,6 +1,6 @@
 {
   "name": "@eristack/messaging",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
   "repository": {
     "type": "git",
