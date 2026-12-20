@@ -27,6 +27,8 @@ Copy `.env.example` to `.env.local` and adjust:
 | `NEXT_PUBLIC_CONTACT_KIND` | `link`, `mailto`, or `form` for the contact CTA |
 | `NEXT_PUBLIC_CONTACT_HREF` | Target URL or `mailto:` for the CTA |
 | `DATABASE_URL` | Optional Neon Postgres for blog when not using markdown-only |
+| `ADMIN_PASSWORD` | Shared password for `/admin` (with `ADMIN_SESSION_SECRET`) |
+| `ADMIN_SESSION_SECRET` | HMAC secret for admin session cookie (≥ 32 characters) |
 
 Constants also live in `src/lib/site-config.ts` with the same env keys.
 
@@ -43,6 +45,14 @@ Constants also live in `src/lib/site-config.ts` with the same env keys.
 - **Node.js:** 22
 - **Build command:** `pnpm build` (run from `apps/web`; monorepo install at root)
 - Env: set the variables from `.env.example`; add `DATABASE_URL` for production blog if needed.
+
+## Admin
+
+Private English-only area at `/admin` (not in the sitemap; `robots: noindex`). Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (at least 32 characters) in Vercel and `.env.local`. Without both, admin shows a disabled notice.
+
+With `DATABASE_URL`, run migrations in `drizzle/` (including `0001_page_views.sql`) against Neon, then use the dashboard for traffic (7/30/90 days) and **Blog** to create or edit posts. Without `DATABASE_URL`, the site keeps working: analytics collection is a no-op (still `204`), admin shows a connect-database notice, and the public blog stays markdown-only.
+
+**Privacy:** the collect beacon does not store IP or full user-agent. Visitors are counted with a daily-rotating `visitor_hash` (SHA-256 of salt + IP + UA). `navigator.doNotTrack === "1"` skips collection; bots are dropped. Beacon is off in `development`.
 
 ## Checklists
 

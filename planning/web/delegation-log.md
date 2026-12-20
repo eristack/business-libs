@@ -52,3 +52,8 @@ Lesson: a stale `next start` on the same port served old assets and an unstyled 
 ## Run 13: restyle to design v3 ("normal, with a signature")
 Feedback: The Ledger was too eccentric; wanted a conventional look closer to erista.id with some uniqueness. One Composer run restyled the whole site (tokens, primitives, shell, all pages): in 91,024 / out 28,876; cache read 1,890,688. Claude: one short spec plus DESIGN-v3.md, screenshot review; 0 correction runs. 818 URLs 200, one h1 each; typecheck, lint, test, build green.
 Lesson: token-driven primitives made a total visual change a single run. Show the user a rendered reference earlier: one screenshot of the sibling site would have avoided the eccentric round.
+
+## Run 14: admin area (analytics + blog editor)
+Composer: in 70,340 / out 31,269; cache read 1,165,824. One run, 0 correction runs. Claude: spec, verification, 2 UI fixes (daily chart axes/zero-filled days, table column headers).
+Verification that mattered: Composer's SQL layer was written against a `SqlRunner` interface, so I ran every analytics/blog-admin function against a real local Postgres (migrations 0000+0001 applied, 240 seeded views, create/duplicate-slug/publish/update/delete) and drove login, dashboard and editor in headless Chrome by temporarily swapping the runner for `pg`. Neon HTTP itself was not exercised.
+Polish: hand-written labels (src/lib/labels.ts + check-labels.mjs) replace slug-derived titles; theme toggle is an icon.

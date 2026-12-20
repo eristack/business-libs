@@ -10,6 +10,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|_vercel|.*\\..*|feed\\.xml|robots\\.txt|sitemap\\.xml|llms\\.txt|md).*)",
+    "/((?!api|admin|_next|_vercel|.*\\..*|feed\\.xml|robots\\.txt|sitemap\\.xml|llms\\.txt|md).*)",
   ],
 };
