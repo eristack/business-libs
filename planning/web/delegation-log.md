@@ -36,3 +36,15 @@ Purpose: data on how much work Composer takes off Claude for the web renewal.
 - Run 7: the delegated part was small and correct; most of the effort was verification and fixing what the crawl exposed. Crawl-style acceptance (every link, every locale) is what actually protects quality here, and it is Claude work, not Composer work.
 - Run 8: the first screenshot of a docs page showed a sidebar with one entry for a 112-page package. No test would have caught it; only looking did. Headless-Chrome screenshots (desktop and a 390px iframe for mobile) are now part of review.
 - Delegation pays more as specs get reused (same pattern across many pages) and less for one-off scaffolding like this.
+
+## Redesign runs (The Ledger)
+| Run | Scope | Composer exact tokens | Claude fixes |
+|---|---|---|---|
+| 11 | W1 foundation (tokens, fonts, split messages, primitives, shell) | in 94,083 / out 28,774; cache read 3,194,496 | 0 |
+| 12a | Home, Philosophy, Agents | in 40,785 / out 14,190; cache 666,752 | 0 |
+| 12b | Docs | in 69,521 / out 20,151; cache 1,272,320 | 1 (code block theme scoping) |
+| 12c | Blog, Community, Work, Roadmap, Merch | in 47,854 / out 19,220; cache 1,081,088 | 0 |
+| 12d | 404, error, OG, anchors, cleanup | in 33,707 / out 9,712; cache 1,099,264 | 0 |
+
+Redesign total (Composer exact): input 285,950 / output 92,047 / cache read 7,313,920 across 5 runs. Claude spent about 4 short specs plus one CSS fix and screenshot review; the whole-site rebuild needed no correction runs. Acceptance: typecheck, lint, test, build green; 818 sitemap URLs all 200 with exactly one h1.
+Lesson: a stale `next start` on the same port served old assets and an unstyled page; kill the old server by port before re-screenshotting. Shiki dual themes need explicit scoping: inline code follows the page theme, fenced code is always the dark specimen.
