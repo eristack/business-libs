@@ -1,25 +1,23 @@
 packages:
-  - "packages/*/*"
-  - "tooling/test-harness"
-  - "examples/*"
-  - "apps/web"
+  - packages/*/*
+  - tooling/test-harness
+  - examples/*
+  - apps/web
 
 catalog:
-  typescript: ^7.0.0
+  '@tanstack/react-form': ^1.33.6
+  '@tanstack/react-query': ^5.108.9
   tsup: ^8.5.0
-  "@tanstack/react-query": ^5.90.2
-  "@tanstack/react-form": ^1.23.8
+  typescript: ^7.1.2
 
-# Backseat's optional peers would otherwise auto-install stale npm copies of
-# sibling packages; link them to the workspace so tests and Intent see one copy.
 overrides:
-  "@eristack/access": "workspace:*"
-  "@eristack/data-grid": "workspace:*"
-  "@eristack/doc-transitions": "workspace:*"
-  "@eristack/entity-id": "workspace:*"
-  "@eristack/epoch": "workspace:*"
-  "@eristack/qups": "workspace:*"
-  "@eristack/timestamp": "workspace:*"
-  "@eristack/money": "workspace:*"
-  "@eristack/backseat": "workspace:*"
-  "@eristack/primitives": "workspace:*"
+  '@eristack/access': workspace:*
+  '@eristack/backseat': workspace:*
+  '@eristack/data-grid': workspace:*
+  '@eristack/doc-transitions': workspace:*
+  '@eristack/entity-id': workspace:*
+  '@eristack/epoch': workspace:*
+  '@eristack/money': workspace:*
+  '@eristack/primitives': workspace:*
+  '@eristack/qups': workspace:*
+  '@eristack/timestamp': workspace:*

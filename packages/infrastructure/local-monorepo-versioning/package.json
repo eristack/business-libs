@@ -63,7 +63,7 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@tanstack/intent": "^0.3.6",
+    "@tanstack/intent": "^0.5.7",
     "@types/node": "^22.15.29",
     "tsup": "catalog:",
     "typescript": "catalog:",

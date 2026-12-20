@@ -301,17 +301,17 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@eristack/runtime": "^0.1.0",
     "@eristack/access": "^0.1.0",
+    "@eristack/business": "^0.1.0",
+    "@eristack/files": "^0.1.0",
+    "@eristack/primitives": "^0.1.0",
+    "@eristack/runtime": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@tanstack/react-query": "^5.0.0",
     "drizzle-orm": "^0.44.0",
     "express": "^4.0.0 || ^5.0.0",
-    "zod": "^3.0.0 || ^4.0.0",
-    "@tanstack/react-query": "^5.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "@eristack/primitives": "^0.1.0",
-    "@eristack/business": "^0.1.0",
-    "@eristack/files": "^0.1.0"
+    "zod": "^3.0.0 || ^4.0.0"
   },
   "peerDependenciesMeta": {
     "@eristack/access": {
@@ -343,28 +343,28 @@
     }
   },
   "devDependencies": {
-    "@internal/test-harness": "workspace:*",
-    "@nestjs/common": "^11.1.3",
-    "@types/express": "^5.0.3",
-    "@types/better-sqlite3": "^7.6.13",
-    "express": "^5.1.0",
-    "zod": "^4.1.5",
-    "better-sqlite3": "^11.10.0",
-    "drizzle-orm": "^0.44.5",
-    "@tanstack/intent": "^0.3.6",
-    "@tanstack/react-query": "^5.90.2",
-    "@types/node": "^22.15.29",
-    "@types/react": "^19.1.8",
-    "react": "^19.1.0",
-    "tsup": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "^4.1.10",
-    "fake-indexeddb": "^6.0.0",
-    "@eristack/primitives": "workspace:*",
     "@eristack/access": "workspace:*",
     "@eristack/business": "workspace:*",
     "@eristack/files": "workspace:*",
-    "@eristack/runtime": "workspace:*"
+    "@eristack/primitives": "workspace:*",
+    "@eristack/runtime": "workspace:*",
+    "@internal/test-harness": "workspace:*",
+    "@nestjs/common": "^11.1.3",
+    "@tanstack/intent": "^0.5.7",
+    "@tanstack/react-query": "catalog:",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.3.4",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "fake-indexeddb": "^6.2.9",
+    "react": "^19.3.1",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^4.1.10",
+    "zod": "^4.6.7"
   },
   "license": "MIT"
 }

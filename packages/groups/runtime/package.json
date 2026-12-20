@@ -521,16 +521,16 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
+    "@eristack/primitives": "^0.1.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0",
-    "express": "^4.0.0 || ^5.0.0",
-    "rxjs": "^7.0.0",
-    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
-    "zod": "^4.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0",
-    "@tanstack/react-query": "catalog:",
-    "react": "^18.0.0 || ^19.0.0",
     "@tanstack/react-form": "catalog:",
-    "@eristack/primitives": "^0.1.0"
+    "@tanstack/react-query": "catalog:",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "rxjs": "^7.0.0",
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "@nestjs/common": {
@@ -565,26 +565,26 @@
     }
   },
   "devDependencies": {
-    "@tanstack/intent": "^0.3.6",
+    "@eristack/primitives": "workspace:*",
+    "@internal/test-harness": "workspace:*",
+    "@nestjs/common": "^11.0.12",
+    "@nestjs/core": "^11.0.12",
+    "@tanstack/intent": "^0.5.7",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.1",
     "@types/node": "^22.15.29",
+    "@types/react": "^19.3.4",
+    "better-sqlite3": "^11.10.0",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
     "tsup": "catalog:",
     "typescript": "catalog:",
     "vitest": "^4.1.10",
-    "@internal/test-harness": "workspace:*",
-    "@nestjs/common": "^11.0.12",
-    "@types/express": "^5.0.1",
-    "express": "^5.1.0",
-    "rxjs": "^7.8.2",
-    "better-sqlite3": "^11.10.0",
-    "drizzle-orm": "^0.41.0",
-    "zod": "^4.0.0",
-    "@nestjs/core": "^11.0.12",
-    "@tanstack/react-query": "catalog:",
-    "@types/react": "^19.0.12",
-    "@types/better-sqlite3": "^7.6.13",
-    "react": "^19.0.0",
-    "reflect-metadata": "^0.2.2",
-    "@tanstack/react-form": "catalog:",
-    "@eristack/primitives": "workspace:*"
+    "zod": "^4.6.7"
   }
 }

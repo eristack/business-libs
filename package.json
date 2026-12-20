@@ -35,10 +35,10 @@
     "@eristack/runtime": "workspace:*",
     "@eristack/ui": "workspace:*",
     "@eristack/unlocode": "workspace:*",
-    "@tanstack/intent": "^0.3.6",
-    "turbo": "^2.5.4",
+    "@tanstack/intent": "^0.5.7",
+    "turbo": "^2.11.17",
     "typescript": "catalog:",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.1"
   },
   "intent": {
     "skills": [

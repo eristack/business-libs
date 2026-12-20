@@ -37,5 +37,5 @@ const store = createMemoryLedgerStore();
 await tamperHclClosingBalance(store, chainId, 0, "999"); // verify must fail
 ```
 
-Batch appends should share one DB transaction in production — see [hashing.md](../docs/hashing.md) § batch semantics.
+Batch appends should share one DB transaction in production — see [hashing.md](../../docs/hash-chained-ledger/hashing.md) § batch semantics.
 

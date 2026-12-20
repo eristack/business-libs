@@ -72,12 +72,12 @@
   },
   "devDependencies": {
     "@eristack/iso-3166": "workspace:*",
-    "@tanstack/intent": "^0.3.6",
+    "@tanstack/intent": "^0.5.7",
     "@types/node": "^22.15.29",
     "tsup": "catalog:",
     "typescript": "catalog:",
     "vitest": "^4.1.10",
-    "zod": "^4.0.0"
+    "zod": "^4.6.7"
   },
   "license": "MIT"
 }
