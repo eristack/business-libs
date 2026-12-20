@@ -5,7 +5,7 @@
       "slug": "access",
       "category": "groups",
       "directory": "packages/groups/access",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
       "subpaths": [
         "./abac",
@@ -671,7 +671,7 @@
       "slug": "backseat",
       "category": "infrastructure",
       "directory": "packages/infrastructure/backseat",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
       "subpaths": [
         ".",
@@ -848,7 +848,7 @@
       "slug": "business",
       "category": "groups",
       "directory": "packages/groups/business",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
       "subpaths": [
         "./doc-number",
@@ -1370,7 +1370,7 @@
       "slug": "drizzle",
       "category": "groups",
       "directory": "packages/groups/drizzle",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
       "subpaths": [
         ".",
@@ -1435,7 +1435,7 @@
       "slug": "files",
       "category": "groups",
       "directory": "packages/groups/files",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
       "subpaths": [
         "./file-manager",
@@ -1713,7 +1713,7 @@
       "slug": "messaging",
       "category": "groups",
       "directory": "packages/groups/messaging",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
       "subpaths": [
         "./comms",
@@ -1815,7 +1815,7 @@
       "slug": "payments",
       "category": "groups",
       "directory": "packages/groups/payments",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
       "subpaths": [
         "./payment-manager",
@@ -1906,7 +1906,7 @@
       "slug": "primitives",
       "category": "groups",
       "directory": "packages/groups/primitives",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
       "subpaths": [
         "./address",
@@ -2782,7 +2782,7 @@
       "slug": "runtime",
       "category": "groups",
       "directory": "packages/groups/runtime",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
       "subpaths": [
         "./data-grid",
@@ -3092,7 +3092,7 @@
       "slug": "ui",
       "category": "groups",
       "directory": "packages/groups/ui",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
       "subpaths": [
         "./command-palette",
@@ -3440,7 +3440,7 @@
     "docPages": 383,
     "skills": 113,
     "mappedSpecifiers": 267,
-    "changesets": 24
+    "changesets": 0
   },
   "mapping": [
     {

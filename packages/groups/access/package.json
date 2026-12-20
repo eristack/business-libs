@@ -1,6 +1,6 @@
 {
   "name": "@eristack/access",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
   "repository": {
     "type": "git",

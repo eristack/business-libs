@@ -1,5 +1,14 @@
 # @eristack/backseat
 
+## 0.1.13
+
+### Patch Changes
+
+- 7e47e9c: Move domain backseat adapters to `@eristack/backseat/modules/<member>` exports (9 of 10 Pending 4b adapters).
+- b18633d: Remove the deprecated `adapters`, `client`, `drizzle`, `express`, `nest` and `ports` subpaths and the part-A root re-exports; use `@eristack/runtime/store[/...]`.
+- 8c7a726: Add the doc-number adapter at `@eristack/backseat/modules/doc-number` (and `/store`).
+- 0939c91: Consume the store contract from `@eristack/runtime/store`; `@eristack/runtime` is now a required peer and the old subpaths are deprecated re-exports.
+
 ## 0.1.12
 
 ### Patch Changes

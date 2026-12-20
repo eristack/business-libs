@@ -4,11 +4,11 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "3a8c815ea6811b8f",
+  "generatedAt": "356dad62d565a2e1",
   "packages": [
     {
       "name": "@eristack/access",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
       "slug": "access",
       "adapters": [
@@ -167,7 +167,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/backseat",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
@@ -210,7 +210,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/business",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
       "slug": "business",
       "adapters": [
@@ -387,7 +387,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/drizzle",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
       "slug": "drizzle",
       "adapters": [
@@ -415,7 +415,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/files",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
       "slug": "files",
       "adapters": [
@@ -527,7 +527,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/messaging",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
       "slug": "messaging",
       "adapters": [
@@ -576,7 +576,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/payments",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
       "slug": "payments",
       "adapters": [
@@ -613,7 +613,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/primitives",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
       "slug": "primitives",
       "adapters": [
@@ -842,7 +842,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/runtime",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
       "slug": "runtime",
       "adapters": [
@@ -994,7 +994,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/ui",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
       "slug": "ui",
       "adapters": [
