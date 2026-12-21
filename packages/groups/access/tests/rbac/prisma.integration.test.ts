@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +16,7 @@ import { createPrismaRbacStore } from "../../src/rbac/prisma/index.js";
 
 const RBAC_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/rbac.prisma",
+  "../../prisma/rbac.sqlite.prisma",
 );
 
 const RBAC_DDL = [
@@ -99,4 +99,51 @@ describe.skipIf(!canUsePrisma())("rbac prisma integration", () => {
       expect(await prismaRbac.can("user_parity", "items.read")).toBe(true);
     });
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads role assignments written by the Drizzle adapter", async () => {
+        client = await createPrismaSqliteTestClient({ fragments: [RBAC_FRAGMENT] });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+        const db = drizzle(pool);
+
+        try {
+          const tables = createRbacTables("pgsql");
+          const drizzleRbac = createRbac({
+            store: createDrizzleRbacStore({ db, tables }),
+          });
+          await drizzleRbac.definePermission({ name: "pg.items.read" });
+          await drizzleRbac.defineRole({
+            name: "pg_viewer",
+            permissions: ["pg.items.read"],
+          });
+          await drizzleRbac.assignRole({ subject: "user_pg", role: "pg_viewer" });
+
+          const prismaRbac = createRbac({
+            store: createPrismaRbacStore(client.prisma),
+          });
+          expect(await prismaRbac.can("user_pg", "pg.items.read")).toBe(true);
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 });

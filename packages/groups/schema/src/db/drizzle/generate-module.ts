@@ -12,7 +12,7 @@ import type {
   GenerateDrizzleModuleOptions,
   IdColumnImport,
 } from "./types.js";
-import { DEFAULT_HEADER, DEFAULT_ID_COLUMN, DEFAULT_MONEY_AMOUNT_COLUMN } from "./types.js";
+import { DEFAULT_HEADER, DEFAULT_ID_COLUMN } from "./types.js";
 
 const ALL_DIALECTS: readonly DrizzleDialectId[] = ["pgsql", "mysql", "sqlite"];
 
@@ -95,11 +95,7 @@ function needsImports(dialect: DrizzleDialectId, tables: readonly TableIR[]): Se
         case "text":
           if (dialect === "pgsql") {
             symbols.add("text");
-            if (
-              col.sqlName === "currency" &&
-              col.maxLength !== undefined &&
-              table.name.endsWith("cost_layers")
-            ) {
+            if (col.varchar === true && col.maxLength !== undefined) {
               symbols.add("varchar");
             }
           } else if (dialect === "mysql") {
@@ -129,6 +125,11 @@ function needsImports(dialect: DrizzleDialectId, tables: readonly TableIR[]): Se
         case "json":
           if (dialect === "pgsql") symbols.add("jsonb");
           else if (dialect === "mysql") symbols.add("json");
+          else symbols.add("text");
+          break;
+        case "decimal":
+          if (dialect === "pgsql") symbols.add("numeric");
+          else if (dialect === "mysql") symbols.add("decimal");
           else symbols.add("text");
           break;
         default:
@@ -203,6 +204,14 @@ function aliasImports(dialect: DrizzleDialectId, symbols: Set<string>): string[]
       lineSet.add(`json as mysqlJson`);
       continue;
     }
+    if (sym === "numeric") {
+      lineSet.add(`numeric as pgNumeric`);
+      continue;
+    }
+    if (sym === "decimal") {
+      lineSet.add(`decimal as mysqlDecimal`);
+      continue;
+    }
     if (sym === "uniqueIndex") {
       const alias =
         dialect === "pgsql" ? "pgUniqueIndex" : dialect === "mysql" ? "mysqlUniqueIndex" : "sqliteUniqueIndex";
@@ -228,7 +237,6 @@ function emitTableBuilder(
   tableVar: string,
   dialect: DrizzleDialectId,
   idColumn: IdColumnImport,
-  moneyAmountColumn: IdColumnImport,
   tableNameExpression: string,
   nameParam: "prefix" | "tableName" | "literal",
   resolved: ResolvedSet,
@@ -241,12 +249,8 @@ function emitTableBuilder(
   lines.push(`    ${tableNameExpression},`);
   lines.push(`    {`);
   for (const col of table.columns) {
-    if (col.propertyName === "unitCostAmount" && col.sqlName === "unit_cost_amount") {
-      lines.push(`      ...${moneyAmountColumn.name}("${dialect}", "unitCost"),`);
-      continue;
-    }
     lines.push(
-      `      ${col.propertyName}: ${emitColumnExpr(col, dialect, idColumn, compositePk, table.name)},`,
+      `      ${col.propertyName}: ${emitColumnExpr(col, dialect, idColumn, compositePk)},`,
     );
   }
   lines.push(`    },`);
@@ -287,7 +291,6 @@ function emitPrefixMode(
   resolved: ResolvedSet,
   dialect: DrizzleDialectId,
   idColumn: IdColumnImport,
-  moneyAmountColumn: IdColumnImport,
   exportPrefix: string,
 ): string[] {
   const areaPascal = areaToPascal(resolved.area ?? "Tables");
@@ -301,7 +304,6 @@ function emitPrefixMode(
         key,
         dialect,
         idColumn,
-        moneyAmountColumn,
         tableNameExpr(resolved, key, table),
         "prefix",
         resolved,
@@ -320,7 +322,6 @@ function emitTableNameMode(
   resolved: ResolvedSet,
   dialect: DrizzleDialectId,
   idColumn: IdColumnImport,
-  moneyAmountColumn: IdColumnImport,
   exportPrefix: string,
 ): string[] {
   const out: string[] = [];
@@ -334,7 +335,6 @@ function emitTableNameMode(
         "table",
         dialect,
         idColumn,
-        moneyAmountColumn,
         "tableName",
         "tableName",
         resolved,
@@ -353,7 +353,6 @@ function emitStandalone(
   resolved: ResolvedSet,
   dialect: DrizzleDialectId,
   idColumn: IdColumnImport,
-  moneyAmountColumn: IdColumnImport,
   exportPrefix: string,
 ): string[] {
   const out: string[] = [];
@@ -367,7 +366,6 @@ function emitStandalone(
         "table",
         dialect,
         idColumn,
-        moneyAmountColumn,
         JSON.stringify(table.name),
         "literal",
         resolved,
@@ -388,7 +386,6 @@ export function generateDrizzleModule(
 ): string {
   const dialects = options.dialects ?? ALL_DIALECTS;
   const idColumn = options.idColumn ?? DEFAULT_ID_COLUMN;
-  const moneyAmountColumn = options.moneyAmountColumn ?? DEFAULT_MONEY_AMOUNT_COLUMN;
   const header = options.header ?? DEFAULT_HEADER;
   const exportPrefix = options.exportPrefix ?? "";
 
@@ -396,20 +393,10 @@ export function generateDrizzleModule(
   const tableList = Object.values(resolved.tables);
 
   const needsIdImport = tableList.some((t) => t.columns.some((c) => c.kind === "id"));
-  const needsMoneyImport = tableList.some((t) =>
-    t.columns.some((c) => c.propertyName === "unitCostAmount" && c.sqlName === "unit_cost_amount"),
-  );
   const parts: string[] = [header, ""];
 
   if (needsIdImport) {
     parts.push(`import { ${idColumn.name} } from ${JSON.stringify(idColumn.module)};`);
-  }
-  if (needsMoneyImport) {
-    parts.push(
-      `import { ${moneyAmountColumn.name} } from ${JSON.stringify(moneyAmountColumn.module)};`,
-    );
-  }
-  if (needsIdImport || needsMoneyImport) {
     parts.push("");
   }
 
@@ -432,13 +419,13 @@ export function generateDrizzleModule(
 
   for (const dialect of dialects) {
     if (resolved.mode === "prefix") {
-      parts.push(...emitPrefixMode(resolved, dialect, idColumn, moneyAmountColumn, exportPrefix));
+      parts.push(...emitPrefixMode(resolved, dialect, idColumn, exportPrefix));
     } else if (resolved.mode === "tableName") {
       parts.push(
-        ...emitTableNameMode(resolved, dialect, idColumn, moneyAmountColumn, exportPrefix),
+        ...emitTableNameMode(resolved, dialect, idColumn, exportPrefix),
       );
     } else {
-      parts.push(...emitStandalone(resolved, dialect, idColumn, moneyAmountColumn, exportPrefix));
+      parts.push(...emitStandalone(resolved, dialect, idColumn, exportPrefix));
     }
     parts.push("");
   }

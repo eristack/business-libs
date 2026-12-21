@@ -20,7 +20,8 @@
         "./jwt-auth/express",
         "./jwt-auth/nest",
         "./jwt-auth/prisma",
-        "./jwt-auth/prisma/schema.prisma",
+        "./jwt-auth/prisma/schema.postgresql.prisma",
+        "./jwt-auth/prisma/schema.sqlite.prisma",
         "./jwt-auth/react",
         "./jwt-auth/rest",
         "./jwt-auth/session-grid",
@@ -32,7 +33,8 @@
         "./oauth/express",
         "./oauth/nest",
         "./oauth/prisma",
-        "./oauth/prisma/schema.prisma",
+        "./oauth/prisma/schema.postgresql.prisma",
+        "./oauth/prisma/schema.sqlite.prisma",
         "./oauth/provider",
         "./oauth/rest",
         "./oauth/testing",
@@ -47,7 +49,8 @@
         "./rbac/express",
         "./rbac/nest",
         "./rbac/prisma",
-        "./rbac/prisma/schema.prisma",
+        "./rbac/prisma/schema.postgresql.prisma",
+        "./rbac/prisma/schema.sqlite.prisma",
         "./rbac/react",
         "./rbac/testing"
       ],
@@ -873,7 +876,8 @@
         "./doc-number/express",
         "./doc-number/nest",
         "./doc-number/prisma",
-        "./doc-number/prisma/schema.prisma",
+        "./doc-number/prisma/schema.postgresql.prisma",
+        "./doc-number/prisma/schema.sqlite.prisma",
         "./doc-number/react",
         "./doc-number/rest",
         "./doc-number/testing",
@@ -882,12 +886,14 @@
         "./financial-ledger",
         "./financial-ledger/drizzle",
         "./financial-ledger/prisma",
-        "./financial-ledger/prisma/schema.prisma",
+        "./financial-ledger/prisma/schema.postgresql.prisma",
+        "./financial-ledger/prisma/schema.sqlite.prisma",
         "./financial-ledger/testing",
         "./hash-chained-ledger",
         "./hash-chained-ledger/drizzle",
         "./hash-chained-ledger/prisma",
-        "./hash-chained-ledger/prisma/schema.prisma",
+        "./hash-chained-ledger/prisma/schema.postgresql.prisma",
+        "./hash-chained-ledger/prisma/schema.sqlite.prisma",
         "./hash-chained-ledger/testing",
         "./opinion",
         "./opinion/express",
@@ -896,19 +902,22 @@
         "./qups",
         "./qups/drizzle",
         "./qups/prisma",
-        "./qups/prisma/schema.prisma",
+        "./qups/prisma/schema.postgresql.prisma",
+        "./qups/prisma/schema.sqlite.prisma",
         "./qups/testing",
         "./rounding-policy",
         "./stock-movement",
         "./stock-movement/drizzle",
         "./stock-movement/prisma",
-        "./stock-movement/prisma/schema.prisma",
+        "./stock-movement/prisma/schema.postgresql.prisma",
+        "./stock-movement/prisma/schema.sqlite.prisma",
         "./stock-movement/testing",
         "./tax",
         "./valuations",
         "./valuations/drizzle",
         "./valuations/prisma",
-        "./valuations/prisma/schema.prisma",
+        "./valuations/prisma/schema.postgresql.prisma",
+        "./valuations/prisma/schema.sqlite.prisma",
         "./valuations/testing"
       ],
       "docPages": [
@@ -3678,11 +3687,11 @@
   ],
   "stats": {
     "packages": 18,
-    "subpaths": 317,
+    "subpaths": 326,
     "docPages": 404,
     "skills": 118,
-    "mappedSpecifiers": 324,
-    "changesets": 32
+    "mappedSpecifiers": 333,
+    "changesets": 34
   },
   "mapping": [
     {
@@ -3726,8 +3735,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/access/jwt-auth/prisma/schema.prisma",
-      "new": "@eristack/access/jwt-auth/prisma/schema.prisma",
+      "old": "@eristack/access/jwt-auth/prisma/schema.postgresql.prisma",
+      "new": "@eristack/access/jwt-auth/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/jwt-auth/prisma/schema.sqlite.prisma",
+      "new": "@eristack/access/jwt-auth/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3736,8 +3750,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/access/oauth/prisma/schema.prisma",
-      "new": "@eristack/access/oauth/prisma/schema.prisma",
+      "old": "@eristack/access/oauth/prisma/schema.postgresql.prisma",
+      "new": "@eristack/access/oauth/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/oauth/prisma/schema.sqlite.prisma",
+      "new": "@eristack/access/oauth/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3746,8 +3765,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/access/rbac/prisma/schema.prisma",
-      "new": "@eristack/access/rbac/prisma/schema.prisma",
+      "old": "@eristack/access/rbac/prisma/schema.postgresql.prisma",
+      "new": "@eristack/access/rbac/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/rbac/prisma/schema.sqlite.prisma",
+      "new": "@eristack/access/rbac/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3866,8 +3890,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/business/doc-number/prisma/schema.prisma",
-      "new": "@eristack/business/doc-number/prisma/schema.prisma",
+      "old": "@eristack/business/doc-number/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/doc-number/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/doc-number/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/doc-number/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3876,8 +3905,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/business/financial-ledger/prisma/schema.prisma",
-      "new": "@eristack/business/financial-ledger/prisma/schema.prisma",
+      "old": "@eristack/business/financial-ledger/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/financial-ledger/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/financial-ledger/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/financial-ledger/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3886,8 +3920,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/business/hash-chained-ledger/prisma/schema.prisma",
-      "new": "@eristack/business/hash-chained-ledger/prisma/schema.prisma",
+      "old": "@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/hash-chained-ledger/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3896,8 +3935,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/business/qups/prisma/schema.prisma",
-      "new": "@eristack/business/qups/prisma/schema.prisma",
+      "old": "@eristack/business/qups/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/qups/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/qups/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/qups/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3906,8 +3950,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/business/stock-movement/prisma/schema.prisma",
-      "new": "@eristack/business/stock-movement/prisma/schema.prisma",
+      "old": "@eristack/business/stock-movement/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/stock-movement/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/stock-movement/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/stock-movement/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -3916,8 +3965,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/business/valuations/prisma/schema.prisma",
-      "new": "@eristack/business/valuations/prisma/schema.prisma",
+      "old": "@eristack/business/valuations/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/valuations/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/valuations/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/valuations/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {

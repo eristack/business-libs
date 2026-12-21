@@ -44,11 +44,11 @@ pnpm add @eristack/prisma @prisma/client
 import { createPrismaRbacStore } from "@eristack/access/rbac/prisma";
 import { createRbac } from "@eristack/access/rbac";
 
-// eristack-prisma schema sync @eristack/access/rbac/prisma/schema.prisma
+// pnpm exec eristack-prisma schema sync @eristack/access/rbac/prisma/schema.postgresql.prisma --provider postgresql
 const rbac = createRbac({ store: createPrismaRbacStore(prisma) });
 ```
 
-Composite primary keys match Drizzle (`rbac_role_permissions`, etc.). Multi-row `upsertRole` / `deleteRole` / `upsertPermission` run inside `$transaction`.
+Definitions: `schema/rbac.schema.ts` → `eristack-schema generate` (committed `tables.generated.ts`, `prisma/rbac.{postgresql,sqlite}.prisma`). Composite primary keys match Drizzle (`rbac_role_permissions`, etc.). Multi-row `upsertRole` / `deleteRole` / `upsertPermission` run inside `$transaction`.
 
 ## Express
 

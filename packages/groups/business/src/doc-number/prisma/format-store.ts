@@ -9,8 +9,8 @@ export type EristackDocNumberFormatRow = {
   prefix: string | null;
   timezone: string | null;
   active: boolean;
-  createdAt: bigint;
-  updatedAt: bigint;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export type EristackDocNumberFormatDelegate = {
@@ -29,10 +29,6 @@ export type DocNumberFormatPrismaClient = PrismaClientLike & {
   eristackDocNumberFormat: EristackDocNumberFormatDelegate;
 };
 
-function toMs(value: Date): number {
-  return value.getTime();
-}
-
 function toRecord(row: EristackDocNumberFormatRow): FormatRecord {
   return {
     id: row.id,
@@ -42,8 +38,8 @@ function toRecord(row: EristackDocNumberFormatRow): FormatRecord {
     prefix: row.prefix ?? undefined,
     timezone: row.timezone ?? undefined,
     active: row.active,
-    createdAt: new Date(Number(row.createdAt)),
-    updatedAt: new Date(Number(row.updatedAt)),
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
   };
 }
 
@@ -65,7 +61,7 @@ export function createPrismaFormatStore(
             prefix: record.prefix ?? null,
             timezone: record.timezone ?? null,
             active: record.active,
-            updatedAt: BigInt(toMs(record.updatedAt)),
+            updatedAt: record.updatedAt,
           },
         });
         return;
@@ -79,8 +75,8 @@ export function createPrismaFormatStore(
           prefix: record.prefix ?? null,
           timezone: record.timezone ?? null,
           active: record.active,
-          createdAt: BigInt(toMs(record.createdAt)),
-          updatedAt: BigInt(toMs(record.updatedAt)),
+          createdAt: record.createdAt,
+          updatedAt: record.updatedAt,
         },
       });
     },

@@ -1,12 +1,13 @@
 import type { PrismaClientLike } from "@eristack/prisma";
 import type { CostLayer } from "../core/methods.js";
 import type { LayerStore, ValuationKey } from "../core/create-valuations.js";
+import { decimalStringFromPrisma } from "./prisma-decimal.js";
 
 export type EristackValCostLayerRow = {
   keyId: string;
   id: string;
   qty: string;
-  unitCostAmount: string;
+  unitCostAmount: string | { toString(): string } | null;
   currency: string;
   receivedAt: string;
   expiresAt: string | null;
@@ -39,16 +40,20 @@ export function createPrismaLayerStore(
         where: { keyId: keyId(key) },
         orderBy: { sort: "asc" },
       });
-      return rows.map(
-        (row): CostLayer => ({
+      return rows.map((row): CostLayer => {
+        const unitCost = decimalStringFromPrisma(row.unitCostAmount);
+        if (unitCost === null) {
+          throw new Error("cost layer row missing unitCostAmount");
+        }
+        return {
           id: row.id,
           qty: row.qty,
-          unitCost: row.unitCostAmount,
+          unitCost,
           currency: row.currency,
           receivedAt: row.receivedAt,
           expiresAt: row.expiresAt ?? undefined,
-        }),
-      );
+        };
+      });
     },
 
     async set(key, layers) {

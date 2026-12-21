@@ -11,7 +11,6 @@ const fixturesRoot = join(here, "fixtures/baseline");
 const tmpRoot = join(here, ".tmp");
 const genOpts = {
   idColumn: { module: "../stubs/entity-id-drizzle.js", name: "entityIdColumn" },
-  moneyAmountColumn: { module: "../stubs/money-drizzle.js", name: "moneyAmountColumn" },
 } as const;
 
 type ManifestEntry = {

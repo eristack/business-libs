@@ -13,7 +13,6 @@ const UPDATE = process.env.UPDATE_SAMPLES === "1";
 
 const genOpts = {
   idColumn: { module: "../stubs/entity-id-drizzle.js", name: "entityIdColumn" },
-  moneyAmountColumn: { module: "../stubs/money-drizzle.js", name: "moneyAmountColumn" },
 } as const;
 
 const samples = {

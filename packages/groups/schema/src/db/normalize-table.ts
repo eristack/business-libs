@@ -99,6 +99,40 @@ export function normalizeTable(
         path,
       );
     }
+    if (state.varchar === true && state.kind === "text" && state.maxLength === undefined) {
+      schemaError(
+        SchemaDefinitionErrorCode.VARCHAR_NEEDS_MAX_LENGTH,
+        "text({ varchar: true }) requires maxLength",
+        path,
+      );
+    }
+    if (state.varchar === true && state.kind !== "text") {
+      schemaError(
+        SchemaDefinitionErrorCode.MAX_LENGTH_ON_NON_TEXT,
+        "varchar is only valid on text columns",
+        path,
+      );
+    }
+    if (
+      (state.precision !== undefined || state.scale !== undefined) &&
+      state.kind !== "decimal"
+    ) {
+      schemaError(
+        SchemaDefinitionErrorCode.PRECISION_SCALE_ON_NON_DECIMAL,
+        "precision/scale are only valid on decimal columns",
+        path,
+      );
+    }
+    if (
+      state.kind === "decimal" &&
+      (state.precision === undefined) !== (state.scale === undefined)
+    ) {
+      schemaError(
+        SchemaDefinitionErrorCode.DECIMAL_PRECISION_SCALE_PAIR,
+        "decimal precision and scale must both be set or both omitted",
+        path,
+      );
+    }
     const sqlName = state.sqlName ?? propertyToSqlName(propertyName);
     if (!isSnakeCase(sqlName)) {
       schemaError(
@@ -125,6 +159,9 @@ export function normalizeTable(
       unique: spec.unique,
       primaryKey: spec.primaryKey,
       ...(spec.maxLength !== undefined ? { maxLength: spec.maxLength } : {}),
+      ...(spec.varchar === true ? { varchar: true as const } : {}),
+      ...(spec.precision !== undefined ? { precision: spec.precision } : {}),
+      ...(spec.scale !== undefined ? { scale: spec.scale } : {}),
       ...(spec.mode !== undefined ? { mode: spec.mode } : {}),
       ...(spec.default !== undefined
         ? { default: serializeDefault(spec.default, spec.mode) }
@@ -301,5 +338,6 @@ export function normalizeTable(
     primaryKey,
     prismaIdentifier,
     indexes,
+    ...(def.noPrimaryKey === true ? { noPrimaryKey: true as const } : {}),
   };
 }

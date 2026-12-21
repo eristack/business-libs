@@ -68,7 +68,8 @@ import {
   createPrismaCredentialStore,
   createPrismaRefreshTokenStore,
 } from "@eristack/access/jwt-auth/prisma";
-// eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.prisma
+// eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.postgresql.prisma --provider postgresql
+// Definitions: packages/groups/access/schema/jwt-auth*.schema.ts → eristack-schema generate (do not edit *.generated.ts)
 
 const auth = createJwtAuth({
   accessSecret: process.env.JWT_ACCESS_SECRET!,

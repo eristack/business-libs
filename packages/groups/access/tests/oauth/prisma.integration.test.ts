@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,7 @@ import { createPrismaOAuthPendingStore } from "../../src/oauth/prisma/index.js";
 
 const OAUTH_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/oauth.prisma",
+  "../../prisma/oauth.sqlite.prisma",
 );
 
 const PENDING_DDL = [
@@ -119,4 +119,51 @@ describe.skipIf(!canUsePrisma())("oauth prisma integration", () => {
       expect(consumed?.provider).toBe("github");
     });
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("consumes pending login written by the Drizzle adapter", async () => {
+        client = await createPrismaSqliteTestClient({ fragments: [OAUTH_FRAGMENT] });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+        const db = drizzle(pool);
+
+        try {
+          const tables = createOAuthTables("pgsql");
+          const drizzleStore = createDrizzleOAuthPendingStore({ db, tables });
+          const now = new Date();
+          await drizzleStore.save({
+            state: "pg-pending-state",
+            provider: "google",
+            codeVerifier: "cv_pg",
+            redirectUri: "https://app/callback",
+            createdAt: now.toISOString(),
+            expiresAt: new Date(now.getTime() + 600_000).toISOString(),
+          });
+
+          const prismaStore = createPrismaOAuthPendingStore(client.prisma);
+          const consumed = await prismaStore.consume("pg-pending-state");
+          expect(consumed?.provider).toBe("google");
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 });

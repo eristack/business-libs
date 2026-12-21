@@ -72,15 +72,35 @@ export function id(): FieldBuilder<"id", false, undefined, unknown> {
   return baseField("id");
 }
 
-export function text(options?: { maxLength?: number }): FieldBuilder<"text", false, undefined, unknown> {
+export function text(options?: {
+  maxLength?: number;
+  varchar?: boolean;
+}): FieldBuilder<"text", false, undefined, unknown> {
   const state: MutableFieldState = {
     kind: "text",
     nullable: false,
     unique: false,
     primaryKey: false,
     ...(options?.maxLength !== undefined ? { maxLength: options.maxLength } : {}),
+    ...(options?.varchar === true ? { varchar: true } : {}),
   };
   return makeBuilder(state, "text", false, undefined, undefined);
+}
+
+/** Decimal amounts at the port boundary are strings (`mode: "string"` in Drizzle). */
+export function decimal(options?: {
+  precision?: number;
+  scale?: number;
+}): FieldBuilder<"decimal", false, undefined, unknown> {
+  const state: MutableFieldState = {
+    kind: "decimal",
+    nullable: false,
+    unique: false,
+    primaryKey: false,
+    ...(options?.precision !== undefined ? { precision: options.precision } : {}),
+    ...(options?.scale !== undefined ? { scale: options.scale } : {}),
+  };
+  return makeBuilder(state, "decimal", false, undefined, undefined);
 }
 
 export function int(): FieldBuilder<"int", false, undefined, unknown> {

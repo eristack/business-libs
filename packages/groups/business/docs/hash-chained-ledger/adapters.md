@@ -39,9 +39,11 @@ path. Do **not** default to `createMemoryLedgerStore`.
 
 ## Prisma (ORM-first)
 
-Fragment: `@eristack/business/hash-chained-ledger/prisma/schema.prisma` (`hcl_entries`, `hcl_snapshots`).
+Definitions: `packages/groups/business/schema/hash-chained-ledger.schema.ts` → `eristack-schema generate` (committed `tables.generated.ts`).
 
-1. `eristack-prisma schema sync @eristack/business/hash-chained-ledger/prisma`
+Fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`hcl_entries`, `hcl_snapshots`).
+
+1. `eristack-prisma schema sync @eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma --provider postgresql`
 2. `prisma generate`
 3. Wire at the app composition root:
 

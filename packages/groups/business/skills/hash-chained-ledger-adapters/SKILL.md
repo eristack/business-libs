@@ -27,5 +27,7 @@ import { createPrismaLedgerStore } from "@eristack/business/hash-chained-ledger/
 const store = createPrismaLedgerStore(prisma);
 ```
 
-Fragment: `@eristack/business/hash-chained-ledger/prisma/schema.prisma` (`hcl_*` default prefix).
+Definitions: `schema/hash-chained-ledger.schema.ts` → `eristack-schema generate`.
+
+Fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`hcl_*` default prefix).
 

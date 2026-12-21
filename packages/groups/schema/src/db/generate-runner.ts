@@ -6,11 +6,7 @@ import type { PrismaProvider } from "./dialect.js";
 import { loadDefinitionIr } from "./definition-load.js";
 import { generateDrizzleModule } from "./drizzle/index.js";
 import type { DrizzleDialectId } from "./drizzle/types.js";
-import {
-  DEFAULT_HEADER,
-  DEFAULT_ID_COLUMN,
-  DEFAULT_MONEY_AMOUNT_COLUMN,
-} from "./drizzle/types.js";
+import { DEFAULT_HEADER, DEFAULT_ID_COLUMN } from "./drizzle/types.js";
 import {
   drizzleEmitImportModule,
   resolveConfigModulePath,
@@ -66,18 +62,12 @@ export async function plannedFiles(
     const idColumn = resolveIdColumn(output.drizzle, config.configDir);
     if (output.drizzle) {
       const dialects = output.drizzle.dialects ?? DEFAULT_DIALECTS;
-      const moneyCol = output.drizzle.moneyAmountColumn ?? DEFAULT_MONEY_AMOUNT_COLUMN;
-      const moneyResolved = resolveConfigModulePath(config.configDir, moneyCol.module);
       const content = generateDrizzleModule(ir, {
         dialects,
         header: output.drizzle.header ?? DEFAULT_HEADER,
         idColumn: {
           ...idColumn,
           module: drizzleEmitImportModule(output.drizzle.out, idColumn.module),
-        },
-        moneyAmountColumn: {
-          name: moneyCol.name,
-          module: drizzleEmitImportModule(output.drizzle.out, moneyResolved),
         },
       });
       files.push({ path: output.drizzle.out, content: normalizeNewlines(content) });

@@ -18,8 +18,14 @@ export function describeTable(ir: TableIR): string {
       col.kind === "timestamp"
         ? `timestamp(${col.mode ?? "?"})`
         : col.kind === "text" && col.maxLength !== undefined
-          ? `text(${col.maxLength})`
-          : col.kind;
+          ? col.varchar === true
+            ? `text(varchar ${col.maxLength})`
+            : `text(${col.maxLength})`
+          : col.kind === "decimal"
+            ? col.precision !== undefined
+              ? `decimal(${col.precision},${col.scale})`
+              : "decimal"
+            : col.kind;
     const def =
       col.default !== undefined ? ` default=${JSON.stringify(col.default)}` : "";
     const flagStr = flags.length > 0 ? ` [${flags.join(", ")}]` : "";

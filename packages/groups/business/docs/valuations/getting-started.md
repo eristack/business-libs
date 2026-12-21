@@ -56,7 +56,9 @@ await engine.verify(key); // { qty: true, value: true }
 
 ## Prisma
 
-Compose **two** fragments in the app schema: `@eristack/business/hash-chained-ledger/prisma/schema.prisma` and `@eristack/business/valuations/prisma/schema.prisma` (`val_cost_layers`).
+Definitions under `packages/groups/business/schema/`; committed `*.generated.ts` via `eristack-schema generate`.
+
+Compose **two** provider fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` and `@eristack/business/valuations/prisma/schema.postgresql.prisma` (`val_cost_layers`, `moneyAmountColumn` spread in Drizzle only).
 
 ```ts
 import { createValuationEngine } from "@eristack/business/valuations";

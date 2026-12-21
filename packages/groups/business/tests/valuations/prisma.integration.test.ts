@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
@@ -6,16 +7,26 @@ import {
   createPrismaLayerStore,
   createPrismaLedgerStore,
 } from "../../src/valuations/prisma/index.js";
+import { generateEntityId } from "@eristack/primitives/entity-id";
+import {
+  createDrizzleLayerStore,
+  createValuationLayerTables,
+} from "../../src/valuations/drizzle/index.js";
 import { createValuationEngine, type ValuationMethod } from "../../src/valuations/index.js";
 
 const HCL_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/hash-chained-ledger.prisma",
+  "../../prisma/hash-chained-ledger.sqlite.prisma",
 );
 const VAL_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/valuations.prisma",
+  "../../prisma/valuations.sqlite.prisma",
 );
+
+const LAYER_1 = "01950000-0000-7000-8000-000000000001";
+const LAYER_A = "01950000-0000-7000-8000-00000000000a";
+const LAYER_B = "01950000-0000-7000-8000-00000000000b";
+const LAYER_AVG = "01950000-0000-7000-8000-0000000000aa";
 
 type PrismaEngineCtx = {
   engine: ReturnType<typeof createValuationEngine>;
@@ -70,7 +81,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
       qty: "10",
       unitCost: "2",
       entryTypeId: "po-1",
-      layerId: "layer-a",
+      layerId: LAYER_A,
       receivedAt: "2026-01-01T00:00:00.000Z",
       expiresAt: method === "fefo" ? "2026-06-01T00:00:00.000Z" : undefined,
       standardUnitCost: method === "standardCost" ? "2.50" : undefined,
@@ -80,7 +91,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
       qty: "10",
       unitCost: "3",
       entryTypeId: "po-2",
-      layerId: blendLayer ? "layer-a" : "layer-b",
+      layerId: blendLayer ? LAYER_A : LAYER_B,
       receivedAt: "2026-02-01T00:00:00.000Z",
       expiresAt: method === "fefo" ? "2026-03-01T00:00:00.000Z" : undefined,
       standardUnitCost: method === "standardCost" ? "2.50" : undefined,
@@ -103,7 +114,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
       qty: "10",
       unitCost: "5",
       entryTypeId: "po-1",
-      layerId: "layer-1",
+      layerId: LAYER_1,
     });
     const issued = await engine.issue({
       key,
@@ -124,7 +135,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
 
     const issued = await engine.issue({ key, qty: "5", entryTypeId: "so-1" });
     expect(issued.result.totalCost).toBe("15");
-    expect(issued.result.picks[0]?.layerId).toBe("layer-b");
+    expect(issued.result.picks[0]?.layerId).toBe(LAYER_B);
     await assertChains(engine, key);
   });
 
@@ -136,7 +147,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
       qty: "10",
       unitCost: "2",
       entryTypeId: "po-1",
-      layerId: "avg",
+      layerId: LAYER_AVG,
       receivedAt: "2026-01-01T00:00:00.000Z",
     });
     await engine.receive({
@@ -144,7 +155,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
       qty: "10",
       unitCost: "4",
       entryTypeId: "po-2",
-      layerId: "avg",
+      layerId: LAYER_AVG,
       receivedAt: "2026-02-01T00:00:00.000Z",
     });
 
@@ -158,7 +169,7 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
     await seedTwoLayerReceipts(engine, key, "fefo");
 
     const issued = await engine.issue({ key, qty: "11", entryTypeId: "so-1" });
-    expect(issued.result.picks[0]?.layerId).toBe("layer-b");
+    expect(issued.result.picks[0]?.layerId).toBe(LAYER_B);
     expect(issued.result.totalCost).toBe("32");
     await assertChains(engine, key);
   });
@@ -175,13 +186,64 @@ describe.skipIf(!canUsePrisma())("valuations prisma integration", () => {
               key,
               qty: "5",
               entryTypeId: "so-1",
-              layerId: "layer-a",
+              layerId: LAYER_A,
             })
           : await engine.issue({ key, qty: "5", entryTypeId: "so-1" });
 
       expect(Number(issued.result.totalCost)).toBeGreaterThan(0);
       expect(issued.result.picks.length).toBeGreaterThan(0);
       await assertChains(engine, key);
+    },
+  );
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads cost layers written by the Drizzle adapter in the same schema", async () => {
+        const client = await createPrismaSqliteTestClient({
+          fragments: [VAL_FRAGMENT],
+        });
+        try {
+          const configText = readFileSync(
+            path.join(client.dir, "prisma.config.ts"),
+            "utf8",
+          );
+          const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+          expect(urlMatch).toBeTruthy();
+          const pgUrl = JSON.parse(urlMatch![1]!) as string;
+          const schemaName = new URL(pgUrl).searchParams.get("schema");
+          expect(schemaName).toBeTruthy();
+
+          const pg = await import("pg");
+          const pool = new pg.default.Pool({
+            connectionString: pgUrl,
+            options: "-c timezone=UTC",
+          });
+          await pool.query(`SET search_path TO "${schemaName}"`);
+          const { drizzle } = await import("drizzle-orm/node-postgres");
+          const db = drizzle(pool);
+          const layerTable = createValuationLayerTables("pgsql");
+          const drizzleLayers = createDrizzleLayerStore({ db, table: layerTable });
+          const key = { productId: "SKU-PG", lotId: "L1", currency: "USD" };
+          await drizzleLayers.set(key, [
+            {
+              id: generateEntityId(),
+              qty: "3",
+              unitCost: "2.50",
+              currency: "USD",
+              receivedAt: "2026-01-01T00:00:00.000Z",
+            },
+          ]);
+
+          const prismaLayers = createPrismaLayerStore(client.prisma);
+          const layers = await prismaLayers.get(key);
+          expect(layers).toHaveLength(1);
+          expect(layers[0]?.qty).toBe("3");
+          await pool.end();
+        } finally {
+          client.cleanup();
+        }
+      });
     },
   );
 });

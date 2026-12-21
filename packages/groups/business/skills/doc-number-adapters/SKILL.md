@@ -39,7 +39,9 @@ const docNumber = createDocNumber({
 
 ## Prisma
 
-`eristack-prisma schema sync @eristack/business/doc-number/prisma` → `prisma generate`.
+Definitions: `schema/doc-number.schema.ts` → `eristack-schema generate` (do not edit `tables.generated.ts`).
+
+`eristack-prisma schema sync @eristack/business/doc-number/prisma/schema.postgresql.prisma --provider postgresql` → `prisma generate`.
 
 ```ts
 import {

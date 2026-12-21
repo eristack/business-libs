@@ -20,6 +20,7 @@ export interface KnownDifference {
 export interface ParityReport {
   readonly ok: boolean;
   readonly differences: readonly string[];
+  readonly notes: readonly string[];
   readonly checkedTables: readonly string[];
 }
 
@@ -27,7 +28,6 @@ export interface ComparePostgresSchemasOptions {
   readonly url: string;
   readonly tables: TableSetIR | readonly TableIR[];
   readonly idColumn?: IdColumnImport;
-  readonly moneyAmountColumn?: IdColumnImport;
   readonly modelNames?: Readonly<Record<string, string>>;
   readonly prismaCli?: string;
   readonly knownDifferences?: readonly KnownDifference[];
@@ -39,10 +39,19 @@ function randomSchema(): string {
   return `parity_${Math.random().toString(36).slice(2, 10)}`;
 }
 
+function tablesFromInput(input: TableSetIR | readonly TableIR[]): TableIR[] {
+  if (Array.isArray(input)) return [...input];
+  return Object.values((input as TableSetIR).tables);
+}
+
 function tableNamesFromInput(input: TableSetIR | readonly TableIR[]): string[] {
-  if (Array.isArray(input)) return input.map((t) => t.name);
-  const set = input as TableSetIR;
-  return Object.values(set.tables).map((t) => t.name);
+  return tablesFromInput(input).map((t) => t.name);
+}
+
+function noPrimaryKeyTables(input: TableSetIR | readonly TableIR[]): Set<string> {
+  return new Set(
+    tablesFromInput(input).filter((t) => t.noPrimaryKey === true).map((t) => t.name),
+  );
 }
 
 async function applySql(client: pg.Client, schema: string, sql: string): Promise<void> {
@@ -55,15 +64,21 @@ async function dropSchema(client: pg.Client, schema: string): Promise<void> {
   await client.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
 }
 
+function isPkMismatch(line: string): boolean {
+  return line.includes(": PK mismatch ");
+}
+
 export async function comparePostgresSchemas(
   options: ComparePostgresSchemasOptions,
 ): Promise<ParityReport> {
   const pg = await import("pg");
   const known = new Set((options.knownDifferences ?? []).map((d) => d.table));
+  const noPk = noPrimaryKeyTables(options.tables);
   const client = new pg.default.Client({ connectionString: options.url });
   await client.connect();
 
   const allDiffs: string[] = [];
+  const notes: string[] = [];
   const checked: string[] = [];
   const prismaSchema = randomSchema();
   const drizzleSchema = randomSchema();
@@ -85,7 +100,6 @@ export async function comparePostgresSchemas(
 
     const pgTables = await loadPgsqlTablesFromIr(options.tables, {
       idColumn: options.idColumn,
-      moneyAmountColumn: options.moneyAmountColumn,
       packageRoot: options.packageRoot,
     });
     const drizzleDdlSql = await drizzleDdl(pgTables, "pgsql");
@@ -105,7 +119,17 @@ export async function comparePostgresSchemas(
         pk: await fetchPrimaryKey(client, drizzleSchema, table),
         indexes: await fetchIndexes(client, drizzleSchema, table),
       };
-      allDiffs.push(...diffTableMetadata(table, prismaMeta, drizzleMeta));
+      const tableDiffs = diffTableMetadata(table, prismaMeta, drizzleMeta);
+      const pkDiffs = tableDiffs.filter(isPkMismatch);
+      const rest = tableDiffs.filter((d) => !isPkMismatch(d));
+      if (noPk.has(table) && pkDiffs.length > 0) {
+        notes.push(
+          `${table}: expected PK mismatch (noPrimaryKey; Prisma @@id only) ${pkDiffs[0]!.replace(`${table}: `, "")}`,
+        );
+      } else {
+        allDiffs.push(...pkDiffs);
+      }
+      allDiffs.push(...rest);
     }
   } finally {
     try {
@@ -117,5 +141,10 @@ export async function comparePostgresSchemas(
     await client.end();
   }
 
-  return { ok: allDiffs.length === 0, differences: allDiffs, checkedTables: checked };
+  return {
+    ok: allDiffs.length === 0,
+    differences: allDiffs,
+    notes,
+    checkedTables: checked,
+  };
 }

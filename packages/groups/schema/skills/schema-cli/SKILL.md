@@ -59,4 +59,4 @@ import { comparePostgresSchemas } from "@eristack/schema/db/parity";
 
 ## Parity
 
-`comparePostgresSchemas({ url, tables, knownDifferences?, idColumn?, prismaCli? })` applies Prisma migrate-diff SQL and Drizzle `drizzleDdl` in separate throwaway schemas, then compares `information_schema`. Never uses `db push` or `migrate reset`.
+`comparePostgresSchemas({ url, tables, knownDifferences?, idColumn?, prismaCli? })` applies Prisma migrate-diff SQL and Drizzle `drizzleDdl` in separate throwaway schemas, then compares `information_schema`. `noPrimaryKey` tables report expected PK gaps in `report.notes`. Config `knownDifferences: [{ table, reason }]` skips whole tables. Never uses `db push` or `migrate reset`.

@@ -5,7 +5,8 @@ import type { TableIR, TableSetIR } from "../ir.js";
 import { areaToPascal, sqlNameToPascal } from "../drizzle/naming.js";
 import { generateDrizzleModule } from "../drizzle/generate-module.js";
 import type { IdColumnImport } from "../drizzle/types.js";
-import { DEFAULT_HEADER, DEFAULT_ID_COLUMN, DEFAULT_MONEY_AMOUNT_COLUMN } from "../drizzle/types.js";
+import { DEFAULT_HEADER, DEFAULT_ID_COLUMN } from "../drizzle/types.js";
+import { toParityEsm } from "./parity-esm.js";
 
 const PGSQL_LABEL = "Pgsql" as const;
 
@@ -13,29 +14,19 @@ function parityDrizzleCacheDir(packageRoot: string): string {
   return path.join(packageRoot, "node_modules", ".cache", "eristack-schema");
 }
 
-/** Emit plain ESM for dynamic import (tsx refuses .ts under node_modules/.cache). */
-function toParityEsm(code: string): string {
-  return code
-    .replace(/\.\$type<[^>]+>\(\)/g, "")
-    .replace(/^export type .+;\s*$/gm, "");
-}
-
 export async function loadPgsqlTablesFromIr(
   input: TableSetIR | readonly TableIR[],
   options?: {
     readonly idColumn?: IdColumnImport;
-    readonly moneyAmountColumn?: IdColumnImport;
     readonly packageRoot?: string;
     readonly tempDir?: string;
   },
 ): Promise<Record<string, unknown>> {
   const idColumn = options?.idColumn ?? DEFAULT_ID_COLUMN;
-  const moneyAmountColumn = options?.moneyAmountColumn ?? DEFAULT_MONEY_AMOUNT_COLUMN;
   const code = generateDrizzleModule(input, {
     dialects: ["pgsql"],
     header: DEFAULT_HEADER,
     idColumn,
-    moneyAmountColumn,
   });
 
   const packageRoot = path.resolve(options?.packageRoot ?? process.cwd());

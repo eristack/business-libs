@@ -6,7 +6,6 @@ export interface SchemaDrizzleOutput {
   readonly out: string;
   readonly dialects?: readonly DrizzleDialectId[];
   readonly idColumn?: IdColumnImport;
-  readonly moneyAmountColumn?: IdColumnImport;
   readonly header?: string;
 }
 
@@ -24,13 +23,21 @@ export interface SchemaOutputEntry {
   readonly prisma?: SchemaPrismaOutput;
 }
 
+export interface SchemaKnownDifference {
+  readonly table: string;
+  readonly reason: string;
+}
+
 export interface SchemaConfigInput {
   readonly outputs: readonly SchemaOutputEntry[];
+  /** Tables skipped entirely in Postgres parity (document intentional DDL gaps). */
+  readonly knownDifferences?: readonly SchemaKnownDifference[];
 }
 
 export interface SchemaConfig extends SchemaConfigInput {
   readonly configDir: string;
   readonly configPath: string;
+  readonly knownDifferences?: readonly SchemaKnownDifference[];
 }
 
 export function defineSchemaConfig(config: SchemaConfigInput): SchemaConfigInput {

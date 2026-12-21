@@ -10,7 +10,8 @@ description: Field kinds, modifiers, TypeScript port types, and physical column 
 | Builder | Purpose |
 |---------|---------|
 | `id()` | App-generated entity id (UUID string) |
-| `text({ maxLength? })` | Unicode string; MySQL uses `varchar(n)` when `maxLength` set |
+| `text({ maxLength?, varchar? })` | Unicode string; `varchar: true` + `maxLength` → PostgreSQL `varchar(n)`; MySQL `varchar(n)` when `maxLength` set |
+| `decimal({ precision?, scale? })` | Decimal string port type; PostgreSQL `numeric` / Prisma `Decimal`; MySQL `decimal(28,8)` when bounds omitted |
 | `int()` | 32-bit integer |
 | `bigint()` | 64-bit integer — port type **`bigint`** (stores may narrow when safe) |
 | `bool()` | Boolean |
@@ -28,7 +29,8 @@ SQL names default from the property key (`camelCase` → `snake_case`). Override
 | kind | PostgreSQL | MySQL | SQLite | Prisma PostgreSQL | Prisma SQLite |
 |------|------------|-------|--------|-------------------|---------------|
 | id | uuid | char(36) | text | String @db.Uuid | String |
-| text | text | varchar(n)/text | text | String (@db.VarChar(n) if bounded) | String |
+| text | text or varchar(n) | varchar(n)/text | text | String or @db.VarChar(n) when `varchar: true` | String |
+| decimal | numeric | decimal(p,s) | text | Decimal @db.Decimal | String |
 | int | integer | int | integer | Int | Int |
 | bigint | bigint | bigint | integer | BigInt | BigInt |
 | bool | boolean | boolean | integer 0/1 | Boolean | Boolean |

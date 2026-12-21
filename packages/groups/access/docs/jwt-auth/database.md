@@ -267,7 +267,7 @@ ORM-first sibling to Drizzle — same physical tables (`jwt_auth_refresh_tokens`
 pnpm add @eristack/prisma @prisma/client
 ```
 
-1. `eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.prisma` (copy the fragment into your schema folder).
+1. `pnpm exec eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.postgresql.prisma --provider postgresql` (or `schema.sqlite.prisma` with `--provider sqlite`).
 2. `prisma generate` in the app.
 3. Wire stores at the composition root:
 
@@ -290,7 +290,7 @@ const auth = createJwtAuth({
 
 The fragment keeps scalar `subject` (your user id). Add `@relation` to your `users` model in app-owned schema files — the library fragment does not reference app tables.
 
-**vs Drizzle:** no table factories; the published Prisma fragment stores wall times as epoch-ms `BigInt` (Postgres `bigint`; SQLite supports Prisma `BigInt`) so values exceed 32-bit `integer`. Stores map `bigint` ↔ `Date` at the boundary (`Number()` read, `BigInt()` write). Postgres apps using `timestamptz` in Drizzle migrations should align column types with the fragment or extend models in owned files. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
+Table DDL is defined in `schema/jwt-auth*.schema.ts` and generated into `src/jwt-auth/drizzle/*.generated.ts` and `prisma/jwt-auth.{postgresql,sqlite}.prisma` — do not edit generated files by hand. Prisma fragments use `DateTime` and `Json` for `claims`; stores keep port `Date` / object shapes unchanged. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
 
 ## Next steps
 

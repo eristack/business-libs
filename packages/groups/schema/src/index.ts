@@ -3,6 +3,7 @@ export const SCHEMA_PACKAGE = "@eristack/schema" as const;
 export {
   id,
   text,
+  decimal,
   int,
   bigint,
   bool,

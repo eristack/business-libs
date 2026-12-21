@@ -10,6 +10,9 @@ export interface ColumnIR {
   readonly unique: boolean;
   readonly primaryKey: boolean;
   readonly maxLength?: number;
+  readonly varchar?: boolean;
+  readonly precision?: number;
+  readonly scale?: number;
   readonly mode?: TimestampMode;
   readonly default?: FieldDefaultValue;
   readonly description?: string;
@@ -34,6 +37,8 @@ export interface TableIR {
   /** Prisma @@id columns when SQL has no PK; null when `primaryKey` is non-empty. */
   readonly prismaIdentifier: readonly string[] | null;
   readonly indexes: readonly IndexIR[];
+  /** SQL has no primary key; Prisma uses `prismaIdentifier` only. */
+  readonly noPrimaryKey?: true;
 }
 
 export interface TableSetIR {

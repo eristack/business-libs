@@ -27,15 +27,22 @@ const report = await comparePostgresSchemas({
 if (!report.ok) {
   console.error(report.differences);
 }
+for (const note of report.notes) {
+  console.info(note);
+}
 ```
 
 Compared per table (unless whitelisted): `information_schema` columns (`name`, `data_type`, `udt_name`, nullable, `character_maximum_length`, `datetime_precision`), primary key column order, unique constraints and non-unique indexes (by column set).
 
 Optional peers: `pg`, `prisma` CLI (located from the package / workspace `node_modules/.bin`).
 
+## `noPrimaryKey` tables
+
+When TableIR has `noPrimaryKey: true`, Drizzle DDL has no SQL primary key but Prisma emits `@@id` from `prismaIdentifier`. Parity treats the PK mismatch as expected and adds an informational `report.notes` entry instead of failing.
+
 ## Known differences
 
-Pass `knownDifferences: [{ table, reason }]` to skip tables with documented, intentional DDL gaps. Keep reasons in repo docs or next to the config so reviewers know why parity is waived.
+Pass `knownDifferences: [{ table, reason }]` in `eristack-schema.config` (or to `comparePostgresSchemas`) to skip entire tables with other documented DDL gaps. Each entry requires a `reason` string for reviewers.
 
 ## CI service example
 

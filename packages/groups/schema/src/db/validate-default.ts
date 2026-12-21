@@ -26,6 +26,7 @@ export function validateDefault(state: MutableFieldState, path: string): void {
   switch (kind) {
     case "id":
     case "text":
+    case "decimal":
       if (typeof value !== "string") {
         schemaError(
           SchemaDefinitionErrorCode.DEFAULT_VALUE_TYPE_MISMATCH,

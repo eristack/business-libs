@@ -326,6 +326,7 @@ exports[`TableIR snapshots > val_cost_layers no SQL primary key 1`] = `
   ],
   "indexes": [],
   "name": "val_cost_layers",
+  "noPrimaryKey": true,
   "primaryKey": [],
   "prismaIdentifier": [
     "keyId",

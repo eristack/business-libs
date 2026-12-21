@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,7 +24,7 @@ import {
 
 const JWT_AUTH_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/jwt-auth.prisma",
+  "../../prisma/jwt-auth.sqlite.prisma",
 );
 
 const REFRESH_DDL = [
@@ -172,4 +172,59 @@ describe.skipIf(!canUsePrisma())("jwt-auth prisma integration", () => {
       expect((await prismaStore.findBySubject("sub_1"))?.id).toBe(id);
     });
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads refresh tokens written by the Drizzle adapter", async () => {
+        client = await createPrismaSqliteTestClient({ fragments: [JWT_AUTH_FRAGMENT] });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+        const db = drizzle(pool);
+
+        try {
+          const table = createRefreshTokenTable("pgsql");
+          const drizzleStore = createDrizzleRefreshTokenStore({
+            dialect: "pgsql",
+            db,
+            table,
+          });
+          const now = new Date();
+          const id = generateEntityId();
+          await drizzleStore.save({
+            id,
+            subject: "pg_user",
+            tokenHash: "pg_cross_orm_hash",
+            familyId: "fam_pg",
+            expiresAt: new Date(now.getTime() + 60_000),
+            revokedAt: null,
+            createdAt: now,
+            replacedByTokenId: null,
+          });
+
+          const prismaStore = createPrismaRefreshTokenStore(client.prisma);
+          const found = await prismaStore.findByHash("pg_cross_orm_hash");
+          expect(found?.subject).toBe("pg_user");
+          expect(found?.id).toBe(id);
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 });

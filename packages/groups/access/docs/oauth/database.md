@@ -34,10 +34,10 @@ import {
   createPrismaOAuthProviderStore,
 } from "@eristack/access/oauth/prisma";
 
-// eristack-prisma schema sync @eristack/access/oauth/prisma/schema.prisma
+// pnpm exec eristack-prisma schema sync @eristack/access/oauth/prisma/schema.postgresql.prisma --provider postgresql
 const pendingStore = createPrismaOAuthPendingStore(prisma);
 const providerStore = createPrismaOAuthProviderStore(prisma);
 ```
 
-Table names match `createOAuthTables("pgsql")` defaults (`oauth_*`). ISO timestamp columns are `String` in the fragment (same as sqlite text storage). `consume` / `consumeAuthorizationCode` use `$transaction` for read-delete atomicity.
+Definitions: `schema/oauth.schema.ts` → `eristack-schema generate`. Table names match `createOAuthTables("pgsql")` defaults (`oauth_*`). Prisma fragments use `DateTime`; stores normalize to ISO strings at the port. `consume` / `consumeAuthorizationCode` use `$transaction` for read-delete atomicity. Do not edit `tables.generated.ts` or `prisma/oauth.*.prisma` by hand.
 

@@ -15,7 +15,6 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 |--------|---------|
 | `dialects` | `pgsql`, `mysql`, `sqlite` |
 | `idColumn` | `@eristack/primitives/entity-id/drizzle` → `entityIdColumn(dialect, name)` |
-| `moneyAmountColumn` | `@eristack/primitives/money/drizzle` → spread `moneyAmountColumn` on `unitCostAmount` / `unit_cost_amount` |
 | `header` | Generated-by banner |
 | `exportPrefix` | `""` |
 

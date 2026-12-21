@@ -14,6 +14,21 @@ function prismaScalar(col: ColumnIR, provider: PrismaProvider): ScalarType {
         ? { base: "String", db: "Uuid" }
         : { base: "String" };
     case "text":
+      if (
+        provider === "postgresql" &&
+        col.varchar === true &&
+        col.maxLength !== undefined
+      ) {
+        return { base: "String", db: `VarChar(${col.maxLength})` };
+      }
+      return { base: "String" };
+    case "decimal":
+      if (provider === "postgresql") {
+        if (col.precision !== undefined && col.scale !== undefined) {
+          return { base: "Decimal", db: `Decimal(${col.precision},${col.scale})` };
+        }
+        return { base: "Decimal", db: "Decimal" };
+      }
       return { base: "String" };
     case "int":
       return { base: "Int" };
@@ -49,6 +64,7 @@ function formatDefault(col: ColumnIR): string | undefined {
       return `@default(${String(v)})`;
     case "text":
     case "id":
+    case "decimal":
       return `@default(${JSON.stringify(String(v))})`;
     case "timestamp":
       if (typeof v === "string") {

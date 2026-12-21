@@ -69,7 +69,9 @@ They are complete implementations, ideal for unit tests, examples, and CLI scrip
 
 ## Prisma
 
-Fragments: `@eristack/business/doc-number/prisma/schema.prisma` (`doc_number_formats`, `doc_number_sequences`).
+Definitions: `packages/groups/business/schema/doc-number.schema.ts` → `eristack-schema generate`.
+
+Fragments: `@eristack/business/doc-number/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`doc_number_formats`, `doc_number_sequences`).
 
 ```ts
 import { createDocNumber } from "@eristack/business/doc-number";
@@ -84,7 +86,7 @@ const docNumber = createDocNumber({
 });
 ```
 
-Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma` then `prisma generate`. Prisma fragment timestamps are `BigInt` epoch ms (Postgres-safe); stores map with `Number()`/`BigInt()` at the boundary. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
+Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma/schema.postgresql.prisma --provider postgresql` then `prisma generate`. Prisma timestamps are `DateTime`; stores use `Date` at the boundary. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
 
 ## Drizzle
 

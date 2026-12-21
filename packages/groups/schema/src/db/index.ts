@@ -7,6 +7,7 @@ export type { FieldKind, FieldSpec, InferFieldType, TimestampMode } from "../cor
 export {
   id,
   text,
+  decimal,
   int,
   bigint,
   bool,

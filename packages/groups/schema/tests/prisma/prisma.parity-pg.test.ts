@@ -30,10 +30,6 @@ describe("prisma vs drizzle postgres DDL parity", () => {
             module: join(stubs, "entity-id-drizzle.ts"),
             name: "entityIdColumn",
           },
-          moneyAmountColumn: {
-            module: join(stubs, "money-drizzle.ts"),
-            name: "moneyAmountColumn",
-          },
         });
         allDiffs.push(...report.differences);
       }

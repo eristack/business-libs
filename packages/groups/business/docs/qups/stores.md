@@ -132,7 +132,9 @@ calc. Load Intent skill `qups-adapters` when you need them.
 
 ## Prisma
 
-Fragment `@eristack/business/qups/prisma/schema.prisma` — profile + side tables only
+Definitions: `packages/groups/business/schema/qups.schema.ts` (generated Drizzle in `src/qups/drizzle/tables.generated.ts`).
+
+Fragments `@eristack/business/qups/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` — profile + side tables only (`qupsLineColumns` stay hand-written).
 (lines stay on **your** models).
 
 ```ts
@@ -152,7 +154,7 @@ const lines = createPrismaPricingLineStore({
 });
 ```
 
-Sync: `eristack-prisma schema sync @eristack/business/qups/prisma`. Amount columns
+Sync: `eristack-prisma schema sync @eristack/business/qups/prisma/schema.postgresql.prisma --provider postgresql`. Amount columns
 use `String` via `@eristack/primitives/money/prisma` field-line helpers (same SQL names
 as `qupsLineColumns`).
 

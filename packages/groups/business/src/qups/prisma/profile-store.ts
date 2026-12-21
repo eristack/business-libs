@@ -21,8 +21,8 @@ export type EristackQupsPricingProfileRow = {
   defaultTaxRatePercent: string | null;
   defaultTaxMode: string | null;
   active: boolean;
-  createdAt: bigint;
-  updatedAt: bigint;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export type EristackQupsPricingFieldRow = {
@@ -73,10 +73,6 @@ export type QupsProfilePrismaClient = PrismaClientLike & {
     }): Promise<unknown>;
   };
 };
-
-function toMs(value: Date): number {
-  return value.getTime();
-}
 
 function toField(row: EristackQupsPricingFieldRow): PricingField {
   return {
@@ -131,8 +127,8 @@ export function createPrismaPricingProfileStore(
       allowedModifierKinds:
         allowedModifierKinds.length > 0 ? allowedModifierKinds : undefined,
       active: row.active,
-      createdAt: new Date(Number(row.createdAt)),
-      updatedAt: new Date(Number(row.updatedAt)),
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
     };
   }
 
@@ -152,8 +148,8 @@ export function createPrismaPricingProfileStore(
           defaultTaxRatePercent: record.defaultTaxRatePercent ?? null,
           defaultTaxMode: record.defaultTaxMode ?? null,
           active: record.active,
-          createdAt: BigInt(toMs(record.createdAt)),
-          updatedAt: BigInt(toMs(record.updatedAt)),
+          createdAt: record.createdAt,
+          updatedAt: record.updatedAt,
         };
 
         if (existing) {
@@ -219,7 +215,7 @@ export function createPrismaPricingProfileStore(
         where: { entityKey, active: true },
       });
       const sorted = [...rows].sort(
-        (a, b) => Number(b.updatedAt) - Number(a.updatedAt),
+        (a, b) => b.updatedAt.getTime() - a.updatedAt.getTime(),
       );
       return sorted[0] ? loadProfile(sorted[0]) : null;
     },

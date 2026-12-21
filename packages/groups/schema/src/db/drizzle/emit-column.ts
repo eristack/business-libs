@@ -26,7 +26,6 @@ export function emitColumnExpr(
   dialect: DrizzleDialectId,
   idColumn: IdColumnImport,
   compositePrimaryKey: boolean,
-  tableName: string,
 ): string {
   const sql = col.sqlName;
   let base: string;
@@ -38,9 +37,7 @@ export function emitColumnExpr(
     case "text":
       if (dialect === "pgsql") {
         base =
-          sql === "currency" &&
-          col.maxLength !== undefined &&
-          tableName.endsWith("cost_layers")
+          col.varchar === true && col.maxLength !== undefined
             ? `pgVarchar("${sql}", { length: ${col.maxLength} })`
             : `pgText("${sql}")`;
       } else if (dialect === "mysql") {
@@ -52,6 +49,18 @@ export function emitColumnExpr(
         base = `sqliteText("${sql}")`;
       }
       break;
+    case "decimal": {
+      if (dialect === "pgsql") {
+        base = `pgNumeric("${sql}", { mode: "string" })`;
+      } else if (dialect === "mysql") {
+        const precision = col.precision ?? 28;
+        const scale = col.scale ?? 8;
+        base = `mysqlDecimal("${sql}", { precision: ${precision}, scale: ${scale}, mode: "string" })`;
+      } else {
+        base = `sqliteText("${sql}")`;
+      }
+      break;
+    }
     case "int":
       if (dialect === "pgsql") base = `pgInteger("${sql}")`;
       else if (dialect === "mysql") base = `mysqlInt("${sql}")`;

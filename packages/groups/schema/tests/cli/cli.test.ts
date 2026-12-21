@@ -75,7 +75,6 @@ describe("eristack-schema programmatic API", () => {
         tables: ir,
         modelNames: { catalog: "CliWidgetsCatalog" },
         idColumn: { module: path.join(stubs, "entity-id-drizzle.ts"), name: "entityIdColumn" },
-        moneyAmountColumn: { module: path.join(stubs, "money-drizzle.ts"), name: "moneyAmountColumn" },
       });
       expect(report.ok).toBe(true);
     },

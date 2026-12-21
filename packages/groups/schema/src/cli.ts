@@ -161,6 +161,7 @@ async function cmdParity(cwd: string, config: string | undefined, url: string): 
       tables: ir,
       modelNames: output.prisma?.modelNames,
       packageRoot,
+      knownDifferences: loaded.knownDifferences,
       idColumn: output.drizzle?.idColumn
         ? {
             ...output.drizzle.idColumn,
@@ -168,6 +169,9 @@ async function cmdParity(cwd: string, config: string | undefined, url: string): 
           }
         : undefined,
     });
+    for (const note of report.notes) {
+      process.stdout.write(`parity note: ${note}\n`);
+    }
     if (report.ok) continue;
     failed = true;
     process.stderr.write(`parity differences for ${output.definition}:\n`);

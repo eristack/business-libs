@@ -40,7 +40,8 @@
         "default": "./dist/doc-number/prisma/index.cjs"
       }
     },
-    "./doc-number/prisma/schema.prisma": "./prisma/doc-number.prisma",
+    "./doc-number/prisma/schema.sqlite.prisma": "./prisma/doc-number.sqlite.prisma",
+    "./doc-number/prisma/schema.postgresql.prisma": "./prisma/doc-number.postgresql.prisma",
     "./doc-number/rest": {
       "import": {
         "types": "./dist/doc-number/rest/index.d.ts",
@@ -151,7 +152,8 @@
         "default": "./dist/financial-ledger/prisma/index.cjs"
       }
     },
-    "./financial-ledger/prisma/schema.prisma": "./prisma/hash-chained-ledger.prisma",
+    "./financial-ledger/prisma/schema.sqlite.prisma": "./prisma/hash-chained-ledger.sqlite.prisma",
+    "./financial-ledger/prisma/schema.postgresql.prisma": "./prisma/hash-chained-ledger.postgresql.prisma",
     "./financial-ledger/testing": {
       "import": {
         "types": "./dist/financial-ledger/testing/index.d.ts",
@@ -192,7 +194,8 @@
         "default": "./dist/qups/prisma/index.cjs"
       }
     },
-    "./qups/prisma/schema.prisma": "./prisma/qups.prisma",
+    "./qups/prisma/schema.sqlite.prisma": "./prisma/qups.sqlite.prisma",
+    "./qups/prisma/schema.postgresql.prisma": "./prisma/qups.postgresql.prisma",
     "./qups/testing": {
       "import": {
         "types": "./dist/qups/testing/index.d.ts",
@@ -243,7 +246,8 @@
         "default": "./dist/stock-movement/prisma/index.cjs"
       }
     },
-    "./stock-movement/prisma/schema.prisma": "./prisma/hash-chained-ledger.prisma",
+    "./stock-movement/prisma/schema.sqlite.prisma": "./prisma/hash-chained-ledger.sqlite.prisma",
+    "./stock-movement/prisma/schema.postgresql.prisma": "./prisma/hash-chained-ledger.postgresql.prisma",
     "./stock-movement/testing": {
       "import": {
         "types": "./dist/stock-movement/testing/index.d.ts",
@@ -294,7 +298,8 @@
         "default": "./dist/valuations/prisma/index.cjs"
       }
     },
-    "./valuations/prisma/schema.prisma": "./prisma/valuations.prisma",
+    "./valuations/prisma/schema.sqlite.prisma": "./prisma/valuations.sqlite.prisma",
+    "./valuations/prisma/schema.postgresql.prisma": "./prisma/valuations.postgresql.prisma",
     "./valuations/testing": {
       "import": {
         "types": "./dist/valuations/testing/index.d.ts",
@@ -335,7 +340,8 @@
         "default": "./dist/hash-chained-ledger/prisma/index.cjs"
       }
     },
-    "./hash-chained-ledger/prisma/schema.prisma": "./prisma/hash-chained-ledger.prisma",
+    "./hash-chained-ledger/prisma/schema.sqlite.prisma": "./prisma/hash-chained-ledger.sqlite.prisma",
+    "./hash-chained-ledger/prisma/schema.postgresql.prisma": "./prisma/hash-chained-ledger.postgresql.prisma",
     "./hash-chained-ledger/testing": {
       "import": {
         "types": "./dist/hash-chained-ledger/testing/index.d.ts",
@@ -495,6 +501,7 @@
     "@types/react": "^19.3.4",
     "@types/supertest": "^7.2.1",
     "better-sqlite3": "^13.2.0",
+    "pg": "^8.16.3",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
     "react": "^19.3.1",

@@ -67,6 +67,9 @@ function resolveOutputPaths(configDir: string, input: SchemaConfigInput): Schema
   }));
   return {
     outputs,
+    ...(input.knownDifferences !== undefined
+      ? { knownDifferences: input.knownDifferences }
+      : {}),
     configDir,
     configPath: "",
   };

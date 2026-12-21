@@ -150,7 +150,8 @@
         "default": "./dist/rbac/prisma/index.cjs"
       }
     },
-    "./rbac/prisma/schema.prisma": "./prisma/rbac.prisma",
+    "./rbac/prisma/schema.postgresql.prisma": "./prisma/rbac.postgresql.prisma",
+    "./rbac/prisma/schema.sqlite.prisma": "./prisma/rbac.sqlite.prisma",
     "./rbac/express": {
       "import": {
         "types": "./dist/rbac/express/index.d.ts",
@@ -221,7 +222,8 @@
         "default": "./dist/jwt-auth/prisma/index.cjs"
       }
     },
-    "./jwt-auth/prisma/schema.prisma": "./prisma/jwt-auth.prisma",
+    "./jwt-auth/prisma/schema.postgresql.prisma": "./prisma/jwt-auth.postgresql.prisma",
+    "./jwt-auth/prisma/schema.sqlite.prisma": "./prisma/jwt-auth.sqlite.prisma",
     "./jwt-auth/rest": {
       "import": {
         "types": "./dist/jwt-auth/rest/index.d.ts",
@@ -352,7 +354,8 @@
         "default": "./dist/oauth/prisma/index.cjs"
       }
     },
-    "./oauth/prisma/schema.prisma": "./prisma/oauth.prisma",
+    "./oauth/prisma/schema.postgresql.prisma": "./prisma/oauth.postgresql.prisma",
+    "./oauth/prisma/schema.sqlite.prisma": "./prisma/oauth.sqlite.prisma",
     "./oauth/rest": {
       "import": {
         "types": "./dist/oauth/rest/index.d.ts",
@@ -510,6 +513,7 @@
     "@types/react": "^19.3.4",
     "@types/supertest": "^7.2.1",
     "better-sqlite3": "^13.2.0",
+    "pg": "^8.16.3",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
     "react": "^19.3.1",

@@ -1,5 +1,13 @@
 /** Normalized field kind — generator mapping source of truth. */
-export type FieldKind = "id" | "text" | "int" | "bigint" | "bool" | "timestamp" | "json";
+export type FieldKind =
+  | "id"
+  | "text"
+  | "int"
+  | "bigint"
+  | "bool"
+  | "timestamp"
+  | "json"
+  | "decimal";
 
 export type TimestampMode = "date" | "iso" | "epoch-ms";
 
@@ -14,6 +22,10 @@ export interface FieldSpec {
   readonly primaryKey: boolean;
   readonly sqlName: string;
   readonly maxLength?: number;
+  /** When true with `maxLength`, PostgreSQL uses `varchar(n)` (MySQL always uses varchar when bounded). */
+  readonly varchar?: boolean;
+  readonly precision?: number;
+  readonly scale?: number;
   readonly mode?: TimestampMode;
   readonly default?: FieldDefaultValue;
   readonly description?: string;
@@ -38,7 +50,9 @@ type InferFieldTypeFromKind<
   ? NullableIf<N, string>
   : K extends "text"
     ? NullableIf<N, string>
-    : K extends "int"
+    : K extends "decimal"
+      ? NullableIf<N, string>
+      : K extends "int"
       ? NullableIf<N, number>
       : K extends "bigint"
         ? NullableIf<N, bigint>
@@ -64,6 +78,9 @@ export interface MutableFieldState {
   primaryKey: boolean;
   sqlName?: string;
   maxLength?: number;
+  varchar?: boolean;
+  precision?: number;
+  scale?: number;
   mode?: TimestampMode;
   default?: FieldDefaultValue;
   description?: string;
@@ -104,6 +121,9 @@ export function toFieldSpec(state: MutableFieldState, sqlName: string): FieldSpe
     primaryKey: state.primaryKey,
     sqlName: state.sqlName ?? sqlName,
     ...(state.maxLength !== undefined ? { maxLength: state.maxLength } : {}),
+    ...(state.varchar === true ? { varchar: true as const } : {}),
+    ...(state.precision !== undefined ? { precision: state.precision } : {}),
+    ...(state.scale !== undefined ? { scale: state.scale } : {}),
     ...(state.mode !== undefined ? { mode: state.mode } : {}),
     ...(state.default !== undefined ? { default: state.default } : {}),
     ...(state.description !== undefined ? { description: state.description } : {}),

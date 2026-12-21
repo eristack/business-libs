@@ -120,3 +120,6 @@ Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals o
 | 36 messaging | comms migration | in 76,595 / out 16,760; cache 2,057,216 |
 | 36 payments | payment-manager migration | in 78,273 / out 14,413; cache 2,245,888 |
 | 36 files | file-manager migration | in 67,869 / out 12,021; cache 1,730,688 |
+| 37 access | jwt-auth, oauth, rbac migration | in 94,747 / out 27,592; cache 4,198,016 |
+| 37 business | doc-number, ledger, qups, valuations migration | in 162,923 / out 34,208; cache 9,041,664 |
+| 38 | parity type-strip fix, decimal + varchar field kinds, noPrimaryKey notes | in 132,929 / out 31,218; cache 7,442,048 |

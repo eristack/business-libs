@@ -53,7 +53,7 @@ import { createPrismaLedgerStore } from "@eristack/business/financial-ledger/pri
 const fin = createFinancialLedger({ store: createPrismaLedgerStore(prisma) });
 ```
 
-Sync fragment: `@eristack/business/financial-ledger/prisma/schema.prisma` (hash-chained tables, default `hcl_*`).
+Sync fragment: `@eristack/business/financial-ledger/prisma/schema.postgresql.prisma --provider postgresql` (hash-chained tables, default `hcl_*`).
 
 `inAmount` / `outAmount` / `adjustment` accept `Money` or decimal strings.
 Currency must match the chain.

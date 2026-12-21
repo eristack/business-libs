@@ -48,7 +48,7 @@ Custom OIDC: `createOidcOAuthDriver` or async `createOidcOAuthDriverFromIssuer`.
 ```ts
 import { createOAuthConsumer } from "@eristack/access/oauth";
 import { createPrismaOAuthPendingStore } from "@eristack/access/oauth/prisma";
-// eristack-prisma schema sync @eristack/access/oauth/prisma/schema.prisma
+// eristack-prisma schema sync @eristack/access/oauth/prisma/schema.postgresql.prisma --provider postgresql
 
 import { createGoogleOAuthDriver } from "@eristack/access/oauth/client";
 

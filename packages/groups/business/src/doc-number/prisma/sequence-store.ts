@@ -13,7 +13,7 @@ export type EristackDocNumberSequenceRow = {
   periodKey: string;
   scope: string;
   currentValue: number;
-  updatedAt: bigint;
+  updatedAt: Date;
 };
 
 export type EristackDocNumberSequenceDelegate = {
@@ -29,7 +29,7 @@ export type EristackDocNumberSequenceDelegate = {
       };
     };
     create: EristackDocNumberSequenceRow;
-    update: { currentValue: { increment: number }; updatedAt: bigint };
+    update: { currentValue: { increment: number }; updatedAt: Date };
   }): Promise<Pick<EristackDocNumberSequenceRow, "currentValue">>;
 };
 
@@ -63,7 +63,7 @@ export function createPrismaSequenceStore(
     async allocateNext(input) {
       const scope = normalizeScope(input.scope);
       const { formatId, periodKey } = input;
-      const updatedAt = Date.now();
+      const updatedAt = new Date();
 
       return runInTransaction(prisma, async (tx: PrismaTransactionClient) => {
         const client = tx as DocNumberSequencePrismaClient;
@@ -77,11 +77,11 @@ export function createPrismaSequenceStore(
             periodKey,
             scope,
             currentValue: 1,
-            updatedAt: BigInt(updatedAt),
+            updatedAt,
           },
           update: {
             currentValue: { increment: 1 },
-            updatedAt: BigInt(updatedAt),
+            updatedAt,
           },
         });
         return row.currentValue;

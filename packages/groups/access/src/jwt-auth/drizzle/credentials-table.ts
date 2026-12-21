@@ -1,19 +1,11 @@
 import {
-  pgTable,
-  text as pgText,
-  timestamp as pgTimestamp,
-} from "drizzle-orm/pg-core";
-import {
-  mysqlTable,
-  varchar as mysqlVarchar,
-  datetime as mysqlDatetime,
-} from "drizzle-orm/mysql-core";
-import {
-  sqliteTable,
-  text as sqliteText,
-  integer as sqliteInteger,
-} from "drizzle-orm/sqlite-core";
-import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
+  createMysqlJwtAuthCredentialsTable,
+  createPgsqlJwtAuthCredentialsTable,
+  createSqliteJwtAuthCredentialsTable,
+  type MysqlJwtAuthCredentialsTable,
+  type PgsqlJwtAuthCredentialsTable,
+  type SqliteJwtAuthCredentialsTable,
+} from "./credentials.generated.js";
 import type { DrizzleDialect } from "./types.js";
 
 /**
@@ -53,47 +45,21 @@ export function createCredentialsTable(
 }
 
 export function createPgsqlCredentialsTable(tableName = DEFAULT_TABLE_NAME) {
-  return pgTable(tableName, {
-    id: entityIdColumn("pgsql", "id").primaryKey(),
-    /** App user id — FK target lives in the application's users table. */
-    subject: pgText("subject").notNull().unique(),
-    username: pgText("username").notNull().unique(),
-    passwordHash: pgText("password_hash").notNull(),
-    createdAt: pgTimestamp("created_at", { withTimezone: true, mode: "date" }).notNull(),
-    updatedAt: pgTimestamp("updated_at", { withTimezone: true, mode: "date" }).notNull(),
-    disabledAt: pgTimestamp("disabled_at", { withTimezone: true, mode: "date" }),
-  });
+  return createPgsqlJwtAuthCredentialsTable(tableName);
 }
 
 export function createMysqlCredentialsTable(tableName = DEFAULT_TABLE_NAME) {
-  return mysqlTable(tableName, {
-    id: entityIdColumn("mysql", "id").primaryKey(),
-    subject: mysqlVarchar("subject", { length: 255 }).notNull().unique(),
-    username: mysqlVarchar("username", { length: 255 }).notNull().unique(),
-    passwordHash: mysqlVarchar("password_hash", { length: 255 }).notNull(),
-    createdAt: mysqlDatetime("created_at", { mode: "date" }).notNull(),
-    updatedAt: mysqlDatetime("updated_at", { mode: "date" }).notNull(),
-    disabledAt: mysqlDatetime("disabled_at", { mode: "date" }),
-  });
+  return createMysqlJwtAuthCredentialsTable(tableName);
 }
 
 export function createSqliteCredentialsTable(tableName = DEFAULT_TABLE_NAME) {
-  return sqliteTable(tableName, {
-    id: entityIdColumn("sqlite", "id").primaryKey(),
-    subject: sqliteText("subject").notNull().unique(),
-    username: sqliteText("username").notNull().unique(),
-    passwordHash: sqliteText("password_hash").notNull(),
-    createdAt: sqliteInteger("created_at", { mode: "timestamp_ms" }).notNull(),
-    updatedAt: sqliteInteger("updated_at", { mode: "timestamp_ms" }).notNull(),
-    disabledAt: sqliteInteger("disabled_at", { mode: "timestamp_ms" }),
-  });
+  return createSqliteJwtAuthCredentialsTable(tableName);
 }
 
-export type PgsqlCredentialsTable = ReturnType<typeof createPgsqlCredentialsTable>;
-export type MysqlCredentialsTable = ReturnType<typeof createMysqlCredentialsTable>;
-export type SqliteCredentialsTable = ReturnType<typeof createSqliteCredentialsTable>;
+export type PgsqlCredentialsTable = PgsqlJwtAuthCredentialsTable;
+export type MysqlCredentialsTable = MysqlJwtAuthCredentialsTable;
+export type SqliteCredentialsTable = SqliteJwtAuthCredentialsTable;
 export type AnyCredentialsTable =
   | PgsqlCredentialsTable
   | MysqlCredentialsTable
   | SqliteCredentialsTable;
-

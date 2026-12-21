@@ -10,7 +10,6 @@ export interface IdColumnImport {
 export interface GenerateDrizzleModuleOptions {
   readonly dialects?: readonly DrizzleDialectId[];
   readonly idColumn?: IdColumnImport;
-  readonly moneyAmountColumn?: IdColumnImport;
   readonly header?: string;
   readonly exportPrefix?: string;
 }
@@ -20,11 +19,6 @@ export type GenerateDrizzleInput = TableSetIR | readonly TableIR[];
 export const DEFAULT_ID_COLUMN: IdColumnImport = {
   module: "@eristack/primitives/entity-id/drizzle",
   name: "entityIdColumn",
-};
-
-export const DEFAULT_MONEY_AMOUNT_COLUMN: IdColumnImport = {
-  module: "@eristack/primitives/money/drizzle",
-  name: "moneyAmountColumn",
 };
 
 export const DEFAULT_HEADER =

@@ -6,15 +6,27 @@ export type EristackJwtAuthRefreshTokenRow = {
   subject: string;
   tokenHash: string;
   familyId: string;
-  expiresAt: bigint;
-  revokedAt: bigint | null;
-  createdAt: bigint;
+  expiresAt: Date;
+  revokedAt: Date | null;
+  createdAt: Date;
   replacedByTokenId: string | null;
-  claims: string | null;
+  claims: Record<string, unknown> | null;
 };
 
 export type EristackJwtAuthRefreshTokenDelegate = {
-  create(args: { data: EristackJwtAuthRefreshTokenRow }): Promise<unknown>;
+  create(args: {
+    data: {
+      id: string;
+      subject: string;
+      tokenHash: string;
+      familyId: string;
+      expiresAt: Date;
+      revokedAt?: Date | null;
+      createdAt: Date;
+      replacedByTokenId?: string | null;
+      claims?: Record<string, unknown> | null;
+    };
+  }): Promise<unknown>;
   findFirst(args: {
     where: { tokenHash?: string; id?: string };
   }): Promise<EristackJwtAuthRefreshTokenRow | null>;
@@ -22,7 +34,7 @@ export type EristackJwtAuthRefreshTokenDelegate = {
     where: {
       subject?: string;
       revokedAt?: null;
-      expiresAt?: { gt: bigint };
+      expiresAt?: { gt: Date };
     };
   }): Promise<EristackJwtAuthRefreshTokenRow[]>;
   updateMany(args: {
@@ -33,7 +45,7 @@ export type EristackJwtAuthRefreshTokenDelegate = {
       revokedAt?: null;
     };
     data: {
-      revokedAt?: bigint | null;
+      revokedAt?: Date | null;
       replacedByTokenId?: string | null;
     };
   }): Promise<{ count: number }>;
@@ -43,19 +55,11 @@ export type JwtAuthRefreshPrismaClient = PrismaClientLike & {
   eristackJwtAuthRefreshToken: EristackJwtAuthRefreshTokenDelegate;
 };
 
-function toMs(value: Date): number {
-  return value.getTime();
-}
-
-function epochMs(value: bigint | number | null | undefined): number | null {
-  if (value == null) return null;
-  return Number(value);
-}
-
-function toDate(ms: bigint | number | null | undefined): Date | null {
-  const n = epochMs(ms);
-  if (n == null) return null;
-  return new Date(n);
+function parseClaims(
+  value: Record<string, unknown> | null,
+): Record<string, unknown> | undefined {
+  if (value == null) return undefined;
+  return value;
 }
 
 function toRecord(row: EristackJwtAuthRefreshTokenRow): RefreshTokenRecord {
@@ -64,11 +68,11 @@ function toRecord(row: EristackJwtAuthRefreshTokenRow): RefreshTokenRecord {
     subject: row.subject,
     tokenHash: row.tokenHash,
     familyId: row.familyId,
-    expiresAt: new Date(Number(row.expiresAt)),
-    revokedAt: toDate(row.revokedAt),
-    createdAt: new Date(Number(row.createdAt)),
+    expiresAt: row.expiresAt,
+    revokedAt: row.revokedAt,
+    createdAt: row.createdAt,
     replacedByTokenId: row.replacedByTokenId,
-    claims: row.claims ? (JSON.parse(row.claims) as Record<string, unknown>) : undefined,
+    claims: parseClaims(row.claims),
   };
 }
 
@@ -83,11 +87,11 @@ export function createPrismaRefreshTokenStore(
           subject: record.subject,
           tokenHash: record.tokenHash,
           familyId: record.familyId,
-          expiresAt: BigInt(toMs(record.expiresAt)),
-          revokedAt: record.revokedAt ? BigInt(toMs(record.revokedAt)) : null,
-          createdAt: BigInt(toMs(record.createdAt)),
+          expiresAt: record.expiresAt,
+          revokedAt: record.revokedAt,
+          createdAt: record.createdAt,
           replacedByTokenId: record.replacedByTokenId,
-          claims: record.claims ? JSON.stringify(record.claims) : null,
+          claims: record.claims ?? null,
         },
       });
     },
@@ -111,7 +115,7 @@ export function createPrismaRefreshTokenStore(
         where: {
           subject,
           revokedAt: null,
-          expiresAt: { gt: BigInt(toMs(now)) },
+          expiresAt: { gt: now },
         },
       });
       return rows
@@ -122,21 +126,21 @@ export function createPrismaRefreshTokenStore(
     async revoke(id, revokedAt) {
       await prisma.eristackJwtAuthRefreshToken.updateMany({
         where: { id, revokedAt: null },
-        data: { revokedAt: BigInt(toMs(revokedAt)) },
+        data: { revokedAt },
       });
     },
 
     async revokeFamily(familyId, revokedAt) {
       await prisma.eristackJwtAuthRefreshToken.updateMany({
         where: { familyId, revokedAt: null },
-        data: { revokedAt: BigInt(toMs(revokedAt)) },
+        data: { revokedAt },
       });
     },
 
     async revokeAllForSubject(subject, revokedAt) {
       await prisma.eristackJwtAuthRefreshToken.updateMany({
         where: { subject, revokedAt: null },
-        data: { revokedAt: BigInt(toMs(revokedAt)) },
+        data: { revokedAt },
       });
     },
 
@@ -145,7 +149,7 @@ export function createPrismaRefreshTokenStore(
         where: { id },
         data: {
           replacedByTokenId,
-          revokedAt: BigInt(toMs(revokedAt)),
+          revokedAt,
         },
       });
     },

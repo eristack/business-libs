@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +21,7 @@ import { createPrismaSequenceStore } from "../../src/doc-number/prisma/index.js"
 
 const DOC_NUMBER_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/doc-number.prisma",
+  "../../prisma/doc-number.sqlite.prisma",
 );
 
 const SEQUENCE_DDL = [
@@ -122,4 +122,68 @@ describe.skipIf(!canUsePrisma())("doc-number prisma integration", () => {
       ).toBe(3);
     });
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads sequences written by the Drizzle adapter in the same schema", async () => {
+        client = await createPrismaSqliteTestClient({
+          fragments: [DOC_NUMBER_FRAGMENT],
+        });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+
+        try {
+          const db = drizzle(pool);
+          const sequenceTable = createDocNumberSequenceTable("pgsql");
+          const drizzleSequences = createDrizzleSequenceStore({
+            dialect: "pgsql",
+            db,
+            table: sequenceTable,
+            idFactory: () => generateEntityId(),
+          });
+          const clock = () => new Date("2026-08-11T00:00:00.000Z");
+          const drizzleDoc = createDocNumber({
+            formats: createMemoryFormatStore(),
+            sequences: drizzleSequences,
+            clock,
+            idFactory: () => "fmt_pg_cross",
+          });
+          await drizzleDoc.registerFormat({
+            entityKey: "invoice",
+            pattern: "INV-{SEQ:3}",
+            reset: "never",
+          });
+          await drizzleDoc.next({ entityKey: "invoice" });
+          await drizzleDoc.next({ entityKey: "invoice" });
+
+          const prismaSequences = createPrismaSequenceStore({ prisma: client.prisma });
+          expect(
+            await prismaSequences.peekNext({
+              formatId: "fmt_pg_cross",
+              periodKey: "*",
+              scope: "",
+            }),
+          ).toBe(3);
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 });

@@ -86,6 +86,6 @@ Permission naming: `@eristack/ai-knowledge` → `knowledge/rbac-permissions.md`.
 import { createPrismaRbacStore } from "@eristack/access/rbac/prisma";
 
 const rbac = createRbac({ store: createPrismaRbacStore(prisma) });
-// eristack-prisma schema sync @eristack/access/rbac/prisma/schema.prisma
+// eristack-prisma schema sync @eristack/access/rbac/prisma/schema.postgresql.prisma --provider postgresql
 ```
 

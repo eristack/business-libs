@@ -70,9 +70,13 @@ type ColumnPortType<C extends ColumnIR> = C["kind"] extends "id"
                 : C["nullable"] extends true
                   ? number | null
                   : number
-            : C["kind"] extends "json"
-              ? unknown
-              : never;
+            : C["kind"] extends "decimal"
+              ? C["nullable"] extends true
+                ? string | null
+                : string
+              : C["kind"] extends "json"
+                ? unknown
+                : never;
 
 export type InferInsert<T> = T extends TableDef<infer C>
   ? C extends Record<string, AnyFieldBuilder>
