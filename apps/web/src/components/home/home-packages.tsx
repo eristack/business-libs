@@ -4,10 +4,12 @@ import { LayerChip } from "@/components/ui/layer-chip";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { siteData } from "@/lib/site-data";
+import { PackageVersion } from "@/components/ui/package-version";
 
 export async function HomePackages() {
   const t = await getTranslations("home.packages");
   const label = await getTranslations("home.sections");
+  const tc = await getTranslations("common");
   const count = siteData.stats.packages;
 
   return (
@@ -21,7 +23,7 @@ export async function HomePackages() {
                 <CardHeader className="gap-3 p-5 pb-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <LayerChip pkg={pkg} />
-                    <span className="type-data text-muted">v{pkg.version}</span>
+                    <PackageVersion version={pkg.version} newLabel={tc("packageNew")} />
                   </div>
                   <CardTitle className="text-base text-foreground">{pkg.name}</CardTitle>
                 </CardHeader>

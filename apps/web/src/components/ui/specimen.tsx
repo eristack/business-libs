@@ -42,7 +42,10 @@ function Specimen({
             </button>
           </div>
         ) : null}
-        <pre className="specimen__body" data-lang={lang}>
+        <pre
+          className={cn("specimen__body", copy && "specimen__body--copy")}
+          data-lang={lang}
+        >
           <code>{code}</code>
         </pre>
       </div>

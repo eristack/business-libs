@@ -5,6 +5,7 @@ import { HomeDesignTargets } from "@/components/home/home-design-targets";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomePackages } from "@/components/home/home-packages";
 import { HomeProblem } from "@/components/home/home-problem";
+import { HomeSchemaOnce } from "@/components/home/home-schema-once";
 import { localizedMetadata } from "@/lib/seo";
 
 type HomePageProps = {
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: HomePageProps) {
     <>
       <HomeHero />
       <HomeProblem />
+      <HomeSchemaOnce />
       <HomeDesignTargets />
       <HomePackages />
       <HomeAgents />

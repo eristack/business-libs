@@ -7,10 +7,31 @@
     "label": "Docs",
     "title": "Dokumentasi.",
     "lede": "Markdown ada di samping setiap paket di packages/*/docs. Pilih library di bawah — sumber yang sama yang dirender situs di produksi.",
+    "spotlight": {
+      "title": "Persistensi schema-first",
+      "body": "Baru di stack ini? Mulai dari @eristack/schema untuk IR tabel dan codegen, lalu @eristack/prisma jika Anda memakai PrismaClient dan fragment yang disusun.",
+      "overviewLink": "Ringkasan paket"
+    },
     "pages": "{count, plural, one {# halaman} other {# halaman}}",
     "npm": "npm",
     "empty": "Tidak ada dokumentasi yang dipublikasikan di monorepo.",
     "subLibraries": "Sub-library"
+  },
+  "docsPackageSpotlight": {
+    "schema": {
+      "title": "Apa yang Anda dapat dari paket ini",
+      "point1": "defineTable / defineTableSet di @eristack/schema/db — output generate tanpa table builder runtime.",
+      "point2": "eristack-schema generate menghasilkan factory Drizzle (pgsql, mysql, sqlite) dan fragment Prisma per provider.",
+      "point3": "eristack-schema check dan parity menjaga drift serta DDL Postgres terhadap database langsung.",
+      "companionLink": "Boot ORM dengan @eristack/prisma →"
+    },
+    "prisma": {
+      "title": "Apa yang Anda dapat dari paket ini",
+      "point1": "openPrisma menjalankan Prisma 7 dengan env dialek yang sama seperti @eristack/drizzle.",
+      "point2": "eristack-prisma schema sync mengambil fragment per provider yang dihasilkan @eristack/schema.",
+      "point3": "Adapter createPrisma*Store memakai nama tabel yang sama dengan Drizzle — ganti store, bukan skema.",
+      "companionLink": "Definisi tabel dengan @eristack/schema →"
+    }
   },
   "docsPackage": {
     "installCaption": "Instal",

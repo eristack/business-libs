@@ -46,7 +46,8 @@
     "themeDark": "Dark",
     "skipToContent": "Skip to content",
     "copyCode": "Copy",
-    "copiedCode": "Copied"
+    "copiedCode": "Copied",
+    "packageNew": "New"
   },
   "meta": {
     "siteTagline": "Enterprise business libraries for TypeScript",
