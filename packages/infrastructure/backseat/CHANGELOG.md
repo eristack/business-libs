@@ -1,5 +1,12 @@
 # @eristack/backseat
 
+## 0.1.14
+
+### Patch Changes
+
+- 1d374b9: TanStack DB collections (`@eristack/backseat/db`), engine change subscriptions, query-backed adapter, React live-query helpers, and TanStack Devtools plugin. Classic TanStack Query hooks remain available.
+- 84dfc4f: Peer range accepts Drizzle ORM 0.45 (verified against the monorepo dev version).
+
 ## 0.1.13
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # @eristack/business
 
+## 0.1.2
+
+### Patch Changes
+
+- a455416: Make doc-number Drizzle sequence allocation atomic via upsert-increment; raise hash-chained-ledger sequence contention retries for concurrent SQLite appends.
+- 401ec6f: Add Prisma persistence adapters (`/prisma` subpaths) for doc-number, hash-chained-ledger, financial-ledger, stock-movement, valuations, and QUPS — schema fragments and stores matching existing Drizzle tables.
+- 15b8c18: Prisma Postgres parity: `BigInt` epoch fields in doc-number/qups fragments; ledger append no longer retries after a successful insert when snapshot upsert races; Prisma snapshot `upsert`.
+- f1e388a: Migrate doc-number, hash-chained-ledger, qups catalog/side tables, and valuations cost layers to `@eristack/schema` with committed generated Drizzle/Prisma artifacts and provider-specific Prisma fragments.
+- 3c36260: Prisma stores align with Drizzle SQLite physical layout (date `DateTime` ms, ISO/text columns byte-identical). Sequence ids default to `generatePrismaEntityId` (UUID v7). Cross-ORM SQLite tests assert port parity and raw column types both ways per area.
+- 61c5552: The `hash-chained-ledger/testing` helpers no longer depend on the private `@internal/test-harness` package (removed from peerDependencies).
+- 84dfc4f: Peer ranges accept NestJS 12, Drizzle ORM 0.45 and better-sqlite3 12/13 (verified against the monorepo dev versions).
+
 ## 0.1.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@eristack/files",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
   "repository": {
     "type": "git",
