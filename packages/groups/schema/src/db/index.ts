@@ -22,3 +22,23 @@ export type { TableIR, TableSetIR, ColumnIR, IndexIR } from "./ir.js";
 export { TABLE_IR_VERSION } from "./ir.js";
 export type { InferRow, InferInsert, InferTableSet } from "./infer.js";
 export { describeTable } from "./describe.js";
+export {
+  defineSchemaConfig,
+  type SchemaConfig,
+  type SchemaConfigInput,
+  type SchemaDrizzleOutput,
+  type SchemaOutputEntry,
+  type SchemaPrismaOutput,
+} from "./config.js";
+export { loadSchemaConfig, resolveConfigPath } from "./config-load.js";
+export { loadDefinitionIr } from "./definition-load.js";
+export {
+  runCheck,
+  runGenerate,
+  plannedFiles,
+  type CheckMismatch,
+  type CheckReport,
+  type GenerateReport,
+  type GeneratedFile,
+} from "./generate-runner.js";
+export { discoverSchemaConfigPaths } from "./workspace.js";

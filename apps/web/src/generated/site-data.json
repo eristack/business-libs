@@ -3237,6 +3237,11 @@
       ],
       "docPages": [
         {
+          "slug": "cli",
+          "title": "CLI",
+          "description": "eristack-schema generate, check, describe, and parity commands"
+        },
+        {
           "slug": "drizzle-generator",
           "title": "Drizzle generator",
           "description": "generateDrizzleModule and drizzleDdl — IR to committed Drizzle table factories"
@@ -3249,7 +3254,7 @@
         {
           "slug": "getting-started",
           "title": "Getting started",
-          "description": "Define a table, normalize to TableIR, and inspect the result"
+          "description": "Define tables, configure codegen, generate Drizzle and Prisma artifacts, and verify drift and parity"
         },
         {
           "slug": "index",
@@ -3265,6 +3270,11 @@
           "slug": "model",
           "title": "Field model",
           "description": "Field kinds, modifiers, TypeScript port types, and physical column mapping"
+        },
+        {
+          "slug": "parity",
+          "title": "Postgres parity",
+          "description": "Compare Prisma migrate-diff DDL vs Drizzle drizzle-kit DDL on a live database"
         },
         {
           "slug": "prisma-generator",
@@ -3284,6 +3294,8 @@
           "pages": [
             "index",
             "getting-started",
+            "cli",
+            "parity",
             "model",
             "tables",
             "prisma-generator",
@@ -3294,6 +3306,7 @@
         }
       ],
       "skills": [
+        "schema-cli",
         "schema-core",
         "schema-db-prisma"
       ],
@@ -3659,8 +3672,8 @@
   "stats": {
     "packages": 18,
     "subpaths": 310,
-    "docPages": 402,
-    "skills": 117,
+    "docPages": 404,
+    "skills": 118,
     "mappedSpecifiers": 317,
     "changesets": 27
   },

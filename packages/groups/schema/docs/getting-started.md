@@ -1,45 +1,96 @@
 ---
 title: Getting started
-description: Define a table, normalize to TableIR, and inspect the result
+description: Define tables, configure codegen, generate Drizzle and Prisma artifacts, and verify drift and parity
 ---
 
 # Getting started
 
-```ts
-import { defineTable, defineTableSet, id, int, text, timestamp, normalizeTable } from "@eristack/schema/db";
-
-const widgets = defineTable({
-  name: "widgets",
-  columns: {
-    id: id().primaryKey(),
-    sku: text({ maxLength: 64 }).unique(),
-    qty: int().default(0),
-    archivedAt: timestamp({ mode: "date" }).nullable(),
-  },
-});
-
-const ir = normalizeTable(widgets);
-console.log(ir.name, ir.primaryKey, ir.columns.length);
-```
-
-Prefix-style library tables:
+## 1. Define tables
 
 ```ts
-const idempotency = defineTableSet({
-  area: "idempotency",
-  prefix: { param: "prefix", default: "idempotency" },
+import { defineTableSet, defineTable, id, text, int, timestamp } from "@eristack/schema/db";
+
+export const tables = defineTableSet({
+  area: "widgets",
+  tableNameParam: { default: "app_widgets" },
   tables: {
-    records: defineTable({
-      name: "{prefix}_records",
+    catalog: defineTable({
+      name: "app_widgets",
       columns: {
-        storageKey: text({ maxLength: 512 }).primaryKey(),
-        state: text({ maxLength: 32 }),
-        createdAt: timestamp({ mode: "iso" }),
-        updatedAt: timestamp({ mode: "iso" }),
+        id: id().primaryKey(),
+        sku: text({ maxLength: 64 }).unique(),
+        qty: int().default(0),
+        archivedAt: timestamp({ mode: "iso" }).nullable(),
       },
     }),
   },
 });
 ```
 
-Import field builders from `@eristack/schema` when you only need the core model; use `@eristack/schema/db` for table definitions and IR.
+Save as `src/schema/widgets.schema.ts` and export `tables`.
+
+## 2. Configure outputs
+
+```ts
+// eristack-schema.config.ts
+import { defineSchemaConfig } from "@eristack/schema/db";
+
+export default defineSchemaConfig({
+  outputs: [
+    {
+      definition: "./src/schema/widgets.schema.ts",
+      drizzle: {
+        out: "./src/generated/drizzle/tables.generated.ts",
+        idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
+      },
+      prisma: {
+        out: "./prisma/widgets.{provider}.prisma",
+        providers: ["postgresql", "sqlite"],
+      },
+    },
+  ],
+});
+```
+
+## 3. Generate
+
+```bash
+pnpm exec eristack-schema generate
+```
+
+Commit the generated Drizzle module and Prisma fragments.
+
+## 4. Wire Drizzle in the app
+
+```ts
+import { createPgsqlWidgetsTables } from "./generated/drizzle/tables.generated.js";
+
+export const widgetsTables = createPgsqlWidgetsTables();
+```
+
+Use the generated factories in your Drizzle `schema` object and migrations workflow as today.
+
+## 5. Compose Prisma with `@eristack/prisma`
+
+Sync fragments into the app schema directory:
+
+```bash
+pnpm exec eristack-prisma schema sync ./prisma/widgets.postgresql.prisma --out prisma/schema
+```
+
+Provider-specific fragments (`{provider}` in the config) pair with `eristack-prisma` `--provider` when you add per-provider layouts.
+
+## 6. Drift and parity in CI
+
+```bash
+pnpm exec eristack-schema check
+pnpm exec eristack-schema parity --url "$ERISTACK_PRISMA_TEST_PG_URL"
+```
+
+Monorepo drift sweep:
+
+```bash
+pnpm exec eristack-schema check --workspace --root .
+```
+
+See [CLI](./cli.md) and [parity](./parity.md) for flags and exit codes.

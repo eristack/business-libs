@@ -108,3 +108,7 @@ const sql = await drizzleDdl(await importGenerated(), "pgsql");
 ```
 
 See `docs/drizzle-generator.md` for the full mapping table and migration wrapper pattern.
+
+## CLI
+
+`eristack-schema` reads `eristack-schema.config.{ts,mjs,js}` and writes committed generator outputs. Use `generate` after definition edits, `check` / `check --workspace` in CI for drift, `parity --url` for Postgres DDL compare. Programmatic: `loadSchemaConfig`, `runGenerate`, `runCheck` from `@eristack/schema/db`. See `docs/cli.md` and skill `schema-cli`.

@@ -5,7 +5,7 @@ description: Define database tables once and generate typed Drizzle tables and P
 
 # @eristack/schema
 
-`@eristack/schema` is a **dependency-free** group package: you describe tables and columns in TypeScript, normalize to a stable JSON **TableIR**, then (in later releases) generate Drizzle/Prisma artifacts and run Postgres parity checks.
+`@eristack/schema` is a **dependency-free** group package: you describe tables in TypeScript, normalize to **TableIR**, generate Drizzle/Prisma artifacts with `eristack-schema`, and verify Postgres parity in CI.
 
 ## Layers
 
@@ -13,9 +13,10 @@ description: Define database tables once and generate typed Drizzle tables and P
 |---------|------|
 | `@eristack/schema` | Field builders (`id`, `text`, `timestamp`, …) and `FieldSpec` |
 | `@eristack/schema/db` | `defineTable`, `defineTableSet`, `normalizeTable`, row/`insert` inference |
-| `@eristack/schema/db/drizzle` | **Generators** (planned): committed Drizzle table modules |
-| `@eristack/schema/db/prisma` | **Generators** (planned): Prisma fragment models |
-| `@eristack/schema/db/parity` | **Live DB compare** (planned): Postgres CI parity |
+| `@eristack/schema/db/drizzle` | `generateDrizzleModule`, `drizzleDdl` |
+| `@eristack/schema/db/prisma` | `generatePrismaFragment` |
+| `@eristack/schema/db/parity` | `comparePostgresSchemas` (live Postgres) |
+| `eristack-schema` CLI | `generate`, `check`, `describe`, `parity` — see [CLI](./cli.md) |
 
 ## Roadmap (design intent only)
 

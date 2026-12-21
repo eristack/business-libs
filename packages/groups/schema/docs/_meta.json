@@ -3,6 +3,8 @@
   "pages": [
     "index",
     "getting-started",
+    "cli",
+    "parity",
     "model",
     "tables",
     "prisma-generator",
@@ -21,6 +23,8 @@
     {
       "label": "Guides",
       "pages": [
+        "cli",
+        "parity",
         "model",
         "tables",
         "prisma-generator",

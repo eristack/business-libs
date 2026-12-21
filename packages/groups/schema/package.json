@@ -70,7 +70,8 @@
   "peerDependencies": {
     "drizzle-orm": "^0.44.0 || ^0.45.0",
     "pg": "^8.0.0",
-    "prisma": "^7.0.0"
+    "prisma": "^7.0.0",
+    "tsx": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "drizzle-orm": {
@@ -80,6 +81,9 @@
       "optional": true
     },
     "prisma": {
+      "optional": true
+    },
+    "tsx": {
       "optional": true
     }
   },

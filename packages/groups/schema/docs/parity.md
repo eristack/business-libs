@@ -1,0 +1,61 @@
+---
+title: Postgres parity
+description: Compare Prisma migrate-diff DDL vs Drizzle drizzle-kit DDL on a live database
+---
+
+# Postgres parity
+
+`@eristack/schema/db/parity` compares **physical Postgres schema** produced by:
+
+1. **Prisma** — `prisma migrate diff --from-empty --to-schema <composed dir> --script` on a fragment plus base `generator`/`datasource` stubs (no `db push`, no `migrate reset`, no `--accept-data-loss`).
+2. **Drizzle** — typed tables generated from the same TableIR, then `drizzleDdl` via `drizzle-kit`.
+
+Each side applies to its own throwaway schema on the URL you provide; schemas are dropped afterward (including on failure).
+
+## API
+
+```ts
+import { comparePostgresSchemas } from "@eristack/schema/db/parity";
+
+const report = await comparePostgresSchemas({
+  url: process.env.DATABASE_URL!,
+  tables: tableSetIr,
+  idColumn: { module: "…", name: "entityIdColumn" },
+  knownDifferences: [{ table: "legacy_table", reason: "documented exception" }],
+});
+
+if (!report.ok) {
+  console.error(report.differences);
+}
+```
+
+Compared per table (unless whitelisted): `information_schema` columns (`name`, `data_type`, `udt_name`, nullable, `character_maximum_length`, `datetime_precision`), primary key column order, unique constraints and non-unique indexes (by column set).
+
+Optional peers: `pg`, `prisma` CLI (located from the package / workspace `node_modules/.bin`).
+
+## Known differences
+
+Pass `knownDifferences: [{ table, reason }]` to skip tables with documented, intentional DDL gaps. Keep reasons in repo docs or next to the config so reviewers know why parity is waived.
+
+## CI service example
+
+```yaml
+services:
+  postgres:
+    image: postgres:16
+    env:
+      POSTGRES_DB: eristack_prisma_pg
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - 5432:5432
+
+env:
+  ERISTACK_PRISMA_TEST_PG_URL: postgres://localhost:5432/eristack_prisma_pg
+  TZ: UTC
+
+steps:
+  - run: pnpm --filter @eristack/schema test
+  - run: pnpm exec eristack-schema parity --url "$ERISTACK_PRISMA_TEST_PG_URL" --cwd path/to/package
+```
+
+Use `eristack-schema parity` or call `comparePostgresSchemas` directly in package tests (`skipIf` when the URL is unset).

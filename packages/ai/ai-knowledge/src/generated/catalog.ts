@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c5674d73007a26d1",
+  "generatedAt": "56aa116d78406367",
   "packages": [
     {
       "name": "@eristack/access",
@@ -1071,6 +1071,14 @@ export const catalog = {
         "db/prisma"
       ],
       "skills": [
+        {
+          "id": "schema-cli",
+          "name": "schema-cli",
+          "packageName": "@eristack/schema",
+          "description": "eristack-schema CLI and config: defineSchemaConfig, generate/check workspace drift, describe definitions, Postgres parity — programmatic API on @eristack/schema/db.",
+          "type": "guide",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-cli"
+        },
         {
           "id": "schema-core",
           "name": "schema-core",
