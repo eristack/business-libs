@@ -21,13 +21,11 @@ describe.skipIf(!pgUrl || !canUsePrisma())("openPrisma postgres timestamptz sess
     it(`reads correct instant when TZ=${tz}`, async () => {
       process.env.TZ = tz;
 
-      const { prisma: seeded, cleanup } = await createPrismaSqliteTestClient({
-        fragments: [PG_FRAGMENT],
-      });
-      const schemaRows = await seeded.$queryRaw<{ current_schema: string }[]>`
-        SELECT current_schema()
-      `;
-      const pgSchema = schemaRows[0]!.current_schema;
+      const {
+        prisma: seeded,
+        pgSchema,
+        cleanup,
+      } = await createPrismaSqliteTestClient({ fragments: [PG_FRAGMENT] });
       await seeded.eristackTzProbe.deleteMany();
       await seeded.eristackTzProbe.create({
         data: { id: "probe", at: new Date(instantIso) },

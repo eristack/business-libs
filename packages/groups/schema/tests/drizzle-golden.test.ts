@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_HEADER, drizzleDdl, generateDrizzleModule } from "../src/db/drizzle/index.js";
 import type { TableIR, TableSetIR } from "../src/db/ir.js";
-import { prefixAreaSets, resolveAreaIr } from "./coverage/manifest-areas.js";
+import { prefixAreaSets, resolveAreaIr } from "./manifests/manifest-areas.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixturesRoot = join(here, "fixtures/baseline");

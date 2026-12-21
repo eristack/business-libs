@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { drizzleDdl, generateDrizzleModule } from "../src/db/drizzle/index.js";
 import { defineTable, normalizeTableSet, id } from "../src/db/index.js";
-import { resolveAreaIr } from "./coverage/manifest-areas.js";
+import { resolveAreaIr } from "./manifests/manifest-areas.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const tmpRoot = join(here, ".tmp");

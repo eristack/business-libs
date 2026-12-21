@@ -6,7 +6,7 @@ import { generatePrismaFragment } from "../../src/db/prisma/index.js";
 import {
   buildTableSetIr,
   prismaManifestAreas,
-} from "../coverage/manifest-prisma-areas.js";
+} from "../manifests/manifest-prisma-areas.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixturesRoot = join(here, "../fixtures/prisma");

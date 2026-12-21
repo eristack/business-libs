@@ -5,7 +5,7 @@ import { comparePostgresSchemas } from "../../src/db/parity/compare-postgres.js"
 import {
   buildTableSetIr,
   prismaManifestAreas,
-} from "../coverage/manifest-prisma-areas.js";
+} from "../manifests/manifest-prisma-areas.js";
 import { KNOWN_DIFFS } from "./known-diffs.js";
 
 const here = dirname(fileURLToPath(import.meta.url));

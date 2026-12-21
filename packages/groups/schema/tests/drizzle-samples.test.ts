@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { generateDrizzleModule } from "../src/db/drizzle/index.js";
 import { normalizeTable, normalizeTableSet } from "../src/db/index.js";
-import { prefixAreaSets, irForDocNumber, irForJwtAuth } from "./coverage/manifest-areas.js";
-import { manifestTableDefs } from "./coverage/manifest-tables.js";
+import { prefixAreaSets, irForDocNumber, irForJwtAuth } from "./manifests/manifest-areas.js";
+import { manifestTableDefs } from "./manifests/manifest-tables.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const samplesDir = join(here, "generated-samples");

@@ -4,7 +4,7 @@ import { generatePrismaFragment } from "../../src/db/prisma/index.js";
 import {
   buildTableSetIr,
   prismaManifestAreas,
-} from "../coverage/manifest-prisma-areas.js";
+} from "../manifests/manifest-prisma-areas.js";
 import { composeAndValidateFragment } from "./helpers.js";
 
 const providers = ["postgresql", "sqlite"] as const;

@@ -41,6 +41,8 @@ pruneStaleGenerated();
 export type PrismaTestProvider = "sqlite" | "postgresql";
 
 export type PrismaSqliteTestClient = {
+  /** Postgres mode only: the throwaway schema holding this client's tables. */
+  pgSchema?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   prisma: any;
   /** Active Prisma datasource provider for the client (`postgresql` when `ERISTACK_PRISMA_TEST_PG_URL` is set). */
@@ -288,6 +290,7 @@ export default defineConfig({
   return {
     prisma,
     provider: "postgresql",
+    pgSchema: schemaName,
     dir: workDir,
     dbFile: "",
     cleanup: () => {

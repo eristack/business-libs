@@ -3,7 +3,7 @@ import { generatePrismaFragment } from "../../src/db/prisma/index.js";
 import {
   buildTableSetIr,
   prismaManifestAreas,
-} from "../coverage/manifest-prisma-areas.js";
+} from "../manifests/manifest-prisma-areas.js";
 
 describe("prisma fragment determinism", () => {
   it("same IR and options yield identical text", () => {

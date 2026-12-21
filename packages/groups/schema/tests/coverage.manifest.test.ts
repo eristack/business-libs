@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { normalizeTable } from "../src/db/index.js";
-import { manifestTableDefs, type ManifestTableName } from "./coverage/manifest-tables.js";
+import { manifestTableDefs, type ManifestTableName } from "./manifests/manifest-tables.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const manifest = JSON.parse(

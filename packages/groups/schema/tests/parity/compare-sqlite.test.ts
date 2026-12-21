@@ -6,7 +6,7 @@ import { compareSqliteInterop } from "../../src/db/parity/compare-sqlite.js";
 import {
   buildTableSetIr,
   prismaManifestAreas,
-} from "../coverage/manifest-prisma-areas.js";
+} from "../manifests/manifest-prisma-areas.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const stubs = join(here, "../stubs");
