@@ -1,0 +1,398 @@
+{
+  "subpaths": {
+    "@eristack/runtime/epoch/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "EpochTables": {
+        "kind": "type"
+      },
+      "createDrizzleEpochStore": {
+        "kind": "function",
+        "signature": "createDrizzleEpochStore(options: {\n    db: Db;\n    tables: EpochTables;\n})"
+      },
+      "createEpochTables": {
+        "kind": "function",
+        "signature": "createEpochTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/runtime/idempotency/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "IdempotencyTables": {
+        "kind": "type"
+      },
+      "createDrizzleIdempotencyStore": {
+        "kind": "function",
+        "signature": "createDrizzleIdempotencyStore(options: {\n    db: Db;\n    tables: IdempotencyTables;\n})"
+      },
+      "createIdempotencyTables": {
+        "kind": "function",
+        "signature": "createIdempotencyTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/runtime/outbox/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "OutboxTables": {
+        "kind": "type"
+      },
+      "createDrizzleOutboxStore": {
+        "kind": "function",
+        "signature": "createDrizzleOutboxStore(options: {\n    db: Db;\n    tables: OutboxTables;\n})"
+      },
+      "createOutboxTables": {
+        "kind": "function",
+        "signature": "createOutboxTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/runtime/store/drizzle": {
+      "BackseatDocumentTables": {
+        "kind": "type"
+      },
+      "BackseatDrizzleDialect": {
+        "kind": "type"
+      },
+      "createBackseatDocumentTables": {
+        "kind": "function",
+        "signature": "createBackseatDocumentTables(dialect: BackseatDrizzleDialect, prefix?: string)"
+      },
+      "createDrizzleBackseatStore": {
+        "kind": "function",
+        "signature": "createDrizzleBackseatStore(options: {\n    db: Db;\n    tables: BackseatDocumentTables;\n    dialect: BackseatDrizzleDialect;\n    \n    runSyncTransaction?: (work: () => void) => void;\n    \n    sqlite?: BetterSqliteDatabase;\n    \n    sqliteTableName?: string;\n})"
+      }
+    },
+    "@eristack/messaging/comms/drizzle": {
+      "CommsTables": {
+        "kind": "type"
+      },
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "createCommsTables": {
+        "kind": "function",
+        "signature": "createCommsTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createDrizzleCommsStore": {
+        "kind": "function",
+        "signature": "createDrizzleCommsStore(options: {\n    db: Db;\n    tables: CommsTables;\n})"
+      }
+    },
+    "@eristack/payments/payment-manager/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "PaymentManagerTables": {
+        "kind": "type"
+      },
+      "createDrizzlePaymentManagerStore": {
+        "kind": "function",
+        "signature": "createDrizzlePaymentManagerStore(options: {\n    db: Db;\n    tables: PaymentManagerTables;\n})"
+      },
+      "createPaymentManagerTables": {
+        "kind": "function",
+        "signature": "createPaymentManagerTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/files/file-manager/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "FileManagerTables": {
+        "kind": "type"
+      },
+      "createDrizzleFileRecordStore": {
+        "kind": "function",
+        "signature": "createDrizzleFileRecordStore(options: {\n    db: Db;\n    tables: FileManagerTables;\n})"
+      },
+      "createFileManagerTables": {
+        "kind": "function",
+        "signature": "createFileManagerTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "fileRefColumnHelpers": {
+        "kind": "function",
+        "signature": "fileRefColumnHelpers()"
+      }
+    },
+    "@eristack/access/jwt-auth/drizzle": {
+      "AnyCredentialsTable": {
+        "kind": "type"
+      },
+      "AnyRefreshTokenTable": {
+        "kind": "type"
+      },
+      "CreateDrizzleCredentialStoreOptions": {
+        "kind": "type"
+      },
+      "CreateDrizzleRefreshTokenStoreOptions": {
+        "kind": "type"
+      },
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "DrizzleLikeDb": {
+        "kind": "type"
+      },
+      "MysqlCredentialsTable": {
+        "kind": "type"
+      },
+      "MysqlRefreshTokenTable": {
+        "kind": "type"
+      },
+      "PgsqlCredentialsTable": {
+        "kind": "type"
+      },
+      "PgsqlRefreshTokenTable": {
+        "kind": "type"
+      },
+      "SqliteCredentialsTable": {
+        "kind": "type"
+      },
+      "SqliteRefreshTokenTable": {
+        "kind": "type"
+      },
+      "createCredentialsTable": {
+        "kind": "function",
+        "signature": "createCredentialsTable(dialect: \"pgsql\", tableName?: string) | createCredentialsTable(dialect: \"mysql\", tableName?: string) | createCredentialsTable(dialect: \"sqlite\", tableName?: string)"
+      },
+      "createDrizzleCredentialStore": {
+        "kind": "function",
+        "signature": "createDrizzleCredentialStore(options: CreateDrizzleCredentialStoreOptions)"
+      },
+      "createDrizzleRefreshTokenStore": {
+        "kind": "function",
+        "signature": "createDrizzleRefreshTokenStore(options: CreateDrizzleRefreshTokenStoreOptions)"
+      },
+      "createMysqlCredentialsTable": {
+        "kind": "function",
+        "signature": "createMysqlCredentialsTable(tableName?: string)"
+      },
+      "createMysqlRefreshTokenTable": {
+        "kind": "function",
+        "signature": "createMysqlRefreshTokenTable(tableName?: string)"
+      },
+      "createPgsqlCredentialsTable": {
+        "kind": "function",
+        "signature": "createPgsqlCredentialsTable(tableName?: string)"
+      },
+      "createPgsqlRefreshTokenTable": {
+        "kind": "function",
+        "signature": "createPgsqlRefreshTokenTable(tableName?: string)"
+      },
+      "createRefreshTokenTable": {
+        "kind": "function",
+        "signature": "createRefreshTokenTable(dialect: \"pgsql\", tableName?: string) | createRefreshTokenTable(dialect: \"mysql\", tableName?: string) | createRefreshTokenTable(dialect: \"sqlite\", tableName?: string)"
+      },
+      "createSqliteCredentialsTable": {
+        "kind": "function",
+        "signature": "createSqliteCredentialsTable(tableName?: string)"
+      },
+      "createSqliteRefreshTokenTable": {
+        "kind": "function",
+        "signature": "createSqliteRefreshTokenTable(tableName?: string)"
+      }
+    },
+    "@eristack/access/oauth/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "OAuthTables": {
+        "kind": "type"
+      },
+      "createDrizzleOAuthPendingStore": {
+        "kind": "function",
+        "signature": "createDrizzleOAuthPendingStore(options: {\n    db: Db;\n    tables: OAuthTables;\n})"
+      },
+      "createDrizzleOAuthProviderStore": {
+        "kind": "function",
+        "signature": "createDrizzleOAuthProviderStore(options: {\n    db: Db;\n    tables: OAuthTables;\n})"
+      },
+      "createOAuthTables": {
+        "kind": "function",
+        "signature": "createOAuthTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/access/rbac/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "RbacTables": {
+        "kind": "type"
+      },
+      "createDrizzleRbacStore": {
+        "kind": "function",
+        "signature": "createDrizzleRbacStore(options: {\n    db: Db;\n    tables: RbacTables;\n})"
+      },
+      "createRbacTables": {
+        "kind": "function",
+        "signature": "createRbacTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/business/doc-number/drizzle": {
+      "AnyDocNumberFormatTable": {
+        "kind": "type"
+      },
+      "AnyDocNumberSequenceTable": {
+        "kind": "type"
+      },
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "MysqlDocNumberFormatTable": {
+        "kind": "type"
+      },
+      "MysqlDocNumberSequenceTable": {
+        "kind": "type"
+      },
+      "PgsqlDocNumberFormatTable": {
+        "kind": "type"
+      },
+      "PgsqlDocNumberSequenceTable": {
+        "kind": "type"
+      },
+      "SqliteDocNumberFormatTable": {
+        "kind": "type"
+      },
+      "SqliteDocNumberSequenceTable": {
+        "kind": "type"
+      },
+      "createDocNumberFormatTable": {
+        "kind": "function",
+        "signature": "createDocNumberFormatTable(dialect: \"pgsql\", tableName?: string) | createDocNumberFormatTable(dialect: \"mysql\", tableName?: string) | createDocNumberFormatTable(dialect: \"sqlite\", tableName?: string)"
+      },
+      "createDocNumberSequenceTable": {
+        "kind": "function",
+        "signature": "createDocNumberSequenceTable(dialect: \"pgsql\", tableName?: string) | createDocNumberSequenceTable(dialect: \"mysql\", tableName?: string) | createDocNumberSequenceTable(dialect: \"sqlite\", tableName?: string)"
+      },
+      "createDrizzleFormatStore": {
+        "kind": "function",
+        "signature": "createDrizzleFormatStore(options: CreateDrizzleFormatStoreOptions)"
+      },
+      "createDrizzleSequenceStore": {
+        "kind": "function",
+        "signature": "createDrizzleSequenceStore(options: CreateDrizzleSequenceStoreOptions)"
+      },
+      "createMysqlDocNumberFormatTable": {
+        "kind": "function",
+        "signature": "createMysqlDocNumberFormatTable(tableName?: string)"
+      },
+      "createMysqlDocNumberSequenceTable": {
+        "kind": "function",
+        "signature": "createMysqlDocNumberSequenceTable(tableName?: string)"
+      },
+      "createPgsqlDocNumberFormatTable": {
+        "kind": "function",
+        "signature": "createPgsqlDocNumberFormatTable(tableName?: string)"
+      },
+      "createPgsqlDocNumberSequenceTable": {
+        "kind": "function",
+        "signature": "createPgsqlDocNumberSequenceTable(tableName?: string)"
+      },
+      "createSqliteDocNumberFormatTable": {
+        "kind": "function",
+        "signature": "createSqliteDocNumberFormatTable(tableName?: string)"
+      },
+      "createSqliteDocNumberSequenceTable": {
+        "kind": "function",
+        "signature": "createSqliteDocNumberSequenceTable(tableName?: string)"
+      }
+    },
+    "@eristack/business/hash-chained-ledger/drizzle": {
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "HashChainedLedgerTables": {
+        "kind": "type"
+      },
+      "createDrizzleLedgerStore": {
+        "kind": "function",
+        "signature": "createDrizzleLedgerStore(options: {\n    db: Db;\n    tables: HashChainedLedgerTables;\n})"
+      },
+      "createHashChainedLedgerTables": {
+        "kind": "function",
+        "signature": "createHashChainedLedgerTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    },
+    "@eristack/business/qups/drizzle": {
+      "AnyInjectableLineTable": {
+        "kind": "type"
+      },
+      "DrizzleDialect": {
+        "kind": "type"
+      },
+      "QUPS_LINE_SQL_COLUMNS": {
+        "kind": "const"
+      },
+      "QupsLineColumnOptions": {
+        "kind": "type"
+      },
+      "QupsLineSideTables": {
+        "kind": "type"
+      },
+      "QupsProfileColumnHints": {
+        "kind": "type"
+      },
+      "QupsProfileTables": {
+        "kind": "type"
+      },
+      "QupsTables": {
+        "kind": "type"
+      },
+      "createDrizzlePricingLineStore": {
+        "kind": "function",
+        "signature": "createDrizzlePricingLineStore(options: CreateDrizzlePricingLineStoreOptions)"
+      },
+      "createDrizzlePricingProfileStore": {
+        "kind": "function",
+        "signature": "createDrizzlePricingProfileStore(options: CreateDrizzlePricingProfileStoreOptions)"
+      },
+      "createQupsLineSideTables": {
+        "kind": "function",
+        "signature": "createQupsLineSideTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createQupsProfileTables": {
+        "kind": "function",
+        "signature": "createQupsProfileTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createQupsTables": {
+        "kind": "function",
+        "signature": "createQupsTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "pricingFieldsFromRow": {
+        "kind": "function",
+        "signature": "pricingFieldsFromRow(row: Record<string, unknown>, options?: {\n    idColumn?: string;\n    ownerKeyColumn?: string;\n})"
+      },
+      "qupsLineColumnOptionsFromProfile": {
+        "kind": "function",
+        "signature": "qupsLineColumnOptionsFromProfile(hints?: QupsProfileColumnHints)"
+      },
+      "qupsLineColumns": {
+        "kind": "function",
+        "signature": "qupsLineColumns(dialect: \"pgsql\", options?: QupsLineColumnOptions) | qupsLineColumns(dialect: \"mysql\", options?: QupsLineColumnOptions) | qupsLineColumns(dialect: \"sqlite\", options?: QupsLineColumnOptions)"
+      },
+      "qupsLineColumnsFromProfile": {
+        "kind": "function",
+        "signature": "qupsLineColumnsFromProfile(dialect: DrizzleDialect, hints?: QupsProfileColumnHints)"
+      },
+      "qupsPatchFromRecord": {
+        "kind": "function",
+        "signature": "qupsPatchFromRecord(record: PricingLineRecord, table: object)"
+      }
+    },
+    "@eristack/business/valuations/drizzle": {
+      "ValuationLayerTable": {
+        "kind": "type"
+      },
+      "createDrizzleLayerStore": {
+        "kind": "function",
+        "signature": "createDrizzleLayerStore(options: {\n    db: Db;\n    table: ValuationLayerTable;\n})"
+      },
+      "createValuationLayerTables": {
+        "kind": "function",
+        "signature": "createValuationLayerTables(dialect: DrizzleDialect, prefix?: string)"
+      }
+    }
+  }
+}
