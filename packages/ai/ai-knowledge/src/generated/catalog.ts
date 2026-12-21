@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "decadb834d8fb1fb",
+  "generatedAt": "cd01899d617ea9c6",
   "packages": [
     {
       "name": "@eristack/access",
@@ -910,6 +910,7 @@ export const catalog = {
         "data-grid/nest",
         "data-grid/prisma",
         "data-grid/react",
+        "data-grid/react-table",
         "data-grid/rest",
         "data-grid/testing",
         "data-grid/zod",
@@ -964,7 +965,7 @@ export const catalog = {
           "id": "data-grid-adapters",
           "name": "data-grid-adapters",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList. Use when wiring list HTTP/SQL/UI shells.",
+          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList, react-table useDataGridTable (@tanstack/react-table v9 manual server table). Use when wiring list HTTP/SQL/UI shells.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-adapters"
         },

@@ -1245,3 +1245,7 @@ entries:
     new: "@eristack/ui/spreadsheet-operator/react/virtual"
     status: unchanged
     tiga_used: null
+  - old: "@eristack/runtime/data-grid/react-table"
+    new: "@eristack/runtime/data-grid/react-table"
+    status: unchanged
+    tiga_used: null

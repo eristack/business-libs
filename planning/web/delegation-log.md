@@ -84,3 +84,7 @@ Lesson: parallel agents need a signature contract for shared modules (tags.ts) o
 Claude fixes: multi-mutation transactions in Backseat; harness bundling made better-sqlite3 unloadable, so every sqlite integration suite was silently skipped (now external); Prisma client cache moved under the harness node_modules; mapping rows, web labels, shared test timeouts, `.prisma` assets exempt from the tsup-entry export check.
 Verification: reran every package's build/typecheck/test myself, confirmed Prisma suites executed (test counts), final `pnpm check:all` green.
 Lesson: a green check can hide skipped suites; assert the integration suites actually ran after any toolchain bump. Fan-out agents need mapping.yaml/labels handled by Claude afterwards.
+
+## Run 26: TanStack Table v9 adapter for data-grid
+Composer: in 91,159 / out 14,225; cache 1,442,048. One run, no corrections. Claude: spec, mapping row, `pnpm sync`, full `pnpm check:all` (green).
+Note: mapper unit tests only; no React render test (package has no DOM test setup).

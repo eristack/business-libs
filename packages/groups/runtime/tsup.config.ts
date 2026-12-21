@@ -51,7 +51,9 @@ export default defineConfig(
       "data-grid/express/index": "src/data-grid/express/index.ts",
       "data-grid/nest/index": "src/data-grid/nest/index.ts",
       "data-grid/client/index": "src/data-grid/client/index.ts",
-      "data-grid/react/index": "src/data-grid/react/index.ts",      "data-grid/testing/index": "src/data-grid/testing/index.ts",
+      "data-grid/react/index": "src/data-grid/react/index.ts",
+      "data-grid/react-table/index": "src/data-grid/react-table/index.ts",
+      "data-grid/testing/index": "src/data-grid/testing/index.ts",
       "data-grid/zod/index": "src/data-grid/zod/index.ts"
 },
     external: [
@@ -62,6 +64,7 @@ export default defineConfig(
       "@nestjs/core",
       "@tanstack/react-form",
       "@tanstack/react-query",
+      "@tanstack/react-table",
       "@eristack/prisma",
       "drizzle-orm",
       "drizzle-orm/mysql-core",

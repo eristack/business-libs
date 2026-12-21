@@ -9,6 +9,7 @@
     "url-search",
     "database",
     "http-and-ui",
+    "tanstack-table",
     "edge-cases",
     "recipes",
     "backseat"
@@ -30,6 +31,7 @@
         "url-search",
         "database",
         "http-and-ui",
+        "tanstack-table",
         "edge-cases"
       ]
     },

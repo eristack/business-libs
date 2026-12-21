@@ -2898,6 +2898,7 @@
         "./data-grid/nest",
         "./data-grid/prisma",
         "./data-grid/react",
+        "./data-grid/react-table",
         "./data-grid/rest",
         "./data-grid/testing",
         "./data-grid/zod",
@@ -2987,6 +2988,11 @@
           "slug": "data-grid/recipes",
           "title": "Recipes",
           "description": "End-to-end patterns for real list screens"
+        },
+        {
+          "slug": "data-grid/tanstack-table",
+          "title": "TanStack Table",
+          "description": "Optional @tanstack/react-table v9 adapter for server-driven data-grid lists"
         },
         {
           "slug": "data-grid/url-search",
@@ -3119,6 +3125,7 @@
             "data-grid/url-search",
             "data-grid/database",
             "data-grid/http-and-ui",
+            "data-grid/tanstack-table",
             "data-grid/edge-cases",
             "data-grid/recipes"
           ]
@@ -3572,11 +3579,11 @@
   ],
   "stats": {
     "packages": 17,
-    "subpaths": 304,
-    "docPages": 393,
+    "subpaths": 305,
+    "docPages": 394,
     "skills": 115,
-    "mappedSpecifiers": 311,
-    "changesets": 14
+    "mappedSpecifiers": 312,
+    "changesets": 15
   },
   "mapping": [
     {
@@ -4932,6 +4939,11 @@
     {
       "old": "@eristack/runtime/data-grid/prisma",
       "new": "@eristack/runtime/data-grid/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/data-grid/react-table",
+      "new": "@eristack/runtime/data-grid/react-table",
       "status": "unchanged"
     },
     {
