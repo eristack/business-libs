@@ -154,10 +154,22 @@
       }
     },
     "@eristack/messaging/comms/drizzle": {
+      "AnyCommsTables": {
+        "kind": "type"
+      },
       "CommsTables": {
         "kind": "type"
       },
       "DrizzleDialect": {
+        "kind": "type"
+      },
+      "MysqlCommsTables": {
+        "kind": "type"
+      },
+      "PgsqlCommsTables": {
+        "kind": "type"
+      },
+      "SqliteCommsTables": {
         "kind": "type"
       },
       "createCommsTables": {
@@ -167,29 +179,77 @@
       "createDrizzleCommsStore": {
         "kind": "function",
         "signature": "createDrizzleCommsStore(options: {\n    db: Db;\n    tables: CommsTables;\n})"
+      },
+      "createMysqlCommsTables": {
+        "kind": "function",
+        "signature": "createMysqlCommsTables(prefix?: string)"
+      },
+      "createPgsqlCommsTables": {
+        "kind": "function",
+        "signature": "createPgsqlCommsTables(prefix?: string)"
+      },
+      "createSqliteCommsTables": {
+        "kind": "function",
+        "signature": "createSqliteCommsTables(prefix?: string)"
       }
     },
     "@eristack/payments/payment-manager/drizzle": {
+      "AnyPaymentManagerTables": {
+        "kind": "type"
+      },
       "DrizzleDialect": {
         "kind": "type"
       },
+      "MysqlPaymentManagerTables": {
+        "kind": "type"
+      },
       "PaymentManagerTables": {
+        "kind": "type"
+      },
+      "PgsqlPaymentManagerTables": {
+        "kind": "type"
+      },
+      "SqlitePaymentManagerTables": {
         "kind": "type"
       },
       "createDrizzlePaymentManagerStore": {
         "kind": "function",
         "signature": "createDrizzlePaymentManagerStore(options: {\n    db: Db;\n    tables: PaymentManagerTables;\n})"
       },
+      "createMysqlPaymentManagerTables": {
+        "kind": "function",
+        "signature": "createMysqlPaymentManagerTables(prefix?: string)"
+      },
       "createPaymentManagerTables": {
         "kind": "function",
         "signature": "createPaymentManagerTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createPgsqlPaymentManagerTables": {
+        "kind": "function",
+        "signature": "createPgsqlPaymentManagerTables(prefix?: string)"
+      },
+      "createSqlitePaymentManagerTables": {
+        "kind": "function",
+        "signature": "createSqlitePaymentManagerTables(prefix?: string)"
       }
     },
     "@eristack/files/file-manager/drizzle": {
+      "AnyFileManagerTables": {
+        "kind": "type"
+      },
       "DrizzleDialect": {
         "kind": "type"
       },
       "FileManagerTables": {
+        "kind": "type"
+      },
+      "MysqlFileManagerTables": {
+        "kind": "type"
+      },
+      "PgsqlFileManagerTables": {
+        "kind": "type"
+      },
+      "SqliteFileManagerTables": {
         "kind": "type"
       },
       "createDrizzleFileRecordStore": {
@@ -199,6 +259,18 @@
       "createFileManagerTables": {
         "kind": "function",
         "signature": "createFileManagerTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createMysqlFileManagerTables": {
+        "kind": "function",
+        "signature": "createMysqlFileManagerTables(prefix?: string)"
+      },
+      "createPgsqlFileManagerTables": {
+        "kind": "function",
+        "signature": "createPgsqlFileManagerTables(prefix?: string)"
+      },
+      "createSqliteFileManagerTables": {
+        "kind": "function",
+        "signature": "createSqliteFileManagerTables(prefix?: string)"
       },
       "fileRefColumnHelpers": {
         "kind": "function",

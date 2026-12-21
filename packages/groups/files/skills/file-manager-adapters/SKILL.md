@@ -2,7 +2,7 @@
 name: file-manager-adapters
 description: >
   @eristack/files/file-manager adapters: Drizzle tables/store, Prisma
-  createPrismaFileRecordStore (sync schema.prisma), REST + express
+  createPrismaFileRecordStore (sync schema.postgresql/sqlite.prisma), REST + express
   createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone
   and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.
 metadata:
@@ -31,12 +31,12 @@ const store = createDrizzleFileRecordStore({ db, tables });
 
 ```ts
 import { createPrismaFileRecordStore } from "@eristack/files/file-manager/prisma";
-// eristack-prisma schema sync @eristack/files/file-manager/prisma/schema.prisma
+// eristack-prisma schema sync @eristack/files/file-manager/prisma/schema.postgresql.prisma --provider postgresql
 
 const store = createPrismaFileRecordStore(prisma);
 ```
 
-`file_manager_files` matches the Drizzle adapter (`client_upload_id` idempotency included). App entity columns: `fileRefFieldLine()` / `fileRefPrismaHelpers()`.
+DDL lives in `schema/file-manager.schema.ts`; `tables.generated.ts` and `prisma/file-manager.*.prisma` are committed generator output. `file_manager_files` matches the Drizzle adapter (`client_upload_id` idempotency included). App entity columns: `fileRefFieldLine()` / `fileRefPrismaHelpers()`.
 
 Production end-to-end (Postgres + S3 + Express + Vite): read
 `packages/groups/files/docs/file-manager/wiring-production.md` after this skill.

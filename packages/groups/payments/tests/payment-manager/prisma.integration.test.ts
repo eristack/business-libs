@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,11 +16,12 @@ import {
   createPaymentManagerTables,
 } from "../../src/payment-manager/drizzle/index.js";
 import { createPrismaPaymentManagerStore } from "../../src/payment-manager/prisma/index.js";
+import { generateEntityId } from "@eristack/primitives/entity-id";
 import { createMemoryPaymentDriver } from "../../src/payment-manager/testing/index.js";
 
 const PAYMENT_MANAGER_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/payment-manager.prisma",
+  "../../prisma/payment-manager.sqlite.prisma",
 );
 
 const DDL = [
@@ -113,9 +114,9 @@ describe.skipIf(!canUsePrisma())("payment-manager prisma integration", () => {
     });
 
     const results = await Promise.all(
-      Array.from({ length: 6 }, (_, i) =>
+      Array.from({ length: 6 }, () =>
         store.appendGatewayEvent({
-          id: `evt-${i}`,
+          id: generateEntityId(),
           gateway: "memory",
           eventType: "test",
           gatewayEventId: "gw-evt-dup",
@@ -126,6 +127,55 @@ describe.skipIf(!canUsePrisma())("payment-manager prisma integration", () => {
     );
     expect(new Set(results.map((r) => r.id)).size).toBe(1);
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads intents written by the Drizzle adapter in the same schema", async () => {
+        client = await createPrismaSqliteTestClient({ fragments: [PAYMENT_MANAGER_FRAGMENT] });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+        const db = drizzle(pool);
+
+        try {
+          const tables = createPaymentManagerTables("pgsql");
+          const drizzlePm = createPaymentManager({
+            store: createDrizzlePaymentManagerStore({ db, tables }),
+            drivers: { memory: createMemoryPaymentDriver("memory") },
+          });
+          const intent = await drizzlePm.createIntent({
+            gateway: "memory",
+            amount: { currency: "USD", amount: "42.00" },
+            idempotencyKey: "pg-cross-orm",
+            ownerId: "pg-owner",
+          });
+
+          const prismaStore = createPrismaPaymentManagerStore(client.prisma);
+          const loaded = await prismaStore.findIntentByIdempotencyKey("memory", "pg-cross-orm");
+          expect(loaded?.id).toBe(intent.id);
+          expect(loaded?.amount).toEqual({ currency: "USD", amount: "42.00" });
+          expect(loaded?.ownerId).toBe("pg-owner");
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 
   describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
     it("reads intents written by the Drizzle adapter", async () => {

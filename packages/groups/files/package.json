@@ -50,7 +50,8 @@
         "default": "./dist/file-manager/prisma/index.cjs"
       }
     },
-    "./file-manager/prisma/schema.prisma": "./prisma/file-manager.prisma",
+    "./file-manager/prisma/schema.sqlite.prisma": "./prisma/file-manager.sqlite.prisma",
+    "./file-manager/prisma/schema.postgresql.prisma": "./prisma/file-manager.postgresql.prisma",
     "./file-manager/rest": {
       "import": {
         "types": "./dist/file-manager/rest/index.d.ts",
@@ -238,6 +239,7 @@
     "@types/react": "^19.3.4",
     "@types/supertest": "^7.2.1",
     "drizzle-orm": "^0.45.4",
+    "pg": "^8.16.3",
     "express": "^5.3.0",
     "react": "^19.3.1",
     "reflect-metadata": "^0.2.2",

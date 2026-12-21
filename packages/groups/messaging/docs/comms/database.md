@@ -14,11 +14,14 @@ const tables = createCommsTables("pgsql", "comms");
 const store = createDrizzleCommsStore({ db, tables });
 ```
 
+Table DDL is defined in `schema/comms.schema.ts` and generated into `src/comms/drizzle/tables.generated.ts`. Run `eristack-schema generate` in this package after editing definitions (do not hand-edit generated files).
+
 ## Prisma (ORM-first)
 
 ```bash
 pnpm add @eristack/messaging/comms/prisma @eristack/prisma
-eristack-prisma schema sync @eristack/messaging/comms/prisma/schema.prisma
+pnpm exec eristack-prisma schema sync @eristack/messaging/comms/prisma/schema.sqlite.prisma
+pnpm exec eristack-prisma schema sync @eristack/messaging/comms/prisma/schema.postgresql.prisma --provider postgresql
 pnpm exec prisma generate
 ```
 
@@ -27,6 +30,8 @@ import { createPrismaCommsStore } from "@eristack/messaging/comms/prisma";
 
 const store = createPrismaCommsStore(prisma);
 ```
+
+Published fragments: `schema.sqlite.prisma` and `schema.postgresql.prisma` (generated from the same definitions). Prisma uses `DateTime` columns; the store normalises to ISO strings at the port. Postgres primary keys are `uuid`.
 
 Table and column names (`comms_messages`, `idempotency_key`, …) match the Drizzle adapter — migrate between ORMs without renames. App schema owns `generator` / `datasource`; this package ships model fragments only.
 
@@ -38,4 +43,3 @@ Table and column names (`comms_messages`, `idempotency_key`, …) match the Driz
 Message statuses: `queued`, `sent`, `delivered`, `failed`, `bounced`.
 
 Unit tests: `@eristack/messaging/comms/testing` memory store. SQL path: `tests/comms/drizzle.integration.test.ts` and `tests/comms/prisma.integration.test.ts` (integration profile).
-

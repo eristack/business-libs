@@ -26,7 +26,8 @@ const store = createDrizzleCommsStore({ db, tables });
 
 ```ts
 import { createPrismaCommsStore } from "@eristack/messaging/comms/prisma";
-// eristack-prisma schema sync @eristack/messaging/comms/prisma/schema.prisma
+// eristack-prisma schema sync @eristack/messaging/comms/prisma/schema.sqlite.prisma
+// eristack-prisma schema sync @eristack/messaging/comms/prisma/schema.postgresql.prisma --provider postgresql
 
 const store = createPrismaCommsStore(prisma);
 ```

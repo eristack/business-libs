@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c834a023ff5e807e",
+  "generatedAt": "563255994cfe6232",
   "packages": [
     {
       "name": "@eristack/access",
@@ -454,7 +454,8 @@ export const catalog = {
         "file-manager/express",
         "file-manager/nest",
         "file-manager/prisma",
-        "file-manager/prisma/schema.prisma",
+        "file-manager/prisma/schema.postgresql.prisma",
+        "file-manager/prisma/schema.sqlite.prisma",
         "file-manager/react",
         "file-manager/rest",
         "file-manager/s3",
@@ -468,7 +469,7 @@ export const catalog = {
           "id": "file-manager-adapters",
           "name": "file-manager-adapters",
           "packageName": "@eristack/files",
-          "description": "@eristack/files/file-manager adapters: Drizzle tables/store, Prisma createPrismaFileRecordStore (sync schema.prisma), REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
+          "description": "@eristack/files/file-manager adapters: Drizzle tables/store, Prisma createPrismaFileRecordStore (sync schema.postgresql/sqlite.prisma), REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#file-manager-adapters"
         },
@@ -570,7 +571,8 @@ export const catalog = {
         "comms/nest",
         "comms/postmark",
         "comms/prisma",
-        "comms/prisma/schema.prisma",
+        "comms/prisma/schema.postgresql.prisma",
+        "comms/prisma/schema.sqlite.prisma",
         "comms/resend",
         "comms/rest",
         "comms/sendgrid",
@@ -619,7 +621,8 @@ export const catalog = {
         "payment-manager/express",
         "payment-manager/nest",
         "payment-manager/prisma",
-        "payment-manager/prisma/schema.prisma",
+        "payment-manager/prisma/schema.postgresql.prisma",
+        "payment-manager/prisma/schema.sqlite.prisma",
         "payment-manager/react",
         "payment-manager/rest",
         "payment-manager/stripe",

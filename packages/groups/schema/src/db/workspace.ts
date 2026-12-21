@@ -2,6 +2,9 @@ import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { CONFIG_BASENAMES } from "./config-load.js";
 
+/** Build output and test trees never hold real package configs. */
+const SKIPPED_DIRS = new Set(["node_modules", "dist", ".git", "tests", "fixtures"]);
+
 export function discoverSchemaConfigPaths(rootDir: string): string[] {
   const found: string[] = [];
   const packagesDir = path.join(rootDir, "packages");
@@ -17,7 +20,7 @@ function walkForConfigs(dir: string, found: string[]): void {
     return;
   }
   for (const name of entries) {
-    if (name === "node_modules" || name === "dist" || name === ".git") continue;
+    if (SKIPPED_DIRS.has(name)) continue;
     const full = path.join(dir, name);
     let st;
     try {

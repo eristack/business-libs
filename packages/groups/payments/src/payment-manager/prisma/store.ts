@@ -7,6 +7,7 @@ import type {
   PaymentIntentStatus,
   PaymentManagerStore,
 } from "../core/types.js";
+import { dateFromIso, isoFromPrisma } from "./prisma-datetime.js";
 
 export type EristackPaymentManagerPaymentIntentRow = {
   id: string;
@@ -32,6 +33,11 @@ export type EristackPaymentManagerGatewayEventRow = {
   receivedAt: string;
 };
 
+type PrismaIntentTimestamps = {
+  createdAt: Date | string;
+  updatedAt: Date | string;
+};
+
 export type EristackPaymentManagerPaymentIntentDelegate = {
   findFirst(args: {
     where:
@@ -42,33 +48,40 @@ export type EristackPaymentManagerPaymentIntentDelegate = {
     orderBy?: { createdAt: "desc" };
     take?: number;
     skip?: number;
-  }): Promise<EristackPaymentManagerPaymentIntentRow | null>;
+  }): Promise<(EristackPaymentManagerPaymentIntentRow & PrismaIntentTimestamps) | null>;
   findMany(args: {
     where?: { ownerId?: string; status?: string };
     orderBy?: { createdAt: "desc" };
     take?: number;
     skip?: number;
-  }): Promise<EristackPaymentManagerPaymentIntentRow[]>;
+  }): Promise<(EristackPaymentManagerPaymentIntentRow & PrismaIntentTimestamps)[]>;
   create(args: {
-    data: EristackPaymentManagerPaymentIntentRow;
-  }): Promise<EristackPaymentManagerPaymentIntentRow>;
+    data: Omit<EristackPaymentManagerPaymentIntentRow, "createdAt" | "updatedAt"> &
+      PrismaIntentTimestamps;
+  }): Promise<EristackPaymentManagerPaymentIntentRow & PrismaIntentTimestamps>;
   update(args: {
     where: { id: string };
-    data: Partial<EristackPaymentManagerPaymentIntentRow>;
-  }): Promise<EristackPaymentManagerPaymentIntentRow>;
+    data: Partial<
+      Omit<EristackPaymentManagerPaymentIntentRow, "createdAt" | "updatedAt">
+    > & {
+      updatedAt?: Date | string;
+    };
+  }): Promise<EristackPaymentManagerPaymentIntentRow & PrismaIntentTimestamps>;
 };
 
 export type EristackPaymentManagerGatewayEventDelegate = {
   findFirst(args: {
     where: { gateway: string; gatewayEventId: string };
-  }): Promise<EristackPaymentManagerGatewayEventRow | null>;
+  }): Promise<(EristackPaymentManagerGatewayEventRow & { receivedAt: Date | string }) | null>;
   create(args: {
-    data: EristackPaymentManagerGatewayEventRow;
-  }): Promise<EristackPaymentManagerGatewayEventRow>;
+    data: Omit<EristackPaymentManagerGatewayEventRow, "receivedAt"> & {
+      receivedAt: Date | string;
+    };
+  }): Promise<EristackPaymentManagerGatewayEventRow & { receivedAt: Date | string }>;
   findMany(args: {
     where: { intentId: string };
     orderBy: { receivedAt: "desc" };
-  }): Promise<EristackPaymentManagerGatewayEventRow[]>;
+  }): Promise<(EristackPaymentManagerGatewayEventRow & { receivedAt: Date | string })[]>;
 };
 
 export type PaymentManagerPrismaClient = PrismaClientLike & {
@@ -93,6 +106,38 @@ function parseMetadata(json: string | null | undefined): Record<string, string> 
     if (typeof value === "string") out[key] = value;
   }
   return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function intentRowFromPrisma(
+  row: EristackPaymentManagerPaymentIntentRow & PrismaIntentTimestamps,
+): EristackPaymentManagerPaymentIntentRow {
+  return {
+    id: row.id,
+    status: row.status,
+    gateway: row.gateway,
+    idempotencyKey: row.idempotencyKey,
+    amountJson: row.amountJson,
+    gatewayIntentId: row.gatewayIntentId,
+    clientSecret: row.clientSecret,
+    metadataJson: row.metadataJson,
+    ownerId: row.ownerId,
+    createdAt: isoFromPrisma(row.createdAt) ?? "",
+    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+  };
+}
+
+function eventRowFromPrisma(
+  row: EristackPaymentManagerGatewayEventRow & { receivedAt: Date | string },
+): EristackPaymentManagerGatewayEventRow {
+  return {
+    id: row.id,
+    gateway: row.gateway,
+    eventType: row.eventType,
+    gatewayEventId: row.gatewayEventId,
+    payloadJson: row.payloadJson,
+    intentId: row.intentId,
+    receivedAt: isoFromPrisma(row.receivedAt) ?? "",
+  };
 }
 
 function intentRowToRecord(row: EristackPaymentManagerPaymentIntentRow): PaymentIntent {
@@ -132,22 +177,23 @@ export function createPrismaPaymentManagerStore(
     async insertIntent(record) {
       const createdAt = record.createdAt ?? now();
       const updatedAt = record.updatedAt ?? createdAt;
-      const row: EristackPaymentManagerPaymentIntentRow = {
-        id: record.id,
-        status: record.status,
-        gateway: record.gateway,
-        idempotencyKey: record.idempotencyKey,
-        amountJson: JSON.stringify(record.amount),
-        gatewayIntentId: record.gatewayIntentId ?? null,
-        clientSecret: record.clientSecret ?? null,
-        metadataJson: record.metadata ? JSON.stringify(record.metadata) : null,
-        ownerId: record.ownerId ?? null,
-        createdAt,
-        updatedAt,
-      };
       try {
-        const created = await prisma.eristackPaymentManagerPaymentIntent.create({ data: row });
-        return intentRowToRecord(created);
+        const created = await prisma.eristackPaymentManagerPaymentIntent.create({
+          data: {
+            id: record.id,
+            status: record.status,
+            gateway: record.gateway,
+            idempotencyKey: record.idempotencyKey,
+            amountJson: JSON.stringify(record.amount),
+            gatewayIntentId: record.gatewayIntentId ?? null,
+            clientSecret: record.clientSecret ?? null,
+            metadataJson: record.metadata ? JSON.stringify(record.metadata) : null,
+            ownerId: record.ownerId ?? null,
+            createdAt: dateFromIso(createdAt)!,
+            updatedAt: dateFromIso(updatedAt)!,
+          },
+        });
+        return intentRowToRecord(intentRowFromPrisma(created));
       } catch (err) {
         if (isStoreUniqueViolation(err)) throw err;
         throw err;
@@ -172,31 +218,31 @@ export function createPrismaPaymentManagerStore(
           clientSecret: updated.clientSecret ?? null,
           metadataJson: updated.metadata ? JSON.stringify(updated.metadata) : null,
           ownerId: updated.ownerId ?? null,
-          updatedAt: updated.updatedAt,
+          updatedAt: dateFromIso(updated.updatedAt)!,
         },
       });
-      return intentRowToRecord(row);
+      return intentRowToRecord(intentRowFromPrisma(row));
     },
 
     async getIntentById(id) {
       const row = await prisma.eristackPaymentManagerPaymentIntent.findFirst({
         where: { id },
       });
-      return row ? intentRowToRecord(row) : null;
+      return row ? intentRowToRecord(intentRowFromPrisma(row)) : null;
     },
 
     async findIntentByGatewayIntentId(gateway, gatewayIntentId) {
       const row = await prisma.eristackPaymentManagerPaymentIntent.findFirst({
         where: { gateway, gatewayIntentId },
       });
-      return row ? intentRowToRecord(row) : null;
+      return row ? intentRowToRecord(intentRowFromPrisma(row)) : null;
     },
 
     async findIntentByIdempotencyKey(gateway, idempotencyKey) {
       const row = await prisma.eristackPaymentManagerPaymentIntent.findFirst({
         where: { gateway, idempotencyKey },
       });
-      return row ? intentRowToRecord(row) : null;
+      return row ? intentRowToRecord(intentRowFromPrisma(row)) : null;
     },
 
     async listIntents(input) {
@@ -209,30 +255,31 @@ export function createPrismaPaymentManagerStore(
         take: input?.limit ?? 100,
         skip: input?.offset ?? 0,
       });
-      return rows.map((row) => intentRowToRecord(row));
+      return rows.map((row) => intentRowToRecord(intentRowFromPrisma(row)));
     },
 
     async findGatewayEventByGatewayEventId(gateway, gatewayEventId) {
       const row = await prisma.eristackPaymentManagerGatewayEvent.findFirst({
         where: { gateway, gatewayEventId },
       });
-      return row ? eventRowToRecord(row) : null;
+      return row ? eventRowToRecord(eventRowFromPrisma(row)) : null;
     },
 
     async appendGatewayEvent(event) {
       const receivedAt = event.receivedAt ?? now();
-      const row: EristackPaymentManagerGatewayEventRow = {
-        id: event.id,
-        gateway: event.gateway,
-        eventType: event.eventType,
-        gatewayEventId: event.gatewayEventId ?? null,
-        payloadJson: event.payloadJson,
-        intentId: event.intentId ?? null,
-        receivedAt,
-      };
       try {
-        const created = await prisma.eristackPaymentManagerGatewayEvent.create({ data: row });
-        return eventRowToRecord(created);
+        const created = await prisma.eristackPaymentManagerGatewayEvent.create({
+          data: {
+            id: event.id,
+            gateway: event.gateway,
+            eventType: event.eventType,
+            gatewayEventId: event.gatewayEventId ?? null,
+            payloadJson: event.payloadJson,
+            intentId: event.intentId ?? null,
+            receivedAt: dateFromIso(receivedAt)!,
+          },
+        });
+        return eventRowToRecord(eventRowFromPrisma(created));
       } catch (err) {
         if (isStoreUniqueViolation(err) && event.gatewayEventId) {
           const dup = await this.findGatewayEventByGatewayEventId(
@@ -250,7 +297,7 @@ export function createPrismaPaymentManagerStore(
         where: { intentId },
         orderBy: { receivedAt: "desc" },
       });
-      return rows.map((row) => eventRowToRecord(row));
+      return rows.map((row) => eventRowToRecord(eventRowFromPrisma(row)));
     },
   };
 }

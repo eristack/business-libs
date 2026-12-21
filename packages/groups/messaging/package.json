@@ -110,7 +110,8 @@
         "default": "./dist/comms/prisma/index.cjs"
       }
     },
-    "./comms/prisma/schema.prisma": "./prisma/comms.prisma",
+    "./comms/prisma/schema.sqlite.prisma": "./prisma/comms.sqlite.prisma",
+    "./comms/prisma/schema.postgresql.prisma": "./prisma/comms.postgresql.prisma",
     "./comms/rest": {
       "import": {
         "types": "./dist/comms/rest/index.d.ts",
@@ -239,6 +240,7 @@
     "@types/supertest": "^7.2.1",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
+    "pg": "^8.16.3",
     "express": "^5.3.0",
     "supertest": "^7.3.2",
     "tsup": "catalog:",

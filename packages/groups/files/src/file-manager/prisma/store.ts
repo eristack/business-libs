@@ -2,6 +2,7 @@ import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
 import { isFileUniqueViolation } from "../core/duplicate-upload.js";
 import { parseFileRef, serializeFileRef } from "../core/file-ref.js";
 import type { FileRecordStore, FileStatus, StoredFile } from "../core/types.js";
+import { dateFromIso, isoFromPrisma } from "./prisma-datetime.js";
 
 export type EristackFileManagerFileRow = {
   id: string;
@@ -31,12 +32,27 @@ export type EristackFileManagerFileDelegate = {
     take?: number;
     skip?: number;
   }): Promise<EristackFileManagerFileRow[]>;
-  create(args: { data: EristackFileManagerFileRow }): Promise<EristackFileManagerFileRow>;
+  create(args: {
+    data: {
+      id: string;
+      status: string;
+      namespace: string;
+      ownerId: string | null;
+      clientUploadId: string | null;
+      refJson: string;
+      createdAt: Date | string;
+      updatedAt: Date | string;
+      readyAt: Date | string | null;
+    };
+  }): Promise<EristackFileManagerFileRow>;
   update(args: {
     where: { id: string };
-    data: Partial<
-      Pick<EristackFileManagerFileRow, "status" | "refJson" | "readyAt" | "updatedAt">
-    >;
+    data: Partial<{
+      status: string;
+      refJson: string;
+      readyAt: Date | string | null;
+      updatedAt: Date | string;
+    }>;
   }): Promise<EristackFileManagerFileRow>;
 };
 
@@ -46,6 +62,30 @@ export type FileManagerPrismaClient = PrismaClientLike & {
 
 function isStoreUniqueViolation(err: unknown): boolean {
   return isUniqueViolation(err) || isFileUniqueViolation(err);
+}
+
+function rowFromPrisma(row: {
+  id: string;
+  status: string;
+  namespace: string;
+  ownerId: string | null;
+  clientUploadId: string | null;
+  refJson: string;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+  readyAt: Date | string | null;
+}): EristackFileManagerFileRow {
+  return {
+    id: row.id,
+    status: row.status,
+    namespace: row.namespace,
+    ownerId: row.ownerId,
+    clientUploadId: row.clientUploadId,
+    refJson: row.refJson,
+    createdAt: isoFromPrisma(row.createdAt) ?? "",
+    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+    readyAt: isoFromPrisma(row.readyAt),
+  };
 }
 
 function rowToStored(row: EristackFileManagerFileRow): StoredFile {
@@ -72,26 +112,27 @@ export function createPrismaFileRecordStore(
       const row = await prisma.eristackFileManagerFile.findFirst({
         where: { namespace, clientUploadId },
       });
-      return row ? rowToStored(row) : null;
+      return row ? rowToStored(rowFromPrisma(row)) : null;
     },
 
     async insert(record) {
       const createdAt = record.createdAt ?? now();
       const updatedAt = record.updatedAt ?? createdAt;
-      const data: EristackFileManagerFileRow = {
-        id: record.id,
-        status: record.status,
-        namespace: record.namespace,
-        ownerId: record.ownerId ?? null,
-        clientUploadId: record.clientUploadId ?? null,
-        refJson: serializeFileRef(record.ref),
-        createdAt,
-        updatedAt,
-        readyAt: record.readyAt ?? null,
-      };
       try {
-        const row = await prisma.eristackFileManagerFile.create({ data });
-        return rowToStored(row);
+        const row = await prisma.eristackFileManagerFile.create({
+          data: {
+            id: record.id,
+            status: record.status,
+            namespace: record.namespace,
+            ownerId: record.ownerId ?? null,
+            clientUploadId: record.clientUploadId ?? null,
+            refJson: serializeFileRef(record.ref),
+            createdAt: dateFromIso(createdAt)!,
+            updatedAt: dateFromIso(updatedAt)!,
+            readyAt: record.readyAt != null ? dateFromIso(record.readyAt)! : null,
+          },
+        });
+        return rowToStored(rowFromPrisma(row));
       } catch (err) {
         if (isStoreUniqueViolation(err)) throw err;
         throw err;
@@ -112,16 +153,16 @@ export function createPrismaFileRecordStore(
         data: {
           status: updated.status,
           refJson: serializeFileRef(updated.ref),
-          readyAt: updated.readyAt ?? null,
-          updatedAt: updated.updatedAt,
+          readyAt: updated.readyAt != null ? dateFromIso(updated.readyAt)! : null,
+          updatedAt: dateFromIso(updated.updatedAt)!,
         },
       });
-      return rowToStored(row);
+      return rowToStored(rowFromPrisma(row));
     },
 
     async getById(id) {
       const row = await prisma.eristackFileManagerFile.findFirst({ where: { id } });
-      return row ? rowToStored(row) : null;
+      return row ? rowToStored(rowFromPrisma(row)) : null;
     },
 
     async list(input) {
@@ -134,7 +175,7 @@ export function createPrismaFileRecordStore(
         take: input?.limit ?? 100,
         skip: input?.offset ?? 0,
       });
-      return rows.map((row) => rowToStored(row));
+      return rows.map((row) => rowToStored(rowFromPrisma(row)));
     },
   };
 }

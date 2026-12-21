@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,7 +23,7 @@ import {
 
 const FILE_MANAGER_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/file-manager.prisma",
+  "../../prisma/file-manager.sqlite.prisma",
 );
 
 const DDL = [
@@ -123,6 +123,59 @@ describe.skipIf(!canUsePrisma())("file-manager prisma integration", () => {
     const ids = new Set(sessions.map((s) => s.fileId));
     expect(ids.size).toBe(1);
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads files written by the Drizzle adapter in the same schema", async () => {
+        client = await createPrismaSqliteTestClient({ fragments: [FILE_MANAGER_FRAGMENT] });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+        const db = drizzle(pool);
+
+        try {
+          const tables = createFileManagerTables("pgsql");
+          const driver = createMemoryStorageDriver();
+          const drizzleFiles = createFileManager({
+            driver,
+            store: createDrizzleFileRecordStore({ db, tables }),
+          });
+          const session = await drizzleFiles.beginPresignedUpload({
+            originalName: "pg-cross.txt",
+            mimeType: "text/plain",
+            sizeBytes: 1,
+            namespace: "pg-cross",
+            clientUploadId: "pg-cross-upload-1",
+          });
+
+          const prismaStore = createPrismaFileRecordStore(client.prisma);
+          const byClient = await prismaStore.findByClientUploadId(
+            "pg-cross",
+            "pg-cross-upload-1",
+          );
+          expect(byClient?.id).toBe(session.fileId);
+          expect(byClient?.status).toBe("pending");
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 
   describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
     it("reads rows written by the Drizzle adapter", async () => {

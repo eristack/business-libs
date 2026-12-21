@@ -1169,24 +1169,12 @@ entries:
     new: "@eristack/files/file-manager/prisma"
     status: unchanged
     tiga_used: null
-  - old: "@eristack/files/file-manager/prisma/schema.prisma"
-    new: "@eristack/files/file-manager/prisma/schema.prisma"
-    status: unchanged
-    tiga_used: null
   - old: "@eristack/messaging/comms/prisma"
     new: "@eristack/messaging/comms/prisma"
     status: unchanged
     tiga_used: null
-  - old: "@eristack/messaging/comms/prisma/schema.prisma"
-    new: "@eristack/messaging/comms/prisma/schema.prisma"
-    status: unchanged
-    tiga_used: null
   - old: "@eristack/payments/payment-manager/prisma"
     new: "@eristack/payments/payment-manager/prisma"
-    status: unchanged
-    tiga_used: null
-  - old: "@eristack/payments/payment-manager/prisma/schema.prisma"
-    new: "@eristack/payments/payment-manager/prisma/schema.prisma"
     status: unchanged
     tiga_used: null
   - old: "@eristack/primitives/entity-id/prisma"
@@ -1283,5 +1271,29 @@ entries:
     tiga_used: null
   - old: "@eristack/runtime/store/prisma/schema.sqlite.prisma"
     new: "@eristack/runtime/store/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma/schema.postgresql.prisma"
+    new: "@eristack/files/file-manager/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma/schema.sqlite.prisma"
+    new: "@eristack/files/file-manager/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma/schema.postgresql.prisma"
+    new: "@eristack/messaging/comms/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma/schema.sqlite.prisma"
+    new: "@eristack/messaging/comms/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma"
+    new: "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma"
+    new: "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma"
     status: unchanged
     tiga_used: null

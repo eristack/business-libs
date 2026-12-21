@@ -1472,7 +1472,8 @@
         "./file-manager/express",
         "./file-manager/nest",
         "./file-manager/prisma",
-        "./file-manager/prisma/schema.prisma",
+        "./file-manager/prisma/schema.postgresql.prisma",
+        "./file-manager/prisma/schema.sqlite.prisma",
         "./file-manager/react",
         "./file-manager/rest",
         "./file-manager/s3",
@@ -1754,7 +1755,8 @@
         "./comms/nest",
         "./comms/postmark",
         "./comms/prisma",
-        "./comms/prisma/schema.prisma",
+        "./comms/prisma/schema.postgresql.prisma",
+        "./comms/prisma/schema.sqlite.prisma",
         "./comms/resend",
         "./comms/rest",
         "./comms/sendgrid",
@@ -1856,7 +1858,8 @@
         "./payment-manager/express",
         "./payment-manager/nest",
         "./payment-manager/prisma",
-        "./payment-manager/prisma/schema.prisma",
+        "./payment-manager/prisma/schema.postgresql.prisma",
+        "./payment-manager/prisma/schema.sqlite.prisma",
         "./payment-manager/react",
         "./payment-manager/rest",
         "./payment-manager/stripe",
@@ -3675,11 +3678,11 @@
   ],
   "stats": {
     "packages": 18,
-    "subpaths": 314,
+    "subpaths": 317,
     "docPages": 404,
     "skills": 118,
-    "mappedSpecifiers": 321,
-    "changesets": 29
+    "mappedSpecifiers": 324,
+    "changesets": 32
   },
   "mapping": [
     {
@@ -4338,8 +4341,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/files/file-manager/prisma/schema.prisma",
-      "new": "@eristack/files/file-manager/prisma/schema.prisma",
+      "old": "@eristack/files/file-manager/prisma/schema.postgresql.prisma",
+      "new": "@eristack/files/file-manager/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/files/file-manager/prisma/schema.sqlite.prisma",
+      "new": "@eristack/files/file-manager/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -4613,8 +4621,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/messaging/comms/prisma/schema.prisma",
-      "new": "@eristack/messaging/comms/prisma/schema.prisma",
+      "old": "@eristack/messaging/comms/prisma/schema.postgresql.prisma",
+      "new": "@eristack/messaging/comms/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/messaging/comms/prisma/schema.sqlite.prisma",
+      "new": "@eristack/messaging/comms/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -4833,8 +4846,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/payments/payment-manager/prisma/schema.prisma",
-      "new": "@eristack/payments/payment-manager/prisma/schema.prisma",
+      "old": "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma",
+      "new": "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma",
+      "new": "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {

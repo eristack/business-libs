@@ -117,3 +117,6 @@ Findings: Prisma adapter-pg returns timestamptz shifted by the host UTC offset (
 | 34b | runtime migration (batch 1) | in 119,668 / out 26,740; cache 5,619,584 |
 | 35 | generator bug fixes (import specifiers, unused imports, parity resolution), removal of 34b workarounds | in 78,663 / out 14,523; cache 1,889,792 |
 Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals off, relative cross-package import); rerun every claimed green (a missing import slipped through).
+| 36 messaging | comms migration | in 76,595 / out 16,760; cache 2,057,216 |
+| 36 payments | payment-manager migration | in 78,273 / out 14,413; cache 2,245,888 |
+| 36 files | file-manager migration | in 67,869 / out 12,021; cache 1,730,688 |

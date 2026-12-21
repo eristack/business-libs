@@ -168,7 +168,7 @@ tanstackIntent:
     for: "@eristack/drizzle/kit-helpers eristackProdPostgresConfig(schema) / eristackTestSqliteConfig(schema) / defineEristackDrizzleConfig({ dialect, schema, out, dbCredentialsEnv?, migrationsFolder? }) —"
   - id: "@eristack/files#file-manager-adapters"
     run: "pnpm exec intent load @eristack/files#file-manager-adapters"
-    for: "@eristack/files/file-manager adapters: Drizzle tables/store, Prisma createPrismaFileRecordStore (sync schema.prisma), REST + express createFileManagerRouter, client uploadViaPresign, react"
+    for: "@eristack/files/file-manager adapters: Drizzle tables/store, Prisma createPrismaFileRecordStore (sync schema.postgresql/sqlite.prisma), REST + express createFileManagerRouter, client"
   - id: "@eristack/files#file-manager-core"
     run: "pnpm exec intent load @eristack/files#file-manager-core"
     for: "Pure @eristack/files/file-manager: createFileManager, FileRef JSON for DB columns, presigned upload sessions, server uploadFromServer, resolveDownloadUrl (inline GET by default; pass downloadFilename"

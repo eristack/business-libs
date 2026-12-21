@@ -35,11 +35,15 @@ const tables = createPaymentManagerTables("pgsql", "payment_manager");
 const store = createDrizzlePaymentManagerStore({ db, tables });
 ```
 
+## Schema source
+
+Canonical DDL lives in `schema/payment-manager.schema.ts`. Run `node packages/groups/schema/dist/cli.js generate --cwd packages/groups/payments` after edits (commits `src/payment-manager/drizzle/tables.generated.ts` and `prisma/payment-manager.{postgresql,sqlite}.prisma` — do not edit generated files by hand).
+
 ## Prisma
 
 ```bash
 pnpm add @eristack/payments/payment-manager/prisma @eristack/prisma
-eristack-prisma schema sync @eristack/payments/payment-manager/prisma/schema.prisma
+pnpm exec eristack-prisma schema sync @eristack/payments/payment-manager/prisma/schema.postgresql.prisma --provider postgresql
 pnpm exec prisma generate
 ```
 
