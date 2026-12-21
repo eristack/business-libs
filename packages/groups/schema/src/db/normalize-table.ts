@@ -16,6 +16,8 @@ export interface TableDef<C extends Record<string, AnyFieldBuilder> = Record<str
   readonly name: string;
   readonly columns: C;
   readonly primaryKey?: readonly string[];
+  readonly noPrimaryKey?: true;
+  readonly prismaIdentifier?: readonly string[];
   readonly indexes?: readonly IndexDef[];
   readonly description?: string;
 }
@@ -143,7 +145,34 @@ export function normalizeTable(
     return prop;
   };
 
-  const tableLevelPk = def.primaryKey !== undefined && def.primaryKey.length > 0;
+  const tableLevelPkDeclared = def.primaryKey !== undefined;
+  const tableLevelPk = tableLevelPkDeclared && def.primaryKey!.length > 0;
+
+  if (def.prismaIdentifier !== undefined && def.noPrimaryKey !== true) {
+    schemaError(
+      SchemaDefinitionErrorCode.PRISMA_IDENTIFIER_REQUIRES_NO_PRIMARY_KEY,
+      "prismaIdentifier is only allowed with noPrimaryKey: true",
+      `${basePath}.prismaIdentifier`,
+    );
+  }
+
+  if (def.noPrimaryKey === true) {
+    if (columnLevelPk || tableLevelPkDeclared) {
+      schemaError(
+        SchemaDefinitionErrorCode.NO_PRIMARY_KEY_CONFLICT,
+        "noPrimaryKey cannot be combined with column .primaryKey() or table primaryKey",
+        basePath,
+      );
+    }
+    if (def.prismaIdentifier === undefined || def.prismaIdentifier.length === 0) {
+      schemaError(
+        SchemaDefinitionErrorCode.NO_PRIMARY_KEY_NEEDS_PRISMA_IDENTIFIER,
+        "noPrimaryKey tables must declare prismaIdentifier",
+        `${basePath}.prismaIdentifier`,
+      );
+    }
+  }
+
   if (columnLevelPk && tableLevelPk) {
     schemaError(
       SchemaDefinitionErrorCode.BOTH_PRIMARY_KEY_MODES,
@@ -153,41 +182,70 @@ export function normalizeTable(
   }
 
   let primaryKey: string[];
-  if (tableLevelPk) {
-    primaryKey = def.primaryKey!.map((p) => resolveColumn(p, `${basePath}.primaryKey`));
+  let prismaIdentifier: string[] | null;
+
+  if (def.noPrimaryKey === true) {
+    primaryKey = [];
+    const idPath = `${basePath}.prismaIdentifier`;
+    const idSeen = new Set<string>();
+    prismaIdentifier = def.prismaIdentifier!.map((p) => {
+      const resolved = resolveColumn(p, idPath);
+      if (idSeen.has(resolved)) {
+        schemaError(
+          SchemaDefinitionErrorCode.DUPLICATE_PROPERTY_NAME,
+          `Duplicate prismaIdentifier column: ${resolved}`,
+          idPath,
+        );
+      }
+      idSeen.add(resolved);
+      const col = columns.find((c) => c.propertyName === resolved)!;
+      if (col.nullable) {
+        schemaError(
+          SchemaDefinitionErrorCode.NULLABLE_PRIMARY_KEY,
+          `prismaIdentifier column cannot be nullable: ${resolved}`,
+          idPath,
+        );
+      }
+      return resolved;
+    });
   } else {
-    primaryKey = columns.filter((c) => c.primaryKey).map((c) => c.propertyName);
-  }
+    prismaIdentifier = null;
+    if (tableLevelPk) {
+      primaryKey = def.primaryKey!.map((p) => resolveColumn(p, `${basePath}.primaryKey`));
+    } else {
+      primaryKey = columns.filter((c) => c.primaryKey).map((c) => c.propertyName);
+    }
 
-  if (primaryKey.length === 0) {
-    schemaError(
-      SchemaDefinitionErrorCode.NO_PRIMARY_KEY,
-      "Table must declare a primary key",
-      basePath,
-    );
-  }
-
-  const pkSeen = new Set<string>();
-  const pkSet = new Set<string>();
-  for (const pkCol of primaryKey) {
-    if (pkSeen.has(pkCol)) {
+    if (primaryKey.length === 0) {
       schemaError(
-        SchemaDefinitionErrorCode.DUPLICATE_PROPERTY_NAME,
-        `Duplicate primary key column: ${pkCol}`,
-        `${basePath}.primaryKey`,
+        SchemaDefinitionErrorCode.NO_PRIMARY_KEY,
+        "Table must declare a primary key",
+        basePath,
       );
     }
-    pkSeen.add(pkCol);
-    pkSet.add(pkCol);
-    const col = columns.find((c) => c.propertyName === pkCol)!;
-    if (col.nullable) {
-      schemaError(
-        SchemaDefinitionErrorCode.NULLABLE_PRIMARY_KEY,
-        `Primary key column cannot be nullable: ${pkCol}`,
-        `${basePath}.primaryKey`,
-      );
+
+    const pkSeen = new Set<string>();
+    for (const pkCol of primaryKey) {
+      if (pkSeen.has(pkCol)) {
+        schemaError(
+          SchemaDefinitionErrorCode.DUPLICATE_PROPERTY_NAME,
+          `Duplicate primary key column: ${pkCol}`,
+          `${basePath}.primaryKey`,
+        );
+      }
+      pkSeen.add(pkCol);
+      const col = columns.find((c) => c.propertyName === pkCol)!;
+      if (col.nullable) {
+        schemaError(
+          SchemaDefinitionErrorCode.NULLABLE_PRIMARY_KEY,
+          `Primary key column cannot be nullable: ${pkCol}`,
+          `${basePath}.primaryKey`,
+        );
+      }
     }
   }
+
+  const pkSet = new Set(primaryKey);
 
   const indexes: IndexIR[] = [];
   const indexNames = new Set<string>();
@@ -239,6 +297,7 @@ export function normalizeTable(
     ...(def.description !== undefined ? { description: def.description } : {}),
     columns: columnsWithPk,
     primaryKey,
+    prismaIdentifier,
     indexes,
   };
 }

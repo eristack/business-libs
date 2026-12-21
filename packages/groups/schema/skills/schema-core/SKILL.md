@@ -83,4 +83,15 @@ defineTable({
 });
 ```
 
+Tables without a SQL primary key (Prisma-only `@@id`):
+
+```ts
+defineTable({
+  name: "val_cost_layers",
+  noPrimaryKey: true,
+  prismaIdentifier: ["keyId", "id"],
+  columns: { /* … */ },
+});
+```
+
 Errors throw `SchemaDefinitionError` at definition time (`MYSQL_INDEXED_TEXT_NEEDS_MAXLENGTH`, `NO_PRIMARY_KEY`, …). See `packages/groups/schema/docs/errors.md`.

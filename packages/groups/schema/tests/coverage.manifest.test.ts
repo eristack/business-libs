@@ -55,4 +55,12 @@ describe("manifest table column coverage", () => {
       expect(() => normalizeTable(def)).not.toThrow();
     }
   });
+
+  it("val_cost_layers IR round-trips via JSON", () => {
+    const ir = normalizeTable(manifestTableDefs.val_cost_layers);
+    expect(ir.primaryKey).toEqual([]);
+    expect(ir.prismaIdentifier).toEqual(["keyId", "id"]);
+    expect(ir.columns.every((c) => c.primaryKey === false)).toBe(true);
+    expect(JSON.parse(JSON.stringify(ir))).toEqual(ir);
+  });
 });

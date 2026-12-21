@@ -22,7 +22,7 @@ function expectCode(fn: () => unknown, code: string) {
 }
 
 describe("SchemaDefinitionError codes", () => {
-  const cases: Array<{ code: string; run: () => void }> = [
+  const cases: Array<{ code: string; label?: string; run: () => void }> = [
     {
       code: SchemaDefinitionErrorCode.EMPTY_TABLE,
       run: () => normalizeTable(defineTable({ name: "t", columns: {} })),
@@ -96,6 +96,105 @@ describe("SchemaDefinitionError codes", () => {
         ),
     },
     {
+      code: SchemaDefinitionErrorCode.NO_PRIMARY_KEY_CONFLICT,
+      label: "column pk",
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            prismaIdentifier: ["id"],
+            columns: { id: id().primaryKey(), label: text() },
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.NO_PRIMARY_KEY_CONFLICT,
+      label: "table pk",
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            prismaIdentifier: ["a"],
+            columns: { a: text({ maxLength: 8 }), b: text({ maxLength: 8 }) },
+            primaryKey: ["a", "b"],
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.NO_PRIMARY_KEY_NEEDS_PRISMA_IDENTIFIER,
+      label: "omitted",
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            columns: { label: text() },
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.NO_PRIMARY_KEY_NEEDS_PRISMA_IDENTIFIER,
+      label: "empty array",
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            prismaIdentifier: [],
+            columns: { id: id(), label: text() },
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.PRISMA_IDENTIFIER_REQUIRES_NO_PRIMARY_KEY,
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            prismaIdentifier: ["id"],
+            columns: { id: id().primaryKey(), label: text() },
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.UNKNOWN_COLUMN,
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            prismaIdentifier: ["missing"],
+            columns: { id: id() },
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.NULLABLE_PRIMARY_KEY,
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            prismaIdentifier: ["id"],
+            columns: { id: text({ maxLength: 8 }).nullable() },
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.DUPLICATE_PROPERTY_NAME,
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            noPrimaryKey: true,
+            prismaIdentifier: ["id", "id"],
+            columns: { id: id() },
+          }),
+        ),
+    },
+    {
       code: SchemaDefinitionErrorCode.MYSQL_INDEXED_TEXT_NEEDS_MAXLENGTH,
       run: () =>
         normalizeTable(
@@ -163,7 +262,7 @@ describe("SchemaDefinitionError codes", () => {
     },
   ];
 
-  it.each(cases)("$code", ({ code, run }) => {
+  it.each(cases)("$code $label", ({ code, run }) => {
     expectCode(run, code);
   });
 });

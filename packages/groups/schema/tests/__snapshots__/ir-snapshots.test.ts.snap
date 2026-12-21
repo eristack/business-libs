@@ -72,6 +72,7 @@ exports[`TableIR snapshots > doc-number sequence composite unique + default 1`] 
   "primaryKey": [
     "id",
   ],
+  "prismaIdentifier": null,
   "schemaVersion": 1,
 }
 `;
@@ -163,6 +164,7 @@ exports[`TableIR snapshots > idempotency records with prefix template 1`] = `
   "primaryKey": [
     "storageKey",
   ],
+  "prismaIdentifier": null,
   "schemaVersion": 1,
 }
 `;
@@ -255,6 +257,7 @@ exports[`TableIR snapshots > jwt refresh tokens json + timestamp date 1`] = `
   "primaryKey": [
     "id",
   ],
+  "prismaIdentifier": null,
   "schemaVersion": 1,
 }
 `;
@@ -286,6 +289,47 @@ exports[`TableIR snapshots > qups profile modifier kinds composite pk 1`] = `
   "primaryKey": [
     "profileId",
     "kind",
+  ],
+  "prismaIdentifier": null,
+  "schemaVersion": 1,
+}
+`;
+
+exports[`TableIR snapshots > val_cost_layers no SQL primary key 1`] = `
+{
+  "columns": [
+    {
+      "kind": "text",
+      "maxLength": 191,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "keyId",
+      "sqlName": "key_id",
+      "unique": false,
+    },
+    {
+      "kind": "id",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "id",
+      "sqlName": "id",
+      "unique": false,
+    },
+    {
+      "kind": "int",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "sort",
+      "sqlName": "sort",
+      "unique": false,
+    },
+  ],
+  "indexes": [],
+  "name": "val_cost_layers",
+  "primaryKey": [],
+  "prismaIdentifier": [
+    "keyId",
+    "id",
   ],
   "schemaVersion": 1,
 }

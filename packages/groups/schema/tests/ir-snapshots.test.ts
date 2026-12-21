@@ -96,4 +96,20 @@ describe("TableIR snapshots", () => {
     );
     expect(ir).toMatchSnapshot();
   });
+
+  it("val_cost_layers no SQL primary key", () => {
+    const ir = normalizeTable(
+      defineTable({
+        name: "val_cost_layers",
+        noPrimaryKey: true,
+        prismaIdentifier: ["keyId", "id"],
+        columns: {
+          keyId: text({ maxLength: 191 }),
+          id: id(),
+          sort: int(),
+        },
+      }),
+    );
+    expect(ir).toMatchSnapshot();
+  });
 });

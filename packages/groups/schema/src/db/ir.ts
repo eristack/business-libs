@@ -26,8 +26,10 @@ export interface TableIR {
   readonly name: string;
   readonly description?: string;
   readonly columns: readonly ColumnIR[];
-  /** Property names that form the primary key (declaration order). */
+  /** Property names that form the SQL primary key (empty when none). */
   readonly primaryKey: readonly string[];
+  /** Prisma @@id columns when SQL has no PK; null when `primaryKey` is non-empty. */
+  readonly prismaIdentifier: readonly string[] | null;
   readonly indexes: readonly IndexIR[];
 }
 

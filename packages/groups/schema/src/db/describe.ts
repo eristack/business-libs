@@ -3,7 +3,12 @@ import type { TableIR } from "./ir.js";
 export function describeTable(ir: TableIR): string {
   const lines: string[] = [];
   lines.push(`Table ${ir.name}${ir.description ? ` — ${ir.description}` : ""}`);
-  lines.push(`  Primary key: (${ir.primaryKey.join(", ")})`);
+  if (ir.primaryKey.length > 0) {
+    lines.push(`  Primary key: (${ir.primaryKey.join(", ")})`);
+  } else if (ir.prismaIdentifier !== null) {
+    lines.push(`  Primary key: (none)`);
+    lines.push(`  Prisma identifier: (${ir.prismaIdentifier.join(", ")})`);
+  }
   for (const col of ir.columns) {
     const flags: string[] = [];
     if (col.primaryKey) flags.push("pk");

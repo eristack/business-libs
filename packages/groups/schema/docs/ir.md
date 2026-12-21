@@ -18,7 +18,8 @@ description: JSON-serialisable intermediate representation consumed by generator
 | `name` | Resolved SQL table name |
 | `description?` | Table doc string |
 | `columns` | **Declaration order** — each `ColumnIR` |
-| `primaryKey` | Property names forming the PK |
+| `primaryKey` | Property names forming the SQL PK (empty when none) |
+| `prismaIdentifier` | Property names for Prisma `@@id` when SQL has no PK; `null` when `primaryKey` is non-empty |
 | `indexes` | Resolved `IndexIR` list |
 
 ### `ColumnIR`
