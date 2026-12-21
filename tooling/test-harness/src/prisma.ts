@@ -4,8 +4,10 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -18,6 +20,23 @@ const REPO_ROOT = path.resolve(fileURLToPath(import.meta.url), "../../../..");
 // Inside the harness node_modules so generated clients resolve @prisma/client by normal Node lookup (gitignored).
 const GENERATED_ROOT = path.join(REPO_ROOT, "tooling/test-harness/node_modules/.cache/eristack-prisma");
 mkdirSync(GENERATED_ROOT, { recursive: true });
+
+/** Each process generates into its own directory: parallel test files must never share one. */
+const PROCESS_TAG = `${process.pid}-${Math.random().toString(36).slice(2, 8)}`;
+
+/** Best-effort removal of generated clients left by earlier runs (older than a day). */
+function pruneStaleGenerated() {
+  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  try {
+    for (const name of readdirSync(GENERATED_ROOT)) {
+      const full = path.join(GENERATED_ROOT, name);
+      if (statSync(full).mtimeMs < cutoff) rmSync(full, { recursive: true, force: true });
+    }
+  } catch {
+    /* another process may be pruning too */
+  }
+}
+pruneStaleGenerated();
 
 export type PrismaSqliteTestClient = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,7 +122,7 @@ function ensureGenerated(fragments: string[]): CacheEntry {
     return existing;
   }
 
-  const dir = path.join(GENERATED_ROOT, key);
+  const dir = path.join(GENERATED_ROOT, `${key}-${PROCESS_TAG}`);
   const schemaDir = path.join(dir, "prisma", "schema");
   mkdirSync(schemaDir, { recursive: true });
   writeBaseSchema(schemaDir);
