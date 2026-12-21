@@ -1,5 +1,14 @@
 # @eristack/files
 
+## 0.1.2
+
+### Patch Changes
+
+- 401ec6f: Add Prisma file-manager adapter (`@eristack/files/file-manager/prisma`) and published schema fragment matching Drizzle `file_manager_files` including `client_upload_id` idempotency.
+- b929103: Migrate file-manager Drizzle/Prisma table artifacts to `@eristack/schema` definitions with committed generated outputs and provider-specific Prisma fragments.
+- 3c36260: Prisma file-manager store: `@eristack/prisma` timestamp helpers, optional `provider`, SQLite cross-ORM tests; docs/skills for shareable sqlite and UUID v7.
+- 84dfc4f: Peer ranges accept NestJS 12, Drizzle ORM 0.45 and better-sqlite3 12/13 (verified against the monorepo dev versions).
+
 ## 0.1.1
 
 ### Patch Changes

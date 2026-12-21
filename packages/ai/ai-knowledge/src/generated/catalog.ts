@@ -4,11 +4,11 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c0ebab1e9e839804",
+  "generatedAt": "b015f3cd7ba18fae",
   "packages": [
     {
       "name": "@eristack/access",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
       "slug": "access",
       "adapters": [
@@ -176,7 +176,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/backseat",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
@@ -230,7 +230,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/business",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
       "slug": "business",
       "adapters": [
@@ -425,7 +425,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/drizzle",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
       "slug": "drizzle",
       "adapters": [
@@ -453,7 +453,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/files",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Files group: S3 presigned uploads and FileRef (file-manager), HTML→PDF and spreadsheet export drivers (pdf-render, spreadsheet-render)",
       "slug": "files",
       "adapters": [
@@ -568,7 +568,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/messaging",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Outbound messaging: email/SMS/WhatsApp hub with vendor drivers, and logic-free email templates",
       "slug": "messaging",
       "adapters": [
@@ -620,7 +620,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/payments",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Headless payment intents: Stripe/Xendit drivers, Drizzle history, webhooks, REST/Express/client — pairs with payment-instrument",
       "slug": "payments",
       "adapters": [
@@ -660,7 +660,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/primitives",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
       "slug": "primitives",
       "adapters": [
@@ -892,7 +892,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/prisma",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "App-owned Prisma boot (openPrisma), schema fragment composer, and shared helpers for the Prisma adapters of @eristack packages",
       "slug": "prisma",
       "adapters": [
@@ -911,7 +911,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/runtime",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
       "slug": "runtime",
       "adapters": [
@@ -1077,7 +1077,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/schema",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
       "slug": "schema",
       "adapters": [
@@ -1115,7 +1115,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/ui",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
       "slug": "ui",
       "adapters": [

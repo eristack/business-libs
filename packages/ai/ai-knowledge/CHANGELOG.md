@@ -1,5 +1,11 @@
 # @eristack/ai-knowledge
 
+## 0.1.29
+
+### Patch Changes
+
+- 61c5552: Adds the schema-first tables guide, Prisma adapter recipes and skills, and updates the package map for @eristack/schema.
+
 ## 0.1.28
 
 ### Patch Changes

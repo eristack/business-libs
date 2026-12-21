@@ -1,6 +1,6 @@
 {
   "name": "@eristack/primitives",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Pure TypeScript primitives — money, timestamps, party fields, measures, calendars — import by subpath only",
   "repository": {
     "type": "git",

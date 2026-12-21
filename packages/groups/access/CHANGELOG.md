@@ -1,5 +1,15 @@
 Initial @eristack/access group package (replaces @eristack/rbac, abac, pbac, jwt-auth, oauth, api-key).
 
+## 0.1.2
+
+### Patch Changes
+
+- 15b8c18: Fix Prisma adapters for Postgres integration tests: epoch-ms `BigInt` in jwt-auth fragment/stores; OAuth pending consume tolerates concurrent delete (`P2025`).
+- f1e388a: Migrate jwt-auth, oauth, and rbac Drizzle/Prisma table artifacts to `@eristack/schema` definitions with committed generated outputs and provider-specific Prisma fragments.
+- 3c36260: Prisma stores use `@eristack/prisma` ISO timestamp codecs on SQLite, an optional `provider` on the OAuth stores, UUID v7 fragment defaults, and no literal `null` for refresh `claims`. Cross-ORM SQLite integration tests cover both write directions and raw column shapes.
+- a455416: Add Prisma 7 adapters and schema fragments for jwt-auth, oauth, and rbac (`/prisma` subpaths).
+- 84dfc4f: Peer ranges accept NestJS 12, Drizzle ORM 0.45 and better-sqlite3 12/13 (verified against the monorepo dev versions).
+
 ## 0.1.1
 
 ### Patch Changes

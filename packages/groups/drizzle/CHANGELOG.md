@@ -1,5 +1,11 @@
 # @eristack/drizzle
 
+## 0.1.3
+
+### Patch Changes
+
+- 84dfc4f: Peer ranges accept NestJS 12, Drizzle ORM 0.45 and better-sqlite3 12/13 (verified against the monorepo dev versions).
+
 ## 0.1.2
 
 ### Patch Changes
