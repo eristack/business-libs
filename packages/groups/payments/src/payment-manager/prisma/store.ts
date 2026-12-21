@@ -1,4 +1,11 @@
-import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
+import {
+  fromPrismaTimestamp,
+  isUniqueViolation,
+  resolvePrismaProvider,
+  toPrismaIsoTimestamp,
+  type AppDbDialect,
+  type PrismaClientLike,
+} from "@eristack/prisma";
 import { isPaymentUniqueViolation } from "../core/duplicate-key.js";
 import type {
   GatewayEvent,
@@ -7,7 +14,10 @@ import type {
   PaymentIntentStatus,
   PaymentManagerStore,
 } from "../core/types.js";
-import { dateFromIso, isoFromPrisma } from "./prisma-datetime.js";
+
+export type PrismaPaymentManagerStoreOptions = {
+  provider?: AppDbDialect;
+};
 
 export type EristackPaymentManagerPaymentIntentRow = {
   id: string;
@@ -121,8 +131,8 @@ function intentRowFromPrisma(
     clientSecret: row.clientSecret,
     metadataJson: row.metadataJson,
     ownerId: row.ownerId,
-    createdAt: isoFromPrisma(row.createdAt) ?? "",
-    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+    createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
+    updatedAt: fromPrismaTimestamp(row.updatedAt) ?? "",
   };
 }
 
@@ -136,7 +146,7 @@ function eventRowFromPrisma(
     gatewayEventId: row.gatewayEventId,
     payloadJson: row.payloadJson,
     intentId: row.intentId,
-    receivedAt: isoFromPrisma(row.receivedAt) ?? "",
+    receivedAt: fromPrismaTimestamp(row.receivedAt) ?? "",
   };
 }
 
@@ -170,7 +180,10 @@ function eventRowToRecord(row: EristackPaymentManagerGatewayEventRow): GatewayEv
 
 export function createPrismaPaymentManagerStore(
   prisma: PaymentManagerPrismaClient,
+  options?: PrismaPaymentManagerStoreOptions,
 ): PaymentManagerStore {
+  const provider = resolvePrismaProvider(prisma, options?.provider);
+  const writeIso = (iso: string) => toPrismaIsoTimestamp(iso, provider);
   const now = () => new Date().toISOString();
 
   return {
@@ -189,8 +202,8 @@ export function createPrismaPaymentManagerStore(
             clientSecret: record.clientSecret ?? null,
             metadataJson: record.metadata ? JSON.stringify(record.metadata) : null,
             ownerId: record.ownerId ?? null,
-            createdAt: dateFromIso(createdAt)!,
-            updatedAt: dateFromIso(updatedAt)!,
+            createdAt: writeIso(createdAt),
+            updatedAt: writeIso(updatedAt),
           },
         });
         return intentRowToRecord(intentRowFromPrisma(created));
@@ -218,7 +231,7 @@ export function createPrismaPaymentManagerStore(
           clientSecret: updated.clientSecret ?? null,
           metadataJson: updated.metadata ? JSON.stringify(updated.metadata) : null,
           ownerId: updated.ownerId ?? null,
-          updatedAt: dateFromIso(updated.updatedAt)!,
+          updatedAt: writeIso(updated.updatedAt),
         },
       });
       return intentRowToRecord(intentRowFromPrisma(row));
@@ -276,7 +289,7 @@ export function createPrismaPaymentManagerStore(
             gatewayEventId: event.gatewayEventId ?? null,
             payloadJson: event.payloadJson,
             intentId: event.intentId ?? null,
-            receivedAt: dateFromIso(receivedAt)!,
+            receivedAt: writeIso(receivedAt),
           },
         });
         return eventRowToRecord(eventRowFromPrisma(created));

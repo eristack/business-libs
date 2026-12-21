@@ -24,7 +24,7 @@ export type EristackJwtAuthRefreshTokenDelegate = {
       revokedAt?: Date | null;
       createdAt: Date;
       replacedByTokenId?: string | null;
-      claims?: Record<string, unknown> | null;
+      claims?: Record<string, unknown>;
     };
   }): Promise<unknown>;
   findFirst(args: {
@@ -91,7 +91,8 @@ export function createPrismaRefreshTokenStore(
           revokedAt: record.revokedAt,
           createdAt: record.createdAt,
           replacedByTokenId: record.replacedByTokenId,
-          claims: record.claims ?? null,
+          // Omitted means database NULL; Prisma rejects a literal null for Json columns.
+          ...(record.claims != null ? { claims: record.claims } : {}),
         },
       });
     },

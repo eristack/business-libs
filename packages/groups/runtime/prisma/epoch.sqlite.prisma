@@ -3,6 +3,6 @@
 model EristackEpochCounter {
   scope String @id
   value Int @default(0)
-  updatedAt DateTime? @map("updated_at")
+  updatedAt String? @map("updated_at")
   @@map("epoch_counters")
 }

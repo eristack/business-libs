@@ -16,6 +16,33 @@ import { DEFAULT_HEADER } from "./types.js";
 
 const ALL_DIALECTS: readonly DrizzleDialectId[] = ["pgsql", "mysql", "sqlite"];
 
+/** RFC 9562 UUID v7 — emitted once per module when id columns use the inline default (no idColumn import). */
+const INLINE_UUID_V7_BLOCK = `function __eristackGenerateUuidV7(unixMs = Date.now()) {
+  const rnd = new Uint8Array(10);
+  globalThis.crypto.getRandomValues(rnd);
+  const ts = BigInt(Math.trunc(unixMs));
+  const bytes = new Uint8Array(16);
+  bytes[0] = Number((ts >> 40n) & 0xffn);
+  bytes[1] = Number((ts >> 32n) & 0xffn);
+  bytes[2] = Number((ts >> 24n) & 0xffn);
+  bytes[3] = Number((ts >> 16n) & 0xffn);
+  bytes[4] = Number((ts >> 8n) & 0xffn);
+  bytes[5] = Number(ts & 0xffn);
+  bytes[6] = (rnd[0] & 0x0f) | 0x70;
+  bytes[7] = rnd[1];
+  bytes[8] = (rnd[2] & 0x3f) | 0x80;
+  bytes[9] = rnd[3];
+  bytes[10] = rnd[4];
+  bytes[11] = rnd[5];
+  bytes[12] = rnd[6];
+  bytes[13] = rnd[7];
+  bytes[14] = rnd[8];
+  bytes[15] = rnd[9];
+  const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return \`\${hex.slice(0, 8)}-\${hex.slice(8, 12)}-\${hex.slice(12, 16)}-\${hex.slice(16, 20)}-\${hex.slice(20)}\`;
+}
+`;
+
 interface ResolvedSet {
   readonly mode: "prefix" | "tableName" | "standalone";
   readonly area?: string;
@@ -409,9 +436,15 @@ export function generateDrizzleModule(
   const resolved = resolveInput(input);
   const tableList = Object.values(resolved.tables);
 
-  const needsIdImport =
-    idColumn !== undefined && tableList.some((t) => t.columns.some((c) => c.kind === "id"));
+  const hasIdColumns = tableList.some((t) => t.columns.some((c) => c.kind === "id"));
+  const needsIdImport = idColumn !== undefined && hasIdColumns;
+  const needsInlineUuidV7 = idColumn === undefined && hasIdColumns;
   const parts: string[] = [header, ""];
+
+  if (needsInlineUuidV7) {
+    parts.push(INLINE_UUID_V7_BLOCK);
+    parts.push("");
+  }
 
   if (needsIdImport && idColumn) {
     parts.push(`import { ${idColumn.name} } from ${JSON.stringify(idColumn.module)};`);

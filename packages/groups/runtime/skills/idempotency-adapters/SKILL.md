@@ -61,7 +61,7 @@ idempotentFetch(url, { method: "POST", body, idempotencyKey });
 ## Checklist
 
 1. `./drizzle`: `createIdempotencyTables(dialect, prefix?)` in `schema.ts`; `createDrizzleIdempotencyStore({ db, tables })`.
-2. `./prisma`: sync `schema.sqlite.prisma` or `schema.postgresql.prisma` (`--provider`); definitions in `schema/idempotency.schema.ts` (generated). `createPrismaIdempotencyStore(prisma)` normalises DateTime ↔ ISO.
+2. `./prisma`: sync `schema.sqlite.prisma` or `schema.postgresql.prisma` (`--provider`); definitions in `schema/idempotency.schema.ts` (generated). `createPrismaIdempotencyStore(prisma, { provider? })` writes iso timestamps via `@eristack/prisma` (`toPrismaIsoTimestamp` / `fromPrismaTimestamp`). SQLite shares one file with Drizzle; ids are UUID v7.
 3. Express/Nest: pass a scope with `tenantId`; require the header on partner routes (400 if missing) — absent header = unguarded.
 4. Client: key lives in form state for one submit; reset after success. Full flow: `@eristack/ai-knowledge#app-wiring`.
 5. Guard chain: `@eristack/runtime/rate-limit` → `@eristack/access/api-key` → idempotency → handler.

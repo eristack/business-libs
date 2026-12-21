@@ -60,5 +60,5 @@ const oauth = createOAuthConsumer({
 });
 ```
 
-Load `oauth-provider-core` only for authorization-server mode.
+Load `oauth-provider-core` only for authorization-server mode. SQLite ISO timestamps: `@eristack/prisma` codecs; share DB with Drizzle; optional `{ prisma, provider? }`.
 

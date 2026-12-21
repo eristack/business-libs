@@ -26,13 +26,15 @@ const miniSet = () =>
   });
 
 describe("default inline id column", () => {
-  it("emits dialect helpers with crypto.randomUUID and no extra package", () => {
+  it("emits inline RFC 9562 UUID v7 helper and no extra package", () => {
     const out = generateDrizzleModule(miniSet(), { dialects: ["pgsql", "mysql", "sqlite"] });
     expect(out).not.toContain("@eristack/primitives");
     expect(out).not.toMatch(/import \{ entityIdColumn \}/);
-    expect(out).toContain("pgUuid(\"id\").$defaultFn(() => crypto.randomUUID())");
-    expect(out).toContain('mysqlChar("id", { length: 36 }).$defaultFn(() => crypto.randomUUID())');
-    expect(out).toContain('sqliteText("id").$defaultFn(() => crypto.randomUUID())');
+    expect(out).toContain("function __eristackGenerateUuidV7");
+    expect(out).toContain("globalThis.crypto.getRandomValues");
+    expect(out).toContain("pgUuid(\"id\").$defaultFn(() => __eristackGenerateUuidV7())");
+    expect(out).toContain('mysqlChar("id", { length: 36 }).$defaultFn(() => __eristackGenerateUuidV7())');
+    expect(out).toContain('sqliteText("id").$defaultFn(() => __eristackGenerateUuidV7())');
     expect(out).toMatch(/uuid as pgUuid/);
     expect(out).toMatch(/char as mysqlChar/);
   });

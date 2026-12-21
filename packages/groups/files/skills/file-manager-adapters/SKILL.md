@@ -36,6 +36,8 @@ import { createPrismaFileRecordStore } from "@eristack/files/file-manager/prisma
 const store = createPrismaFileRecordStore(prisma);
 ```
 
+SQLite Drizzle+Prisma interop: `@eristack/prisma` timestamp helpers; UUID v7 ids.
+
 DDL lives in `schema/file-manager.schema.ts`; `tables.generated.ts` and `prisma/file-manager.*.prisma` are committed generator output. `file_manager_files` matches the Drizzle adapter (`client_upload_id` idempotency included). App entity columns: `fileRefFieldLine()` / `fileRefPrismaHelpers()`.
 
 Production end-to-end (Postgres + S3 + Express + Vite): read

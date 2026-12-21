@@ -10,7 +10,7 @@ model EristackQupsPricingLineFieldValue {
 }
 
 model EristackQupsPricingLineModifier {
-  id String @id @db.Uuid
+  id String @id @default(uuid(7)) @db.Uuid
   lineId String @map("line_id")
   position Int
   kind String

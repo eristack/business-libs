@@ -31,7 +31,7 @@ import { createPrismaCommsStore } from "@eristack/messaging/comms/prisma";
 const store = createPrismaCommsStore(prisma);
 ```
 
-Published fragments: `schema.sqlite.prisma` and `schema.postgresql.prisma` (generated from the same definitions). Prisma uses `DateTime` columns; the store normalises to ISO strings at the port. Postgres primary keys are `uuid`.
+Published fragments: `schema.sqlite.prisma` and `schema.postgresql.prisma` (generated from the same definitions). `createPrismaCommsStore(prisma, { provider? })` uses `@eristack/prisma` timestamp helpers. On SQLite, iso timestamps are `String` (shareable with Drizzle on one file); Postgres uses `DateTime @db.Timestamptz`. Primary keys default to UUID v7.
 
 Table and column names (`comms_messages`, `idempotency_key`, …) match the Drizzle adapter — migrate between ORMs without renames. App schema owns `generator` / `datasource`; this package ships model fragments only.
 

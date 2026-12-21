@@ -54,6 +54,18 @@ Env matches `@eristack/drizzle`: `APP_DB_DIALECT`, `DATABASE_URL`, `SQLITE_PATH`
 
 Postgres `openPrisma` sets the session time zone to **UTC** on the default `@prisma/adapter-pg` pool (`options: -c timezone=UTC`), merged with any `pgPoolConfig.options` you pass. Disable with `pgSessionTimezoneUtc: false` if you intentionally manage session TZ elsewhere.
 
+SQLite `openPrisma` passes `{ timestampFormat: "unixepoch-ms" }` as the **second** argument to `PrismaBetterSqlite3` so `DateTime` fields match Drizzle `integer` ms columns. Override with `sqliteTimestampFormat: "iso8601"` or supply your own adapter. If you construct `PrismaClient` yourself, set the same option.
+
+### Store timestamp boundary
+
+Use `@eristack/prisma` codecs — do not branch on driver internals in stores:
+
+- `resolvePrismaTimestampKind(prisma, { mode, provider? })` — `"string"` for sqlite `iso`, else `"datetime"`.
+- `resolvePrismaProvider(prisma, explicit?)` — reads generated client `prisma._activeProvider` when not passed.
+- `toPrismaIsoTimestamp(iso, provider)` / `fromPrismaTimestamp(value)` for reads and writes.
+
+Nullable JSON on Prisma sqlite/postgres: use **`DbNull`** for SQL `NULL` (not `JsonNull`).
+
 ## Wire adapters
 
 ```ts

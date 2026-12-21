@@ -290,7 +290,7 @@ const auth = createJwtAuth({
 
 The fragment keeps scalar `subject` (your user id). Add `@relation` to your `users` model in app-owned schema files — the library fragment does not reference app tables.
 
-Table DDL is defined in `schema/jwt-auth*.schema.ts` and generated into `src/jwt-auth/drizzle/*.generated.ts` and `prisma/jwt-auth.{postgresql,sqlite}.prisma` — do not edit generated files by hand. Prisma fragments use `DateTime` and `Json` for `claims`; stores keep port `Date` / object shapes unchanged. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
+Table DDL is defined in `schema/jwt-auth*.schema.ts` and generated into `src/jwt-auth/drizzle/*.generated.ts` and `prisma/jwt-auth.{postgresql,sqlite}.prisma` — do not edit generated files by hand. Prisma fragments use `DateTime` (`date` timestamps) and `Json` for `claims`; stores keep port `Date` / object shapes unchanged. On **SQLite**, the same database file is shareable with Drizzle when the app uses `@eristack/prisma` `openPrisma` (or test harness) with `timestampFormat: "unixepoch-ms"` on `@prisma/adapter-better-sqlite3`. New rows default to UUID v7 (`@default(uuid(7))`); pass `generateEntityId` / `generatePrismaEntityId` at the app boundary as today. Absent `claims` are omitted on create, which stores SQL `NULL`. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
 
 ## Next steps
 

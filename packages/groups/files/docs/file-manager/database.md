@@ -44,10 +44,10 @@ pnpm exec prisma generate
 ```ts
 import { createPrismaFileRecordStore } from "@eristack/files/file-manager/prisma";
 
-const store = createPrismaFileRecordStore(prisma);
+const store = createPrismaFileRecordStore(prisma, { provider? });
 ```
 
-Table and column names (`file_manager_files`, `client_upload_id`, `ref_json`, …) match the Drizzle adapter — migrate between ORMs without renames. App schema owns `generator` / `datasource`; this package ships model fragments only.
+Table and column names (`file_manager_files`, `client_upload_id`, `ref_json`, …) match the Drizzle adapter — migrate between ORMs without renames. On SQLite, iso timestamps are `String` (shareable with Drizzle); ids default UUID v7. App schema owns `generator` / `datasource`; this package ships model fragments only.
 
 For app-owned models that embed a pointer, use `fileRefFieldLine()` / `fileRefPrismaHelpers()` from the same subpath (mirrors `fileRefColumnHelpers()` on Drizzle).
 

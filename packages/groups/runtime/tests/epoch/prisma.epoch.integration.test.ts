@@ -17,6 +17,7 @@ import {
   createEpochTables,
 } from "../../src/epoch/drizzle/index.js";
 import { createPrismaEpochStore } from "../../src/epoch/prisma/index.js";
+import { readRawRow } from "../helpers/sqlite-cross-orm.js";
 
 const EPOCH_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -118,8 +119,8 @@ describe.skipIf(!canUsePrisma())("epoch prisma integration", () => {
     },
   );
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads rows written by the Drizzle adapter", async () => {
+  describe.skipIf(!canUseBetterSqlite())("sqlite cross-ORM parity", () => {
+    it("drizzle write → prisma read", async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "epoch-parity-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
@@ -142,6 +143,40 @@ describe.skipIf(!canUsePrisma())("epoch prisma integration", () => {
         store: createPrismaEpochStore(client.prisma),
       });
       expect(await prismaEpoch.current("orders")).toBe(2);
+      const raw = readRawRow(dbFile, "epoch_counters", ["updated_at"], {
+        column: "scope",
+        value: "orders",
+      });
+      expect(typeof raw?.updated_at).toBe("string");
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "epoch-p2d-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      client = await createPrismaSqliteTestClient({
+        fragments: [EPOCH_FRAGMENT],
+        sqlitePath: dbFile,
+      });
+      const prismaEpoch = createEpoch({
+        store: createPrismaEpochStore(client.prisma),
+      });
+      await prismaEpoch.bump("jobs");
+      await prismaEpoch.bump("jobs");
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleEpoch = createEpoch({
+        store: createDrizzleEpochStore({
+          db: drizzleHandle.db,
+          tables: createEpochTables("sqlite"),
+        }),
+      });
+      expect(await drizzleEpoch.current("jobs")).toBe(2);
+      const raw = readRawRow(dbFile, "epoch_counters", ["updated_at"], {
+        column: "scope",
+        value: "jobs",
+      });
+      expect(typeof raw?.updated_at).toBe("string");
+      drizzleHandle.close();
     });
   });
 });

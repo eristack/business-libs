@@ -19,6 +19,21 @@ import { createPrismaPaymentManagerStore } from "../../src/payment-manager/prism
 import { generateEntityId } from "@eristack/primitives/entity-id";
 import { createMemoryPaymentDriver } from "../../src/payment-manager/testing/index.js";
 
+function rawIsoColumn(
+  dbFile: string,
+  table: string,
+  column: string,
+  whereCol: string,
+  whereVal: string,
+): unknown {
+  const h = createTestSqliteDb(dbFile);
+  const row = h.sqlite
+    .prepare(`SELECT "${column}" FROM "${table}" WHERE "${whereCol}" = ? LIMIT 1`)
+    .get(whereVal) as Record<string, unknown> | undefined;
+  h.close();
+  return row?.[column];
+}
+
 const PAYMENT_MANAGER_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../prisma/payment-manager.sqlite.prisma",
@@ -177,16 +192,17 @@ describe.skipIf(!canUsePrisma())("payment-manager prisma integration", () => {
     },
   );
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads intents written by the Drizzle adapter", async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), "pay-parity-"));
+  describe.skipIf(!canUseBetterSqlite())("sqlite cross-ORM parity", () => {
+    it("drizzle write → prisma read (port + raw timestamps)", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "pay-d2p-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
       for (const sql of DDL) execSql(drizzleHandle.sqlite, [sql]);
 
       const tables = createPaymentManagerTables("sqlite");
+      const drizzleStore = createDrizzlePaymentManagerStore({ db: drizzleHandle.db, tables });
       const drizzlePm = createPaymentManager({
-        store: createDrizzlePaymentManagerStore({ db: drizzleHandle.db, tables }),
+        store: drizzleStore,
         drivers: { memory: createMemoryPaymentDriver("memory") },
       });
       const intent = await drizzlePm.createIntent({
@@ -205,8 +221,50 @@ describe.skipIf(!canUsePrisma())("payment-manager prisma integration", () => {
       const prismaStore = createPrismaPaymentManagerStore(client.prisma);
       const loaded = await prismaStore.findIntentByIdempotencyKey("memory", "parity-intent");
       expect(loaded?.id).toBe(intent.id);
-      expect(loaded?.amount).toEqual({ currency: "IDR", amount: "1000.00" });
-      expect(loaded?.ownerId).toBe("owner-parity");
+      expect(
+        rawIsoColumn(
+          dbFile,
+          "payment_manager_payment_intents",
+          "created_at",
+          "id",
+          intent.id,
+        ),
+      ).toBe(loaded!.createdAt);
+      expect(
+        rawIsoColumn(
+          dbFile,
+          "payment_manager_payment_intents",
+          "updated_at",
+          "id",
+          intent.id,
+        ),
+      ).toBe(loaded!.updatedAt);
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "pay-p2d-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      client = await createPrismaSqliteTestClient({
+        fragments: [PAYMENT_MANAGER_FRAGMENT],
+        sqlitePath: dbFile,
+      });
+      const prismaStore = createPrismaPaymentManagerStore(client.prisma);
+      const id = generateEntityId();
+      await prismaStore.insertIntent({
+        id,
+        status: "pending",
+        gateway: "memory",
+        idempotencyKey: "p2d",
+        amount: { currency: "USD", amount: "1.00" },
+      });
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const loaded = await createDrizzlePaymentManagerStore({
+        db: drizzleHandle.db,
+        tables: createPaymentManagerTables("sqlite"),
+      }).findIntentByIdempotencyKey("memory", "p2d");
+      expect(loaded?.id).toBe(id);
+      drizzleHandle.close();
     });
   });
 });

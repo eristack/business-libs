@@ -7,8 +7,8 @@ model EristackOAuthPendingLogin {
   redirectUri String @map("redirect_uri")
   scopes String?
   metadataJson String? @map("metadata_json")
-  createdAt DateTime @map("created_at")
-  expiresAt DateTime @map("expires_at")
+  createdAt String @map("created_at")
+  expiresAt String @map("expires_at")
   @@map("oauth_pending_logins")
 }
 
@@ -17,8 +17,8 @@ model EristackOAuthProviderAccessToken {
   clientId String @map("client_id")
   subject String
   scopesJson String @map("scopes_json")
-  createdAt DateTime @map("created_at")
-  expiresAt DateTime @map("expires_at")
+  createdAt String @map("created_at")
+  expiresAt String @map("expires_at")
   @@map("oauth_provider_access_tokens")
 }
 
@@ -29,8 +29,8 @@ model EristackOAuthProviderAuthorizationCode {
   subject String
   scopesJson String @map("scopes_json")
   codeChallenge String @map("code_challenge")
-  createdAt DateTime @map("created_at")
-  expiresAt DateTime @map("expires_at")
+  createdAt String @map("created_at")
+  expiresAt String @map("expires_at")
   @@map("oauth_provider_authorization_codes")
 }
 
@@ -39,6 +39,6 @@ model EristackOAuthProviderClient {
   clientSecretHash String? @map("client_secret_hash")
   redirectUrisJson String @map("redirect_uris_json")
   allowedScopesJson String @map("allowed_scopes_json")
-  createdAt DateTime @map("created_at")
+  createdAt String @map("created_at")
   @@map("oauth_provider_clients")
 }

@@ -1,10 +1,17 @@
 import {
+  resolvePrismaProvider,
   runInTransaction,
+  toPrismaIsoTimestamp,
+  type AppDbDialect,
   type PrismaClientLike,
   type PrismaTransactionClient,
 } from "@eristack/prisma";
 import { StaleEpochError } from "../core/errors.js";
 import type { EpochScope, EpochStore, EpochValue } from "../core/types.js";
+
+export type PrismaEpochStoreOptions = {
+  provider?: AppDbDialect;
+};
 
 export type EristackEpochCounterRow = {
   scope: string;
@@ -34,8 +41,6 @@ export type EpochPrismaClient = PrismaClientLike & {
   eristackEpochCounter: EristackEpochCounterDelegate;
 };
 
-const nowDate = () => new Date();
-
 async function readCounter(
   client: EpochPrismaClient,
   scope: EpochScope,
@@ -44,7 +49,13 @@ async function readCounter(
   return row?.value ?? 0;
 }
 
-export function createPrismaEpochStore(prisma: EpochPrismaClient): EpochStore {
+export function createPrismaEpochStore(
+  prisma: EpochPrismaClient,
+  options?: PrismaEpochStoreOptions,
+): EpochStore {
+  const provider = resolvePrismaProvider(prisma, options?.provider);
+  const writeUpdatedAt = () => toPrismaIsoTimestamp(new Date().toISOString(), provider);
+
   return {
     get(scope) {
       return readCounter(prisma, scope);
@@ -77,7 +88,7 @@ export function createPrismaEpochStore(prisma: EpochPrismaClient): EpochStore {
           const next = current + by;
           const updated = await client.eristackEpochCounter.updateMany({
             where: { scope, value: expected },
-            data: { value: next, updatedAt: nowDate() },
+            data: { value: next, updatedAt: writeUpdatedAt() },
           });
           if (updated.count === 0) {
             const latest = await readCounter(client, scope);
@@ -91,8 +102,8 @@ export function createPrismaEpochStore(prisma: EpochPrismaClient): EpochStore {
         const client = tx as EpochPrismaClient;
         const result = await client.eristackEpochCounter.upsert({
           where: { scope },
-          create: { scope, value: by, updatedAt: nowDate() },
-          update: { value: { increment: by }, updatedAt: nowDate() },
+          create: { scope, value: by, updatedAt: writeUpdatedAt() },
+          update: { value: { increment: by }, updatedAt: writeUpdatedAt() },
         });
         return result.value;
       });

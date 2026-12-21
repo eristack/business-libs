@@ -20,7 +20,7 @@ export default defineSchemaConfig({
       drizzle: {
         out: "./src/generated/drizzle/tables.generated.ts",
         dialects: ["pgsql", "mysql", "sqlite"],
-        // optional — omit for inline UUID v4 (crypto.randomUUID()); set for @eristack/primitives UUID v7:
+        // optional — omit for inline UUID v7; set to use @eristack/primitives entityIdColumn:
         // idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
       },
       prisma: {
@@ -43,6 +43,7 @@ Paths in the config are resolved relative to the config file. Definition modules
 | `check [--cwd dir] [--config file]` | Regenerate in memory; exit `1` if any file is missing or differs. Message suggests `eristack-schema generate`. |
 | `check --workspace [--root dir]` | Discover every `eristack-schema.config.*` under `packages/` (recursive) and run `check` for each. |
 | `describe <definition>` | Print `describeTable` text for each table in a definition file. |
+| `parity --sqlite [--cwd] [--config]` | SQLite Drizzle↔Prisma physical interop per table (no server). |
 | `parity --url <postgres-url> [--cwd] [--config]` | Run Postgres DDL parity (see [parity](./parity.md)); exit `1` on differences. |
 
 `--help` and `--version` are supported.

@@ -50,18 +50,21 @@ const text = generatePrismaFragment(tableSetIr, {
 | `bigint` | `BigInt` | `BigInt` |
 | `bool` | `Boolean` | `Boolean` |
 | `json` | `Json @db.JsonB` | `Json` |
-| `timestamp` `date` / `iso` / `epoch-ms` | `DateTime @db.Timestamptz(6)` | `DateTime` |
+| `timestamp` `date` / `epoch-ms` | `DateTime @db.Timestamptz(6)` | `DateTime` |
+| `timestamp` `iso` | `DateTime @db.Timestamptz(6)` | `String` |
 
 Postgres timestamptz precision **6** matches Drizzle’s default `timestamp with time zone` DDL in baseline fixtures.
 
 ### SQLite notes
 
-- **All timestamp modes** emit Prisma `DateTime` (no `BigInt` for timestamps). Stores use `Date` at the boundary; physical SQLite bytes may differ from Drizzle `INTEGER` ms / `TEXT` ISO (SQLite is test-only; Postgres live parity is the hard guarantee).
-- **JSON nullable:** distinguish `JsonNull` (JSON null) vs `DbNull` (SQL NULL) in Prisma writes.
+- **`timestamp({ mode: "iso" })`** → Prisma `String` (Drizzle `TEXT` ISO). **`date` / `epoch-ms`** → Prisma `DateTime`; pair with `@prisma/adapter-better-sqlite3` `{ timestampFormat: "unixepoch-ms" }` (second constructor argument) so physical values are **INTEGER ms** like Drizzle `integer` `timestamp_ms`.
+- **`openPrisma`** sets `unixepoch-ms` by default; apps constructing their own client must pass the same option or stores will not match Drizzle bytes.
+- **JSON nullable:** use **`DbNull`** for SQL `NULL` and `JsonNull` only when you intend a JSON `null` literal in the column bytes.
+- **Ids:** single-column `@id` uuid columns get **`@default(uuid(7))`** (client-side; migrate-diff DDL unchanged).
 
 ## Defaults
 
-Serialized as `@default(...)` when present on the column IR: booleans, integers, strings (JSON-escaped), and string defaults for timestamp `iso` mode.
+Primary `id` columns without an IR default: `@default(uuid(7))`. Other defaults serialize as `@default(...)` when present on the column IR: booleans, integers, strings (JSON-escaped), and string defaults for timestamp `iso` mode.
 
 ## Tests
 

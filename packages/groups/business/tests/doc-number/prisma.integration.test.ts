@@ -18,6 +18,10 @@ import {
   createDrizzleSequenceStore,
 } from "../../src/doc-number/drizzle/index.js";
 import { createPrismaSequenceStore } from "../../src/doc-number/prisma/index.js";
+import {
+  expectSqliteUnixMs,
+  readSqliteRow,
+} from "../helpers/sqlite-cross-orm.js";
 
 const DOC_NUMBER_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -76,8 +80,8 @@ describe.skipIf(!canUsePrisma())("doc-number prisma integration", () => {
     expect(Math.max(...sequenceNumbers)).toBe(10);
   });
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads sequence rows written by the Drizzle adapter", async () => {
+  describe.skipIf(!canUseBetterSqlite())("sqlite drizzle ↔ prisma parity", () => {
+    it("drizzle write → prisma read", async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "docnum-parity-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
@@ -120,6 +124,54 @@ describe.skipIf(!canUsePrisma())("doc-number prisma integration", () => {
           scope: "",
         }),
       ).toBe(3);
+      const raw = readSqliteRow(dbFile, "doc_number_sequences", ["updated_at"], {
+        column: "format_id",
+        value: format.id,
+      });
+      expectSqliteUnixMs(raw, ["updated_at"]);
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "docnum-prisma-write-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      const ddlHandle = createTestSqliteDb(dbFile);
+      execSql(ddlHandle.sqlite, SEQUENCE_DDL);
+      ddlHandle.close();
+
+      client = await createPrismaSqliteTestClient({
+        fragments: [DOC_NUMBER_FRAGMENT],
+        sqlitePath: dbFile,
+        applySchema: false,
+      });
+      const clock = () => new Date("2026-08-11T00:00:00.000Z");
+      const prismaSequences = createPrismaSequenceStore({ prisma: client.prisma });
+      const prismaDoc = createDocNumber({
+        formats: createMemoryFormatStore(),
+        sequences: prismaSequences,
+        clock,
+        idFactory: () => "fmt_prisma_write",
+      });
+      await prismaDoc.registerFormat({
+        entityKey: "invoice",
+        pattern: "INV-{SEQ:2}",
+        reset: "never",
+      });
+      await prismaDoc.next({ entityKey: "invoice" });
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleSequences = createDrizzleSequenceStore({
+        dialect: "sqlite",
+        db: drizzleHandle.db,
+        table: createDocNumberSequenceTable("sqlite"),
+      });
+      expect(
+        await drizzleSequences.peekNext({
+          formatId: "fmt_prisma_write",
+          periodKey: "*",
+          scope: "",
+        }),
+      ).toBe(2);
+      drizzleHandle.close();
     });
   });
 

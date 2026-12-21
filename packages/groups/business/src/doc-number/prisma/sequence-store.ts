@@ -1,9 +1,10 @@
+import type { AppDbDialect } from "@eristack/prisma";
 import {
   runInTransaction,
   type PrismaClientLike,
   type PrismaTransactionClient,
 } from "@eristack/prisma";
-import { entityIdFactory } from "@eristack/primitives/entity-id";
+import { generatePrismaEntityId } from "@eristack/primitives/entity-id/prisma";
 import { normalizeScope } from "../core/scope.js";
 import type { SequenceStore } from "../core/types.js";
 
@@ -40,6 +41,7 @@ export type DocNumberSequencePrismaClient = PrismaClientLike & {
 export interface CreatePrismaSequenceStoreOptions {
   prisma: DocNumberSequencePrismaClient;
   idFactory?: () => string;
+  provider?: AppDbDialect;
 }
 
 /** Prisma sequence store: atomic upsert-increment per (formatId, periodKey, scope). */
@@ -50,9 +52,8 @@ export function createPrismaSequenceStore(
     "prisma" in options ? options.prisma : (options as DocNumberSequencePrismaClient);
   const idFactory =
     "prisma" in options
-      ? (options.idFactory ?? entityIdFactory)
-      : entityIdFactory;
-
+      ? (options.idFactory ?? generatePrismaEntityId)
+      : generatePrismaEntityId;
   async function findRow(formatId: string, periodKey: string, scope: string) {
     return prisma.eristackDocNumberSequence.findFirst({
       where: { formatId, periodKey, scope },

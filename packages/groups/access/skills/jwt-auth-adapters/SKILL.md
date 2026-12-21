@@ -78,7 +78,7 @@ const auth = createJwtAuth({
 });
 ```
 
-Fragment: scalar `subject` only — add `@relation` to app `users` in owned schema files.
+Fragment: scalar `subject` only — add `@relation` to app `users` in owned schema files. SQLite: share one DB with Drizzle (`openPrisma` / adapter `unixepoch-ms`); UUID v7 ids; absent `claims` are omitted (SQL `NULL`).
 
 ### Headless REST then framework shells
 

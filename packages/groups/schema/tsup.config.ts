@@ -10,7 +10,8 @@ export default defineConfig(
       "db/prisma/index": "src/db/prisma/index.ts",
       "db/parity/index": "src/db/parity/index.ts",
       cli: "src/cli.ts",
+      "parity-sqlite-cli": "src/parity-sqlite-cli.ts",
     },
-    external: ["drizzle-orm", /^drizzle-orm\//, "drizzle-kit", /^drizzle-kit\//, "pg", "prisma", /^prisma\//],
+    external: ["drizzle-orm", /^drizzle-orm\//, "drizzle-kit", /^drizzle-kit\//, "pg", "prisma", /^prisma\//, "better-sqlite3", /^@prisma\//],
   }),
 );

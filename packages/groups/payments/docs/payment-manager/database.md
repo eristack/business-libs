@@ -50,9 +50,7 @@ pnpm exec prisma generate
 ```ts
 import { createPrismaPaymentManagerStore } from "@eristack/payments/payment-manager/prisma";
 
-const store = createPrismaPaymentManagerStore(prisma);
+const store = createPrismaPaymentManagerStore(prisma, { provider? });
 ```
 
-`@@map` / `@map` match the Drizzle adapter (`payment_manager_payment_intents`, `amount_json`, …). On **Postgres**, generated fragments align with Drizzle DDL (CI parity); pick one ORM migrator per database and one primary writer in production.
-
-SQLite dialect is for integration tests (`@internal/test-harness` — see `tests/payment-manager/drizzle.integration.test.ts` and `tests/payment-manager/prisma.integration.test.ts`).
+`@@map` / `@map` match the Drizzle adapter (`payment_manager_payment_intents`, `amount_json`, …). Timestamps go through `@eristack/prisma` helpers; on **SQLite** iso columns are `String` (Drizzle+Prisma can share one file with `timestampFormat: "unixepoch-ms"` on the adapter). Ids default UUID v7. On **Postgres**, CI DDL parity; pick one migrator per database in production.

@@ -56,7 +56,7 @@ const ledger = createHashChainedLedger({
 });
 ```
 
-Table names match the Drizzle factory default prefix `hcl`. Custom Drizzle prefixes require app-owned models or a forked fragment — Prisma publishes the default `hcl_*` names only. `append()` still retries on `P2002` / UNIQUE sequence conflicts.
+Table names match the Drizzle factory default prefix `hcl`. Custom Drizzle prefixes require app-owned models or a forked fragment — Prisma publishes the default `hcl_*` names only. `occurred_at` / `updated_at` are stored as text (ISO strings) on all providers; Prisma passes port strings through without reformatting so SQLite bytes match Drizzle. New entry `id` columns default to UUID v7. `append()` still retries on `P2002` / UNIQUE sequence conflicts.
 
 ## Memory (tests only)
 

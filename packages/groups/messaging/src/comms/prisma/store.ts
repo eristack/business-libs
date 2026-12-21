@@ -1,7 +1,17 @@
-import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
+import {
+  fromPrismaTimestamp,
+  isUniqueViolation,
+  resolvePrismaProvider,
+  toPrismaIsoTimestamp,
+  type AppDbDialect,
+  type PrismaClientLike,
+} from "@eristack/prisma";
 import { isCommsUniqueViolation } from "../core/duplicate-key.js";
 import type { CommsDeliveryEventRecord, CommsMessageRecord, CommsStore } from "../core/types.js";
-import { dateFromIso, isoFromPrisma } from "./prisma-datetime.js";
+
+export type PrismaCommsStoreOptions = {
+  provider?: AppDbDialect;
+};
 
 export type EristackCommsMessageRow = {
   id: string;
@@ -34,10 +44,28 @@ export type EristackCommsMessageDelegate = {
       | { vendor: string; idempotencyKey: string }
       | { vendor: string; providerMessageId: string };
   }): Promise<EristackCommsMessageRow | null>;
-  create(args: { data: EristackCommsMessageRow }): Promise<EristackCommsMessageRow>;
+  create(args: {
+    data: {
+      id: string;
+      channel: string;
+      vendor: string;
+      idempotencyKey: string;
+      status: string;
+      to: string;
+      subject: string | null;
+      providerMessageId: string | null;
+      metadataJson: string | null;
+      createdAt: Date | string;
+      updatedAt: Date | string;
+    };
+  }): Promise<EristackCommsMessageRow>;
   update(args: {
     where: { id: string };
-    data: Partial<Pick<EristackCommsMessageRow, "status" | "providerMessageId" | "updatedAt">>;
+    data: {
+      status?: string;
+      providerMessageId?: string | null;
+      updatedAt: Date | string;
+    };
   }): Promise<EristackCommsMessageRow>;
 };
 
@@ -45,7 +73,17 @@ export type EristackCommsDeliveryEventDelegate = {
   findFirst(args: {
     where: { vendor: string; providerEventId: string };
   }): Promise<EristackCommsDeliveryEventRow | null>;
-  create(args: { data: EristackCommsDeliveryEventRow }): Promise<EristackCommsDeliveryEventRow>;
+  create(args: {
+    data: {
+      id: string;
+      vendor: string;
+      eventType: string;
+      providerEventId: string | null;
+      messageId: string | null;
+      payloadJson: string;
+      receivedAt: Date | string;
+    };
+  }): Promise<EristackCommsDeliveryEventRow>;
 };
 
 export type CommsPrismaClient = PrismaClientLike & {
@@ -80,8 +118,8 @@ function rowFromPrismaMessage(row: {
     subject: row.subject,
     providerMessageId: row.providerMessageId,
     metadataJson: row.metadataJson,
-    createdAt: isoFromPrisma(row.createdAt) ?? "",
-    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+    createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
+    updatedAt: fromPrismaTimestamp(row.updatedAt) ?? "",
   };
 }
 
@@ -117,7 +155,7 @@ function rowFromPrismaDeliveryEvent(row: {
     providerEventId: row.providerEventId,
     messageId: row.messageId,
     payloadJson: row.payloadJson,
-    receivedAt: isoFromPrisma(row.receivedAt) ?? "",
+    receivedAt: fromPrismaTimestamp(row.receivedAt) ?? "",
   };
 }
 
@@ -133,7 +171,13 @@ function rowToDeliveryEvent(row: EristackCommsDeliveryEventRow): CommsDeliveryEv
   };
 }
 
-export function createPrismaCommsStore(prisma: CommsPrismaClient): CommsStore {
+export function createPrismaCommsStore(
+  prisma: CommsPrismaClient,
+  options?: PrismaCommsStoreOptions,
+): CommsStore {
+  const provider = resolvePrismaProvider(prisma, options?.provider);
+  const writeIso = (iso: string) => toPrismaIsoTimestamp(iso, provider);
+
   return {
     async findMessageByIdempotencyKey(vendor, idempotencyKey) {
       const row = await prisma.eristackCommsMessage.findFirst({
@@ -156,9 +200,9 @@ export function createPrismaCommsStore(prisma: CommsPrismaClient): CommsStore {
             subject: input.subject ?? null,
             providerMessageId: input.providerMessageId ?? null,
             metadataJson: input.metadataJson ?? null,
-            createdAt: dateFromIso(now)!,
-            updatedAt: dateFromIso(now)!,
-          } as unknown as EristackCommsMessageRow,
+            createdAt: writeIso(now),
+            updatedAt: writeIso(now),
+          },
         });
         return rowToMessage(rowFromPrismaMessage(row));
       } catch (err) {
@@ -179,8 +223,8 @@ export function createPrismaCommsStore(prisma: CommsPrismaClient): CommsStore {
         data: {
           ...(patch.status ? { status: patch.status } : {}),
           ...(patch.providerMessageId ? { providerMessageId: patch.providerMessageId } : {}),
-          updatedAt: dateFromIso(now)!,
-        } as unknown as Partial<Pick<EristackCommsMessageRow, "status" | "providerMessageId" | "updatedAt">>,
+          updatedAt: writeIso(now),
+        },
       });
       const row = await this.getMessageById(id);
       if (!row) throw new Error(`missing message ${id}`);
@@ -205,8 +249,8 @@ export function createPrismaCommsStore(prisma: CommsPrismaClient): CommsStore {
             providerEventId: input.providerEventId ?? null,
             messageId: input.messageId ?? null,
             payloadJson: input.payloadJson,
-            receivedAt: dateFromIso(receivedAt)!,
-          } as unknown as EristackCommsDeliveryEventRow,
+            receivedAt: writeIso(receivedAt),
+          },
         });
         return rowToDeliveryEvent(rowFromPrismaDeliveryEvent(row));
       } catch (err) {

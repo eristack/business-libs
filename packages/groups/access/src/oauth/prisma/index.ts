@@ -1,6 +1,7 @@
 export {
   createPrismaOAuthPendingStore,
   createPrismaOAuthProviderStore,
+  type CreatePrismaOAuthStoreOptions,
   type EristackOAuthPendingLoginDelegate,
   type EristackOAuthPendingLoginRow,
   type EristackOAuthProviderAccessTokenDelegate,

@@ -29,5 +29,5 @@ const store = createPrismaLedgerStore(prisma);
 
 Definitions: `schema/hash-chained-ledger.schema.ts` → `eristack-schema generate`.
 
-Fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`hcl_*` default prefix).
+Fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`hcl_*` default prefix). SQLite: ISO text columns match Drizzle bytes; entry ids UUID v7.
 

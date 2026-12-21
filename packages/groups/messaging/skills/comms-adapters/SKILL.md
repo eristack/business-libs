@@ -32,6 +32,8 @@ import { createPrismaCommsStore } from "@eristack/messaging/comms/prisma";
 const store = createPrismaCommsStore(prisma);
 ```
 
+SQLite: Drizzle and Prisma share one file; iso timestamps via `@eristack/prisma` helpers; UUID v7 ids.
+
 ## Express
 
 ```ts

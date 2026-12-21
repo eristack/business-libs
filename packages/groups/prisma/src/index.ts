@@ -15,6 +15,15 @@ export {
   runInTransaction,
 } from "./transaction.js";
 export {
+  fromPrismaTimestamp,
+  resolvePrismaProvider,
+  resolvePrismaTimestampKind,
+  toPrismaIsoTimestamp,
+  type PrismaTimestampColumnMode,
+  type PrismaTimestampKind,
+  type ResolvePrismaTimestampKindOptions,
+} from "./prisma-timestamp.js";
+export {
   type PrismaClientConstructor,
   type PrismaClientLike,
   type PrismaTransactionClient,

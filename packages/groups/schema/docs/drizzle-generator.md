@@ -14,7 +14,7 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 | Option | Default |
 |--------|---------|
 | `dialects` | `pgsql`, `mysql`, `sqlite` |
-| `idColumn` | *(unset)* — inline UUID v4: `uuid` / `char(36)` / `text` with `.$defaultFn(() => crypto.randomUUID())` per dialect |
+| `idColumn` | *(unset)* — inline RFC 9562 UUID v7 helper (`__eristackGenerateUuidV7`, once per module) with `.$defaultFn(() => __eristackGenerateUuidV7())` per dialect |
 | `header` | Generated-by banner |
 | `exportPrefix` | `""` |
 
@@ -36,7 +36,7 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 
 Composite SQL keys: third-arg `primaryKey({ columns })` without per-column `.primaryKey()`.
 
-Set `idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" }` when you want sortable UUID v7 defaults from `@eristack/primitives` instead of `crypto.randomUUID()`.
+Set `idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" }` when you want the shared `@eristack/primitives/entity-id` column helper instead of the inline v7 default (same v7 bytes at runtime).
 
 ## Typed stores
 

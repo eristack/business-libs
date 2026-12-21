@@ -10,6 +10,8 @@ import {
   createTestSqliteDb,
   execSql,
 } from "@internal/test-harness";
+import { generateEntityId } from "@eristack/primitives/entity-id";
+import { createFileRef } from "../../src/file-manager/core/file-ref.js";
 import { createFileManager } from "../../src/file-manager/index.js";
 import {
   createDrizzleFileRecordStore,
@@ -20,6 +22,21 @@ import {
   createMemoryStorageDriver,
   memoryPutViaPresignedUrl,
 } from "../../src/file-manager/testing/index.js";
+
+function rawIsoColumn(
+  dbFile: string,
+  table: string,
+  column: string,
+  whereCol: string,
+  whereVal: string,
+): unknown {
+  const h = createTestSqliteDb(dbFile);
+  const row = h.sqlite
+    .prepare(`SELECT "${column}" FROM "${table}" WHERE "${whereCol}" = ? LIMIT 1`)
+    .get(whereVal) as Record<string, unknown> | undefined;
+  h.close();
+  return row?.[column];
+}
 
 const FILE_MANAGER_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -177,19 +194,17 @@ describe.skipIf(!canUsePrisma())("file-manager prisma integration", () => {
     },
   );
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads rows written by the Drizzle adapter", async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), "files-parity-"));
+  describe.skipIf(!canUseBetterSqlite())("sqlite cross-ORM parity", () => {
+    it("drizzle write → prisma read (port + raw timestamps)", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "files-d2p-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
       execSql(drizzleHandle.sqlite, DDL);
 
       const tables = createFileManagerTables("sqlite");
       const driver = createMemoryStorageDriver();
-      const drizzleFiles = createFileManager({
-        driver,
-        store: createDrizzleFileRecordStore({ db: drizzleHandle.db, tables }),
-      });
+      const drizzleStore = createDrizzleFileRecordStore({ db: drizzleHandle.db, tables });
+      const drizzleFiles = createFileManager({ driver, store: drizzleStore });
       const session = await drizzleFiles.beginPresignedUpload({
         originalName: "parity.txt",
         mimeType: "text/plain",
@@ -197,6 +212,7 @@ describe.skipIf(!canUsePrisma())("file-manager prisma integration", () => {
         namespace: "parity-ns",
         clientUploadId: "parity-client-1",
       });
+      const drizzleRow = await drizzleStore.getById(session.fileId);
       drizzleHandle.close();
 
       client = await createPrismaSqliteTestClient({
@@ -207,7 +223,45 @@ describe.skipIf(!canUsePrisma())("file-manager prisma integration", () => {
       const prismaStore = createPrismaFileRecordStore(client.prisma);
       const byClient = await prismaStore.findByClientUploadId("parity-ns", "parity-client-1");
       expect(byClient?.id).toBe(session.fileId);
-      expect(byClient?.status).toBe("pending");
+      expect(byClient?.createdAt).toBe(drizzleRow!.createdAt);
+      expect(
+        rawIsoColumn(dbFile, "file_manager_files", "created_at", "id", session.fileId),
+      ).toBe(drizzleRow!.createdAt);
+      expect(
+        rawIsoColumn(dbFile, "file_manager_files", "updated_at", "id", session.fileId),
+      ).toBe(drizzleRow!.updatedAt);
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "files-p2d-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      client = await createPrismaSqliteTestClient({
+        fragments: [FILE_MANAGER_FRAGMENT],
+        sqlitePath: dbFile,
+      });
+      const prismaStore = createPrismaFileRecordStore(client.prisma);
+      const id = generateEntityId();
+      await prismaStore.insert({
+        id,
+        status: "ready",
+        namespace: "ns",
+        ref: createFileRef({
+          provider: "memory",
+          bucket: "b",
+          key: "k",
+          mimeType: "text/plain",
+          sizeBytes: 0,
+          originalName: "x.txt",
+        }),
+      });
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const loaded = await createDrizzleFileRecordStore({
+        db: drizzleHandle.db,
+        tables: createFileManagerTables("sqlite"),
+      }).getById(id);
+      expect(loaded?.status).toBe("ready");
+      drizzleHandle.close();
     });
   });
 });

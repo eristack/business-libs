@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +23,7 @@ Usage:
   eristack-schema check [--cwd dir] [--config file]
   eristack-schema check --workspace [--root dir]
   eristack-schema describe <definition.ts>
+  eristack-schema parity --sqlite [--cwd dir] [--config file]
   eristack-schema parity --url <postgres-url> [--cwd dir] [--config file]
   eristack-schema --help
   eristack-schema --version
@@ -34,12 +37,14 @@ function parseCommonFlags(args: string[]): {
   workspace: boolean;
   root?: string;
   url?: string;
+  sqlite: boolean;
 } {
   let cwd = process.cwd();
   let config: string | undefined;
   let workspace = false;
   let root: string | undefined;
   let url: string | undefined;
+  let sqlite = false;
   const rest: string[] = [];
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
@@ -71,6 +76,10 @@ function parseCommonFlags(args: string[]): {
       url = next;
       continue;
     }
+    if (arg === "--sqlite") {
+      sqlite = true;
+      continue;
+    }
     if (arg === "--help" || arg === "-h") {
       usage();
       process.exit(0);
@@ -84,7 +93,7 @@ function parseCommonFlags(args: string[]): {
     }
     rest.push(arg);
   }
-  return { rest, cwd, config, workspace, root, url };
+  return { rest, cwd, config, workspace, root, url, sqlite };
 }
 
 async function cmdGenerate(cwd: string, config?: string): Promise<number> {
@@ -148,6 +157,28 @@ async function cmdDescribe(definitionPath: string): Promise<number> {
     process.stdout.write(`${describeTable(table)}\n\n`);
   }
   return 0;
+}
+
+function locateTsxCli(from: string): string {
+  const candidates = [
+    path.join(from, "node_modules", ".bin", "tsx"),
+    path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "node_modules", ".bin", "tsx"),
+    path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "node_modules", ".bin", "tsx"),
+  ];
+  for (const c of candidates) {
+    if (existsSync(c)) return c;
+  }
+  throw new Error("tsx CLI not found — add tsx as a devDependency for eristack-schema parity --sqlite");
+}
+
+async function cmdParitySqlite(cwd: string, config: string | undefined): Promise<number> {
+  const packageRoot = path.resolve(cwd);
+  const worker = path.join(path.dirname(fileURLToPath(import.meta.url)), "parity-sqlite-cli.js");
+  const tsx = locateTsxCli(packageRoot);
+  const args = [worker, packageRoot];
+  if (config) args.push(config);
+  const result = spawnSync(tsx, args, { stdio: "inherit", cwd: packageRoot, env: { ...process.env, TZ: "UTC" } });
+  return result.status ?? 1;
 }
 
 async function cmdParity(cwd: string, config: string | undefined, url: string): Promise<number> {
@@ -215,8 +246,16 @@ async function main(): Promise<void> {
       if (!target) throw new Error("describe requires a definition file path");
       code = await cmdDescribe(target);
     } else if (cmd === "parity") {
-      if (!flags.url) throw new Error("parity requires --url <postgres-url>");
-      code = await cmdParity(flags.cwd, flags.config, flags.url);
+      if (flags.sqlite && flags.url) {
+        throw new Error("parity: use either --sqlite or --url, not both");
+      }
+      if (flags.sqlite) {
+        code = await cmdParitySqlite(flags.cwd, flags.config);
+      } else if (flags.url) {
+        code = await cmdParity(flags.cwd, flags.config, flags.url);
+      } else {
+        throw new Error("parity requires --sqlite or --url <postgres-url>");
+      }
     } else {
       throw new Error(`Unknown command: ${cmd}`);
     }

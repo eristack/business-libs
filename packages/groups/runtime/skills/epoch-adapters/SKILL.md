@@ -36,7 +36,7 @@ import { createPrismaEpochStore } from "@eristack/runtime/epoch/prisma";
 const epoch = createEpoch({ store: createPrismaEpochStore(prisma) });
 ```
 
-Table `epoch_counters` matches the Drizzle adapter — migrate between ORMs without renames.
+Table `epoch_counters` matches the Drizzle adapter — migrate between ORMs without renames. On SQLite, `updated_at` is iso text (`String`); the Prisma store uses `@eristack/prisma` timestamp helpers so Drizzle and Prisma can share one sqlite file (adapter `timestampFormat: "unixepoch-ms"` when you use epoch-ms columns elsewhere).
 
 ## Express
 

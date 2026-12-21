@@ -3,6 +3,22 @@ title: Postgres parity
 description: Compare Prisma migrate-diff DDL vs Drizzle drizzle-kit DDL on a live database
 ---
 
+# Parity
+
+## SQLite interop (`compareSqliteInterop`)
+
+For each table in a schema config, `compareSqliteInterop` creates a SQLite database from **Drizzle** DDL, writes a sample row via Drizzle and reads via Prisma (and the reverse), then repeats with **Prisma** `migrate diff` DDL. It compares `typeof` and normalised raw column values (ms integers, ISO text, JSON parse-equality, bool `0`/`1`, bigint, uuid text).
+
+```bash
+pnpm exec eristack-schema parity --sqlite --cwd packages/groups/runtime
+```
+
+Requires `better-sqlite3`, `@prisma/adapter-better-sqlite3`, `@prisma/client`, `prisma`, and `drizzle-kit` installed in the project (optional peers or dev tools). No database server.
+
+```ts
+import { compareSqliteInterop } from "@eristack/schema/db/parity";
+```
+
 # Postgres parity
 
 `@eristack/schema/db/parity` compares **physical Postgres schema** produced by:

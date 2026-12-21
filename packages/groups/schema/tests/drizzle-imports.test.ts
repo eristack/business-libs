@@ -61,7 +61,7 @@ describe("import specifiers", () => {
     );
     const out = generateDrizzleModule(set, { dialects: ["sqlite"] });
     expect(out).not.toContain("@eristack/primitives");
-    expect(out).toContain("crypto.randomUUID()");
+    expect(out).toContain("__eristackGenerateUuidV7");
   });
 
   it("sqlite iso timestamps do not import unused integer", () => {

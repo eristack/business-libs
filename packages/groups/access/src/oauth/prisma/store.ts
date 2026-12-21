@@ -1,6 +1,10 @@
+import type { AppDbDialect } from "@eristack/prisma";
 import {
+  fromPrismaTimestamp,
   isRecordNotFound,
+  resolvePrismaProvider,
   runInTransaction,
+  toPrismaIsoTimestamp,
   type PrismaClientLike,
   type PrismaTransactionClient,
 } from "@eristack/prisma";
@@ -11,7 +15,6 @@ import type {
   OAuthProviderStore,
   RegisteredOAuthClient,
 } from "../provider/types.js";
-import { dateFromIso, isoFromPrisma } from "./prisma-datetime.js";
 
 export type EristackOAuthPendingLoginRow = {
   state: string;
@@ -153,6 +156,27 @@ export type OAuthPrismaClient = PrismaClientLike & {
   eristackOAuthProviderAccessToken: EristackOAuthProviderAccessTokenDelegate;
 };
 
+export type CreatePrismaOAuthStoreOptions = {
+  prisma: OAuthPrismaClient;
+  /** When omitted, inferred from `prisma._activeProvider` (from `openPrisma` or test client). */
+  provider?: AppDbDialect;
+};
+
+function resolveOAuthBinding(
+  prismaOrOptions: OAuthPrismaClient | CreatePrismaOAuthStoreOptions,
+): { prisma: OAuthPrismaClient; provider: AppDbDialect } {
+  if ("prisma" in prismaOrOptions) {
+    return {
+      prisma: prismaOrOptions.prisma,
+      provider: resolvePrismaProvider(prismaOrOptions.prisma, prismaOrOptions.provider),
+    };
+  }
+  return {
+    prisma: prismaOrOptions,
+    provider: resolvePrismaProvider(prismaOrOptions),
+  };
+}
+
 function mapPendingRow(row: {
   state: string;
   provider: string;
@@ -172,12 +196,22 @@ function mapPendingRow(row: {
     metadata: row.metadataJson
       ? (JSON.parse(row.metadataJson) as Record<string, string>)
       : undefined,
-    createdAt: isoFromPrisma(row.createdAt) ?? "",
-    expiresAt: isoFromPrisma(row.expiresAt) ?? "",
+    createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
+    expiresAt: fromPrismaTimestamp(row.expiresAt) ?? "",
   };
 }
 
-export function createPrismaOAuthPendingStore(prisma: OAuthPrismaClient): OAuthPendingLoginStore {
+function isoExpired(iso: string | null): boolean {
+  if (!iso) return false;
+  return new Date(iso).getTime() < Date.now();
+}
+
+export function createPrismaOAuthPendingStore(
+  prismaOrOptions: OAuthPrismaClient | CreatePrismaOAuthStoreOptions,
+): OAuthPendingLoginStore {
+  const { prisma, provider } = resolveOAuthBinding(prismaOrOptions);
+  const writeIso = (iso: string) => toPrismaIsoTimestamp(iso, provider);
+
   return {
     async save(pending) {
       await prisma.eristackOAuthPendingLogin.create({
@@ -188,8 +222,8 @@ export function createPrismaOAuthPendingStore(prisma: OAuthPrismaClient): OAuthP
           redirectUri: pending.redirectUri,
           scopes: pending.scopes ?? null,
           metadataJson: pending.metadata ? JSON.stringify(pending.metadata) : null,
-          createdAt: dateFromIso(pending.createdAt) ?? pending.createdAt,
-          expiresAt: dateFromIso(pending.expiresAt) ?? pending.expiresAt,
+          createdAt: writeIso(pending.createdAt),
+          expiresAt: writeIso(pending.expiresAt),
         },
       });
     },
@@ -205,15 +239,20 @@ export function createPrismaOAuthPendingStore(prisma: OAuthPrismaClient): OAuthP
           if (isRecordNotFound(err)) return null;
           throw err;
         }
-        const expiresAt = isoFromPrisma(row.expiresAt);
-        if (expiresAt && new Date(expiresAt).getTime() < Date.now()) return null;
+        const expiresAt = fromPrismaTimestamp(row.expiresAt);
+        if (isoExpired(expiresAt)) return null;
         return mapPendingRow(row);
       });
     },
   };
 }
 
-export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuthProviderStore {
+export function createPrismaOAuthProviderStore(
+  prismaOrOptions: OAuthPrismaClient | CreatePrismaOAuthStoreOptions,
+): OAuthProviderStore {
+  const { prisma, provider } = resolveOAuthBinding(prismaOrOptions);
+  const writeIso = (iso: string) => toPrismaIsoTimestamp(iso, provider);
+
   return {
     async saveClient(client) {
       await prisma.eristackOAuthProviderClient.create({
@@ -222,7 +261,7 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
           clientSecretHash: client.clientSecretHash ?? null,
           redirectUrisJson: JSON.stringify(client.redirectUris),
           allowedScopesJson: JSON.stringify(client.allowedScopes),
-          createdAt: dateFromIso(client.createdAt) ?? client.createdAt,
+          createdAt: writeIso(client.createdAt),
         },
       });
     },
@@ -237,7 +276,7 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
         clientSecretHash: row.clientSecretHash ?? undefined,
         redirectUris: JSON.parse(row.redirectUrisJson) as string[],
         allowedScopes: JSON.parse(row.allowedScopesJson) as string[],
-        createdAt: isoFromPrisma(row.createdAt) ?? "",
+        createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
       } satisfies RegisteredOAuthClient;
     },
 
@@ -250,8 +289,8 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
           subject: record.subject,
           scopesJson: JSON.stringify(record.scopes),
           codeChallenge: record.codeChallenge,
-          createdAt: dateFromIso(record.createdAt) ?? record.createdAt,
-          expiresAt: dateFromIso(record.expiresAt) ?? record.expiresAt,
+          createdAt: writeIso(record.createdAt),
+          expiresAt: writeIso(record.expiresAt),
         },
       });
     },
@@ -269,8 +308,8 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
           if (isRecordNotFound(err)) return null;
           throw err;
         }
-        const expiresAt = isoFromPrisma(row.expiresAt);
-        if (expiresAt && new Date(expiresAt).getTime() < Date.now()) return null;
+        const expiresAt = fromPrismaTimestamp(row.expiresAt);
+        if (isoExpired(expiresAt)) return null;
         return {
           code: row.code,
           clientId: row.clientId,
@@ -278,7 +317,7 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
           subject: row.subject,
           scopes: JSON.parse(row.scopesJson) as string[],
           codeChallenge: row.codeChallenge,
-          createdAt: isoFromPrisma(row.createdAt) ?? "",
+          createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
           expiresAt: expiresAt ?? "",
         } satisfies AuthorizationCodeRecord;
       });
@@ -291,8 +330,8 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
           clientId: record.clientId,
           subject: record.subject,
           scopesJson: JSON.stringify(record.scopes),
-          createdAt: dateFromIso(record.createdAt) ?? record.createdAt,
-          expiresAt: dateFromIso(record.expiresAt) ?? record.expiresAt,
+          createdAt: writeIso(record.createdAt),
+          expiresAt: writeIso(record.expiresAt),
         },
       });
     },
@@ -302,14 +341,14 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
         where: { token },
       });
       if (!row) return null;
-      const expiresAt = isoFromPrisma(row.expiresAt);
-      if (expiresAt && new Date(expiresAt).getTime() < Date.now()) return null;
+      const expiresAt = fromPrismaTimestamp(row.expiresAt);
+      if (isoExpired(expiresAt)) return null;
       return {
         token: row.token,
         clientId: row.clientId,
         subject: row.subject,
         scopes: JSON.parse(row.scopesJson) as string[],
-        createdAt: isoFromPrisma(row.createdAt) ?? "",
+        createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
         expiresAt: expiresAt ?? "",
       } satisfies IssuedAccessToken;
     },

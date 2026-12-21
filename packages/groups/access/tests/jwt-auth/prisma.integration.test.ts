@@ -21,6 +21,10 @@ import {
   createPrismaRefreshTokenStore,
   createPrismaCredentialStore,
 } from "../../src/jwt-auth/prisma/index.js";
+import {
+  expectSqliteUnixMs,
+  readSqliteRow,
+} from "../helpers/sqlite-cross-orm.js";
 
 const JWT_AUTH_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -102,22 +106,21 @@ describe.skipIf(!canUsePrisma())("jwt-auth prisma integration", () => {
     expect((await store.findBySubject("user_cred"))?.username).toBe("alice");
   });
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads refresh rows written by the Drizzle adapter", async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), "jwt-auth-parity-"));
-      const dbFile = path.join(dir, "parity.sqlite");
+  describe.skipIf(!canUseBetterSqlite())("sqlite drizzle ↔ prisma parity", () => {
+    it("drizzle write → prisma read (refresh) with unix ms raw columns", async () => {
+      client = await createPrismaSqliteTestClient({ fragments: [JWT_AUTH_FRAGMENT], sqliteOnly: true });
+      const dbFile = client.dbFile;
       const drizzleHandle = createTestSqliteDb(dbFile);
-      execSql(drizzleHandle.sqlite, REFRESH_DDL);
-
       const table = createRefreshTokenTable("sqlite");
       const drizzleStore = createDrizzleRefreshTokenStore({
         dialect: "sqlite",
         db: drizzleHandle.db,
         table,
       });
-      const now = new Date();
+      const now = new Date("2024-06-01T12:34:56.789Z");
+      const tokenId = generateEntityId();
       await drizzleStore.save({
-        id: generateEntityId(),
+        id: tokenId,
         subject: "user_1",
         tokenHash: "parity_hash",
         familyId: "fam",
@@ -126,19 +129,86 @@ describe.skipIf(!canUsePrisma())("jwt-auth prisma integration", () => {
         createdAt: now,
         replacedByTokenId: null,
       });
+      const rawDrizzle = readSqliteRow(dbFile, "jwt_auth_refresh_tokens", [
+        "expires_at",
+        "created_at",
+      ], { column: "token_hash", value: "parity_hash" });
+      expectSqliteUnixMs(rawDrizzle, ["expires_at", "created_at"]);
       drizzleHandle.close();
 
-      client = await createPrismaSqliteTestClient({
-        fragments: [JWT_AUTH_FRAGMENT],
-        sqlitePath: dbFile,
-        applySchema: false,
-      });
       const prismaStore = createPrismaRefreshTokenStore(client.prisma);
       const found = await prismaStore.findByHash("parity_hash");
       expect(found?.subject).toBe("user_1");
+      expect(found?.id).toBe(tokenId);
+      expect(found?.expiresAt.getTime()).toBe(now.getTime() + 60_000);
     });
 
-    it("reads credential rows written by the Drizzle adapter", async () => {
+    it("prisma write → drizzle read (refresh) with unix ms raw columns", async () => {
+      client = await createPrismaSqliteTestClient({ fragments: [JWT_AUTH_FRAGMENT], sqliteOnly: true });
+      const dbFile = client.dbFile;
+      const prismaStore = createPrismaRefreshTokenStore(client.prisma);
+      const now = new Date("2024-06-01T12:34:56.789Z");
+      const tokenId = generateEntityId();
+      await prismaStore.save({
+        id: tokenId,
+        subject: "user_prisma",
+        tokenHash: "prisma_hash",
+        familyId: "fam",
+        expiresAt: new Date(now.getTime() + 120_000),
+        revokedAt: null,
+        createdAt: now,
+        replacedByTokenId: null,
+      });
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleStore = createDrizzleRefreshTokenStore({
+        dialect: "sqlite",
+        db: drizzleHandle.db,
+        table: createRefreshTokenTable("sqlite"),
+      });
+      const found = await drizzleStore.findByHash("prisma_hash");
+      expect(found?.id).toBe(tokenId);
+      expect(found?.expiresAt.getTime()).toBe(now.getTime() + 120_000);
+      drizzleHandle.close();
+    });
+
+    it("listActiveBySubject respects expires_at after Drizzle write", async () => {
+      client = await createPrismaSqliteTestClient({ fragments: [JWT_AUTH_FRAGMENT], sqliteOnly: true });
+      const dbFile = client.dbFile;
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleStore = createDrizzleRefreshTokenStore({
+        dialect: "sqlite",
+        db: drizzleHandle.db,
+        table: createRefreshTokenTable("sqlite"),
+      });
+      const now = new Date("2030-06-01T12:00:00.000Z");
+      await drizzleStore.save({
+        id: generateEntityId(),
+        subject: "sub_exp",
+        tokenHash: "active_hash",
+        familyId: "fam",
+        expiresAt: new Date(now.getTime() + 3600_000),
+        revokedAt: null,
+        createdAt: now,
+        replacedByTokenId: null,
+      });
+      await drizzleStore.save({
+        id: generateEntityId(),
+        subject: "sub_exp",
+        tokenHash: "stale_hash",
+        familyId: "fam",
+        expiresAt: new Date(now.getTime() - 1000),
+        revokedAt: null,
+        createdAt: now,
+        replacedByTokenId: null,
+      });
+      drizzleHandle.close();
+
+      const prismaStore = createPrismaRefreshTokenStore(client.prisma);
+      const active = await prismaStore.listActiveBySubject("sub_exp", now);
+      expect(active.map((r) => r.tokenHash)).toEqual(["active_hash"]);
+    });
+
+    it("drizzle write → prisma read (credentials)", async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "jwt-cred-parity-"));
       const dbFile = path.join(dir, "cred.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);

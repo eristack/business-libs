@@ -127,3 +127,11 @@ Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals o
 Claude: CI Postgres service, drift/parity gates, turbo env passthrough fix (earlier "Postgres mode" full checks had silently run on SQLite), self-contained business testing helpers (changeset status green).
 | 40 | self-contained default id column | in 62,886 / out 9,301; cache 1,521,152 |
 Claude: clean-room consumer test from a packed tarball (generate, check, tsc, parity) found two defects — default id import of primitives (run 40) and parity temp dir outside the package (fixed by Claude).
+| 41 | UUID v7 default ids, SQLite physical parity core, `parity --sqlite` | in 109,783 / out 39,453; cache 7,027,456 |
+| 42 | web polish for the schema release | in 73,757 / out 14,029; cache 1,563,264 |
+| 43a | SQLite parity stores: runtime, messaging, payments, files | in 118,170 / out 35,709; cache 5,041,664 |
+| 43b | SQLite parity stores: access, business | in 162,556 / out 36,291; cache 6,156,544 |
+| 44 | web defects found in browser review | in 59,852 / out 18,354; cache 1,990,656 |
+Claude review of 41-44: 43b hid a stale test-harness build behind an in-memory expiry filter and added an undeclared Prisma import (both removed). `parity --sqlite` was broken for consumers (undeclared peers, temp dir inside the installed package, wrong default model names); fixed by Claude and re-verified from a packed tarball. Also fixed: Postgres-mode test failures, invalid skill code blocks, a two-package changeset.
+
+Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430; cache read 74,121,600.

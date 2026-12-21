@@ -1,6 +1,16 @@
-import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
+import {
+  fromPrismaTimestamp,
+  isUniqueViolation,
+  resolvePrismaProvider,
+  toPrismaIsoTimestamp,
+  type AppDbDialect,
+  type PrismaClientLike,
+} from "@eristack/prisma";
 import type { EnqueueOutboxInput, OutboxMessage, OutboxStore } from "../core/types.js";
-import { dateFromIso, isoFromPrisma } from "../../epoch/prisma/prisma-datetime.js";
+
+export type PrismaOutboxStoreOptions = {
+  provider?: AppDbDialect;
+};
 
 export type EristackOutboxMessageRow = {
   id: string;
@@ -77,8 +87,8 @@ function rowFromPrisma(row: {
     status: row.status,
     attempts: row.attempts,
     lastError: row.lastError,
-    createdAt: isoFromPrisma(row.createdAt) ?? "",
-    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+    createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
+    updatedAt: fromPrismaTimestamp(row.updatedAt) ?? "",
   };
 }
 
@@ -98,7 +108,13 @@ function rowToMessage(row: EristackOutboxMessageRow): OutboxMessage {
   };
 }
 
-export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore {
+export function createPrismaOutboxStore(
+  prisma: OutboxPrismaClient,
+  options?: PrismaOutboxStoreOptions,
+): OutboxStore {
+  const provider = resolvePrismaProvider(prisma, options?.provider);
+  const writeIso = (iso: string) => toPrismaIsoTimestamp(iso, provider);
+
   const t = prisma.eristackOutboxMessage;
   const now = () => new Date().toISOString();
 
@@ -116,8 +132,8 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
             idempotencyKey: input.idempotencyKey,
             status: "pending",
             attempts: 0,
-            createdAt: dateFromIso(stamp)!,
-            updatedAt: dateFromIso(stamp)!,
+            createdAt: writeIso(stamp),
+            updatedAt: writeIso(stamp),
           },
         });
         return rowToMessage(rowFromPrisma(row));
@@ -148,7 +164,7 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
           data: {
             status: "processing",
             attempts,
-            updatedAt: dateFromIso(stamp)!,
+            updatedAt: writeIso(stamp),
           },
         });
         out.push(rowToMessage(rowFromPrisma(updated)));
@@ -158,7 +174,7 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
     async markProcessed(id) {
       await t.update({
         where: { id },
-        data: { status: "processed", updatedAt: dateFromIso(now())! },
+        data: { status: "processed", updatedAt: writeIso(now()) },
       });
     },
     async markFailed(id, errorMessage) {
@@ -167,7 +183,7 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
         data: {
           status: "failed",
           lastError: errorMessage,
-          updatedAt: dateFromIso(now())!,
+          updatedAt: writeIso(now()),
         },
       });
     },

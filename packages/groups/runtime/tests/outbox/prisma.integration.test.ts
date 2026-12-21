@@ -14,6 +14,7 @@ import {
 import { createOutbox } from "../../src/outbox/index.js";
 import { createDrizzleOutboxStore, createOutboxTables } from "../../src/outbox/drizzle/index.js";
 import { createPrismaOutboxStore } from "../../src/outbox/prisma/index.js";
+import { expectRawIsoColumn, readRawRow } from "../helpers/sqlite-cross-orm.js";
 
 const OUTBOX_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -62,9 +63,9 @@ describe.skipIf(!canUsePrisma())("outbox prisma integration", () => {
     expect(second.id).toBe(first.id);
   });
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads rows written by the Drizzle adapter", async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), "outbox-parity-"));
+  describe.skipIf(!canUseBetterSqlite())("sqlite cross-ORM parity", () => {
+    it("drizzle write → prisma read (port + raw timestamps)", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "outbox-d2p-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
       execSql(drizzleHandle.sqlite, DDL);
@@ -92,7 +93,73 @@ describe.skipIf(!canUsePrisma())("outbox prisma integration", () => {
       const prismaStore = createPrismaOutboxStore(client.prisma);
       const row = await prismaStore.findByIdempotencyKey("inv-1-email");
       expect(row?.id).toBe(id);
-      expect(row?.payloadJson).toBe('{"v":1}');
+      const raw = readRawRow(dbFile, "outbox_messages", ["created_at", "updated_at"], {
+        column: "id",
+        value: id,
+      });
+      expectRawIsoColumn(raw?.created_at, row!.createdAt);
+      expectRawIsoColumn(raw?.updated_at, row!.updatedAt);
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "outbox-p2d-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      client = await createPrismaSqliteTestClient({
+        fragments: [OUTBOX_FRAGMENT],
+        sqlitePath: dbFile,
+      });
+      const id = generateEntityId();
+      const prismaOutbox = createOutbox(createPrismaOutboxStore(client.prisma));
+      await prismaOutbox.enqueue({
+        id,
+        aggregateType: "invoice",
+        aggregateId: "inv-2",
+        messageType: "email",
+        payloadJson: "{}",
+        idempotencyKey: "inv-2-email",
+      });
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleRow = await createDrizzleOutboxStore({
+        db: drizzleHandle.db,
+        tables: createOutboxTables("sqlite"),
+      }).findByIdempotencyKey("inv-2-email");
+      expect(drizzleRow?.id).toBe(id);
+      drizzleHandle.close();
+    });
+
+    it("claimBatch orders by created_at across mixed writers", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "outbox-order-"));
+      const dbFile = path.join(dir, "order.sqlite");
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      execSql(drizzleHandle.sqlite, DDL);
+      const early = "2024-01-01T00:00:00.000Z";
+      const idEarly = generateEntityId();
+      execSql(drizzleHandle.sqlite, [
+        `INSERT INTO outbox_messages (id, aggregate_type, aggregate_id, message_type, payload_json, idempotency_key, status, attempts, created_at, updated_at)
+         VALUES ('${idEarly}', 'a', '1', 't', '{}', 'early', 'pending', 0, '${early}', '${early}')`,
+      ]);
+      drizzleHandle.close();
+
+      client = await createPrismaSqliteTestClient({
+        fragments: [OUTBOX_FRAGMENT],
+        sqlitePath: dbFile,
+        applySchema: false,
+      });
+      const prismaStore = createPrismaOutboxStore(client.prisma);
+      const idLate = generateEntityId();
+      const lateRow = await prismaStore.enqueue({
+        id: idLate,
+        aggregateType: "a",
+        aggregateId: "2",
+        messageType: "t",
+        payloadJson: "{}",
+        idempotencyKey: "late",
+      });
+      expect(lateRow.createdAt > early).toBe(true);
+
+      const batch = await prismaStore.claimBatch(2);
+      expect(batch.map((m) => m.id)).toEqual([idEarly, idLate]);
     });
   });
 });

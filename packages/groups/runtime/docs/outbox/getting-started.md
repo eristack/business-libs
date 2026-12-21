@@ -37,7 +37,7 @@ pnpm exec eristack-prisma schema sync @eristack/runtime/outbox/prisma/schema.pos
 pnpm prisma generate
 ```
 
-Definitions: `schema/outbox.schema.ts` → `eristack-schema generate`. Prisma fragments use `DateTime`; the store normalises to ISO strings at the port.
+Definitions: `schema/outbox.schema.ts` → `eristack-schema generate`. `createPrismaOutboxStore(prisma, { provider? })` uses `@eristack/prisma` timestamp helpers; on SQLite, `created_at` / `updated_at` are iso `String` (byte-compatible with Drizzle on a shared sqlite file). Postgres uses `DateTime @db.Timestamptz`; ids default UUID v7.
 
 `createPrismaOutboxStore(prisma)` accepts a transaction client — call `outboxIn(tx)` the same way as Drizzle (pass the `tx` from `$transaction`).
 

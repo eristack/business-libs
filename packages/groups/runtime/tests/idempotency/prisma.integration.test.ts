@@ -14,6 +14,18 @@ import { createIdempotencyGuard } from "../../src/idempotency/core/guard.js";
 import { createIdempotencyTables } from "../../src/idempotency/drizzle/tables.js";
 import { createDrizzleIdempotencyStore } from "../../src/idempotency/drizzle/store.js";
 import { createPrismaIdempotencyStore } from "../../src/idempotency/prisma/index.js";
+import { readRawRow } from "../helpers/sqlite-cross-orm.js";
+
+const IDEM_COLS = [
+  "storage_key",
+  "state",
+  "request_hash",
+  "response_json",
+  "error_message",
+  "lease_expires_at",
+  "created_at",
+  "updated_at",
+] as const;
 
 const IDEM_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -80,9 +92,9 @@ describe.skipIf(!canUsePrisma())("idempotency prisma integration", () => {
     expect(results.filter(Boolean)).toHaveLength(1);
   });
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads rows written by the Drizzle adapter", async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), "idem-parity-"));
+  describe.skipIf(!canUseBetterSqlite())("sqlite cross-ORM parity", () => {
+    it("drizzle write → prisma read (port + raw iso timestamps)", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "idem-parity-d2p-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
       execSql(drizzleHandle.sqlite, DDL);
@@ -99,6 +111,10 @@ describe.skipIf(!canUsePrisma())("idempotency prisma integration", () => {
         requestHash: "hash1",
         fn: async () => ({ id: "po-1" }),
       });
+      const drizzleRaw = readRawRow(dbFile, "idempotency_records", IDEM_COLS, {
+        column: "storage_key",
+        value: "_:POST /po:parity",
+      });
       drizzleHandle.close();
 
       client = await createPrismaSqliteTestClient({
@@ -107,9 +123,70 @@ describe.skipIf(!canUsePrisma())("idempotency prisma integration", () => {
         applySchema: false,
       });
       const prismaStore = createPrismaIdempotencyStore(client.prisma);
-      const record = await prismaStore.get("_:POST /po:parity");
+      const key = "_:POST /po:parity";
+      const record = await prismaStore.get(key);
       expect(record?.state).toBe("completed");
       expect(record?.result).toEqual({ id: "po-1" });
+
+      const raw = readRawRow(dbFile, "idempotency_records", IDEM_COLS, {
+        column: "storage_key",
+        value: key,
+      });
+      expect(raw).toEqual(drizzleRaw);
+      expect(record?.createdAt).toBe(Date.parse(String(drizzleRaw?.created_at)));
+      expect(typeof raw?.created_at).toBe("string");
+      expect(typeof raw?.updated_at).toBe("string");
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "idem-parity-p2d-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      client = await createPrismaSqliteTestClient({
+        fragments: [IDEM_FRAGMENT],
+        sqlitePath: dbFile,
+      });
+      const prismaStore = createPrismaIdempotencyStore(client.prisma);
+      const key = "prisma-only";
+      await prismaStore.claim({ key, requestHash: "h1", leaseMs: 60_000 });
+      await prismaStore.complete(key, { ok: true });
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleStore = createDrizzleIdempotencyStore({
+        db: drizzleHandle.db,
+        tables: createIdempotencyTables("sqlite"),
+      });
+      const record = await drizzleStore.get(key);
+      expect(record?.state).toBe("completed");
+      expect(record?.result).toEqual({ ok: true });
+      drizzleHandle.close();
+    });
+
+    it("prisma reclaim after drizzle expired lease", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "idem-lease-"));
+      const dbFile = path.join(dir, "lease.sqlite");
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      execSql(drizzleHandle.sqlite, DDL);
+      const expiredLease = new Date(Date.now() - 60_000).toISOString();
+      const stamp = "2024-06-01T12:00:00.000Z";
+      execSql(drizzleHandle.sqlite, [
+        `INSERT INTO idempotency_records (storage_key, state, request_hash, lease_expires_at, created_at, updated_at)
+         VALUES ('lease-key', 'pending', 'old-hash', '${expiredLease}', '${stamp}', '${stamp}')`,
+      ]);
+      drizzleHandle.close();
+
+      client = await createPrismaSqliteTestClient({
+        fragments: [IDEM_FRAGMENT],
+        sqlitePath: dbFile,
+        applySchema: false,
+      });
+      const prismaStore = createPrismaIdempotencyStore(client.prisma);
+      expect(
+        await prismaStore.claim({ key: "lease-key", requestHash: "new-hash", leaseMs: 60_000 }),
+      ).toBe(true);
+      const record = await prismaStore.get("lease-key");
+      expect(record?.state).toBe("pending");
+      expect(record?.requestHash).toBe("new-hash");
+      expect(record!.leaseExpiresAt!).toBeGreaterThan(Date.now() - 1_000);
     });
   });
 });

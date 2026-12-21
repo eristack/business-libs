@@ -26,6 +26,11 @@ export type OpenPrismaOptions<T extends PrismaClientLike = PrismaClientLike> = {
   pgSessionTimezoneUtc?: boolean;
   /** Optional Postgres schema / search_path (second argument to `@prisma/adapter-pg`). */
   pgSchema?: string;
+  /**
+   * SQLite `@prisma/adapter-better-sqlite3` timestamp encoding (second ctor argument).
+   * Default `unixepoch-ms` so `DateTime` fields match Drizzle `integer` `timestamp_ms` columns.
+   */
+  sqliteTimestampFormat?: "iso8601" | "unixepoch-ms";
 };
 
 export type OpenPrismaResult<T extends PrismaClientLike = PrismaClientLike> = {
@@ -75,6 +80,7 @@ async function buildAdapter(
   pgPoolConfig?: Record<string, unknown>,
   pgSessionTimezoneUtc = true,
   pgSchema?: string,
+  sqliteTimestampFormat: "iso8601" | "unixepoch-ms" = "unixepoch-ms",
 ): Promise<unknown> {
   if (dialect === "pgsql") {
     const { PrismaPg } = await import("@prisma/adapter-pg");
@@ -86,7 +92,7 @@ async function buildAdapter(
   }
   const { PrismaBetterSqlite3 } = await import("@prisma/adapter-better-sqlite3");
   const fileUrl = sqliteFileUrl(url);
-  return new PrismaBetterSqlite3({ url: fileUrl });
+  return new PrismaBetterSqlite3({ url: fileUrl }, { timestampFormat: sqliteTimestampFormat });
 }
 
 /**
@@ -120,6 +126,7 @@ export async function openPrisma<T extends PrismaClientLike = PrismaClientLike>(
         options.pgPoolConfig,
         options.pgSessionTimezoneUtc ?? true,
         options.pgSchema,
+        options.sqliteTimestampFormat ?? "unixepoch-ms",
       );
     }
   } else {
@@ -128,7 +135,14 @@ export async function openPrisma<T extends PrismaClientLike = PrismaClientLike>(
     mkdirSync(path.dirname(file), { recursive: true });
     location = file;
     if (!adapter) {
-      adapter = await buildAdapter("sqlite", raw.startsWith("file:") ? raw : sqliteFileUrl(file));
+      adapter = await buildAdapter(
+        "sqlite",
+        raw.startsWith("file:") ? raw : sqliteFileUrl(file),
+        undefined,
+        true,
+        undefined,
+        options.sqliteTimestampFormat ?? "unixepoch-ms",
+      );
     }
   }
 

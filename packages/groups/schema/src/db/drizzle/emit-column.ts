@@ -21,7 +21,7 @@ function drizzleTimestampMode(mode: ColumnIR["mode"]): "date" | "string" {
   return "date";
 }
 
-const INLINE_ID_DEFAULT = `.$defaultFn(() => crypto.randomUUID())`;
+const INLINE_ID_DEFAULT = `.$defaultFn(() => __eristackGenerateUuidV7())`;
 
 export function emitColumnExpr(
   col: ColumnIR,

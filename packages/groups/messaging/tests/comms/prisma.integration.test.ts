@@ -19,6 +19,21 @@ const COMMS_FRAGMENT = path.join(
   "../../prisma/comms.sqlite.prisma",
 );
 
+function rawIsoColumn(
+  dbFile: string,
+  table: string,
+  column: string,
+  whereCol: string,
+  whereVal: string,
+): unknown {
+  const h = createTestSqliteDb(dbFile);
+  const row = h.sqlite
+    .prepare(`SELECT "${column}" FROM "${table}" WHERE "${whereCol}" = ? LIMIT 1`)
+    .get(whereVal) as Record<string, unknown> | undefined;
+  h.close();
+  return row?.[column];
+}
+
 const DDL = [
   `CREATE TABLE comms_messages (
     id TEXT PRIMARY KEY,
@@ -171,9 +186,9 @@ describe.skipIf(!canUsePrisma())("comms prisma integration", () => {
     },
   );
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads rows written by the Drizzle adapter", async () => {
-      const dir = mkdtempSync(path.join(tmpdir(), "comms-parity-"));
+  describe.skipIf(!canUseBetterSqlite())("sqlite cross-ORM parity", () => {
+    it("drizzle write → prisma read (port + raw timestamps)", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "comms-d2p-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
       execSql(drizzleHandle.sqlite, DDL);
@@ -181,7 +196,7 @@ describe.skipIf(!canUsePrisma())("comms prisma integration", () => {
       const tables = createCommsTables("sqlite");
       const drizzleStore = createDrizzleCommsStore({ db: drizzleHandle.db, tables });
       const messageId = generateEntityId();
-      await drizzleStore.insertMessage({
+      const inserted = await drizzleStore.insertMessage({
         id: messageId,
         channel: "email",
         vendor: "sendgrid",
@@ -200,7 +215,41 @@ describe.skipIf(!canUsePrisma())("comms prisma integration", () => {
       const prismaStore = createPrismaCommsStore(client.prisma);
       const byKey = await prismaStore.findMessageByIdempotencyKey("sendgrid", "parity-1");
       expect(byKey?.id).toBe(messageId);
-      expect(await prismaStore.findMessageByProviderId("sendgrid", "sg-parity")).toEqual(byKey);
+      expect(byKey?.createdAt).toBe(inserted.createdAt);
+      expect(rawIsoColumn(dbFile, "comms_messages", "created_at", "id", messageId)).toBe(
+        inserted.createdAt,
+      );
+      expect(rawIsoColumn(dbFile, "comms_messages", "updated_at", "id", messageId)).toBe(
+        inserted.updatedAt,
+      );
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "comms-p2d-"));
+      const dbFile = path.join(dir, "parity.sqlite");
+      client = await createPrismaSqliteTestClient({
+        fragments: [COMMS_FRAGMENT],
+        sqlitePath: dbFile,
+      });
+      const messageId = generateEntityId();
+      const prismaStore = createPrismaCommsStore(client.prisma);
+      await prismaStore.insertMessage({
+        id: messageId,
+        channel: "sms",
+        vendor: "twilio",
+        idempotencyKey: "p2d",
+        status: "sent",
+        to: "+15551212",
+      });
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleStore = createDrizzleCommsStore({
+        db: drizzleHandle.db,
+        tables: createCommsTables("sqlite"),
+      });
+      const row = await drizzleStore.findMessageByIdempotencyKey("twilio", "p2d");
+      expect(row?.id).toBe(messageId);
+      drizzleHandle.close();
     });
   });
 });

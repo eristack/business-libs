@@ -20,7 +20,7 @@ Fragments are model-only (no `generator` / `datasource`).
 - Prisma models use an `Eristack` prefix (e.g. `EristackEpochCounter`).
 - `@@map` / `@map` match the Drizzle adapter table and column names exactly, so the logical shape is shared.
 - **PostgreSQL** fragments use native scalars where Drizzle does: `String @db.Uuid`, `DateTime @db.Timestamptz(6)`, `Json @db.JsonB`. With the same `@map` names, a database created by Drizzle Postgres DDL is readable by Prisma stores for those columns when you use the **postgresql** fragment.
-- **SQLite** fragments use Prisma scalars (`DateTime`, `Json`, `Boolean`); physical storage may differ from Drizzle SQLite factories (especially timestamps). SQLite is for tests — keep one migrator per database; do not assume cross-ORM byte parity on SQLite.
+- **SQLite** fragments mirror Drizzle physical storage: `timestamp({ mode: "iso" })` → `String`; `date` / `epoch-ms` → `DateTime` with `unixepoch-ms` on `@prisma/adapter-better-sqlite3`. Run `eristack-schema parity --sqlite` per package config. Nullable JSON: stores use `DbNull` for SQL `NULL`.
 - Fragments use scalar ids only — no relations to app-owned models. Document `@relation` in app schema when needed.
 
 ## Composition

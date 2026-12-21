@@ -21,6 +21,10 @@ import {
 } from "../../src/hash-chained-ledger/drizzle/index.js";
 import { createPrismaLedgerStore } from "../../src/hash-chained-ledger/prisma/index.js";
 import Database from "better-sqlite3";
+import {
+  expectSqliteIsoText,
+  readSqliteRow,
+} from "../helpers/sqlite-cross-orm.js";
 import { tamperHclEntryHash } from "../../src/hash-chained-ledger/testing/index.js";
 
 const HCL_FRAGMENT = path.join(
@@ -228,8 +232,8 @@ describe.skipIf(!canUsePrisma())("hash-chained-ledger prisma integration", () =>
     expect(verified.entries).toBe(13);
   });
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
-    it("reads rows written by the Drizzle adapter", async () => {
+  describe.skipIf(!canUseBetterSqlite())("sqlite drizzle ↔ prisma parity", () => {
+    it("drizzle write → prisma read", async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "hcl-parity-"));
       const dbFile = path.join(dir, "parity.sqlite");
       const drizzleHandle = createTestSqliteDb(dbFile);
@@ -265,6 +269,50 @@ describe.skipIf(!canUsePrisma())("hash-chained-ledger prisma integration", () =>
       const snap = await prismaLedger.snapshot("orders");
       expect(snap?.balance).toBe("5");
       expect((await prismaLedger.verify("orders")).entries).toBe(2);
+      const raw = readSqliteRow(dbFile, "hcl_entries", ["occurred_at"], {
+        column: "chain_id",
+        value: "orders",
+      });
+      expectSqliteIsoText(raw, ["occurred_at"]);
+    });
+
+    it("prisma write → drizzle read", async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "hcl-parity-"));
+      const dbFile = path.join(dir, "prisma-write.sqlite");
+      const ddlHandle = createTestSqliteDb(dbFile);
+      execSql(ddlHandle.sqlite, HCL_DDL);
+      ddlHandle.close();
+
+      client = await createPrismaSqliteTestClient({
+        fragments: [HCL_FRAGMENT],
+        sqlitePath: dbFile,
+        applySchema: false,
+      });
+      const prismaLedger = createHashChainedLedger({
+        store: createPrismaLedgerStore(client.prisma),
+      });
+      await prismaLedger.append({
+        chainId: "from-prisma",
+        openingBalance: "0",
+        inAmount: "4",
+        entryType: "open",
+        entryTypeId: "1",
+      });
+      const rawPrisma = readSqliteRow(dbFile, "hcl_entries", ["occurred_at"], {
+        column: "chain_id",
+        value: "from-prisma",
+      });
+      expectSqliteIsoText(rawPrisma, ["occurred_at"]);
+
+      const drizzleHandle = createTestSqliteDb(dbFile);
+      const drizzleLedger = createHashChainedLedger({
+        store: createDrizzleLedgerStore({
+          db: drizzleHandle.db,
+          tables: createHashChainedLedgerTables("sqlite", "hcl"),
+        }),
+      });
+      expect((await drizzleLedger.snapshot("from-prisma"))?.balance).toBe("4");
+      drizzleHandle.close();
     });
   });
 

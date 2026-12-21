@@ -44,6 +44,9 @@ function prismaScalar(col: ColumnIR, provider: PrismaProvider): ScalarType {
       if (provider === "postgresql") {
         return { base: "DateTime", db: "Timestamptz(6)" };
       }
+      if (col.mode === "iso") {
+        return { base: "String" };
+      }
       return { base: "DateTime" };
     }
     default: {
@@ -93,6 +96,15 @@ export function emitFieldLine(
 
   if (opts.singlePk && col.primaryKey) {
     attrs.push("@id");
+  }
+
+  if (
+    col.kind === "id" &&
+    col.default === undefined &&
+    opts.singlePk &&
+    col.primaryKey
+  ) {
+    attrs.push("@default(uuid(7))");
   }
 
   if (col.unique && !col.primaryKey) {

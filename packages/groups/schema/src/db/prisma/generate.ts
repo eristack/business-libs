@@ -7,7 +7,7 @@ import {
   type GeneratePrismaFragmentOptions,
 } from "./types.js";
 
-function resolveModelName(
+export function resolveModelName(
   options: GeneratePrismaFragmentOptions,
   area: string,
   tableKey: string,

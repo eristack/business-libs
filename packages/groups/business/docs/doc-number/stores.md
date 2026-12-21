@@ -86,7 +86,7 @@ const docNumber = createDocNumber({
 });
 ```
 
-Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma/schema.postgresql.prisma --provider postgresql` then `prisma generate`. Prisma timestamps are `DateTime`; stores use `Date` at the boundary. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
+Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma/schema.postgresql.prisma --provider postgresql` then `prisma generate`. Prisma `date` timestamps are `DateTime` (SQLite integer ms with `unixepoch-ms` adapter); stores use `Date` at the boundary. On SQLite, Drizzle and Prisma sequence stores are byte-compatible on the same file. New `id` defaults are UUID v7; `createPrismaSequenceStore` uses `generatePrismaEntityId` unless you pass `idFactory`. Optional `{ prisma, provider? }` on the sequence store. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
 
 ## Drizzle
 

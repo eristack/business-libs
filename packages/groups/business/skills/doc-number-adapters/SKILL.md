@@ -55,6 +55,8 @@ const docNumber = createDocNumber({
 });
 ```
 
+SQLite: Drizzle/Prisma sequence rows are byte-compatible; sequence ids use `generatePrismaEntityId` (UUID v7). Optional `{ prisma, provider?, idFactory? }`.
+
 ## Format configuration HTTP
 
 Headless REST for settings UIs (not document allocation). Mount behind your auth.

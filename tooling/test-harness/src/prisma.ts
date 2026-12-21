@@ -38,9 +38,13 @@ function pruneStaleGenerated() {
 }
 pruneStaleGenerated();
 
+export type PrismaTestProvider = "sqlite" | "postgresql";
+
 export type PrismaSqliteTestClient = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   prisma: any;
+  /** Active Prisma datasource provider for the client (`postgresql` when `ERISTACK_PRISMA_TEST_PG_URL` is set). */
+  provider: PrismaTestProvider;
   dir: string;
   dbFile: string;
   cleanup: () => void;
@@ -169,6 +173,8 @@ export type CreatePrismaSqliteTestClientOptions = {
   /** Reuse an existing sqlite file; skip DDL when schema already applied. */
   sqlitePath?: string;
   applySchema?: boolean;
+  /** Stay on SQLite even when `ERISTACK_PRISMA_TEST_PG_URL` is set (tests that read the raw file). */
+  sqliteOnly?: boolean;
 };
 
 /**
@@ -178,7 +184,7 @@ export async function createPrismaSqliteTestClient(
   options: CreatePrismaSqliteTestClientOptions,
 ): Promise<PrismaSqliteTestClient> {
   const pgUrl = process.env.ERISTACK_PRISMA_TEST_PG_URL;
-  if (pgUrl && !options.sqlitePath) {
+  if (pgUrl && !options.sqlitePath && !options.sqliteOnly) {
     // Generated fragments ship one file per provider: swap in the Postgres variant.
     const pgFragments = options.fragments.map((f) =>
       f.replace(/\.sqlite\.prisma$/, ".postgresql.prisma"),
@@ -219,11 +225,12 @@ export async function createPrismaSqliteTestClient(
   const mod = await import(pathToFileURL(generated.clientImportPath).href);
   const PrismaClient = mod.PrismaClient;
   const prisma = new PrismaClient({
-    adapter: new PrismaBetterSqlite3({ url: clientUrl }),
+    adapter: new PrismaBetterSqlite3({ url: clientUrl }, { timestampFormat: "unixepoch-ms" }),
   });
 
   return {
     prisma,
+    provider: "sqlite",
     dir: workDir,
     dbFile,
     cleanup: () => {
@@ -280,6 +287,7 @@ export default defineConfig({
 
   return {
     prisma,
+    provider: "postgresql",
     dir: workDir,
     dbFile: "",
     cleanup: () => {

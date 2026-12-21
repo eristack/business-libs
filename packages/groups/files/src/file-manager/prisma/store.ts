@@ -1,8 +1,18 @@
-import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
+import {
+  fromPrismaTimestamp,
+  isUniqueViolation,
+  resolvePrismaProvider,
+  toPrismaIsoTimestamp,
+  type AppDbDialect,
+  type PrismaClientLike,
+} from "@eristack/prisma";
 import { isFileUniqueViolation } from "../core/duplicate-upload.js";
 import { parseFileRef, serializeFileRef } from "../core/file-ref.js";
 import type { FileRecordStore, FileStatus, StoredFile } from "../core/types.js";
-import { dateFromIso, isoFromPrisma } from "./prisma-datetime.js";
+
+export type PrismaFileRecordStoreOptions = {
+  provider?: AppDbDialect;
+};
 
 export type EristackFileManagerFileRow = {
   id: string;
@@ -82,9 +92,9 @@ function rowFromPrisma(row: {
     ownerId: row.ownerId,
     clientUploadId: row.clientUploadId,
     refJson: row.refJson,
-    createdAt: isoFromPrisma(row.createdAt) ?? "",
-    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
-    readyAt: isoFromPrisma(row.readyAt),
+    createdAt: fromPrismaTimestamp(row.createdAt) ?? "",
+    updatedAt: fromPrismaTimestamp(row.updatedAt) ?? "",
+    readyAt: fromPrismaTimestamp(row.readyAt),
   };
 }
 
@@ -104,7 +114,12 @@ function rowToStored(row: EristackFileManagerFileRow): StoredFile {
 
 export function createPrismaFileRecordStore(
   prisma: FileManagerPrismaClient,
+  options?: PrismaFileRecordStoreOptions,
 ): FileRecordStore {
+  const provider = resolvePrismaProvider(prisma, options?.provider);
+  const writeIso = (iso: string) => toPrismaIsoTimestamp(iso, provider);
+  const writeIsoNullable = (iso: string | null | undefined) =>
+    iso == null || iso === "" ? null : toPrismaIsoTimestamp(iso, provider);
   const now = () => new Date().toISOString();
 
   return {
@@ -127,9 +142,9 @@ export function createPrismaFileRecordStore(
             ownerId: record.ownerId ?? null,
             clientUploadId: record.clientUploadId ?? null,
             refJson: serializeFileRef(record.ref),
-            createdAt: dateFromIso(createdAt)!,
-            updatedAt: dateFromIso(updatedAt)!,
-            readyAt: record.readyAt != null ? dateFromIso(record.readyAt)! : null,
+            createdAt: writeIso(createdAt),
+            updatedAt: writeIso(updatedAt),
+            readyAt: writeIsoNullable(record.readyAt ?? null),
           },
         });
         return rowToStored(rowFromPrisma(row));
@@ -153,8 +168,8 @@ export function createPrismaFileRecordStore(
         data: {
           status: updated.status,
           refJson: serializeFileRef(updated.ref),
-          readyAt: updated.readyAt != null ? dateFromIso(updated.readyAt)! : null,
-          updatedAt: dateFromIso(updated.updatedAt)!,
+          readyAt: writeIsoNullable(updated.readyAt ?? null),
+          updatedAt: writeIso(updated.updatedAt),
         },
       });
       return rowToStored(rowFromPrisma(row));

@@ -1017,7 +1017,7 @@ export const recipes = [
       "prisma schema fragment",
       "eristack-prisma schema sync"
     ],
-    "rationale": "@eristack/prisma openPrisma + eristack-prisma schema sync (--provider postgresql|sqlite) + createPrisma*Store on generated schema.postgresql.prisma / schema.sqlite.prisma fragments. Postgres types match Drizzle via @eristack/schema; SQLite timestamp parity is not guaranteed. Load @eristack/ai-knowledge#prisma-adapters then @eristack/prisma#prisma-core.",
+    "rationale": "@eristack/prisma openPrisma + eristack-prisma schema sync (--provider postgresql|sqlite) + createPrisma*Store on generated schema.postgresql.prisma / schema.sqlite.prisma fragments. Postgres types match Drizzle via @eristack/schema; on SQLite both ORMs share one file (use openPrisma, or set timestampFormat unixepoch-ms on the adapter). Load @eristack/ai-knowledge#prisma-adapters then @eristack/prisma#prisma-core.",
     "canonicalSkills": [
       "@eristack/prisma#prisma-core"
     ],
