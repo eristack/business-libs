@@ -6,6 +6,14 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: business-testing-harness-peer
+    kind: chore
+    priority: 3
+    status: open
+    package: "@eristack/business"
+    title: Published testing subpaths import the private @internal/test-harness (optional peer); inline the helper or ship a public one
+    notes: src/hash-chained-ledger/testing/hcl-harness.ts. Peer lint requires the peer, and `changeset status` reports the private package as skipped (same on main; release has worked).
+
   - id: prisma-postgres-native-types
     kind: improvement
     priority: 2

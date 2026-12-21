@@ -88,6 +88,11 @@ async function executeViaRaw<TRow, TItem>(
     throw new Error("executePrismaList raw decimal path requires prisma.$queryRawUnsafe");
   }
 
+  const sqlSchema =
+    dialect === "pgsql"
+      ? await resolvePgsqlTableSchema(rawClient, tableName)
+      : undefined;
+
   const whereSql = buildRawSqlWhere(
     dialect,
     tableName,
@@ -95,6 +100,7 @@ async function executeViaRaw<TRow, TItem>(
     options.dbColumnForField,
     query,
     options.schema,
+    sqlSchema,
   );
   const orderSql = buildRawSqlOrderBy(
     dialect,
@@ -103,20 +109,21 @@ async function executeViaRaw<TRow, TItem>(
     options.dbColumnForField,
     query.sorts,
     options.schema,
+    sqlSchema,
   );
   const { take, skip } = paginationLimits(query);
 
   let total = 0;
   if (query.page.mode === "offset") {
     const countRows = (await rawClient.$queryRawUnsafe!(
-      `SELECT count(*) as total FROM ${quoteTable(dialect, tableName)} WHERE ${whereSql}`,
+      `SELECT count(*) as total FROM ${quoteTable(dialect, tableName, sqlSchema)} WHERE ${whereSql}`,
     )) as { total: number | bigint }[];
     total = Number(countRows[0]?.total ?? 0);
   }
 
   const offsetSql = skip != null ? ` OFFSET ${skip}` : "";
   const rows = (await rawClient.$queryRawUnsafe!(
-    `SELECT * FROM ${quoteTable(dialect, tableName)} WHERE ${whereSql} ORDER BY ${orderSql} LIMIT ${take}${offsetSql}`,
+    `SELECT * FROM ${quoteTable(dialect, tableName, sqlSchema)} WHERE ${whereSql} ORDER BY ${orderSql} LIMIT ${take}${offsetSql}`,
   )) as TRow[];
 
   const map = options.map ?? ((row: TRow) => row as unknown as TItem);
@@ -127,9 +134,29 @@ async function executeViaRaw<TRow, TItem>(
   });
 }
 
-function quoteTable(dialect: PrismaDialect, tableName: string): string {
+function quoteTable(
+  dialect: PrismaDialect,
+  tableName: string,
+  sqlSchema?: string,
+): string {
   if (dialect === "mysql") return `\`${tableName}\``;
+  if (sqlSchema && dialect === "pgsql") {
+    return `"${sqlSchema}"."${tableName}"`;
+  }
   return `"${tableName}"`;
+}
+
+async function resolvePgsqlTableSchema(
+  rawClient: PrismaClientLike & {
+    $queryRawUnsafe?: (sql: string) => Promise<unknown>;
+  },
+  tableName: string,
+): Promise<string | undefined> {
+  const safeName = tableName.replace(/'/g, "''");
+  const rows = (await rawClient.$queryRawUnsafe!(
+    `SELECT n.nspname AS "schema" FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relname = '${safeName}' AND c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast') AND n.nspname <> 'public' ORDER BY n.nspname LIMIT 1`,
+  )) as { schema: string }[];
+  return rows[0]?.schema;
 }
 
 /** Map schema field names to Prisma model properties present on `model`. */

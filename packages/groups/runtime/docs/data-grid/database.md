@@ -175,7 +175,7 @@ const result = await executePrismaList({
 });
 ```
 
-**Decimal / money string fields:** when filters or sorts touch `decimal` schema fields, the adapter uses `$queryRawUnsafe` with `CAST` (`sqlite` → `real`, `pgsql` → `numeric`, `mysql` → `decimal`) because Prisma `where`/`orderBy` cannot compare string amounts numerically. Other field types use `findMany`/`count`.
+**Decimal / money string fields:** when filters or sorts touch `decimal` schema fields, the adapter uses `$queryRawUnsafe` with `CAST` (`sqlite` → `real`, `pgsql` → `numeric`, `mysql` → `decimal`) because Prisma `where`/`orderBy` cannot compare string amounts numerically. On Postgres the raw path resolves the table’s namespace from `pg_class`/`pg_namespace` and qualifies `"schema"."table"` so it matches Prisma’s non-`public` schema. Other field types use `findMany`/`count`.
 
 ## In-memory vs SQL
 

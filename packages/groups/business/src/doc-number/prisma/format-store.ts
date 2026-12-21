@@ -9,8 +9,8 @@ export type EristackDocNumberFormatRow = {
   prefix: string | null;
   timezone: string | null;
   active: boolean;
-  createdAt: number;
-  updatedAt: number;
+  createdAt: bigint;
+  updatedAt: bigint;
 };
 
 export type EristackDocNumberFormatDelegate = {
@@ -42,8 +42,8 @@ function toRecord(row: EristackDocNumberFormatRow): FormatRecord {
     prefix: row.prefix ?? undefined,
     timezone: row.timezone ?? undefined,
     active: row.active,
-    createdAt: new Date(row.createdAt),
-    updatedAt: new Date(row.updatedAt),
+    createdAt: new Date(Number(row.createdAt)),
+    updatedAt: new Date(Number(row.updatedAt)),
   };
 }
 
@@ -65,7 +65,7 @@ export function createPrismaFormatStore(
             prefix: record.prefix ?? null,
             timezone: record.timezone ?? null,
             active: record.active,
-            updatedAt: toMs(record.updatedAt),
+            updatedAt: BigInt(toMs(record.updatedAt)),
           },
         });
         return;
@@ -79,8 +79,8 @@ export function createPrismaFormatStore(
           prefix: record.prefix ?? null,
           timezone: record.timezone ?? null,
           active: record.active,
-          createdAt: toMs(record.createdAt),
-          updatedAt: toMs(record.updatedAt),
+          createdAt: BigInt(toMs(record.createdAt)),
+          updatedAt: BigInt(toMs(record.updatedAt)),
         },
       });
     },

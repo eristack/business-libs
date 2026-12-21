@@ -6,9 +6,9 @@ export type EristackJwtAuthRefreshTokenRow = {
   subject: string;
   tokenHash: string;
   familyId: string;
-  expiresAt: number;
-  revokedAt: number | null;
-  createdAt: number;
+  expiresAt: bigint;
+  revokedAt: bigint | null;
+  createdAt: bigint;
   replacedByTokenId: string | null;
   claims: string | null;
 };
@@ -22,7 +22,7 @@ export type EristackJwtAuthRefreshTokenDelegate = {
     where: {
       subject?: string;
       revokedAt?: null;
-      expiresAt?: { gt: number };
+      expiresAt?: { gt: bigint };
     };
   }): Promise<EristackJwtAuthRefreshTokenRow[]>;
   updateMany(args: {
@@ -33,7 +33,7 @@ export type EristackJwtAuthRefreshTokenDelegate = {
       revokedAt?: null;
     };
     data: {
-      revokedAt?: number | null;
+      revokedAt?: bigint | null;
       replacedByTokenId?: string | null;
     };
   }): Promise<{ count: number }>;
@@ -47,9 +47,15 @@ function toMs(value: Date): number {
   return value.getTime();
 }
 
-function toDate(ms: number | null | undefined): Date | null {
-  if (ms == null) return null;
-  return new Date(ms);
+function epochMs(value: bigint | number | null | undefined): number | null {
+  if (value == null) return null;
+  return Number(value);
+}
+
+function toDate(ms: bigint | number | null | undefined): Date | null {
+  const n = epochMs(ms);
+  if (n == null) return null;
+  return new Date(n);
 }
 
 function toRecord(row: EristackJwtAuthRefreshTokenRow): RefreshTokenRecord {
@@ -58,9 +64,9 @@ function toRecord(row: EristackJwtAuthRefreshTokenRow): RefreshTokenRecord {
     subject: row.subject,
     tokenHash: row.tokenHash,
     familyId: row.familyId,
-    expiresAt: new Date(row.expiresAt),
+    expiresAt: new Date(Number(row.expiresAt)),
     revokedAt: toDate(row.revokedAt),
-    createdAt: new Date(row.createdAt),
+    createdAt: new Date(Number(row.createdAt)),
     replacedByTokenId: row.replacedByTokenId,
     claims: row.claims ? (JSON.parse(row.claims) as Record<string, unknown>) : undefined,
   };
@@ -77,9 +83,9 @@ export function createPrismaRefreshTokenStore(
           subject: record.subject,
           tokenHash: record.tokenHash,
           familyId: record.familyId,
-          expiresAt: toMs(record.expiresAt),
-          revokedAt: record.revokedAt ? toMs(record.revokedAt) : null,
-          createdAt: toMs(record.createdAt),
+          expiresAt: BigInt(toMs(record.expiresAt)),
+          revokedAt: record.revokedAt ? BigInt(toMs(record.revokedAt)) : null,
+          createdAt: BigInt(toMs(record.createdAt)),
           replacedByTokenId: record.replacedByTokenId,
           claims: record.claims ? JSON.stringify(record.claims) : null,
         },
@@ -105,7 +111,7 @@ export function createPrismaRefreshTokenStore(
         where: {
           subject,
           revokedAt: null,
-          expiresAt: { gt: toMs(now) },
+          expiresAt: { gt: BigInt(toMs(now)) },
         },
       });
       return rows
@@ -116,21 +122,21 @@ export function createPrismaRefreshTokenStore(
     async revoke(id, revokedAt) {
       await prisma.eristackJwtAuthRefreshToken.updateMany({
         where: { id, revokedAt: null },
-        data: { revokedAt: toMs(revokedAt) },
+        data: { revokedAt: BigInt(toMs(revokedAt)) },
       });
     },
 
     async revokeFamily(familyId, revokedAt) {
       await prisma.eristackJwtAuthRefreshToken.updateMany({
         where: { familyId, revokedAt: null },
-        data: { revokedAt: toMs(revokedAt) },
+        data: { revokedAt: BigInt(toMs(revokedAt)) },
       });
     },
 
     async revokeAllForSubject(subject, revokedAt) {
       await prisma.eristackJwtAuthRefreshToken.updateMany({
         where: { subject, revokedAt: null },
-        data: { revokedAt: toMs(revokedAt) },
+        data: { revokedAt: BigInt(toMs(revokedAt)) },
       });
     },
 
@@ -139,7 +145,7 @@ export function createPrismaRefreshTokenStore(
         where: { id },
         data: {
           replacedByTokenId,
-          revokedAt: toMs(revokedAt),
+          revokedAt: BigInt(toMs(revokedAt)),
         },
       });
     },

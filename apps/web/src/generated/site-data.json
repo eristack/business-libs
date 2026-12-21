@@ -3583,7 +3583,7 @@
     "docPages": 394,
     "skills": 115,
     "mappedSpecifiers": 312,
-    "changesets": 23
+    "changesets": 26
   },
   "mapping": [
     {
@@ -5167,6 +5167,13 @@
       "kind": "improvement",
       "priority": 2,
       "package": "@eristack/prisma"
+    },
+    {
+      "id": "business-testing-harness-peer",
+      "title": "Published testing subpaths import the private @internal/test-harness (optional peer); inline the helper or ship a public one",
+      "kind": "chore",
+      "priority": 3,
+      "package": "@eristack/business"
     },
     {
       "id": "drizzle-store-vocabulary",

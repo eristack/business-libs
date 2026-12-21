@@ -290,7 +290,7 @@ const auth = createJwtAuth({
 
 The fragment keeps scalar `subject` (your user id). Add `@relation` to your `users` model in app-owned schema files — the library fragment does not reference app tables.
 
-**vs Drizzle:** no table factories; dates on sqlite integration paths use epoch-ms `Int` columns matching the published fragment. Postgres apps using `timestamptz` in Drizzle migrations should align column types with the fragment or extend models in owned files. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
+**vs Drizzle:** no table factories; the published Prisma fragment stores wall times as epoch-ms `BigInt` (Postgres `bigint`; SQLite supports Prisma `BigInt`) so values exceed 32-bit `integer`. Stores map `bigint` ↔ `Date` at the boundary (`Number()` read, `BigInt()` write). Postgres apps using `timestamptz` in Drizzle migrations should align column types with the fragment or extend models in owned files. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
 
 ## Next steps
 

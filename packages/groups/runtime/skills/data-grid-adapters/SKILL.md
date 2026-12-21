@@ -23,7 +23,7 @@ Next file is `docs/wiring-production.md` only. Headless — apps inject `db`, `f
 | Entry | Export |
 | --- | --- |
 | `/drizzle` | `executeDrizzleList`, `columnsFromSource`, `buildDrizzleQuery` |
-| `/prisma` | `executePrismaList`, `columnsFromPrismaFields`, `buildPrismaWhere` (decimal → raw SQL) |
+| `/prisma` | `executePrismaList`, `columnsFromPrismaFields`, `buildPrismaWhere` (decimal → raw SQL; pgsql qualifies `current_schema()` for raw lists) |
 | `/rest` | `createDataGridListAction`, `toDataGridBody` |
 | `/express` | `createDataGridMiddleware` |
 | `/nest` | `DataGridModule`, `ParseDataGridPipe` |

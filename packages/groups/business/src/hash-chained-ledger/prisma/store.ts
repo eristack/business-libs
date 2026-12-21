@@ -1,8 +1,4 @@
-import {
-  runInTransaction,
-  type PrismaClientLike,
-  type PrismaTransactionClient,
-} from "@eristack/prisma";
+import type { PrismaClientLike } from "@eristack/prisma";
 import type {
   ChainId,
   LedgerEntry,
@@ -52,8 +48,11 @@ export type EristackHclSnapshotDelegate = {
   findFirst(args: {
     where: { chainId: string };
   }): Promise<EristackHclSnapshotRow | null>;
-  deleteMany(args: { where: { chainId: string } }): Promise<{ count: number }>;
-  create(args: { data: EristackHclSnapshotRow }): Promise<unknown>;
+  upsert(args: {
+    where: { chainId: string };
+    create: EristackHclSnapshotRow;
+    update: Omit<EristackHclSnapshotRow, "chainId">;
+  }): Promise<unknown>;
 };
 
 export type HashChainedLedgerPrismaClient = PrismaClientLike & {
@@ -149,20 +148,21 @@ export function createPrismaLedgerStore(
     },
 
     async upsertSnapshot(snapshot: LedgerSnapshot) {
-      await runInTransaction(prisma, async (tx: PrismaTransactionClient) => {
-        const client = tx as HashChainedLedgerPrismaClient;
-        await client.eristackHclSnapshot.deleteMany({
-          where: { chainId: snapshot.chainId },
-        });
-        await client.eristackHclSnapshot.create({
-          data: {
-            chainId: snapshot.chainId,
-            sequence: snapshot.sequence,
-            balance: snapshot.balance,
-            entryHash: snapshot.entryHash,
-            updatedAt: snapshot.updatedAt,
-          },
-        });
+      await prisma.eristackHclSnapshot.upsert({
+        where: { chainId: snapshot.chainId },
+        create: {
+          chainId: snapshot.chainId,
+          sequence: snapshot.sequence,
+          balance: snapshot.balance,
+          entryHash: snapshot.entryHash,
+          updatedAt: snapshot.updatedAt,
+        },
+        update: {
+          sequence: snapshot.sequence,
+          balance: snapshot.balance,
+          entryHash: snapshot.entryHash,
+          updatedAt: snapshot.updatedAt,
+        },
       });
     },
   };

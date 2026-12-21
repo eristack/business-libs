@@ -114,9 +114,17 @@ describe.skipIf(!canUsePrisma())("hash-chained-ledger prisma integration", () =>
       entryTypeId: "2",
     });
 
-    const sqlite = new Database(client.dbFile);
-    tamperHclEntryHash(sqlite, "tamper", 1);
-    sqlite.close();
+    if (client.dbFile) {
+      const sqlite = new Database(client.dbFile);
+      tamperHclEntryHash(sqlite, "tamper", 1);
+      sqlite.close();
+    } else {
+      // Postgres harness: use the Prisma delegate so the adapter schema is targeted (not raw SQL / sqlite).
+      await client.prisma.eristackHclEntry.updateMany({
+        where: { chainId: "tamper", sequence: 1 },
+        data: { entryHash: "deadbeef" },
+      });
+    }
 
     const check = await ledger.check("tamper");
     expect(check.ok).toBe(false);

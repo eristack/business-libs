@@ -1,4 +1,5 @@
 import {
+  isRecordNotFound,
   runInTransaction,
   type PrismaClientLike,
   type PrismaTransactionClient,
@@ -118,7 +119,12 @@ export function createPrismaOAuthPendingStore(prisma: OAuthPrismaClient): OAuthP
         const client = tx as OAuthPrismaClient;
         const row = await client.eristackOAuthPendingLogin.findUnique({ where: { state } });
         if (!row) return null;
-        await client.eristackOAuthPendingLogin.delete({ where: { state } });
+        try {
+          await client.eristackOAuthPendingLogin.delete({ where: { state } });
+        } catch (err) {
+          if (isRecordNotFound(err)) return null;
+          throw err;
+        }
         if (new Date(row.expiresAt).getTime() < Date.now()) return null;
         return mapPendingRow(row);
       });
@@ -176,7 +182,12 @@ export function createPrismaOAuthProviderStore(prisma: OAuthPrismaClient): OAuth
           where: { code },
         });
         if (!row) return null;
-        await client.eristackOAuthProviderAuthorizationCode.delete({ where: { code } });
+        try {
+          await client.eristackOAuthProviderAuthorizationCode.delete({ where: { code } });
+        } catch (err) {
+          if (isRecordNotFound(err)) return null;
+          throw err;
+        }
         if (new Date(row.expiresAt).getTime() < Date.now()) return null;
         return {
           code: row.code,

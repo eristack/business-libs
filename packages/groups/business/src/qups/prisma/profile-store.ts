@@ -21,8 +21,8 @@ export type EristackQupsPricingProfileRow = {
   defaultTaxRatePercent: string | null;
   defaultTaxMode: string | null;
   active: boolean;
-  createdAt: number;
-  updatedAt: number;
+  createdAt: bigint;
+  updatedAt: bigint;
 };
 
 export type EristackQupsPricingFieldRow = {
@@ -131,8 +131,8 @@ export function createPrismaPricingProfileStore(
       allowedModifierKinds:
         allowedModifierKinds.length > 0 ? allowedModifierKinds : undefined,
       active: row.active,
-      createdAt: new Date(row.createdAt),
-      updatedAt: new Date(row.updatedAt),
+      createdAt: new Date(Number(row.createdAt)),
+      updatedAt: new Date(Number(row.updatedAt)),
     };
   }
 
@@ -152,8 +152,8 @@ export function createPrismaPricingProfileStore(
           defaultTaxRatePercent: record.defaultTaxRatePercent ?? null,
           defaultTaxMode: record.defaultTaxMode ?? null,
           active: record.active,
-          createdAt: toMs(record.createdAt),
-          updatedAt: toMs(record.updatedAt),
+          createdAt: BigInt(toMs(record.createdAt)),
+          updatedAt: BigInt(toMs(record.updatedAt)),
         };
 
         if (existing) {
@@ -219,7 +219,7 @@ export function createPrismaPricingProfileStore(
         where: { entityKey, active: true },
       });
       const sorted = [...rows].sort(
-        (a, b) => b.updatedAt - a.updatedAt,
+        (a, b) => Number(b.updatedAt) - Number(a.updatedAt),
       );
       return sorted[0] ? loadProfile(sorted[0]) : null;
     },

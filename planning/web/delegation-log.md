@@ -92,3 +92,11 @@ Note: mapper unit tests only; no React render test (package has no DOM test setu
 ## Run 27: skill snippet drift (52 typecheck errors)
 Composer: in 67,223 / out 17,059; cache 1,425,920. One run. `@typescript/typescript6` is now a root devDependency so `intent validate` typechecks skill blocks permanently. Claude verified `intent validate` (115 skills, 0 errors), sampled diffs, full `pnpm check:all`.
 Gap: business, payments and primitives skills still have no type entry, so their blocks are not typechecked.
+
+## Runs 28-29: Postgres parity and Prisma-on-Postgres fixes
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 28 | Drizzle-vs-Prisma Postgres schema parity report (scratch script, no repo edits) | in 168,799 / out 26,657; cache 4,206,720 |
+| 29 | Prisma suites green on Postgres (jwt-auth BigInt epoch ms, data-grid raw SQL schema/quoting, ledger snapshot race, oauth consume race, doc-number/qups timestamps) | in 91,367 / out 24,786; cache 2,472,576 |
+Claude: added the Postgres mode to the test harness (`ERISTACK_PRISMA_TEST_PG_URL`), reviewed the core ledger change (snapshot upsert moved out of the append retry so a snapshot failure cannot duplicate entries), `check:all` green in both modes.
+Finding: SQLite-only testing hid a 32-bit overflow in jwt-auth timestamps and three Postgres-specific races.

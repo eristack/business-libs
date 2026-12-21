@@ -67,6 +67,11 @@ const DB_COLUMNS: Record<string, string> = {
   total: "total",
 };
 
+/** Postgres harness sets `ERISTACK_PRISMA_TEST_PG_URL`; SQLite parity paths keep `sqlite`. */
+function prismaListDialect(): "sqlite" | "pgsql" {
+  return process.env.ERISTACK_PRISMA_TEST_PG_URL ? "pgsql" : "sqlite";
+}
+
 async function seedPrisma(
   client: Awaited<ReturnType<typeof createPrismaSqliteTestClient>>,
 ) {
@@ -100,7 +105,7 @@ describe.skipIf(!canUsePrisma())("data-grid prisma integration", () => {
     );
 
     const eqResult = await executePrismaList({
-      dialect: "sqlite",
+      dialect: prismaListDialect(),
       delegate: prismaListDelegate(),
       tableName: "orders",
       dbColumnForField: (f) => DB_COLUMNS[f] ?? f,
@@ -118,7 +123,7 @@ describe.skipIf(!canUsePrisma())("data-grid prisma integration", () => {
     expect(eqResult.items[0]?.name).toBe("Beta");
 
     const betweenResult = await executePrismaList({
-      dialect: "sqlite",
+      dialect: prismaListDialect(),
       delegate: prismaListDelegate(),
       tableName: "orders",
       dbColumnForField: (f) => DB_COLUMNS[f] ?? f,
@@ -140,7 +145,7 @@ describe.skipIf(!canUsePrisma())("data-grid prisma integration", () => {
     expect(betweenResult.items.map((r) => r.name)).toEqual(["Alpha", "Delta"]);
 
     const gteResult = await executePrismaList({
-      dialect: "sqlite",
+      dialect: prismaListDialect(),
       delegate: prismaListDelegate(),
       tableName: "orders",
       dbColumnForField: (f) => DB_COLUMNS[f] ?? f,
@@ -171,7 +176,7 @@ describe.skipIf(!canUsePrisma())("data-grid prisma integration", () => {
     );
 
     const result = await executePrismaList({
-      dialect: "sqlite",
+      dialect: prismaListDialect(),
       delegate: prismaListDelegate(),
       tableName: "orders",
       dbColumnForField: (f) => DB_COLUMNS[f] ?? f,
@@ -190,7 +195,9 @@ describe.skipIf(!canUsePrisma())("data-grid prisma integration", () => {
     expect(result.pageInfo.limit).toBe(2);
   });
 
-  describe.skipIf(!canUseBetterSqlite())("drizzle → prisma parity", () => {
+  describe.skipIf(!canUseBetterSqlite() || !!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma parity",
+    () => {
     it("matches Drizzle list results on the same sqlite file", async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "grid-parity-"));
       const dbFile = path.join(dir, "parity.sqlite");

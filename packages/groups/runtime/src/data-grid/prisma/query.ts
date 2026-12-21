@@ -183,24 +183,38 @@ export function paginationLimits(query: DataGridQuery): {
   return { take: query.page.limit };
 }
 
+function qualifiedTableName(
+  dialect: PrismaDialect,
+  tableName: string,
+  sqlSchema?: string,
+): string {
+  const table =
+    dialect === "mysql" ? `\`${tableName}\`` : `"${tableName}"`;
+  if (sqlSchema && dialect === "pgsql") {
+    return `"${sqlSchema}".${table}`;
+  }
+  return table;
+}
+
 function sqlColumnRef(
   dialect: PrismaDialect,
   tableName: string,
   dbColumn: string,
+  sqlSchema?: string,
 ): string {
-  const quoted =
-    dialect === "mysql"
-      ? `\`${tableName}\`.\`${dbColumn}\``
-      : `"${tableName}"."${dbColumn}"`;
-  return quoted;
+  if (dialect === "mysql") {
+    return `\`${tableName}\`.\`${dbColumn}\``;
+  }
+  return `${qualifiedTableName(dialect, tableName, sqlSchema)}."${dbColumn}"`;
 }
 
 function numericSqlOperand(
   dialect: PrismaDialect,
   tableName: string,
   dbColumn: string,
+  sqlSchema?: string,
 ): string {
-  const ref = sqlColumnRef(dialect, tableName, dbColumn);
+  const ref = sqlColumnRef(dialect, tableName, dbColumn, sqlSchema);
   if (dialect === "pgsql") return `(${ref})::numeric`;
   if (dialect === "mysql") return `cast(${ref} as decimal(65, 30))`;
   return `cast(${ref} as real)`;
@@ -212,12 +226,13 @@ function filterSqlColumn(
   dbColumn: string,
   fieldName: string,
   schema: DataGridSchema,
+  sqlSchema?: string,
 ): string {
   const fieldType = fieldTypeFor(schema, fieldName);
   if (fieldType && isDecimalFieldType(fieldType)) {
-    return numericSqlOperand(dialect, tableName, dbColumn);
+    return numericSqlOperand(dialect, tableName, dbColumn, sqlSchema);
   }
-  return sqlColumnRef(dialect, tableName, dbColumn);
+  return sqlColumnRef(dialect, tableName, dbColumn, sqlSchema);
 }
 
 function clauseToSql(
@@ -227,11 +242,20 @@ function clauseToSql(
   dbColumnForField: (field: string) => string,
   schema: DataGridSchema,
   node: FilterNode,
+  sqlSchema?: string,
 ): string | undefined {
   if (node.type === "group") {
     const parts = node.children
       .map((child) =>
-        clauseToSql(dialect, tableName, columns, dbColumnForField, schema, child),
+        clauseToSql(
+          dialect,
+          tableName,
+          columns,
+          dbColumnForField,
+          schema,
+          child,
+          sqlSchema,
+        ),
       )
       .filter((part): part is string => part != null);
     if (parts.length === 0) return undefined;
@@ -246,6 +270,7 @@ function clauseToSql(
     dbColumnForField(node.field),
     node.field,
     schema,
+    sqlSchema,
   );
   const { op, value } = node;
   const lit = (v: unknown) =>
@@ -265,7 +290,7 @@ function clauseToSql(
     case "lte":
       return `${col} <= ${lit(value)}`;
     case "contains":
-      return `${sqlColumnRef(dialect, tableName, dbColumnForField(node.field))} LIKE ${lit(`%${escapeLike(String(value ?? ""))}%`)}`;
+      return `${sqlColumnRef(dialect, tableName, dbColumnForField(node.field), sqlSchema)} LIKE ${lit(`%${escapeLike(String(value ?? ""))}%`)}`;
     case "in": {
       const list = asList(value);
       if (list.length === 0) return undefined;
@@ -277,9 +302,9 @@ function clauseToSql(
       return `${col} BETWEEN ${lit(pair[0])} AND ${lit(pair[1])}`;
     }
     case "isNull":
-      return `${sqlColumnRef(dialect, tableName, dbColumnForField(node.field))} IS NULL`;
+      return `${sqlColumnRef(dialect, tableName, dbColumnForField(node.field), sqlSchema)} IS NULL`;
     case "isNotNull":
-      return `${sqlColumnRef(dialect, tableName, dbColumnForField(node.field))} IS NOT NULL`;
+      return `${sqlColumnRef(dialect, tableName, dbColumnForField(node.field), sqlSchema)} IS NOT NULL`;
     default:
       return undefined;
   }
@@ -292,6 +317,7 @@ export function buildRawSqlWhere(
   dbColumnForField: (field: string) => string,
   query: DataGridQuery,
   schema: DataGridSchema,
+  sqlSchema?: string,
 ): string {
   if (query.mode === "search") {
     const q = (query.search ?? "").trim();
@@ -300,7 +326,7 @@ export function buildRawSqlWhere(
     const parts = fields
       .map((name) => {
         if (!columns[name]) return undefined;
-        const ref = sqlColumnRef(dialect, tableName, dbColumnForField(name));
+        const ref = sqlColumnRef(dialect, tableName, dbColumnForField(name), sqlSchema);
         return `${ref} LIKE ${`'%${escapeLike(q).replace(/'/g, "''")}%'`}`;
       })
       .filter((part): part is string => part != null);
@@ -314,6 +340,7 @@ export function buildRawSqlWhere(
     dbColumnForField,
     schema,
     query.filters,
+    sqlSchema,
   );
   return clause ?? "1=1";
 }
@@ -325,6 +352,7 @@ export function buildRawSqlOrderBy(
   dbColumnForField: (field: string) => string,
   sorts: SortClause[],
   schema: DataGridSchema,
+  sqlSchema?: string,
 ): string {
   const parts = sorts
     .map((sort) => {
@@ -335,6 +363,7 @@ export function buildRawSqlOrderBy(
         dbColumnForField(sort.field),
         sort.field,
         schema,
+        sqlSchema,
       );
       return `${col} ${sort.dir.toUpperCase()}`;
     })

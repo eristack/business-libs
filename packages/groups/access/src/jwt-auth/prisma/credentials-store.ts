@@ -6,9 +6,9 @@ export type EristackJwtAuthCredentialRow = {
   subject: string;
   username: string;
   passwordHash: string;
-  createdAt: number;
-  updatedAt: number;
-  disabledAt: number | null;
+  createdAt: bigint;
+  updatedAt: bigint;
+  disabledAt: bigint | null;
 };
 
 export type EristackJwtAuthCredentialDelegate = {
@@ -18,7 +18,9 @@ export type EristackJwtAuthCredentialDelegate = {
   }): Promise<EristackJwtAuthCredentialRow | null>;
   updateMany(args: {
     where: { id: string };
-    data: Partial<Pick<EristackJwtAuthCredentialRow, "passwordHash" | "updatedAt" | "disabledAt">>;
+    data: Partial<
+      Pick<EristackJwtAuthCredentialRow, "passwordHash" | "updatedAt" | "disabledAt">
+    >;
   }): Promise<{ count: number }>;
 };
 
@@ -30,9 +32,9 @@ function toMs(value: Date): number {
   return value.getTime();
 }
 
-function toDate(ms: number | null | undefined): Date | null {
+function toDate(ms: bigint | number | null | undefined): Date | null {
   if (ms == null) return null;
-  return new Date(ms);
+  return new Date(Number(ms));
 }
 
 function toRecord(row: EristackJwtAuthCredentialRow): CredentialRecord {
@@ -41,8 +43,8 @@ function toRecord(row: EristackJwtAuthCredentialRow): CredentialRecord {
     subject: row.subject,
     username: row.username,
     passwordHash: row.passwordHash,
-    createdAt: new Date(row.createdAt),
-    updatedAt: new Date(row.updatedAt),
+    createdAt: new Date(Number(row.createdAt)),
+    updatedAt: new Date(Number(row.updatedAt)),
     disabledAt: toDate(row.disabledAt),
   };
 }
@@ -58,9 +60,9 @@ export function createPrismaCredentialStore(
           subject: record.subject,
           username: record.username,
           passwordHash: record.passwordHash,
-          createdAt: toMs(record.createdAt),
-          updatedAt: toMs(record.updatedAt),
-          disabledAt: record.disabledAt ? toMs(record.disabledAt) : null,
+          createdAt: BigInt(toMs(record.createdAt)),
+          updatedAt: BigInt(toMs(record.updatedAt)),
+          disabledAt: record.disabledAt ? BigInt(toMs(record.disabledAt)) : null,
         },
       });
     },
@@ -82,7 +84,7 @@ export function createPrismaCredentialStore(
     async updatePasswordHash(id, passwordHash, updatedAt) {
       await prisma.eristackJwtAuthCredential.updateMany({
         where: { id },
-        data: { passwordHash, updatedAt: toMs(updatedAt) },
+        data: { passwordHash, updatedAt: BigInt(toMs(updatedAt)) },
       });
     },
 
@@ -90,7 +92,7 @@ export function createPrismaCredentialStore(
       const ms = toMs(disabledAt);
       await prisma.eristackJwtAuthCredential.updateMany({
         where: { id },
-        data: { disabledAt: ms, updatedAt: ms },
+        data: { disabledAt: BigInt(ms), updatedAt: BigInt(ms) },
       });
     },
   };

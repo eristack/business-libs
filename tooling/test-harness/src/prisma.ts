@@ -86,7 +86,7 @@ function hashFragments(fragments: string[]): string {
   return createHash("sha256").update(fragments.join("\0")).digest("hex").slice(0, 16);
 }
 
-function writeBaseSchema(schemaDir: string) {
+function writeBaseSchema(schemaDir: string, provider: "sqlite" | "postgresql" = "sqlite") {
   writeFileSync(
     path.join(schemaDir, "base.prisma"),
     `generator client {
@@ -95,7 +95,7 @@ function writeBaseSchema(schemaDir: string) {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "${provider}"
 }
 `,
     "utf8",
@@ -115,8 +115,11 @@ export default defineConfig({
   );
 }
 
-function ensureGenerated(fragments: string[]): CacheEntry {
-  const key = hashFragments(fragments);
+function ensureGenerated(
+  fragments: string[],
+  provider: "sqlite" | "postgresql" = "sqlite",
+): CacheEntry {
+  const key = hashFragments([provider, ...fragments]);
   const existing = clientCache.get(key);
   if (existing && existsSync(existing.clientImportPath)) {
     return existing;
@@ -125,7 +128,7 @@ function ensureGenerated(fragments: string[]): CacheEntry {
   const dir = path.join(GENERATED_ROOT, `${key}-${PROCESS_TAG}`);
   const schemaDir = path.join(dir, "prisma", "schema");
   mkdirSync(schemaDir, { recursive: true });
-  writeBaseSchema(schemaDir);
+  writeBaseSchema(schemaDir, provider);
 
   for (const fragment of fragments) {
     writeFileSync(
@@ -174,6 +177,10 @@ export type CreatePrismaSqliteTestClientOptions = {
 export async function createPrismaSqliteTestClient(
   options: CreatePrismaSqliteTestClientOptions,
 ): Promise<PrismaSqliteTestClient> {
+  const pgUrl = process.env.ERISTACK_PRISMA_TEST_PG_URL;
+  if (pgUrl && !options.sqlitePath) {
+    return createPrismaPostgresTestClient(options.fragments, pgUrl);
+  }
   const generated = ensureGenerated(options.fragments);
 
   const workDir = mkdtempSync(path.join(tmpdir(), "eristack-prisma-run-"));
@@ -218,6 +225,68 @@ export async function createPrismaSqliteTestClient(
     cleanup: () => {
       void prisma.$disconnect();
       rmSync(workDir, { recursive: true, force: true });
+    },
+  };
+}
+
+/**
+ * Postgres variant, used automatically by `createPrismaSqliteTestClient` when
+ * `ERISTACK_PRISMA_TEST_PG_URL` is set (e.g. postgres://localhost:5432/scratch) and the
+ * caller does not need a sqlite file. Each client gets its own schema, dropped on cleanup.
+ */
+async function createPrismaPostgresTestClient(
+  fragments: string[],
+  baseUrl: string,
+): Promise<PrismaSqliteTestClient> {
+  const generated = ensureGenerated(fragments, "postgresql");
+  const workDir = mkdtempSync(path.join(tmpdir(), "eristack-prisma-pg-"));
+  const schemaName = `t_${Math.random().toString(36).slice(2, 10)}_${Date.now().toString(36)}`;
+  const url = new URL(baseUrl);
+  url.searchParams.set("schema", schemaName);
+  const urlString = url.toString();
+
+  writeFileSync(
+    path.join(workDir, "prisma.config.ts"),
+    `import { defineConfig } from "prisma/config";
+export default defineConfig({
+  schema: "prisma/schema",
+  datasource: { url: ${JSON.stringify(urlString)} },
+});
+`,
+    "utf8",
+  );
+  const schemaDir = path.join(generated.dir, "prisma", "schema");
+  const ddl = runPrisma(
+    ["migrate", "diff", "--from-empty", "--to-schema", schemaDir, "--script", "--config", path.join(workDir, "prisma.config.ts")],
+    workDir,
+  );
+
+  const pg = await import("pg");
+  const admin = new pg.default.Client({ connectionString: baseUrl });
+  await admin.connect();
+  await admin.query(`CREATE SCHEMA "${schemaName}"`);
+  await admin.query(`SET search_path TO "${schemaName}"; ${ddl}`);
+  await admin.end();
+
+  const { PrismaPg } = await import("@prisma/adapter-pg");
+  const mod = await import(pathToFileURL(generated.clientImportPath).href);
+  const prisma = new mod.PrismaClient({
+    adapter: new PrismaPg({ connectionString: baseUrl }, { schema: schemaName }),
+  });
+
+  return {
+    prisma,
+    dir: workDir,
+    dbFile: "",
+    cleanup: () => {
+      void (async () => {
+        await prisma.$disconnect();
+        const c = new pg.default.Client({ connectionString: baseUrl });
+        await c.connect();
+        await c.query(`DROP SCHEMA IF EXISTS "${schemaName}" CASCADE`);
+        await c.end();
+        rmSync(workDir, { recursive: true, force: true });
+      })();
     },
   };
 }

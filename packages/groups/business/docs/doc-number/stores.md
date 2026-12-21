@@ -84,7 +84,7 @@ const docNumber = createDocNumber({
 });
 ```
 
-Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma` then `prisma generate`. SQLite timestamps are `Int` (epoch ms) to match Drizzle `timestamp_ms` columns. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
+Sync: `eristack-prisma schema sync @eristack/business/doc-number/prisma` then `prisma generate`. Prisma fragment timestamps are `BigInt` epoch ms (Postgres-safe); stores map with `Number()`/`BigInt()` at the boundary. Sequence allocation uses upsert + increment inside `$transaction` (same semantics as Drizzle `onConflictDoUpdate`).
 
 ## Drizzle
 

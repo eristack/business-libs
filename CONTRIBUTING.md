@@ -38,6 +38,7 @@ Layers (lower never imports higher): primitive → registries → capability →
 | `node tooling/checks/mapping.mjs` | Validates `planning/reorg/mapping.yaml` against every package's `exports` |
 | `pnpm sync` | Regenerate every committed artifact: docs `_meta.json`, README package table, ai-knowledge catalog + `knowledge/` → `docs/` copies, `AGENTS.md` skill map. `pnpm sync --check` fails on drift. |
 | `pnpm test:integration` | Drizzle sqlite integration suites only |
+| `ERISTACK_PRISMA_TEST_PG_URL=postgres://localhost:5432/<scratch-db> pnpm --filter <pkg> exec vitest run prisma` | Runs a package's Prisma integration suites on real Postgres (one throwaway schema per test client) instead of SQLite. Run it when a Prisma store changes; SQLite parity tests stay on SQLite. |
 | `pnpm changeset` | Add a release note |
 | `pnpm --filter @eristack/<name> test` | One package |
 
