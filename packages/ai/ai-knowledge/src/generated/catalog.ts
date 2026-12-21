@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "287613ec4669920c",
+  "generatedAt": "c5674d73007a26d1",
   "packages": [
     {
       "name": "@eristack/access",
@@ -1078,6 +1078,14 @@ export const catalog = {
           "description": "@eristack/schema — define tables once (fields, keys, indexes) and generate typed Drizzle tables and Prisma models for Postgres, SQLite and MySQL, with a Postgres parity check.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-core"
+        },
+        {
+          "id": "schema-db-prisma",
+          "name": "schema-db-prisma",
+          "packageName": "@eristack/schema",
+          "description": "@eristack/schema/db/prisma — generatePrismaFragment from TableIR/TableSetIR to provider-aware Prisma model fragments (postgresql/sqlite), golden fixtures, prisma validate, Postgres DDL parity.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-db-prisma"
         }
       ]
     },

@@ -100,3 +100,15 @@ Gap: business, payments and primitives skills still have no type entry, so their
 | 29 | Prisma suites green on Postgres (jwt-auth BigInt epoch ms, data-grid raw SQL schema/quoting, ledger snapshot race, oauth consume race, doc-number/qups timestamps) | in 91,367 / out 24,786; cache 2,472,576 |
 Claude: added the Postgres mode to the test harness (`ERISTACK_PRISMA_TEST_PG_URL`), reviewed the core ledger change (snapshot upsert moved out of the append retry so a snapshot failure cannot duplicate entries), `check:all` green in both modes.
 Finding: SQLite-only testing hid a 32-bit overflow in jwt-auth timestamps and three Postgres-specific races.
+
+## Runs 30-32: @eristack/schema (core + generators)
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 30a | golden DDL baselines (88 fixtures) + public export-surface snapshot | in 106,791 / out 20,003; cache 2,196,864 |
+| 30b | Prisma/Drizzle physical type spike (SQLite + Postgres) | in 67,030 / out 24,206; cache 1,978,880 |
+| 31 | core model, `/db` table definitions, IR, errors, docs, skill | in 106,301 / out 37,056; cache 2,713,472 |
+| 32pre | tables without SQL primary key (prismaIdentifier) | in 72,746 / out 8,598; cache 770,560 |
+| 32a | Drizzle code generator + 88 golden DDL tests + type samples | in 154,490 / out 9,020; cache 3,283,584 |
+| 32b | Prisma generator + validate + Postgres DDL parity | in 68,969 / out 638; cache 111,616 |
+Claude: plan (planning/schema/plan.md), owner decisions, scaffold, root wiring (intent.skills, mapping rows, labels, changeset), review of each result, `pnpm check:all` green.
+Findings: Prisma adapter-pg returns timestamptz shifted by the host UTC offset (reproduced on UTC+7) -> force session UTC in openPrisma/harness (batch 5). Prisma sqlite DateTime writes ISO text but reads integer ms.

@@ -17,6 +17,10 @@ export interface FieldSpec {
   readonly mode?: TimestampMode;
   readonly default?: FieldDefaultValue;
   readonly description?: string;
+  /** JSON column TS type text for Drizzle `$type<…>` (from `json({ tsType })`). */
+  readonly tsType?: string;
+  /** MySQL `datetime({ fsp })` when mode is `string`/`iso`. */
+  readonly mysqlFsp?: 3;
 }
 
 type NullableIf<N extends boolean, T> = N extends true ? T | null : T;
@@ -63,6 +67,8 @@ export interface MutableFieldState {
   mode?: TimestampMode;
   default?: FieldDefaultValue;
   description?: string;
+  tsType?: string;
+  mysqlFsp?: 3;
 }
 
 /** Widened field builder for table column records (preserves per-column inference). */
@@ -101,5 +107,7 @@ export function toFieldSpec(state: MutableFieldState, sqlName: string): FieldSpe
     ...(state.mode !== undefined ? { mode: state.mode } : {}),
     ...(state.default !== undefined ? { default: state.default } : {}),
     ...(state.description !== undefined ? { description: state.description } : {}),
+    ...(state.tsType !== undefined ? { tsType: state.tsType } : {}),
+    ...(state.mysqlFsp !== undefined ? { mysqlFsp: state.mysqlFsp } : {}),
   };
 }

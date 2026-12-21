@@ -98,6 +98,7 @@ export function bool(): FieldBuilder<"bool", false, undefined, unknown> {
 
 export function timestamp<M extends TimestampMode>(options: {
   mode: M;
+  mysqlFsp?: 3;
 }): FieldBuilder<"timestamp", false, M, unknown> {
   const state: MutableFieldState = {
     kind: "timestamp",
@@ -105,13 +106,22 @@ export function timestamp<M extends TimestampMode>(options: {
     unique: false,
     primaryKey: false,
     mode: options.mode,
+    ...(options.mysqlFsp !== undefined ? { mysqlFsp: options.mysqlFsp } : {}),
   };
   return makeBuilder(state, "timestamp", false, options.mode, undefined);
 }
 
-export function json<T = unknown>(): FieldBuilder<"json", false, undefined, T> {
+export function json<T = unknown>(options?: {
+  tsType?: string;
+}): FieldBuilder<"json", false, undefined, T> {
   return makeBuilder(
-    { kind: "json", nullable: false, unique: false, primaryKey: false },
+    {
+      kind: "json",
+      nullable: false,
+      unique: false,
+      primaryKey: false,
+      ...(options?.tsType !== undefined ? { tsType: options.tsType } : {}),
+    },
     "json",
     false,
     undefined,

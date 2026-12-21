@@ -31,6 +31,12 @@ describe("field builders", () => {
     expect(f._state.nullable).toBe(true);
   });
 
+  it("json tsType option", () => {
+    expect(json({ tsType: "Record<string, unknown>" })._state.tsType).toBe(
+      "Record<string, unknown>",
+    );
+  });
+
   it("defaults on scalars", () => {
     expect(int().default(0)._state.default).toBe(0);
     expect(bool().default(true)._state.default).toBe(true);

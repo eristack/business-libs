@@ -95,3 +95,16 @@ defineTable({
 ```
 
 Errors throw `SchemaDefinitionError` at definition time (`MYSQL_INDEXED_TEXT_NEEDS_MAXLENGTH`, `NO_PRIMARY_KEY`, …). See `packages/groups/schema/docs/errors.md`.
+
+## Drizzle generator (`@eristack/schema/db/drizzle`)
+
+```ts
+import { generateDrizzleModule, drizzleDdl } from "@eristack/schema/db/drizzle";
+
+const moduleSource = generateDrizzleModule(setIr, {
+  idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
+});
+const sql = await drizzleDdl(await importGenerated(), "pgsql");
+```
+
+See `docs/drizzle-generator.md` for the full mapping table and migration wrapper pattern.

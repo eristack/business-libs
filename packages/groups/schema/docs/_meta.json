@@ -5,17 +5,29 @@
     "getting-started",
     "model",
     "tables",
+    "prisma-generator",
     "errors",
-    "ir"
+    "ir",
+    "drizzle-generator"
   ],
   "sections": [
     {
       "label": "Start",
-      "pages": ["index", "getting-started"]
+      "pages": [
+        "index",
+        "getting-started"
+      ]
     },
     {
-      "label": "Reference",
-      "pages": ["model", "tables", "errors", "ir"]
+      "label": "Guides",
+      "pages": [
+        "model",
+        "tables",
+        "prisma-generator",
+        "errors",
+        "ir",
+        "drizzle-generator"
+      ]
     }
   ]
 }

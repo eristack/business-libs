@@ -3237,9 +3237,44 @@
       ],
       "docPages": [
         {
+          "slug": "drizzle-generator",
+          "title": "Drizzle generator",
+          "description": "generateDrizzleModule and drizzleDdl — IR to committed Drizzle table factories"
+        },
+        {
+          "slug": "errors",
+          "title": "Definition errors",
+          "description": "SchemaDefinitionError codes thrown at table definition time"
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Define a table, normalize to TableIR, and inspect the result"
+        },
+        {
           "slug": "index",
           "title": "Overview",
           "description": "Define database tables once and generate typed Drizzle tables and Prisma models with parity checks"
+        },
+        {
+          "slug": "ir",
+          "title": "Table IR",
+          "description": "JSON-serialisable intermediate representation consumed by generators"
+        },
+        {
+          "slug": "model",
+          "title": "Field model",
+          "description": "Field kinds, modifiers, TypeScript port types, and physical column mapping"
+        },
+        {
+          "slug": "prisma-generator",
+          "title": "Prisma fragment generator",
+          "description": "IR → provider-aware Prisma model fragments (`@eristack/schema/db/prisma`)"
+        },
+        {
+          "slug": "tables",
+          "title": "Tables",
+          "description": "defineTable, defineTableSet, composite keys, and indexes"
         }
       ],
       "nav": [
@@ -3247,12 +3282,20 @@
           "label": "Start",
           "folder": null,
           "pages": [
-            "index"
+            "index",
+            "getting-started",
+            "model",
+            "tables",
+            "prisma-generator",
+            "errors",
+            "ir",
+            "drizzle-generator"
           ]
         }
       ],
       "skills": [
-        "schema-core"
+        "schema-core",
+        "schema-db-prisma"
       ],
       "hasTicket": true,
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/schema"
@@ -3616,8 +3659,8 @@
   "stats": {
     "packages": 18,
     "subpaths": 310,
-    "docPages": 395,
-    "skills": 116,
+    "docPages": 402,
+    "skills": 117,
     "mappedSpecifiers": 317,
     "changesets": 27
   },

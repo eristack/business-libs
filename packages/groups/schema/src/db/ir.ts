@@ -13,6 +13,9 @@ export interface ColumnIR {
   readonly mode?: TimestampMode;
   readonly default?: FieldDefaultValue;
   readonly description?: string;
+  /** Drizzle `.$type<…>` text; omitted → `unknown`. */
+  readonly tsType?: string;
+  readonly mysqlFsp?: 3;
 }
 
 export interface IndexIR {

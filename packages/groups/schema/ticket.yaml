@@ -7,3 +7,4 @@ scope: >
   and Postgres parity checks. Lowest layer of the @eristack dependency map.
 skills:
   - schema-core
+  - schema-db-prisma

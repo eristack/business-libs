@@ -4,7 +4,7 @@ Define tables once in TypeScript; normalize to **TableIR** (`schemaVersion: 1`);
 
 - **Core** (`@eristack/schema`) — field builders, `FieldSpec`, inference helpers
 - **DB** (`@eristack/schema/db`) — `defineTable`, `defineTableSet`, `normalizeTable`, `InferRow` / `InferInsert`
-- **Generators** (`./db/drizzle`, `./db/prisma`, `./db/parity`) — stubs until the codegen phase
+- **Generators** — `./db/drizzle`: `generateDrizzleModule`, `drizzleDdl`; `./db/prisma`, `./db/parity` (planned)
 
 Docs: [`docs/index.md`](./docs/index.md)
 

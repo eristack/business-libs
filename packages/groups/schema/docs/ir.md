@@ -24,7 +24,7 @@ description: JSON-serialisable intermediate representation consumed by generator
 
 ### `ColumnIR`
 
-`propertyName`, `sqlName`, `kind`, `nullable`, `unique`, `primaryKey`, optional `maxLength`, `mode`, `default`, `description`.
+`propertyName`, `sqlName`, `kind`, `nullable`, `unique`, `primaryKey`, optional `maxLength`, `mode`, `default`, `description`, `tsType` (json `.$type<…>` text), `mysqlFsp` (optional MySQL datetime fractional seconds).
 
 ### `IndexIR`
 

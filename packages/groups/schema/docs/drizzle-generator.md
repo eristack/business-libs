@@ -1,0 +1,46 @@
+---
+title: Drizzle generator
+description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle table factories
+---
+
+# Drizzle generator (`@eristack/schema/db/drizzle`)
+
+`generateDrizzleModule(input, options?)` turns `TableSetIR` or `TableIR[]` into **one TypeScript module** (dialect-specific `createPgsql…` / `createMysql…` / `createSqlite…` builders and `ReturnType` aliases). No dispatch wrappers — package factories stay thin re-exports.
+
+`drizzleDdl(tables, dialect)` runs `drizzle-kit/api` migration SQL (same normalisation as baseline capture).
+
+## Options
+
+| Option | Default |
+|--------|---------|
+| `dialects` | `pgsql`, `mysql`, `sqlite` |
+| `idColumn` | `@eristack/primitives/entity-id/drizzle` → `entityIdColumn(dialect, name)` |
+| `moneyAmountColumn` | `@eristack/primitives/money/drizzle` → spread `moneyAmountColumn` on `unitCostAmount` / `unit_cost_amount` |
+| `header` | Generated-by banner |
+| `exportPrefix` | `""` |
+
+## Physical mapping (summary)
+
+| Kind | PostgreSQL | MySQL | SQLite |
+|------|------------|-------|--------|
+| `id` | `entityIdColumn` → uuid | char(36) | text |
+| `text` | text (varchar only for `currency` on `*_cost_layers`) | varchar(n) or text | text |
+| `int` | integer | int | integer |
+| `bigint` | bigint mode bigint | bigint mode bigint | integer (port `bigint`; JS safe range) |
+| `bool` | boolean | boolean | integer mode boolean |
+| `timestamp` date | timestamptz mode date | datetime mode date | integer mode timestamp_ms |
+| `timestamp` iso | timestamptz mode string | datetime mode string (+ optional `mysqlFsp: 3`) | text |
+| `timestamp` epoch-ms | timestamptz mode string | datetime mode string | integer mode timestamp_ms |
+| `json` | jsonb `.$type<T>()` | json `.$type<T>()` | text mode json `.$type<T>()` |
+
+`json({ tsType: "…" })` sets `ColumnIR.tsType` (default generated `$type<unknown>`).
+
+Composite SQL keys: third-arg `primaryKey({ columns })` without per-column `.primaryKey()`.
+
+## Typed stores
+
+Generated columns keep **literal** Drizzle types (`$inferSelect` / `$inferInsert`). Golden tests assert DDL byte-match against hand-written factories; sample modules under `tests/generated-samples/` are checked each CI run (`UPDATE_SAMPLES=1` to refresh).
+
+## Public API during migration
+
+Hand-written `createXTables(dialect, …)` wrappers remain; generated modules expose dialect-prefixed builders only. Apps and stores import the same table types via thin re-exports.

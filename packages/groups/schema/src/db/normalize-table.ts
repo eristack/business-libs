@@ -130,6 +130,8 @@ export function normalizeTable(
         ? { default: serializeDefault(spec.default, spec.mode) }
         : {}),
       ...(spec.description !== undefined ? { description: spec.description } : {}),
+      ...(spec.tsType !== undefined ? { tsType: spec.tsType } : {}),
+      ...(spec.mysqlFsp !== undefined ? { mysqlFsp: spec.mysqlFsp } : {}),
     });
   }
 
