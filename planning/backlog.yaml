@@ -6,6 +6,14 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: prisma-postgres-native-types
+    kind: improvement
+    priority: 2
+    status: open
+    package: "@eristack/prisma"
+    title: Postgres-native column types for Prisma fragments (uuid, timestamptz, jsonb, numeric) so a Drizzle-created Postgres database is readable by the Prisma stores
+    notes: Needs a dialect-aware fragment composer (strip @db.* for sqlite) and Date-based timestamp handling in stores (jwt-auth uses epoch Int, others ISO String). Parity evidence - 55 column mismatches across 14 areas, all types; names, keys and nullability match.
+
   - id: http-409-contract-test
     kind: improvement
     priority: 2

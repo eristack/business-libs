@@ -3583,7 +3583,7 @@
     "docPages": 394,
     "skills": 115,
     "mappedSpecifiers": 312,
-    "changesets": 15
+    "changesets": 23
   },
   "mapping": [
     {
@@ -5160,6 +5160,13 @@
       "kind": "improvement",
       "priority": 2,
       "package": "@eristack/ai-knowledge"
+    },
+    {
+      "id": "prisma-postgres-native-types",
+      "title": "Postgres-native column types for Prisma fragments (uuid, timestamptz, jsonb, numeric) so a Drizzle-created Postgres database is readable by the Prisma stores",
+      "kind": "improvement",
+      "priority": 2,
+      "package": "@eristack/prisma"
     },
     {
       "id": "drizzle-store-vocabulary",
