@@ -112,3 +112,8 @@ Finding: SQLite-only testing hid a 32-bit overflow in jwt-auth timestamps and th
 | 32b | Prisma generator + validate + Postgres DDL parity | in 68,969 / out 638; cache 111,616 |
 Claude: plan (planning/schema/plan.md), owner decisions, scaffold, root wiring (intent.skills, mapping rows, labels, changeset), review of each result, `pnpm check:all` green.
 Findings: Prisma adapter-pg returns timestamptz shifted by the host UTC offset (reproduced on UTC+7) -> force session UTC in openPrisma/harness (batch 5). Prisma sqlite DateTime writes ISO text but reads integer ms.
+| 33 | CLI, config, drift check, parity library | in 91,623 / out 6,164; cache 731,136 |
+| 34a | Prisma DateTime decision, provider fragment resolution, UTC session | in 103,139 / out 23,565; cache 2,150,784 |
+| 34b | runtime migration (batch 1) | in 119,668 / out 26,740; cache 5,619,584 |
+| 35 | generator bug fixes (import specifiers, unused imports, parity resolution), removal of 34b workarounds | in 78,663 / out 14,523; cache 1,889,792 |
+Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals off, relative cross-package import); rerun every claimed green (a missing import slipped through).

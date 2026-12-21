@@ -1,0 +1,10 @@
+{
+  "name": "@internal/prisma-fragment-fixture-both",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./area/prisma/schema.prisma": "./area/prisma/schema.postgresql.prisma",
+    "./area/prisma/schema.postgresql.prisma": "./area/prisma/schema.postgresql.prisma",
+    "./area/prisma/schema.sqlite.prisma": "./area/prisma/schema.sqlite.prisma"
+  }
+}

@@ -1,5 +1,6 @@
 import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
 import type { IdempotencyRecord, IdempotencyStore } from "../core/types.js";
+import { dateFromIso, isoFromPrisma } from "../../epoch/prisma/prisma-datetime.js";
 
 export type EristackIdempotencyRecordRow = {
   storageKey: string;
@@ -21,9 +22,9 @@ export type EristackIdempotencyRecordDelegate = {
       storageKey: string;
       state: string;
       requestHash: string;
-      leaseExpiresAt: string | null;
-      createdAt: string;
-      updatedAt: string;
+      leaseExpiresAt: Date | string | null;
+      createdAt: Date | string;
+      updatedAt: Date | string;
     };
   }): Promise<EristackIdempotencyRecordRow>;
   update(args: {
@@ -33,8 +34,8 @@ export type EristackIdempotencyRecordDelegate = {
       requestHash?: string;
       responseJson?: string | null;
       errorMessage?: string | null;
-      leaseExpiresAt?: string | null;
-      updatedAt: string;
+      leaseExpiresAt?: Date | string | null;
+      updatedAt: Date | string;
     };
   }): Promise<EristackIdempotencyRecordRow>;
 };
@@ -42,6 +43,28 @@ export type EristackIdempotencyRecordDelegate = {
 export type IdempotencyPrismaClient = PrismaClientLike & {
   eristackIdempotencyRecord: EristackIdempotencyRecordDelegate;
 };
+
+function rowFromPrisma(row: {
+  storageKey: string;
+  state: string;
+  requestHash: string;
+  responseJson: string | null;
+  errorMessage: string | null;
+  leaseExpiresAt: Date | string | null;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+}): EristackIdempotencyRecordRow {
+  return {
+    storageKey: row.storageKey,
+    state: row.state,
+    requestHash: row.requestHash,
+    responseJson: row.responseJson,
+    errorMessage: row.errorMessage,
+    leaseExpiresAt: isoFromPrisma(row.leaseExpiresAt),
+    createdAt: isoFromPrisma(row.createdAt) ?? "",
+    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+  };
+}
 
 function rowToRecord(row: EristackIdempotencyRecordRow): IdempotencyRecord {
   const lease = row.leaseExpiresAt ? Date.parse(row.leaseExpiresAt) : undefined;
@@ -66,7 +89,7 @@ export function createPrismaIdempotencyStore(
 
   async function read(key: string) {
     const row = await t.findUnique({ where: { storageKey: key } });
-    return row ? rowToRecord(row) : null;
+    return row ? rowToRecord(rowFromPrisma(row)) : null;
   }
 
   return {
@@ -91,9 +114,9 @@ export function createPrismaIdempotencyStore(
               storageKey: input.key,
               state: "pending",
               requestHash: input.requestHash,
-              leaseExpiresAt: leaseIso,
-              createdAt: stamp,
-              updatedAt: stamp,
+              leaseExpiresAt: dateFromIso(leaseIso) ?? null,
+              createdAt: dateFromIso(stamp)!,
+              updatedAt: dateFromIso(stamp)!,
             },
           });
           return true;
@@ -103,10 +126,10 @@ export function createPrismaIdempotencyStore(
           data: {
             state: "pending",
             requestHash: input.requestHash,
-            leaseExpiresAt: leaseIso,
+            leaseExpiresAt: dateFromIso(leaseIso),
             responseJson: null,
             errorMessage: null,
-            updatedAt: stamp,
+            updatedAt: dateFromIso(stamp)!,
           },
         });
         return true;
@@ -122,7 +145,7 @@ export function createPrismaIdempotencyStore(
           state: "completed",
           responseJson: JSON.stringify(result),
           leaseExpiresAt: null,
-          updatedAt: nowIso(),
+          updatedAt: dateFromIso(nowIso())!,
         },
       });
     },
@@ -133,7 +156,7 @@ export function createPrismaIdempotencyStore(
           state: "failed",
           errorMessage,
           leaseExpiresAt: null,
-          updatedAt: nowIso(),
+          updatedAt: dateFromIso(nowIso())!,
         },
       });
     },

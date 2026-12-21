@@ -1,8 +1,0 @@
-model EristackBackseatDocument {
-  collection String @map("collection")
-  docId      String @map("doc_id")
-  payload    String
-
-  @@id([collection, docId])
-  @@map("backseat_documents")
-}

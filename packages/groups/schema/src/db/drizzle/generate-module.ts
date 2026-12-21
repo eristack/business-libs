@@ -121,8 +121,10 @@ function needsImports(dialect: DrizzleDialectId, tables: readonly TableIR[]): Se
           if (dialect === "sqlite") symbols.add("integer");
           break;
         case "timestamp":
-          symbols.add(dialect === "pgsql" ? "timestamp" : dialect === "mysql" ? "datetime" : "integer");
-          if (dialect === "sqlite" && col.mode === "iso") symbols.add("text");
+          if (dialect === "pgsql") symbols.add("timestamp");
+          else if (dialect === "mysql") symbols.add("datetime");
+          else if (col.mode === "iso") symbols.add("text");
+          else symbols.add("integer");
           break;
         case "json":
           if (dialect === "pgsql") symbols.add("jsonb");

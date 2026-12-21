@@ -25,7 +25,8 @@ SQLite `atomic()` needs `runSyncTransaction` + `sqlite` (see skill).
 
 ```bash
 pnpm add @eristack/prisma
-pnpm exec eristack-prisma schema sync @eristack/runtime/store/prisma/schema.prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/store/prisma/schema.sqlite.prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/store/prisma/schema.postgresql.prisma --provider postgresql
 pnpm prisma generate
 ```
 
@@ -35,4 +36,4 @@ import { createPrismaBackseatStore } from "@eristack/runtime/store/prisma";
 const store = createPrismaBackseatStore(prisma);
 ```
 
-Table `backseat_documents` (`collection`, `doc_id`, `payload`) matches the Drizzle adapter. `atomic()` uses `runInTransaction` — no separate sync-sqlite path.
+Table DDL is defined in `schema/store.schema.ts` and generated into `src/store/drizzle/tables.generated.ts` and `prisma/store.{postgresql,sqlite}.prisma`. Table `backseat_documents` matches the Drizzle adapter. `atomic()` uses `runInTransaction` — no separate sync-sqlite path.

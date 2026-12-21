@@ -2,7 +2,7 @@
 name: epoch-adapters
 description: >
   Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore,
-  Prisma createPrismaEpochStore (sync @eristack/runtime/epoch/prisma/schema.prisma),
+  Prisma createPrismaEpochStore (sync schema.sqlite.prisma or schema.postgresql.prisma with --provider),
   Express createEpochRouter, Nest EpochModule, createEpochClient,
   useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.
 metadata:
@@ -30,7 +30,8 @@ const epoch = createEpoch({ store: createDrizzleEpochStore({ db, tables }) });
 ```ts
 import { createEpoch } from "@eristack/runtime/epoch";
 import { createPrismaEpochStore } from "@eristack/runtime/epoch/prisma";
-// eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.prisma
+// Definitions: packages/groups/runtime/schema/epoch.schema.ts → eristack-schema generate
+// eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.postgresql.prisma --provider postgresql
 
 const epoch = createEpoch({ store: createPrismaEpochStore(prisma) });
 ```

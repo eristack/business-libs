@@ -29,11 +29,7 @@ function prismaScalar(col: ColumnIR, provider: PrismaProvider): ScalarType {
       if (provider === "postgresql") {
         return { base: "DateTime", db: "Timestamptz(6)" };
       }
-      const mode = col.mode ?? "date";
-      if (mode === "iso") {
-        return { base: "DateTime" };
-      }
-      return { base: "BigInt" };
+      return { base: "DateTime" };
     }
     default: {
       const _exhaustive: never = col.kind;

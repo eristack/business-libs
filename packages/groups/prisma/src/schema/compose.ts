@@ -8,6 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { resolvePrismaSchemaProvider, type PrismaFragmentProvider } from "./provider.js";
 import { resolveFragment } from "./resolve-fragment.js";
 
 const MANAGED_BEGIN = (source: string) =>
@@ -19,9 +20,13 @@ export type ComposePrismaSchemaOptions = {
   outDir: string;
   /** Absolute paths or package specifiers (see resolveFragment). */
   fragments: string[];
+  /** Prisma datasource provider for `.../schema.prisma` resolution. */
+  provider?: PrismaFragmentProvider;
   /** Remove prior managed copies in outDir before writing. */
   clean?: boolean;
   fromDir?: string;
+  dialectEnv?: string;
+  databaseUrlEnv?: string;
 };
 
 export type PrismaSchemaCollision = {
@@ -134,6 +139,11 @@ function managedDestName(sourceSpecifier: string, absolutePath: string): string 
  */
 export function composePrismaSchema(options: ComposePrismaSchemaOptions): ComposePrismaSchemaReport {
   const outDir = path.resolve(options.outDir);
+  const provider = resolvePrismaSchemaProvider({
+    provider: options.provider,
+    dialectEnv: options.dialectEnv,
+    databaseUrlEnv: options.databaseUrlEnv,
+  });
   mkdirSync(outDir, { recursive: true });
 
   if (options.clean) {
@@ -148,7 +158,10 @@ export function composePrismaSchema(options: ComposePrismaSchemaOptions): Compos
   const allModels: ParsedModel[] = scanExistingModels(outDir);
 
   for (const specifier of options.fragments) {
-    const absolute = resolveFragment(specifier, options.fromDir);
+    const absolute = resolveFragment(specifier, {
+      fromDir: options.fromDir,
+      provider,
+    });
     const raw = readFileSync(absolute, "utf8");
     const body = raw.trim();
     const destName = managedDestName(specifier, absolute);

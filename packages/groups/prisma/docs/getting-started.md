@@ -23,8 +23,11 @@ Peers: install only the driver adapter you deploy. `openPrisma` lazy-imports ada
 ```bash
 pnpm exec eristack-prisma schema sync \
   @eristack/runtime/epoch/prisma/schema.prisma \
-  --out prisma/schema
+  --out prisma/schema \
+  --provider postgresql
 ```
+
+`…/schema.prisma` resolves to the matching `schema.<provider>.prisma` export when published. Use `--provider sqlite` for local SQLite tests.
 
 3. `pnpm exec prisma generate` (uses app `prisma.config.ts`).
 
@@ -48,6 +51,8 @@ const { prisma, dialect, location, close } = await databasePromise;
 ```
 
 Env matches `@eristack/drizzle`: `APP_DB_DIALECT`, `DATABASE_URL`, `SQLITE_PATH`.
+
+Postgres `openPrisma` sets the session time zone to **UTC** on the default `@prisma/adapter-pg` pool (`options: -c timezone=UTC`), merged with any `pgPoolConfig.options` you pass. Disable with `pgSessionTimezoneUtc: false` if you intentionally manage session TZ elsewhere.
 
 ## Wire adapters
 

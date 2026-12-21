@@ -179,7 +179,11 @@ export async function createPrismaSqliteTestClient(
 ): Promise<PrismaSqliteTestClient> {
   const pgUrl = process.env.ERISTACK_PRISMA_TEST_PG_URL;
   if (pgUrl && !options.sqlitePath) {
-    return createPrismaPostgresTestClient(options.fragments, pgUrl);
+    // Generated fragments ship one file per provider: swap in the Postgres variant.
+    const pgFragments = options.fragments.map((f) =>
+      f.replace(/\.sqlite\.prisma$/, ".postgresql.prisma"),
+    );
+    return createPrismaPostgresTestClient(pgFragments, pgUrl);
   }
   const generated = ensureGenerated(options.fragments);
 
@@ -271,7 +275,7 @@ export default defineConfig({
   const { PrismaPg } = await import("@prisma/adapter-pg");
   const mod = await import(pathToFileURL(generated.clientImportPath).href);
   const prisma = new mod.PrismaClient({
-    adapter: new PrismaPg({ connectionString: baseUrl }, { schema: schemaName }),
+    adapter: new PrismaPg({ connectionString: baseUrl, options: "-c timezone=UTC" }, { schema: schemaName }),
   });
 
   return {

@@ -46,7 +46,7 @@ await outboxIn(db).processBatch(50, {
 
 ## Checklist
 
-1. Drizzle: `createOutboxTables(dialect)` → migration. Prisma: sync `@eristack/runtime/outbox/prisma/schema.prisma`. `UNIQUE(idempotency_key)` is the dedup.
+1. Drizzle: `createOutboxTables(dialect)` → migration. Prisma: sync `outbox/prisma/schema.{sqlite,postgresql}.prisma` (`schema/outbox.schema.ts` + `eristack-schema generate`). `UNIQUE(idempotency_key)` is the dedup.
 2. Enqueue only via a store built on the **tx** handle; key = `${aggregateType}-${aggregateId}-${effect}`.
 3. Worker: single instance per table (claimBatch is select-then-update), loop `processBatch` with backoff on empty; on Vercel expose behind an authed cron route.
 4. Cron SQL sweeps: `failed → pending` with exponential backoff on `attempts` (cap ~8); `processing` older than 10 min → `pending`.

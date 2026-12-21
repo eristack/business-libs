@@ -1,0 +1,1 @@
+model EristackSqliteOnly { id String @id @@map("sqlite_only") }

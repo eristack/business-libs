@@ -21,8 +21,8 @@ model EristackQupsPricingProfile {
   defaultTaxRatePercent String? @map("default_tax_rate_percent")
   defaultTaxMode String? @map("default_tax_mode")
   active Boolean
-  createdAt BigInt @map("created_at")
-  updatedAt BigInt @map("updated_at")
+  createdAt DateTime @map("created_at")
+  updatedAt DateTime @map("updated_at")
   @@map("qups_pricing_profiles")
 }
 

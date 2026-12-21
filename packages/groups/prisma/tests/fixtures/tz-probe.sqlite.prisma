@@ -1,0 +1,6 @@
+model EristackTzProbe {
+  id String @id
+  at DateTime @map("at")
+
+  @@map("eristack_open_prisma_tz_probe")
+}

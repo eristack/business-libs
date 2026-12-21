@@ -1093,10 +1093,6 @@ entries:
     new: "@eristack/runtime/epoch/prisma"
     status: unchanged
     tiga_used: null
-  - old: "@eristack/runtime/epoch/prisma/schema.prisma"
-    new: "@eristack/runtime/epoch/prisma/schema.prisma"
-    status: unchanged
-    tiga_used: null
   - old: "@eristack/access/jwt-auth/prisma"
     new: "@eristack/access/jwt-auth/prisma"
     status: unchanged
@@ -1213,24 +1209,12 @@ entries:
     new: "@eristack/runtime/idempotency/prisma"
     status: unchanged
     tiga_used: null
-  - old: "@eristack/runtime/idempotency/prisma/schema.prisma"
-    new: "@eristack/runtime/idempotency/prisma/schema.prisma"
-    status: unchanged
-    tiga_used: null
   - old: "@eristack/runtime/outbox/prisma"
     new: "@eristack/runtime/outbox/prisma"
     status: unchanged
     tiga_used: null
-  - old: "@eristack/runtime/outbox/prisma/schema.prisma"
-    new: "@eristack/runtime/outbox/prisma/schema.prisma"
-    status: unchanged
-    tiga_used: null
   - old: "@eristack/runtime/store/prisma"
     new: "@eristack/runtime/store/prisma"
-    status: unchanged
-    tiga_used: null
-  - old: "@eristack/runtime/store/prisma/schema.prisma"
-    new: "@eristack/runtime/store/prisma/schema.prisma"
     status: unchanged
     tiga_used: null
   - old: "@eristack/ui/command-palette/hotkeys"
@@ -1267,5 +1251,37 @@ entries:
     tiga_used: null
   - old: "@eristack/schema/db/parity"
     new: "@eristack/schema/db/parity"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/epoch/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/epoch/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/outbox/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/outbox/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/store/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/store/prisma/schema.sqlite.prisma"
     status: unchanged
     tiga_used: null

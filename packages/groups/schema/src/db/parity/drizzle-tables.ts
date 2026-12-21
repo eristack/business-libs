@@ -1,6 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { TableIR, TableSetIR } from "../ir.js";
@@ -11,11 +9,23 @@ import { DEFAULT_HEADER, DEFAULT_ID_COLUMN, DEFAULT_MONEY_AMOUNT_COLUMN } from "
 
 const PGSQL_LABEL = "Pgsql" as const;
 
+function parityDrizzleCacheDir(packageRoot: string): string {
+  return path.join(packageRoot, "node_modules", ".cache", "eristack-schema");
+}
+
+/** Emit plain ESM for dynamic import (tsx refuses .ts under node_modules/.cache). */
+function toParityEsm(code: string): string {
+  return code
+    .replace(/\.\$type<[^>]+>\(\)/g, "")
+    .replace(/^export type .+;\s*$/gm, "");
+}
+
 export async function loadPgsqlTablesFromIr(
   input: TableSetIR | readonly TableIR[],
   options?: {
     readonly idColumn?: IdColumnImport;
     readonly moneyAmountColumn?: IdColumnImport;
+    readonly packageRoot?: string;
     readonly tempDir?: string;
   },
 ): Promise<Record<string, unknown>> {
@@ -28,13 +38,35 @@ export async function loadPgsqlTablesFromIr(
     moneyAmountColumn,
   });
 
-  const dir = options?.tempDir ?? mkdtempSync(path.join(tmpdir(), "eristack-schema-drizzle-"));
+  const packageRoot = path.resolve(options?.packageRoot ?? process.cwd());
+  const dir =
+    options?.tempDir ??
+    path.join(
+      parityDrizzleCacheDir(packageRoot),
+      `drizzle-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    );
   mkdirSync(dir, { recursive: true });
-  const modPath = path.join(dir, "tables.generated.ts");
-  writeFileSync(modPath, code, "utf8");
+  const modPath = path.join(dir, "tables.generated.mjs");
+  writeFileSync(modPath, toParityEsm(code), "utf8");
 
-  const mod = await import(`${pathToFileURL(modPath).href}?t=${Date.now()}`);
+  try {
+    const mod = await import(`${pathToFileURL(modPath).href}?t=${Date.now()}`);
+    return loadFromModule(mod, input);
+  } finally {
+    if (!options?.tempDir) {
+      try {
+        rmSync(dir, { recursive: true, force: true });
+      } catch {
+        /* best-effort */
+      }
+    }
+  }
+}
 
+function loadFromModule(
+  mod: Record<string, unknown>,
+  input: TableSetIR | readonly TableIR[],
+): Record<string, unknown> {
   if (Array.isArray(input)) {
     const out: Record<string, unknown> = {};
     for (const table of input) {
@@ -69,3 +101,5 @@ export async function loadPgsqlTablesFromIr(
   }
   return out;
 }
+
+export { parityDrizzleCacheDir };

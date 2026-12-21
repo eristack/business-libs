@@ -140,7 +140,8 @@
         "default": "./dist/idempotency/prisma/index.cjs"
       }
     },
-    "./idempotency/prisma/schema.prisma": "./prisma/idempotency.prisma",
+    "./idempotency/prisma/schema.sqlite.prisma": "./prisma/idempotency.sqlite.prisma",
+    "./idempotency/prisma/schema.postgresql.prisma": "./prisma/idempotency.postgresql.prisma",
     "./idempotency/express": {
       "import": {
         "types": "./dist/idempotency/express/index.d.ts",
@@ -221,7 +222,8 @@
         "default": "./dist/outbox/prisma/index.cjs"
       }
     },
-    "./outbox/prisma/schema.prisma": "./prisma/outbox.prisma",
+    "./outbox/prisma/schema.sqlite.prisma": "./prisma/outbox.sqlite.prisma",
+    "./outbox/prisma/schema.postgresql.prisma": "./prisma/outbox.postgresql.prisma",
     "./rate-limit": {
       "import": {
         "types": "./dist/rate-limit/index.d.ts",
@@ -262,7 +264,8 @@
         "default": "./dist/epoch/prisma/index.cjs"
       }
     },
-    "./epoch/prisma/schema.prisma": "./prisma/epoch.prisma",
+    "./epoch/prisma/schema.sqlite.prisma": "./prisma/epoch.sqlite.prisma",
+    "./epoch/prisma/schema.postgresql.prisma": "./prisma/epoch.postgresql.prisma",
     "./epoch/rest": {
       "import": {
         "types": "./dist/epoch/rest/index.d.ts",
@@ -503,7 +506,8 @@
         "default": "./dist/store/prisma/index.cjs"
       }
     },
-    "./store/prisma/schema.prisma": "./prisma/store.prisma",
+    "./store/prisma/schema.sqlite.prisma": "./prisma/store.sqlite.prisma",
+    "./store/prisma/schema.postgresql.prisma": "./prisma/store.postgresql.prisma",
     "./store/express": {
       "import": {
         "types": "./dist/store/express/index.d.ts",
@@ -638,6 +642,7 @@
     }
   },
   "devDependencies": {
+    "@eristack/schema": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@eristack/prisma": "workspace:*",
     "@internal/test-harness": "workspace:*",
@@ -652,6 +657,7 @@
     "@types/node": "^22.15.29",
     "@types/react": "^19.3.4",
     "better-sqlite3": "^13.2.0",
+    "pg": "^8.16.3",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
     "react": "^19.3.1",

@@ -1,5 +1,6 @@
 import { isUniqueViolation, type PrismaClientLike } from "@eristack/prisma";
 import type { EnqueueOutboxInput, OutboxMessage, OutboxStore } from "../core/types.js";
+import { dateFromIso, isoFromPrisma } from "../../epoch/prisma/prisma-datetime.js";
 
 export type EristackOutboxMessageRow = {
   id: string;
@@ -29,8 +30,8 @@ export type EristackOutboxMessageDelegate = {
       idempotencyKey: string;
       status: string;
       attempts: number;
-      createdAt: string;
-      updatedAt: string;
+      createdAt: Date | string;
+      updatedAt: Date | string;
     };
   }): Promise<EristackOutboxMessageRow>;
   findMany(args: {
@@ -44,7 +45,7 @@ export type EristackOutboxMessageDelegate = {
       status?: string;
       attempts?: number;
       lastError?: string | null;
-      updatedAt: string;
+      updatedAt: Date | string;
     };
   }): Promise<EristackOutboxMessageRow>;
 };
@@ -52,6 +53,34 @@ export type EristackOutboxMessageDelegate = {
 export type OutboxPrismaClient = PrismaClientLike & {
   eristackOutboxMessage: EristackOutboxMessageDelegate;
 };
+
+function rowFromPrisma(row: {
+  id: string;
+  aggregateType: string;
+  aggregateId: string;
+  messageType: string;
+  payloadJson: string;
+  idempotencyKey: string;
+  status: string;
+  attempts: number;
+  lastError: string | null;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+}): EristackOutboxMessageRow {
+  return {
+    id: row.id,
+    aggregateType: row.aggregateType,
+    aggregateId: row.aggregateId,
+    messageType: row.messageType,
+    payloadJson: row.payloadJson,
+    idempotencyKey: row.idempotencyKey,
+    status: row.status,
+    attempts: row.attempts,
+    lastError: row.lastError,
+    createdAt: isoFromPrisma(row.createdAt) ?? "",
+    updatedAt: isoFromPrisma(row.updatedAt) ?? "",
+  };
+}
 
 function rowToMessage(row: EristackOutboxMessageRow): OutboxMessage {
   return {
@@ -87,11 +116,11 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
             idempotencyKey: input.idempotencyKey,
             status: "pending",
             attempts: 0,
-            createdAt: stamp,
-            updatedAt: stamp,
+            createdAt: dateFromIso(stamp)!,
+            updatedAt: dateFromIso(stamp)!,
           },
         });
-        return rowToMessage(row);
+        return rowToMessage(rowFromPrisma(row));
       } catch (err) {
         if (isUniqueViolation(err)) {
           const existing = await store.findByIdempotencyKey(input.idempotencyKey);
@@ -102,7 +131,7 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
     },
     async findByIdempotencyKey(idempotencyKey) {
       const row = await t.findUnique({ where: { idempotencyKey } });
-      return row ? rowToMessage(row) : null;
+      return row ? rowToMessage(rowFromPrisma(row)) : null;
     },
     async claimBatch(limit) {
       const rows = await t.findMany({
@@ -119,17 +148,17 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
           data: {
             status: "processing",
             attempts,
-            updatedAt: stamp,
+            updatedAt: dateFromIso(stamp)!,
           },
         });
-        out.push(rowToMessage(updated));
+        out.push(rowToMessage(rowFromPrisma(updated)));
       }
       return out;
     },
     async markProcessed(id) {
       await t.update({
         where: { id },
-        data: { status: "processed", updatedAt: now() },
+        data: { status: "processed", updatedAt: dateFromIso(now())! },
       });
     },
     async markFailed(id, errorMessage) {
@@ -138,7 +167,7 @@ export function createPrismaOutboxStore(prisma: OutboxPrismaClient): OutboxStore
         data: {
           status: "failed",
           lastError: errorMessage,
-          updatedAt: now(),
+          updatedAt: dateFromIso(now())!,
         },
       });
     },

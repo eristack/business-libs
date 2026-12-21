@@ -17,7 +17,7 @@ import { createPrismaIdempotencyStore } from "../../src/idempotency/prisma/index
 
 const IDEM_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/idempotency.prisma",
+  "../../prisma/idempotency.sqlite.prisma",
 );
 
 const DDL = [

@@ -1,10 +1,22 @@
 {
   "subpaths": {
     "@eristack/runtime/epoch/drizzle": {
+      "AnyEpochTables": {
+        "kind": "type"
+      },
       "DrizzleDialect": {
         "kind": "type"
       },
       "EpochTables": {
+        "kind": "type"
+      },
+      "MysqlEpochTables": {
+        "kind": "type"
+      },
+      "PgsqlEpochTables": {
+        "kind": "type"
+      },
+      "SqliteEpochTables": {
         "kind": "type"
       },
       "createDrizzleEpochStore": {
@@ -14,13 +26,37 @@
       "createEpochTables": {
         "kind": "function",
         "signature": "createEpochTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createMysqlEpochTables": {
+        "kind": "function",
+        "signature": "createMysqlEpochTables(prefix?: string)"
+      },
+      "createPgsqlEpochTables": {
+        "kind": "function",
+        "signature": "createPgsqlEpochTables(prefix?: string)"
+      },
+      "createSqliteEpochTables": {
+        "kind": "function",
+        "signature": "createSqliteEpochTables(prefix?: string)"
       }
     },
     "@eristack/runtime/idempotency/drizzle": {
+      "AnyIdempotencyTables": {
+        "kind": "type"
+      },
       "DrizzleDialect": {
         "kind": "type"
       },
       "IdempotencyTables": {
+        "kind": "type"
+      },
+      "MysqlIdempotencyTables": {
+        "kind": "type"
+      },
+      "PgsqlIdempotencyTables": {
+        "kind": "type"
+      },
+      "SqliteIdempotencyTables": {
         "kind": "type"
       },
       "createDrizzleIdempotencyStore": {
@@ -30,29 +66,74 @@
       "createIdempotencyTables": {
         "kind": "function",
         "signature": "createIdempotencyTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createMysqlIdempotencyTables": {
+        "kind": "function",
+        "signature": "createMysqlIdempotencyTables(prefix?: string)"
+      },
+      "createPgsqlIdempotencyTables": {
+        "kind": "function",
+        "signature": "createPgsqlIdempotencyTables(prefix?: string)"
+      },
+      "createSqliteIdempotencyTables": {
+        "kind": "function",
+        "signature": "createSqliteIdempotencyTables(prefix?: string)"
       }
     },
     "@eristack/runtime/outbox/drizzle": {
+      "AnyOutboxTables": {
+        "kind": "type"
+      },
       "DrizzleDialect": {
         "kind": "type"
       },
+      "MysqlOutboxTables": {
+        "kind": "type"
+      },
       "OutboxTables": {
+        "kind": "type"
+      },
+      "PgsqlOutboxTables": {
+        "kind": "type"
+      },
+      "SqliteOutboxTables": {
         "kind": "type"
       },
       "createDrizzleOutboxStore": {
         "kind": "function",
         "signature": "createDrizzleOutboxStore(options: {\n    db: Db;\n    tables: OutboxTables;\n})"
       },
+      "createMysqlOutboxTables": {
+        "kind": "function",
+        "signature": "createMysqlOutboxTables(prefix?: string)"
+      },
       "createOutboxTables": {
         "kind": "function",
         "signature": "createOutboxTables(dialect: DrizzleDialect, prefix?: string)"
+      },
+      "createPgsqlOutboxTables": {
+        "kind": "function",
+        "signature": "createPgsqlOutboxTables(prefix?: string)"
+      },
+      "createSqliteOutboxTables": {
+        "kind": "function",
+        "signature": "createSqliteOutboxTables(prefix?: string)"
       }
     },
     "@eristack/runtime/store/drizzle": {
+      "AnyBackseatTables": {
+        "kind": "type"
+      },
       "BackseatDocumentTables": {
         "kind": "type"
       },
       "BackseatDrizzleDialect": {
+        "kind": "type"
+      },
+      "PgsqlBackseatTables": {
+        "kind": "type"
+      },
+      "SqliteBackseatTables": {
         "kind": "type"
       },
       "createBackseatDocumentTables": {
@@ -62,6 +143,14 @@
       "createDrizzleBackseatStore": {
         "kind": "function",
         "signature": "createDrizzleBackseatStore(options: {\n    db: Db;\n    tables: BackseatDocumentTables;\n    dialect: BackseatDrizzleDialect;\n    \n    runSyncTransaction?: (work: () => void) => void;\n    \n    sqlite?: BetterSqliteDatabase;\n    \n    sqliteTableName?: string;\n})"
+      },
+      "createPgsqlBackseatTables": {
+        "kind": "function",
+        "signature": "createPgsqlBackseatTables(prefix?: string)"
+      },
+      "createSqliteBackseatTables": {
+        "kind": "function",
+        "signature": "createSqliteBackseatTables(prefix?: string)"
       }
     },
     "@eristack/messaging/comms/drizzle": {

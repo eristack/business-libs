@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,7 +20,7 @@ import { createPrismaEpochStore } from "../../src/epoch/prisma/index.js";
 
 const EPOCH_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/epoch.prisma",
+  "../../prisma/epoch.sqlite.prisma",
 );
 
 const EPOCH_DDL = [
@@ -74,6 +74,49 @@ describe.skipIf(!canUsePrisma())("epoch prisma integration", () => {
     await Promise.all(Array.from({ length: n }, () => epoch.bump("concurrent")));
     expect(await epoch.current("concurrent")).toBe(n);
   });
+
+  describe.skipIf(!process.env.ERISTACK_PRISMA_TEST_PG_URL)(
+    "drizzle → prisma on postgres",
+    () => {
+      it("reads counters written by the Drizzle adapter in the same schema", async () => {
+        client = await createPrismaSqliteTestClient({ fragments: [EPOCH_FRAGMENT] });
+        const configText = readFileSync(
+          path.join(client.dir, "prisma.config.ts"),
+          "utf8",
+        );
+        const urlMatch = configText.match(/url: (\"(?:[^\"\\\\]|\\\\.)*\")/);
+        expect(urlMatch).toBeTruthy();
+        const pgUrl = JSON.parse(urlMatch![1]!) as string;
+        const schemaName = new URL(pgUrl).searchParams.get("schema");
+        expect(schemaName).toBeTruthy();
+
+        const pg = await import("pg");
+        const pool = new pg.default.Pool({
+          connectionString: pgUrl,
+          options: "-c timezone=UTC",
+        });
+        await pool.query(`SET search_path TO "${schemaName}"`);
+        const { drizzle } = await import("drizzle-orm/node-postgres");
+        const db = drizzle(pool);
+
+        try {
+          const tables = createEpochTables("pgsql");
+          const drizzleEpoch = createEpoch({
+            store: createDrizzleEpochStore({ db, tables }),
+          });
+          await drizzleEpoch.bump("pg-cross-orm");
+          await drizzleEpoch.bump("pg-cross-orm");
+
+          const prismaEpoch = createEpoch({
+            store: createPrismaEpochStore(client.prisma),
+          });
+          expect(await prismaEpoch.current("pg-cross-orm")).toBe(2);
+        } finally {
+          await pool.end();
+        }
+      });
+    },
+  );
 
   describe.skipIf(!canUseBetterSqlite())("drizzle → prisma table parity", () => {
     it("reads rows written by the Drizzle adapter", async () => {

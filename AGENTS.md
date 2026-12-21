@@ -276,7 +276,7 @@ tanstackIntent:
     for: "Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts), decimal/money field types for string amount sort/filter without Number(),"
   - id: "@eristack/runtime#epoch-adapters"
     run: "pnpm exec intent load @eristack/runtime#epoch-adapters"
-    for: "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync @eristack/runtime/epoch/prisma/schema.prisma), Express createEpochRouter, Nest"
+    for: "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync schema.sqlite.prisma or schema.postgresql.prisma with --provider), Express"
   - id: "@eristack/runtime#epoch-core"
     run: "pnpm exec intent load @eristack/runtime#epoch-core"
     for: "@eristack/runtime/epoch headless data-version counters: current/bump per scope, compareEpochs use-cache vs refetch, resolveCachePolicy, StaleEpochError."

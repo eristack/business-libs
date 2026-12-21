@@ -11,6 +11,10 @@ import {
   DEFAULT_ID_COLUMN,
   DEFAULT_MONEY_AMOUNT_COLUMN,
 } from "./drizzle/types.js";
+import {
+  drizzleEmitImportModule,
+  resolveConfigModulePath,
+} from "./import-specifier.js";
 import { generatePrismaFragment } from "./prisma/index.js";
 import { DEFAULT_PRISMA_HEADER } from "./prisma/types.js";
 
@@ -45,18 +49,12 @@ function normalizeNewlines(content: string): string {
   return lf;
 }
 
-function resolveModulePath(configDir: string, modulePath: string): string {
-  if (modulePath.startsWith("@") || modulePath.startsWith("node:")) return modulePath;
-  if (path.isAbsolute(modulePath)) return modulePath;
-  return path.resolve(configDir, modulePath);
-}
-
 function resolveIdColumn(
   drizzle: SchemaOutputEntry["drizzle"],
   configDir: string,
 ): { module: string; name: string } {
   const base = drizzle?.idColumn ?? DEFAULT_ID_COLUMN;
-  return { ...base, module: resolveModulePath(configDir, base.module) };
+  return { ...base, module: resolveConfigModulePath(configDir, base.module) };
 }
 
 export async function plannedFiles(
@@ -68,19 +66,18 @@ export async function plannedFiles(
     const idColumn = resolveIdColumn(output.drizzle, config.configDir);
     if (output.drizzle) {
       const dialects = output.drizzle.dialects ?? DEFAULT_DIALECTS;
-      let relId = path.relative(path.dirname(output.drizzle.out), idColumn.module);
-      if (!relId.startsWith(".")) relId = `./${relId}`;
       const moneyCol = output.drizzle.moneyAmountColumn ?? DEFAULT_MONEY_AMOUNT_COLUMN;
-      const moneyResolved = resolveModulePath(config.configDir, moneyCol.module);
-      let relMoney = path.relative(path.dirname(output.drizzle.out), moneyResolved);
-      if (!relMoney.startsWith(".")) relMoney = `./${relMoney}`;
+      const moneyResolved = resolveConfigModulePath(config.configDir, moneyCol.module);
       const content = generateDrizzleModule(ir, {
         dialects,
         header: output.drizzle.header ?? DEFAULT_HEADER,
-        idColumn: { ...idColumn, module: relId },
+        idColumn: {
+          ...idColumn,
+          module: drizzleEmitImportModule(output.drizzle.out, idColumn.module),
+        },
         moneyAmountColumn: {
           name: moneyCol.name,
-          module: relMoney.startsWith(".") ? relMoney : `./${relMoney}`,
+          module: drizzleEmitImportModule(output.drizzle.out, moneyResolved),
         },
       });
       files.push({ path: output.drizzle.out, content: normalizeNewlines(content) });

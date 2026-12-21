@@ -31,6 +31,8 @@ export interface ComparePostgresSchemasOptions {
   readonly modelNames?: Readonly<Record<string, string>>;
   readonly prismaCli?: string;
   readonly knownDifferences?: readonly KnownDifference[];
+  /** Package root for resolving drizzle-orm when loading generated parity modules (CLI --cwd). */
+  readonly packageRoot?: string;
 }
 
 function randomSchema(): string {
@@ -84,6 +86,7 @@ export async function comparePostgresSchemas(
     const pgTables = await loadPgsqlTablesFromIr(options.tables, {
       idColumn: options.idColumn,
       moneyAmountColumn: options.moneyAmountColumn,
+      packageRoot: options.packageRoot,
     });
     const drizzleDdlSql = await drizzleDdl(pgTables, "pgsql");
     await applySql(client, drizzleSchema, drizzleDdlSql);

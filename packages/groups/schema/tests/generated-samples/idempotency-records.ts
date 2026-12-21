@@ -16,7 +16,6 @@ import {
 } from "drizzle-orm/mysql-core";
 
 import {
-  integer as sqliteInteger,
   sqliteTable as sqliteTable,
   text as sqliteText,
   uniqueIndex as sqliteUniqueIndex,

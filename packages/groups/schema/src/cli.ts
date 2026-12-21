@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSchemaConfig } from "./db/config-load.js";
+import { resolveConfigModulePath } from "./db/import-specifier.js";
 import { describeTable } from "./db/describe.js";
 import { loadDefinitionIr } from "./db/definition-load.js";
 import { runCheck, runGenerate } from "./db/generate-runner.js";
@@ -150,6 +151,7 @@ async function cmdDescribe(definitionPath: string): Promise<number> {
 }
 
 async function cmdParity(cwd: string, config: string | undefined, url: string): Promise<number> {
+  const packageRoot = path.resolve(cwd);
   const loaded = await loadSchemaConfig({ cwd, configPath: config });
   let failed = false;
   for (const output of loaded.outputs) {
@@ -158,12 +160,11 @@ async function cmdParity(cwd: string, config: string | undefined, url: string): 
       url,
       tables: ir,
       modelNames: output.prisma?.modelNames,
+      packageRoot,
       idColumn: output.drizzle?.idColumn
         ? {
             ...output.drizzle.idColumn,
-            module: path.isAbsolute(output.drizzle.idColumn.module)
-              ? output.drizzle.idColumn.module
-              : path.resolve(loaded.configDir, output.drizzle.idColumn.module),
+            module: resolveConfigModulePath(loaded.configDir, output.drizzle.idColumn.module),
           }
         : undefined,
     });

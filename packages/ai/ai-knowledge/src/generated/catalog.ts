@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "56aa116d78406367",
+  "generatedAt": "c834a023ff5e807e",
   "packages": [
     {
       "name": "@eristack/access",
@@ -921,7 +921,8 @@ export const catalog = {
         "epoch/logger",
         "epoch/nest",
         "epoch/prisma",
-        "epoch/prisma/schema.prisma",
+        "epoch/prisma/schema.postgresql.prisma",
+        "epoch/prisma/schema.sqlite.prisma",
         "epoch/react",
         "epoch/rest",
         "epoch/testing",
@@ -935,7 +936,8 @@ export const catalog = {
         "idempotency/express",
         "idempotency/nest",
         "idempotency/prisma",
-        "idempotency/prisma/schema.prisma",
+        "idempotency/prisma/schema.postgresql.prisma",
+        "idempotency/prisma/schema.sqlite.prisma",
         "idempotency/testing",
         "idempotency/zod",
         "logger",
@@ -944,7 +946,8 @@ export const catalog = {
         "outbox",
         "outbox/drizzle",
         "outbox/prisma",
-        "outbox/prisma/schema.prisma",
+        "outbox/prisma/schema.postgresql.prisma",
+        "outbox/prisma/schema.sqlite.prisma",
         "rate-limit",
         "rest",
         "rest/express",
@@ -957,7 +960,8 @@ export const catalog = {
         "store/express",
         "store/nest",
         "store/prisma",
-        "store/prisma/schema.prisma",
+        "store/prisma/schema.postgresql.prisma",
+        "store/prisma/schema.sqlite.prisma",
         "vercel-adapters"
       ],
       "skills": [
@@ -981,7 +985,7 @@ export const catalog = {
           "id": "epoch-adapters",
           "name": "epoch-adapters",
           "packageName": "@eristack/runtime",
-          "description": "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync @eristack/runtime/epoch/prisma/schema.prisma), Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
+          "description": "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync schema.sqlite.prisma or schema.postgresql.prisma with --provider), Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#epoch-adapters"
         },

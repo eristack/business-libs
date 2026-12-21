@@ -48,6 +48,6 @@ Import `defineTable`, `text`, `int`, `timestamp` from `@eristack/schema/db` alon
 ## Providers
 
 - `postgresql` — native `@db.Uuid`, `@db.JsonB`, `@db.Timestamptz(6)` where needed.
-- `sqlite` — `BigInt` for `timestamp` `date`/`epoch-ms`; `DateTime` for `iso`; `Json` for JSON columns.
+- `sqlite` — `DateTime` for every timestamp mode; `Json` for JSON columns (no `BigInt` for timestamps).
 
 MySQL Prisma provider is intentionally unsupported. Custom table prefixes are not reflected in Prisma fragment text (use default-prefix IR).

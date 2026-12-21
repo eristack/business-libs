@@ -62,7 +62,16 @@ const store = createDrizzleEpochStore({ db, tables });
 const epoch = createEpoch({ store });
 ```
 
-Table: `{prefix}_counters` — `scope` PK, `value` integer, `updated_at`.
+Table: `{prefix}_counters` — `scope` PK, `value` integer, `updated_at`. Canonical definition: `schema/epoch.schema.ts` (run `eristack-schema generate` in this package after edits).
+
+### Prisma
+
+```bash
+pnpm exec eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.sqlite.prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.postgresql.prisma --provider postgresql
+```
+
+`createPrismaEpochStore` maps Prisma `DateTime` ↔ ISO at the store boundary.
 
 **After any mutation that invalidates a scope:**
 

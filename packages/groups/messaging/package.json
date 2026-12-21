@@ -228,6 +228,7 @@
     }
   },
   "devDependencies": {
+    "@eristack/schema": "workspace:*",
     "@eristack/prisma": "workspace:*",
     "@eristack/primitives": "workspace:*",
     "@internal/test-harness": "workspace:*",

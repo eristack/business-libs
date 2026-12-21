@@ -31,9 +31,13 @@ pnpm drizzle-kit generate && pnpm drizzle-kit migrate
 
 ```bash
 pnpm add @eristack/prisma
-pnpm exec eristack-prisma schema sync @eristack/runtime/outbox/prisma/schema.prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/outbox/prisma/schema.sqlite.prisma
+# production Postgres:
+pnpm exec eristack-prisma schema sync @eristack/runtime/outbox/prisma/schema.postgresql.prisma --provider postgresql
 pnpm prisma generate
 ```
+
+Definitions: `schema/outbox.schema.ts` → `eristack-schema generate`. Prisma fragments use `DateTime`; the store normalises to ISO strings at the port.
 
 `createPrismaOutboxStore(prisma)` accepts a transaction client — call `outboxIn(tx)` the same way as Drizzle (pass the `tx` from `$transaction`).
 

@@ -2909,7 +2909,8 @@
         "./epoch/logger",
         "./epoch/nest",
         "./epoch/prisma",
-        "./epoch/prisma/schema.prisma",
+        "./epoch/prisma/schema.postgresql.prisma",
+        "./epoch/prisma/schema.sqlite.prisma",
         "./epoch/react",
         "./epoch/rest",
         "./epoch/testing",
@@ -2923,7 +2924,8 @@
         "./idempotency/express",
         "./idempotency/nest",
         "./idempotency/prisma",
-        "./idempotency/prisma/schema.prisma",
+        "./idempotency/prisma/schema.postgresql.prisma",
+        "./idempotency/prisma/schema.sqlite.prisma",
         "./idempotency/testing",
         "./idempotency/zod",
         "./logger",
@@ -2932,7 +2934,8 @@
         "./outbox",
         "./outbox/drizzle",
         "./outbox/prisma",
-        "./outbox/prisma/schema.prisma",
+        "./outbox/prisma/schema.postgresql.prisma",
+        "./outbox/prisma/schema.sqlite.prisma",
         "./rate-limit",
         "./rest",
         "./rest/express",
@@ -2945,7 +2948,8 @@
         "./store/express",
         "./store/nest",
         "./store/prisma",
-        "./store/prisma/schema.prisma",
+        "./store/prisma/schema.postgresql.prisma",
+        "./store/prisma/schema.sqlite.prisma",
         "./vercel-adapters"
       ],
       "docPages": [
@@ -3671,11 +3675,11 @@
   ],
   "stats": {
     "packages": 18,
-    "subpaths": 310,
+    "subpaths": 314,
     "docPages": 404,
     "skills": 118,
-    "mappedSpecifiers": 317,
-    "changesets": 27
+    "mappedSpecifiers": 321,
+    "changesets": 29
   },
   "mapping": [
     {
@@ -5044,8 +5048,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/runtime/epoch/prisma/schema.prisma",
-      "new": "@eristack/runtime/epoch/prisma/schema.prisma",
+      "old": "@eristack/runtime/epoch/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/epoch/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/epoch/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/epoch/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -5054,8 +5063,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/runtime/idempotency/prisma/schema.prisma",
-      "new": "@eristack/runtime/idempotency/prisma/schema.prisma",
+      "old": "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -5064,8 +5078,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/runtime/outbox/prisma/schema.prisma",
-      "new": "@eristack/runtime/outbox/prisma/schema.prisma",
+      "old": "@eristack/runtime/outbox/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/outbox/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/outbox/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/outbox/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {
@@ -5079,8 +5098,13 @@
       "status": "unchanged"
     },
     {
-      "old": "@eristack/runtime/store/prisma/schema.prisma",
-      "new": "@eristack/runtime/store/prisma/schema.prisma",
+      "old": "@eristack/runtime/store/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/store/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/store/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/store/prisma/schema.sqlite.prisma",
       "status": "unchanged"
     },
     {

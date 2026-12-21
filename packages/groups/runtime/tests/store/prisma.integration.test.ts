@@ -19,7 +19,7 @@ import { createPrismaBackseatStore } from "../../src/store/prisma/index.js";
 
 const STORE_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/store.prisma",
+  "../../prisma/store.sqlite.prisma",
 );
 
 const DDL = [

@@ -17,7 +17,7 @@ import { createPrismaOutboxStore } from "../../src/outbox/prisma/index.js";
 
 const OUTBOX_FRAGMENT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../prisma/outbox.prisma",
+  "../../prisma/outbox.sqlite.prisma",
 );
 
 const DDL = [

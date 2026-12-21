@@ -1,0 +1,1 @@
+model EristackLegacy { id String @id @@map("legacy_only") }

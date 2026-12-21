@@ -26,7 +26,7 @@ const { prisma, dialect, location, close } = await openPrisma({ PrismaClient });
 
 ## Checklist
 
-1. `eristack-prisma schema sync` Eristack fragments into `prisma/schema`; fix collision report.
+1. `eristack-prisma schema sync … --provider postgresql|sqlite` (or env) — `schema.prisma` → `schema.<provider>.prisma`; fix collision report.
 2. App `prisma.config.ts` + `prisma generate`; migrations owned by the app.
 3. Wire `createPrisma*Store(prisma)` from each package subpath — same tables as Drizzle adapters.
 4. Use `runInTransaction` for multi-step adapter writes; `isUniqueViolation` / `isRecordNotFound` at boundaries.

@@ -17,6 +17,15 @@ export type OpenPrismaOptions<T extends PrismaClientLike = PrismaClientLike> = {
   /** Pre-built driver adapter — skips lazy adapter construction. */
   adapter?: unknown;
   env?: OpenPrismaEnv;
+  /**
+   * Postgres pool config merged into the default adapter (ignored when `adapter` is set).
+   * `options` is appended with `-c timezone=UTC` unless `pgSessionTimezoneUtc` is false.
+   */
+  pgPoolConfig?: Record<string, unknown>;
+  /** Default true — session timezone UTC avoids adapter-pg timestamptz offset bugs. */
+  pgSessionTimezoneUtc?: boolean;
+  /** Optional Postgres schema / search_path (second argument to `@prisma/adapter-pg`). */
+  pgSchema?: string;
 };
 
 export type OpenPrismaResult<T extends PrismaClientLike = PrismaClientLike> = {
@@ -43,10 +52,37 @@ function sqliteFileUrl(file: string): string {
   return `file:${trimmed}`;
 }
 
-async function buildAdapter(dialect: AppDbDialect, url: string): Promise<unknown> {
+function mergePgPoolConfig(
+  url: string,
+  poolConfig: Record<string, unknown> | undefined,
+  sessionUtc: boolean,
+): Record<string, unknown> {
+  const base: Record<string, unknown> = { ...(poolConfig ?? {}), connectionString: url };
+  if (!sessionUtc) {
+    return base;
+  }
+  const existing = typeof base.options === "string" ? base.options.trim() : "";
+  if (/timezone\s*=/i.test(existing)) {
+    return base;
+  }
+  const tz = "-c timezone=UTC";
+  return { ...base, options: existing ? `${existing} ${tz}` : tz };
+}
+
+async function buildAdapter(
+  dialect: AppDbDialect,
+  url: string,
+  pgPoolConfig?: Record<string, unknown>,
+  pgSessionTimezoneUtc = true,
+  pgSchema?: string,
+): Promise<unknown> {
   if (dialect === "pgsql") {
     const { PrismaPg } = await import("@prisma/adapter-pg");
-    return new PrismaPg({ connectionString: url });
+    const pool = mergePgPoolConfig(url, pgPoolConfig, pgSessionTimezoneUtc) as ConstructorParameters<
+      typeof PrismaPg
+    >[0];
+    const adapterMeta = pgSchema ? { schema: pgSchema } : undefined;
+    return new PrismaPg(pool, adapterMeta);
   }
   const { PrismaBetterSqlite3 } = await import("@prisma/adapter-better-sqlite3");
   const fileUrl = sqliteFileUrl(url);
@@ -78,7 +114,13 @@ export async function openPrisma<T extends PrismaClientLike = PrismaClientLike>(
     }
     location = redactDatabaseLocation(url);
     if (!adapter) {
-      adapter = await buildAdapter("pgsql", url);
+      adapter = await buildAdapter(
+        "pgsql",
+        url,
+        options.pgPoolConfig,
+        options.pgSessionTimezoneUtc ?? true,
+        options.pgSchema,
+      );
     }
   } else {
     const raw = options.url?.trim() || defaultSqlitePath();

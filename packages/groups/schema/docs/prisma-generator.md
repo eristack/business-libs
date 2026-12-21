@@ -50,15 +50,13 @@ const text = generatePrismaFragment(tableSetIr, {
 | `bigint` | `BigInt` | `BigInt` |
 | `bool` | `Boolean` | `Boolean` |
 | `json` | `Json @db.JsonB` | `Json` |
-| `timestamp` `date` / `epoch-ms` | `DateTime @db.Timestamptz(6)` | `BigInt` |
-| `timestamp` `iso` | `DateTime @db.Timestamptz(6)` | `DateTime` |
+| `timestamp` `date` / `iso` / `epoch-ms` | `DateTime @db.Timestamptz(6)` | `DateTime` |
 
 Postgres timestamptz precision **6** matches Drizzle’s default `timestamp with time zone` DDL in baseline fixtures.
 
 ### SQLite notes
 
-- **`epoch-ms` / `date` timestamps:** Prisma uses `BigInt` so physical storage aligns with Drizzle `INTEGER` ms where applicable; Prisma stores convert `BigInt` ↔ `Date` at the boundary.
-- **`iso` timestamps:** Prisma `DateTime` on SQLite (Drizzle often uses `TEXT` ISO).
+- **All timestamp modes** emit Prisma `DateTime` (no `BigInt` for timestamps). Stores use `Date` at the boundary; physical SQLite bytes may differ from Drizzle `INTEGER` ms / `TEXT` ISO (SQLite is test-only; Postgres live parity is the hard guarantee).
 - **JSON nullable:** distinguish `JsonNull` (JSON null) vs `DbNull` (SQL NULL) in Prisma writes.
 
 ## Defaults

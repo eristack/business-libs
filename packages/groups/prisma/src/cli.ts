@@ -4,7 +4,7 @@ import { composePrismaSchema } from "./schema/compose.js";
 
 function usage() {
   process.stderr.write(
-    `Usage: eristack-prisma schema sync <fragment...> --out <schemaDir>\n`,
+    `Usage: eristack-prisma schema sync <fragment...> --out <schemaDir> [--provider postgresql|sqlite] [--clean]\n`,
   );
 }
 
@@ -18,6 +18,7 @@ async function main() {
   const fragments: string[] = [];
   let outDir = "prisma/schema";
   let clean = false;
+  let provider: "postgresql" | "sqlite" | undefined;
 
   for (let i = 2; i < args.length; i++) {
     const arg = args[i]!;
@@ -25,6 +26,15 @@ async function main() {
       const next = args[++i];
       if (!next) break;
       outDir = next;
+      continue;
+    }
+    if (arg === "--provider") {
+      const next = args[++i];
+      if (next !== "postgresql" && next !== "sqlite") {
+        process.stderr.write(`--provider must be postgresql or sqlite\n`);
+        process.exit(1);
+      }
+      provider = next;
       continue;
     }
     if (arg === "--clean") {
@@ -47,6 +57,7 @@ async function main() {
   const report = composePrismaSchema({
     outDir: path.resolve(outDir),
     fragments,
+    provider,
     clean,
     fromDir: process.cwd(),
   });

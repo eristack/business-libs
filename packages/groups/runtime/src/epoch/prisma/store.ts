@@ -21,12 +21,12 @@ export type EristackEpochCounterDelegate = {
   }): Promise<Pick<EristackEpochCounterRow, "scope" | "value">[]>;
   upsert(args: {
     where: { scope: string };
-    create: { scope: string; value: number; updatedAt?: string | null };
-    update: { value: { increment: number }; updatedAt?: string | null };
+    create: { scope: string; value: number; updatedAt?: Date | string | null };
+    update: { value: { increment: number }; updatedAt?: Date | string | null };
   }): Promise<Pick<EristackEpochCounterRow, "value">>;
   updateMany(args: {
     where: { scope: string; value?: number };
-    data: { value: number; updatedAt?: string | null };
+    data: { value: number; updatedAt?: Date | string | null };
   }): Promise<{ count: number }>;
 };
 
@@ -34,7 +34,7 @@ export type EpochPrismaClient = PrismaClientLike & {
   eristackEpochCounter: EristackEpochCounterDelegate;
 };
 
-const now = () => new Date().toISOString();
+const nowDate = () => new Date();
 
 async function readCounter(
   client: EpochPrismaClient,
@@ -77,7 +77,7 @@ export function createPrismaEpochStore(prisma: EpochPrismaClient): EpochStore {
           const next = current + by;
           const updated = await client.eristackEpochCounter.updateMany({
             where: { scope, value: expected },
-            data: { value: next, updatedAt: now() },
+            data: { value: next, updatedAt: nowDate() },
           });
           if (updated.count === 0) {
             const latest = await readCounter(client, scope);
@@ -91,8 +91,8 @@ export function createPrismaEpochStore(prisma: EpochPrismaClient): EpochStore {
         const client = tx as EpochPrismaClient;
         const result = await client.eristackEpochCounter.upsert({
           where: { scope },
-          create: { scope, value: by, updatedAt: now() },
-          update: { value: { increment: by }, updatedAt: now() },
+          create: { scope, value: by, updatedAt: nowDate() },
+          update: { value: { increment: by }, updatedAt: nowDate() },
         });
         return result.value;
       });
