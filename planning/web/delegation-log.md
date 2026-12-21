@@ -67,3 +67,20 @@ Polish: hand-written labels (src/lib/labels.ts + check-labels.mjs) replace slug-
 Claude fixes: callout plugin skipped whitespace text nodes (blockquote `[!NOTE]` never matched; also affected docs), table wrapper plugin replacing my earlier `display:block` hack, deleted stray seed row.
 Verification: local Postgres with seeded posts/views, headless Chrome through login, list, editor (type, autosave, revision row), analytics, mobile overflow 390px (0), public post and tag filter.
 Lesson: parallel agents need a signature contract for shared modules (tags.ts) or they duplicate; the contract held for the public side but the admin agent duplicated helpers because the file did not exist yet. Create shared stubs first next time.
+
+## Runs 20-25: dependency refresh, Backseat x TanStack DB, Prisma adapters, TanStack in UI
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 20 | Backseat TanStack DB layer (collections, React provider, devtools plugin) | in 97,864 / out 25,950; cache 3,194,880 |
+| 21 | `@eristack/prisma` foundation, test harness, epoch pilot | in 239,413 / out 30,866; cache 2,891,648 |
+| 22 | triage of 8 failing sqlite integration suites | in 80,146 / out 18,827; cache 2,689,664 |
+| 23 access | Prisma: jwt-auth, oauth, rbac | in 65,941 / out 19,764; cache 1,416,448 |
+| 23 msgpay | Prisma: comms, payment-manager | in 53,418 / out 17,591; cache 1,225,600 |
+| 23 prim | Prisma: money, timestamp, entity-id helpers | in 72,900 / out 23,247; cache 1,693,056 |
+| 24 | TanStack Hotkeys/Pacer/Virtual in `@eristack/ui` | in 80,504 / out 17,924; cache 2,039,296 |
+| 25 biz | Prisma: doc-number, ledgers, valuations, qups | in 112,419 / out 33,151; cache 3,352,320 |
+| 25 rt | Prisma: idempotency, outbox, store, data-grid | in 102,700 / out 27,996; cache 2,177,536 |
+| 25 files | Prisma: file-manager | in 42,656 / out 10,635; cache 925,952 |
+Claude fixes: multi-mutation transactions in Backseat; harness bundling made better-sqlite3 unloadable, so every sqlite integration suite was silently skipped (now external); Prisma client cache moved under the harness node_modules; mapping rows, web labels, shared test timeouts, `.prisma` assets exempt from the tsup-entry export check.
+Verification: reran every package's build/typecheck/test myself, confirmed Prisma suites executed (test counts), final `pnpm check:all` green.
+Lesson: a green check can hide skipped suites; assert the integration suites actually ran after any toolchain bump. Fan-out agents need mapping.yaml/labels handled by Claude afterwards.
