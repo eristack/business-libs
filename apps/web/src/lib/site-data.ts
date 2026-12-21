@@ -1,3 +1,4 @@
+import { packageTitle } from "@/lib/labels";
 import siteDataJson from "../generated/site-data.json";
 
 export type SiteDocPage = {
@@ -96,22 +97,9 @@ export function getDocCategory(categoryId: string) {
   return docPackageCategories.find((item) => item.id === categoryId);
 }
 
-/** Display title for a package in docs chrome (slug-based; matches legacy site titles closely). */
+/** Display title for a package in docs chrome (hand-written, see labels.ts). */
 export function packageDisplayTitle(pkg: SitePackage): string {
-  if (/^(api|http|rest|sql|jwt|oauth|pbac|rbac|abac|s3|zod|erp|ui)$/i.test(pkg.slug)) {
-    return pkg.slug.toUpperCase();
-  }
-  const words = pkg.slug.split("-").filter(Boolean);
-  return words
-    .map((word, i) => {
-      if (/^(api|http|rest|sql|jwt|oauth|pbac|rbac|abac|s3|zod|erp|ui|iso)$/i.test(word)) {
-        return word.toUpperCase();
-      }
-      return i === 0
-        ? word[0].toUpperCase() + word.slice(1)
-        : word;
-    })
-    .join(" ");
+  return packageTitle(pkg.slug);
 }
 
 export type SitePackageSlug = SitePackage["slug"];

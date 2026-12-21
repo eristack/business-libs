@@ -7,10 +7,31 @@
     "label": "Docs",
     "title": "Documentation.",
     "lede": "Markdown lives next to each package under packages/*/docs. Pick a library below — same source the site renders in production.",
+    "spotlight": {
+      "title": "Schema-first persistence",
+      "body": "New to the stack? Start with @eristack/schema for table IR and codegen, then @eristack/prisma when you prefer PrismaClient and composed fragments.",
+      "overviewLink": "Package overview"
+    },
     "pages": "{count, plural, one {# page} other {# pages}}",
     "npm": "npm",
     "empty": "No published docs found in the monorepo.",
     "subLibraries": "Sub-libraries"
+  },
+  "docsPackageSpotlight": {
+    "schema": {
+      "title": "What this package gives you",
+      "point1": "defineTable / defineTableSet in @eristack/schema/db — no runtime table builders in generated output.",
+      "point2": "eristack-schema generate emits committed Drizzle factories (pgsql, mysql, sqlite) and Prisma fragments per provider.",
+      "point3": "eristack-schema check and parity guard drift and Postgres DDL against a live database.",
+      "companionLink": "ORM boot with @eristack/prisma →"
+    },
+    "prisma": {
+      "title": "What this package gives you",
+      "point1": "openPrisma boots Prisma 7 with the same dialect env as @eristack/drizzle.",
+      "point2": "eristack-prisma schema sync pulls provider-aware fragments that @eristack/schema generated.",
+      "point3": "createPrisma*Store adapters share table names with Drizzle — switch stores, not schemas.",
+      "companionLink": "Table definitions with @eristack/schema →"
+    }
   },
   "docsPackage": {
     "installCaption": "Install",

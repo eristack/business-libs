@@ -19,8 +19,11 @@ const DDL = [
     ref_json TEXT NOT NULL,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
-    ready_at TEXT
+    ready_at TEXT,
+    client_upload_id TEXT
   )`,
+  `CREATE UNIQUE INDEX file_manager_files_client_upload_uq
+     ON file_manager_files (namespace, client_upload_id)`,
 ];
 
 describe.skipIf(!canUseBetterSqlite())("file-manager drizzle integration", () => {

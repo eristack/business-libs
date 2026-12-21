@@ -52,3 +52,86 @@ Lesson: a stale `next start` on the same port served old assets and an unstyled 
 ## Run 13: restyle to design v3 ("normal, with a signature")
 Feedback: The Ledger was too eccentric; wanted a conventional look closer to erista.id with some uniqueness. One Composer run restyled the whole site (tokens, primitives, shell, all pages): in 91,024 / out 28,876; cache read 1,890,688. Claude: one short spec plus DESIGN-v3.md, screenshot review; 0 correction runs. 818 URLs 200, one h1 each; typecheck, lint, test, build green.
 Lesson: token-driven primitives made a total visual change a single run. Show the user a rendered reference earlier: one screenshot of the sibling site would have avoided the eccentric round.
+
+## Run 14: admin area (analytics + blog editor)
+Composer: in 70,340 / out 31,269; cache read 1,165,824. One run, 0 correction runs. Claude: spec, verification, 2 UI fixes (daily chart axes/zero-filled days, table column headers).
+Verification that mattered: Composer's SQL layer was written against a `SqlRunner` interface, so I ran every analytics/blog-admin function against a real local Postgres (migrations 0000+0001 applied, 240 seeded views, create/duplicate-slug/publish/update/delete) and drove login, dashboard and editor in headless Chrome by temporarily swapping the runner for `pg`. Neon HTTP itself was not exercised.
+Polish: hand-written labels (src/lib/labels.ts + check-labels.mjs) replace slug-derived titles; theme toggle is an icon.
+
+## Runs 15-16: public blog polish and admin overhaul (parallel)
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 15 | public blog (index, post, tags, TOC, related), tags.ts/reading.ts | in 59,715 / out 29,454; cache 1,784,064 |
+| 16 | admin shell, posts list, editor with toolbar/revisions/autosave, blog analytics, migration 0002 | in 94,865 / out 48,874; cache 2,219,136 |
+| 16b | corrections (shared tag helpers, dirty-state snapshot, icon toolbar, duplicate headings) | in 32,128 / out 13,849; cache 2,467,712 (resumed session) |
+Claude fixes: callout plugin skipped whitespace text nodes (blockquote `[!NOTE]` never matched; also affected docs), table wrapper plugin replacing my earlier `display:block` hack, deleted stray seed row.
+Verification: local Postgres with seeded posts/views, headless Chrome through login, list, editor (type, autosave, revision row), analytics, mobile overflow 390px (0), public post and tag filter.
+Lesson: parallel agents need a signature contract for shared modules (tags.ts) or they duplicate; the contract held for the public side but the admin agent duplicated helpers because the file did not exist yet. Create shared stubs first next time.
+
+## Runs 20-25: dependency refresh, Backseat x TanStack DB, Prisma adapters, TanStack in UI
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 20 | Backseat TanStack DB layer (collections, React provider, devtools plugin) | in 97,864 / out 25,950; cache 3,194,880 |
+| 21 | `@eristack/prisma` foundation, test harness, epoch pilot | in 239,413 / out 30,866; cache 2,891,648 |
+| 22 | triage of 8 failing sqlite integration suites | in 80,146 / out 18,827; cache 2,689,664 |
+| 23 access | Prisma: jwt-auth, oauth, rbac | in 65,941 / out 19,764; cache 1,416,448 |
+| 23 msgpay | Prisma: comms, payment-manager | in 53,418 / out 17,591; cache 1,225,600 |
+| 23 prim | Prisma: money, timestamp, entity-id helpers | in 72,900 / out 23,247; cache 1,693,056 |
+| 24 | TanStack Hotkeys/Pacer/Virtual in `@eristack/ui` | in 80,504 / out 17,924; cache 2,039,296 |
+| 25 biz | Prisma: doc-number, ledgers, valuations, qups | in 112,419 / out 33,151; cache 3,352,320 |
+| 25 rt | Prisma: idempotency, outbox, store, data-grid | in 102,700 / out 27,996; cache 2,177,536 |
+| 25 files | Prisma: file-manager | in 42,656 / out 10,635; cache 925,952 |
+Claude fixes: multi-mutation transactions in Backseat; harness bundling made better-sqlite3 unloadable, so every sqlite integration suite was silently skipped (now external); Prisma client cache moved under the harness node_modules; mapping rows, web labels, shared test timeouts, `.prisma` assets exempt from the tsup-entry export check.
+Verification: reran every package's build/typecheck/test myself, confirmed Prisma suites executed (test counts), final `pnpm check:all` green.
+Lesson: a green check can hide skipped suites; assert the integration suites actually ran after any toolchain bump. Fan-out agents need mapping.yaml/labels handled by Claude afterwards.
+
+## Run 26: TanStack Table v9 adapter for data-grid
+Composer: in 91,159 / out 14,225; cache 1,442,048. One run, no corrections. Claude: spec, mapping row, `pnpm sync`, full `pnpm check:all` (green).
+Note: mapper unit tests only; no React render test (package has no DOM test setup).
+
+## Run 27: skill snippet drift (52 typecheck errors)
+Composer: in 67,223 / out 17,059; cache 1,425,920. One run. `@typescript/typescript6` is now a root devDependency so `intent validate` typechecks skill blocks permanently. Claude verified `intent validate` (115 skills, 0 errors), sampled diffs, full `pnpm check:all`.
+Gap: business, payments and primitives skills still have no type entry, so their blocks are not typechecked.
+
+## Runs 28-29: Postgres parity and Prisma-on-Postgres fixes
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 28 | Drizzle-vs-Prisma Postgres schema parity report (scratch script, no repo edits) | in 168,799 / out 26,657; cache 4,206,720 |
+| 29 | Prisma suites green on Postgres (jwt-auth BigInt epoch ms, data-grid raw SQL schema/quoting, ledger snapshot race, oauth consume race, doc-number/qups timestamps) | in 91,367 / out 24,786; cache 2,472,576 |
+Claude: added the Postgres mode to the test harness (`ERISTACK_PRISMA_TEST_PG_URL`), reviewed the core ledger change (snapshot upsert moved out of the append retry so a snapshot failure cannot duplicate entries), `check:all` green in both modes.
+Finding: SQLite-only testing hid a 32-bit overflow in jwt-auth timestamps and three Postgres-specific races.
+
+## Runs 30-32: @eristack/schema (core + generators)
+| Run | Scope | Composer exact tokens |
+|---|---|---|
+| 30a | golden DDL baselines (88 fixtures) + public export-surface snapshot | in 106,791 / out 20,003; cache 2,196,864 |
+| 30b | Prisma/Drizzle physical type spike (SQLite + Postgres) | in 67,030 / out 24,206; cache 1,978,880 |
+| 31 | core model, `/db` table definitions, IR, errors, docs, skill | in 106,301 / out 37,056; cache 2,713,472 |
+| 32pre | tables without SQL primary key (prismaIdentifier) | in 72,746 / out 8,598; cache 770,560 |
+| 32a | Drizzle code generator + 88 golden DDL tests + type samples | in 154,490 / out 9,020; cache 3,283,584 |
+| 32b | Prisma generator + validate + Postgres DDL parity | in 68,969 / out 638; cache 111,616 |
+Claude: plan (planning/schema/plan.md), owner decisions, scaffold, root wiring (intent.skills, mapping rows, labels, changeset), review of each result, `pnpm check:all` green.
+Findings: Prisma adapter-pg returns timestamptz shifted by the host UTC offset (reproduced on UTC+7) -> force session UTC in openPrisma/harness (batch 5). Prisma sqlite DateTime writes ISO text but reads integer ms.
+| 33 | CLI, config, drift check, parity library | in 91,623 / out 6,164; cache 731,136 |
+| 34a | Prisma DateTime decision, provider fragment resolution, UTC session | in 103,139 / out 23,565; cache 2,150,784 |
+| 34b | runtime migration (batch 1) | in 119,668 / out 26,740; cache 5,619,584 |
+| 35 | generator bug fixes (import specifiers, unused imports, parity resolution), removal of 34b workarounds | in 78,663 / out 14,523; cache 1,889,792 |
+Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals off, relative cross-package import); rerun every claimed green (a missing import slipped through).
+| 36 messaging | comms migration | in 76,595 / out 16,760; cache 2,057,216 |
+| 36 payments | payment-manager migration | in 78,273 / out 14,413; cache 2,245,888 |
+| 36 files | file-manager migration | in 67,869 / out 12,021; cache 1,730,688 |
+| 37 access | jwt-auth, oauth, rbac migration | in 94,747 / out 27,592; cache 4,198,016 |
+| 37 business | doc-number, ledger, qups, valuations migration | in 162,923 / out 34,208; cache 9,041,664 |
+| 38 | parity type-strip fix, decimal + varchar field kinds, noPrimaryKey notes | in 132,929 / out 31,218; cache 7,442,048 |
+| 39 | docs, ai-knowledge, website pass | in 92,614 / out 16,568; cache 2,659,072 |
+Claude: CI Postgres service, drift/parity gates, turbo env passthrough fix (earlier "Postgres mode" full checks had silently run on SQLite), self-contained business testing helpers (changeset status green).
+| 40 | self-contained default id column | in 62,886 / out 9,301; cache 1,521,152 |
+Claude: clean-room consumer test from a packed tarball (generate, check, tsc, parity) found two defects — default id import of primitives (run 40) and parity temp dir outside the package (fixed by Claude).
+| 41 | UUID v7 default ids, SQLite physical parity core, `parity --sqlite` | in 109,783 / out 39,453; cache 7,027,456 |
+| 42 | web polish for the schema release | in 73,757 / out 14,029; cache 1,563,264 |
+| 43a | SQLite parity stores: runtime, messaging, payments, files | in 118,170 / out 35,709; cache 5,041,664 |
+| 43b | SQLite parity stores: access, business | in 162,556 / out 36,291; cache 6,156,544 |
+| 44 | web defects found in browser review | in 59,852 / out 18,354; cache 1,990,656 |
+Claude review of 41-44: 43b hid a stale test-harness build behind an in-memory expiry filter and added an undeclared Prisma import (both removed). `parity --sqlite` was broken for consumers (undeclared peers, temp dir inside the installed package, wrong default model names); fixed by Claude and re-verified from a packed tarball. Also fixed: Postgres-mode test failures, invalid skill code blocks, a two-package changeset.
+
+Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430; cache read 74,121,600.

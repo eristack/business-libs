@@ -31,6 +31,7 @@ After a mutation, should the client **keep cached list/detail data** or **refetc
 | --- | --- |
 | `@eristack/runtime/epoch` | `createEpoch`, `compareEpochs`, memory store (tests) |
 | `@eristack/runtime/epoch/drizzle` | `createEpochTables`, `createDrizzleEpochStore` — **production** |
+| `@eristack/runtime/epoch/prisma` | `createPrismaEpochStore` + published schema fragment — **production** |
 | `@eristack/runtime/epoch/rest` | Headless HTTP actions |
 | `@eristack/runtime/epoch/express` | `createEpochRouter` |
 | `@eristack/runtime/epoch/nest` | `EpochModule.forRoot` |

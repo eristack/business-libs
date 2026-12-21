@@ -25,6 +25,8 @@ const stock = createStockMovement({
 });
 ```
 
+Prisma: `createPrismaLedgerStore(prisma)` from `@eristack/business/stock-movement/prisma` + the same `hash-chained-ledger` schema fragment (`hcl_*` tables).
+
 ## Compose location
 
 ```ts

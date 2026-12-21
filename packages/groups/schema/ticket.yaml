@@ -1,0 +1,11 @@
+package: "@eristack/schema"
+title: schema
+maintainers:
+  - support@eristack.dev
+scope: >
+  Dependency-free table/field model, database annotations, typed Drizzle and Prisma code generators,
+  and Postgres parity checks. Lowest layer of the @eristack dependency map.
+skills:
+  - schema-core
+  - schema-cli
+  - schema-db-prisma

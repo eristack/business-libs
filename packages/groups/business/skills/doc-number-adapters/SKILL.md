@@ -37,6 +37,26 @@ const docNumber = createDocNumber({
 });
 ```
 
+## Prisma
+
+Definitions: `schema/doc-number.schema.ts` → `eristack-schema generate` (do not edit `tables.generated.ts`).
+
+`eristack-prisma schema sync @eristack/business/doc-number/prisma/schema.postgresql.prisma --provider postgresql` → `prisma generate`.
+
+```ts
+import {
+  createPrismaFormatStore,
+  createPrismaSequenceStore,
+} from "@eristack/business/doc-number/prisma";
+
+const docNumber = createDocNumber({
+  formats: createPrismaFormatStore(prisma),
+  sequences: createPrismaSequenceStore({ prisma }),
+});
+```
+
+SQLite: Drizzle/Prisma sequence rows are byte-compatible; sequence ids use `generatePrismaEntityId` (UUID v7). Optional `{ prisma, provider?, idFactory? }`.
+
 ## Format configuration HTTP
 
 Headless REST for settings UIs (not document allocation). Mount behind your auth.
@@ -59,7 +79,12 @@ app.use("/doc-number", requireAdmin, createDocNumberRouter({ docNumber }));
 import { DocNumberModule } from "@eristack/business/doc-number/nest";
 DocNumberModule.registerAsync({
   inject: [DRIZZLE],
-  useFactory: (db) => ({ docNumber: createDocNumber({ … }) }),
+  useFactory: (db) => ({
+    docNumber: createDocNumber({
+      formats: createDrizzleFormatStore({ dialect: "pgsql", db, table: formatTable }),
+      sequences: createDrizzleSequenceStore({ dialect: "pgsql", db, table: sequenceTable }),
+    }),
+  }),
 });
 ```
 

@@ -21,7 +21,7 @@ The word "grid" is aspirational for v0: one `LineGrid` = one line. A document wi
 ## Not for
 
 - Read-only line tables — map `CalculatedLine[]` into your table component.
-- Multi-row keyboard/spreadsheet behaviour — `@eristack/ui/spreadsheet-operator`.
+- Multi-row keyboard/spreadsheet behaviour — `@eristack/ui/spreadsheet-operator` (+ optional `/react/virtual` for long tables).
 - Any math — never compute totals in the component; always via `applyPatch`.
 
 ## Install

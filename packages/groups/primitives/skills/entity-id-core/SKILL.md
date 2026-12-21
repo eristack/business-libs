@@ -17,12 +17,15 @@ sources:
 ```ts
 import { generateEntityId, parseEntityId } from "@eristack/primitives/entity-id";
 import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
+import { entityIdFieldLines, generatePrismaEntityId } from "@eristack/primitives/entity-id/prisma";
 
 const id = generateEntityId();
 parseEntityId(id);
 
 // Drizzle
 id: entityIdColumn("pgsql", "id").primaryKey(),
+
+// Prisma: entityIdFieldLines("id", { id: true }) + generatePrismaEntityId() on insert
 ```
 
 ## Checklist

@@ -22,9 +22,16 @@ One limiter per policy; one `check()` per request; you write the headers.
 import { createRateLimiter } from "@eristack/runtime/rate-limit";
 
 const perIp = createRateLimiter({ windowMs: 60_000, max: 60 });
-const r = perIp.check(`ip:${req.ip}`);           // increments only while allowed
-// r: { allowed, limit, remaining, resetAt (epoch ms) }
-if (!r.allowed) { res.setHeader("Retry-After", secs(r.resetAt)); return res.status(429).json({ error: "RATE_LIMITED" }); }
+
+app.use((req, res, next) => {
+  const r = perIp.check(`ip:${req.ip}`);
+  if (!r.allowed) {
+    const retrySecs = Math.ceil((r.resetAt - Date.now()) / 1000);
+    res.setHeader("Retry-After", String(retrySecs));
+    return res.status(429).json({ error: "RATE_LIMITED" });
+  }
+  next();
+});
 ```
 
 ## Checklist

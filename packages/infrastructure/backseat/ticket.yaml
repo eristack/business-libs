@@ -9,3 +9,4 @@ outOfScope: >
   Production auth/persistence, replacing Drizzle or jwt-auth, server-side deployment.
 skills:
   - backseat-core
+  - backseat-db

@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "356dad62d565a2e1",
+  "generatedAt": "c0ebab1e9e839804",
   "packages": [
     {
       "name": "@eristack/access",
@@ -23,6 +23,9 @@ export const catalog = {
         "jwt-auth/drizzle",
         "jwt-auth/express",
         "jwt-auth/nest",
+        "jwt-auth/prisma",
+        "jwt-auth/prisma/schema.postgresql.prisma",
+        "jwt-auth/prisma/schema.sqlite.prisma",
         "jwt-auth/react",
         "jwt-auth/rest",
         "jwt-auth/session-grid",
@@ -33,6 +36,9 @@ export const catalog = {
         "oauth/drizzle",
         "oauth/express",
         "oauth/nest",
+        "oauth/prisma",
+        "oauth/prisma/schema.postgresql.prisma",
+        "oauth/prisma/schema.sqlite.prisma",
         "oauth/provider",
         "oauth/rest",
         "oauth/testing",
@@ -46,6 +52,9 @@ export const catalog = {
         "rbac/drizzle",
         "rbac/express",
         "rbac/nest",
+        "rbac/prisma",
+        "rbac/prisma/schema.postgresql.prisma",
+        "rbac/prisma/schema.sqlite.prisma",
         "rbac/react",
         "rbac/testing"
       ],
@@ -168,9 +177,12 @@ export const catalog = {
     {
       "name": "@eristack/backseat",
       "version": "0.1.13",
-      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
+      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
+        "db",
+        "db/react",
+        "devtools-plugin",
         "modules/abac",
         "modules/abac/store",
         "modules/data-grid",
@@ -205,6 +217,14 @@ export const catalog = {
           "description": "@eristack/backseat: frontend-first in-browser REST engine — flexible registerRoute controllers, registerAction, splat paths, IndexedDB store, BackseatDevtools. Memory store for tests only. Agents peek at handlers/snapshots when backend is built later.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/backseat#backseat-core"
+        },
+        {
+          "id": "backseat-db",
+          "name": "backseat-db",
+          "packageName": "@eristack/backseat",
+          "description": "@eristack/backseat/db: TanStack DB collections wired to the Backseat engine — backseatCollectionOptions sync + optimistic mutations, createBackseatDb, queryBackseatCollectionOptions for TanStack Query apps, subscribe-driven resync, and @eristack/backseat/db/react live queries.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/backseat#backseat-db"
         }
       ]
     },
@@ -219,6 +239,9 @@ export const catalog = {
         "doc-number/drizzle",
         "doc-number/express",
         "doc-number/nest",
+        "doc-number/prisma",
+        "doc-number/prisma/schema.postgresql.prisma",
+        "doc-number/prisma/schema.sqlite.prisma",
         "doc-number/react",
         "doc-number/rest",
         "doc-number/testing",
@@ -226,9 +249,15 @@ export const catalog = {
         "doc-transitions",
         "financial-ledger",
         "financial-ledger/drizzle",
+        "financial-ledger/prisma",
+        "financial-ledger/prisma/schema.postgresql.prisma",
+        "financial-ledger/prisma/schema.sqlite.prisma",
         "financial-ledger/testing",
         "hash-chained-ledger",
         "hash-chained-ledger/drizzle",
+        "hash-chained-ledger/prisma",
+        "hash-chained-ledger/prisma/schema.postgresql.prisma",
+        "hash-chained-ledger/prisma/schema.sqlite.prisma",
         "hash-chained-ledger/testing",
         "opinion",
         "opinion/express",
@@ -236,14 +265,23 @@ export const catalog = {
         "opinion/openapi",
         "qups",
         "qups/drizzle",
+        "qups/prisma",
+        "qups/prisma/schema.postgresql.prisma",
+        "qups/prisma/schema.sqlite.prisma",
         "qups/testing",
         "rounding-policy",
         "stock-movement",
         "stock-movement/drizzle",
+        "stock-movement/prisma",
+        "stock-movement/prisma/schema.postgresql.prisma",
+        "stock-movement/prisma/schema.sqlite.prisma",
         "stock-movement/testing",
         "tax",
         "valuations",
         "valuations/drizzle",
+        "valuations/prisma",
+        "valuations/prisma/schema.postgresql.prisma",
+        "valuations/prisma/schema.sqlite.prisma",
         "valuations/testing"
       ],
       "skills": [
@@ -424,6 +462,9 @@ export const catalog = {
         "file-manager/drizzle",
         "file-manager/express",
         "file-manager/nest",
+        "file-manager/prisma",
+        "file-manager/prisma/schema.postgresql.prisma",
+        "file-manager/prisma/schema.sqlite.prisma",
         "file-manager/react",
         "file-manager/rest",
         "file-manager/s3",
@@ -437,7 +478,7 @@ export const catalog = {
           "id": "file-manager-adapters",
           "name": "file-manager-adapters",
           "packageName": "@eristack/files",
-          "description": "@eristack/files/file-manager adapters: drizzle tables/store, REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
+          "description": "@eristack/files/file-manager adapters: Drizzle tables/store, Prisma createPrismaFileRecordStore (sync schema.postgresql/sqlite.prisma), REST + express createFileManagerRouter, client uploadViaPresign, react FileUploadDropzone and FileManagerDevPanel. Use when wiring S3 uploads in API and Vite apps.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/files#file-manager-adapters"
         },
@@ -538,6 +579,9 @@ export const catalog = {
         "comms/meta-whatsapp",
         "comms/nest",
         "comms/postmark",
+        "comms/prisma",
+        "comms/prisma/schema.postgresql.prisma",
+        "comms/prisma/schema.sqlite.prisma",
         "comms/resend",
         "comms/rest",
         "comms/sendgrid",
@@ -552,7 +596,7 @@ export const catalog = {
           "id": "comms-adapters",
           "name": "comms-adapters",
           "packageName": "@eristack/messaging",
-          "description": "@eristack/messaging/comms/express createCommsRouter — POST /send, GET /messages/:id, POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.",
+          "description": "@eristack/messaging/comms adapters: drizzle + prisma stores, express createCommsRouter — POST /send, GET /messages/:id, POST /webhooks/:vendor; Twilio x-twilio-webhook-url header.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/messaging#comms-adapters"
         },
@@ -585,6 +629,9 @@ export const catalog = {
         "payment-manager/drizzle",
         "payment-manager/express",
         "payment-manager/nest",
+        "payment-manager/prisma",
+        "payment-manager/prisma/schema.postgresql.prisma",
+        "payment-manager/prisma/schema.sqlite.prisma",
         "payment-manager/react",
         "payment-manager/rest",
         "payment-manager/stripe",
@@ -597,7 +644,7 @@ export const catalog = {
           "id": "payment-manager-adapters",
           "name": "payment-manager-adapters",
           "packageName": "@eristack/payments",
-          "description": "@eristack/payments/payment-manager adapters: drizzle tables/store, express createPaymentManagerRouter, stripe/xendit drivers, client, react hooks.",
+          "description": "@eristack/payments/payment-manager adapters: drizzle + prisma stores, express createPaymentManagerRouter, stripe/xendit drivers, client, react hooks.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/payments#payment-manager-adapters"
         },
@@ -631,6 +678,7 @@ export const catalog = {
         "email-address/zod",
         "entity-id",
         "entity-id/drizzle",
+        "entity-id/prisma",
         "entity-id/zod",
         "fiscal-calendar",
         "fiscal-calendar/zod",
@@ -643,6 +691,7 @@ export const catalog = {
         "money/drizzle",
         "money/express",
         "money/nest",
+        "money/prisma",
         "money/react",
         "money/react/fields",
         "money/rest",
@@ -662,6 +711,7 @@ export const catalog = {
         "timestamp/drizzle",
         "timestamp/express",
         "timestamp/nest",
+        "timestamp/prisma",
         "timestamp/react",
         "timestamp/react/fields",
         "timestamp/rest",
@@ -841,6 +891,25 @@ export const catalog = {
       ]
     },
     {
+      "name": "@eristack/prisma",
+      "version": "0.0.0",
+      "description": "App-owned Prisma boot (openPrisma), schema fragment composer, and shared helpers for the Prisma adapters of @eristack packages",
+      "slug": "prisma",
+      "adapters": [
+        "schema"
+      ],
+      "skills": [
+        {
+          "id": "prisma-core",
+          "name": "prisma-core",
+          "packageName": "@eristack/prisma",
+          "description": "@eristack/prisma app-owned boot: openPrisma({ PrismaClient }) → { prisma, dialect, location, close } with lazy driver adapters, APP_DB_DIALECT / DATABASE_URL resolution, redacted Postgres URLs. @eristack/prisma/schema: composePrismaSchema, eristack-prisma schema sync, prisma.config helpers. Adapters never import app clients — structural PrismaClientLike only.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/prisma#prisma-core"
+        }
+      ]
+    },
+    {
       "name": "@eristack/runtime",
       "version": "0.1.1",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
@@ -851,7 +920,9 @@ export const catalog = {
         "data-grid/drizzle",
         "data-grid/express",
         "data-grid/nest",
+        "data-grid/prisma",
         "data-grid/react",
+        "data-grid/react-table",
         "data-grid/rest",
         "data-grid/testing",
         "data-grid/zod",
@@ -861,6 +932,9 @@ export const catalog = {
         "epoch/express",
         "epoch/logger",
         "epoch/nest",
+        "epoch/prisma",
+        "epoch/prisma/schema.postgresql.prisma",
+        "epoch/prisma/schema.sqlite.prisma",
         "epoch/react",
         "epoch/rest",
         "epoch/testing",
@@ -873,6 +947,9 @@ export const catalog = {
         "idempotency/drizzle",
         "idempotency/express",
         "idempotency/nest",
+        "idempotency/prisma",
+        "idempotency/prisma/schema.postgresql.prisma",
+        "idempotency/prisma/schema.sqlite.prisma",
         "idempotency/testing",
         "idempotency/zod",
         "logger",
@@ -880,6 +957,9 @@ export const catalog = {
         "logger/nest",
         "outbox",
         "outbox/drizzle",
+        "outbox/prisma",
+        "outbox/prisma/schema.postgresql.prisma",
+        "outbox/prisma/schema.sqlite.prisma",
         "rate-limit",
         "rest",
         "rest/express",
@@ -891,6 +971,9 @@ export const catalog = {
         "store/drizzle",
         "store/express",
         "store/nest",
+        "store/prisma",
+        "store/prisma/schema.postgresql.prisma",
+        "store/prisma/schema.sqlite.prisma",
         "vercel-adapters"
       ],
       "skills": [
@@ -898,7 +981,7 @@ export const catalog = {
           "id": "data-grid-adapters",
           "name": "data-grid-adapters",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource (app owns joins/aggregates; library runs filter/sort/count/page), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList. Use when wiring list HTTP/SQL/UI shells.",
+          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList, react-table useDataGridTable (@tanstack/react-table v9 manual server table). Use when wiring list HTTP/SQL/UI shells.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-adapters"
         },
@@ -914,7 +997,7 @@ export const catalog = {
           "id": "epoch-adapters",
           "name": "epoch-adapters",
           "packageName": "@eristack/runtime",
-          "description": "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
+          "description": "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync schema.sqlite.prisma or schema.postgresql.prisma with --provider), Express createEpochRouter, Nest EpochModule, createEpochClient, useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.",
           "type": "adapters",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#epoch-adapters"
         },
@@ -938,7 +1021,7 @@ export const catalog = {
           "id": "idempotency-adapters",
           "name": "idempotency-adapters",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore (production store), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200 / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the guard into HTTP and the browser; no header means the handler runs unguarded.",
+          "description": "@eristack/runtime/idempotency adapters: drizzle createIdempotencyTables + createDrizzleIdempotencyStore, prisma createPrismaIdempotencyStore (+ schema fragment), express wrapIdempotentHandler({ guard, scopeFromReq }, handler) → replay 200 / 409 JSON, nest IdempotencyInterceptor + mapIdempotencyError, client createIdempotencyClientFetch (one key per submit intent), zod schemas. Use when wiring the guard into HTTP and the browser; no header means the handler runs unguarded.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#idempotency-adapters"
         },
@@ -962,7 +1045,7 @@ export const catalog = {
           "id": "outbox-core",
           "name": "outbox-core",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType, aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep; one worker per table. Drizzle store production, memory store tests only.",
+          "description": "@eristack/runtime/outbox transactional outbox: createOutbox(store).enqueue({ id, aggregateType, aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep; one worker per table. Drizzle or Prisma store production, memory store tests only.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#outbox-core"
         },
@@ -993,12 +1076,51 @@ export const catalog = {
       ]
     },
     {
+      "name": "@eristack/schema",
+      "version": "0.0.0",
+      "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
+      "slug": "schema",
+      "adapters": [
+        "db",
+        "db/drizzle",
+        "db/parity",
+        "db/prisma"
+      ],
+      "skills": [
+        {
+          "id": "schema-cli",
+          "name": "schema-cli",
+          "packageName": "@eristack/schema",
+          "description": "eristack-schema CLI and config: defineSchemaConfig, generate/check workspace drift, describe definitions, Postgres parity — programmatic API on @eristack/schema/db.",
+          "type": "guide",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-cli"
+        },
+        {
+          "id": "schema-core",
+          "name": "schema-core",
+          "packageName": "@eristack/schema",
+          "description": "@eristack/schema — define tables once (fields, keys, indexes) and generate typed Drizzle tables and Prisma models for Postgres, SQLite and MySQL, with a Postgres parity check.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-core"
+        },
+        {
+          "id": "schema-db-prisma",
+          "name": "schema-db-prisma",
+          "packageName": "@eristack/schema",
+          "description": "@eristack/schema/db/prisma — generatePrismaFragment from TableIR/TableSetIR to provider-aware Prisma model fragments (postgresql/sqlite), golden fixtures, prisma validate, Postgres DDL parity.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-db-prisma"
+        }
+      ]
+    },
+    {
       "name": "@eristack/ui",
       "version": "0.1.1",
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
       "slug": "ui",
       "adapters": [
         "command-palette",
+        "command-palette/hotkeys",
         "design-system",
         "design-system/react",
         "design-system/tokens.css",
@@ -1007,6 +1129,7 @@ export const catalog = {
         "feedback/react",
         "filter-builder",
         "form-ui",
+        "form-ui/pacer",
         "line-grid",
         "list-shell",
         "master-detail",
@@ -1015,7 +1138,8 @@ export const catalog = {
         "multitab/react/tanstack",
         "policy-ui",
         "spreadsheet-operator",
-        "spreadsheet-operator/react"
+        "spreadsheet-operator/react",
+        "spreadsheet-operator/react/virtual"
       ],
       "skills": [
         {
@@ -1070,7 +1194,7 @@ export const catalog = {
           "id": "line-grid-core",
           "name": "line-grid-core",
           "packageName": "@eristack/ui",
-          "description": "@eristack/ui/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header}, renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal; fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids or own table; keyboard via spreadsheet-operator.",
+          "description": "@eristack/ui/line-grid useLineGridRecalc(CalculateLineInput) → { line: CalculatedLine, applyPatch (PatchLineInput → qups patchLine), recalculate } and LineGrid { line, columns {id, header}, renderCell(id, line) } single-row table with erista-line-grid hook. Use for invoice/PO/job line editors with form-ui cells; truth modes quantity+unitPrice | quantity+subtotal | unitPrice+subtotal; fields subtotal/net/total (no lineTotal). Same calculateLine on server insert. N lines = N grids or own table; keyboard via spreadsheet-operator; many rows → spreadsheet-operator/react/virtual.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#line-grid-core"
         },

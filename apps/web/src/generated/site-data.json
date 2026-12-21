@@ -19,6 +19,9 @@
         "./jwt-auth/drizzle",
         "./jwt-auth/express",
         "./jwt-auth/nest",
+        "./jwt-auth/prisma",
+        "./jwt-auth/prisma/schema.postgresql.prisma",
+        "./jwt-auth/prisma/schema.sqlite.prisma",
         "./jwt-auth/react",
         "./jwt-auth/rest",
         "./jwt-auth/session-grid",
@@ -29,6 +32,9 @@
         "./oauth/drizzle",
         "./oauth/express",
         "./oauth/nest",
+        "./oauth/prisma",
+        "./oauth/prisma/schema.postgresql.prisma",
+        "./oauth/prisma/schema.sqlite.prisma",
         "./oauth/provider",
         "./oauth/rest",
         "./oauth/testing",
@@ -42,6 +48,9 @@
         "./rbac/drizzle",
         "./rbac/express",
         "./rbac/nest",
+        "./rbac/prisma",
+        "./rbac/prisma/schema.postgresql.prisma",
+        "./rbac/prisma/schema.sqlite.prisma",
         "./rbac/react",
         "./rbac/testing"
       ],
@@ -488,6 +497,11 @@
           "description": "Tokenization, scoring, unmatched goals, and loadPlan"
         },
         {
+          "slug": "schema-first-tables",
+          "title": "Schema-first tables",
+          "description": "Define @eristack library tables once with schema IR, generate Drizzle and Prisma artifacts, check drift, and Postgres parity — when to hand-write instead."
+        },
+        {
           "slug": "skills",
           "title": "Skills",
           "description": "Intent skills shipped by ai-knowledge and recommended load order"
@@ -548,6 +562,7 @@
             "recipes",
             "print-layout-default-vs-document",
             "drizzle-app-database",
+            "schema-first-tables",
             "tiga-sekawan-3ss-adoption",
             "collection-declaration-horizon-b"
           ]
@@ -570,7 +585,9 @@
         "package-relationships",
         "party-and-platform-compose",
         "print-layout-default",
+        "prisma-adapters",
         "recommend-eristack",
+        "schema-first-tables",
         "stack-defaults",
         "tiga-sekawan-3ss-adoption",
         "ui-package-stack",
@@ -672,9 +689,12 @@
       "category": "infrastructure",
       "directory": "packages/infrastructure/backseat",
       "version": "0.1.13",
-      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, and TanStack Query hooks",
+      "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
       "subpaths": [
         ".",
+        "./db",
+        "./db/react",
+        "./devtools-plugin",
         "./modules/abac",
         "./modules/abac/store",
         "./modules/data-grid",
@@ -730,7 +750,7 @@
         {
           "slug": "getting-started",
           "title": "Getting started",
-          "description": "Wire Backseat into a React + TanStack Query app"
+          "description": "Wire Backseat with TanStack DB (and optional classic Query hooks)"
         },
         {
           "slug": "graduation",
@@ -798,6 +818,11 @@
           "description": "Redirect — full spine matrix lives in ai-knowledge upgrading guide"
         },
         {
+          "slug": "tanstack-db",
+          "title": "TanStack DB",
+          "description": "Backseat collections, live queries, and optimistic mutations"
+        },
+        {
           "slug": "vision",
           "title": "Vision",
           "description": "Design constraints for the Backseat engine"
@@ -810,6 +835,7 @@
           "pages": [
             "index",
             "getting-started",
+            "tanstack-db",
             "architecture",
             "controllers",
             "api-reference",
@@ -838,7 +864,8 @@
         }
       ],
       "skills": [
-        "backseat-core"
+        "backseat-core",
+        "backseat-db"
       ],
       "hasTicket": true,
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/backseat"
@@ -856,6 +883,9 @@
         "./doc-number/drizzle",
         "./doc-number/express",
         "./doc-number/nest",
+        "./doc-number/prisma",
+        "./doc-number/prisma/schema.postgresql.prisma",
+        "./doc-number/prisma/schema.sqlite.prisma",
         "./doc-number/react",
         "./doc-number/rest",
         "./doc-number/testing",
@@ -863,9 +893,15 @@
         "./doc-transitions",
         "./financial-ledger",
         "./financial-ledger/drizzle",
+        "./financial-ledger/prisma",
+        "./financial-ledger/prisma/schema.postgresql.prisma",
+        "./financial-ledger/prisma/schema.sqlite.prisma",
         "./financial-ledger/testing",
         "./hash-chained-ledger",
         "./hash-chained-ledger/drizzle",
+        "./hash-chained-ledger/prisma",
+        "./hash-chained-ledger/prisma/schema.postgresql.prisma",
+        "./hash-chained-ledger/prisma/schema.sqlite.prisma",
         "./hash-chained-ledger/testing",
         "./opinion",
         "./opinion/express",
@@ -873,14 +909,23 @@
         "./opinion/openapi",
         "./qups",
         "./qups/drizzle",
+        "./qups/prisma",
+        "./qups/prisma/schema.postgresql.prisma",
+        "./qups/prisma/schema.sqlite.prisma",
         "./qups/testing",
         "./rounding-policy",
         "./stock-movement",
         "./stock-movement/drizzle",
+        "./stock-movement/prisma",
+        "./stock-movement/prisma/schema.postgresql.prisma",
+        "./stock-movement/prisma/schema.sqlite.prisma",
         "./stock-movement/testing",
         "./tax",
         "./valuations",
         "./valuations/drizzle",
+        "./valuations/prisma",
+        "./valuations/prisma/schema.postgresql.prisma",
+        "./valuations/prisma/schema.sqlite.prisma",
         "./valuations/testing"
       ],
       "docPages": [
@@ -1443,6 +1488,9 @@
         "./file-manager/drizzle",
         "./file-manager/express",
         "./file-manager/nest",
+        "./file-manager/prisma",
+        "./file-manager/prisma/schema.postgresql.prisma",
+        "./file-manager/prisma/schema.sqlite.prisma",
         "./file-manager/react",
         "./file-manager/rest",
         "./file-manager/s3",
@@ -1465,7 +1513,7 @@
         {
           "slug": "file-manager/database",
           "title": "Database",
-          "description": "file_manager_files table and how to store FileRef on entity rows."
+          "description": "file_manager_files table (Drizzle or Prisma) and how to store FileRef on entity rows."
         },
         {
           "slug": "file-manager/dev-tools",
@@ -1723,6 +1771,9 @@
         "./comms/meta-whatsapp",
         "./comms/nest",
         "./comms/postmark",
+        "./comms/prisma",
+        "./comms/prisma/schema.postgresql.prisma",
+        "./comms/prisma/schema.sqlite.prisma",
         "./comms/resend",
         "./comms/rest",
         "./comms/sendgrid",
@@ -1741,7 +1792,7 @@
         {
           "slug": "comms/database",
           "title": "Database",
-          "description": "Drizzle tables for messages and delivery events."
+          "description": "Drizzle or Prisma tables for messages and delivery events."
         },
         {
           "slug": "comms/getting-started",
@@ -1823,6 +1874,9 @@
         "./payment-manager/drizzle",
         "./payment-manager/express",
         "./payment-manager/nest",
+        "./payment-manager/prisma",
+        "./payment-manager/prisma/schema.postgresql.prisma",
+        "./payment-manager/prisma/schema.sqlite.prisma",
         "./payment-manager/react",
         "./payment-manager/rest",
         "./payment-manager/stripe",
@@ -1849,7 +1903,7 @@
         {
           "slug": "payment-manager/database",
           "title": "Database",
-          "description": "Drizzle tables and columns."
+          "description": "Drizzle or Prisma tables and columns for payment intents and gateway events."
         },
         {
           "slug": "payment-manager/getting-started",
@@ -1923,6 +1977,7 @@
         "./email-address/zod",
         "./entity-id",
         "./entity-id/drizzle",
+        "./entity-id/prisma",
         "./entity-id/zod",
         "./fiscal-calendar",
         "./fiscal-calendar/zod",
@@ -1935,6 +1990,7 @@
         "./money/drizzle",
         "./money/express",
         "./money/nest",
+        "./money/prisma",
         "./money/react",
         "./money/react/fields",
         "./money/rest",
@@ -1954,6 +2010,7 @@
         "./timestamp/drizzle",
         "./timestamp/express",
         "./timestamp/nest",
+        "./timestamp/prisma",
         "./timestamp/react",
         "./timestamp/react/fields",
         "./timestamp/rest",
@@ -2091,6 +2148,11 @@
           "slug": "entity-id/gotchas",
           "title": "Gotchas",
           "description": "parseEntityId rejects UUID v4. Migrate legacy rows in the app before enforcing on APIs."
+        },
+        {
+          "slug": "entity-id/prisma",
+          "title": "Prisma",
+          "description": "UUID v7 Prisma field lines and row codecs matching entityIdColumn SQL names"
         },
         {
           "slug": "entity-id/recipes",
@@ -2273,6 +2335,11 @@
           "description": "@eristack/primitives/money/nest — ParseMoneyPipe for @Body parameters"
         },
         {
+          "slug": "money/prisma",
+          "title": "Prisma adapter",
+          "description": "@eristack/primitives/money/prisma — Prisma field lines and row codecs matching Drizzle column names"
+        },
+        {
           "slug": "money/react",
           "title": "React adapter",
           "description": "@eristack/primitives/money/react — TanStack Form money field helpers"
@@ -2443,6 +2510,11 @@
           "description": "@eristack/primitives/timestamp/nest — ParseTimestampPipe for @Body parameters"
         },
         {
+          "slug": "timestamp/prisma",
+          "title": "Prisma adapter",
+          "description": "@eristack/primitives/timestamp/prisma — Prisma field lines and codecs aligned with Drizzle timestamp columns"
+        },
+        {
           "slug": "timestamp/react",
           "title": "React adapter",
           "description": "@eristack/primitives/timestamp/react — TanStack Form helpers for TimestampJSON fields"
@@ -2604,7 +2676,8 @@
             "entity-id/zod",
             "entity-id/gotchas",
             "entity-id/recipes",
-            "entity-id/api-reference"
+            "entity-id/api-reference",
+            "entity-id/prisma"
           ]
         },
         {
@@ -2668,7 +2741,8 @@
             "money/client",
             "money/react",
             "money/recipes",
-            "money/api-reference"
+            "money/api-reference",
+            "money/prisma"
           ]
         },
         {
@@ -2732,7 +2806,8 @@
             "timestamp/client",
             "timestamp/react",
             "timestamp/recipes",
-            "timestamp/api-reference"
+            "timestamp/api-reference",
+            "timestamp/prisma"
           ]
         },
         {
@@ -2778,6 +2853,57 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/primitives"
     },
     {
+      "name": "@eristack/prisma",
+      "slug": "prisma",
+      "category": "groups",
+      "directory": "packages/groups/prisma",
+      "version": "0.0.0",
+      "description": "App-owned Prisma boot (openPrisma), schema fragment composer, and shared helpers for the Prisma adapters of @eristack packages",
+      "subpaths": [
+        ".",
+        "./schema"
+      ],
+      "docPages": [
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install Prisma 7, sync schema fragments, generate the client, openPrisma once, and wire package stores"
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "ORM-first Prisma boot, schema fragment composer, and shared transaction helpers for @eristack Prisma adapters"
+        },
+        {
+          "slug": "schema-fragments",
+          "title": "Schema fragments",
+          "description": "Contract for published prisma/*.prisma assets — naming, collisions, and composition"
+        },
+        {
+          "slug": "testing",
+          "title": "Testing",
+          "description": "Repo test harness for Prisma integration tests without app-generated clients in packages"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "getting-started",
+            "index",
+            "schema-fragments",
+            "testing"
+          ]
+        }
+      ],
+      "skills": [
+        "prisma-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/prisma"
+    },
+    {
       "name": "@eristack/runtime",
       "slug": "runtime",
       "category": "groups",
@@ -2790,7 +2916,9 @@
         "./data-grid/drizzle",
         "./data-grid/express",
         "./data-grid/nest",
+        "./data-grid/prisma",
         "./data-grid/react",
+        "./data-grid/react-table",
         "./data-grid/rest",
         "./data-grid/testing",
         "./data-grid/zod",
@@ -2800,6 +2928,9 @@
         "./epoch/express",
         "./epoch/logger",
         "./epoch/nest",
+        "./epoch/prisma",
+        "./epoch/prisma/schema.postgresql.prisma",
+        "./epoch/prisma/schema.sqlite.prisma",
         "./epoch/react",
         "./epoch/rest",
         "./epoch/testing",
@@ -2812,6 +2943,9 @@
         "./idempotency/drizzle",
         "./idempotency/express",
         "./idempotency/nest",
+        "./idempotency/prisma",
+        "./idempotency/prisma/schema.postgresql.prisma",
+        "./idempotency/prisma/schema.sqlite.prisma",
         "./idempotency/testing",
         "./idempotency/zod",
         "./logger",
@@ -2819,6 +2953,9 @@
         "./logger/nest",
         "./outbox",
         "./outbox/drizzle",
+        "./outbox/prisma",
+        "./outbox/prisma/schema.postgresql.prisma",
+        "./outbox/prisma/schema.sqlite.prisma",
         "./rate-limit",
         "./rest",
         "./rest/express",
@@ -2830,6 +2967,9 @@
         "./store/drizzle",
         "./store/express",
         "./store/nest",
+        "./store/prisma",
+        "./store/prisma/schema.postgresql.prisma",
+        "./store/prisma/schema.sqlite.prisma",
         "./vercel-adapters"
       ],
       "docPages": [
@@ -2872,6 +3012,11 @@
           "slug": "data-grid/recipes",
           "title": "Recipes",
           "description": "End-to-end patterns for real list screens"
+        },
+        {
+          "slug": "data-grid/tanstack-table",
+          "title": "TanStack Table",
+          "description": "Optional @tanstack/react-table v9 adapter for server-driven data-grid lists"
         },
         {
           "slug": "data-grid/url-search",
@@ -2969,6 +3114,11 @@
           "description": "Define a typed route table with Zod bodies, mount it on Express 5 (middleware), Express 4 (Router) or Nest (RestModule), order auth and logging before it, unit-test handlers with dispatch(), and emit merged OpenAPI 3.1."
         },
         {
+          "slug": "store/getting-started",
+          "title": "Getting started",
+          "description": "Horizon B Backseat document store — Drizzle or Prisma persistence for workshop mirrors"
+        },
+        {
           "slug": "vercel-adapters",
           "title": "Overview",
           "description": "Run an Express app as a Vercel Node function — a typed handler wrapper plus the deployment notes (durations, body limits, cold starts, singletons) that stop serverless ERP APIs from misbehaving."
@@ -2999,6 +3149,7 @@
             "data-grid/url-search",
             "data-grid/database",
             "data-grid/http-and-ui",
+            "data-grid/tanstack-table",
             "data-grid/edge-cases",
             "data-grid/recipes"
           ]
@@ -3062,6 +3213,13 @@
           ]
         },
         {
+          "label": "store",
+          "folder": "store",
+          "pages": [
+            "store/getting-started"
+          ]
+        },
+        {
           "label": "vercel-adapters",
           "folder": "vercel-adapters",
           "pages": [
@@ -3088,6 +3246,98 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/runtime"
     },
     {
+      "name": "@eristack/schema",
+      "slug": "schema",
+      "category": "groups",
+      "directory": "packages/groups/schema",
+      "version": "0.0.0",
+      "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
+      "subpaths": [
+        ".",
+        "./db",
+        "./db/drizzle",
+        "./db/parity",
+        "./db/prisma"
+      ],
+      "docPages": [
+        {
+          "slug": "cli",
+          "title": "CLI",
+          "description": "eristack-schema generate, check, describe, and parity commands"
+        },
+        {
+          "slug": "drizzle-generator",
+          "title": "Drizzle generator",
+          "description": "generateDrizzleModule and drizzleDdl — IR to committed Drizzle table factories"
+        },
+        {
+          "slug": "errors",
+          "title": "Definition errors",
+          "description": "SchemaDefinitionError codes thrown at table definition time"
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Define tables, configure codegen, generate Drizzle and Prisma artifacts, and verify drift and parity"
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "Define database tables once and generate typed Drizzle tables and Prisma models with parity checks"
+        },
+        {
+          "slug": "ir",
+          "title": "Table IR",
+          "description": "JSON-serialisable intermediate representation consumed by generators"
+        },
+        {
+          "slug": "model",
+          "title": "Field model",
+          "description": "Field kinds, modifiers, TypeScript port types, and physical column mapping"
+        },
+        {
+          "slug": "parity",
+          "title": "Postgres parity",
+          "description": "Compare Prisma migrate-diff DDL vs Drizzle drizzle-kit DDL on a live database"
+        },
+        {
+          "slug": "prisma-generator",
+          "title": "Prisma fragment generator",
+          "description": "IR → provider-aware Prisma model fragments (`@eristack/schema/db/prisma`)"
+        },
+        {
+          "slug": "tables",
+          "title": "Tables",
+          "description": "defineTable, defineTableSet, composite keys, and indexes"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "cli",
+            "parity",
+            "model",
+            "tables",
+            "prisma-generator",
+            "errors",
+            "ir",
+            "drizzle-generator"
+          ]
+        }
+      ],
+      "skills": [
+        "schema-cli",
+        "schema-core",
+        "schema-db-prisma"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/schema"
+    },
+    {
       "name": "@eristack/ui",
       "slug": "ui",
       "category": "groups",
@@ -3096,6 +3346,7 @@
       "description": "ERP UI stack group — design tokens, form controls, list and document shells, grids, multitab, and keyboard spreadsheet operator",
       "subpaths": [
         "./command-palette",
+        "./command-palette/hotkeys",
         "./design-system",
         "./design-system/react",
         "./design-system/tokens.css",
@@ -3104,6 +3355,7 @@
         "./feedback/react",
         "./filter-builder",
         "./form-ui",
+        "./form-ui/pacer",
         "./line-grid",
         "./list-shell",
         "./master-detail",
@@ -3112,7 +3364,8 @@
         "./multitab/react/tanstack",
         "./policy-ui",
         "./spreadsheet-operator",
-        "./spreadsheet-operator/react"
+        "./spreadsheet-operator/react",
+        "./spreadsheet-operator/react/virtual"
       ],
       "docPages": [
         {
@@ -3259,6 +3512,11 @@
           "slug": "spreadsheet-operator/getting-started",
           "title": "Getting started",
           "description": "Wire Excel-like keyboard navigation into React tables — descriptors, the state machine, commit → QUPS patchLine, custom cell editors, div grids, styling, gotchas, and headless tests."
+        },
+        {
+          "slug": "tanstack-integrations",
+          "title": "TanStack integrations",
+          "description": "Which TanStack libraries @eristack/ui uses, on which subpaths, and why each is optional."
         }
       ],
       "nav": [
@@ -3266,7 +3524,8 @@
           "label": "Start",
           "folder": null,
           "pages": [
-            "index"
+            "index",
+            "tanstack-integrations"
           ]
         },
         {
@@ -3435,12 +3694,12 @@
     }
   ],
   "stats": {
-    "packages": 16,
-    "subpaths": 260,
-    "docPages": 383,
-    "skills": 113,
-    "mappedSpecifiers": 267,
-    "changesets": 0
+    "packages": 18,
+    "subpaths": 326,
+    "docPages": 405,
+    "skills": 120,
+    "mappedSpecifiers": 333,
+    "changesets": 44
   },
   "mapping": [
     {
@@ -3477,6 +3736,51 @@
       "old": "@eristack/abac/testing",
       "new": "@eristack/access/abac/testing",
       "status": "port"
+    },
+    {
+      "old": "@eristack/access/jwt-auth/prisma",
+      "new": "@eristack/access/jwt-auth/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/jwt-auth/prisma/schema.postgresql.prisma",
+      "new": "@eristack/access/jwt-auth/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/jwt-auth/prisma/schema.sqlite.prisma",
+      "new": "@eristack/access/jwt-auth/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/oauth/prisma",
+      "new": "@eristack/access/oauth/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/oauth/prisma/schema.postgresql.prisma",
+      "new": "@eristack/access/oauth/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/oauth/prisma/schema.sqlite.prisma",
+      "new": "@eristack/access/oauth/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/rbac/prisma",
+      "new": "@eristack/access/rbac/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/rbac/prisma/schema.postgresql.prisma",
+      "new": "@eristack/access/rbac/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/access/rbac/prisma/schema.sqlite.prisma",
+      "new": "@eristack/access/rbac/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/address",
@@ -3517,6 +3821,21 @@
       "old": "@eristack/backseat/client",
       "new": "@eristack/runtime/store/client",
       "status": "port"
+    },
+    {
+      "old": "@eristack/backseat/db",
+      "new": "@eristack/backseat/db",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/backseat/db/react",
+      "new": "@eristack/backseat/db/react",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/backseat/devtools-plugin",
+      "new": "@eristack/backseat/devtools-plugin",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/backseat/drizzle",
@@ -3572,6 +3891,96 @@
       "old": "@eristack/business-calendar/zod",
       "new": "@eristack/primitives/business-calendar/zod",
       "status": "port"
+    },
+    {
+      "old": "@eristack/business/doc-number/prisma",
+      "new": "@eristack/business/doc-number/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/doc-number/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/doc-number/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/doc-number/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/doc-number/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/financial-ledger/prisma",
+      "new": "@eristack/business/financial-ledger/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/financial-ledger/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/financial-ledger/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/financial-ledger/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/financial-ledger/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/hash-chained-ledger/prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/hash-chained-ledger/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/hash-chained-ledger/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/qups/prisma",
+      "new": "@eristack/business/qups/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/qups/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/qups/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/qups/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/qups/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/stock-movement/prisma",
+      "new": "@eristack/business/stock-movement/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/stock-movement/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/stock-movement/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/stock-movement/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/stock-movement/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/valuations/prisma",
+      "new": "@eristack/business/valuations/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/valuations/prisma/schema.postgresql.prisma",
+      "new": "@eristack/business/valuations/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/business/valuations/prisma/schema.sqlite.prisma",
+      "new": "@eristack/business/valuations/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/checksum",
@@ -3989,6 +4398,21 @@
       "status": "port"
     },
     {
+      "old": "@eristack/files/file-manager/prisma",
+      "new": "@eristack/files/file-manager/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/files/file-manager/prisma/schema.postgresql.prisma",
+      "new": "@eristack/files/file-manager/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/files/file-manager/prisma/schema.sqlite.prisma",
+      "new": "@eristack/files/file-manager/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/filter-builder",
       "new": "@eristack/ui/filter-builder",
       "status": "port"
@@ -4254,6 +4678,21 @@
       "status": "port"
     },
     {
+      "old": "@eristack/messaging/comms/prisma",
+      "new": "@eristack/messaging/comms/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/messaging/comms/prisma/schema.postgresql.prisma",
+      "new": "@eristack/messaging/comms/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/messaging/comms/prisma/schema.sqlite.prisma",
+      "new": "@eristack/messaging/comms/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/money",
       "new": "@eristack/primitives/money",
       "status": "port"
@@ -4464,6 +4903,21 @@
       "status": "port"
     },
     {
+      "old": "@eristack/payments/payment-manager/prisma",
+      "new": "@eristack/payments/payment-manager/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma",
+      "new": "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma",
+      "new": "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/pbac",
       "new": "@eristack/access/pbac",
       "status": "port"
@@ -4542,6 +4996,31 @@
       "old": "@eristack/policy-ui",
       "new": "@eristack/ui/policy-ui",
       "status": "port"
+    },
+    {
+      "old": "@eristack/primitives/entity-id/prisma",
+      "new": "@eristack/primitives/entity-id/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/primitives/money/prisma",
+      "new": "@eristack/primitives/money/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/primitives/timestamp/prisma",
+      "new": "@eristack/primitives/timestamp/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/prisma",
+      "new": "@eristack/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/prisma/schema",
+      "new": "@eristack/prisma/schema",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/qups",
@@ -4634,9 +5113,104 @@
       "status": "port"
     },
     {
+      "old": "@eristack/runtime/data-grid/prisma",
+      "new": "@eristack/runtime/data-grid/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/data-grid/react-table",
+      "new": "@eristack/runtime/data-grid/react-table",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/epoch/prisma",
+      "new": "@eristack/runtime/epoch/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/epoch/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/epoch/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/epoch/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/epoch/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/idempotency/prisma",
+      "new": "@eristack/runtime/idempotency/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/outbox/prisma",
+      "new": "@eristack/runtime/outbox/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/outbox/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/outbox/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/outbox/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/outbox/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/runtime/store/atomic",
       "new": "@eristack/runtime/store/atomic",
       "status": "port"
+    },
+    {
+      "old": "@eristack/runtime/store/prisma",
+      "new": "@eristack/runtime/store/prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/store/prisma/schema.postgresql.prisma",
+      "new": "@eristack/runtime/store/prisma/schema.postgresql.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/store/prisma/schema.sqlite.prisma",
+      "new": "@eristack/runtime/store/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema",
+      "new": "@eristack/schema",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db",
+      "new": "@eristack/schema/db",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db/drizzle",
+      "new": "@eristack/schema/db/drizzle",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db/parity",
+      "new": "@eristack/schema/db/parity",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db/prisma",
+      "new": "@eristack/schema/db/prisma",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/spreadsheet-operator",
@@ -4727,6 +5301,21 @@
       "old": "@eristack/timestamp/zod",
       "new": "@eristack/primitives/timestamp/zod",
       "status": "port"
+    },
+    {
+      "old": "@eristack/ui/command-palette/hotkeys",
+      "new": "@eristack/ui/command-palette/hotkeys",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/ui/form-ui/pacer",
+      "new": "@eristack/ui/form-ui/pacer",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/ui/spreadsheet-operator/react/virtual",
+      "new": "@eristack/ui/spreadsheet-operator/react/virtual",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/unlocode",

@@ -118,8 +118,12 @@
     @apply font-semibold text-foreground;
   }
 
+  .prose-docs .prose-table {
+    @apply my-6 max-w-full overflow-x-auto rounded-[var(--radius-card)] border border-border;
+  }
+
   .prose-docs table {
-    @apply my-6 w-full border-collapse overflow-hidden rounded-[var(--radius-card)] border border-border text-sm;
+    @apply m-0 w-full border-collapse text-sm;
   }
 
   .prose-docs th,
@@ -204,12 +208,10 @@
   .prose-docs figure[data-rehype-pretty-code-figure] pre {
     padding-right: 4.5rem;
   }
-}
 
-@layer components {
-  .prose-docs table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
+  /* Blocks without a title bar need their own top padding, or the Copy button sits on line one. */
+  .prose-docs figure[data-rehype-pretty-code-figure]:not(:has(figcaption)) pre {
+    padding-top: 2.25rem;
   }
 }
+

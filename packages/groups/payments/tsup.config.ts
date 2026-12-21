@@ -9,6 +9,7 @@ export default defineConfig(
       "payment-manager/xendit/index": "src/payment-manager/xendit/index.ts",
       "payment-manager/testing/index": "src/payment-manager/testing/index.ts",
       "payment-manager/drizzle/index": "src/payment-manager/drizzle/index.ts",
+      "payment-manager/prisma/index": "src/payment-manager/prisma/index.ts",
       "payment-manager/rest/index": "src/payment-manager/rest/index.ts",
       "payment-manager/express/index": "src/payment-manager/express/index.ts",
       "payment-manager/nest/index": "src/payment-manager/nest/index.ts",
@@ -17,6 +18,7 @@ export default defineConfig(
       "payment-manager/zod/index": "src/payment-manager/zod/index.ts",
     },
     external: [
+      "@eristack/prisma",
       "@eristack/primitives/entity-id",
       "@eristack/primitives/entity-id/drizzle",
       "@eristack/primitives/money",

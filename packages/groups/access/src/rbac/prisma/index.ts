@@ -1,0 +1,1 @@
+export { createPrismaRbacStore, type RbacPrismaClient } from "./store.js";

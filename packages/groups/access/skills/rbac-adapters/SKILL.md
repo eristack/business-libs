@@ -30,11 +30,19 @@ app.post(
   createRequirePermission({ rbac, permission: "orders.create" }),
   handler,
 );
+```
 
-@RequirePermission("orders.read")
+```ts
+import { Controller, Get, Patch, UseGuards } from "@nestjs/common";
+import { RbacGuard, RequirePermission } from "@eristack/access/rbac/nest";
+
+@Controller("orders")
 @UseGuards(RbacGuard)
-@Get("orders")
-list() {}
+export class OrdersController {
+  @Get()
+  @RequirePermission("orders.read")
+  list() {}
+}
 ```
 
 **Compose middleware** — auth first, then fine-grained permissions:
@@ -52,11 +60,18 @@ const requireOrdersCreate = createRequirePermission({
 app.get("/orders", requireAuth, requireOrdersRead, listOrders);
 app.post("/orders", requireAuth, requireOrdersCreate, createOrder);
 
-// Nest: stack guards — JwtAuthGuard then RbacGuard on @RequirePermission handlers
+import { JwtAuthGuard } from "@eristack/access/jwt-auth/nest";
+import { Controller, Patch, UseGuards } from "@nestjs/common";
+import { RbacGuard, RequirePermission } from "@eristack/access/rbac/nest";
+
+// Nest: stack JwtAuthGuard then RbacGuard on @RequirePermission handlers
+@Controller("orders")
 @UseGuards(JwtAuthGuard, RbacGuard)
-@RequirePermission("orders.update")
-@Patch("orders/:id")
-update() {}
+export class OrdersWriteController {
+  @Patch(":id")
+  @RequirePermission("orders.update")
+  update() {}
+}
 ```
 
 Permission naming: `@eristack/ai-knowledge` → `knowledge/rbac-permissions.md`.
@@ -64,4 +79,13 @@ Permission naming: `@eristack/ai-knowledge` → `knowledge/rbac-permissions.md`.
 - Drizzle dialect **`"pgsql"`**
 - Express expects `req.subject` / `req.auth.subject`
 - React: `useCan({ rbac, subject, permission })`
+
+## Prisma
+
+```ts
+import { createPrismaRbacStore } from "@eristack/access/rbac/prisma";
+
+const rbac = createRbac({ store: createPrismaRbacStore(prisma) });
+// eristack-prisma schema sync @eristack/access/rbac/prisma/schema.postgresql.prisma --provider postgresql
+```
 

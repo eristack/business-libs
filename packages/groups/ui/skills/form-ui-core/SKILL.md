@@ -22,16 +22,35 @@ sources:
 Strings in, strings out; money normalises on blur.
 
 ```tsx
-const money = createAmountOnlyFieldValidators({ currency, required: true });   // @eristack/primitives/money/react → { onChange, onSubmit }
+function LinePricingFields() {
+  const money = createAmountOnlyFieldValidators({ currency, required: true });
 
-<form.Field name="unitPrice" validators={money}>{(f) => (
-  <FormField label="Unit price" error={f.state.meta.errors[0]}>
-    <MoneyInput amount={f.state.value} currency={currency} onAmountChange={f.handleChange} onBlur={f.handleBlur} />
-  </FormField>)}
-</form.Field>
-<PercentInput value={rate} onValueChange={setRate} />
-<TimestampWallInput value={due} onValueChange={setDue} />   // → wallOf(due, tz) at submit
-<SearchableSelect value={partnerId} onValueChange={setPartnerId} options={partnerOptions} loading={loading} aria-label="Partner" />
+  return (
+  <>
+    <form.Field name="unitPrice" validators={money}>
+      {(f) => (
+        <FormField label="Unit price" error={f.state.meta.errors[0]}>
+          <MoneyInput
+            amount={f.state.value}
+            currency={currency}
+            onAmountChange={f.handleChange}
+            onBlur={f.handleBlur}
+          />
+        </FormField>
+      )}
+    </form.Field>
+    <PercentInput value={rate} onValueChange={setRate} />
+    <TimestampWallInput value={due} onValueChange={setDue} />
+    <SearchableSelect
+      value={partnerId}
+      onValueChange={setPartnerId}
+      options={partnerOptions}
+      loading={loading}
+      aria-label="Partner"
+    />
+  </>
+  );
+}
 ```
 
 ## Checklist

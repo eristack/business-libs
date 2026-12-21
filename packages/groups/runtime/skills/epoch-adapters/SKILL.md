@@ -2,6 +2,7 @@
 name: epoch-adapters
 description: >
   Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore,
+  Prisma createPrismaEpochStore (sync schema.sqlite.prisma or schema.postgresql.prisma with --provider),
   Express createEpochRouter, Nest EpochModule, createEpochClient,
   useEpochCachePolicy and useEpochInvalidation React hooks, registerEpochBackseat for prototypes.
 metadata:
@@ -17,11 +18,25 @@ sources:
 ## Drizzle (production)
 
 ```ts
-import { createEpoch, createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
+import { createEpoch } from "@eristack/runtime/epoch";
+import { createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
 
 const tables = createEpochTables("pgsql");
 const epoch = createEpoch({ store: createDrizzleEpochStore({ db, tables }) });
 ```
+
+## Prisma (production)
+
+```ts
+import { createEpoch } from "@eristack/runtime/epoch";
+import { createPrismaEpochStore } from "@eristack/runtime/epoch/prisma";
+// Definitions: packages/groups/runtime/schema/epoch.schema.ts → eristack-schema generate
+// eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.postgresql.prisma --provider postgresql
+
+const epoch = createEpoch({ store: createPrismaEpochStore(prisma) });
+```
+
+Table `epoch_counters` matches the Drizzle adapter — migrate between ORMs without renames. On SQLite, `updated_at` is iso text (`String`); the Prisma store uses `@eristack/prisma` timestamp helpers so Drizzle and Prisma can share one sqlite file (adapter `timestampFormat: "unixepoch-ms"` when you use epoch-ms columns elsewhere).
 
 ## Express
 
@@ -44,7 +59,9 @@ const client = createEpochClient({ baseUrl: API_URL, basePath: "/api/epoch" });
 ## Backseat
 
 ```ts
-import { registerEpochBackseat, createIndexedDbEpochStores } from "@eristack/backseat/modules/epoch/store"; // (deprecated, see docs)
+import { registerEpochBackseat } from "@eristack/backseat/modules/epoch";
+
+registerEpochBackseat(api, { basePath: "/epoch" });
 ```
 
 Default routes under `/epoch`. See `docs/getting-started.md`.

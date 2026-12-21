@@ -8,6 +8,7 @@ description: FIFO receive/issue with Postgres stores
 ```bash
 pnpm add @eristack/business
 pnpm add drizzle-orm
+# Prisma path: also @eristack/prisma + generated client
 ```
 
 ```ts
@@ -51,6 +52,26 @@ const issued = await engine.issue({
 // issued.result.totalCost === "20"
 
 await engine.verify(key); // { qty: true, value: true }
+```
+
+## Prisma
+
+Definitions under `packages/groups/business/schema/`; committed `*.generated.ts` via `eristack-schema generate`.
+
+Compose **two** provider fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` and `@eristack/business/valuations/prisma/schema.postgresql.prisma` (`val_cost_layers`, `moneyAmountColumn` spread in Drizzle only).
+
+```ts
+import { createValuationEngine } from "@eristack/business/valuations";
+import {
+  createPrismaLedgerStore,
+  createPrismaLayerStore,
+} from "@eristack/business/valuations/prisma";
+
+const engine = createValuationEngine({
+  method: "fifo",
+  ledger: { store: createPrismaLedgerStore(prisma) },
+  layers: createPrismaLayerStore(prisma),
+});
 ```
 
 ## Cost layer columns

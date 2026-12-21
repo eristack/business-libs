@@ -1,0 +1,1204 @@
+[
+  {
+    "package": "access",
+    "area": "jwt-auth",
+    "importPath": "@eristack/access/jwt-auth/drizzle",
+    "factoryNames": [
+      "createCredentialsTable",
+      "createRefreshTokenTable"
+    ],
+    "tables": [
+      "jwt_auth_credentials",
+      "jwt_auth_refresh_tokens"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "access",
+    "area": "jwt-auth",
+    "importPath": "@eristack/access/jwt-auth/drizzle",
+    "factoryNames": [
+      "createCredentialsTable",
+      "createRefreshTokenTable"
+    ],
+    "tables": [
+      "app_demo_jwt_auth_credentials",
+      "app_demo_jwt_auth_refresh_tokens"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "jwt-auth",
+    "importPath": "@eristack/access/jwt-auth/drizzle",
+    "factoryNames": [
+      "createCredentialsTable",
+      "createRefreshTokenTable"
+    ],
+    "tables": [
+      "jwt_auth_credentials",
+      "jwt_auth_refresh_tokens"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "access",
+    "area": "jwt-auth",
+    "importPath": "@eristack/access/jwt-auth/drizzle",
+    "factoryNames": [
+      "createCredentialsTable",
+      "createRefreshTokenTable"
+    ],
+    "tables": [
+      "app_demo_jwt_auth_credentials",
+      "app_demo_jwt_auth_refresh_tokens"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "jwt-auth",
+    "importPath": "@eristack/access/jwt-auth/drizzle",
+    "factoryNames": [
+      "createCredentialsTable",
+      "createRefreshTokenTable"
+    ],
+    "tables": [
+      "jwt_auth_credentials",
+      "jwt_auth_refresh_tokens"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "access",
+    "area": "jwt-auth",
+    "importPath": "@eristack/access/jwt-auth/drizzle",
+    "factoryNames": [
+      "createCredentialsTable",
+      "createRefreshTokenTable"
+    ],
+    "tables": [
+      "app_demo_jwt_auth_credentials",
+      "app_demo_jwt_auth_refresh_tokens"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "oauth",
+    "importPath": "@eristack/access/oauth/drizzle",
+    "factoryNames": [
+      "createOAuthTables"
+    ],
+    "tables": [
+      "oauth_pending_logins",
+      "oauth_provider_access_tokens",
+      "oauth_provider_authorization_codes",
+      "oauth_provider_clients"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "access",
+    "area": "oauth",
+    "importPath": "@eristack/access/oauth/drizzle",
+    "factoryNames": [
+      "createOAuthTables"
+    ],
+    "tables": [
+      "app_demo_pending_logins",
+      "app_demo_provider_access_tokens",
+      "app_demo_provider_authorization_codes",
+      "app_demo_provider_clients"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "oauth",
+    "importPath": "@eristack/access/oauth/drizzle",
+    "factoryNames": [
+      "createOAuthTables"
+    ],
+    "tables": [
+      "oauth_pending_logins",
+      "oauth_provider_access_tokens",
+      "oauth_provider_authorization_codes",
+      "oauth_provider_clients"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "access",
+    "area": "oauth",
+    "importPath": "@eristack/access/oauth/drizzle",
+    "factoryNames": [
+      "createOAuthTables"
+    ],
+    "tables": [
+      "app_demo_pending_logins",
+      "app_demo_provider_access_tokens",
+      "app_demo_provider_authorization_codes",
+      "app_demo_provider_clients"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "oauth",
+    "importPath": "@eristack/access/oauth/drizzle",
+    "factoryNames": [
+      "createOAuthTables"
+    ],
+    "tables": [
+      "oauth_pending_logins",
+      "oauth_provider_access_tokens",
+      "oauth_provider_authorization_codes",
+      "oauth_provider_clients"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "access",
+    "area": "oauth",
+    "importPath": "@eristack/access/oauth/drizzle",
+    "factoryNames": [
+      "createOAuthTables"
+    ],
+    "tables": [
+      "app_demo_pending_logins",
+      "app_demo_provider_access_tokens",
+      "app_demo_provider_authorization_codes",
+      "app_demo_provider_clients"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "rbac",
+    "importPath": "@eristack/access/rbac/drizzle",
+    "factoryNames": [
+      "createRbacTables"
+    ],
+    "tables": [
+      "rbac_permissions",
+      "rbac_role_permissions",
+      "rbac_roles",
+      "rbac_subject_permissions",
+      "rbac_subject_roles"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "access",
+    "area": "rbac",
+    "importPath": "@eristack/access/rbac/drizzle",
+    "factoryNames": [
+      "createRbacTables"
+    ],
+    "tables": [
+      "app_demo_permissions",
+      "app_demo_role_permissions",
+      "app_demo_roles",
+      "app_demo_subject_permissions",
+      "app_demo_subject_roles"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "rbac",
+    "importPath": "@eristack/access/rbac/drizzle",
+    "factoryNames": [
+      "createRbacTables"
+    ],
+    "tables": [
+      "rbac_permissions",
+      "rbac_role_permissions",
+      "rbac_roles",
+      "rbac_subject_permissions",
+      "rbac_subject_roles"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "access",
+    "area": "rbac",
+    "importPath": "@eristack/access/rbac/drizzle",
+    "factoryNames": [
+      "createRbacTables"
+    ],
+    "tables": [
+      "app_demo_permissions",
+      "app_demo_role_permissions",
+      "app_demo_roles",
+      "app_demo_subject_permissions",
+      "app_demo_subject_roles"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "access",
+    "area": "rbac",
+    "importPath": "@eristack/access/rbac/drizzle",
+    "factoryNames": [
+      "createRbacTables"
+    ],
+    "tables": [
+      "rbac_permissions",
+      "rbac_role_permissions",
+      "rbac_roles",
+      "rbac_subject_permissions",
+      "rbac_subject_roles"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "access",
+    "area": "rbac",
+    "importPath": "@eristack/access/rbac/drizzle",
+    "factoryNames": [
+      "createRbacTables"
+    ],
+    "tables": [
+      "app_demo_permissions",
+      "app_demo_role_permissions",
+      "app_demo_roles",
+      "app_demo_subject_permissions",
+      "app_demo_subject_roles"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "doc-number",
+    "importPath": "@eristack/business/doc-number/drizzle",
+    "factoryNames": [
+      "createDocNumberFormatTable",
+      "createDocNumberSequenceTable"
+    ],
+    "tables": [
+      "doc_number_formats",
+      "doc_number_sequences"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "business",
+    "area": "doc-number",
+    "importPath": "@eristack/business/doc-number/drizzle",
+    "factoryNames": [
+      "createDocNumberFormatTable",
+      "createDocNumberSequenceTable"
+    ],
+    "tables": [
+      "app_demo_doc_number_formats",
+      "app_demo_doc_number_sequences"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "doc-number",
+    "importPath": "@eristack/business/doc-number/drizzle",
+    "factoryNames": [
+      "createDocNumberFormatTable",
+      "createDocNumberSequenceTable"
+    ],
+    "tables": [
+      "doc_number_formats",
+      "doc_number_sequences"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "business",
+    "area": "doc-number",
+    "importPath": "@eristack/business/doc-number/drizzle",
+    "factoryNames": [
+      "createDocNumberFormatTable",
+      "createDocNumberSequenceTable"
+    ],
+    "tables": [
+      "app_demo_doc_number_formats",
+      "app_demo_doc_number_sequences"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "doc-number",
+    "importPath": "@eristack/business/doc-number/drizzle",
+    "factoryNames": [
+      "createDocNumberFormatTable",
+      "createDocNumberSequenceTable"
+    ],
+    "tables": [
+      "doc_number_formats",
+      "doc_number_sequences"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "business",
+    "area": "doc-number",
+    "importPath": "@eristack/business/doc-number/drizzle",
+    "factoryNames": [
+      "createDocNumberFormatTable",
+      "createDocNumberSequenceTable"
+    ],
+    "tables": [
+      "app_demo_doc_number_formats",
+      "app_demo_doc_number_sequences"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "hash-chained-ledger",
+    "importPath": "@eristack/business/hash-chained-ledger/drizzle",
+    "factoryNames": [
+      "createHashChainedLedgerTables"
+    ],
+    "tables": [
+      "hcl_entries",
+      "hcl_snapshots"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "business",
+    "area": "hash-chained-ledger",
+    "importPath": "@eristack/business/hash-chained-ledger/drizzle",
+    "factoryNames": [
+      "createHashChainedLedgerTables"
+    ],
+    "tables": [
+      "app_demo_entries",
+      "app_demo_snapshots"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "hash-chained-ledger",
+    "importPath": "@eristack/business/hash-chained-ledger/drizzle",
+    "factoryNames": [
+      "createHashChainedLedgerTables"
+    ],
+    "tables": [
+      "hcl_entries",
+      "hcl_snapshots"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "business",
+    "area": "hash-chained-ledger",
+    "importPath": "@eristack/business/hash-chained-ledger/drizzle",
+    "factoryNames": [
+      "createHashChainedLedgerTables"
+    ],
+    "tables": [
+      "app_demo_entries",
+      "app_demo_snapshots"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "hash-chained-ledger",
+    "importPath": "@eristack/business/hash-chained-ledger/drizzle",
+    "factoryNames": [
+      "createHashChainedLedgerTables"
+    ],
+    "tables": [
+      "hcl_entries",
+      "hcl_snapshots"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "business",
+    "area": "hash-chained-ledger",
+    "importPath": "@eristack/business/hash-chained-ledger/drizzle",
+    "factoryNames": [
+      "createHashChainedLedgerTables"
+    ],
+    "tables": [
+      "app_demo_entries",
+      "app_demo_snapshots"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "qups-line-side",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsLineSideTables"
+    ],
+    "tables": [
+      "qups_pricing_line_field_values",
+      "qups_pricing_line_modifiers"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "business",
+    "area": "qups-line-side",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsLineSideTables"
+    ],
+    "tables": [
+      "app_demo_pricing_line_field_values",
+      "app_demo_pricing_line_modifiers"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "qups-line-side",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsLineSideTables"
+    ],
+    "tables": [
+      "qups_pricing_line_field_values",
+      "qups_pricing_line_modifiers"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "business",
+    "area": "qups-line-side",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsLineSideTables"
+    ],
+    "tables": [
+      "app_demo_pricing_line_field_values",
+      "app_demo_pricing_line_modifiers"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "qups-line-side",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsLineSideTables"
+    ],
+    "tables": [
+      "qups_pricing_line_field_values",
+      "qups_pricing_line_modifiers"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "business",
+    "area": "qups-line-side",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsLineSideTables"
+    ],
+    "tables": [
+      "app_demo_pricing_line_field_values",
+      "app_demo_pricing_line_modifiers"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "qups-profile",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsProfileTables"
+    ],
+    "tables": [
+      "qups_pricing_fields",
+      "qups_pricing_profile_modifier_kinds",
+      "qups_pricing_profiles"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "business",
+    "area": "qups-profile",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsProfileTables"
+    ],
+    "tables": [
+      "app_demo_pricing_fields",
+      "app_demo_pricing_profile_modifier_kinds",
+      "app_demo_pricing_profiles"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "qups-profile",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsProfileTables"
+    ],
+    "tables": [
+      "qups_pricing_fields",
+      "qups_pricing_profile_modifier_kinds",
+      "qups_pricing_profiles"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "business",
+    "area": "qups-profile",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsProfileTables"
+    ],
+    "tables": [
+      "app_demo_pricing_fields",
+      "app_demo_pricing_profile_modifier_kinds",
+      "app_demo_pricing_profiles"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "qups-profile",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsProfileTables"
+    ],
+    "tables": [
+      "qups_pricing_fields",
+      "qups_pricing_profile_modifier_kinds",
+      "qups_pricing_profiles"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "business",
+    "area": "qups-profile",
+    "importPath": "@eristack/business/qups/drizzle",
+    "factoryNames": [
+      "createQupsProfileTables"
+    ],
+    "tables": [
+      "app_demo_pricing_fields",
+      "app_demo_pricing_profile_modifier_kinds",
+      "app_demo_pricing_profiles"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "valuations",
+    "importPath": "@eristack/business/valuations/drizzle",
+    "factoryNames": [
+      "createValuationLayerTables"
+    ],
+    "tables": [
+      "val_cost_layers"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "business",
+    "area": "valuations",
+    "importPath": "@eristack/business/valuations/drizzle",
+    "factoryNames": [
+      "createValuationLayerTables"
+    ],
+    "tables": [
+      "app_demo_cost_layers"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "valuations",
+    "importPath": "@eristack/business/valuations/drizzle",
+    "factoryNames": [
+      "createValuationLayerTables"
+    ],
+    "tables": [
+      "val_cost_layers"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "business",
+    "area": "valuations",
+    "importPath": "@eristack/business/valuations/drizzle",
+    "factoryNames": [
+      "createValuationLayerTables"
+    ],
+    "tables": [
+      "app_demo_cost_layers"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "business",
+    "area": "valuations",
+    "importPath": "@eristack/business/valuations/drizzle",
+    "factoryNames": [
+      "createValuationLayerTables"
+    ],
+    "tables": [
+      "val_cost_layers"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "business",
+    "area": "valuations",
+    "importPath": "@eristack/business/valuations/drizzle",
+    "factoryNames": [
+      "createValuationLayerTables"
+    ],
+    "tables": [
+      "app_demo_cost_layers"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "files",
+    "area": "file-manager",
+    "importPath": "@eristack/files/file-manager/drizzle",
+    "factoryNames": [
+      "createFileManagerTables"
+    ],
+    "tables": [
+      "file_manager_files"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "files",
+    "area": "file-manager",
+    "importPath": "@eristack/files/file-manager/drizzle",
+    "factoryNames": [
+      "createFileManagerTables"
+    ],
+    "tables": [
+      "app_demo_files"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "files",
+    "area": "file-manager",
+    "importPath": "@eristack/files/file-manager/drizzle",
+    "factoryNames": [
+      "createFileManagerTables"
+    ],
+    "tables": [
+      "file_manager_files"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "files",
+    "area": "file-manager",
+    "importPath": "@eristack/files/file-manager/drizzle",
+    "factoryNames": [
+      "createFileManagerTables"
+    ],
+    "tables": [
+      "app_demo_files"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "files",
+    "area": "file-manager",
+    "importPath": "@eristack/files/file-manager/drizzle",
+    "factoryNames": [
+      "createFileManagerTables"
+    ],
+    "tables": [
+      "file_manager_files"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "files",
+    "area": "file-manager",
+    "importPath": "@eristack/files/file-manager/drizzle",
+    "factoryNames": [
+      "createFileManagerTables"
+    ],
+    "tables": [
+      "app_demo_files"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "messaging",
+    "area": "comms",
+    "importPath": "@eristack/messaging/comms/drizzle",
+    "factoryNames": [
+      "createCommsTables"
+    ],
+    "tables": [
+      "comms_delivery_events",
+      "comms_messages"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "messaging",
+    "area": "comms",
+    "importPath": "@eristack/messaging/comms/drizzle",
+    "factoryNames": [
+      "createCommsTables"
+    ],
+    "tables": [
+      "app_demo_delivery_events",
+      "app_demo_messages"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "messaging",
+    "area": "comms",
+    "importPath": "@eristack/messaging/comms/drizzle",
+    "factoryNames": [
+      "createCommsTables"
+    ],
+    "tables": [
+      "comms_delivery_events",
+      "comms_messages"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "messaging",
+    "area": "comms",
+    "importPath": "@eristack/messaging/comms/drizzle",
+    "factoryNames": [
+      "createCommsTables"
+    ],
+    "tables": [
+      "app_demo_delivery_events",
+      "app_demo_messages"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "messaging",
+    "area": "comms",
+    "importPath": "@eristack/messaging/comms/drizzle",
+    "factoryNames": [
+      "createCommsTables"
+    ],
+    "tables": [
+      "comms_delivery_events",
+      "comms_messages"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "messaging",
+    "area": "comms",
+    "importPath": "@eristack/messaging/comms/drizzle",
+    "factoryNames": [
+      "createCommsTables"
+    ],
+    "tables": [
+      "app_demo_delivery_events",
+      "app_demo_messages"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "payments",
+    "area": "payment-manager",
+    "importPath": "@eristack/payments/payment-manager/drizzle",
+    "factoryNames": [
+      "createPaymentManagerTables"
+    ],
+    "tables": [
+      "payment_manager_gateway_events",
+      "payment_manager_payment_intents"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "payments",
+    "area": "payment-manager",
+    "importPath": "@eristack/payments/payment-manager/drizzle",
+    "factoryNames": [
+      "createPaymentManagerTables"
+    ],
+    "tables": [
+      "app_demo_gateway_events",
+      "app_demo_payment_intents"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "payments",
+    "area": "payment-manager",
+    "importPath": "@eristack/payments/payment-manager/drizzle",
+    "factoryNames": [
+      "createPaymentManagerTables"
+    ],
+    "tables": [
+      "payment_manager_gateway_events",
+      "payment_manager_payment_intents"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "payments",
+    "area": "payment-manager",
+    "importPath": "@eristack/payments/payment-manager/drizzle",
+    "factoryNames": [
+      "createPaymentManagerTables"
+    ],
+    "tables": [
+      "app_demo_gateway_events",
+      "app_demo_payment_intents"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "payments",
+    "area": "payment-manager",
+    "importPath": "@eristack/payments/payment-manager/drizzle",
+    "factoryNames": [
+      "createPaymentManagerTables"
+    ],
+    "tables": [
+      "payment_manager_gateway_events",
+      "payment_manager_payment_intents"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "payments",
+    "area": "payment-manager",
+    "importPath": "@eristack/payments/payment-manager/drizzle",
+    "factoryNames": [
+      "createPaymentManagerTables"
+    ],
+    "tables": [
+      "app_demo_gateway_events",
+      "app_demo_payment_intents"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "epoch",
+    "importPath": "@eristack/runtime/epoch/drizzle",
+    "factoryNames": [
+      "createEpochTables"
+    ],
+    "tables": [
+      "epoch_counters"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "runtime",
+    "area": "epoch",
+    "importPath": "@eristack/runtime/epoch/drizzle",
+    "factoryNames": [
+      "createEpochTables"
+    ],
+    "tables": [
+      "app_demo_counters"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "epoch",
+    "importPath": "@eristack/runtime/epoch/drizzle",
+    "factoryNames": [
+      "createEpochTables"
+    ],
+    "tables": [
+      "epoch_counters"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "runtime",
+    "area": "epoch",
+    "importPath": "@eristack/runtime/epoch/drizzle",
+    "factoryNames": [
+      "createEpochTables"
+    ],
+    "tables": [
+      "app_demo_counters"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "epoch",
+    "importPath": "@eristack/runtime/epoch/drizzle",
+    "factoryNames": [
+      "createEpochTables"
+    ],
+    "tables": [
+      "epoch_counters"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "runtime",
+    "area": "epoch",
+    "importPath": "@eristack/runtime/epoch/drizzle",
+    "factoryNames": [
+      "createEpochTables"
+    ],
+    "tables": [
+      "app_demo_counters"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "idempotency",
+    "importPath": "@eristack/runtime/idempotency/drizzle",
+    "factoryNames": [
+      "createIdempotencyTables"
+    ],
+    "tables": [
+      "idempotency_records"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "runtime",
+    "area": "idempotency",
+    "importPath": "@eristack/runtime/idempotency/drizzle",
+    "factoryNames": [
+      "createIdempotencyTables"
+    ],
+    "tables": [
+      "app_demo_records"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "idempotency",
+    "importPath": "@eristack/runtime/idempotency/drizzle",
+    "factoryNames": [
+      "createIdempotencyTables"
+    ],
+    "tables": [
+      "idempotency_records"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "runtime",
+    "area": "idempotency",
+    "importPath": "@eristack/runtime/idempotency/drizzle",
+    "factoryNames": [
+      "createIdempotencyTables"
+    ],
+    "tables": [
+      "app_demo_records"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "idempotency",
+    "importPath": "@eristack/runtime/idempotency/drizzle",
+    "factoryNames": [
+      "createIdempotencyTables"
+    ],
+    "tables": [
+      "idempotency_records"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "runtime",
+    "area": "idempotency",
+    "importPath": "@eristack/runtime/idempotency/drizzle",
+    "factoryNames": [
+      "createIdempotencyTables"
+    ],
+    "tables": [
+      "app_demo_records"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "outbox",
+    "importPath": "@eristack/runtime/outbox/drizzle",
+    "factoryNames": [
+      "createOutboxTables"
+    ],
+    "tables": [
+      "outbox_messages"
+    ],
+    "dialect": "mysql"
+  },
+  {
+    "package": "runtime",
+    "area": "outbox",
+    "importPath": "@eristack/runtime/outbox/drizzle",
+    "factoryNames": [
+      "createOutboxTables"
+    ],
+    "tables": [
+      "app_demo_messages"
+    ],
+    "dialect": "mysql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "outbox",
+    "importPath": "@eristack/runtime/outbox/drizzle",
+    "factoryNames": [
+      "createOutboxTables"
+    ],
+    "tables": [
+      "outbox_messages"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "runtime",
+    "area": "outbox",
+    "importPath": "@eristack/runtime/outbox/drizzle",
+    "factoryNames": [
+      "createOutboxTables"
+    ],
+    "tables": [
+      "app_demo_messages"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "outbox",
+    "importPath": "@eristack/runtime/outbox/drizzle",
+    "factoryNames": [
+      "createOutboxTables"
+    ],
+    "tables": [
+      "outbox_messages"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "runtime",
+    "area": "outbox",
+    "importPath": "@eristack/runtime/outbox/drizzle",
+    "factoryNames": [
+      "createOutboxTables"
+    ],
+    "tables": [
+      "app_demo_messages"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "store",
+    "importPath": "@eristack/runtime/store/drizzle",
+    "factoryNames": [
+      "createBackseatDocumentTables"
+    ],
+    "tables": [
+      "backseat_documents"
+    ],
+    "dialect": "pgsql"
+  },
+  {
+    "package": "runtime",
+    "area": "store",
+    "importPath": "@eristack/runtime/store/drizzle",
+    "factoryNames": [
+      "createBackseatDocumentTables"
+    ],
+    "tables": [
+      "app_demo_documents"
+    ],
+    "dialect": "pgsql",
+    "variant": "prefix-demo"
+  },
+  {
+    "package": "runtime",
+    "area": "store",
+    "importPath": "@eristack/runtime/store/drizzle",
+    "factoryNames": [
+      "createBackseatDocumentTables"
+    ],
+    "tables": [
+      "backseat_documents"
+    ],
+    "dialect": "sqlite"
+  },
+  {
+    "package": "runtime",
+    "area": "store",
+    "importPath": "@eristack/runtime/store/drizzle",
+    "factoryNames": [
+      "createBackseatDocumentTables"
+    ],
+    "tables": [
+      "app_demo_documents"
+    ],
+    "dialect": "sqlite",
+    "variant": "prefix-demo"
+  }
+]

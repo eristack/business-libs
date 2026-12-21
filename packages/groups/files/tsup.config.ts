@@ -8,6 +8,7 @@ export default defineConfig(
       "file-manager/s3/index": "src/file-manager/s3/index.ts",
       "file-manager/testing/index": "src/file-manager/testing/index.ts",
       "file-manager/drizzle/index": "src/file-manager/drizzle/index.ts",
+      "file-manager/prisma/index": "src/file-manager/prisma/index.ts",
       "file-manager/rest/index": "src/file-manager/rest/index.ts",
       "file-manager/express/index": "src/file-manager/express/index.ts",
       "file-manager/nest/index": "src/file-manager/nest/index.ts",
@@ -17,6 +18,7 @@ export default defineConfig(
       "spreadsheet-render/index": "src/spreadsheet-render/index.ts",
     },
     external: [
+      "@eristack/prisma",
       "@eristack/primitives/entity-id",
       "@eristack/primitives/entity-id/drizzle",
       "@eristack/runtime/store/adapters",

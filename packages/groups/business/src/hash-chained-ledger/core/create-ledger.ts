@@ -15,7 +15,7 @@ import type {
 import { isLedgerUniqueViolation } from "./idempotency.js";
 import { assertChainIntact, verifyEntries } from "./verify.js";
 
-const MAX_SEQUENCE_CONTENTION_RETRIES = 8;
+const MAX_SEQUENCE_CONTENTION_RETRIES = 32;
 
 export function createHashChainedLedger(
   options: CreateHashChainedLedgerOptions,
@@ -100,14 +100,6 @@ export function createHashChainedLedger(
 
         try {
           await store.append(entry);
-          await store.upsertSnapshot({
-            chainId: entry.chainId,
-            sequence: entry.sequence,
-            balance: entry.closingBalance,
-            entryHash: entry.entryHash,
-            updatedAt: entry.occurredAt,
-          });
-          return entry;
         } catch (err) {
           if (input.idempotencyKey?.trim() && isLedgerUniqueViolation(err)) {
             const again = await store.findByIdempotencyKey(
@@ -124,6 +116,15 @@ export function createHashChainedLedger(
           }
           throw err;
         }
+
+        await store.upsertSnapshot({
+          chainId: entry.chainId,
+          sequence: entry.sequence,
+          balance: entry.closingBalance,
+          entryHash: entry.entryHash,
+          updatedAt: entry.occurredAt,
+        });
+        return entry;
       }
 
       throw new HashChainedLedgerError(

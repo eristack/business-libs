@@ -1,0 +1,96 @@
+---
+title: Getting started
+description: Define tables, configure codegen, generate Drizzle and Prisma artifacts, and verify drift and parity
+---
+
+# Getting started
+
+## 1. Define tables
+
+```ts
+import { defineTableSet, defineTable, id, text, int, timestamp } from "@eristack/schema/db";
+
+export const tables = defineTableSet({
+  area: "widgets",
+  tableNameParam: { default: "app_widgets" },
+  tables: {
+    catalog: defineTable({
+      name: "app_widgets",
+      columns: {
+        id: id().primaryKey(),
+        sku: text({ maxLength: 64 }).unique(),
+        qty: int().default(0),
+        archivedAt: timestamp({ mode: "iso" }).nullable(),
+      },
+    }),
+  },
+});
+```
+
+Save as `src/schema/widgets.schema.ts` and export `tables`.
+
+## 2. Configure outputs
+
+```ts
+// eristack-schema.config.ts
+import { defineSchemaConfig } from "@eristack/schema/db";
+
+export default defineSchemaConfig({
+  outputs: [
+    {
+      definition: "./src/schema/widgets.schema.ts",
+      drizzle: {
+        out: "./src/generated/drizzle/tables.generated.ts",
+        idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
+      },
+      prisma: {
+        out: "./prisma/widgets.{provider}.prisma",
+        providers: ["postgresql", "sqlite"],
+      },
+    },
+  ],
+});
+```
+
+## 3. Generate
+
+```bash
+pnpm exec eristack-schema generate
+```
+
+Commit the generated Drizzle module and Prisma fragments.
+
+## 4. Wire Drizzle in the app
+
+```ts
+import { createPgsqlWidgetsTables } from "./generated/drizzle/tables.generated.js";
+
+export const widgetsTables = createPgsqlWidgetsTables();
+```
+
+Use the generated factories in your Drizzle `schema` object and migrations workflow as today.
+
+## 5. Compose Prisma with `@eristack/prisma`
+
+Sync fragments into the app schema directory:
+
+```bash
+pnpm exec eristack-prisma schema sync ./prisma/widgets.postgresql.prisma --out prisma/schema
+```
+
+Provider-specific fragments (`{provider}` in the config) pair with `eristack-prisma` `--provider` when you add per-provider layouts.
+
+## 6. Drift and parity in CI
+
+```bash
+pnpm exec eristack-schema check
+pnpm exec eristack-schema parity --url "$ERISTACK_PRISMA_TEST_PG_URL"
+```
+
+Monorepo drift sweep:
+
+```bash
+pnpm exec eristack-schema check --workspace --root .
+```
+
+See [CLI](./cli.md) and [parity](./parity.md) for flags and exit codes.

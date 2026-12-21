@@ -19,9 +19,7 @@ Round before post/persist/display. Allocate so parts always sum to the original.
 ## Setup
 
 ```ts
-import { Conversion, Money, Rounding } from "@eristack/primitives/money";
-
-import { Discount, Money, Rounding, Tax } from "@eristack/primitives/money";
+import { Conversion, Discount, Money, Rounding, Tax } from "@eristack/primitives/money";
 
 const round = Rounding.currencyDefault();
 const line = Money.of("149.70", "USD");

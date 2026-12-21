@@ -11,12 +11,13 @@ Backseat mirrors backend layering — but you own the controllers. Nothing is ge
 
 ```text
 ┌─────────────────────────────────────────────────────────┐
-│  React UI + TanStack Query                              │
-│    queryFn → handlers | invoke | handle | fetch       │
+│  React UI + live queries (TanStack DB)                  │
+│    useLiveQuery → collections → handlers / routes      │
+│  (classic) TanStack Query → handlers                    │
 └───────────────────────────┬─────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────┐
-│  createBackseat (engine)                                │
+│  createBackseat (engine)  · subscribe(change events)    │
 │  ┌─────────────┐  ┌──────────────┐  ┌─────────────────┐ │
 │  │ Router      │  │ Controllers  │  │ Action registry │ │
 │  │ method+path │→ │ registerRoute│  │ registerAction  │ │
@@ -126,9 +127,11 @@ Bypass the router entirely. Registry keyed by string (`"operations.approveBatch"
 
 ## React integration
 
-`BackseatProvider` holds the engine singleton. Hooks resolve `handlers[collection]` and throw if collection was not registered.
+**Canonical:** `BackseatDbProvider` + `useBackseatCollection` + `useLiveQuery` from `@eristack/backseat/db/react`. Collections sync via `@eristack/backseat/db` (`backseatCollectionOptions` or `queryBackseatCollectionOptions`).
 
-Query keys live under `["backseat", collection, ...]` — invalidate explicitly when using raw handlers; hooks invalidate list/detail keys on mutations.
+**Classic:** `BackseatProvider` + TanStack Query hooks under `@eristack/backseat/react`. Query keys live under `["backseat", collection, ...]`.
+
+Engine `subscribe()` emits `{ collection, type, id? }` for every store mutation (handlers, HTTP, actions, atomic, seed/reset) so collections stay in sync.
 
 ## Devtools layer
 

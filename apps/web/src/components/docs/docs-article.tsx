@@ -14,6 +14,7 @@ import { mdAlternateUrl } from "@/lib/seo";
 import { getPackageRelease } from "@/lib/package-meta";
 import { siteConfig } from "@/lib/site-config";
 import { getPackage, packageDisplayTitle } from "@/lib/site-data";
+import { PackageVersion } from "@/components/ui/package-version";
 
 type DocsArticleProps = {
   locale: AppLocale;
@@ -35,6 +36,7 @@ export async function DocsArticle({
   pages,
 }: DocsArticleProps) {
   const t = await getTranslations("docsArticle");
+  const tc = await getTranslations("common");
   const body = stripDuplicateLeadingH1(content, title);
   const headings = extractDocHeadings(body);
   const pkg = getPackage(packageSlug);
@@ -66,7 +68,7 @@ export async function DocsArticle({
           <div className="mt-6 type-data flex flex-wrap items-center gap-x-4 gap-y-2 text-muted">
             {release ? (
               <>
-                <span>v{release.version}</span>
+                <PackageVersion version={release.version} newLabel={tc("packageNew")} />
                 <span aria-hidden>·</span>
               </>
             ) : null}

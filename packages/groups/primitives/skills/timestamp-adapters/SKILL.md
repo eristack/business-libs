@@ -20,6 +20,7 @@ Hub: `packages/groups/primitives/timestamp/docs/adapters.md`.
 | Subpath | Use |
 | --- | --- |
 | `./drizzle` | `instantField`, `wallField`, `timeZoneField`, pack/unpack |
+| `./prisma` | `instantFieldLines`, `wallFieldLines`, `toPrismaInstant` / `fromPrismaWall` |
 | `./rest` | `parseTimestampJSON` / `serializeTimestamp` |
 | `./zod` | Zod **4** only (peer `^4.0.0`) — `timestampSchemaDefault`, `instantSchema`, `wallSchema` |
 | `./express` | `readTimestamp` / `readTimestampField` → `/rest` |
@@ -53,6 +54,15 @@ const dueAt = wallField("pgsql", "dueAt");
 // table: ...postedAt.columns, ...dueAt.columns
 postedAt.pack(instantOf("2026-08-22T02:30:00Z", "Asia/Jakarta"));
 postedAt.unpack(row);
+```
+
+## Prisma field lines
+
+```ts
+import { instantFieldLines, toPrismaInstant } from "@eristack/primitives/timestamp/prisma";
+
+const lines = instantFieldLines("postedAt", { dialect: "pgsql" });
+// paste lines into model; then toPrismaInstant("postedAt", ts) on create
 ```
 
 ## REST quick wire

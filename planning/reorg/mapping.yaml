@@ -1069,3 +1069,267 @@ entries:
     new: "@eristack/ui/spreadsheet-operator/react"
     status: port
     tiga_used: null
+  - old: "@eristack/backseat/db"
+    new: "@eristack/backseat/db"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/backseat/db/react"
+    new: "@eristack/backseat/db/react"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/backseat/devtools-plugin"
+    new: "@eristack/backseat/devtools-plugin"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/prisma"
+    new: "@eristack/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/prisma/schema"
+    new: "@eristack/prisma/schema"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma"
+    new: "@eristack/runtime/epoch/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/jwt-auth/prisma"
+    new: "@eristack/access/jwt-auth/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/oauth/prisma"
+    new: "@eristack/access/oauth/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/rbac/prisma"
+    new: "@eristack/access/rbac/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/doc-number/prisma"
+    new: "@eristack/business/doc-number/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/financial-ledger/prisma"
+    new: "@eristack/business/financial-ledger/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/hash-chained-ledger/prisma"
+    new: "@eristack/business/hash-chained-ledger/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/qups/prisma"
+    new: "@eristack/business/qups/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/stock-movement/prisma"
+    new: "@eristack/business/stock-movement/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/valuations/prisma"
+    new: "@eristack/business/valuations/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma"
+    new: "@eristack/files/file-manager/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma"
+    new: "@eristack/messaging/comms/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma"
+    new: "@eristack/payments/payment-manager/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/primitives/entity-id/prisma"
+    new: "@eristack/primitives/entity-id/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/primitives/money/prisma"
+    new: "@eristack/primitives/money/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/primitives/timestamp/prisma"
+    new: "@eristack/primitives/timestamp/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/data-grid/prisma"
+    new: "@eristack/runtime/data-grid/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma"
+    new: "@eristack/runtime/idempotency/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma"
+    new: "@eristack/runtime/outbox/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma"
+    new: "@eristack/runtime/store/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/ui/command-palette/hotkeys"
+    new: "@eristack/ui/command-palette/hotkeys"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/ui/form-ui/pacer"
+    new: "@eristack/ui/form-ui/pacer"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/ui/spreadsheet-operator/react/virtual"
+    new: "@eristack/ui/spreadsheet-operator/react/virtual"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/data-grid/react-table"
+    new: "@eristack/runtime/data-grid/react-table"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema"
+    new: "@eristack/schema"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db"
+    new: "@eristack/schema/db"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db/drizzle"
+    new: "@eristack/schema/db/drizzle"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db/prisma"
+    new: "@eristack/schema/db/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db/parity"
+    new: "@eristack/schema/db/parity"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/epoch/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/epoch/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/epoch/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/idempotency/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/idempotency/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/outbox/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/outbox/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/outbox/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma/schema.postgresql.prisma"
+    new: "@eristack/runtime/store/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/store/prisma/schema.sqlite.prisma"
+    new: "@eristack/runtime/store/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma/schema.postgresql.prisma"
+    new: "@eristack/files/file-manager/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/files/file-manager/prisma/schema.sqlite.prisma"
+    new: "@eristack/files/file-manager/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma/schema.postgresql.prisma"
+    new: "@eristack/messaging/comms/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/messaging/comms/prisma/schema.sqlite.prisma"
+    new: "@eristack/messaging/comms/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma"
+    new: "@eristack/payments/payment-manager/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma"
+    new: "@eristack/payments/payment-manager/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/jwt-auth/prisma/schema.postgresql.prisma"
+    new: "@eristack/access/jwt-auth/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/jwt-auth/prisma/schema.sqlite.prisma"
+    new: "@eristack/access/jwt-auth/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/oauth/prisma/schema.postgresql.prisma"
+    new: "@eristack/access/oauth/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/oauth/prisma/schema.sqlite.prisma"
+    new: "@eristack/access/oauth/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/rbac/prisma/schema.postgresql.prisma"
+    new: "@eristack/access/rbac/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/access/rbac/prisma/schema.sqlite.prisma"
+    new: "@eristack/access/rbac/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/doc-number/prisma/schema.postgresql.prisma"
+    new: "@eristack/business/doc-number/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/doc-number/prisma/schema.sqlite.prisma"
+    new: "@eristack/business/doc-number/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/financial-ledger/prisma/schema.postgresql.prisma"
+    new: "@eristack/business/financial-ledger/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/financial-ledger/prisma/schema.sqlite.prisma"
+    new: "@eristack/business/financial-ledger/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma"
+    new: "@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/hash-chained-ledger/prisma/schema.sqlite.prisma"
+    new: "@eristack/business/hash-chained-ledger/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/qups/prisma/schema.postgresql.prisma"
+    new: "@eristack/business/qups/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/qups/prisma/schema.sqlite.prisma"
+    new: "@eristack/business/qups/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/stock-movement/prisma/schema.postgresql.prisma"
+    new: "@eristack/business/stock-movement/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/stock-movement/prisma/schema.sqlite.prisma"
+    new: "@eristack/business/stock-movement/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/valuations/prisma/schema.postgresql.prisma"
+    new: "@eristack/business/valuations/prisma/schema.postgresql.prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/business/valuations/prisma/schema.sqlite.prisma"
+    new: "@eristack/business/valuations/prisma/schema.sqlite.prisma"
+    status: unchanged
+    tiga_used: null

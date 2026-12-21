@@ -20,13 +20,47 @@ sources:
 Containers only; the controller owns the filter state.
 
 ```tsx
-const list = useDataGridList({ schema, client, initialQuery: fromSearch(search, schema) }); // is a DataGridController
+function OrderFilters({ open, close }: { open: boolean; close: () => void }) {
+  const list = useDataGridList({ schema, client, initialQuery: fromSearch(search, schema) });
 
-<FilterChipBar>{list.filterRows.map(r => <Chip key={r.id} row={r} onRemove={() => { list.removeFilterRow(r.id); list.commitFilters(); }} />)}</FilterChipBar>
-<FilterSheet open={open} footer={<button disabled={!list.isDirty} onClick={() => { list.commitFilters(); close(); }}>Apply</button>}>
-  {list.filterRows.map(r => <Row key={r.id} row={r} fields={list.fields} ops={list.opsForField(r.field)} onChange={p => list.updateFilterRow(r.id, p)} />)}
-  <button onClick={() => list.addFilterRow()}>Add condition</button>
-</FilterSheet>
+  return (
+  <>
+    <FilterChipBar>
+      {list.filterRows.map((r) => (
+        <Chip
+          key={r.id}
+          row={r}
+          onRemove={() => {
+            list.removeFilterRow(r.id);
+            list.commitFilters();
+          }}
+        />
+      ))}
+    </FilterChipBar>
+    <FilterSheet
+      open={open}
+      footer={
+        <button disabled={!list.isDirty} onClick={() => { list.commitFilters(); close(); }}>
+          Apply
+        </button>
+      }
+    >
+      {list.filterRows.map((r) => (
+        <Row
+          key={r.id}
+          row={r}
+          fields={list.fields}
+          ops={list.opsForField(r.field)}
+          onChange={(p) => list.updateFilterRow(r.id, p)}
+        />
+      ))}
+      <button type="button" onClick={() => list.addFilterRow()}>
+        Add condition
+      </button>
+    </FilterSheet>
+  </>
+  );
+}
 ```
 
 ## Checklist

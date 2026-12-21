@@ -20,7 +20,8 @@ Twelve members, one install. Import by subpath; there is no root export.
 | `./master-detail` | Two-pane picker layout |
 | `./multitab` (+ `/react`, `/react/tanstack`) | Multi-tab workspace |
 | `./policy-ui` | RBAC/PBAC gate components |
-| `./spreadsheet-operator` (+ `/react`) | Excel-like grid keyboard machine |
+| `./spreadsheet-operator` (+ `/react`, `/react/virtual`) | Excel-like grid keyboard machine |
+| *(cross-cutting)* | [TanStack integrations](./tanstack-integrations.md) — optional Hotkeys / Pacer / Virtual subpaths |
 
 ## Member docs
 
@@ -36,6 +37,7 @@ Twelve members, one install. Import by subpath; there is no root export.
 - [Multitab](./multitab/index.md)
 - [Policy UI](./policy-ui/index.md)
 - [Spreadsheet operator](./spreadsheet-operator/index.md)
+- [TanStack integrations](./tanstack-integrations.md)
 
 ## Skills
 

@@ -259,6 +259,39 @@ const store = createDrizzleRefreshTokenStore({ dialect: "sqlite", db, table });
 
 `@eristack/ai-knowledge#app-wiring` shows the second pattern end to end.
 
+## Prisma
+
+ORM-first sibling to Drizzle — same physical tables (`jwt_auth_refresh_tokens`, `jwt_auth_credentials`).
+
+```bash
+pnpm add @eristack/prisma @prisma/client
+```
+
+1. `pnpm exec eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.postgresql.prisma --provider postgresql` (or `schema.sqlite.prisma` with `--provider sqlite`).
+2. `prisma generate` in the app.
+3. Wire stores at the composition root:
+
+```ts
+import { openPrisma } from "@eristack/prisma";
+import { createJwtAuth } from "@eristack/access/jwt-auth";
+import {
+  createPrismaCredentialStore,
+  createPrismaRefreshTokenStore,
+} from "@eristack/access/jwt-auth/prisma";
+
+const { prisma } = openPrisma({ PrismaClient });
+
+const auth = createJwtAuth({
+  accessSecret: appConfig.jwtAccessSecret,
+  store: createPrismaRefreshTokenStore(prisma),
+  credentials: createPrismaCredentialStore(prisma),
+});
+```
+
+The fragment keeps scalar `subject` (your user id). Add `@relation` to your `users` model in app-owned schema files — the library fragment does not reference app tables.
+
+Table DDL is defined in `schema/jwt-auth*.schema.ts` and generated into `src/jwt-auth/drizzle/*.generated.ts` and `prisma/jwt-auth.{postgresql,sqlite}.prisma` — do not edit generated files by hand. Prisma fragments use `DateTime` (`date` timestamps) and `Json` for `claims`; stores keep port `Date` / object shapes unchanged. On **SQLite**, the same database file is shareable with Drizzle when the app uses `@eristack/prisma` `openPrisma` (or test harness) with `timestampFormat: "unixepoch-ms"` on `@prisma/adapter-better-sqlite3`. New rows default to UUID v7 (`@default(uuid(7))`); pass `generateEntityId` / `generatePrismaEntityId` at the app boundary as today. Absent `claims` are omitted on create, which stores SQL `NULL`. Stores are structural (`PrismaClientLike`); libraries never import your generated client.
+
 ## Next steps
 
 - [HTTP adapters](./http.md) — expose the routes over Express or Nest

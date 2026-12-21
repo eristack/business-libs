@@ -14,6 +14,7 @@ All adapters are headless. They check permissions; they never open a database co
 @eristack/access/rbac                 core
         │
         ├── /drizzle           tables + store
+        ├── /prisma            createPrismaRbacStore + schema fragment
         ├── /express           middleware
         ├── /nest              module + guard
         └── /react             useCan
@@ -32,6 +33,22 @@ const rbac = createRbac({
 ```
 
 Generate migrations from the table objects (or hand-write SQL matching the shapes in [Permissions model](./permissions-model.md)). Add FKs from `subject` to your `users.id` in app migrations.
+
+## Prisma
+
+```bash
+pnpm add @eristack/prisma @prisma/client
+```
+
+```ts
+import { createPrismaRbacStore } from "@eristack/access/rbac/prisma";
+import { createRbac } from "@eristack/access/rbac";
+
+// pnpm exec eristack-prisma schema sync @eristack/access/rbac/prisma/schema.postgresql.prisma --provider postgresql
+const rbac = createRbac({ store: createPrismaRbacStore(prisma) });
+```
+
+Definitions: `schema/rbac.schema.ts` → `eristack-schema generate` (committed `tables.generated.ts`, `prisma/rbac.{postgresql,sqlite}.prisma`). Composite primary keys match Drizzle (`rbac_role_permissions`, etc.). Multi-row `upsertRole` / `deleteRole` / `upsertPermission` run inside `$transaction`.
 
 ## Express
 

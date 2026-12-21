@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Script from "next/script";
+import { PageViewBeacon } from "@/components/page-view-beacon";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -87,6 +88,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh flex flex-col" suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
+            <PageViewBeacon />
             <a href="#main" className="skip-link">
               {t("skipToContent")}
             </a>

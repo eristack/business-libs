@@ -167,4 +167,10 @@
   .layer-chip[data-layer="ai"] .layer-chip__dot {
     background: #8b5cf6;
   }
+  .layer-chip[data-layer="schema"] .layer-chip__dot {
+    background: #0d9488;
+  }
+  .layer-chip[data-layer="prisma"] .layer-chip__dot {
+    background: #7c3aed;
+  }
 }

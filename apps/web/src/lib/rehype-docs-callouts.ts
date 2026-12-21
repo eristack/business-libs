@@ -12,7 +12,10 @@ const CALLOUT_LABELS: Record<string, string> = {
 
 function firstTextContent(node: Element): string {
   for (const child of node.children ?? []) {
-    if (child.type === "text") return (child as Text).value;
+    if (child.type === "text") {
+      if ((child as Text).value.trim() === "") continue;
+      return (child as Text).value;
+    }
     if (child.type === "element") {
       const nested = firstTextContent(child as Element);
       if (nested) return nested;
@@ -26,6 +29,7 @@ function stripCalloutPrefix(node: Element) {
     for (const child of children) {
       if (child.type === "text") {
         const text = child as Text;
+        if (text.value.trim() === "") continue;
         if (CALLOUT_RE.test(text.value)) {
           text.value = text.value.replace(CALLOUT_RE, "");
           return true;

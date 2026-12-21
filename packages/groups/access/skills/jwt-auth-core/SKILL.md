@@ -48,7 +48,7 @@ Use Drizzle stores in production. Memory stores are for tests/ephemeral use.
 
 ```ts
 // App inserts into `users` first
-await db.insert(users).values({ id: userId, … });
+await db.insert(users).values({ id: userId /* ...app columns */ });
 
 // Then attach login credentials (subject = user id) — NOT a users table
 await auth.registerCredentials({

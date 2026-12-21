@@ -20,6 +20,7 @@ Next file is `docs/wiring-production.md` only. Subpath names below are the expor
 | Subpath | Use |
 | --- | --- |
 | `./drizzle` | SQL columns, pack/unpack, naming |
+| `./prisma` | `moneyFieldLines`, `toPrismaMoney` / `fromPrismaMoney` |
 | `./rest` | `parseMoneyJSON` / `serializeMoney` |
 | `./zod` | Zod **4** only (peer `^4.0.0`) |
 | `./express` | `readMoney` / `sendMoney` |
@@ -38,6 +39,8 @@ Next file is `docs/wiring-production.md` only. Subpath names below are the expor
 ## Quick picks
 
 **Postgres line table:** `moneyField` + shared `currency` in wiring-production.
+
+**Prisma models:** paste `moneyFieldLines("subtotal", { mode: "paired" })` into app schema; write/read with `toPrismaMoney` / `fromPrismaMoney` (`packages/groups/primitives/docs/money/prisma.md`).
 
 **API body → Money:** `parseMoneyJSON` or Zod. **Express** wraps the REST helpers. **Browser after fetch:** `reviveMoney`. **Form state:** strings, `Money` on submit.
 

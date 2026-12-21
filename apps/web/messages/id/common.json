@@ -46,7 +46,8 @@
     "themeDark": "Gelap",
     "skipToContent": "Lompat ke konten",
     "copyCode": "Salin",
-    "copiedCode": "Disalin"
+    "copiedCode": "Disalin",
+    "packageNew": "Baru"
   },
   "meta": {
     "siteTagline": "Library bisnis enterprise untuk TypeScript",

@@ -17,7 +17,8 @@ Headless **outbound messaging** for ERP apps: one hub, many vendor drivers, idem
 | `@eristack/messaging/comms/twilio` | SMS + WhatsApp |
 | `@eristack/messaging/comms/vonage` | SMS |
 | `@eristack/messaging/comms/meta-whatsapp` | WhatsApp Cloud API |
-| `@eristack/messaging/comms/drizzle` | Messages + delivery events |
+| `@eristack/messaging/comms/drizzle` | Messages + delivery events (Drizzle) |
+| `@eristack/messaging/comms/prisma` | Messages + delivery events (Prisma) |
 | `@eristack/messaging/comms/express` | `POST /send`, webhooks |
 
 **Not** jwt-auth, **not** a template UI — your app owns copy, locale, and when to send.

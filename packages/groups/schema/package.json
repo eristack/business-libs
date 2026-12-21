@@ -1,0 +1,154 @@
+{
+  "name": "@eristack/schema",
+  "version": "0.0.0",
+  "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/groups/schema"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/schema",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "eristack-schema": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./db": {
+      "import": {
+        "types": "./dist/db/index.d.ts",
+        "default": "./dist/db/index.js"
+      },
+      "require": {
+        "types": "./dist/db/index.d.ts",
+        "default": "./dist/db/index.cjs"
+      }
+    },
+    "./db/drizzle": {
+      "import": {
+        "types": "./dist/db/drizzle/index.d.ts",
+        "default": "./dist/db/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/db/drizzle/index.d.ts",
+        "default": "./dist/db/drizzle/index.cjs"
+      }
+    },
+    "./db/prisma": {
+      "import": {
+        "types": "./dist/db/prisma/index.d.ts",
+        "default": "./dist/db/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/db/prisma/index.d.ts",
+        "default": "./dist/db/prisma/index.cjs"
+      }
+    },
+    "./db/parity": {
+      "import": {
+        "types": "./dist/db/parity/index.d.ts",
+        "default": "./dist/db/parity/index.js"
+      },
+      "require": {
+        "types": "./dist/db/parity/index.d.ts",
+        "default": "./dist/db/parity/index.cjs"
+      }
+    }
+  },
+  "peerDependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.0.0",
+    "@prisma/client": "^7.0.0",
+    "better-sqlite3": "^13.0.0",
+    "drizzle-kit": "^0.31.0",
+    "drizzle-orm": "^0.44.0 || ^0.45.0",
+    "pg": "^8.0.0",
+    "prisma": "^7.0.0",
+    "tsx": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@prisma/adapter-better-sqlite3": {
+      "optional": true
+    },
+    "@prisma/client": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    },
+    "drizzle-kit": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
+    "prisma": {
+      "optional": true
+    },
+    "tsx": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "schema",
+    "drizzle",
+    "prisma",
+    "codegen",
+    "postgres",
+    "sqlite",
+    "mysql",
+    "eristack"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@internal/test-harness": "workspace:*",
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "better-sqlite3": "^13.2.0",
+    "tsx": "^4.23.16",
+    "@tanstack/intent": "^0.5.7",
+    "@types/node": "^22.15.29",
+    "@types/pg": "^8.11.0",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.14.1",
+    "prisma": "^7.10.1",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
+}

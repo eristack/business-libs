@@ -24,7 +24,11 @@ const { selected } = Route.useSearch();
 const select = (id: string | null) => navigate({ search: (p) => ({ ...p, selected: id ?? undefined }), replace: true });
 
 <MasterDetailLayout
-  master={<ListPageLayout …><Table rows={list.items} selectedId={selected} onRowClick={(r) => select(r.id)} /></ListPageLayout>}
+  master={
+    <ListPageLayout toolbar={null}>
+      <Table rows={list.items} selectedId={selected} onRowClick={(r) => select(r.id)} />
+    </ListPageLayout>
+  }
   detail={selected ? <Detail id={selected} onClose={() => select(null)} /> : <p>Select a record</p>}
 />
 ```

@@ -3,9 +3,24 @@
     "pageLabel": "Blog",
     "title": "Tulisan.",
     "subtitle": "Artikel panjang untuk tim yang menilai @eristack — bukan kebisingan changelog.",
+    "postCount": "{count, plural, =0 {Belum ada artikel} other {# artikel}}",
     "readMore": "Baca artikel",
     "backToBlog": "Kembali ke blog",
     "englishOnly": "Hanya bahasa Inggris",
-    "empty": "Belum ada artikel."
+    "empty": "Belum ada artikel.",
+    "allTags": "Semua",
+    "tagFilterLabel": "Filter menurut tag",
+    "filteredEmpty": "Tidak ada artikel dengan tag “{tag}”.",
+    "clearFilter": "Hapus filter",
+    "minRead": "{minutes} menit baca",
+    "onThisPage": "Di halaman ini",
+    "copyLink": "Salin tautan",
+    "copied": "Tersalin",
+    "previousPost": "Sebelumnya",
+    "nextPost": "Berikutnya",
+    "relatedPosts": "Artikel terkait",
+    "postNavLabel": "Navigasi artikel",
+    "breadcrumbLabel": "Jejak navigasi",
+    "breadcrumbBlog": "Blog"
   }
 }

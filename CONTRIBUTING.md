@@ -38,6 +38,8 @@ Layers (lower never imports higher): primitive → registries → capability →
 | `node tooling/checks/mapping.mjs` | Validates `planning/reorg/mapping.yaml` against every package's `exports` |
 | `pnpm sync` | Regenerate every committed artifact: docs `_meta.json`, README package table, ai-knowledge catalog + `knowledge/` → `docs/` copies, `AGENTS.md` skill map. `pnpm sync --check` fails on drift. |
 | `pnpm test:integration` | Drizzle sqlite integration suites only |
+| `node packages/groups/schema/dist/cli.js generate --cwd packages/groups/<pkg>` | Regenerate that package's Drizzle tables and Prisma fragments after editing `schema/*.schema.ts`. Never hand-edit generated files; `pnpm check` fails on drift. |
+| `ERISTACK_PRISMA_TEST_PG_URL=postgres://localhost:5432/<scratch-db> pnpm --filter <pkg> exec vitest run prisma` | Runs a package's Prisma integration suites on real Postgres (one throwaway schema per test client) instead of SQLite. CI sets it (Postgres service) for the whole `pnpm check`, which then also runs the schema parity check. Locally, export it before `pnpm check` to do the same. |
 | `pnpm changeset` | Add a release note |
 | `pnpm --filter @eristack/<name> test` | One package |
 
@@ -91,6 +93,19 @@ Same branch, nothing deferred:
 | Recipe; rows in `package-relationships.md` and `upgrading.md` | `packages/ai/ai-knowledge/knowledge/` |
 | Site entry, home ecosystem tech, marketing copy if headline | `apps/web/src/lib/site.ts`, `ecosystem-content.ts`, `marketing-content.ts` |
 | `pnpm sync`, changeset (`minor` for the first release `0.0.0 → 0.1.0`, `patch` after) | — |
+
+### Adding a library table (schema-first)
+
+For packages that ship Drizzle + Prisma adapters:
+
+1. **Define** — add or extend `packages/groups/<pkg>/schema/<area>.schema.ts` with `defineTable` / `defineTableSet` (`@eristack/schema/db`).
+2. **Configure** — `eristack-schema.config.ts` points at Drizzle `tables.generated.ts` and Prisma `*.{postgresql,sqlite}.prisma` outputs.
+3. **Generate** — `pnpm exec eristack-schema generate --cwd packages/groups/<pkg>`; commit generated files; adapters thin-re-export (public names unchanged).
+4. **Check** — `pnpm exec eristack-schema check --workspace --root .` (part of `pnpm check`); fix drift before merge.
+5. **Parity** — when Postgres fragments change, `eristack-schema parity --url "$ERISTACK_PRISMA_TEST_PG_URL"` must stay green in CI.
+6. **Hand-write** only injected columns (`moneyAmountColumn`, `qupsLineColumns`, …), app domain tables, or IR features the generator does not support — document why.
+
+Guide: `packages/ai/ai-knowledge/knowledge/schema-first-tables.md`.
 
 ## Commits
 

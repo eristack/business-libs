@@ -140,6 +140,18 @@
         "default": "./dist/rbac/drizzle/index.cjs"
       }
     },
+    "./rbac/prisma": {
+      "import": {
+        "types": "./dist/rbac/prisma/index.d.ts",
+        "default": "./dist/rbac/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/rbac/prisma/index.d.ts",
+        "default": "./dist/rbac/prisma/index.cjs"
+      }
+    },
+    "./rbac/prisma/schema.postgresql.prisma": "./prisma/rbac.postgresql.prisma",
+    "./rbac/prisma/schema.sqlite.prisma": "./prisma/rbac.sqlite.prisma",
     "./rbac/express": {
       "import": {
         "types": "./dist/rbac/express/index.d.ts",
@@ -200,6 +212,18 @@
         "default": "./dist/jwt-auth/drizzle/index.cjs"
       }
     },
+    "./jwt-auth/prisma": {
+      "import": {
+        "types": "./dist/jwt-auth/prisma/index.d.ts",
+        "default": "./dist/jwt-auth/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/jwt-auth/prisma/index.d.ts",
+        "default": "./dist/jwt-auth/prisma/index.cjs"
+      }
+    },
+    "./jwt-auth/prisma/schema.postgresql.prisma": "./prisma/jwt-auth.postgresql.prisma",
+    "./jwt-auth/prisma/schema.sqlite.prisma": "./prisma/jwt-auth.sqlite.prisma",
     "./jwt-auth/rest": {
       "import": {
         "types": "./dist/jwt-auth/rest/index.d.ts",
@@ -320,6 +344,18 @@
         "default": "./dist/oauth/drizzle/index.cjs"
       }
     },
+    "./oauth/prisma": {
+      "import": {
+        "types": "./dist/oauth/prisma/index.d.ts",
+        "default": "./dist/oauth/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/oauth/prisma/index.d.ts",
+        "default": "./dist/oauth/prisma/index.cjs"
+      }
+    },
+    "./oauth/prisma/schema.postgresql.prisma": "./prisma/oauth.postgresql.prisma",
+    "./oauth/prisma/schema.sqlite.prisma": "./prisma/oauth.sqlite.prisma",
     "./oauth/rest": {
       "import": {
         "types": "./dist/oauth/rest/index.d.ts",
@@ -374,6 +410,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -407,20 +444,21 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@noble/hashes": "^1.8.0",
-    "jose": "^6.0.11"
+    "@noble/hashes": "^2.5.1",
+    "jose": "^6.3.1"
   },
   "peerDependencies": {
-    "@nestjs/common": "^10.0.0 || ^11.0.0",
-    "@nestjs/core": "^10.0.0 || ^11.0.0",
-    "express": "^4.0.0 || ^5.0.0",
-    "react": "^18.0.0 || ^19.0.0",
-    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "@eristack/prisma": "^0.1.0",
+    "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
+    "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "zod": "^4.0.0",
-    "@eristack/primitives": "^0.1.0"
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0 || ^0.45.0",
+    "express": "^4.0.0 || ^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "@nestjs/common": {
@@ -452,33 +490,39 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
-    "@tanstack/intent": "^0.3.6",
-    "@types/node": "^22.15.29",
-    "tsup": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "^4.1.10",
-    "@nestjs/common": "^11.0.12",
-    "@nestjs/core": "^11.0.12",
-    "@nestjs/testing": "^11.2.14",
-    "@types/express": "^5.0.1",
-    "@types/react": "^19.0.12",
-    "express": "^5.1.0",
-    "react": "^19.0.0",
-    "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2",
-    "supertest": "^7.1.0",
-    "@types/supertest": "^6.0.3",
-    "drizzle-orm": "^0.44.0",
+    "@eristack/schema": "workspace:*",
+    "@eristack/prisma": "workspace:*",
+    "@eristack/primitives": "workspace:*",
+    "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",
-    "@types/better-sqlite3": "^7.6.13",
-    "better-sqlite3": "^11.10.0",
+    "@nestjs/common": "^12.7.3",
+    "@nestjs/core": "^12.7.3",
+    "@nestjs/testing": "^12.7.3",
+    "@tanstack/intent": "^0.5.7",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "zod": "^4.4.3",
-    "@eristack/runtime": "workspace:*",
-    "@eristack/primitives": "workspace:*"
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.3.4",
+    "@types/supertest": "^7.2.1",
+    "better-sqlite3": "^13.2.0",
+    "pg": "^8.16.3",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.3.2",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   }
 }

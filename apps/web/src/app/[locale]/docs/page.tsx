@@ -10,7 +10,9 @@ import {
   packageDisplayTitle,
 } from "@/lib/site-data";
 import { LayerChip } from "@/components/ui/layer-chip";
+import { DocsHubSpotlight } from "@/components/docs/docs-hub-spotlight";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PackageVersion } from "@/components/ui/package-version";
 
 type DocsHubPageProps = {
   params: Promise<{ locale: string }>;
@@ -31,6 +33,7 @@ export default async function DocsHubPage({ params }: DocsHubPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("docsHub");
+  const tc = await getTranslations("common");
   const docPackages = getDocPackages();
 
   return (
@@ -41,6 +44,8 @@ export default async function DocsHubPage({ params }: DocsHubPageProps) {
         lede={t("lede")}
         size="xl"
       />
+
+      <DocsHubSpotlight />
 
       <section className="pb-16">
         <Container>
@@ -62,7 +67,7 @@ export default async function DocsHubPage({ params }: DocsHubPageProps) {
                       <CardHeader className="gap-3 p-5 pb-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <LayerChip pkg={sitePkg} />
-                          <span className="type-data text-muted">v{release.version}</span>
+                          <PackageVersion version={release.version} newLabel={tc("packageNew")} />
                         </div>
                         <CardTitle className="text-base">
                           <Link

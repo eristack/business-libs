@@ -80,9 +80,18 @@ export type CreateBackseatOptions = {
   idFactory?: () => string;
 };
 
+export type {
+  BackseatChangeEvent,
+  BackseatChangeEventType,
+  BackseatChangeListener,
+} from "./change-events.js";
+
 export type Backseat = {
   store: BackseatStore;
   baseUrl: string;
+  /** Primary key field for a registered CRUD collection (defaults to `id`). */
+  idFieldForCollection(collection: string): string;
+  subscribe(listener: import("./change-events.js").BackseatChangeListener): () => void;
   registerCollection(
     name: string,
     options?: BackseatCollectionOptions,

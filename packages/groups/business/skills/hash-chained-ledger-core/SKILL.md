@@ -27,15 +27,13 @@ Do **not** default to `createMemoryLedgerStore` in apps (Vercel-unsafe).
 ## Testing / tamper recipes
 
 ```ts
-import {
-  createMemoryLedgerStore,
-  tamperHclClosingBalance,
-} from "@eristack/business/hash-chained-ledger/testing";
+import { setupHclSqlite, tamperHclClosingBalance } from "@eristack/business/hash-chained-ledger/testing";
 
-const store = createMemoryLedgerStore();
-// … append entries …
-await tamperHclClosingBalance(store, chainId, 0, "999"); // verify must fail
+const { sqlite, ledger } = setupHclSqlite();
+const chainId = "demo";
+await ledger.append({ chainId, openingBalance: "0", inAmount: "10", entryType: "test", entryTypeId: "e1" });
+tamperHclClosingBalance(sqlite, chainId, 0, "999"); // verify must fail
 ```
 
-Batch appends should share one DB transaction in production — see [hashing.md](../docs/hashing.md) § batch semantics.
+Batch appends should share one DB transaction in production — see [hashing.md](../../docs/hash-chained-ledger/hashing.md) § batch semantics.
 

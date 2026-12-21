@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Markdown, stripDuplicateLeadingH1 } from "@/components/markdown";
 import { DocsBreadcrumbs } from "@/components/docs/docs-breadcrumbs";
+import { DocsPackageSpotlight } from "@/components/docs/docs-package-spotlight";
 import { DocsOnThisPage } from "@/components/docs/docs-on-this-page";
 import { DocsPager } from "@/components/docs/docs-pager";
 import { Specimen } from "@/components/ui/specimen";
@@ -28,6 +29,7 @@ import {
   packageDisplayTitle,
   type SiteNavGroup,
 } from "@/lib/site-data";
+import { packageVersionForMeta } from "@/components/ui/package-version";
 
 type DocsPackageIndexProps = {
   locale: AppLocale;
@@ -50,6 +52,7 @@ export async function DocsPackageIndex({
 }: DocsPackageIndexProps) {
   const t = await getTranslations("docsArticle");
   const tp = await getTranslations("docsPackage");
+  const tc = await getTranslations("common");
   const pkg = getPackage(packageSlug)!;
   const release = getPackageRelease(pkg);
   const body = stripDuplicateLeadingH1(content, title);
@@ -81,7 +84,11 @@ export async function DocsPackageIndex({
             </p>
           ) : null}
           <div className="mt-6 type-data flex flex-wrap items-center gap-x-4 gap-y-2 text-muted">
-            <span>{tp("metaVersion", { version: release.version })}</span>
+            <span>
+              {tp("metaVersion", {
+                version: packageVersionForMeta(release.version, tc("packageNew")),
+              })}
+            </span>
             <span aria-hidden>·</span>
             <span>{tp("metaPages", { count: pkg.docPages.length })}</span>
             {pkg.skills.length > 0 ? (
@@ -118,6 +125,8 @@ export async function DocsPackageIndex({
           copy
           className="mt-10"
         />
+
+        <DocsPackageSpotlight packageSlug={packageSlug} />
 
         {folderGroups.length > 0 ? (
           <section className="mt-12">

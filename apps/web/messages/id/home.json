@@ -2,9 +2,10 @@
   "home": {
     "sections": {
       "problem": "01 / Masalahnya",
-      "targets": "02 / Standar yang kami pegang",
-      "packages": "03 / Package",
-      "agents": "04 / Untuk agent"
+      "schemaOnce": "02 / Definisikan sekali",
+      "targets": "03 / Standar yang kami pegang",
+      "packages": "04 / Package",
+      "agents": "05 / Untuk agent"
     },
     "hero": {
       "eyebrow": "Open source / TypeScript / oleh Erista",
@@ -30,6 +31,18 @@
       "skills": "agent skill",
       "footnote": "Dibuat dari repositori pada setiap build."
     },
+    "schemaOnce": {
+      "title": "Definisikan tabel sekali. Hasilkan Drizzle dan Prisma dari sumber yang sama.",
+      "body": "Tabel library di package @eristack dideskripsikan lewat IR TypeScript, lalu dikomit sebagai modul hasil generate. Pilih Drizzle untuk aplikasi query-first atau Prisma untuk ORM-first — tipe kolom Postgres selaras; MySQL hanya Drizzle. UUID v7 adalah default id pada tabel hasil generate (inline di Drizzle, @default(uuid(7)) di Prisma); idColumn bisa mengganti.",
+      "defineCaption": "Definisi (widgets.schema.ts)",
+      "drizzleCaption": "Drizzle (cuplikan PostgreSQL)",
+      "prismaCaption": "Prisma (fragment postgresql)",
+      "footnote": "CI menjalankan eristack-schema check, parity Postgres langsung bila ERISTACK_PRISMA_TEST_PG_URL disetel, dan parity --sqlite agar Drizzle dan Prisma berbagi byte timestamp dan id yang identik di SQLite. Adapter better-sqlite3 kustom harus memakai timestampFormat: \"unixepoch-ms\" (openPrisma sudah melakukannya).",
+      "checkCaption": "Generate, lalu verifikasi",
+      "schemaDocs": "Panduan @eristack/schema",
+      "prismaDocs": "Panduan @eristack/prisma",
+      "blogLink": "Baca artikel"
+    },
     "problem": {
       "title": "Setiap tim ERP membangun ulang matematika ledger yang sama.",
       "body": "Pembulatan yang meleset satu sen. Refresh token yang tidak pernah dirotasi. Document number yang bentrok. Agent menyalin literal float dari Stack Overflow. Bugnya terasa familiar karena kodenya juga familiar.",
@@ -47,7 +60,7 @@
       },
       "reliable": {
         "title": "Andal",
-        "description": "Drizzle dan database nyata secara default, integration test nyata, ledger hash-chained di mana audit penting."
+        "description": "Drizzle di Postgres secara default (store Prisma saudara jika Anda memakai PrismaClient), tabel didefinisikan sekali di @eristack/schema dengan cek drift dan parity Postgres di CI, ledger hash-chained di mana audit penting."
       },
       "boundaries": {
         "title": "Batas jelas",
@@ -69,7 +82,7 @@
       "llmsLink": "llms.txt"
     },
     "closing": {
-      "sectionLabel": "05 / Kerja sama dengan kami",
+      "sectionLabel": "06 / Kerja sama dengan kami",
       "title": "Ingin standar perawatan ini di produk Anda?",
       "sponsorLink": "Sponsor atau kontribusi"
     }

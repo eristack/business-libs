@@ -14,7 +14,7 @@ Core `@eristack/primitives/money` is framework-free. **Adapters** are optional s
 | **HTTP frameworks** | Same wire shape on `req.body` / DTO params | [Express](./express.md) · [Nest](./nest.md) |
 | **Browser fetch** | Revive JSON → `Money` after HTTP | [Client](./client.md) |
 | **TanStack Form** | String `{ currency, amount }` in field state | [React](./react.md) |
-| **App SQL tables** | Flat `*_amount` + `currency` columns | [Drizzle](./drizzle.md) |
+| **App SQL tables** | Flat `*_amount` + `currency` columns | [Drizzle](./drizzle.md) · [Prisma](./prisma.md) |
 | **Hash-chained ledger** | Decimal **text** inside hashed payloads | Core + dependent packages — **not** Drizzle numeric |
 
 Wire rules: [serialization](./serialization.md). Core math: [getting started](./getting-started.md).
@@ -25,6 +25,7 @@ Wire rules: [serialization](./serialization.md). Core math: [getting started](./
 @eristack/primitives/money                         core — Money, round, allocate, FX, moneyToJSON
         │
         ├── /drizzle                    SQL columns, pack/unpack, naming config
+        ├── /prisma                     Prisma field lines + to/from row codecs
         ├── /rest                       parseMoneyJSON / serializeMoney (no router)
         ├── /zod                        Zod 4 schemas (peer zod ^4)
         ├── /express                    readMoney / sendMoney → /rest

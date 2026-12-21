@@ -1,0 +1,37 @@
+{
+  "index": "Overview",
+  "pages": [
+    "index",
+    "getting-started",
+    "cli",
+    "parity",
+    "model",
+    "tables",
+    "prisma-generator",
+    "errors",
+    "ir",
+    "drizzle-generator"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "index",
+        "getting-started"
+      ]
+    },
+    {
+      "label": "Guides",
+      "pages": [
+        "cli",
+        "parity",
+        "model",
+        "tables",
+        "prisma-generator",
+        "errors",
+        "ir",
+        "drizzle-generator"
+      ]
+    }
+  ]
+}

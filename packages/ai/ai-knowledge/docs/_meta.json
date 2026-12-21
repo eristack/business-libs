@@ -26,6 +26,7 @@
     "recipes",
     "print-layout-default-vs-document",
     "drizzle-app-database",
+    "schema-first-tables",
     "tiga-sekawan-3ss-adoption",
     "collection-declaration-horizon-b"
   ],
@@ -73,6 +74,7 @@
       "pages": [
         "print-layout-default-vs-document",
         "drizzle-app-database",
+        "schema-first-tables",
         "tiga-sekawan-3ss-adoption",
         "collection-declaration-horizon-b"
       ]

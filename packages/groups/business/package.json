@@ -30,6 +30,18 @@
         "default": "./dist/doc-number/drizzle/index.cjs"
       }
     },
+    "./doc-number/prisma": {
+      "import": {
+        "types": "./dist/doc-number/prisma/index.d.ts",
+        "default": "./dist/doc-number/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/doc-number/prisma/index.d.ts",
+        "default": "./dist/doc-number/prisma/index.cjs"
+      }
+    },
+    "./doc-number/prisma/schema.sqlite.prisma": "./prisma/doc-number.sqlite.prisma",
+    "./doc-number/prisma/schema.postgresql.prisma": "./prisma/doc-number.postgresql.prisma",
     "./doc-number/rest": {
       "import": {
         "types": "./dist/doc-number/rest/index.d.ts",
@@ -130,6 +142,18 @@
         "default": "./dist/financial-ledger/drizzle/index.cjs"
       }
     },
+    "./financial-ledger/prisma": {
+      "import": {
+        "types": "./dist/financial-ledger/prisma/index.d.ts",
+        "default": "./dist/financial-ledger/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/financial-ledger/prisma/index.d.ts",
+        "default": "./dist/financial-ledger/prisma/index.cjs"
+      }
+    },
+    "./financial-ledger/prisma/schema.sqlite.prisma": "./prisma/hash-chained-ledger.sqlite.prisma",
+    "./financial-ledger/prisma/schema.postgresql.prisma": "./prisma/hash-chained-ledger.postgresql.prisma",
     "./financial-ledger/testing": {
       "import": {
         "types": "./dist/financial-ledger/testing/index.d.ts",
@@ -160,6 +184,18 @@
         "default": "./dist/qups/drizzle/index.cjs"
       }
     },
+    "./qups/prisma": {
+      "import": {
+        "types": "./dist/qups/prisma/index.d.ts",
+        "default": "./dist/qups/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/qups/prisma/index.d.ts",
+        "default": "./dist/qups/prisma/index.cjs"
+      }
+    },
+    "./qups/prisma/schema.sqlite.prisma": "./prisma/qups.sqlite.prisma",
+    "./qups/prisma/schema.postgresql.prisma": "./prisma/qups.postgresql.prisma",
     "./qups/testing": {
       "import": {
         "types": "./dist/qups/testing/index.d.ts",
@@ -200,6 +236,18 @@
         "default": "./dist/stock-movement/drizzle/index.cjs"
       }
     },
+    "./stock-movement/prisma": {
+      "import": {
+        "types": "./dist/stock-movement/prisma/index.d.ts",
+        "default": "./dist/stock-movement/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/stock-movement/prisma/index.d.ts",
+        "default": "./dist/stock-movement/prisma/index.cjs"
+      }
+    },
+    "./stock-movement/prisma/schema.sqlite.prisma": "./prisma/hash-chained-ledger.sqlite.prisma",
+    "./stock-movement/prisma/schema.postgresql.prisma": "./prisma/hash-chained-ledger.postgresql.prisma",
     "./stock-movement/testing": {
       "import": {
         "types": "./dist/stock-movement/testing/index.d.ts",
@@ -240,6 +288,18 @@
         "default": "./dist/valuations/drizzle/index.cjs"
       }
     },
+    "./valuations/prisma": {
+      "import": {
+        "types": "./dist/valuations/prisma/index.d.ts",
+        "default": "./dist/valuations/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/valuations/prisma/index.d.ts",
+        "default": "./dist/valuations/prisma/index.cjs"
+      }
+    },
+    "./valuations/prisma/schema.sqlite.prisma": "./prisma/valuations.sqlite.prisma",
+    "./valuations/prisma/schema.postgresql.prisma": "./prisma/valuations.postgresql.prisma",
     "./valuations/testing": {
       "import": {
         "types": "./dist/valuations/testing/index.d.ts",
@@ -270,6 +330,18 @@
         "default": "./dist/hash-chained-ledger/drizzle/index.cjs"
       }
     },
+    "./hash-chained-ledger/prisma": {
+      "import": {
+        "types": "./dist/hash-chained-ledger/prisma/index.d.ts",
+        "default": "./dist/hash-chained-ledger/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/hash-chained-ledger/prisma/index.d.ts",
+        "default": "./dist/hash-chained-ledger/prisma/index.cjs"
+      }
+    },
+    "./hash-chained-ledger/prisma/schema.sqlite.prisma": "./prisma/hash-chained-ledger.sqlite.prisma",
+    "./hash-chained-ledger/prisma/schema.postgresql.prisma": "./prisma/hash-chained-ledger.postgresql.prisma",
     "./hash-chained-ledger/testing": {
       "import": {
         "types": "./dist/hash-chained-ledger/testing/index.d.ts",
@@ -324,6 +396,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -352,24 +425,21 @@
   },
   "peerDependencies": {
     "@eristack/access": "^0.1.0",
-    "@internal/test-harness": "^0.0.0",
-    "better-sqlite3": "^9.0.0 || ^10.0.0 || ^11.0.0",
+    "@eristack/prisma": "^0.1.0",
+    "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
-    "@nestjs/common": "^10.0.0 || ^11.0.0",
-    "@nestjs/core": "^10.0.0 || ^11.0.0",
+    "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "better-sqlite3": "^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0 || ^0.45.0",
     "express": "^4.0.0 || ^5.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "zod": "^4.0.0",
-    "@eristack/primitives": "^0.1.0"
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "@eristack/access": {
-      "optional": true
-    },
-    "@internal/test-harness": {
       "optional": true
     },
     "better-sqlite3": {
@@ -404,34 +474,40 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/schema": "workspace:*",
     "@eristack/access": "workspace:*",
+    "@eristack/prisma": "workspace:*",
+    "@eristack/primitives": "workspace:*",
     "@eristack/runtime": "workspace:*",
     "@internal/test-harness": "workspace:*",
-    "@nestjs/common": "^11.0.12",
-    "@nestjs/core": "^11.0.12",
-    "@tanstack/intent": "^0.3.6",
+    "@nestjs/common": "^12.7.3",
+    "@nestjs/core": "^12.7.3",
+    "@tanstack/intent": "^0.5.7",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "@types/better-sqlite3": "^7.6.13",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.1",
     "@types/node": "^22.15.29",
-    "@types/react": "^19.0.12",
-    "@types/supertest": "^6.0.3",
-    "better-sqlite3": "^11.10.0",
-    "drizzle-orm": "^0.44.0",
-    "express": "^5.1.0",
-    "react": "^19.0.0",
+    "@types/react": "^19.3.4",
+    "@types/supertest": "^7.2.1",
+    "better-sqlite3": "^13.2.0",
+    "pg": "^8.16.3",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "supertest": "^7.1.0",
+    "supertest": "^7.3.2",
     "tsup": "catalog:",
     "typescript": "catalog:",
-    "vitest": "^4.1.10",
-    "zod": "^4.4.3",
-    "@eristack/primitives": "workspace:*"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   },
   "license": "MIT"
 }

@@ -41,6 +41,38 @@ Returns a `Backseat` instance.
 | `handlers` | Map of collection → `CrudHandlers` |
 | `actions` | Map of action name → handler |
 | `store` | Underlying `BackseatStore` |
+| `subscribe(listener)` | Engine change notifications — returns unsubscribe |
+| `idFieldForCollection(name)` | Registered CRUD `idField` (default `id`) |
+
+### `BackseatChangeEvent`
+
+| Field | Description |
+| --- | --- |
+| `collection` | Store collection name |
+| `type` | `insert` \| `update` \| `delete` \| `reset` \| `seed` |
+| `id` | Document id when applicable |
+
+---
+
+## `@eristack/backseat/db`
+
+| Export | Description |
+| --- | --- |
+| `backseatCollectionOptions({ backseat, collection, getKey?, syncMode? })` | TanStack DB `CollectionConfig` with custom sync + mutation handlers |
+| `queryBackseatCollectionOptions({ backseat, collection, queryClient, ... })` | `@tanstack/query-db-collection` adapter + engine invalidation |
+| `createBackseatDb(backseat, configs)` | `{ collections, preloadAll(), cleanup() }` |
+
+---
+
+## `@eristack/backseat/db/react`
+
+Re-exports `useLiveQuery`, query helpers (`eq`, `and`, …), plus `BackseatDbProvider`, `useBackseatDb`, `useBackseatCollection`.
+
+---
+
+## `@eristack/backseat/devtools-plugin`
+
+`backseatDevtoolsPlugin(backseat)` → TanStack Devtools plugin rendering `<BackseatDevtools />`.
 
 ---
 

@@ -21,7 +21,7 @@ It owns **which grid is active**, **which cell is active**, and **whether that c
 - xlsx / csv download — `@eristack/files/spreadsheet-render`.
 - Remote list queries, filters, sorting, paging — `@eristack/runtime/data-grid`.
 - QUPS quantity / price / subtotal math — `@eristack/business/qups` via `@eristack/ui/line-grid`.
-- Row virtualization, undo/redo, multi-cell drag selection, clipboard ranges, formulas, a Select/combobox implementation, persistence. The app (or a later package) owns these.
+- Undo/redo, multi-cell drag selection, clipboard ranges, formulas, a Select/combobox implementation, persistence. Row virtualization is optional — see [TanStack Virtual](#tanstack-virtual).
 
 ## Install
 
@@ -120,6 +120,46 @@ pnpm dlx @tanstack/intent@latest load @eristack/ui#spreadsheet-operator-adapters
 ```
 
 Recipes: `spreadsheet-keyboard-operator`, `erp-ui-shell`. Canonical UI guide: `@eristack/ai-knowledge#ui-package-stack`.
+
+## TanStack Virtual
+
+Large line tables (thousands of rows) can virtualize the body while keeping keyboard navigation:
+
+```tsx
+import { useRef } from "react";
+import { SpreadsheetGridIdProvider, SpreadsheetNavCell, SpreadsheetScopeProvider, useSpreadsheetGrid } from "@eristack/ui/spreadsheet-operator/react";
+import { useVirtualGridRows, VirtualRows } from "@eristack/ui/spreadsheet-operator/react/virtual";
+
+function BigLinesBody({ descriptor, rowCount }: { descriptor: GridDescriptor; rowCount: number }) {
+  const parentRef = useRef<HTMLDivElement>(null);
+  const { gridProps } = useSpreadsheetGrid(descriptor);
+  const { virtualRows, totalSize } = useVirtualGridRows({
+    gridId: descriptor.id,
+    rowCount,
+    parentRef,
+    estimateSize: 36,
+    overscan: 8,
+  });
+
+  return (
+    <div ref={parentRef} style={{ maxHeight: 480, overflow: "auto" }} {...gridProps}>
+      <SpreadsheetGridIdProvider gridId={descriptor.id}>
+        <VirtualRows virtualRows={virtualRows} totalSize={totalSize}>
+          {(row) => (
+            <div role="row" style={{ display: "flex" }}>
+              <SpreadsheetNavCell address={{ row: row.index, col: 0 }}>…</SpreadsheetNavCell>
+            </div>
+          )}
+        </VirtualRows>
+      </SpreadsheetGridIdProvider>
+    </div>
+  );
+}
+
+// Example: rowCount={10_000} with editable cells — arrow keys scroll the active row into view.
+```
+
+Peer: `@tanstack/react-virtual`. [TanStack integrations](../tanstack-integrations.md).
 
 ## Next
 

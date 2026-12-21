@@ -21,11 +21,30 @@ Two configs per app, one schema file, zero drift in env names and output folders
 
 ```ts
 // drizzle.config.ts
-export default defineConfig(eristackProdPostgresConfig("./src/db/schema.ts"));   // postgresql, DATABASE_URL, ./drizzle/pg
+import { defineConfig } from "drizzle-kit";
+import { eristackProdPostgresConfig } from "@eristack/drizzle/kit-helpers";
+
+export default defineConfig(eristackProdPostgresConfig("./src/db/schema.ts"));
+```
+
+```ts
 // drizzle.config.test.ts
-export default defineConfig(eristackTestSqliteConfig("./src/db/schema.ts"));     // sqlite, SQLITE_URL, ./drizzle/sqlite
-// custom
-defineEristackDrizzleConfig({ dialect: "postgresql", schema, out, dbCredentialsEnv: "REPORTING_DATABASE_URL", migrationsFolder });
+import { defineConfig } from "drizzle-kit";
+import { eristackTestSqliteConfig } from "@eristack/drizzle/kit-helpers";
+
+export default defineConfig(eristackTestSqliteConfig("./src/db/schema.ts"));
+```
+
+```ts
+import { defineEristackDrizzleConfig } from "@eristack/drizzle/kit-helpers";
+
+defineEristackDrizzleConfig({
+  dialect: "postgresql",
+  schema,
+  out,
+  dbCredentialsEnv: "REPORTING_DATABASE_URL",
+  migrationsFolder,
+});
 ```
 
 ## Checklist

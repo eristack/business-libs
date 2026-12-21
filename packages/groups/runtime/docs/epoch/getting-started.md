@@ -54,14 +54,24 @@ Wrap `createEpoch` with `withEpochStaleLogging` when you want structured logs on
 ## Drizzle (production default)
 
 ```ts
-import { createEpoch, createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
+import { createEpoch } from "@eristack/runtime/epoch";
+import { createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
 
 const tables = createEpochTables("pgsql", "epoch");
 const store = createDrizzleEpochStore({ db, tables });
 const epoch = createEpoch({ store });
 ```
 
-Table: `{prefix}_counters` — `scope` PK, `value` integer, `updated_at`.
+Table: `{prefix}_counters` — `scope` PK, `value` integer, `updated_at`. Canonical definition: `schema/epoch.schema.ts` (run `eristack-schema generate` in this package after edits).
+
+### Prisma
+
+```bash
+pnpm exec eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.sqlite.prisma
+pnpm exec eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.postgresql.prisma --provider postgresql
+```
+
+`createPrismaEpochStore` maps Prisma `DateTime` ↔ ISO at the store boundary.
 
 **After any mutation that invalidates a scope:**
 

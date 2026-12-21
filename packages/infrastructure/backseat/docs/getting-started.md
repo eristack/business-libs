@@ -1,19 +1,61 @@
 ---
 title: Getting started
-description: Wire Backseat into a React + TanStack Query app
+description: Wire Backseat with TanStack DB (and optional classic Query hooks)
 ---
 
 # Getting started
 
 End-to-end setup for a frontend-first document prototype.
 
-## Install
+## Install (TanStack DB)
 
 ```bash
-pnpm add @eristack/backseat @tanstack/react-query react
+pnpm add @eristack/backseat @tanstack/db @tanstack/react-db react
 ```
 
-Subpaths (`/store`, `/react`, `/seeds`) ship from the same package — no extra install.
+Subpaths (`/db`, `/db/react`, `/store`, `/react`, `/seeds`) ship from the same package.
+
+See the full guide: [TanStack DB](./tanstack-db.md).
+
+### Minimal TanStack DB stack
+
+```ts
+import { createBackseat } from "@eristack/backseat";
+import { createIndexedDbBackseatStore } from "@eristack/backseat/store";
+import { backseatCollectionOptions, createBackseatDb } from "@eristack/backseat/db";
+import { createErpDemoSnapshot } from "@eristack/backseat/seeds";
+
+export const api = createBackseat({
+  store: createIndexedDbBackseatStore({ dbName: "demo-erp" }),
+  baseUrl: "/api",
+  seed: createErpDemoSnapshot,
+  collections: { products: {}, partners: {} },
+});
+
+export const db = createBackseatDb(api, {
+  products: backseatCollectionOptions({ backseat: api, collection: "products" }),
+  partners: backseatCollectionOptions({ backseat: api, collection: "partners" }),
+});
+```
+
+```tsx
+import { BackseatProvider } from "@eristack/backseat/react";
+import { BackseatDbProvider } from "@eristack/backseat/db/react";
+
+<BackseatProvider backseat={api}>
+  <BackseatDbProvider db={db}>
+    <App />
+  </BackseatDbProvider>
+</BackseatProvider>
+```
+
+## Classic TanStack Query hooks
+
+Optional peer — use when you are not adopting collections yet.
+
+```bash
+pnpm add @tanstack/react-query
+```
 
 ## Recommended file layout
 

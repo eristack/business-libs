@@ -3,6 +3,7 @@
  * Post-build guard (run after `pnpm build`):
  * 1. Every package.json "exports" target file exists on disk.
  * 2. Every @eristack/* subpath import in workspace source is declared on the target package.
+ * 3. No built CommonJS file has an empty `import.meta` (it throws on require; set tsup `shims`).
  *
  * Prevents shipping npm tarballs where spine packages import e.g.
  * @eristack/backseat/adapters but the export map omits ./adapters (Vite pre-bundle failure).
@@ -142,13 +143,27 @@ function main() {
     if (tsupSubpaths) {
       for (const sub of exportKeys) {
         if (sub === ".") continue;
-        // Static assets (tokens.css, JSON) are shipped from src/ — no tsup entry expected.
-        if (/\.(css|json)$/.test(sub)) continue;
+        // Static assets (tokens.css, JSON, .prisma fragments) are shipped from src/ — no tsup entry expected.
+        if (/\.(css|json|prisma)$/.test(sub)) continue;
         if (!tsupSubpaths.includes(sub)) {
           errors.push(
             `${pkg.name}: package.json exports ${sub} but tsup.config.ts has no matching entry (add src/${sub.slice(2)}/index.ts or src/${sub.slice(2)}.ts)`,
           );
         }
+      }
+    }
+  }
+
+  for (const pkg of packages) {
+    const dist = path.join(pkg.pkgDir, "dist");
+    if (!fs.existsSync(dist)) continue;
+    for (const rel of fs.readdirSync(dist, { recursive: true })) {
+      if (!String(rel).endsWith(".cjs")) continue;
+      const text = fs.readFileSync(path.join(dist, String(rel)), "utf8");
+      if (/\b(?:var|const|let) import_meta\d* = \{\};/.test(text)) {
+        errors.push(
+          `${pkg.name}: dist/${rel} has an empty import.meta — add \`shims: true\` to tsup.config.ts`,
+        );
       }
     }
   }

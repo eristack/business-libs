@@ -2,9 +2,10 @@
   "home": {
     "sections": {
       "problem": "01 / The problem",
-      "targets": "02 / What we hold ourselves to",
-      "packages": "03 / Packages",
-      "agents": "04 / For agents"
+      "schemaOnce": "02 / Define once",
+      "targets": "03 / What we hold ourselves to",
+      "packages": "04 / Packages",
+      "agents": "05 / For agents"
     },
     "hero": {
       "eyebrow": "Open source / TypeScript / by Erista",
@@ -30,6 +31,18 @@
       "skills": "agent skills",
       "footnote": "Generated from the repository on every build."
     },
+    "schemaOnce": {
+      "title": "Define your tables once. Generate Drizzle and Prisma from the same source.",
+      "body": "Library tables in @eristack packages are described in TypeScript IR, checked into the repo as generated modules. Pick Drizzle for query-first apps or Prisma for ORM-first ones — Postgres column types align; MySQL is Drizzle-only. UUID v7 is the default id on generated tables (inline in Drizzle, @default(uuid(7)) in Prisma); idColumn can override.",
+      "defineCaption": "Definition (widgets.schema.ts)",
+      "drizzleCaption": "Drizzle (PostgreSQL excerpt)",
+      "prismaCaption": "Prisma (postgresql fragment)",
+      "footnote": "CI runs eristack-schema check, live Postgres parity when ERISTACK_PRISMA_TEST_PG_URL is set, and parity --sqlite so Drizzle and Prisma share identical timestamp and id bytes on SQLite. Custom better-sqlite3 adapters should pass timestampFormat: \"unixepoch-ms\" (openPrisma does this for you).",
+      "checkCaption": "Generate, then verify",
+      "schemaDocs": "@eristack/schema guide",
+      "prismaDocs": "@eristack/prisma guide",
+      "blogLink": "Read the post"
+    },
     "problem": {
       "title": "Every ERP team rebuilds the same ledger math.",
       "body": "Rounding that drifts by a cent. Refresh tokens that never rotate. Document numbers that collide. Agents copy float literals from Stack Overflow. The bugs look familiar because the code is familiar.",
@@ -47,7 +60,7 @@
       },
       "reliable": {
         "title": "Reliable",
-        "description": "Drizzle and a real database by default, real integration tests, hash-chained ledgers where audit matters."
+        "description": "Drizzle on Postgres by default (Prisma sibling stores when you prefer PrismaClient), tables defined once in @eristack/schema with CI drift and Postgres parity checks, hash-chained ledgers where audit matters."
       },
       "boundaries": {
         "title": "Clear boundaries",
@@ -69,7 +82,7 @@
       "llmsLink": "llms.txt"
     },
     "closing": {
-      "sectionLabel": "05 / Work with us",
+      "sectionLabel": "06 / Work with us",
       "title": "Want this level of care in your product?",
       "sponsorLink": "Sponsor or contribute"
     }

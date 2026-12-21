@@ -67,6 +67,26 @@ import { FormField, MoneyInput, PercentInput, TimestampWallInput } from "@erista
 - Skill: `pnpm dlx @tanstack/intent@latest load @eristack/ui#form-ui-core`
 - Recipe: `erp-ui-shell`. Money rules: `@eristack/primitives/money#money-adapters` (`createAmountOnlyFieldValidators`).
 
+## TanStack Pacer
+
+Server-driven `SearchableSelect` can debounce `onSearchChange` via optional peer `@tanstack/react-pacer`:
+
+```tsx
+import { SearchableSelectWithDebouncedSearch } from "@eristack/ui/form-ui/pacer";
+
+<SearchableSelectWithDebouncedSearch
+  debounceMs={300}
+  search={q}
+  onSearchChange={setQ}
+  value={value}
+  onValueChange={setValue}
+  options={options}
+  isLoading={isLoading}
+/>
+```
+
+`debounceMs={0}` (default) matches immediate behaviour on core `SearchableSelect`. See [TanStack integrations](../tanstack-integrations.md).
+
 ## Next
 
 - [Getting started](./getting-started.md) — TanStack Form wiring, validators, currency switching, blur-normalisation edge cases, shadcn styling, and testing.

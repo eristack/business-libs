@@ -40,7 +40,10 @@ Frontend-first **fake backend** in the browser — store + router + **your** con
 | `@eristack/runtime/store/express` | `createMapDomainError`, `createErrorCatalog`, `createAsyncHandler` — Horizon B error envelope |
 | `@eristack/runtime/store/nest` | `createDomainErrorExceptionFilter` — same mapping for Nest |
 | `@eristack/backseat/testing` | Memory store; `assertRoutesSnapshotsEqual`, `assertDataGridEnvelope` for API mirror CI |
-| `@eristack/backseat/react` | Provider, hooks, `BackseatDevtools` |
+| `@eristack/backseat/db` | TanStack DB collections (`backseatCollectionOptions`, `createBackseatDb`) — **preferred** |
+| `@eristack/backseat/db/react` | `useLiveQuery`, `BackseatDbProvider`, `useBackseatCollection` |
+| `@eristack/backseat/devtools-plugin` | TanStack Devtools plugin for Backseat panel |
+| `@eristack/backseat/react` | Provider, **classic** Query hooks, `BackseatDevtools` |
 | `@eristack/backseat/seeds` | `createErpDemoBackseat()`, `createErpDemoSnapshot()` |
 | `@eristack/runtime/store/client` | `patchDocumentWithExpectedVersion`, `withExpectedVersion` — optimistic PATCH from TanStack Query cache |
 
@@ -76,7 +79,11 @@ const api = createBackseat({
 
 CRUD collections are optional convenience — not the ceiling.
 
-## TanStack Query
+## TanStack DB
+
+Load `@eristack/backseat#backseat-db` for collections, live queries, and optimistic mutations. Engine `subscribe()` feeds collection sync.
+
+## TanStack Query (classic)
 
 ```ts
 // Handlers
@@ -94,7 +101,7 @@ React hooks: `useBackseatList`, `useBackseatGet`, `useBackseatCreate`, `useBacks
 ## Devtools
 
 ```tsx
-{import.meta.env.DEV ? <BackseatDevtools position="bottom-right" /> : null}
+{process.env.NODE_ENV !== "production" ? <BackseatDevtools position="bottom-right" /> : null}
 ```
 
 Reset, re-seed (`createBackseat({ seed })`), insert JSON docs, export/import snapshot.

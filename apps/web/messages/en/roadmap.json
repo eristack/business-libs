@@ -5,7 +5,8 @@
     "title": "Roadmap.",
     "subtitle": "Direction, not a calendar.",
     "sectionPrinciples": "01 / Principles",
-    "sectionOpenWork": "02 / Open work",
+    "sectionShipped": "02 / Shipped",
+    "sectionOpenWork": "03 / Open work",
     "principlesHeading": "Principles",
     "openWorkHeading": "Open work",
     "principles": {
@@ -14,8 +15,12 @@
         "body": "Money, timestamps, auth, ledgers, and access control before vertical feature packages."
       },
       "drizzle": {
-        "title": "Drizzle-default",
-        "body": "Memory stores are for unit tests and browser demos only."
+        "title": "Schema-first, Drizzle-default",
+        "body": "@eristack/schema defines library tables once; production Postgres uses Drizzle by default with optional Prisma stores on generated fragments (parity verified on Postgres). Memory stores are for unit tests and browser demos only."
+      },
+      "orm": {
+        "title": "Honest ORM choice",
+        "body": "Drizzle or Prisma per app — not both migrators on one database. On SQLite, Drizzle and Prisma share one file with identical physical storage (verified by eristack-schema parity --sqlite). MySQL is Drizzle-only. One ORM still owns migrations per database."
       },
       "onePackage": {
         "title": "One sharp package",
@@ -28,6 +33,14 @@
       "adapters": {
         "title": "Thin adapters",
         "body": "Express, Nest, React, and Drizzle shells over a framework-free core."
+      }
+    },
+    "shipped": {
+      "versionLine": "@eristack/schema {schemaVersion} · @eristack/prisma {prismaVersion}",
+      "blogLink": "Blog: Define your tables once",
+      "schemaPrisma": {
+        "title": "@eristack/schema and Prisma adapter fragments",
+        "body": "Library tables are schema IR with generated Drizzle modules and provider-aware Prisma fragments. UUID v7 is the default primary key; idColumn can override. CI runs eristack-schema check, Postgres live parity, and parity --sqlite so both ORMs read the same bytes on SQLite."
       }
     },
     "openWork": {

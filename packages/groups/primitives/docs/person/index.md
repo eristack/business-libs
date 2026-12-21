@@ -36,7 +36,7 @@ No `@eristack/*` peers.
 ```ts
 import { normalizePerson, formatPersonDisplay, formatPersonSortable } from "@eristack/primitives/person";
 
-const ada = normalizePerson({ name: { given: " Ada ", family: "Lovelace", prefix: "Ms", middle: "" }, gender: "Woman" });
+const ada = normalizePerson({ name: { given: " Ada ", family: "Lovelace", prefix: "Ms", middle: "" }, gender: "woman" });
 // → { name: { given: "Ada", family: "Lovelace", prefix: "Ms" }, gender: "woman" }
 
 formatPersonDisplay(ada);                      // "Ms Ada Lovelace"

@@ -100,6 +100,18 @@
         "default": "./dist/comms/drizzle/index.cjs"
       }
     },
+    "./comms/prisma": {
+      "import": {
+        "types": "./dist/comms/prisma/index.d.ts",
+        "default": "./dist/comms/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/comms/prisma/index.d.ts",
+        "default": "./dist/comms/prisma/index.cjs"
+      }
+    },
+    "./comms/prisma/schema.sqlite.prisma": "./prisma/comms.sqlite.prisma",
+    "./comms/prisma/schema.postgresql.prisma": "./prisma/comms.postgresql.prisma",
     "./comms/rest": {
       "import": {
         "types": "./dist/comms/rest/index.d.ts",
@@ -164,6 +176,7 @@
   "files": [
     "dist",
     "docs",
+    "prisma",
     "README.md",
     "skills",
     "LICENSE"
@@ -192,10 +205,11 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0",
+    "@eristack/prisma": "^0.1.0",
+    "@eristack/primitives": "^0.1.0",
+    "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0 || ^0.45.0",
     "express": "^4.0.0 || ^5.0.0",
-    "zod": "^4.0.0",
-    "@eristack/primitives": "^0.1.0"
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "drizzle-orm": {
@@ -209,24 +223,30 @@
     },
     "@eristack/primitives": {
       "optional": true
+    },
+    "@eristack/prisma": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@eristack/schema": "workspace:*",
+    "@eristack/prisma": "workspace:*",
+    "@eristack/primitives": "workspace:*",
     "@internal/test-harness": "workspace:*",
-    "@tanstack/intent": "^0.3.6",
-    "@types/better-sqlite3": "^7.6.13",
+    "@tanstack/intent": "^0.5.7",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.1",
     "@types/node": "^22.15.29",
-    "@types/supertest": "^6.0.3",
-    "better-sqlite3": "^11.10.0",
-    "drizzle-orm": "^0.44.0",
-    "express": "^5.1.0",
-    "supertest": "^7.1.0",
+    "@types/supertest": "^7.2.1",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.16.3",
+    "express": "^5.3.0",
+    "supertest": "^7.3.2",
     "tsup": "catalog:",
     "typescript": "catalog:",
-    "vitest": "^4.1.10",
-    "zod": "^4.4.3",
-    "@eristack/primitives": "workspace:*"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   },
   "license": "MIT"
 }

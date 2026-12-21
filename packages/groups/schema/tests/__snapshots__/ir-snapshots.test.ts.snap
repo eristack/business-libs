@@ -1,0 +1,337 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TableIR snapshots > doc-number sequence composite unique + default 1`] = `
+{
+  "columns": [
+    {
+      "kind": "id",
+      "nullable": false,
+      "primaryKey": true,
+      "propertyName": "id",
+      "sqlName": "id",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "formatId",
+      "sqlName": "format_id",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 32,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "periodKey",
+      "sqlName": "period_key",
+      "unique": false,
+    },
+    {
+      "default": "",
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "scope",
+      "sqlName": "scope",
+      "unique": false,
+    },
+    {
+      "kind": "int",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "currentValue",
+      "sqlName": "current_value",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "date",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "updatedAt",
+      "sqlName": "updated_at",
+      "unique": false,
+    },
+  ],
+  "indexes": [
+    {
+      "columns": [
+        "formatId",
+        "periodKey",
+        "scope",
+      ],
+      "name": "doc_number_sequences_format_period_scope_uidx",
+      "unique": true,
+    },
+  ],
+  "name": "doc_number_sequences",
+  "primaryKey": [
+    "id",
+  ],
+  "prismaIdentifier": null,
+  "schemaVersion": 1,
+}
+`;
+
+exports[`TableIR snapshots > idempotency records with prefix template 1`] = `
+{
+  "columns": [
+    {
+      "kind": "text",
+      "maxLength": 512,
+      "nullable": false,
+      "primaryKey": true,
+      "propertyName": "storageKey",
+      "sqlName": "storage_key",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 32,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "state",
+      "sqlName": "state",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "requestHash",
+      "sqlName": "request_hash",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "nullable": true,
+      "primaryKey": false,
+      "propertyName": "responseJson",
+      "sqlName": "response_json",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "nullable": true,
+      "primaryKey": false,
+      "propertyName": "errorMessage",
+      "sqlName": "error_message",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "iso",
+      "nullable": true,
+      "primaryKey": false,
+      "propertyName": "leaseExpiresAt",
+      "sqlName": "lease_expires_at",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "iso",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "createdAt",
+      "sqlName": "created_at",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "iso",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "updatedAt",
+      "sqlName": "updated_at",
+      "unique": false,
+    },
+  ],
+  "indexes": [
+    {
+      "columns": [
+        "storageKey",
+      ],
+      "name": "idempotency_records_key_uq",
+      "unique": true,
+    },
+  ],
+  "name": "idempotency_records",
+  "primaryKey": [
+    "storageKey",
+  ],
+  "prismaIdentifier": null,
+  "schemaVersion": 1,
+}
+`;
+
+exports[`TableIR snapshots > jwt refresh tokens json + timestamp date 1`] = `
+{
+  "columns": [
+    {
+      "kind": "id",
+      "nullable": false,
+      "primaryKey": true,
+      "propertyName": "id",
+      "sqlName": "id",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 255,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "subject",
+      "sqlName": "subject",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "tokenHash",
+      "sqlName": "token_hash",
+      "unique": true,
+    },
+    {
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "familyId",
+      "sqlName": "family_id",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "date",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "expiresAt",
+      "sqlName": "expires_at",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "date",
+      "nullable": true,
+      "primaryKey": false,
+      "propertyName": "revokedAt",
+      "sqlName": "revoked_at",
+      "unique": false,
+    },
+    {
+      "kind": "timestamp",
+      "mode": "date",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "createdAt",
+      "sqlName": "created_at",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": true,
+      "primaryKey": false,
+      "propertyName": "replacedByTokenId",
+      "sqlName": "replaced_by_token_id",
+      "unique": false,
+    },
+    {
+      "kind": "json",
+      "nullable": true,
+      "primaryKey": false,
+      "propertyName": "claims",
+      "sqlName": "claims",
+      "unique": false,
+    },
+  ],
+  "indexes": [],
+  "name": "jwt_auth_refresh_tokens",
+  "primaryKey": [
+    "id",
+  ],
+  "prismaIdentifier": null,
+  "schemaVersion": 1,
+}
+`;
+
+exports[`TableIR snapshots > qups profile modifier kinds composite pk 1`] = `
+{
+  "columns": [
+    {
+      "kind": "text",
+      "maxLength": 64,
+      "nullable": false,
+      "primaryKey": true,
+      "propertyName": "profileId",
+      "sqlName": "profile_id",
+      "unique": false,
+    },
+    {
+      "kind": "text",
+      "maxLength": 32,
+      "nullable": false,
+      "primaryKey": true,
+      "propertyName": "kind",
+      "sqlName": "kind",
+      "unique": false,
+    },
+  ],
+  "indexes": [],
+  "name": "qups_pricing_profile_modifier_kinds",
+  "primaryKey": [
+    "profileId",
+    "kind",
+  ],
+  "prismaIdentifier": null,
+  "schemaVersion": 1,
+}
+`;
+
+exports[`TableIR snapshots > val_cost_layers no SQL primary key 1`] = `
+{
+  "columns": [
+    {
+      "kind": "text",
+      "maxLength": 191,
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "keyId",
+      "sqlName": "key_id",
+      "unique": false,
+    },
+    {
+      "kind": "id",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "id",
+      "sqlName": "id",
+      "unique": false,
+    },
+    {
+      "kind": "int",
+      "nullable": false,
+      "primaryKey": false,
+      "propertyName": "sort",
+      "sqlName": "sort",
+      "unique": false,
+    },
+  ],
+  "indexes": [],
+  "name": "val_cost_layers",
+  "noPrimaryKey": true,
+  "primaryKey": [],
+  "prismaIdentifier": [
+    "keyId",
+    "id",
+  ],
+  "schemaVersion": 1,
+}
+`;

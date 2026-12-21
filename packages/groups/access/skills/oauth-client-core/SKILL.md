@@ -43,5 +43,22 @@ const consumer = createOAuthConsumer({
 
 Custom OIDC: `createOidcOAuthDriver` or async `createOidcOAuthDriverFromIssuer`. Custom OAuth2 APIs: `createOAuth2Driver` + `resolveProfile`.
 
-Load `oauth-provider-core` only for authorization-server mode.
+### Prisma pending store
+
+```ts
+import { createOAuthConsumer } from "@eristack/access/oauth";
+import { createPrismaOAuthPendingStore } from "@eristack/access/oauth/prisma";
+// eristack-prisma schema sync @eristack/access/oauth/prisma/schema.postgresql.prisma --provider postgresql
+
+import { createGoogleOAuthDriver } from "@eristack/access/oauth/client";
+
+const redirectUri = "https://app.example/oauth/callback";
+const oauth = createOAuthConsumer({
+  drivers: { google: createGoogleOAuthDriver({ clientId, clientSecret }) },
+  pendingStore: createPrismaOAuthPendingStore(prisma),
+  allowedRedirectUris: [redirectUri],
+});
+```
+
+Load `oauth-provider-core` only for authorization-server mode. SQLite ISO timestamps: `@eristack/prisma` codecs; share DB with Drizzle; optional `{ prisma, provider? }`.
 

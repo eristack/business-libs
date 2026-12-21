@@ -95,7 +95,7 @@ describe.skipIf(!canUseBetterSqlite())("qups drizzle profile store integration",
     });
 
     expect(record.taxRatePercent).toBe("10");
-    expect(Number(record.totalAmount)).toBeGreaterThan(0);
+    expect(Number(record.grossAmount)).toBeGreaterThan(0);
   });
 });
 

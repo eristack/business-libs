@@ -1,0 +1,8 @@
+model Order {
+  id              String @id
+  name            String
+  transactionDate String @map("transaction_date")
+  total           String
+
+  @@map("orders")
+}

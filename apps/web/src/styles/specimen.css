@@ -16,9 +16,20 @@
     color: var(--muted);
   }
 
+  .specimen {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .specimen__body {
+    margin: 0;
     padding: 1.125rem 1.25rem;
     white-space: pre;
+    overflow-x: auto;
+  }
+
+  .specimen__body--copy {
+    padding-right: 4.5rem;
   }
 
   .specimen__copy {

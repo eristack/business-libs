@@ -5,13 +5,14 @@ description: >
   aggregateId, messageType, payloadJson, idempotencyKey }) inside the domain TX (build the Drizzle
   store on the tx handle), processBatch(limit, handlers) in a worker → comms/payment/PDF with
   outbox:${id} keys. Duplicate key returns existing row; failed is terminal until your SQL sweep;
-  one worker per table. Drizzle store production, memory store tests only.
+  one worker per table. Drizzle or Prisma store production, memory store tests only.
 metadata:
   author: eristack
   version: "0.1"
   type: core
   library: "@eristack/runtime/outbox"
 sources:
+  - 'eristack/business-libs:packages/groups/runtime/docs/outbox/getting-started.md'
   - packages/service/outbox/docs/getting-started.md
 ---
 
@@ -22,6 +23,7 @@ Side effects become rows in the same transaction; a worker delivers them at-leas
 ```ts
 import { createOutbox } from "@eristack/runtime/outbox";
 import { createOutboxTables, createDrizzleOutboxStore } from "@eristack/runtime/outbox/drizzle";
+// Prisma: createPrismaOutboxStore from @eristack/runtime/outbox/prisma (+ schema fragment)
 import { generateEntityId } from "@eristack/primitives/entity-id";
 
 export const outboxTables = createOutboxTables("pgsql");
@@ -35,13 +37,16 @@ await db.transaction(async (tx) => {
 });
 
 await outboxIn(db).processBatch(50, {
-  "email.invoice.issued": async (msg) => comms.send({ …, idempotencyKey: `outbox:${msg.id}` }),
+  "email.invoice.issued": async (msg) => {
+    const { to } = JSON.parse(msg.payloadJson) as { to: string };
+    return comms.send({ to, idempotencyKey: `outbox:${msg.id}` });
+  },
 });  // pending → processing (attempts+1) → processed | failed(lastError); unknown type → failed
 ```
 
 ## Checklist
 
-1. `createOutboxTables(dialect)` in `schema.ts` → migration. `UNIQUE(idempotency_key)` is the dedup.
+1. Drizzle: `createOutboxTables(dialect)` → migration. Prisma: sync `outbox/prisma/schema.{sqlite,postgresql}.prisma` (`schema/outbox.schema.ts` + `eristack-schema generate`). `UNIQUE(idempotency_key)` is the dedup.
 2. Enqueue only via a store built on the **tx** handle; key = `${aggregateType}-${aggregateId}-${effect}`.
 3. Worker: single instance per table (claimBatch is select-then-update), loop `processBatch` with backoff on empty; on Vercel expose behind an authed cron route.
 4. Cron SQL sweeps: `failed → pending` with exponential backoff on `attempts` (cap ~8); `processing` older than 10 min → `pending`.

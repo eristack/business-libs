@@ -39,11 +39,19 @@ app.patch(
   }),
   handler,
 );
+```
 
-@RequireBusinessPolicy("order.transition")
+```ts
+import { Controller, Patch, UseGuards } from "@nestjs/common";
+import { PbacGuard, RequireBusinessPolicy } from "@eristack/access/pbac/nest";
+
+@Controller("orders")
 @UseGuards(PbacGuard)
-@Patch(":id")
-transition() {}
+export class OrdersController {
+  @Patch(":id")
+  @RequireBusinessPolicy("order.transition")
+  transition() {}
+}
 ```
 
 Load document state in `getInput` / `PbacInputFactory`. Deny → **409** `{ error: { code: "POLICY_DENIED" } }`.

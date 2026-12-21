@@ -54,11 +54,31 @@ app.get("/me", createExpressRequireAuth({ jwtAuth: auth }), (req, res) => {
 ### Drizzle dialects
 
 ```ts
-createRefreshTokenTable("pgsql" | "mysql" | "sqlite");
-createCredentialsTable("pgsql" | "mysql" | "sqlite");
+createRefreshTokenTable("pgsql");
+createCredentialsTable("mysql");
+createRefreshTokenTable("sqlite");
 ```
 
 Dialect name is `pgsql`, not `pg`. Default credentials table: `jwt_auth_credentials`.
+
+### Prisma (production)
+
+```ts
+import {
+  createPrismaCredentialStore,
+  createPrismaRefreshTokenStore,
+} from "@eristack/access/jwt-auth/prisma";
+// eristack-prisma schema sync @eristack/access/jwt-auth/prisma/schema.postgresql.prisma --provider postgresql
+// Definitions: packages/groups/access/schema/jwt-auth*.schema.ts → eristack-schema generate (do not edit *.generated.ts)
+
+const auth = createJwtAuth({
+  accessSecret: process.env.JWT_ACCESS_SECRET!,
+  store: createPrismaRefreshTokenStore(prisma),
+  credentials: createPrismaCredentialStore(prisma),
+});
+```
+
+Fragment: scalar `subject` only — add `@relation` to app `users` in owned schema files. SQLite: share one DB with Drizzle (`openPrisma` / adapter `unixepoch-ms`); UUID v7 ids; absent `claims` are omitted (SQL `NULL`).
 
 ### Headless REST then framework shells
 
@@ -179,7 +199,7 @@ app.use("/auth", createJwtAuthRouter({ jwtAuth: auth }));
 
 Wrong:
 
-```ts
+```text
 import { LoginForm } from "@eristack/access/jwt-auth/react";
 ```
 

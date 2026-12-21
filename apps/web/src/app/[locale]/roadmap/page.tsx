@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RoadmapOpenWork } from "@/components/roadmap/roadmap-open-work";
+import { RoadmapShipped } from "@/components/roadmap/roadmap-shipped";
 import { RoadmapPrinciples } from "@/components/roadmap/roadmap-principles";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
@@ -33,6 +34,9 @@ export default async function RoadmapPage({ params }: PageProps) {
       />
       <Section label={t("sectionPrinciples")}>
         <RoadmapPrinciples />
+      </Section>
+      <Section label={t("sectionShipped")}>
+        <RoadmapShipped />
       </Section>
       <Section label={t("sectionOpenWork")}>
         <RoadmapOpenWork />

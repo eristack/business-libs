@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "getting-started",
+    "tanstack-db",
     "architecture",
     "controllers",
     "api-reference",
@@ -23,6 +24,7 @@
     {
       "label": "Guides",
       "pages": [
+        "tanstack-db",
         "architecture",
         "controllers"
       ]

@@ -1,6 +1,6 @@
-import { neon } from "@neondatabase/serverless";
 import { and, eq, lte, isNotNull } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/neon-http";
+import type { NeonHttpDatabase } from "drizzle-orm/neon-http";
+import { createDrizzle } from "@/lib/db/connect";
 import { blogPosts } from "./schema";
 import type { BlogPost, BlogPostMeta, BlogStore } from "./types";
 
@@ -49,8 +49,10 @@ function publishedNow() {
 }
 
 export function createDbStore(databaseUrl: string): BlogStore {
-  const sql = neon(databaseUrl);
-  const db = drizzle(sql, { schema: { blogPosts } });
+  // Local URLs use node-postgres, others Neon; both expose the same query builder API.
+  const db = createDrizzle(databaseUrl, { blogPosts }) as unknown as NeonHttpDatabase<{
+    blogPosts: typeof blogPosts;
+  }>;
 
   async function publishedForLocale(locale: string) {
     const now = publishedNow();

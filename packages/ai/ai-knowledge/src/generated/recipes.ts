@@ -783,6 +783,29 @@ export const recipes = [
     ]
   },
   {
+    "id": "backseat-tanstack-db",
+    "title": "Backseat TanStack DB collections and live queries",
+    "priority": 8,
+    "triggers": [
+      "backseat db",
+      "tanstack db backseat",
+      "backseat collection",
+      "uselivequery backseat",
+      "backseatcollectionoptions",
+      "createbackseatdb"
+    ],
+    "rationale": "Prototype ERP UI with TanStack DB collections backed by the in-browser Backseat engine. Load @eristack/backseat#backseat-db.",
+    "packages": [
+      {
+        "name": "@eristack/backseat",
+        "skills": [
+          "backseat-db"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
     "id": "backseat-mock-backend",
     "title": "Frontend mock REST backend for prototypes",
     "priority": 8,
@@ -980,6 +1003,84 @@ export const recipes = [
           "idempotency-adapters"
         ],
         "role": "supporting"
+      }
+    ]
+  },
+  {
+    "id": "prisma-orm-first-persistence",
+    "title": "Prisma / ORM-first persistence (openPrisma + fragment adapters)",
+    "priority": 19,
+    "triggers": [
+      "prisma adapter",
+      "orm-first",
+      "openprisma",
+      "prisma schema fragment",
+      "eristack-prisma schema sync"
+    ],
+    "rationale": "@eristack/prisma openPrisma + eristack-prisma schema sync (--provider postgresql|sqlite) + createPrisma*Store on generated schema.postgresql.prisma / schema.sqlite.prisma fragments. Postgres types match Drizzle via @eristack/schema; on SQLite both ORMs share one file (use openPrisma, or set timestampFormat unixepoch-ms on the adapter). Load @eristack/ai-knowledge#prisma-adapters then @eristack/prisma#prisma-core.",
+    "canonicalSkills": [
+      "@eristack/prisma#prisma-core"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/prisma",
+        "skills": [
+          "prisma-core"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "adopt-prisma-eristack-adapters",
+    "title": "Adopt Prisma stores for existing @eristack tables",
+    "priority": 20,
+    "triggers": [
+      "adopt prisma",
+      "migrate to prisma",
+      "prisma instead of drizzle",
+      "switch orm to prisma",
+      "prisma client eristack"
+    ],
+    "rationale": "Sync provider fragments (schema.postgresql.prisma), prisma generate, openPrisma once, inject createPrisma*Store per package — same ports as Drizzle. One migrator per database; Postgres parity is CI-verified. Load @eristack/prisma#prisma-core and @eristack/ai-knowledge#prisma-adapters.",
+    "canonicalSkills": [
+      "@eristack/ai-knowledge#prisma-adapters"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/prisma",
+        "skills": [
+          "prisma-core"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "schema-first-table-definitions",
+    "title": "Define library tables with @eristack/schema",
+    "priority": 17,
+    "triggers": [
+      "eristack-schema generate",
+      "eristack-schema check",
+      "definetable",
+      "definetableset",
+      "schema-first table",
+      "table code generator",
+      "generate prisma fragment"
+    ],
+    "rationale": "defineTable in schema/*.schema.ts, eristack-schema.config.ts, generate + commit Drizzle and Prisma outputs; check --workspace and Postgres parity in CI. Do not hand-edit generated files. Load @eristack/schema#schema-core and @eristack/ai-knowledge#schema-first-tables.",
+    "canonicalSkills": [
+      "@eristack/ai-knowledge#schema-first-tables"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/schema",
+        "skills": [
+          "schema-core",
+          "schema-cli"
+        ],
+        "role": "primary"
       }
     ]
   },

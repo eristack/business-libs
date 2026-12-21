@@ -18,7 +18,7 @@ import { moneyField, moneyCurrencyField } from "@eristack/primitives/money/drizz
 
 Peer: `drizzle-orm` (optional). Dialect: `"pgsql" | "mysql" | "sqlite"` — production default **`"pgsql"`**.
 
-Overview: [Adapters](./adapters.md).
+Overview: [Adapters](./adapters.md). Prisma field lines: [prisma.md](./prisma.md).
 
 ## Field modes
 

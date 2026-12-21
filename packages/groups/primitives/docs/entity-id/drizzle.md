@@ -29,3 +29,7 @@ Use the same column helper on FK columns **without** `$defaultFn` — only call 
 
 Postgres: native `uuid` type. Existing v4 columns require a one-time migration strategy in the app — this package does not migrate legacy data.
 
+## Prisma
+
+Field lines and codecs: [Prisma](./prisma.md) (`@eristack/primitives/entity-id/prisma`).
+

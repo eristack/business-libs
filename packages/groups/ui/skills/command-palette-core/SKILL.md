@@ -20,19 +20,41 @@ sources:
 State + shell; commands are yours.
 
 ```tsx
-const { open, closePalette, togglePalette } = useCommandPalette();
-useEffect(() => { const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); togglePalette(); } if (e.key === "Escape") closePalette(); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, []);
+import { useEffect, useState } from "react";
+import { CommandPaletteDialog, useCommandPalette } from "@eristack/ui/command-palette";
 
-<CommandPaletteDialog open={open} onClose={closePalette} title="Go to…">
-  <input autoFocus value={q} onChange={…} onKeyDown={arrowsAndEnter} />
-  <ul role="listbox">{matches.map((c, i) => <li role="option" aria-selected={i === cursor} onClick={() => { c.run(); closePalette(); }}>{c.label}</li>)}</ul>
-</CommandPaletteDialog>
+function GoToPalette({ commands }: { commands: { id: string; label: string; run: () => void }[] }) {
+  const { open, closePalette } = useCommandPalette();
+  const [q, setQ] = useState("");
+  const matches = commands.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
+
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePalette();
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [closePalette]);
+
+  return (
+    <CommandPaletteDialog open={open} onClose={closePalette} title="Go to…">
+      <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} />
+      <ul role="listbox">
+        {matches.map((c) => (
+          <li key={c.id} role="option" onClick={() => { c.run(); closePalette(); }}>
+            {c.label}
+          </li>
+        ))}
+      </ul>
+    </CommandPaletteDialog>
+  );
+}
 ```
 
 ## Checklist
 
 1. Mount once at app root; commands `{ id, label, keywords?, run }` built from Router routes + recent docs, filtered by `useCan`.
-2. Global keydown: mod+K toggle (preventDefault), Escape close.
+2. Mod+K: `useCommandPaletteHotkey` from `@eristack/ui/command-palette/hotkeys` (peer `@tanstack/react-hotkeys`) or your own listener; Escape close.
 3. Reset search/cursor when `open` becomes false (children unmount).
 4. Style `.erista-command-palette`, `__backdrop`, `__panel`, `__body` with design-system tokens.
 5. Need fuzzy/groups/virtualisation → render `cmdk` inside the dialog; keep `useCommandPalette` as the open-state owner.

@@ -12,6 +12,7 @@ Store blobs in **S3** (or a test memory driver), track metadata in **`file_manag
 | `@eristack/files/file-manager` | `createFileManager`, `FileRef`, key helpers |
 | `@eristack/files/file-manager/s3` | `createS3StorageDriver` |
 | `@eristack/files/file-manager/drizzle` | tables + `createDrizzleFileRecordStore` |
+| `@eristack/files/file-manager/prisma` | `createPrismaFileRecordStore` + schema fragment |
 | `@eristack/files/file-manager/express` | `createFileManagerRouter` |
 | `@eristack/files/file-manager/client` | presign + `uploadViaPresign` |
 | `@eristack/files/file-manager/react` | dropzone + `FileManagerDevPanel` |

@@ -17,7 +17,6 @@ const REPO_CHECKS = [
   ["generated files in sync", "node tooling/sync.mjs --check"],
   ["changesets policy", "node tooling/checks/changesets.mjs"],
   ["publish dependency hygiene", "node tooling/checks/publish-deps.mjs"],
-  ["intent skills", "node tooling/checks/skills.mjs"],
   ["cross-cutting skill sources", "node tooling/checks/skill-sources.mjs --ci"],
   ["no createMemory on root exports", "node tooling/checks/memory-exports.mjs --ci"],
   ["recipe trigger overlap", "node tooling/checks/recipe-overlap.mjs"],
@@ -30,7 +29,11 @@ const TURBO = `pnpm exec turbo run build typecheck test --output-logs=errors-onl
 
 const POST_BUILD = [
   ["build every package (cache hits)", "pnpm exec turbo run build --output-logs=errors-only --filter=./packages/*/*"],
+  // Type-checks skill code blocks against each package's built types, so it needs `dist`.
+  ["intent skills", "node tooling/checks/skills.mjs"],
   ["export maps resolve to dist", "node tooling/checks/exports.mjs"],
+  ["schema generated files match definitions", "node packages/groups/schema/dist/cli.js check --workspace --root ."],
+  ["schema postgres parity (when ERISTACK_PRISMA_TEST_PG_URL is set)", "node tooling/checks/schema-parity.mjs"],
   ["size budget", "node tooling/checks/size.mjs"],
   ["ticket.yaml subscriptions", "node packages/ai/ai-ticket-generator/dist/cli.js check"],
   ["drizzle integration suites covered", "node tooling/integration-tests.mjs --verify-covered"],

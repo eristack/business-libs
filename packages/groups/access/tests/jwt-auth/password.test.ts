@@ -1,7 +1,7 @@
 import { scrypt as nodeScryptCallback } from "node:crypto";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
-import { scrypt } from "@noble/hashes/scrypt";
+import { scrypt } from "@noble/hashes/scrypt.js";
 import { hashPassword, verifyPassword } from "../../src/jwt-auth/core/password.js";
 import { base64UrlToBytes, randomBytes, utf8ToBytes } from "../../src/jwt-auth/core/bytes.js";
 

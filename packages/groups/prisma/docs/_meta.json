@@ -1,0 +1,28 @@
+{
+  "index": "Overview",
+  "getting-started": "Getting started",
+  "schema-fragments": "Schema fragments",
+  "testing": "Testing",
+  "pages": [
+    "getting-started",
+    "index",
+    "schema-fragments",
+    "testing"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": [
+        "getting-started",
+        "index"
+      ]
+    },
+    {
+      "label": "Guides",
+      "pages": [
+        "schema-fragments",
+        "testing"
+      ]
+    }
+  ]
+}
