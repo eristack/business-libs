@@ -76,17 +76,16 @@ jobs:
 
       - name: Create Release PR or publish
         id: changesets
-        uses: changesets/action@v1
+        # v2 pairs with @changesets/cli 3. v1 reads CLI 2 stdout, so it publishes
+        # but never sees what it published: no tags, no GitHub releases.
+        uses: changesets/action@v2.2.0
         with:
-          title: "chore: version packages"
-          commit: "chore: version packages"
-          version: pnpm version-packages
-          publish: pnpm release
-          createGithubReleases: true
+          pr-title: "chore: version packages"
+          commit-message: "chore: version packages"
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          create-github-releases: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # changesets/action writes ~/.npmrc from NPM_TOKEN
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           # setup-node (registry-url) writes an .npmrc that reads NODE_AUTH_TOKEN;
           # without this, publish looks unauthenticated and npm returns 404
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -95,7 +94,7 @@ jobs:
         # Builds + checks the Agensi upload and attaches it to the GitHub release. Uploading to
         # Agensi itself stays a human-confirmed step (.cursor/skills/agensi-publish): Agensi only
         # accepts the creator's own OAuth agent, one per account, and every submit needs a confirm.
-        if: steps.changesets.outputs.published == 'true' && contains(steps.changesets.outputs.publishedPackages, '"@eristack/ai-knowledge"')
+        if: steps.changesets.outputs.published == 'true' && contains(steps.changesets.outputs.published-packages, '"@eristack/ai-knowledge"')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
