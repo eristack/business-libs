@@ -31,6 +31,8 @@ const TURBO = `pnpm exec turbo run build typecheck test --output-logs=errors-onl
 const POST_BUILD = [
   ["build every package (cache hits)", "pnpm exec turbo run build --output-logs=errors-only --filter=./packages/*/*"],
   ["export maps resolve to dist", "node tooling/checks/exports.mjs"],
+  ["schema generated files match definitions", "node packages/groups/schema/dist/cli.js check --workspace --root ."],
+  ["schema postgres parity (when ERISTACK_PRISMA_TEST_PG_URL is set)", "node tooling/checks/schema-parity.mjs"],
   ["size budget", "node tooling/checks/size.mjs"],
   ["ticket.yaml subscriptions", "node packages/ai/ai-ticket-generator/dist/cli.js check"],
   ["drizzle integration suites covered", "node tooling/integration-tests.mjs --verify-covered"],
