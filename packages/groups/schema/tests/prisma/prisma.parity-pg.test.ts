@@ -36,6 +36,7 @@ describe("prisma vs drizzle postgres DDL parity", () => {
 
       expect(allDiffs).toEqual([]);
     },
-    120_000,
+    // One `prisma migrate diff` per table area: past 120s on a CI runner.
+    300_000,
   );
 });
