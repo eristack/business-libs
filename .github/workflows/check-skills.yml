@@ -1,10 +1,21 @@
-# check-skills.yml
+# check-skills.yml — copied by `intent maintainer setup` into .github/workflows/
 #
-# Release published / manual: opens or updates one review PR when existing skills,
-# artifact coverage, or workspace package coverage need review (`intent stale`).
-# PR-time skill validation is part of `pnpm check` in ci.yml.
+# After a release or manual run, writes a read-only report when guidance needs review.
+# To enable the isolated PR publisher, set the repository Actions variable
+# INTENT_REVIEW_PULL_REQUESTS to true. No write job runs by default.
 #
-# intent-workflow-version: 3
+# The steps live in TanStack/intent's reusable workflows, pinned below to the
+# commit of the Intent release that copied this file. Dependabot and Renovate
+# bump the pin like any other action reference; a `github-actions` entry in
+# .github/dependabot.yml is enough. Each job grants only the permissions its
+# workflow needs, and Intent runs from this repository's own lockfile-pinned
+# copy of @tanstack/intent.
+#
+# intent-workflow-version: 6
+#
+# Template variables (replaced by `intent setup`):
+#   business-primitives — e.g. @tanstack/query or my-workspace workspace
+#   ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7 — the immutable commit packaged with this Intent release
 
 name: Check Skills
 
@@ -13,70 +24,20 @@ on:
     types: [published]
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: skills-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+permissions: {}
 
 jobs:
   review:
-    name: Check intent skill coverage
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+    permissions:
+      contents: read
+    uses: TanStack/intent/.github/workflows/review-skills.yml@ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7
+    with:
+      package-label: 'business-primitives'
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Check skills
-        id: stale
-        run: |
-          pnpm exec intent stale --github-review --package-label "business-primitives"
-
-      - name: Open or update review PR
-        if: steps.stale.outputs.has_review == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          VERSION="${{ github.event.release.tag_name || 'manual' }}"
-          BRANCH="skills/review-${VERSION}"
-          BASE_BRANCH="${{ github.event.repository.default_branch }}"
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git fetch origin "$BRANCH" || true
-          if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
-            git checkout -B "$BRANCH" "origin/$BRANCH"
-          else
-            git checkout -b "$BRANCH"
-            git commit --allow-empty -m "chore: review intent skills for ${VERSION}"
-            git push origin "$BRANCH"
-          fi
-
-          PR_URL="$(gh pr list --head "$BRANCH" --json url --jq '.[0].url')"
-          if [ -n "$PR_URL" ]; then
-            gh pr edit "$PR_URL" --body-file pr-body.md
-          else
-            gh pr create \
-              --title "Review intent skills (${VERSION})" \
-              --body-file pr-body.md \
-              --head "$BRANCH" \
-              --base "$BASE_BRANCH"
-          fi
+  publish-review:
+    needs: review
+    if: vars.INTENT_REVIEW_PULL_REQUESTS == 'true' && needs.review.outputs.has-review == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: TanStack/intent/.github/workflows/publish-skill-review.yml@ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7
