@@ -18,22 +18,44 @@ sources:
 # @eristack/runtime/idempotency adapters
 
 ```ts
-// Express
+import type { Request } from "express";
 import { wrapIdempotentHandler } from "@eristack/runtime/idempotency/express";
-app.post("/api/purchase-orders",
+
+type TenantRequest = Request & { tenantId: string };
+
+app.post(
+  "/api/purchase-orders",
   wrapIdempotentHandler(
-    { guard, scopeFromReq: (req) => ({ tenantId: req.tenantId, scope: "POST /api/purchase-orders" }) },
-    async (req) => ({ id: (await createPo(req)).id }),   // res.json(…) 200; replayed on retry
-  ));
-// 409 { error: "IDEMPOTENCY_REQUEST_MISMATCH" | "IDEMPOTENCY_CONFLICT", message, key }; Retry-After: 1 on conflict
+    {
+      guard,
+      scopeFromReq: (req) => ({
+        tenantId: (req as TenantRequest).tenantId,
+        scope: "POST /api/purchase-orders",
+      }),
+    },
+    async (req) => ({ id: (await createPo(req)).id }),
+  ),
+);
+```
 
-// Nest
-@UseInterceptors(new IdempotencyInterceptor({ guard, scopeFromContext: (ctx) => ({ tenantId, scope }) }))
-// + exception filter: const m = mapIdempotencyError(err); if (m) res.status(m.status).json(m.body)
+```ts
+import { UseInterceptors } from "@nestjs/common";
+import { IdempotencyInterceptor } from "@eristack/runtime/idempotency/nest";
 
-// Client
+@UseInterceptors(
+  new IdempotencyInterceptor({
+    guard,
+    scopeFromContext: (ctx) => ({ tenantId, scope: "POST /api/purchase-orders" }),
+  }),
+)
+class PurchaseOrdersController {}
+```
+
+```ts
+import { createIdempotencyClientFetch } from "@eristack/runtime/idempotency/client";
+
 const idempotentFetch = createIdempotencyClientFetch();
-idempotentFetch(url, { method: "POST", body, idempotencyKey });   // hold ONE key per submit intent; omit → new UUID per call
+idempotentFetch(url, { method: "POST", body, idempotencyKey });
 ```
 
 ## Checklist

@@ -21,13 +21,32 @@ Render the decision; never make it here.
 
 ```tsx
 import { Can, BusinessPolicyGate } from "@eristack/ui/policy-ui";
-import { useCan } from "@eristack/access/rbac/react";                 // ({ rbac, subject, permission }) → { allowed, loading }
-import { useBusinessPolicy } from "@eristack/access/pbac/react";      // ({ pbac, policyId, input }) → { allowed, loading, reason }
+import { useCan } from "@eristack/access/rbac/react";
+import { useBusinessPolicy } from "@eristack/access/pbac/react";
 
-<Can permission="invoices:edit" allowed={edit.allowed}><EditButton /></Can>
-<BusinessPolicyGate policyId="invoice:post" allowed={invoice.allowedActions.includes("post")} fallback={<Why reason={post.reason} />}>
-  <PostButton />
-</BusinessPolicyGate>
+function InvoiceActions({ invoice }: { invoice: { allowedActions: string[] } }) {
+  const edit = useCan({ rbac, subject, permission: "invoices:edit" });
+  const post = useBusinessPolicy({
+    pbac,
+    policyId: "invoice:post",
+    input: { document: invoice, action: "post" },
+  });
+
+  return (
+  <>
+    <Can permission="invoices:edit" allowed={edit.allowed}>
+      <EditButton />
+    </Can>
+    <BusinessPolicyGate
+      policyId="invoice:post"
+      allowed={invoice.allowedActions.includes("post")}
+      fallback={<Why reason={post.reason} />}
+    >
+      <PostButton />
+    </BusinessPolicyGate>
+  </>
+  );
+}
 ```
 
 ## Checklist

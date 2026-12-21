@@ -29,7 +29,9 @@ const movement = createStockMovement({ store });
 await movement.append({
   locationId: locationIdFromParts({ warehouseId: "wh1", binId: "a1" }),
   lotId: "lot-1",
-  quantityDelta: "10",
+  inAmount: "10",
+  entryType: "receipt",
+  entryTypeId: "grn-1",
 });
 ```
 

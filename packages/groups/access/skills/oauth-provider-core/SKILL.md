@@ -41,8 +41,11 @@ Express: `createOAuthProviderRouter` — POST `/token`.
 ### Prisma provider store
 
 ```ts
+import { createOAuthProvider } from "@eristack/access/oauth/provider";
 import { createPrismaOAuthProviderStore } from "@eristack/access/oauth/prisma";
 
-store: createPrismaOAuthProviderStore(prisma),
+const provider = createOAuthProvider({
+  store: createPrismaOAuthProviderStore(prisma),
+});
 ```
 

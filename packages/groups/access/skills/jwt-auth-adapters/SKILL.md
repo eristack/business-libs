@@ -54,8 +54,9 @@ app.get("/me", createExpressRequireAuth({ jwtAuth: auth }), (req, res) => {
 ### Drizzle dialects
 
 ```ts
-createRefreshTokenTable("pgsql" | "mysql" | "sqlite");
-createCredentialsTable("pgsql" | "mysql" | "sqlite");
+createRefreshTokenTable("pgsql");
+createCredentialsTable("mysql");
+createRefreshTokenTable("sqlite");
 ```
 
 Dialect name is `pgsql`, not `pg`. Default credentials table: `jwt_auth_credentials`.
@@ -197,7 +198,7 @@ app.use("/auth", createJwtAuthRouter({ jwtAuth: auth }));
 
 Wrong:
 
-```ts
+```text
 import { LoginForm } from "@eristack/access/jwt-auth/react";
 ```
 

@@ -40,15 +40,20 @@ app.post(
 ## Nest
 
 ```ts
-import { AbacGuard, AbacModule, RequirePolicy } from "@eristack/access/abac/nest";
+import { AbacContextFactory, AbacGuard, AbacModule, RequirePolicy } from "@eristack/access/abac/nest";
+import { Controller, Module, Post, UseGuards } from "@nestjs/common";
 
-@Module({ imports: [AbacModule.forRoot({ abac, contextFactory })] })
+@Module({ imports: [AbacModule.forRoot({ abac })] })
 export class AppModule {}
 
-@RequirePolicy("goods-receipt.book-value-limit")
+@Controller("goods-receipts")
 @UseGuards(AbacGuard)
-@Post("goods-receipts")
-create() {}
+export class GoodsReceiptsController {
+  @Post()
+  @RequirePolicy("goods-receipt.book-value-limit")
+  @AbacContextFactory((req) => ({ subject: { id: "u1" }, resource: {}, action: "create" }))
+  create() {}
+}
 ```
 
 Guard order: auth → RBAC → ABAC → PBAC (409). See `docs/adapters.md`.

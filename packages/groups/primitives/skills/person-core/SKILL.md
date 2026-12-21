@@ -25,7 +25,7 @@ Structured name + canonical gender; format at read time.
 import { normalizePerson, formatPersonDisplay, formatPersonSortable, GENDER_IDENTITIES, PersonParseError } from "@eristack/primitives/person";
 import { personSchema } from "@eristack/primitives/person/zod";
 
-const p = normalizePerson({ name: { given: " Ada ", family: "Lovelace", prefix: "Ms" }, gender: "Woman" }); // gender → "woman"
+const p = normalizePerson({ name: { given: " Ada ", family: "Lovelace", prefix: "Ms" }, gender: "woman" });
 formatPersonDisplay(p);   // "Ms Ada Lovelace"
 formatPersonSortable(p);  // "Lovelace, Ada"
 ```

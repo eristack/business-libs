@@ -53,13 +53,21 @@ await db.preloadAll();
 
 ```tsx
 import { BackseatProvider } from "@eristack/backseat/react";
-import { BackseatDbProvider, useBackseatCollection, useLiveQuery, eq } from "@eristack/backseat/db/react";
+import { BackseatDbProvider } from "@eristack/backseat/db/react";
 
-<BackseatProvider backseat={api}>
-  <BackseatDbProvider db={db}>
-    <Screen />
-  </BackseatDbProvider>
-</BackseatProvider>
+function ProductListScreen() {
+  return null;
+}
+
+export function App() {
+  return (
+    <BackseatProvider backseat={api}>
+      <BackseatDbProvider db={db}>
+        <ProductListScreen />
+      </BackseatDbProvider>
+    </BackseatProvider>
+  );
+}
 ```
 
 ```tsx

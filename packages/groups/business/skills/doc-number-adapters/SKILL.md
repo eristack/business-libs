@@ -75,7 +75,12 @@ app.use("/doc-number", requireAdmin, createDocNumberRouter({ docNumber }));
 import { DocNumberModule } from "@eristack/business/doc-number/nest";
 DocNumberModule.registerAsync({
   inject: [DRIZZLE],
-  useFactory: (db) => ({ docNumber: createDocNumber({ … }) }),
+  useFactory: (db) => ({
+    docNumber: createDocNumber({
+      formats: createDrizzleFormatStore({ dialect: "pgsql", db, table: formatTable }),
+      sequences: createDrizzleSequenceStore({ dialect: "pgsql", db, table: sequenceTable }),
+    }),
+  }),
 });
 ```
 

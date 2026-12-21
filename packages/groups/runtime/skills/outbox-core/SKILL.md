@@ -37,7 +37,10 @@ await db.transaction(async (tx) => {
 });
 
 await outboxIn(db).processBatch(50, {
-  "email.invoice.issued": async (msg) => comms.send({ …, idempotencyKey: `outbox:${msg.id}` }),
+  "email.invoice.issued": async (msg) => {
+    const { to } = JSON.parse(msg.payloadJson) as { to: string };
+    return comms.send({ to, idempotencyKey: `outbox:${msg.id}` });
+  },
 });  // pending → processing (attempts+1) → processed | failed(lastError); unknown type → failed
 ```
 

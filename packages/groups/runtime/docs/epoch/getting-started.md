@@ -54,7 +54,8 @@ Wrap `createEpoch` with `withEpochStaleLogging` when you want structured logs on
 ## Drizzle (production default)
 
 ```ts
-import { createEpoch, createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
+import { createEpoch } from "@eristack/runtime/epoch";
+import { createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
 
 const tables = createEpochTables("pgsql", "epoch");
 const store = createDrizzleEpochStore({ db, tables });

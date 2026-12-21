@@ -88,3 +88,7 @@ Lesson: a green check can hide skipped suites; assert the integration suites act
 ## Run 26: TanStack Table v9 adapter for data-grid
 Composer: in 91,159 / out 14,225; cache 1,442,048. One run, no corrections. Claude: spec, mapping row, `pnpm sync`, full `pnpm check:all` (green).
 Note: mapper unit tests only; no React render test (package has no DOM test setup).
+
+## Run 27: skill snippet drift (52 typecheck errors)
+Composer: in 67,223 / out 17,059; cache 1,425,920. One run. `@typescript/typescript6` is now a root devDependency so `intent validate` typechecks skill blocks permanently. Claude verified `intent validate` (115 skills, 0 errors), sampled diffs, full `pnpm check:all`.
+Gap: business, payments and primitives skills still have no type entry, so their blocks are not typechecked.

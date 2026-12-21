@@ -27,7 +27,7 @@ import { DocShell, DocHeader, DocActionBar } from "@eristack/ui/doc-shell";
   actions={<DocActionBar leading={<SaveDraft />} trailing={<BusinessPolicyGate allowed={canPost}><Post /></BusinessPolicyGate>} />}
 >
   <HeaderFields />        {/* form-ui inputs */}
-  <LineGrid … />          {/* @eristack/ui/line-grid */}
+  <LineGrid line={line} columns={columns} />
 </DocShell>
 ```
 

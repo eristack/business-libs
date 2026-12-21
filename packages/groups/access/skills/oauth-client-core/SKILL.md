@@ -46,10 +46,18 @@ Custom OIDC: `createOidcOAuthDriver` or async `createOidcOAuthDriverFromIssuer`.
 ### Prisma pending store
 
 ```ts
+import { createOAuthConsumer } from "@eristack/access/oauth";
 import { createPrismaOAuthPendingStore } from "@eristack/access/oauth/prisma";
 // eristack-prisma schema sync @eristack/access/oauth/prisma/schema.prisma
 
-pendingStore: createPrismaOAuthPendingStore(prisma),
+import { createGoogleOAuthDriver } from "@eristack/access/oauth/client";
+
+const redirectUri = "https://app.example/oauth/callback";
+const oauth = createOAuthConsumer({
+  drivers: { google: createGoogleOAuthDriver({ clientId, clientSecret }) },
+  pendingStore: createPrismaOAuthPendingStore(prisma),
+  allowedRedirectUris: [redirectUri],
+});
 ```
 
 Load `oauth-provider-core` only for authorization-server mode.

@@ -18,7 +18,8 @@ sources:
 ## Drizzle (production)
 
 ```ts
-import { createEpoch, createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
+import { createEpoch } from "@eristack/runtime/epoch";
+import { createEpochTables, createDrizzleEpochStore } from "@eristack/runtime/epoch/drizzle";
 
 const tables = createEpochTables("pgsql");
 const epoch = createEpoch({ store: createDrizzleEpochStore({ db, tables }) });
@@ -27,6 +28,7 @@ const epoch = createEpoch({ store: createDrizzleEpochStore({ db, tables }) });
 ## Prisma (production)
 
 ```ts
+import { createEpoch } from "@eristack/runtime/epoch";
 import { createPrismaEpochStore } from "@eristack/runtime/epoch/prisma";
 // eristack-prisma schema sync @eristack/runtime/epoch/prisma/schema.prisma
 
@@ -56,7 +58,9 @@ const client = createEpochClient({ baseUrl: API_URL, basePath: "/api/epoch" });
 ## Backseat
 
 ```ts
-import { registerEpochBackseat, createIndexedDbEpochStores } from "@eristack/backseat/modules/epoch/store"; // (deprecated, see docs)
+import { registerEpochBackseat } from "@eristack/backseat/modules/epoch";
+
+registerEpochBackseat(api, { basePath: "/epoch" });
 ```
 
 Default routes under `/epoch`. See `docs/getting-started.md`.

@@ -20,16 +20,35 @@ sources:
 State + shell; commands are yours.
 
 ```tsx
-const palette = useCommandPalette();
-// Optional TanStack Hotkeys (`@eristack/ui/command-palette/hotkeys`):
-// useCommandPaletteHotkey(palette, { hotkey: "Mod+K", ignoreInputs: false });
-const { open, closePalette, togglePalette } = palette;
-useEffect(() => { const h = (e: KeyboardEvent) => { if (e.key === "Escape") closePalette(); }; window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, [closePalette]);
+import { useEffect, useState } from "react";
+import { CommandPaletteDialog, useCommandPalette } from "@eristack/ui/command-palette";
 
-<CommandPaletteDialog open={open} onClose={closePalette} title="Go to…">
-  <input autoFocus value={q} onChange={…} onKeyDown={arrowsAndEnter} />
-  <ul role="listbox">{matches.map((c, i) => <li role="option" aria-selected={i === cursor} onClick={() => { c.run(); closePalette(); }}>{c.label}</li>)}</ul>
-</CommandPaletteDialog>
+function GoToPalette({ commands }: { commands: { id: string; label: string; run: () => void }[] }) {
+  const { open, closePalette } = useCommandPalette();
+  const [q, setQ] = useState("");
+  const matches = commands.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
+
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePalette();
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [closePalette]);
+
+  return (
+    <CommandPaletteDialog open={open} onClose={closePalette} title="Go to…">
+      <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} />
+      <ul role="listbox">
+        {matches.map((c) => (
+          <li key={c.id} role="option" onClick={() => { c.run(); closePalette(); }}>
+            {c.label}
+          </li>
+        ))}
+      </ul>
+    </CommandPaletteDialog>
+  );
+}
 ```
 
 ## Checklist

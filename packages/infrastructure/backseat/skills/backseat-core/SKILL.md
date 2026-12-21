@@ -101,7 +101,7 @@ React hooks: `useBackseatList`, `useBackseatGet`, `useBackseatCreate`, `useBacks
 ## Devtools
 
 ```tsx
-{import.meta.env.DEV ? <BackseatDevtools position="bottom-right" /> : null}
+{process.env.NODE_ENV !== "production" ? <BackseatDevtools position="bottom-right" /> : null}
 ```
 
 Reset, re-seed (`createBackseat({ seed })`), insert JSON docs, export/import snapshot.

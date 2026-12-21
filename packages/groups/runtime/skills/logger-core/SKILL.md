@@ -22,15 +22,27 @@ sources:
 One JSON object per line; context via `child`.
 
 ```ts
+import type { Request } from "express";
 import { createLogger } from "@eristack/runtime/logger";
 import { createLoggerMiddleware, getRequestLogger } from "@eristack/runtime/logger/express";
 
+type AuthedRequest = Request & { user?: { id: string } };
+
 export const log = createLogger({ name: "api", level: process.env.LOG_LEVEL === "debug" ? "debug" : "info" });
 app.use(auth);
-app.use(createLoggerMiddleware({ logger: log, resolveContext: (req) => ({ userId: req.user?.id, tenantId: req.header("x-tenant-id") }) }));
-app.post("/orders", (req, res) => { getRequestLogger(req)!.info("order.create", { partnerId: req.body.partnerId }); … });
-app.use((err, req, res, _n) => { getRequestLogger(req)?.error("request.failed", err); res.status(500).json({ error: { code: "INTERNAL" } }); });
-// Nest: LoggerModule.forRoot({ createOptions, resolveContext }) + { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor }
+app.use(
+  createLoggerMiddleware({
+    logger: log,
+    resolveContext: (req) => ({
+      userId: (req as AuthedRequest).user?.id,
+      tenantId: req.header("x-tenant-id"),
+    }),
+  }),
+);
+app.post("/orders", (req, res) => {
+  getRequestLogger(req)!.info("order.create", { partnerId: req.body.partnerId });
+  res.json({ ok: true });
+});
 ```
 
 ## Checklist
