@@ -6,7 +6,8 @@ import type { PrismaProvider } from "./dialect.js";
 import { loadDefinitionIr } from "./definition-load.js";
 import { generateDrizzleModule } from "./drizzle/index.js";
 import type { DrizzleDialectId } from "./drizzle/types.js";
-import { DEFAULT_HEADER, DEFAULT_ID_COLUMN } from "./drizzle/types.js";
+import { DEFAULT_HEADER } from "./drizzle/types.js";
+import type { IdColumnImport } from "./drizzle/types.js";
 import {
   drizzleEmitImportModule,
   resolveConfigModulePath,
@@ -48,9 +49,12 @@ function normalizeNewlines(content: string): string {
 function resolveIdColumn(
   drizzle: SchemaOutputEntry["drizzle"],
   configDir: string,
-): { module: string; name: string } {
-  const base = drizzle?.idColumn ?? DEFAULT_ID_COLUMN;
-  return { ...base, module: resolveConfigModulePath(configDir, base.module) };
+): IdColumnImport | undefined {
+  if (!drizzle?.idColumn) return undefined;
+  return {
+    ...drizzle.idColumn,
+    module: resolveConfigModulePath(configDir, drizzle.idColumn.module),
+  };
 }
 
 export async function plannedFiles(
@@ -65,10 +69,14 @@ export async function plannedFiles(
       const content = generateDrizzleModule(ir, {
         dialects,
         header: output.drizzle.header ?? DEFAULT_HEADER,
-        idColumn: {
-          ...idColumn,
-          module: drizzleEmitImportModule(output.drizzle.out, idColumn.module),
-        },
+        ...(idColumn
+          ? {
+              idColumn: {
+                ...idColumn,
+                module: drizzleEmitImportModule(output.drizzle.out, idColumn.module),
+              },
+            }
+          : {}),
       });
       files.push({ path: output.drizzle.out, content: normalizeNewlines(content) });
     }

@@ -28,6 +28,7 @@ export default defineSchemaConfig({
       drizzle: {
         out: "./src/generated/drizzle/tables.generated.ts",
         dialects: ["pgsql", "mysql", "sqlite"],
+        // omit idColumn for standalone UUID v4 (`crypto.randomUUID()`); Eristack packages set:
         idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
       },
       prisma: {

@@ -46,6 +46,24 @@ describe("import specifiers", () => {
     expect(out).not.toContain("../primitives");
   });
 
+  it("default id column does not import primitives", () => {
+    const set = normalizeTableSet(
+      defineTableSet({
+        area: "demo",
+        prefix: { param: "prefix", default: "demo" },
+        tables: {
+          rows: defineTable({
+            name: "demo_rows",
+            columns: { id: id().primaryKey() },
+          }),
+        },
+      }),
+    );
+    const out = generateDrizzleModule(set, { dialects: ["sqlite"] });
+    expect(out).not.toContain("@eristack/primitives");
+    expect(out).toContain("crypto.randomUUID()");
+  });
+
   it("sqlite iso timestamps do not import unused integer", () => {
     const set = normalizeTableSet(
       defineTableSet({

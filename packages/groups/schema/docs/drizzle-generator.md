@@ -14,7 +14,7 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 | Option | Default |
 |--------|---------|
 | `dialects` | `pgsql`, `mysql`, `sqlite` |
-| `idColumn` | `@eristack/primitives/entity-id/drizzle` → `entityIdColumn(dialect, name)` |
+| `idColumn` | *(unset)* — inline UUID v4: `uuid` / `char(36)` / `text` with `.$defaultFn(() => crypto.randomUUID())` per dialect |
 | `header` | Generated-by banner |
 | `exportPrefix` | `""` |
 
@@ -22,7 +22,7 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 
 | Kind | PostgreSQL | MySQL | SQLite |
 |------|------------|-------|--------|
-| `id` | `entityIdColumn` → uuid | char(36) | text |
+| `id` | uuid (default) or `entityIdColumn` → uuid | char(36) | text |
 | `text` | text (varchar only for `currency` on `*_cost_layers`) | varchar(n) or text | text |
 | `int` | integer | int | integer |
 | `bigint` | bigint mode bigint | bigint mode bigint | integer (port `bigint`; JS safe range) |
@@ -35,6 +35,8 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 `json({ tsType: "…" })` sets `ColumnIR.tsType` (default generated `$type<unknown>`).
 
 Composite SQL keys: third-arg `primaryKey({ columns })` without per-column `.primaryKey()`.
+
+Set `idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" }` when you want sortable UUID v7 defaults from `@eristack/primitives` instead of `crypto.randomUUID()`.
 
 ## Typed stores
 

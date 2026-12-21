@@ -21,19 +21,31 @@ function drizzleTimestampMode(mode: ColumnIR["mode"]): "date" | "string" {
   return "date";
 }
 
+const INLINE_ID_DEFAULT = `.$defaultFn(() => crypto.randomUUID())`;
+
 export function emitColumnExpr(
   col: ColumnIR,
   dialect: DrizzleDialectId,
-  idColumn: IdColumnImport,
+  idColumn: IdColumnImport | undefined,
   compositePrimaryKey: boolean,
 ): string {
   const sql = col.sqlName;
   let base: string;
 
   switch (col.kind) {
-    case "id":
-      base = `${idColumn.name}("${dialect}", "${sql === "id" ? "id" : sql}")`;
+    case "id": {
+      const sqlName = sql === "id" ? "id" : sql;
+      if (idColumn) {
+        base = `${idColumn.name}("${dialect}", "${sqlName}")`;
+      } else if (dialect === "pgsql") {
+        base = `pgUuid("${sqlName}")${INLINE_ID_DEFAULT}`;
+      } else if (dialect === "mysql") {
+        base = `mysqlChar("${sqlName}", { length: 36 })${INLINE_ID_DEFAULT}`;
+      } else {
+        base = `sqliteText("${sqlName}")${INLINE_ID_DEFAULT}`;
+      }
       break;
+    }
     case "text":
       if (dialect === "pgsql") {
         base =

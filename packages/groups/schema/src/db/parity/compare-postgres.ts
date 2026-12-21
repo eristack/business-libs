@@ -95,6 +95,7 @@ export async function comparePostgresSchemas(
       "postgresql",
       urlPrisma.toString(),
       options.prismaCli,
+      options.packageRoot,
     );
     await applySql(client, prismaSchema, prismaDdl);
 

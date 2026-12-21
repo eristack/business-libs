@@ -12,7 +12,7 @@ import type {
   GenerateDrizzleModuleOptions,
   IdColumnImport,
 } from "./types.js";
-import { DEFAULT_HEADER, DEFAULT_ID_COLUMN } from "./types.js";
+import { DEFAULT_HEADER } from "./types.js";
 
 const ALL_DIALECTS: readonly DrizzleDialectId[] = ["pgsql", "mysql", "sqlite"];
 
@@ -85,12 +85,21 @@ function indexNameExpr(
   return JSON.stringify(index.name);
 }
 
-function needsImports(dialect: DrizzleDialectId, tables: readonly TableIR[]): Set<string> {
+function needsImports(
+  dialect: DrizzleDialectId,
+  tables: readonly TableIR[],
+  idColumn: IdColumnImport | undefined,
+): Set<string> {
   const symbols = new Set<string>([`${dialectImportPrefix(dialect)}Table`]);
   for (const table of tables) {
     for (const col of table.columns) {
       switch (col.kind) {
         case "id":
+          if (!idColumn) {
+            if (dialect === "pgsql") symbols.add("uuid");
+            else if (dialect === "mysql") symbols.add("char");
+            else symbols.add("text");
+          }
           break;
         case "text":
           if (dialect === "pgsql") {
@@ -212,6 +221,14 @@ function aliasImports(dialect: DrizzleDialectId, symbols: Set<string>): string[]
       lineSet.add(`decimal as mysqlDecimal`);
       continue;
     }
+    if (sym === "uuid") {
+      lineSet.add(`uuid as pgUuid`);
+      continue;
+    }
+    if (sym === "char") {
+      lineSet.add(`char as mysqlChar`);
+      continue;
+    }
     if (sym === "uniqueIndex") {
       const alias =
         dialect === "pgsql" ? "pgUniqueIndex" : dialect === "mysql" ? "mysqlUniqueIndex" : "sqliteUniqueIndex";
@@ -236,7 +253,7 @@ function emitTableBuilder(
   table: TableIR,
   tableVar: string,
   dialect: DrizzleDialectId,
-  idColumn: IdColumnImport,
+  idColumn: IdColumnImport | undefined,
   tableNameExpression: string,
   nameParam: "prefix" | "tableName" | "literal",
   resolved: ResolvedSet,
@@ -290,7 +307,7 @@ function emitTableBuilder(
 function emitPrefixMode(
   resolved: ResolvedSet,
   dialect: DrizzleDialectId,
-  idColumn: IdColumnImport,
+  idColumn: IdColumnImport | undefined,
   exportPrefix: string,
 ): string[] {
   const areaPascal = areaToPascal(resolved.area ?? "Tables");
@@ -321,7 +338,7 @@ function emitPrefixMode(
 function emitTableNameMode(
   resolved: ResolvedSet,
   dialect: DrizzleDialectId,
-  idColumn: IdColumnImport,
+  idColumn: IdColumnImport | undefined,
   exportPrefix: string,
 ): string[] {
   const out: string[] = [];
@@ -352,7 +369,7 @@ function emitTableNameMode(
 function emitStandalone(
   resolved: ResolvedSet,
   dialect: DrizzleDialectId,
-  idColumn: IdColumnImport,
+  idColumn: IdColumnImport | undefined,
   exportPrefix: string,
 ): string[] {
   const out: string[] = [];
@@ -385,23 +402,24 @@ export function generateDrizzleModule(
   options: GenerateDrizzleModuleOptions = {},
 ): string {
   const dialects = options.dialects ?? ALL_DIALECTS;
-  const idColumn = options.idColumn ?? DEFAULT_ID_COLUMN;
+  const idColumn = options.idColumn;
   const header = options.header ?? DEFAULT_HEADER;
   const exportPrefix = options.exportPrefix ?? "";
 
   const resolved = resolveInput(input);
   const tableList = Object.values(resolved.tables);
 
-  const needsIdImport = tableList.some((t) => t.columns.some((c) => c.kind === "id"));
+  const needsIdImport =
+    idColumn !== undefined && tableList.some((t) => t.columns.some((c) => c.kind === "id"));
   const parts: string[] = [header, ""];
 
-  if (needsIdImport) {
+  if (needsIdImport && idColumn) {
     parts.push(`import { ${idColumn.name} } from ${JSON.stringify(idColumn.module)};`);
     parts.push("");
   }
 
   for (const dialect of dialects) {
-    const symbols = needsImports(dialect, tableList);
+    const symbols = needsImports(dialect, tableList, idColumn);
     const core =
       dialect === "pgsql"
         ? "drizzle-orm/pg-core"

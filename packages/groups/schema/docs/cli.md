@@ -20,7 +20,8 @@ export default defineSchemaConfig({
       drizzle: {
         out: "./src/generated/drizzle/tables.generated.ts",
         dialects: ["pgsql", "mysql", "sqlite"],
-        idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
+        // optional — omit for inline UUID v4 (crypto.randomUUID()); set for @eristack/primitives UUID v7:
+        // idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
       },
       prisma: {
         out: "./prisma/widgets.{provider}.prisma",

@@ -6,4 +6,4 @@ export type {
   GenerateDrizzleModuleOptions,
   IdColumnImport,
 } from "./types.js";
-export { DEFAULT_HEADER, DEFAULT_ID_COLUMN } from "./types.js";
+export { DEFAULT_HEADER } from "./types.js";

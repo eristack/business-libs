@@ -101,6 +101,7 @@ Errors throw `SchemaDefinitionError` at definition time (`MYSQL_INDEXED_TEXT_NEE
 ```ts
 import { generateDrizzleModule, drizzleDdl } from "@eristack/schema/db/drizzle";
 
+// Default (no idColumn): inline uuid/char(36)/text + crypto.randomUUID() — zero @eristack deps.
 const moduleSource = generateDrizzleModule(setIr, {
   idColumn: { module: "@eristack/primitives/entity-id/drizzle", name: "entityIdColumn" },
 });

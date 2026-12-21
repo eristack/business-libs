@@ -125,3 +125,5 @@ Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals o
 | 38 | parity type-strip fix, decimal + varchar field kinds, noPrimaryKey notes | in 132,929 / out 31,218; cache 7,442,048 |
 | 39 | docs, ai-knowledge, website pass | in 92,614 / out 16,568; cache 2,659,072 |
 Claude: CI Postgres service, drift/parity gates, turbo env passthrough fix (earlier "Postgres mode" full checks had silently run on SQLite), self-contained business testing helpers (changeset status green).
+| 40 | self-contained default id column | in 62,886 / out 9,301; cache 1,521,152 |
+Claude: clean-room consumer test from a packed tarball (generate, check, tsc, parity) found two defects — default id import of primitives (run 40) and parity temp dir outside the package (fixed by Claude).

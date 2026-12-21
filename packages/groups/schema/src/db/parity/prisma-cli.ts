@@ -8,9 +8,19 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = path.resolve(HERE, "../../..");
 const REPO_ROOT = path.resolve(PACKAGE_ROOT, "../../..");
 
-export function locatePrismaCli(explicit?: string): string {
+/** `node_modules/.bin/prisma` in `from` or any parent (works for npm, pnpm and yarn layouts). */
+function prismaBinAbove(from: string): string[] {
+  const found: string[] = [];
+  for (let dir = path.resolve(from); ; dir = path.dirname(dir)) {
+    found.push(path.join(dir, "node_modules", ".bin", "prisma"));
+    if (dir === path.dirname(dir)) return found;
+  }
+}
+
+export function locatePrismaCli(explicit?: string, from: string = process.cwd()): string {
   if (explicit && existsSync(explicit)) return explicit;
   const candidates = [
+    ...prismaBinAbove(from),
     path.join(PACKAGE_ROOT, "node_modules", ".bin", "prisma"),
     path.join(REPO_ROOT, "node_modules", ".bin", "prisma"),
     path.join(REPO_ROOT, "packages/groups/prisma/node_modules/.bin/prisma"),
@@ -24,8 +34,13 @@ export function locatePrismaCli(explicit?: string): string {
   );
 }
 
-export function runPrisma(args: string[], cwd: string, prismaCli?: string): string {
-  const prisma = locatePrismaCli(prismaCli);
+export function runPrisma(
+  args: string[],
+  cwd: string,
+  prismaCli?: string,
+  from?: string,
+): string {
+  const prisma = locatePrismaCli(prismaCli, from);
   const result = spawnSync(prisma, args, {
     cwd,
     encoding: "utf8",
@@ -45,8 +60,12 @@ export function prismaMigrateDiffScript(
   provider: "postgresql" | "sqlite",
   datasourceUrl: string,
   prismaCli?: string,
+  packageRoot: string = process.cwd(),
 ): string {
-  const dir = mkdtempSync(path.join(tmpdir(), "eristack-schema-prisma-diff-"));
+  // Inside the caller's package, so the temp config can resolve `prisma/config`.
+  const cacheDir = path.join(packageRoot, "node_modules", ".cache", "eristack-schema");
+  mkdirSync(cacheDir, { recursive: true });
+  const dir = mkdtempSync(path.join(cacheDir, "prisma-diff-"));
   try {
     const schemaDir = path.join(dir, "prisma", "schema");
     mkdirSync(schemaDir, { recursive: true });
@@ -87,6 +106,7 @@ export default defineConfig({
       ],
       dir,
       prismaCli,
+      packageRoot,
     );
   } finally {
     rmSync(dir, { recursive: true, force: true });
