@@ -20,6 +20,7 @@ export const PACKAGE_TITLES: Record<string, string> = {
   primitives: "Primitives",
   prisma: "Prisma",
   runtime: "Runtime",
+  schema: "Schema",
   ui: "UI",
   unlocode: "UN/LOCODE",
 };
@@ -37,6 +38,7 @@ export const LAYER_LABELS: Record<string, string> = {
   prisma: "Prisma",
   registries: "Registries",
   runtime: "Runtime",
+  schema: "Schema",
   ui: "UI",
 };
 

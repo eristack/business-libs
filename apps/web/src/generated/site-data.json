@@ -3222,6 +3222,42 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/runtime"
     },
     {
+      "name": "@eristack/schema",
+      "slug": "schema",
+      "category": "groups",
+      "directory": "packages/groups/schema",
+      "version": "0.0.0",
+      "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
+      "subpaths": [
+        ".",
+        "./db",
+        "./db/drizzle",
+        "./db/parity",
+        "./db/prisma"
+      ],
+      "docPages": [
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "Define database tables once and generate typed Drizzle tables and Prisma models with parity checks"
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index"
+          ]
+        }
+      ],
+      "skills": [
+        "schema-core"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/schema"
+    },
+    {
       "name": "@eristack/ui",
       "slug": "ui",
       "category": "groups",
@@ -3578,12 +3614,12 @@
     }
   ],
   "stats": {
-    "packages": 17,
-    "subpaths": 305,
-    "docPages": 394,
-    "skills": 115,
-    "mappedSpecifiers": 312,
-    "changesets": 26
+    "packages": 18,
+    "subpaths": 310,
+    "docPages": 395,
+    "skills": 116,
+    "mappedSpecifiers": 317,
+    "changesets": 27
   },
   "mapping": [
     {
@@ -4989,6 +5025,31 @@
     {
       "old": "@eristack/runtime/store/prisma/schema.prisma",
       "new": "@eristack/runtime/store/prisma/schema.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema",
+      "new": "@eristack/schema",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db",
+      "new": "@eristack/schema/db",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db/drizzle",
+      "new": "@eristack/schema/db/drizzle",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db/parity",
+      "new": "@eristack/schema/db/parity",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/schema/db/prisma",
+      "new": "@eristack/schema/db/prisma",
       "status": "unchanged"
     },
     {

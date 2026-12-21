@@ -1249,3 +1249,23 @@ entries:
     new: "@eristack/runtime/data-grid/react-table"
     status: unchanged
     tiga_used: null
+  - old: "@eristack/schema"
+    new: "@eristack/schema"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db"
+    new: "@eristack/schema/db"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db/drizzle"
+    new: "@eristack/schema/db/drizzle"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db/prisma"
+    new: "@eristack/schema/db/prisma"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/schema/db/parity"
+    new: "@eristack/schema/db/parity"
+    status: unchanged
+    tiga_used: null

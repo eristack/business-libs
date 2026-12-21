@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "cd01899d617ea9c6",
+  "generatedAt": "287613ec4669920c",
   "packages": [
     {
       "name": "@eristack/access",
@@ -1056,6 +1056,28 @@ export const catalog = {
           "description": "@eristack/runtime/vercel-adapters createVercelExpressHandler(app) as the single Vercel Node function default export + defaultVercelDeployNotes (60s maxDuration, ~4.5MB body, singleton/lazy-pool cold-start rules). Use when deploying an Express + Drizzle Eristack API to Vercel: one rewrite to the function, module-scope app and pool, outbox via cron route, uploads via presigned S3. No Vercel SDK.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#vercel-adapters-core"
+        }
+      ]
+    },
+    {
+      "name": "@eristack/schema",
+      "version": "0.0.0",
+      "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
+      "slug": "schema",
+      "adapters": [
+        "db",
+        "db/drizzle",
+        "db/parity",
+        "db/prisma"
+      ],
+      "skills": [
+        {
+          "id": "schema-core",
+          "name": "schema-core",
+          "packageName": "@eristack/schema",
+          "description": "@eristack/schema — define tables once (fields, keys, indexes) and generate typed Drizzle tables and Prisma models for Postgres, SQLite and MySQL, with a Postgres parity check.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/schema#schema-core"
         }
       ]
     },
