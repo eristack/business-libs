@@ -1,5 +1,21 @@
 {
   "index": "Overview",
-  "pages": ["index"],
-  "sections": [{ "label": "Start", "pages": ["index"] }]
+  "pages": [
+    "index",
+    "getting-started",
+    "model",
+    "tables",
+    "errors",
+    "ir"
+  ],
+  "sections": [
+    {
+      "label": "Start",
+      "pages": ["index", "getting-started"]
+    },
+    {
+      "label": "Reference",
+      "pages": ["model", "tables", "errors", "ir"]
+    }
+  ]
 }

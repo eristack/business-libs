@@ -1,2 +1,20 @@
-/** Dependency-free table/field model. Implemented in the schema core phase. */
 export const SCHEMA_PACKAGE = "@eristack/schema" as const;
+
+export {
+  id,
+  text,
+  int,
+  bigint,
+  bool,
+  timestamp,
+  json,
+} from "./core/fields.js";
+export type {
+  FieldKind,
+  FieldSpec,
+  FieldDefaultValue,
+  InferFieldType,
+  TimestampMode,
+  FieldBuilder,
+} from "./core/types.js";
+export { SchemaDefinitionError, SchemaDefinitionErrorCode } from "./core/errors.js";

@@ -1,0 +1,41 @@
+import type { FieldDefaultValue, FieldKind, TimestampMode } from "../core/types.js";
+
+export const TABLE_IR_VERSION = 1 as const;
+
+export interface ColumnIR {
+  readonly propertyName: string;
+  readonly sqlName: string;
+  readonly kind: FieldKind;
+  readonly nullable: boolean;
+  readonly unique: boolean;
+  readonly primaryKey: boolean;
+  readonly maxLength?: number;
+  readonly mode?: TimestampMode;
+  readonly default?: FieldDefaultValue;
+  readonly description?: string;
+}
+
+export interface IndexIR {
+  readonly name: string;
+  readonly columns: readonly string[];
+  readonly unique: boolean;
+}
+
+export interface TableIR {
+  readonly schemaVersion: typeof TABLE_IR_VERSION;
+  readonly name: string;
+  readonly description?: string;
+  readonly columns: readonly ColumnIR[];
+  /** Property names that form the primary key (declaration order). */
+  readonly primaryKey: readonly string[];
+  readonly indexes: readonly IndexIR[];
+}
+
+export interface TableSetIR {
+  readonly schemaVersion: typeof TABLE_IR_VERSION;
+  readonly area: string;
+  readonly naming:
+    | { mode: "prefix"; param: string; default: string }
+    | { mode: "tableName"; default: string };
+  readonly tables: Readonly<Record<string, TableIR>>;
+}

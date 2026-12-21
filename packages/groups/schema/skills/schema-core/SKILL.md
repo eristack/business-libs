@@ -14,4 +14,73 @@ sources:
 
 # @eristack/schema
 
-Scaffold only; content arrives with the core implementation.
+Dependency-free table/field model plus `/db` annotations. Generators read **TableIR** (`schemaVersion: 1`).
+
+## Fields (`@eristack/schema`)
+
+```ts
+import { id, text, int, timestamp, json } from "@eristack/schema";
+
+const col = text({ maxLength: 64 }).nullable().unique().describe("SKU");
+const claims = json<Record<string, unknown>>().nullable();
+const at = timestamp({ mode: "iso" });
+```
+
+## Tables (`@eristack/schema/db`)
+
+```ts
+import {
+  defineTable,
+  defineTableSet,
+  id,
+  text,
+  timestamp,
+  normalizeTable,
+  normalizeTableSet,
+} from "@eristack/schema/db";
+
+const refresh = defineTable({
+  name: "jwt_auth_refresh_tokens",
+  columns: {
+    id: id().primaryKey(),
+    tokenHash: text({ maxLength: 64 }).unique(),
+    expiresAt: timestamp({ mode: "date" }),
+    claims: json<Record<string, unknown>>().nullable(),
+  },
+});
+
+const ir = normalizeTable(refresh);
+
+const idempotency = defineTableSet({
+  area: "idempotency",
+  prefix: { param: "prefix", default: "idempotency" },
+  tables: {
+    records: defineTable({
+      name: "{prefix}_records",
+      columns: {
+        storageKey: text({ maxLength: 512 }).primaryKey(),
+        state: text({ maxLength: 32 }),
+        createdAt: timestamp({ mode: "iso" }),
+        updatedAt: timestamp({ mode: "iso" }),
+      },
+    }),
+  },
+});
+
+const setIr = normalizeTableSet(idempotency);
+```
+
+Composite primary key:
+
+```ts
+defineTable({
+  name: "qups_pricing_profile_modifier_kinds",
+  columns: {
+    profileId: text({ maxLength: 64 }),
+    kind: text({ maxLength: 32 }),
+  },
+  primaryKey: ["profileId", "kind"],
+});
+```
+
+Errors throw `SchemaDefinitionError` at definition time (`MYSQL_INDEXED_TEXT_NEEDS_MAXLENGTH`, `NO_PRIMARY_KEY`, …). See `packages/groups/schema/docs/errors.md`.
