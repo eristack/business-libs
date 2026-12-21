@@ -1017,7 +1017,7 @@ export const recipes = [
       "prisma schema fragment",
       "eristack-prisma schema sync"
     ],
-    "rationale": "@eristack/prisma openPrisma + composePrismaSchema + package ./prisma stores mirroring Drizzle table names. Load @eristack/prisma#prisma-core.",
+    "rationale": "@eristack/prisma openPrisma + eristack-prisma schema sync (--provider postgresql|sqlite) + createPrisma*Store on generated schema.postgresql.prisma / schema.sqlite.prisma fragments. Postgres types match Drizzle via @eristack/schema; SQLite timestamp parity is not guaranteed. Load @eristack/ai-knowledge#prisma-adapters then @eristack/prisma#prisma-core.",
     "canonicalSkills": [
       "@eristack/prisma#prisma-core"
     ],
@@ -1026,6 +1026,59 @@ export const recipes = [
         "name": "@eristack/prisma",
         "skills": [
           "prisma-core"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "adopt-prisma-eristack-adapters",
+    "title": "Adopt Prisma stores for existing @eristack tables",
+    "priority": 20,
+    "triggers": [
+      "adopt prisma",
+      "migrate to prisma",
+      "prisma instead of drizzle",
+      "switch orm to prisma",
+      "prisma client eristack"
+    ],
+    "rationale": "Sync provider fragments (schema.postgresql.prisma), prisma generate, openPrisma once, inject createPrisma*Store per package — same ports as Drizzle. One migrator per database; Postgres parity is CI-verified. Load @eristack/prisma#prisma-core and @eristack/ai-knowledge#prisma-adapters.",
+    "canonicalSkills": [
+      "@eristack/ai-knowledge#prisma-adapters"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/prisma",
+        "skills": [
+          "prisma-core"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "schema-first-table-definitions",
+    "title": "Define library tables with @eristack/schema",
+    "priority": 17,
+    "triggers": [
+      "eristack-schema generate",
+      "eristack-schema check",
+      "definetable",
+      "definetableset",
+      "schema-first table",
+      "table code generator",
+      "generate prisma fragment"
+    ],
+    "rationale": "defineTable in schema/*.schema.ts, eristack-schema.config.ts, generate + commit Drizzle and Prisma outputs; check --workspace and Postgres parity in CI. Do not hand-edit generated files. Load @eristack/schema#schema-core and @eristack/ai-knowledge#schema-first-tables.",
+    "canonicalSkills": [
+      "@eristack/ai-knowledge#schema-first-tables"
+    ],
+    "packages": [
+      {
+        "name": "@eristack/schema",
+        "skills": [
+          "schema-core",
+          "schema-cli"
         ],
         "role": "primary"
       }

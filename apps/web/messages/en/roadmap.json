@@ -14,8 +14,12 @@
         "body": "Money, timestamps, auth, ledgers, and access control before vertical feature packages."
       },
       "drizzle": {
-        "title": "Drizzle-default",
-        "body": "Memory stores are for unit tests and browser demos only."
+        "title": "Schema-first, Drizzle-default",
+        "body": "@eristack/schema defines library tables once; production Postgres uses Drizzle by default with optional Prisma stores on generated fragments (parity verified on Postgres). Memory stores are for unit tests and browser demos only."
+      },
+      "orm": {
+        "title": "Honest ORM choice",
+        "body": "Drizzle or Prisma per app — not both migrators on one database. SQLite and MySQL Prisma are test-only or unsupported; do not claim portable cross-ORM bytes on SQLite."
       },
       "onePackage": {
         "title": "One sharp package",

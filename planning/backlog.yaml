@@ -6,22 +6,6 @@
 # Validate: pnpm check --repo
 
 items:
-  - id: business-testing-harness-peer
-    kind: chore
-    priority: 3
-    status: open
-    package: "@eristack/business"
-    title: Published testing subpaths import the private @internal/test-harness (optional peer); inline the helper or ship a public one
-    notes: src/hash-chained-ledger/testing/hcl-harness.ts. Peer lint requires the peer, and `changeset status` reports the private package as skipped (same on main; release has worked).
-
-  - id: prisma-postgres-native-types
-    kind: improvement
-    priority: 2
-    status: open
-    package: "@eristack/prisma"
-    title: Postgres-native column types for Prisma fragments (uuid, timestamptz, jsonb, numeric) so a Drizzle-created Postgres database is readable by the Prisma stores
-    notes: Needs a dialect-aware fragment composer (strip @db.* for sqlite) and Date-based timestamp handling in stores (jwt-auth uses epoch Int, others ISO String). Parity evidence - 55 column mismatches across 14 areas, all types; names, keys and nullability match.
-
   - id: http-409-contract-test
     kind: improvement
     priority: 2

@@ -18,7 +18,9 @@ For the full product architecture canon (pnpm monorepo, Express/Nest, Drizzle Po
 
 ## Persistence
 
-- **Drizzle ORM** for SQL stores shipped by Eristack adapters
+- **Drizzle ORM** is the production default for SQL stores; **Prisma** sibling adapters (`@eristack/*/prisma`) use the same table names via generated `schema.postgresql.prisma` / `schema.sqlite.prisma` fragments (`@eristack/schema`). Postgres cross-ORM DDL is CI-verified; SQLite is test-only; Prisma MySQL is unsupported.
+- One **migrator** per database; one primary ORM for writes in production.
+- Library table DDL: `schema/*.schema.ts` → `eristack-schema generate` — see `#schema-first-tables`.
 - Postgres dialect string is **`"pgsql"`** (not `"pg"`) in jwt-auth / doc-number / rbac Drizzle helpers
 - App owns the `users` (and domain) tables; Eristack credentials/refresh/format/rbac tables are **children**, not replacements
 - **Production = durable SQL (Postgres).** Prefer hosted Postgres that works with **Vercel** (e.g. Neon, Supabase, Vercel Postgres) — serverless/edge instances do not share process memory

@@ -47,7 +47,7 @@
       },
       "reliable": {
         "title": "Andal",
-        "description": "Drizzle dan database nyata secara default, integration test nyata, ledger hash-chained di mana audit penting."
+        "description": "Drizzle di Postgres secara default (store Prisma saudara jika Anda memakai PrismaClient), tabel didefinisikan sekali di @eristack/schema dengan cek drift dan parity Postgres di CI, ledger hash-chained di mana audit penting."
       },
       "boundaries": {
         "title": "Batas jelas",

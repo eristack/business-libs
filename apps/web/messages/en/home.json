@@ -47,7 +47,7 @@
       },
       "reliable": {
         "title": "Reliable",
-        "description": "Drizzle and a real database by default, real integration tests, hash-chained ledgers where audit matters."
+        "description": "Drizzle on Postgres by default (Prisma sibling stores when you prefer PrismaClient), tables defined once in @eristack/schema with CI drift and Postgres parity checks, hash-chained ledgers where audit matters."
       },
       "boundaries": {
         "title": "Clear boundaries",

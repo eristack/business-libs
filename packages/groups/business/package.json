@@ -428,7 +428,6 @@
     "@eristack/prisma": "^0.1.0",
     "@eristack/primitives": "^0.1.0",
     "@eristack/runtime": "^0.1.0",
-    "@internal/test-harness": "^0.0.0",
     "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
     "@tanstack/react-form": "catalog:",
@@ -441,9 +440,6 @@
   },
   "peerDependenciesMeta": {
     "@eristack/access": {
-      "optional": true
-    },
-    "@internal/test-harness": {
       "optional": true
     },
     "better-sqlite3": {

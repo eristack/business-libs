@@ -14,8 +14,12 @@
         "body": "Money, timestamp, auth, ledger, dan access control sebelum package fitur vertikal."
       },
       "drizzle": {
-        "title": "Drizzle-default",
-        "body": "Memory store hanya untuk unit test dan demo browser."
+        "title": "Schema-first, Drizzle-default",
+        "body": "@eristack/schema mendefinisikan tabel library sekali; Postgres produksi default Drizzle dengan store Prisma opsional pada fragment yang dihasilkan (parity Postgres terverifikasi). Memory store hanya untuk unit test dan demo browser."
+      },
+      "orm": {
+        "title": "Pilihan ORM yang jujur",
+        "body": "Drizzle atau Prisma per aplikasi — bukan dua migrator pada satu database. SQLite dan Prisma MySQL hanya untuk tes atau tidak didukung; jangan mengklaim parity byte lintas ORM di SQLite."
       },
       "onePackage": {
         "title": "One sharp package",

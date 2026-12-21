@@ -53,6 +53,6 @@ import { createPrismaPaymentManagerStore } from "@eristack/payments/payment-mana
 const store = createPrismaPaymentManagerStore(prisma);
 ```
 
-`@@map` / `@map` match the Drizzle adapter (`payment_manager_payment_intents`, `amount_json`, …) so one database works with either ORM.
+`@@map` / `@map` match the Drizzle adapter (`payment_manager_payment_intents`, `amount_json`, …). On **Postgres**, generated fragments align with Drizzle DDL (CI parity); pick one ORM migrator per database and one primary writer in production.
 
 SQLite dialect is for integration tests (`@internal/test-harness` — see `tests/payment-manager/drizzle.integration.test.ts` and `tests/payment-manager/prisma.integration.test.ts`).

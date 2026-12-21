@@ -74,6 +74,6 @@ Round money with `Rounding.currencyDefault()` before pack, same as Drizzle.
 
 ## Migration note
 
-Existing Drizzle migrations already use `*_amount` / `*_currency` column names — Prisma `@map` targets the same physical columns so both ORMs can share one database.
+Existing Drizzle migrations already use `*_amount` / `*_currency` column names — Prisma `@map` targets the same physical columns. On Postgres, `@eristack/schema` parity verifies DDL alignment; use one migrator per database.
 
 Overview: [Adapters](./adapters.md) · Drizzle: [drizzle.md](./drizzle.md).

@@ -123,3 +123,5 @@ Lesson: reject gate-gaming (excluded generated files from d.ts, noUnusedLocals o
 | 37 access | jwt-auth, oauth, rbac migration | in 94,747 / out 27,592; cache 4,198,016 |
 | 37 business | doc-number, ledger, qups, valuations migration | in 162,923 / out 34,208; cache 9,041,664 |
 | 38 | parity type-strip fix, decimal + varchar field kinds, noPrimaryKey notes | in 132,929 / out 31,218; cache 7,442,048 |
+| 39 | docs, ai-knowledge, website pass | in 92,614 / out 16,568; cache 2,659,072 |
+Claude: CI Postgres service, drift/parity gates, turbo env passthrough fix (earlier "Postgres mode" full checks had silently run on SQLite), self-contained business testing helpers (changeset status green).

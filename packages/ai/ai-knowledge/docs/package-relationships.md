@@ -11,7 +11,15 @@ Load: `@eristack/ai-knowledge#package-relationships` · ERP lines: `#document-li
 
 ## Layer order (filesystem)
 
-`packages/primitive` → `registries` → `capability` → `service` → `infrastructure` → `ui` → `ai`
+`packages/groups/schema` (codegen, zero runtime deps) → `packages/primitive` / `packages/groups/*` → `registries` → `capability` → `service` → `infrastructure` → `ui` → `ai`
+
+### Schema codegen (lowest layer)
+
+| Package | Role | Generates into |
+| --- | --- | --- |
+| `@eristack/schema` | `defineTable` IR, Drizzle + Prisma generators, `eristack-schema` CLI, Postgres parity | Each migrated `packages/groups/<pkg>/schema/*.schema.ts` → committed `tables.generated.ts` + `prisma/*.{postgresql,sqlite}.prisma` re-exported from `@eristack/<group>/<area>/drizzle` and `/prisma` |
+
+Hand-written DDL remains only for injected primitive columns (money, qups lines, file refs) and app-owned domain tables. Guide: `#schema-first-tables`.
 
 ### Registries (layer 02)
 
@@ -79,6 +87,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/runtime/rest` | Declarative routes + OpenAPI shell |
 | `@eristack/backseat` | In-browser mock REST (Horizon A) |
 | `@eristack/drizzle` | App `openDrizzle` boot + `/schema` spine/columns + collection manifests |
+| `@eristack/prisma` | App `openPrisma` boot, `eristack-prisma schema sync`, provider-aware fragment resolution |
 | `@eristack/drizzle/kit-helpers` | drizzle-kit pg/sqlite config fragments (dev) |
 | `@eristack/local-monorepo-versioning` | Private monorepo `version.lock.json` bump math (not Changesets) |
 | `@eristack/runtime/logger` | JSON-lines logging |
@@ -101,6 +110,8 @@ Every "Load first" cell is a loadable Intent skill (`pnpm dlx @tanstack/intent@l
 | Inventory / GL / valuation | Dedicated recipes | **Do not** pull into document-lines products by default |
 | ERP **list / doc React UI** | `@eristack/ai-knowledge#ui-package-stack` | data-grid + qups skills when wiring filters or lines |
 | Drizzle boot + collection manifests | `@eristack/ai-knowledge#drizzle-app-database` | `@eristack/ai-knowledge#collection-declaration-horizon-b` |
+| Define / change library SQL tables | `@eristack/ai-knowledge#schema-first-tables` | `@eristack/schema#schema-cli`, `@eristack/schema#schema-core` |
+| Prisma boot + fragment stores | `@eristack/prisma#prisma-core` | `#prisma-adapters` (*recipe* `prisma-orm-first-persistence`) |
 | Spreadsheet **keyboard** (not xlsx) | `@eristack/ui#spreadsheet-operator-core` | line-grid / form-ui on commit |
 
 ## UI layer (`packages/ui/`)

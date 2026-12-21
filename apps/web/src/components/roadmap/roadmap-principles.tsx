@@ -4,6 +4,7 @@ import { DefinitionList } from "@/components/ui/definition-list";
 const PRINCIPLE_KEYS = [
   "spine",
   "drizzle",
+  "orm",
   "onePackage",
   "docs",
   "adapters",

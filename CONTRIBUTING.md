@@ -94,6 +94,19 @@ Same branch, nothing deferred:
 | Site entry, home ecosystem tech, marketing copy if headline | `apps/web/src/lib/site.ts`, `ecosystem-content.ts`, `marketing-content.ts` |
 | `pnpm sync`, changeset (`minor` for the first release `0.0.0 → 0.1.0`, `patch` after) | — |
 
+### Adding a library table (schema-first)
+
+For packages that ship Drizzle + Prisma adapters:
+
+1. **Define** — add or extend `packages/groups/<pkg>/schema/<area>.schema.ts` with `defineTable` / `defineTableSet` (`@eristack/schema/db`).
+2. **Configure** — `eristack-schema.config.ts` points at Drizzle `tables.generated.ts` and Prisma `*.{postgresql,sqlite}.prisma` outputs.
+3. **Generate** — `pnpm exec eristack-schema generate --cwd packages/groups/<pkg>`; commit generated files; adapters thin-re-export (public names unchanged).
+4. **Check** — `pnpm exec eristack-schema check --workspace --root .` (part of `pnpm check`); fix drift before merge.
+5. **Parity** — when Postgres fragments change, `eristack-schema parity --url "$ERISTACK_PRISMA_TEST_PG_URL"` must stay green in CI.
+6. **Hand-write** only injected columns (`moneyAmountColumn`, `qupsLineColumns`, …), app domain tables, or IR features the generator does not support — document why.
+
+Guide: `packages/ai/ai-knowledge/knowledge/schema-first-tables.md`.
+
 ## Commits
 
 Many small commits; each answers "what single thing changed?" Split by scope (package vs planning vs tooling). Generated output from one `pnpm sync` may ride with the change that caused it.

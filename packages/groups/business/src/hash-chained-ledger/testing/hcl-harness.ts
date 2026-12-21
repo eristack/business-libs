@@ -1,8 +1,21 @@
-import type Database from "better-sqlite3";
+import Database from "better-sqlite3";
+import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { createHashChainedLedger } from "../core/create-ledger.js";
 import { createDrizzleLedgerStore } from "../drizzle/store.js";
 import { createHashChainedLedgerTables } from "../drizzle/tables.js";
-import { createTestSqliteDb, execSql, type TestSqliteDb } from "@internal/test-harness";
+
+/** In-memory sqlite handle returned by the testing helpers (self-contained: this file ships). */
+export type TestSqliteDb = {
+  sqlite: Database.Database;
+  db: BetterSQLite3Database;
+  close: () => void;
+};
+
+function createTestSqliteDb(): TestSqliteDb {
+  const sqlite = new Database(":memory:");
+  sqlite.pragma("foreign_keys = ON");
+  return { sqlite, db: drizzle(sqlite), close: () => sqlite.close() };
+}
 
 function hclDdl(prefix: string): string[] {
   return [
@@ -44,7 +57,9 @@ export type HclHarness = TestSqliteDb & {
 
 export function setupHclSqlite(prefix = "hcl"): HclHarness {
   const testDb = createTestSqliteDb();
-  execSql(testDb.sqlite, hclDdl(prefix));
+  for (const statement of hclDdl(prefix)) {
+    testDb.sqlite.exec(statement);
+  }
 
   const tables = createHashChainedLedgerTables("sqlite", prefix);
   const store = createDrizzleLedgerStore({ db: testDb.db, tables });

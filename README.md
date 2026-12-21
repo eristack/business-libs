@@ -6,7 +6,7 @@ TypeScript monorepo of shared business libraries for [Erista](https://github.com
 
 The Node ecosystem still lacks consistent, reusable libraries for everyday business domains. Teams re-implement money, auth sessions, document numbers, and similar concepts over and over — often with subtle incompatibilities.
 
-EriStack fills those gaps with small, well-scoped libraries inspired by established enterprise models (for example Money after JSR 354). Every package ships a framework-free core, thin Express/Nest/React/Drizzle adapters, docs, and a TanStack Intent skill so AI agents can wire it correctly.
+EriStack fills those gaps with small, well-scoped libraries inspired by established enterprise models (for example Money after JSR 354). Every package ships a framework-free core, thin Express/Nest/React adapters, and **Drizzle or Prisma** persistence siblings on the same tables — DDL is defined once with [`@eristack/schema`](./packages/groups/schema) and generated into committed factories and `schema.postgresql.prisma` / `schema.sqlite.prisma` fragments (Postgres parity verified in CI). Docs and TanStack Intent skills help agents wire it correctly.
 
 ## Use a package
 

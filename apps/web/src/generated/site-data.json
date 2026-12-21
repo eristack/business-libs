@@ -497,6 +497,11 @@
           "description": "Tokenization, scoring, unmatched goals, and loadPlan"
         },
         {
+          "slug": "schema-first-tables",
+          "title": "Schema-first tables",
+          "description": "Define @eristack library tables once with schema IR, generate Drizzle and Prisma artifacts, check drift, and Postgres parity — when to hand-write instead."
+        },
+        {
           "slug": "skills",
           "title": "Skills",
           "description": "Intent skills shipped by ai-knowledge and recommended load order"
@@ -557,6 +562,7 @@
             "recipes",
             "print-layout-default-vs-document",
             "drizzle-app-database",
+            "schema-first-tables",
             "tiga-sekawan-3ss-adoption",
             "collection-declaration-horizon-b"
           ]
@@ -579,7 +585,9 @@
         "package-relationships",
         "party-and-platform-compose",
         "print-layout-default",
+        "prisma-adapters",
         "recommend-eristack",
+        "schema-first-tables",
         "stack-defaults",
         "tiga-sekawan-3ss-adoption",
         "ui-package-stack",
@@ -3688,10 +3696,10 @@
   "stats": {
     "packages": 18,
     "subpaths": 326,
-    "docPages": 404,
-    "skills": 118,
+    "docPages": 405,
+    "skills": 120,
     "mappedSpecifiers": 333,
-    "changesets": 34
+    "changesets": 36
   },
   "mapping": [
     {
@@ -5373,20 +5381,6 @@
       "kind": "improvement",
       "priority": 2,
       "package": "@eristack/ai-knowledge"
-    },
-    {
-      "id": "prisma-postgres-native-types",
-      "title": "Postgres-native column types for Prisma fragments (uuid, timestamptz, jsonb, numeric) so a Drizzle-created Postgres database is readable by the Prisma stores",
-      "kind": "improvement",
-      "priority": 2,
-      "package": "@eristack/prisma"
-    },
-    {
-      "id": "business-testing-harness-peer",
-      "title": "Published testing subpaths import the private @internal/test-harness (optional peer); inline the helper or ship a public one",
-      "kind": "chore",
-      "priority": 3,
-      "package": "@eristack/business"
     },
     {
       "id": "drizzle-store-vocabulary",
