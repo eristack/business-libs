@@ -254,6 +254,26 @@
         "default": "./dist/tenancy/drizzle/index.cjs"
       }
     },
+    "./tenancy/express": {
+      "import": {
+        "types": "./dist/tenancy/express/index.d.ts",
+        "default": "./dist/tenancy/express/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/express/index.d.ts",
+        "default": "./dist/tenancy/express/index.cjs"
+      }
+    },
+    "./tenancy/nest": {
+      "import": {
+        "types": "./dist/tenancy/nest/index.d.ts",
+        "default": "./dist/tenancy/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/nest/index.d.ts",
+        "default": "./dist/tenancy/nest/index.cjs"
+      }
+    },
     "./epoch": {
       "import": {
         "types": "./dist/epoch/index.d.ts",
