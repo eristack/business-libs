@@ -160,6 +160,14 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 62 | cli phase 2 run 8: Prisma and sibling ORM layers | in 535,108 / out 66,364 (reasoning 21,246); cache read 10,133,376 |
 | 63 | cli phase 2 run 9: tenancy + Vercel gateway | in 172,472 / out 39,847 (reasoning 13,520); cache read 3,409,920 |
 | 64 | cli run 5: docs | in 126,311 / out 19,485 (reasoning 5,036); cache read 1,697,792 |
+| 65 | cli run 10 | in 678,333 / out 69,323 |
+| 66 | cli run 11 | in 229,359 / out 51,086 |
+| 67 | cli run 12 | in 185,101 / out 41,368 |
+| 68 | cli run 14 | in 198,427 / out 38,383 |
+| 69 | cli run 15 | in 426,888 / out 41,321 |
+| 70 | cli run 16 | in 195,423 / out 40,350 |
+| 71 | cli run 19: explain, doctor | in 174,845 / out 46,947 |
+| 72 | cli run 20: add | in 205,839 / out 53,132 |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
