@@ -2211,6 +2211,31 @@ export const recipes = [
     ]
   },
   {
+    "id": "multi-tenant-workspaces",
+    "title": "Separate data per client (tenancy)",
+    "priority": 12,
+    "triggers": [
+      "multi-tenant",
+      "multi tenant",
+      "per client",
+      "separate data per client",
+      "client workspace",
+      "tenant subdomain",
+      "schema per tenant"
+    ],
+    "rationale": "@eristack/runtime/tenancy — one Postgres schema per tenant, so queries need no tenant_id filter and a missed WHERE cannot leak rows. Tenant from host or a signed gateway header; ambient tenant reaches the logger and idempotency scope; Drizzle storage, Express/Nest adapters, a Vercel gateway for `{tenant}.domain/{app}`. Load @eristack/runtime#tenancy-core first, then @eristack/runtime#tenancy-adapters.",
+    "packages": [
+      {
+        "name": "@eristack/runtime",
+        "skills": [
+          "tenancy-core",
+          "tenancy-adapters"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
     "id": "pdf-render-invoice",
     "title": "HTML to PDF (driver)",
     "priority": 20,

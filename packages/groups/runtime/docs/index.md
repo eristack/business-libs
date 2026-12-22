@@ -5,7 +5,7 @@ description: Group package for HTTP and service runtime — consume by subpath o
 
 # @eristack/runtime
 
-Ten members, one install. Import by subpath; there is no root export.
+Eleven members, one install. Import by subpath; there is no root export.
 
 | Subpath | Purpose |
 | --- | --- |
@@ -19,6 +19,7 @@ Ten members, one install. Import by subpath; there is no root export.
 | `@eristack/runtime/rate-limit` | In-process rate limiter |
 | `@eristack/runtime/epoch` | Epoch cache versioning |
 | `@eristack/runtime/data-grid` | List/filter/sort/page grids |
+| `@eristack/runtime/tenancy` | Schema-per-tenant isolation, runtime, HTTP adapters, gateway |
 
 Data-grid and epoch backseat adapters are on `@eristack/backseat/modules/*`.
 
@@ -27,6 +28,7 @@ Data-grid and epoch backseat adapters are on `@eristack/backseat/modules/*`.
 - [REST](./rest/index.md) · [Logger](./logger/index.md) · [Vercel](./vercel-adapters/index.md)
 - [Health](./health/index.md) · [Idempotency](./idempotency/index.md) · [Outbox](./outbox/index.md)
 - [Rate limit](./rate-limit/index.md) · [Epoch](./epoch/index.md) · [Data grid](./data-grid/index.md)
+- [Tenancy](./tenancy/index.md)
 
 ## Skills
 
