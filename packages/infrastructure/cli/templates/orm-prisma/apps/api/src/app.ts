@@ -64,6 +64,7 @@ import {
   type AppPrisma,
 } from "@{{project.name}}/db";
 import { mapDomainError, requireEnv, sendError } from "./errors.js";
+// @eristack:imports
 
 export type AppDeps = {
   boot: AppDatabaseBoot;
@@ -150,6 +151,7 @@ export async function createApp(deps: AppDeps): Promise<Express> {
   const healthHandlers = createHealthRouter(health);
 
   const app = express();
+  // @eristack:http-middleware
   app.use(createLoggerMiddleware({ logger }));
   app.use(express.json());
   app.get("/health", healthHandlers.liveness);

@@ -246,9 +246,15 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
-        "signIn": ["oauth-client"],
-        "oauthProviders": ["google"],
+        "modules": [
+          "documents"
+        ],
+        "signIn": [
+          "oauth-client"
+        ],
+        "oauthProviders": [
+          "google"
+        ],
         "authorization": "rbac",
         "deploy": "node",
         "project": {
@@ -271,8 +277,12 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
-        "signIn": ["magic-link"],
+        "modules": [
+          "documents"
+        ],
+        "signIn": [
+          "magic-link"
+        ],
         "authorization": "rbac",
         "deploy": "node",
         "project": {
@@ -295,8 +305,12 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
-        "signIn": ["api-keys"],
+        "modules": [
+          "documents"
+        ],
+        "signIn": [
+          "api-keys"
+        ],
         "authorization": "rbac",
         "deploy": "node",
         "project": {
@@ -319,12 +333,40 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac-abac",
         "deploy": "node",
         "project": {
           "name": "p2-abac",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-react-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "react",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-react",
           "scope": null,
           "extraLocales": [],
           "gitInit": false,

@@ -325,6 +325,49 @@ async function bootApi(cell, appDir, env) {
   return { child, port, stderr: collectStdio(child) };
 }
 
+async function waitForUrl(url, timeoutMs = 60_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return;
+    } catch {
+      // still booting
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`URL ${url} did not become ready`);
+}
+
+async function bootWebPreview(cell, appDir, env, apiPort) {
+  const port = await freePort();
+  const projectName = cell.answers.project.name;
+  const child = spawn(
+    "pnpm",
+    [
+      "--filter",
+      `@${projectName}/web`,
+      "exec",
+      "vite",
+      "preview",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      String(port),
+    ],
+    {
+      cwd: appDir,
+      env: {
+        ...process.env,
+        ...env,
+        API_PROXY_TARGET: `http://127.0.0.1:${apiPort}`,
+      },
+      stdio: "pipe",
+    },
+  );
+  return { child, port, stderr: collectStdio(child) };
+}
+
 async function bootGateway(cell, appDir, env, apiPort) {
   const port = await freePort();
   const projectName = cell.answers.project.name;
@@ -484,6 +527,7 @@ async function runCell(cell, databaseUrl, json) {
   mkdirSync(tempRoot, { recursive: true });
   let child;
   let gatewayChild;
+  let webChild;
   const steps = [];
   const mark = (name) => {
     steps.push(name);
@@ -594,6 +638,46 @@ async function runCell(cell, databaseUrl, json) {
       }
     }
 
+    if (cell.answers.frontend === "react") {
+      mark("web-build");
+      run(
+        appDir,
+        "pnpm",
+        ["--filter", `@${cell.answers.project.name}/web`, "build"],
+        pgEnv,
+        json,
+      );
+
+      mark("web-preview");
+      const preview = await bootWebPreview(cell, appDir, pgEnv, boot.port);
+      webChild = preview.child;
+      const webUrl = `http://127.0.0.1:${preview.port}`;
+      try {
+        await waitForUrl(webUrl);
+      } catch (error) {
+        throw new Error(
+          `${error instanceof Error ? error.message : String(error)}\n${preview.stderr()}`,
+        );
+      }
+
+      mark("qa");
+      // --link-workspace points @eristack/qa at this repo, which resolves
+      // @playwright/test from business-libs. Use that same binary so Playwright
+      // does not load two copies of test().
+      run(
+        path.join(appDir, "apps/web"),
+        path.join(repoRoot, "packages/infrastructure/qa/node_modules/.bin/playwright"),
+        ["test"],
+        {
+          ...pgEnv,
+          QA_BASE_URL: webUrl,
+          QA_USER: "smoke",
+          QA_PASSWORD: "smoke-password",
+        },
+        json,
+      );
+    }
+
     return { id: cell.id, status: "green", steps, detail: "" };
   } catch (error) {
     return {
@@ -605,6 +689,7 @@ async function runCell(cell, databaseUrl, json) {
   } finally {
     child?.kill("SIGTERM");
     gatewayChild?.kill("SIGTERM");
+    webChild?.kill("SIGTERM");
     rmSync(tempRoot, { recursive: true, force: true });
   }
 }

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.turbo/
+data/
+*.sqlite
+*.sqlite-journal
+.env
+.env.*
+!.env.example
+coverage/
+qa/.auth/
+apps/web/qa/.auth/
+apps/web/dist/
+playwright-report/
+test-results/

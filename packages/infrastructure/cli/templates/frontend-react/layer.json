@@ -1,0 +1,25 @@
+{
+  "id": "frontend-react",
+  "requires": ["base"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["API_PROXY_TARGET"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/ai-knowledge#ui-package-stack\npnpm exec intent load @eristack/ui#design-system-core\npnpm exec intent load @eristack/ui#list-shell-core\npnpm exec intent load @eristack/ui#line-grid-core\npnpm exec intent load @eristack/ui#form-ui-core\npnpm exec intent load @eristack/ui#doc-shell-core\npnpm exec intent load @eristack/ui#policy-ui-core\npnpm exec intent load @eristack/ui#multitab-core\npnpm exec intent load @eristack/runtime#data-grid-adapters\npnpm exec intent load @eristack/access#jwt-auth-adapters\npnpm exec intent load @eristack/qa#qa-setup\npnpm exec intent load @eristack/qa#qa-tests\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { applyBrowserCors } from \"./cors.js\";"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  applyBrowserCors(app);"
+    }
+  ]
+}

@@ -123,11 +123,12 @@ export function ensureTrailingNewline(text: string): string {
   return normalized.endsWith("\n") ? normalized : `${normalized}\n`;
 }
 
-export type HashHeaderStyle = "hash" | "html" | "slash" | "json";
+export type HashHeaderStyle = "hash" | "html" | "slash" | "css" | "json";
 
 export function headerStyleForPath(filePath: string): HashHeaderStyle {
   if (filePath.endsWith(".json")) return "json";
   if (filePath.endsWith(".md") || filePath.endsWith(".html")) return "html";
+  if (filePath.endsWith(".css")) return "css";
   if (
     filePath.endsWith(".yml") ||
     filePath.endsWith(".yaml") ||
@@ -158,11 +159,12 @@ export function formatHashHeader(
   const body = `@eristack layer=${layerId} hash=sha256:${hash}`;
   if (style === "html") return `<!-- ${body} -->`;
   if (style === "hash") return `# ${body}`;
+  if (style === "css") return `/* ${body} */`;
   return `// ${body}`;
 }
 
 const HEADER_RE =
-  /^(?:\/\/|#|<!--)\s*@eristack layer=(\S+) hash=sha256:([0-9a-f]{64})(?:\s*-->)?\n/;
+  /^(?:\/\/|#|\/\*|<!--)\s*@eristack layer=(\S+) hash=sha256:([0-9a-f]{64})(?:\s*(?:\*\/|-->))?\n/;
 
 export function stripHashHeader(content: string): {
   layerId: string | null;

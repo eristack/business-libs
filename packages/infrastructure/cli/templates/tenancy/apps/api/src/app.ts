@@ -72,6 +72,7 @@ import {
 import { mapDomainError, requireEnv, sendError } from "./errors.js";
 import { requireOperator } from "./operator.js";
 import { createAppTenantResolver } from "./tenancy.js";
+// @eristack:imports
 
 export type TenantAppContext = {
   db: AppDatabase;
@@ -182,6 +183,7 @@ export async function createApp(deps: AppDeps): Promise<Express> {
   const healthHandlers = createHealthRouter(health);
 
   const app = express();
+  // @eristack:http-middleware
   app.use(express.json());
 
   app.get("/health", healthHandlers.liveness);

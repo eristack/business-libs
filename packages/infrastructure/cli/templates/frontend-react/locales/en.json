@@ -1,0 +1,21 @@
+{
+  "app.title": "ERP",
+  "auth.login": "Sign in",
+  "auth.password": "Password",
+  "auth.register": "Register",
+  "auth.username": "Username",
+  "document.conflictVersion": "This document was changed by someone else.",
+  "document.create": "Create document",
+  "document.currency": "Currency",
+  "document.customer": "Customer",
+  "document.lines": "Lines",
+  "document.list": "Documents",
+  "document.new": "New document",
+  "document.policyDenied": "This action is not allowed for the current status.",
+  "document.quantity": "Quantity",
+  "document.status": "Status",
+  "document.submit": "Submit",
+  "document.unitPrice": "Unit price",
+  "locale.en": "English",
+  "locale.id": "Indonesian"
+}

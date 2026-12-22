@@ -1,0 +1,50 @@
+@import "@eristack/ui/design-system/tokens.css";
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: hsl(var(--erista-color-background));
+  color: hsl(var(--erista-color-foreground));
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.shell {
+  display: grid;
+  gap: var(--erista-density-gap-comfortable);
+  padding: 1rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tabs button,
+.shell button,
+.shell input,
+.shell select {
+  border: 1px solid hsl(var(--erista-color-border));
+  border-radius: var(--erista-radius);
+  padding: 0.35rem 0.6rem;
+  background: hsl(var(--erista-color-background));
+  color: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid hsl(var(--erista-color-border));
+  text-align: left;
+  padding: 0.4rem;
+}

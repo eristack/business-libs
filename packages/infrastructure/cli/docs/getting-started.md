@@ -41,6 +41,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `gateway=none`
 - `gateway=vercel`
 - `frontend=api-only`
+- `frontend=react`
 - `buildOrder=backend-first`
 - `modules=documents`
 - `signIn=api-keys`
@@ -56,7 +57,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — React, Backseat-first, extra modules, OAuth provider, inventory costing — returns:
+Any other combination — Backseat-first, extra modules, OAuth provider, inventory costing — returns:
 
 ```json
 {
@@ -87,7 +88,7 @@ node packages/infrastructure/cli/dist/cli.js init my-erp --answers answers.json 
 
 `questions` prints JSON with or without `--json`. `plan --json` prints `files`, `kind`, `layers`, `omitted`, `packages`, `standards`, and `warnings`. `init --json` prints `dir`, `files`, `layers`, and `warnings`.
 
-`--yes` accepts `decisions.yaml` defaults for unanswered keys. Those defaults include `frontend=react`, which this version does not offer. Write every offered answer in the file, or use the preset:
+`--yes` accepts `decisions.yaml` defaults for unanswered keys. The frontend default is `api-only`. Write every offered answer in the file, or use the preset:
 
 ```bash
 node packages/infrastructure/cli/dist/cli.js plan --preset minimal-api-express-drizzle --yes --json
@@ -134,7 +135,7 @@ Save this as `answers.json` for a Node-hosted API:
 }
 ```
 
-Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`).
+Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`). Use `"frontend": "react"` to generate `apps/web` (Vite + React, TanStack Router). API-only remains the default.
 
 ## Boot the generated app
 
@@ -170,6 +171,22 @@ curl -s -X POST http://127.0.0.1:3001/auth/login \
 `POST /documents` needs `Authorization: Bearer <accessToken>` and an `Idempotency-Key`. Amounts are decimal strings. Lines may use more than one currency. The response includes a document `number` and `version`.
 
 Money and QUPS fields stay strings. App-supplied ids are `text`. Library-generated ids are UUID v7. See [Standards](./standards.md).
+
+## React web app
+
+With `frontend=react`, boot the API, then:
+
+```bash
+pnpm --filter @minimal-api/web build
+API_PROXY_TARGET=http://127.0.0.1:3001 pnpm --filter @minimal-api/web preview
+```
+
+QA uses `@eristack/qa/playwright`. Install Chromium once per machine or CI image:
+
+```bash
+pnpm --filter @minimal-api/web exec playwright install --with-deps chromium
+QA_USER=smoke QA_PASSWORD=smoke-password pnpm --filter @minimal-api/web qa
+```
 
 ## Flags
 

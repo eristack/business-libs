@@ -180,14 +180,14 @@ questions:
     question: Ship a React web app, or API only?
     options:
       - value: react
-        offered: false
+        offered: true
         label: React + Vite + Tailwind + shadcn (TanStack Router/Query/Form, Zustand)
         effect: Generates apps/web and the UI packages used by list and document screens.
       - value: api-only
         offered: true
         label: API only
         effect: Omits apps/web and UI packages. Keeps the monorepo shape.
-    default: react
+    default: api-only
     requires: []
     conflicts:
       - when:

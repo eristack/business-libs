@@ -82,17 +82,31 @@ describe("resolve", () => {
     expect(gateway.layers).toContain("gateway-vercel");
   });
 
-  it("covers examples.nest-prisma-sibling as not offered in phase 1", () => {
+  it("offers nest + prisma sibling + react", () => {
     const example = decisions.examples.find(
       (item) => item.id === "nest-prisma-sibling",
     );
     expect(example?.expect.ok).toBe(true);
     const answers = resolveExample(decisions, "nest-prisma-sibling");
     const result = resolveAnswers(answers, decisions, standards);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.code).toBe("CONSTRAINT_VIOLATED");
-    expect(result.reason).toBe(NOT_OFFERED);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("frontend-react");
+    expect(result.layers).toContain("http-nest");
+    expect(result.layers).toContain("orm-prisma");
+  });
+
+  it("offers React frontend on Express Drizzle", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, frontend: "react" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("frontend-react");
+    expect(result.omitted).not.toContain("apps/web");
   });
 
   it("rejects examples.conflict-gateway-without-tenancy", () => {
