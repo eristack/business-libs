@@ -46,6 +46,12 @@ For the full product architecture canon (pnpm monorepo, Express/Nest, Drizzle Po
 - Prefer **Vercel** for web/API deployables when the product fits serverless/Node on Vercel
 - Pair Vercel with **external Postgres**; never rely on filesystem or process memory for auth, sequences, or RBAC
 - Local/dev may use SQLite via Drizzle; production stays **pgsql**
+- One deployment serving several clients: use `@eristack/runtime/tenancy` (schema per tenant), not a `tenant_id` column on every table; on Vercel front it with the gateway so `{tenant}.domain/{app}` works (*recipe* `multi-tenant-workspaces`)
+
+## Browser QA
+
+- Web apps ship a `qa/` Playwright suite from `@eristack/qa/playwright`: `defineQaConfig` for config, the guard that fails any test on console errors, page errors and 5xx, `loginSetup` for the signed-in state, and `crawl` as the smoke test (*recipe* `qa-web-app`)
+- Retries are for infrastructure failures only; an app error must fail on the first run
 
 ## HTTP and frontend shells
 
