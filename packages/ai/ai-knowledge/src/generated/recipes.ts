@@ -2630,5 +2630,31 @@ export const recipes = [
         "role": "primary"
       }
     ]
+  },
+  {
+    "id": "qa-web-app",
+    "title": "Browser QA for a web app (Playwright)",
+    "priority": 12,
+    "triggers": [
+      "playwright",
+      "e2e test",
+      "end to end test",
+      "browser test",
+      "qa test",
+      "smoke test",
+      "crawl the app"
+    ],
+    "rationale": "@eristack/qa/playwright — one defineQaConfig line, a guard that fails any test on console errors, page errors and 5xx, loginSetup with storageState, uniqueName for shared databases, a crawl that visits every page shape without clicking, and aria skeleton baselines. Load @eristack/qa#qa-setup first, then qa-tests, then qa-how-to-test.",
+    "packages": [
+      {
+        "name": "@eristack/qa",
+        "skills": [
+          "qa-setup",
+          "qa-tests",
+          "qa-how-to-test"
+        ],
+        "role": "primary"
+      }
+    ]
   }
 ] as Recipe[];

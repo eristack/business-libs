@@ -1361,3 +1361,7 @@ entries:
     new: "@eristack/runtime/tenancy/zod"
     status: unchanged
     tiga_used: null
+  - old: "@eristack/qa/playwright"
+    new: "@eristack/qa/playwright"
+    status: unchanged
+    tiga_used: null

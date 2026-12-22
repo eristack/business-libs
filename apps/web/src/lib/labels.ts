@@ -19,6 +19,7 @@ export const PACKAGE_TITLES: Record<string, string> = {
   payments: "Payments",
   primitives: "Primitives",
   prisma: "Prisma",
+  qa: "QA",
   runtime: "Runtime",
   schema: "Schema",
   ui: "UI",

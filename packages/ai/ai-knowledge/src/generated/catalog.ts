@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "3dd50dc69878e627",
+  "generatedAt": "4daee8eff29a9189",
   "packages": [
     {
       "name": "@eristack/access",
@@ -906,6 +906,41 @@ export const catalog = {
           "description": "@eristack/prisma app-owned boot: openPrisma({ PrismaClient }) → { prisma, dialect, location, close } with lazy driver adapters, APP_DB_DIALECT / DATABASE_URL resolution, redacted Postgres URLs. @eristack/prisma/schema: composePrismaSchema, eristack-prisma schema sync, prisma.config helpers. Adapters never import app clients — structural PrismaClientLike only.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/prisma#prisma-core"
+        }
+      ]
+    },
+    {
+      "name": "@eristack/qa",
+      "version": "0.0.0",
+      "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
+      "slug": "qa",
+      "adapters": [
+        "playwright"
+      ],
+      "skills": [
+        {
+          "id": "qa-how-to-test",
+          "name": "qa-how-to-test",
+          "packageName": "@eristack/qa",
+          "description": "From a diff, write the developer-to-QA handoff for an @eristack/qa app: what changed, where to look, risky areas, affected journeys by id, risk tier T0 / T1 / T2. T2 runs npx playwright mcp against QA_BASE_URL. Findings are advice; a reproducible finding becomes a spec. CI pass/fail stays deterministic Playwright.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qa#qa-how-to-test"
+        },
+        {
+          "id": "qa-setup",
+          "name": "qa-setup",
+          "packageName": "@eristack/qa",
+          "description": "Wire @eristack/qa into a web app: Node 22, Playwright >= 1.66, defineQaConfig, loginSetup, crawl, env QA_BASE_URL / QA_USER / QA_PASSWORD, qa/.auth gitignore, GitHub Actions qa.yml, then crawl green, allow remaining guard noise with a reason, turn on skeleton and commit baselines. Done when crawl passes on staging with skeletons.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qa#qa-setup"
+        },
+        {
+          "id": "qa-tests",
+          "name": "qa-tests",
+          "packageName": "@eristack/qa",
+          "description": "Write and repair @eristack/qa Playwright specs: journeys.md, planner and generator agents, healer may change locators and waits only, role/label selectors, uniqueName, no waitForTimeout, lock shared state, tag journey ids, every escaped bug gets a spec. Import test from @eristack/qa/playwright so the guard runs.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qa#qa-tests"
         }
       ]
     },

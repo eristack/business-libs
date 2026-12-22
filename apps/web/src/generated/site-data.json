@@ -2904,6 +2904,64 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/prisma"
     },
     {
+      "name": "@eristack/qa",
+      "slug": "qa",
+      "category": "infrastructure",
+      "directory": "packages/infrastructure/qa",
+      "version": "0.0.0",
+      "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
+      "subpaths": [
+        "./playwright"
+      ],
+      "docPages": [
+        {
+          "slug": "crawl",
+          "title": "Crawl",
+          "description": "Breadth-first same-origin crawl — crawl(page, options), never clicks, deny list, route shapes, session loss, soft failures, and crawl.json."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install @eristack/qa, wire defineQaConfig, loginSetup, crawl and a guarded spec, set QA_BASE_URL / QA_USER / QA_PASSWORD, and copy the GitHub Actions workflow that runs Playwright on Node 22 with pnpm."
+        },
+        {
+          "slug": "guard",
+          "title": "Guard",
+          "description": "Auto Playwright fixture that fails a test on console errors, uncaught exceptions and HTTP 5xx — allow patterns, enabled flag, and why Failed to load resource is ignored."
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "Playwright QA preset for web apps — defineQaConfig, an auto guard that fails tests on console errors, page errors and 5xx, loginSetup, uniqueName, crawl, and page skeletons via expectSkeleton."
+        },
+        {
+          "slug": "skeletons",
+          "title": "Skeletons",
+          "description": "Structural page baselines from aria snapshots — crawl skeleton mode, expectSkeleton, reduction rules, platform-free files, and --update-snapshots."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "guard",
+            "crawl",
+            "skeletons"
+          ]
+        }
+      ],
+      "skills": [
+        "qa-how-to-test",
+        "qa-setup",
+        "qa-tests"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/qa"
+    },
+    {
       "name": "@eristack/runtime",
       "slug": "runtime",
       "category": "groups",
@@ -3739,12 +3797,12 @@
     }
   ],
   "stats": {
-    "packages": 18,
-    "subpaths": 333,
-    "docPages": 410,
-    "skills": 122,
-    "mappedSpecifiers": 340,
-    "changesets": 45
+    "packages": 19,
+    "subpaths": 334,
+    "docPages": 415,
+    "skills": 125,
+    "mappedSpecifiers": 341,
+    "changesets": 46
   },
   "mapping": [
     {
@@ -5065,6 +5123,11 @@
     {
       "old": "@eristack/prisma/schema",
       "new": "@eristack/prisma/schema",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/qa/playwright",
+      "new": "@eristack/qa/playwright",
       "status": "unchanged"
     },
     {
