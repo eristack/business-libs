@@ -1,0 +1,16 @@
+{
+  "name": "{{project.name}}",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@tanstack/intent": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}

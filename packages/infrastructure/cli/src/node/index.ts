@@ -11,3 +11,12 @@ export {
 } from "./fs.js";
 export { planInit, resolveTargetDir, runInit } from "./init.js";
 export type { InitOptions, InitResult } from "./init.js";
+export {
+  loadCatalog,
+  loadTemplateLayer,
+  loadTemplateLayers,
+  resolvePackageRoot,
+  resolveTemplatesDir,
+  templateLayerExists,
+} from "./templates.js";
+export type { LayerManifest, VersionCatalog } from "./templates.js";

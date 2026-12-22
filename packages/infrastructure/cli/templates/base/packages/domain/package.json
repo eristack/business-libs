@@ -1,0 +1,19 @@
+{
+  "name": "@{{project.name}}/domain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eristack/access": "catalog:",
+    "@eristack/business": "catalog:",
+    "@eristack/primitives": "catalog:",
+    "@eristack/runtime": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

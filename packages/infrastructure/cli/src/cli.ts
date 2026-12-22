@@ -15,10 +15,10 @@ import {
 import { fileList } from "./core/compose.js";
 import { compose } from "./core/compose.js";
 import type { ResolveOk } from "./core/types.js";
-import { fixtureLayers } from "./layers/fixture/index.js";
 import {
   isInteractive,
   loadStandards,
+  loadTemplateLayers,
   readText,
   resolveTargetDir,
   runInit,
@@ -86,7 +86,7 @@ function loadAnswersRaw(
 function planPayload(resolved: ResolveOk): unknown {
   const tree = compose({
     blueprint: resolved.blueprint,
-    layers: fixtureLayers(),
+    layers: loadTemplateLayers(resolved.layers, resolved.answers),
   });
   return {
     files: fileList(tree),

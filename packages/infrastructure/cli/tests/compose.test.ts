@@ -3,7 +3,7 @@ import { compose, serializeTree } from "../src/core/compose.js";
 import { contentHash, sha256Hex, stripHashHeader } from "../src/core/hash.js";
 import { applyMarkerPatch } from "../src/core/markers.js";
 import { resolveOrThrow } from "../src/core/resolve.js";
-import { fixtureLayers } from "../src/layers/fixture/index.js";
+import { fixtureLayers } from "./fixture-layers.js";
 import { loadFixtureStandards, resolveExample } from "./helpers.js";
 
 describe("compose", () => {

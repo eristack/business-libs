@@ -9,8 +9,8 @@ import type {
   ResolvedAnswers,
   StandardsDoc,
 } from "../core/types.js";
-import { fixtureLayers } from "../layers/fixture/index.js";
 import { assertDirWritable, writeTree } from "./fs.js";
+import { loadTemplateLayers } from "./templates.js";
 
 export type InitOptions = {
   answers: ResolvedAnswers;
@@ -64,7 +64,7 @@ export function planInit(options: InitOptions): InitResult {
   );
   const tree = compose({
     blueprint: resolved.blueprint,
-    layers: fixtureLayers(),
+    layers: loadTemplateLayers(resolved.layers, resolved.answers),
   });
   return {
     dir: options.targetDir,

@@ -1,0 +1,9 @@
+{
+  "id": "base",
+  "requires": [],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": []
+}

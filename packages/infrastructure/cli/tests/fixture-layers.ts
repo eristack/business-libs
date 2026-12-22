@@ -1,4 +1,23 @@
-import type { Layer } from "../../core/types.js";
+import type { Layer } from "../src/core/types.js";
+
+export const fixtureReadmeLayer: Layer = {
+  deps: {},
+  env: [],
+  files: [
+    {
+      content: `# Fixture ERP
+
+This tree is the phase-1 run-1 composer fixture. Real templates land in run 2.
+
+<!-- @eristack:readme -->
+`,
+      path: "README.md",
+    },
+  ],
+  id: "base",
+  patches: [],
+  scripts: {},
+};
 
 export const fixturePackageLayer: Layer = {
   deps: {
@@ -28,3 +47,7 @@ export const fixturePackageLayer: Layer = {
     test: "vitest run",
   },
 };
+
+export function fixtureLayers(): Layer[] {
+  return [fixtureReadmeLayer, fixturePackageLayer];
+}

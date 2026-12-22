@@ -83,7 +83,8 @@ describe("cli json", () => {
     );
     expect(code).toBe(0);
     const parsed = JSON.parse(io.stdoutText) as { files: string[] };
-    expect(parsed.files).toContain("README.md");
+    expect(parsed.files).toContain("AGENTS.md");
+    expect(parsed.files).toContain("packages/domain/src/documents.ts");
     expect(readFileSync(path.join(target, "eristack.json"), "utf8")).toContain(
       "minimal-api",
     );
