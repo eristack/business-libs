@@ -27,6 +27,10 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const MATRIX_DB = process.env.ERISTACK_MATRIX_DB?.trim() || "eristack_cli_matrix";
+// The name is interpolated into DROP/CREATE DATABASE, so accept plain identifiers only.
+if (!/^eristack_cli_[a-z0-9_]+$/.test(MATRIX_DB)) {
+  throw new Error(`ERISTACK_MATRIX_DB must match eristack_cli_[a-z0-9_]+, got ${MATRIX_DB}`);
+}
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cliRoot = path.resolve(here, "..");
 const repoRoot = path.resolve(cliRoot, "../../..");
