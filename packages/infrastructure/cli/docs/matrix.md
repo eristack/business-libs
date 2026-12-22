@@ -1,0 +1,70 @@
+---
+title: Matrix
+description: How the phase 1 CI matrix generates, installs, typechecks, and boots each offered answer cell, and how to run the same script locally.
+---
+
+# Matrix
+
+Phase 1 proves every offered combination by generating a real app, linking workspace `@eristack/*` packages, installing, checking schema, typechecking, testing, booting against Postgres, then hitting `/health`, login, and a multi-currency numbered document.
+
+A combination that cannot pass this cell stays unoffered. Pairwise covering of later options waits until those layers exist.
+
+## Cells
+
+Defined in `tests/matrix.answers.json`, set id `phase1`:
+
+| id | answers |
+| --- | --- |
+| `p1-express-drizzle-node` | Minimal API-only, `deploy=node` |
+| `p1-express-drizzle-vercel` | Same with `deploy=vercel` |
+| `p1-document-defaults` | `archetype=document-erp` plus the phase 1 locked answers, `deploy=node` |
+
+Each cell uses `http=express`, `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`.
+
+## What one cell does
+
+1. Write the cell answers to a temp dir under `.tmp-smoke/`.
+2. `node dist/cli.js init <app> --answers answers.json --yes --json --no-install --no-git --link-workspace <repoRoot>`.
+3. `pnpm install --no-frozen-lockfile` inside the generated app. The generated `pnpm-workspace.yaml` keeps that install off the business-libs root lockfile. The first install writes `pnpm-lock.yaml` in the temp app.
+4. `pnpm schema:check`, `pnpm typecheck`, `pnpm test` with `APP_DB_DIALECT=sqlite`.
+5. Create Postgres database `eristack_cli_matrix`, then `drizzle-kit migrate --config drizzle.config.pgsql.ts` in `packages/db`.
+6. Boot the API: `pnpm --filter @<project>/api start` for `deploy=node`, or a small HTTP wrapper around the Vercel handler for `deploy=vercel`.
+7. `GET /health`, register, login, `POST /documents` with two currencies and an `Idempotency-Key`.
+
+SQLite tests in the generated app do not replace the Postgres boot. Linking uses the workspace, not a registry publish. The script never runs `pnpm install` at the business-libs root.
+
+## CI
+
+`.github/workflows/cli-matrix.yml` runs on pull requests that touch this package or the libraries the generated app imports, and on `workflow_dispatch`. The job starts Postgres 16, installs the workspace, builds `@eristack/access`, `@eristack/business`, `@eristack/cli`, `@eristack/drizzle`, `@eristack/iso-3166`, `@eristack/primitives`, `@eristack/runtime`, and `@eristack/schema`, then:
+
+```bash
+node scripts/matrix.mjs --set phase1
+```
+
+from `packages/infrastructure/cli`. `DATABASE_URL` points at the service database; the script rewrites the path to `eristack_cli_matrix`.
+
+## Run locally
+
+Postgres must accept connections. Default when `DATABASE_URL` is unset: `postgres://localhost:5432/postgres`.
+
+```bash
+pnpm --filter @eristack/cli build
+cd packages/infrastructure/cli
+node scripts/matrix.mjs --set phase1
+```
+
+One cell:
+
+```bash
+node scripts/matrix.mjs --set phase1 --cell p1-express-drizzle-node
+```
+
+JSON result on stdout:
+
+```bash
+node scripts/matrix.mjs --set phase1 --json
+```
+
+`--help` prints `Usage: node scripts/matrix.mjs --set phase1 [--cell <id>] [--json]`.
+
+The human table lists each cell as `green` or `red` and ends with `n/n green`. Exit code is 0 only when every selected cell is green. Build `dist/cli.js` first; the script exits if that file is missing.

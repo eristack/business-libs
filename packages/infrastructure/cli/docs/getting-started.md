@@ -1,0 +1,173 @@
+---
+title: Getting started
+description: Run eristack questions, plan, and init, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts.
+---
+
+# Getting started
+
+Build the CLI in this repo, then run the bin. Interactive prompts are not in this version: `plan` and `init` need `--answers` or `--preset`.
+
+```bash
+pnpm --filter @eristack/cli build
+node packages/infrastructure/cli/dist/cli.js --help
+```
+
+`--help` prints:
+
+```text
+Usage:
+  eristack questions --kind erp [--json]
+  eristack plan --answers <file> [--preset <id>] [--yes] [--json]
+  eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+```
+
+Parsed flags that usage does not list: `--cwd <dir>` (resolve `--answers`, `[dir]`, and `--link-workspace` against this directory), `--kind` (only `erp`), `--help`.
+
+## Phase 1 answers
+
+This CLI version offers:
+
+- `http=express`
+- `orm=drizzle`
+- `sibling=none`
+- `tenancy=single`
+- `gateway=none`
+- `frontend=api-only`
+- `buildOrder=backend-first`
+- `modules=[documents]`
+- `signIn=[]`
+- `authorization=rbac`
+- `deploy=vercel` or `deploy=node`
+
+`archetype` may be `document-erp`, `service-job`, or `custom` when `modules` stays `[documents]`. `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
+
+Any other combination — Nest, Prisma, sibling ORM, tenancy, Vercel gateway, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
+
+```json
+{
+  "error": {
+    "code": "CONSTRAINT_VIOLATED",
+    "message": "not offered in this CLI version",
+    "reason": "not offered in this CLI version"
+  }
+}
+```
+
+`questions --json` still lists those options so an agent can see the full menu. `plan` and `init` reject them.
+
+The working preset in this version is `minimal-api-express-drizzle`. Other example ids in the questions schema fail with `CONSTRAINT_VIOLATED`.
+
+## Agent loop
+
+```bash
+# 1. Read the menu
+node packages/infrastructure/cli/dist/cli.js questions --kind erp --json > menu.json
+
+# 2. Show the resolved tree before writing
+node packages/infrastructure/cli/dist/cli.js plan --answers answers.json --json
+
+# 3. Create the app
+node packages/infrastructure/cli/dist/cli.js init my-erp --answers answers.json --yes --json
+```
+
+`questions` prints JSON with or without `--json`. `plan --json` prints `files`, `kind`, `layers`, `omitted`, `packages`, `standards`, and `warnings`. `init --json` prints `dir`, `files`, `layers`, and `warnings`.
+
+`--yes` accepts `decisions.yaml` defaults for unanswered keys. Those defaults include `frontend=react`, which this version does not offer. Write every offered answer in the file, or use the preset:
+
+```bash
+node packages/infrastructure/cli/dist/cli.js plan --preset minimal-api-express-drizzle --yes --json
+node packages/infrastructure/cli/dist/cli.js init my-erp --preset minimal-api-express-drizzle --yes --json --no-git
+```
+
+`--dry-run` resolves and prints the same payload as `init` without writing. `--no-install` skips `pnpm install`. `--no-git` skips `git init`. `--cwd` sets the working directory for relative paths.
+
+`init` into a non-empty directory returns `DIR_NOT_EMPTY`. Missing `--answers` and `--preset` returns `ANSWERS_INVALID`.
+
+From this unpublished workspace, link packages instead of the registry:
+
+```bash
+node packages/infrastructure/cli/dist/cli.js init /tmp/erp-skel \
+  --preset minimal-api-express-drizzle --yes --json --no-git \
+  --link-workspace "$PWD"
+```
+
+## Answers file
+
+Save this as `answers.json` for a Node-hosted API:
+
+```json
+{
+  "archetype": "custom",
+  "http": "express",
+  "orm": "drizzle",
+  "sibling": "none",
+  "tenancy": "single",
+  "gateway": "none",
+  "frontend": "api-only",
+  "buildOrder": "backend-first",
+  "modules": ["documents"],
+  "signIn": [],
+  "authorization": "rbac",
+  "deploy": "node",
+  "project": {
+    "name": "minimal-api",
+    "scope": null,
+    "extraLocales": [],
+    "gitInit": true,
+    "install": true
+  }
+}
+```
+
+Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`).
+
+## Boot the generated app
+
+```bash
+cd my-erp
+cp .env.example .env
+```
+
+Set `JWT_ACCESS_SECRET` in `.env` (no fallback). Leave `APP_DB_DIALECT` empty for SQLite, or set `APP_DB_DIALECT=pgsql` and `DATABASE_URL` for Postgres. Dialect string is `pgsql`.
+
+```bash
+pnpm install
+pnpm schema:check
+pnpm typecheck
+pnpm test
+pnpm --filter @minimal-api/api start
+```
+
+The API listens on `PORT` (default `3001`). `openDrizzle` runs migrations on boot.
+
+```bash
+curl -s http://127.0.0.1:3001/health
+
+curl -s -X POST http://127.0.0.1:3001/auth/register \
+  -H 'content-type: application/json' \
+  -d '{"username":"smoke","password":"smoke-password","displayName":"Smoke"}'
+
+curl -s -X POST http://127.0.0.1:3001/auth/login \
+  -H 'content-type: application/json' \
+  -d '{"username":"smoke","password":"smoke-password"}'
+```
+
+`POST /documents` needs `Authorization: Bearer <accessToken>` and an `Idempotency-Key`. Amounts are decimal strings. Lines may use more than one currency. The response includes a document `number` and `version`.
+
+Money and QUPS fields stay strings. App-supplied ids are `text`. Library-generated ids are UUID v7. See [Standards](./standards.md).
+
+## Flags
+
+| Flag | Commands | Meaning |
+| --- | --- | --- |
+| `--json` | all | JSON on stdout; errors as the envelope |
+| `--yes` | `plan`, `init` | Fill missing answers from schema defaults |
+| `--answers <file>` | `plan`, `init` | Answers JSON path |
+| `--preset <id>` | `plan`, `init` | Answers from a `decisions.yaml` example id |
+| `--dry-run` | `init` | Resolve without writing |
+| `--no-install` | `init` | Skip `pnpm install` |
+| `--no-git` | `init` | Skip `git init` |
+| `--cwd <dir>` | all | Working directory for relative paths |
+| `--link-workspace <repoRoot>` | `init` | Rewrite `@eristack/*` deps to `link:` paths (CI / local) |
+| `--kind erp` | `questions` | Decision schema kind |
+| `--help` | all | Print usage on stderr |

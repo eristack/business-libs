@@ -1,0 +1,116 @@
+---
+title: Blueprint
+description: eristack.json fields, composer layer order, and ownership hashes on generated files.
+---
+
+# Blueprint
+
+`eristack.json` is committed at the generated app root. It is the single record of answers. Keys are sorted. The composer writes it on every successful `plan` / `init`.
+
+## Fields
+
+Example from `--preset minimal-api-express-drizzle`:
+
+```json
+{
+  "answers": {
+    "archetype": "custom",
+    "authorization": "rbac",
+    "buildOrder": "backend-first",
+    "deploy": "node",
+    "frontend": "api-only",
+    "http": "express",
+    "modules": ["documents"],
+    "orm": { "primary": "drizzle", "sibling": null },
+    "project": {
+      "extraLocales": [],
+      "gitInit": true,
+      "install": true,
+      "name": "minimal-api",
+      "scope": null
+    },
+    "signIn": [],
+    "tenancy": { "gateway": "none", "mode": "single" }
+  },
+  "blueprint": "1",
+  "installed": [
+    "base",
+    "deploy-node",
+    "http-express",
+    "module-documents",
+    "orm-drizzle"
+  ],
+  "kind": "erp",
+  "standards": "2026.12"
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `kind` | Always `erp` in this version |
+| `blueprint` | Template generation, currently `"1"` |
+| `standards` | `erp-standards.yaml` version the app was created against (`2026.12`) |
+| `answers` | Normalized answers. `orm.sibling` is `null` when the answers file said `none`. `tenancy.mode` is the `tenancy` answer; `tenancy.gateway` is the `gateway` answer |
+| `answers.modules`, `signIn`, `project.extraLocales` | Sorted arrays |
+| `answers.project` | `name`, `scope`, `extraLocales`, `gitInit`, `install` |
+| `installed` | Layer ids applied, sorted |
+
+`costing` and `oauthProviders` appear on `answers` only when those follow-ups are present. This CLI version rejects both with `CONSTRAINT_VIOLATED` / `not offered in this CLI version`.
+
+## Layer order
+
+The composer copies files in this fixed order, then applies marker patches (`// @eristack:middleware` and similar), then merges `deps`, `scripts`, and `.env.example` keys:
+
+1. `base`
+2. `http-express`
+3. `http-nest`
+4. `orm-drizzle`
+5. `orm-prisma`
+6. `orm-drizzle-sibling`
+7. `orm-prisma-sibling`
+8. `tenancy`
+9. `gateway-vercel`
+10. `frontend-react`
+11. `backseat`
+12. `module-documents`
+13. `module-accounting`
+14. `module-inventory`
+15. `module-payments`
+16. `module-messaging`
+17. `module-files`
+18. `oauth-client`
+19. `oauth-provider`
+20. `api-keys`
+21. `abac`
+22. `deploy-vercel`
+23. `deploy-node`
+
+This version applies `base`, `http-express`, `orm-drizzle`, `module-documents`, and either `deploy-node` or `deploy-vercel`. `plan --json` lists unused layers under `omitted`, including `apps/web`.
+
+`base` always brings the mandatory standards packages that do not depend on HTTP or ORM adapters. `http-express` wires Express. `orm-drizzle` wires `openDrizzle` (`@eristack/drizzle`), dialect `pgsql` in production and `sqlite` in tests. `module-documents` adds header + QUPS lines, `version` / `expectedVersion`, doc-number `next` inside the insert transaction, and pbac transitions.
+
+Templates import existing `@eristack/*` exports. `@eristack/*` versions in a default `init` come from `catalog.json` in this package. `--link-workspace` rewrites those deps to local `link:` paths.
+
+Generated layout:
+
+```text
+apps/api            Express; thin; calls business
+packages/contracts  shared request/response types
+packages/domain     business layer: use-cases + @eristack cores
+packages/db         persistence: schema/*.schema.ts, stores, migrations
+eristack.json  AGENTS.md  .github/workflows/ci.yml  turbo.json  pnpm-workspace.yaml
+```
+
+`apps/web` is omitted for `frontend=api-only`. `AGENTS.md` lists the `pnpm exec intent load` commands for installed skills. Locales `en` and `id` ship with matching keys.
+
+## Ownership hashes
+
+After compose, most generated files start with a header that names the owning layer and a SHA-256 of the body (trailing newline, `\n` newlines):
+
+```text
+// @eristack layer=http-express hash=sha256:<64 hex chars>
+```
+
+Markdown and HTML use `<!-- @eristack layer=… hash=sha256:… -->`. YAML uses `# @eristack layer=…`. JSON files are canonical (sorted keys, 2-space indent, trailing newline) and carry no hash header. Schema codegen (`*.generated.ts`), files under `/drizzle/`, and `.sql` stay byte-identical to their tools and skip the header.
+
+The hash covers the body after the header line. Same answers produce the same bytes.

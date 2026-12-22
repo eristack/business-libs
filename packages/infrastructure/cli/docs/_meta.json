@@ -1,0 +1,8 @@
+{
+  "title": "@eristack/cli",
+  "pages": ["index", "getting-started", "blueprint", "standards", "matrix"],
+  "sections": [
+    { "label": "Start", "pages": ["index", "getting-started"] },
+    { "label": "Guides", "pages": ["blueprint", "standards", "matrix"] }
+  ]
+}
