@@ -12,8 +12,6 @@ metadata:
   library: "@eristack/qa"
 sources:
   - packages/infrastructure/qa/docs/getting-started.md
-  - packages/infrastructure/qa/docs/index.md
-  - packages/infrastructure/qa/docs/guard.md
   - packages/infrastructure/qa/docs/crawl.md
   - packages/infrastructure/qa/docs/skeletons.md
 ---
