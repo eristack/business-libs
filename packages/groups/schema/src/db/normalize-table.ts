@@ -1,15 +1,40 @@
 import { SchemaDefinitionErrorCode, schemaError } from "../core/errors.js";
 import { isSnakeCase, propertyToSqlName } from "../core/snake-case.js";
-import { toFieldSpec, type AnyFieldBuilder, type FieldDefaultValue } from "../core/types.js";
+import {
+  REFERENTIAL_ACTIONS,
+  toFieldSpec,
+  type AnyFieldBuilder,
+  type FieldDefaultValue,
+  type ReferenceOptions,
+  type ReferenceTarget,
+} from "../core/types.js";
 import { validateDefault } from "./validate-default.js";
-import type { ColumnIR, IndexIR, TableIR } from "./ir.js";
+import type { ColumnIR, ForeignKeyIR, IndexEntryIR, IndexIR, TableIR } from "./ir.js";
+import { parseReferenceTarget } from "./relations.js";
 import { TABLE_IR_VERSION } from "./ir.js";
 import { assertTemplatePlaceholders, hasTemplate, resolveTemplate } from "./templates.js";
 
+/** Plain property name, a property with sort order, or a raw SQL expression using `{property}` placeholders. */
+export type IndexColumnDef =
+  | string
+  | { readonly column: string; readonly order?: "asc" | "desc" }
+  | { readonly expression: string };
+
 export interface IndexDef {
   readonly name: string;
-  readonly columns: readonly string[];
+  readonly columns: readonly IndexColumnDef[];
   readonly unique?: boolean;
+  /** Partial index predicate with `{property}` placeholders (not supported on MySQL). */
+  readonly where?: string;
+}
+
+export interface ForeignKeyDef extends ReferenceOptions {
+  readonly columns: readonly string[];
+  readonly references: {
+    readonly table: string;
+    readonly columns: readonly string[];
+    readonly area?: string;
+  };
 }
 
 export interface TableDef<C extends Record<string, AnyFieldBuilder> = Record<string, AnyFieldBuilder>> {
@@ -19,6 +44,8 @@ export interface TableDef<C extends Record<string, AnyFieldBuilder> = Record<str
   readonly noPrimaryKey?: true;
   readonly prismaIdentifier?: readonly string[];
   readonly indexes?: readonly IndexDef[];
+  /** Composite or explicitly named foreign keys; single columns can use `.references()`. */
+  readonly foreignKeys?: readonly ForeignKeyDef[];
   readonly description?: string;
 }
 
@@ -59,6 +86,18 @@ function assertMysqlIndexedText(col: ColumnIR, path: string): void {
   }
 }
 
+function assertPropertyPlaceholders(sql: string, props: ReadonlySet<string>, path: string): void {
+  for (const m of sql.matchAll(/\{([^}]+)\}/g)) {
+    if (!props.has(m[1]!)) {
+      schemaError(
+        SchemaDefinitionErrorCode.UNKNOWN_COLUMN,
+        `Unknown column ${m[1]} in SQL placeholder`,
+        path,
+      );
+    }
+  }
+}
+
 export function normalizeTable(
   def: TableDef,
   options: NormalizeTableOptions = {},
@@ -83,7 +122,8 @@ export function normalizeTable(
   const indexColumnProps = new Set<string>();
   for (const idx of def.indexes ?? []) {
     for (const c of idx.columns) {
-      indexColumnProps.add(c);
+      if (typeof c === "string") indexColumnProps.add(c);
+      else if ("column" in c) indexColumnProps.add(c.column);
     }
   }
 
@@ -304,12 +344,116 @@ export function normalizeTable(
       );
     }
     indexNames.add(resolvedIndexName);
-    const cols = idx.columns.map((c) => resolveColumn(c, `${basePath}.indexes.${resolvedIndexName}`));
+    const ctx = `${basePath}.indexes.${resolvedIndexName}`;
+    const cols: string[] = [];
+    const entries: IndexEntryIR[] = [];
+    let plain = true;
+    for (const c of idx.columns) {
+      if (typeof c === "string") {
+        cols.push(resolveColumn(c, ctx));
+        entries.push({ column: c });
+      } else if ("column" in c) {
+        cols.push(resolveColumn(c.column, ctx));
+        if (c.order === "desc") {
+          plain = false;
+          entries.push({ column: c.column, order: "desc" });
+        } else {
+          entries.push({ column: c.column });
+        }
+      } else if (typeof c.expression === "string" && c.expression.trim() !== "") {
+        plain = false;
+        assertPropertyPlaceholders(c.expression, propertyNames, ctx);
+        entries.push({ expression: c.expression });
+      } else {
+        schemaError(SchemaDefinitionErrorCode.INVALID_INDEX_ENTRY, "Index entry needs a column or expression", ctx);
+      }
+    }
+    if (entries.length === 0) {
+      schemaError(SchemaDefinitionErrorCode.INVALID_INDEX_ENTRY, "Index needs at least one entry", ctx);
+    }
+    if (idx.where !== undefined) assertPropertyPlaceholders(idx.where, propertyNames, ctx);
     indexes.push({
       name: resolvedIndexName,
       columns: cols,
       unique: idx.unique ?? false,
+      ...(plain ? {} : { entries }),
+      ...(idx.where !== undefined ? { where: idx.where } : {}),
     });
+  }
+
+  const foreignKeys: ForeignKeyIR[] = [];
+  const fkCtx = `${basePath}.foreignKeys`;
+  const addForeignKey = (
+    columnsIn: readonly string[],
+    refTable: string,
+    refColumns: readonly string[],
+    refArea: string | undefined,
+    opts: ReferenceOptions,
+    ctx: string,
+  ): void => {
+    const cols = columnsIn.map((c) => resolveColumn(c, ctx));
+    if (cols.length === 0 || cols.length !== refColumns.length) {
+      schemaError(
+        SchemaDefinitionErrorCode.REFERENCE_COLUMN_COUNT_MISMATCH,
+        "Foreign key needs the same, non-zero number of local and referenced columns",
+        ctx,
+      );
+    }
+    for (const action of [opts.onDelete, opts.onUpdate]) {
+      if (action !== undefined && !(REFERENTIAL_ACTIONS as readonly string[]).includes(action)) {
+        schemaError(
+          SchemaDefinitionErrorCode.INVALID_REFERENTIAL_ACTION,
+          `Unknown referential action: ${String(action)}`,
+          ctx,
+        );
+      }
+    }
+    if (opts.onDelete === "set null" || opts.onUpdate === "set null") {
+      for (const c of cols) {
+        if (!columns.find((x) => x.propertyName === c)!.nullable) {
+          schemaError(
+            SchemaDefinitionErrorCode.SET_NULL_ON_NON_NULLABLE,
+            `"set null" needs a nullable column; ${c} is not nullable`,
+            ctx,
+          );
+        }
+      }
+    }
+    foreignKeys.push({
+      name: opts.name ?? "",
+      ...(opts.name !== undefined ? { explicitName: true as const } : {}),
+      columns: cols,
+      references: {
+        ...(refArea !== undefined ? { area: refArea } : {}),
+        table: refTable,
+        columns: [...refColumns],
+      },
+      ...(opts.onDelete !== undefined && opts.onDelete !== "no action" ? { onDelete: opts.onDelete } : {}),
+      ...(opts.onUpdate !== undefined && opts.onUpdate !== "no action" ? { onUpdate: opts.onUpdate } : {}),
+      ...(opts.field !== undefined ? { field: opts.field } : {}),
+      ...(opts.back !== undefined ? { back: opts.back } : {}),
+    });
+  };
+  for (const [propertyName, field] of entries) {
+    const ref = field._state.references;
+    if (ref === undefined) continue;
+    const target = parseReferenceTarget(ref.target as ReferenceTarget, `${basePath}.columns.${propertyName}`);
+    addForeignKey([propertyName], target.table, [target.column], target.area, ref, `${basePath}.columns.${propertyName}`);
+  }
+  for (const fk of def.foreignKeys ?? []) {
+    addForeignKey(fk.columns, fk.references.table, fk.references.columns, fk.references.area, fk, fkCtx);
+  }
+  const fkNames = new Set<string>();
+  for (const fk of foreignKeys) {
+    if (fk.name === "") continue;
+    if (fkNames.has(fk.name) || indexNames.has(fk.name)) {
+      schemaError(
+        SchemaDefinitionErrorCode.DUPLICATE_CONSTRAINT_NAME,
+        `Duplicate constraint name: ${fk.name}`,
+        fkCtx,
+      );
+    }
+    fkNames.add(fk.name);
   }
 
   const columnsWithPk = columns.map((c) => ({
@@ -338,6 +482,7 @@ export function normalizeTable(
     primaryKey,
     prismaIdentifier,
     indexes,
+    ...(foreignKeys.length > 0 ? { foreignKeys } : {}),
     ...(def.noPrimaryKey === true ? { noPrimaryKey: true as const } : {}),
   };
 }

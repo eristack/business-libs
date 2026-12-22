@@ -1,4 +1,4 @@
-import type { TableIR } from "./ir.js";
+import { indexEntries, type TableIR } from "./ir.js";
 
 export function describeTable(ir: TableIR): string {
   const lines: string[] = [];
@@ -33,7 +33,24 @@ export function describeTable(ir: TableIR): string {
   }
   for (const idx of ir.indexes) {
     const u = idx.unique ? "unique " : "";
-    lines.push(`  ${u}index ${idx.name} (${idx.columns.join(", ")})`);
+    const cols = indexEntries(idx)
+      .map((e) =>
+        e.expression !== undefined ? e.expression : e.order === "desc" ? `${e.column} desc` : e.column,
+      )
+      .join(", ");
+    const where = idx.where !== undefined ? ` where ${idx.where}` : "";
+    lines.push(`  ${u}index ${idx.name} (${cols})${where}`);
+  }
+  for (const fk of ir.foreignKeys ?? []) {
+    const ref = fk.references;
+    const target = `${ref.area !== undefined ? `${ref.area}.` : ""}${ref.table}(${ref.columns.join(", ")})`;
+    const actions = [
+      fk.onDelete !== undefined ? `on delete ${fk.onDelete}` : "",
+      fk.onUpdate !== undefined ? `on update ${fk.onUpdate}` : "",
+    ].filter(Boolean);
+    lines.push(
+      `  foreign key ${fk.name || "(unnamed)"} (${fk.columns.join(", ")}) → ${target}${actions.length ? ` ${actions.join(" ")}` : ""}`,
+    );
   }
   return lines.join("\n");
 }

@@ -11,6 +11,36 @@ export type FieldKind =
 
 export type TimestampMode = "date" | "iso" | "epoch-ms";
 
+export const REFERENTIAL_ACTIONS = [
+  "no action",
+  "cascade",
+  "set null",
+  "restrict",
+  "set default",
+] as const;
+
+export type ReferentialAction = (typeof REFERENTIAL_ACTIONS)[number];
+
+/** `"table.column"`, `"area.table.column"`, or an object form. `table` is the table-set key. */
+export type ReferenceTarget =
+  | string
+  | { readonly table: string; readonly column: string; readonly area?: string };
+
+export interface ReferenceOptions {
+  readonly onDelete?: ReferentialAction;
+  readonly onUpdate?: ReferentialAction;
+  /** Explicit constraint name; otherwise `{table}_{cols}_{target}_{targetCols}_fk` (Drizzle's default). */
+  readonly name?: string;
+  /** Prisma relation field name on this model (default: FK column minus `Id`). */
+  readonly field?: string;
+  /** Prisma back-relation field name on the target model (default: derived from the source model). */
+  readonly back?: string;
+}
+
+export interface ColumnReference extends ReferenceOptions {
+  readonly target: ReferenceTarget;
+}
+
 /** JSON-serialisable default values for column defaults. */
 export type FieldDefaultValue = string | number | boolean | null | FieldDefaultValue[] | { [key: string]: FieldDefaultValue };
 
@@ -33,6 +63,7 @@ export interface FieldSpec {
   readonly tsType?: string;
   /** MySQL `datetime({ fsp })` when mode is `string`/`iso`. */
   readonly mysqlFsp?: 3;
+  readonly references?: ColumnReference;
 }
 
 type NullableIf<N extends boolean, T> = N extends true ? T | null : T;
@@ -86,6 +117,7 @@ export interface MutableFieldState {
   description?: string;
   tsType?: string;
   mysqlFsp?: 3;
+  references?: ColumnReference;
 }
 
 /** Widened field builder for table column records (preserves per-column inference). */
@@ -111,6 +143,8 @@ export interface FieldBuilder<
   primaryKey(): FieldBuilder<K, N, M, J>;
   column(sqlName: string): FieldBuilder<K, N, M, J>;
   describe(description: string): FieldBuilder<K, N, M, J>;
+  /** Single-column foreign key. Composite keys go in the table's `foreignKeys`. */
+  references(target: ReferenceTarget, options?: ReferenceOptions): FieldBuilder<K, N, M, J>;
 }
 
 export function toFieldSpec(state: MutableFieldState, sqlName: string): FieldSpec {
@@ -129,5 +163,6 @@ export function toFieldSpec(state: MutableFieldState, sqlName: string): FieldSpe
     ...(state.description !== undefined ? { description: state.description } : {}),
     ...(state.tsType !== undefined ? { tsType: state.tsType } : {}),
     ...(state.mysqlFsp !== undefined ? { mysqlFsp: state.mysqlFsp } : {}),
+    ...(state.references !== undefined ? { references: state.references } : {}),
   };
 }
