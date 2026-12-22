@@ -5526,6 +5526,12 @@
       "package": "@eristack/ai-knowledge"
     },
     {
+      "id": "tiga-library-extractions",
+      "title": "Extract the reuse-5 candidates found in tiga-sekawan-erp (child-delta, atomic doc-number incrementer, conditionalGet, register URL sync, versioned commit queue, locale decimal draft)",
+      "kind": "improvement",
+      "priority": 2
+    },
+    {
       "id": "drizzle-store-vocabulary",
       "title": "One Drizzle store vocabulary across adapters — createXTables(dialect) + createDrizzleXStore({ db, tables })",
       "kind": "improvement",
