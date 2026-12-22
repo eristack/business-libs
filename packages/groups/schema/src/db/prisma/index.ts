@@ -5,3 +5,8 @@ export {
   type GeneratePrismaFragmentOptions,
   type PrismaProvider,
 } from "./types.js";
+export {
+  buildPrismaRelationContext,
+  type PrismaModelSource,
+  type PrismaRelationContext,
+} from "./relations.js";
