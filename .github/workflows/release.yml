@@ -86,9 +86,11 @@ jobs:
           publish-script: pnpm release
           create-github-releases: true
         env:
-          # setup-node (registry-url) writes an .npmrc that reads NODE_AUTH_TOKEN;
-          # without this, publish looks unauthenticated and npm returns 404
+          # Two npmrc files carry the token: setup-node's reads NODE_AUTH_TOKEN, and the repo's
+          # .npmrc (which wins) reads NPM_TOKEN. With either unset, publish is unauthenticated
+          # and npm answers E404 on PUT, even for packages that already exist.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Agensi pack for the new ai-knowledge release
         # Builds + checks the Agensi upload and attaches it to the GitHub release. Uploading to
