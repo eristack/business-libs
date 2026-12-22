@@ -8,15 +8,13 @@ export type MarkerPatch = {
 };
 
 /**
- * Insert `insert` on the line after `marker`. Idempotent: if the insert block
- * is already present, the file is left unchanged. Marker patches never rewrite AST.
+ * Insert `insert` on the line after `marker`. Idempotent: if that insert block
+ * already follows this marker, the file is left unchanged. The same insert text
+ * on a different marker still applies. Marker patches never rewrite AST.
  */
 export function applyMarkerPatch(content: string, patch: MarkerPatch): string {
   const source = normalizeNewlines(content);
   const insert = ensureTrailingNewline(patch.insert).replace(/\n$/, "");
-  if (source.includes(insert) && source.includes(patch.marker)) {
-    return ensureTrailingNewline(source);
-  }
   const lines = source.split("\n");
   const index = lines.findIndex((line) => line.includes(patch.marker));
   if (index === -1) {
@@ -26,6 +24,12 @@ export function applyMarkerPatch(content: string, patch: MarkerPatch): string {
     );
   }
   const insertLines = insert.split("\n");
+  const already = insertLines.every(
+    (line, offset) => lines[index + 1 + offset] === line,
+  );
+  if (already) {
+    return ensureTrailingNewline(source);
+  }
   lines.splice(index + 1, 0, ...insertLines);
   return ensureTrailingNewline(lines.join("\n"));
 }

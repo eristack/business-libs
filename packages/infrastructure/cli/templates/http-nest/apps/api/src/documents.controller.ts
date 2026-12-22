@@ -61,6 +61,7 @@ import {
 import type { Request } from "express";
 import { AppRbacGuard } from "./rbac.guard.js";
 import { APP_DATABASE, APP_EPOCH, APP_OUTBOX, APP_PBAC } from "./tokens.js";
+// @eristack:imports
 
 type AuthedRequest = Request & { auth?: { subject?: string } };
 
@@ -276,6 +277,7 @@ export class DocumentsController {
 
   @Patch("documents/:id")
   async patch(
+    @Req() req: AuthedRequest,
     @Param("id") id: string,
     @Body()
     body: { expectedVersion?: unknown; status?: unknown; action?: unknown },
@@ -300,6 +302,7 @@ export class DocumentsController {
       );
     }
     const lines = await listDocumentLines(this.boot.db, current.id);
+    // @eristack:document-patch
     assertExpectedVersion(asDocument({ ...current, lines }), expectedVersion);
     if (typeof body?.action === "string") {
       await this.pbac.authorize(transitionPolicyId("document", publicationGraph.id), {

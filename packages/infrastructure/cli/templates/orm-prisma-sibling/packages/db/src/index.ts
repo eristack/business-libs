@@ -24,3 +24,4 @@ export {
   readDocumentWithPrisma,
 } from "./sibling-prisma.js";
 export type { SiblingPrismaBoot } from "./sibling-prisma.js";
+// @eristack:db-exports

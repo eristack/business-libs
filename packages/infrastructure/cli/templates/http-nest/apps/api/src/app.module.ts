@@ -13,20 +13,21 @@ import {
 } from "@eristack/business/doc-number/drizzle";
 import { DocNumberModule } from "@eristack/business/doc-number/nest";
 import { LoggingInterceptor, LoggerModule } from "@eristack/runtime/logger/nest";
-import { createDomainErrorExceptionFilter } from "@eristack/runtime/store/nest";
 import { ConflictVersionError } from "@{{project.name}}/domain";
 import { appSchema, type AppDatabaseBoot } from "@{{project.name}}/db";
 import { AuthRegisterController } from "./auth.controller.js";
 import { CoreModule } from "./core.module.js";
 import { DatabaseModule } from "./database.module.js";
+import { createAppDomainErrorFilter } from "./domain-error.filter.js";
 import { DocumentsController } from "./documents.controller.js";
 import { requireEnv } from "./env.js";
 import { AppHealthModule } from "./health.module.js";
 import { IdempotencyModule } from "./idempotency.module.js";
 import { AppRbacModule } from "./rbac.module.js";
 import { APP_DATABASE } from "./tokens.js";
+// @eristack:imports
 
-const DomainErrorFilter = createDomainErrorExceptionFilter({
+const DomainErrorFilter = createAppDomainErrorFilter({
   map: (error) => {
     if (error instanceof ConflictVersionError) {
       return {
@@ -68,6 +69,7 @@ const DomainErrorFilter = createDomainErrorExceptionFilter({
         refreshTokenTransport: "body",
       }),
     }),
+    // @eristack:nest-imports
     DocNumberModule.registerAsync({
       inject: [APP_DATABASE],
       useFactory: (boot: AppDatabaseBoot) => ({
@@ -86,7 +88,11 @@ const DomainErrorFilter = createDomainErrorExceptionFilter({
       }),
     }),
   ],
-  controllers: [AuthRegisterController, DocumentsController],
+  controllers: [
+    AuthRegisterController,
+    DocumentsController,
+    // @eristack:nest-controllers
+  ],
   providers: [
     { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
     { provide: APP_FILTER, useClass: DomainErrorFilter },

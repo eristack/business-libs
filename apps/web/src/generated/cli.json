@@ -149,7 +149,15 @@
       ],
       "default": "single",
       "requires": [],
-      "conflicts": []
+      "conflicts": [
+        {
+          "when": {
+            "tenancy": "schema-per-tenant",
+            "orm": "prisma"
+          },
+          "reason": "Schema-per-tenant is offered on Drizzle in this CLI version."
+        }
+      ]
     },
     {
       "id": "gateway",

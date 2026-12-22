@@ -169,8 +169,66 @@ function asPatches(value: unknown): LayerPatch[] {
         `layer.json patches[${index}] needs file, marker, insert`,
       );
     }
-    return { file: patch.file, marker: patch.marker, insert: patch.insert };
+    const when =
+      patch.when && typeof patch.when === "object" && !Array.isArray(patch.when)
+        ? Object.fromEntries(
+            Object.entries(patch.when as Record<string, unknown>).map(([key, value]) => {
+              if (typeof value !== "string") {
+                throw new CliError(
+                  "ANSWERS_INVALID",
+                  `layer.json patches[${index}].when.${key} must be a string`,
+                );
+              }
+              return [key, value];
+            }),
+          )
+        : undefined;
+    return { file: patch.file, marker: patch.marker, insert: patch.insert, when };
   });
+}
+
+function mapConditionalPath(
+  relative: string,
+  answers: ResolvedAnswers,
+): string | null {
+  const rules: Array<[string, boolean]> = [
+    ["when-nest/", answers.http === "nest"],
+    ["when-express/", answers.http === "express"],
+    ["when-prisma/", answers.orm === "prisma"],
+    ["when-drizzle/", answers.orm === "drizzle"],
+    ["when-tenancy/", answers.tenancy === "schema-per-tenant"],
+    ["when-single/", answers.tenancy === "single"],
+  ];
+  let current = relative;
+  let matched = true;
+  while (matched) {
+    matched = false;
+    for (const [prefix, allowed] of rules) {
+      if (current === prefix.slice(0, -1) || current.startsWith(prefix)) {
+        if (!allowed) return null;
+        current = current.slice(prefix.length);
+        matched = true;
+        break;
+      }
+    }
+  }
+  return current;
+}
+
+function patchMatches(
+  when: Record<string, string> | undefined,
+  answers: ResolvedAnswers,
+): boolean {
+  if (!when) return true;
+  const record = answers as unknown as Record<string, unknown>;
+  for (const [key, expected] of Object.entries(when)) {
+    if (key === "signInIncludes") {
+      if (!answers.signIn.includes(expected)) return false;
+      continue;
+    }
+    if (record[key] !== expected) return false;
+  }
+  return true;
 }
 
 export function parseLayerManifest(raw: unknown, expectedId: string): LayerManifest {
@@ -224,21 +282,26 @@ export function loadTemplateLayer(
   const files: LayerFile[] = [];
   for (const relative of walkFiles(layerDir)) {
     if (relative === "layer.json") continue;
+    const mapped = mapConditionalPath(relative, answers);
+    if (!mapped) continue;
     let content = interpolate(readFileSync(path.join(layerDir, relative), "utf8"), answers);
-    if (relative.endsWith("package.json")) {
+    if (mapped.endsWith("package.json")) {
       content = applyCatalogToJson(content, catalog);
     }
-    files.push({ content, path: relative });
+    files.push({ content, path: mapped });
   }
   return {
     deps: applyCatalogVersions(manifest.deps, catalog),
     env: manifest.env,
     files,
     id: manifest.id,
-    patches: manifest.patches.map((patch) => ({
-      ...patch,
-      insert: interpolate(patch.insert, answers),
-    })),
+    patches: manifest.patches
+      .filter((patch) => patchMatches(patch.when, answers))
+      .map((patch) => ({
+        file: patch.file,
+        marker: patch.marker,
+        insert: interpolate(patch.insert, answers),
+      })),
     scripts: manifest.scripts,
   };
 }

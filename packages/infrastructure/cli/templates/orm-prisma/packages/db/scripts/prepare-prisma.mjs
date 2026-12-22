@@ -75,6 +75,16 @@ function copyAppFragments(prismaProvider) {
     path.join(fragmentsDir, `document-lines.${prismaProvider}.prisma`),
     path.join(schemaDir, "document-lines.prisma"),
   );
+  if (!existsSync(fragmentsDir)) return;
+  for (const name of readdirSync(fragmentsDir).sort()) {
+    const suffix = `.${prismaProvider}.prisma`;
+    if (!name.endsWith(suffix)) continue;
+    if (name.startsWith("app.") || name.startsWith("document-lines.")) continue;
+    copyFileSync(
+      path.join(fragmentsDir, name),
+      path.join(schemaDir, name.replace(suffix, ".prisma")),
+    );
+  }
 }
 
 function snapshotSchema() {

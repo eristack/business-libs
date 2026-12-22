@@ -62,7 +62,16 @@ export async function listDocumentLines(prisma: AppPrisma, documentId: string) {
     where: { documentId },
     orderBy: { lineNo: "asc" },
   });
-  return rows.map((row) => ({
+  return rows.map((row: {
+    currency: string;
+    quantity: unknown;
+    unitPriceAmount: unknown;
+    subtotalAmount: unknown;
+    taxAmount: unknown;
+    grossAmount: unknown;
+    truth: string;
+    lineNo: number;
+  }) => ({
     currency: String(row.currency),
     quantity: String(row.quantity),
     unitPrice: amountString(row.unitPriceAmount),

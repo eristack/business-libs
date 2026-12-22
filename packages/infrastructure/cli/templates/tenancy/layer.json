@@ -1,7 +1,6 @@
 {
   "id": "tenancy",
   "requires": [
-    "http-express",
     "orm-drizzle"
   ],
   "conflicts": [],

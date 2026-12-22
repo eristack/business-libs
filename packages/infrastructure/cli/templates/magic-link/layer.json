@@ -1,15 +1,240 @@
 {
   "id": "magic-link",
-  "requires": ["http-express", "orm-drizzle"],
+  "requires": [
+    "base"
+  ],
   "conflicts": [],
   "deps": {},
   "scripts": {},
-  "env": ["COMMS_USE_MEMORY", "MAGIC_LINK_CAPTURE", "SENDGRID_API_KEY", "EMAIL_FROM", "APP_PUBLIC_URL"],
+  "env": [
+    "COMMS_USE_MEMORY",
+    "MAGIC_LINK_CAPTURE",
+    "SENDGRID_API_KEY",
+    "EMAIL_FROM",
+    "APP_PUBLIC_URL"
+  ],
   "patches": [
     {
       "file": "AGENTS.md",
       "marker": "<!-- @eristack:skills -->",
       "insert": "```bash\npnpm exec intent load @eristack/messaging#comms-core\npnpm exec intent load @eristack/messaging#comms-adapters\npnpm exec intent load @eristack/access#jwt-auth-core\n```"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createCommsTables, createPgsqlMagicLinkTables, createSqliteMagicLinkTables } from \"./magic-tables.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const magic = createSqliteMagicLinkTables();\n  const comms = createCommsTables(\"sqlite\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-extra",
+      "insert": "    magicLinkEmails: magic.emails,\n    magicLinkTokens: magic.tokens,\n    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const magic = createPgsqlMagicLinkTables();\n  const comms = createCommsTables(\"pgsql\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-extra",
+      "insert": "    magicLinkEmails: magic.emails,\n    magicLinkTokens: magic.tokens,\n    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const magicLinkEmails =\n  runtimeSchema.magicLinkEmails as typeof sqliteSchema.magicLinkEmails;\nexport const magicLinkTokens =\n  runtimeSchema.magicLinkTokens as typeof sqliteSchema.magicLinkTokens;\nexport const comms = runtimeSchema.comms as typeof sqliteSchema.comms;",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  magicLinkEmails,\n  magicLinkTokens,\n  comms,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { comms, magicLinkEmails, magicLinkTokens } from \"./schema.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `magic_link_emails` (\n\t`email` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `magic_link_tokens` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`token_hash` text NOT NULL,\n\t`expires_at` text NOT NULL,\n\t`consumed_at` text\n);\n--> statement-breakpoint\nCREATE TABLE `comms_messages` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`channel` text NOT NULL,\n\t`vendor` text NOT NULL,\n\t`idempotency_key` text NOT NULL,\n\t`status` text NOT NULL,\n\t`to` text NOT NULL,\n\t`subject` text,\n\t`provider_message_id` text,\n\t`metadata_json` text,\n\t`created_at` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_msg_idem_uq` ON `comms_messages` (`vendor`,`idempotency_key`);\n--> statement-breakpoint\nCREATE TABLE `comms_delivery_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`vendor` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`provider_event_id` text,\n\t`message_id` text,\n\t`payload_json` text NOT NULL,\n\t`received_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_delivery_evt_uq` ON `comms_delivery_events` (`vendor`,`provider_event_id`);",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"magic_link_emails\" (\n\t\"email\" text PRIMARY KEY NOT NULL,\n\t\"user_id\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"magic_link_tokens\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"user_id\" text NOT NULL,\n\t\"token_hash\" text NOT NULL,\n\t\"expires_at\" text NOT NULL,\n\t\"consumed_at\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"comms_messages\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"channel\" text NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"to\" text NOT NULL,\n\t\"subject\" text,\n\t\"provider_message_id\" text,\n\t\"metadata_json\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_msg_idem_uq\" ON \"comms_messages\" USING btree (\"vendor\",\"idempotency_key\");\n--> statement-breakpoint\nCREATE TABLE \"comms_delivery_events\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"event_type\" text NOT NULL,\n\t\"provider_event_id\" text,\n\t\"message_id\" text,\n\t\"payload_json\" text NOT NULL,\n\t\"received_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_delivery_evt_uq\" ON \"comms_delivery_events\" USING btree (\"vendor\",\"provider_event_id\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { registerMagicLinkRoutes, rememberMagicEmail } from \"./magic-link-http.js\";",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:auth-registered",
+      "insert": "      await rememberMagicEmail(db, req.body, userId);",
+      "when": {
+        "http": "express",
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:auth-registered",
+      "insert": "      await rememberMagicEmail(prisma, req.body, userId);",
+      "when": {
+        "http": "express",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerMagicLinkRoutes(app, () => ({ db, dialect, jwtAuth }));",
+      "when": {
+        "http": "express",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerMagicLinkRoutes(app, (req) => {\n    const ctx = ctxOf(req);\n    return { db: ctx.db, dialect, jwtAuth: ctx.jwtAuth };\n  });",
+      "when": {
+        "http": "express",
+        "orm": "drizzle",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerMagicLinkRoutes(app, () => ({ prisma, jwtAuth }));",
+      "when": {
+        "http": "express",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/auth.controller.ts",
+      "marker": "// @eristack:auth-registered",
+      "insert": "      await rememberMagicEmail(this.boot.db, body, userId);",
+      "when": {
+        "http": "nest",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/auth.controller.ts",
+      "marker": "// @eristack:auth-registered",
+      "insert": "      await rememberMagicEmail(this.boot.prisma, body, userId);",
+      "when": {
+        "http": "nest",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/auth.controller.ts",
+      "marker": "// @eristack:auth-registered",
+      "insert": "      await rememberMagicEmail(ctx.db, body, userId);",
+      "when": {
+        "http": "nest",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/auth.controller.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { rememberMagicEmail } from \"./magic-link-http.js\";",
+      "when": {
+        "http": "nest"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";\nimport { registerMagicLinkRoutes } from \"./magic-link-http.js\";\nimport { APP_DATABASE } from \"./tokens.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  {\n    const boot = app.get(APP_DATABASE);\n    registerMagicLinkRoutes(app.getHttpAdapter().getInstance(), () => ({\n      db: boot.db,\n      dialect: boot.dialect,\n      jwtAuth: app.get(JWT_AUTH),\n    }));\n  }",
+      "when": {
+        "http": "nest",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  {\n    const boot = app.get(APP_DATABASE);\n    registerMagicLinkRoutes(app.getHttpAdapter().getInstance(), () => ({\n      prisma: boot.prisma,\n      jwtAuth: app.get(JWT_AUTH),\n    }));\n  }",
+      "when": {
+        "http": "nest",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { registerMagicLinkRoutes } from \"./magic-link-http.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  registerMagicLinkRoutes(app.getHttpAdapter().getInstance(), (req) => {\n    const ctx = tenantOf(req);\n    return { db: ctx.db, dialect: tenancy.dialect, jwtAuth: ctx.jwtAuth };\n  });",
+      "when": {
+        "http": "nest",
+        "tenancy": "schema-per-tenant"
+      }
     }
   ]
 }

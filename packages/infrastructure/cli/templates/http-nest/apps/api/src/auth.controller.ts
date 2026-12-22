@@ -20,6 +20,7 @@ import {
 } from "@{{project.name}}/db";
 import type { Request } from "express";
 import { APP_DATABASE } from "./tokens.js";
+// @eristack:imports
 
 const authLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
 
@@ -72,6 +73,7 @@ export class AuthRegisterController {
         password,
       });
       await this.rbac.assignRole({ subject: userId, role: "documents.clerk" });
+      // @eristack:auth-registered
       return { id: userId, username };
     } catch (error) {
       if (error instanceof UsernameTakenError || isUniqueViolation(error)) {

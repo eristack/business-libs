@@ -182,6 +182,7 @@ export async function createApp(deps: AppDeps): Promise<Express> {
       });
       await jwtAuth.registerCredentials({ subject: userId, username, password });
       await rbac.assignRole({ subject: userId, role: "documents.clerk" });
+      // @eristack:auth-registered
       res.status(201).json({ id: userId, username });
     } catch (error) {
       if (error instanceof UsernameTakenError || isUniqueViolation(error)) {
@@ -390,6 +391,7 @@ export async function createApp(deps: AppDeps): Promise<Express> {
         return;
       }
       const lines = await listDocumentLines(db, current.id);
+      // @eristack:document-patch
       assertExpectedVersion(asDocument({ ...current, lines }), expectedVersion);
       if (typeof req.body?.action === "string") {
         await pbac.authorize(transitionPolicyId("document", publicationGraph.id), {

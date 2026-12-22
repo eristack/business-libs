@@ -6,6 +6,8 @@
       "outputs": ["dist/**"]
     },
     "test": {},
-    "typecheck": {}
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    }
   }
 }

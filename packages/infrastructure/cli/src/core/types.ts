@@ -134,6 +134,7 @@ export type LayerPatch = {
   file: string;
   marker: string;
   insert: string;
+  when?: Record<string, string>;
 };
 
 export type LayerFile = {

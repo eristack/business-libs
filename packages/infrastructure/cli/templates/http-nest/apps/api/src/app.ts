@@ -10,6 +10,7 @@ export async function createNestApp(): Promise<NestExpressApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: false,
   });
+  app.useBodyParser("json");
   // @eristack:http-middleware
   app.enableShutdownHooks();
   return app;

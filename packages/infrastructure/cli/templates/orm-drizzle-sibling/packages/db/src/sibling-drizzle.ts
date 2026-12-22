@@ -1,6 +1,9 @@
 import { openDrizzle, resolveAppDbDialect } from "@eristack/drizzle";
+import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { eq } from "drizzle-orm";
 import { appSchema, documents } from "./schema.js";
+
+type SiblingDatabase = BetterSQLite3Database<typeof appSchema>;
 
 /** Drizzle sibling client on the same database Prisma primary migrates. */
 export async function bootSiblingDrizzle(sqlitePath = process.env.SQLITE_PATH) {
@@ -11,7 +14,12 @@ export async function bootSiblingDrizzle(sqlitePath = process.env.SQLITE_PATH) {
     sqlitePath,
     migrate: false,
   });
-  return { ...opened, schema: appSchema, documents };
+  return {
+    ...opened,
+    db: opened.db as unknown as SiblingDatabase,
+    schema: appSchema,
+    documents,
+  };
 }
 
 export async function readDocumentWithDrizzle(id: string) {

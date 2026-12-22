@@ -1,15 +1,182 @@
 {
   "id": "api-keys",
-  "requires": ["http-express", "orm-drizzle"],
+  "requires": [
+    "base"
+  ],
   "conflicts": [],
   "deps": {},
   "scripts": {},
-  "env": ["API_KEY_PEPPER"],
+  "env": [
+    "API_KEY_PEPPER"
+  ],
   "patches": [
     {
       "file": "AGENTS.md",
       "marker": "<!-- @eristack:skills -->",
       "insert": "```bash\npnpm exec intent load @eristack/access#api-key-core\npnpm exec intent load @eristack/ai-knowledge#party-and-platform-compose\n```"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createPgsqlApiKeys, createSqliteApiKeys } from \"./api-key-tables.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const apiKeys = createSqliteApiKeys();",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-extra",
+      "insert": "    apiKeys,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const apiKeys = createPgsqlApiKeys();",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-extra",
+      "insert": "    apiKeys,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const apiKeys = runtimeSchema.apiKeys as typeof sqliteSchema.apiKeys;",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  apiKeys,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { apiKeys } from \"./schema.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `api_keys` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`key_id` text NOT NULL,\n\t`hash` text NOT NULL,\n\t`partner_id` text NOT NULL,\n\t`label` text NOT NULL,\n\t`created_at` text NOT NULL,\n\t`last_used_at` text,\n\t`revoked_at` text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `api_keys_key_id_uidx` ON `api_keys` (`key_id`);",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"api_keys\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"key_id\" text NOT NULL,\n\t\"hash\" text NOT NULL,\n\t\"partner_id\" text NOT NULL,\n\t\"label\" text NOT NULL,\n\t\"created_at\" text NOT NULL,\n\t\"last_used_at\" text,\n\t\"revoked_at\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"api_keys_key_id_uidx\" ON \"api_keys\" USING btree (\"key_id\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { registerApiKeyRoutes } from \"./api-keys-http.js\";",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerApiKeyRoutes(app, () => ({ db, requireAuth }));",
+      "when": {
+        "http": "express",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerApiKeyRoutes(app, (req) => ({ db: ctxOf(req).db, requireAuth }));",
+      "when": {
+        "http": "express",
+        "orm": "drizzle",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerApiKeyRoutes(app, () => ({ prisma, requireAuth }));",
+      "when": {
+        "http": "express",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";\nimport { createExpressRequireAuth } from \"@eristack/access/jwt-auth/express\";\nimport { registerApiKeyRoutes } from \"./api-keys-http.js\";\nimport { APP_DATABASE } from \"./tokens.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  {\n    const boot = app.get(APP_DATABASE);\n    const jwtAuth = app.get(JWT_AUTH);\n    const requireAuth = createExpressRequireAuth({ jwtAuth });\n    registerApiKeyRoutes(app.getHttpAdapter().getInstance(), () => ({\n      db: boot.db,\n      requireAuth,\n    }));\n  }",
+      "when": {
+        "http": "nest",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  {\n    const boot = app.get(APP_DATABASE);\n    const jwtAuth = app.get(JWT_AUTH);\n    const requireAuth = createExpressRequireAuth({ jwtAuth });\n    registerApiKeyRoutes(app.getHttpAdapter().getInstance(), () => ({\n      prisma: boot.prisma,\n      requireAuth,\n    }));\n  }",
+      "when": {
+        "http": "nest",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { createExpressRequireAuth } from \"@eristack/access/jwt-auth/express\";\nimport { registerApiKeyRoutes } from \"./api-keys-http.js\";\nimport { tenantOf } from \"./tenant-context.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  registerApiKeyRoutes(app.getHttpAdapter().getInstance(), (req) => {\n    const ctx = tenantOf(req);\n    return {\n      db: ctx.db,\n      requireAuth: createExpressRequireAuth({ jwtAuth: ctx.jwtAuth }),\n    };\n  });",
+      "when": {
+        "http": "nest",
+        "tenancy": "schema-per-tenant"
+      }
     }
   ]
 }
