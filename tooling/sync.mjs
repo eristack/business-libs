@@ -17,6 +17,7 @@ const steps = check
       ["ai-knowledge catalog", "pnpm --filter @eristack/ai-knowledge run sync:check"],
       ["AGENTS.md skill map", "node tooling/sync/agents-map.mjs --check && node tooling/checks/agents-intent.mjs --ci"],
       ["web site data", "node tooling/sync/web-data.mjs --check"],
+      ["CLI catalog pins", "node tooling/sync/cli-catalog.mjs --check"],
     ]
   : [
       ["docs nav", "node tooling/sync/docs.mjs"],
@@ -24,6 +25,7 @@ const steps = check
       ["ai-knowledge catalog", "pnpm --filter @eristack/ai-knowledge run sync"],
       ["AGENTS.md skill map", "pnpm exec intent install --map && node tooling/sync/agents-map.mjs"],
       ["web site data", "node tooling/sync/web-data.mjs"],
+      ["CLI catalog pins", "node tooling/sync/cli-catalog.mjs"],
     ];
 
 for (const [label, cmd] of steps) {
