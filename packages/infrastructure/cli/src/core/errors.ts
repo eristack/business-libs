@@ -3,6 +3,8 @@ export const CLI_ERROR_CODES = [
   "CONSTRAINT_VIOLATED",
   "DIR_NOT_EMPTY",
   "EXPLAIN_UNKNOWN",
+  "ADD_NOT_ADDITIVE",
+  "ADD_CONFLICT",
 ] as const;
 
 export type CliErrorCode = (typeof CLI_ERROR_CODES)[number];

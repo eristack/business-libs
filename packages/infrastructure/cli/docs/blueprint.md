@@ -5,7 +5,7 @@ description: eristack.json fields, composer layer order, and ownership hashes on
 
 # Blueprint
 
-`eristack.json` is committed at the generated app root. It is the single record of answers. Keys are sorted. The composer writes it on every successful `plan` / `init`.
+`eristack.json` is committed at the generated app root. It is the single record of answers. Keys are sorted. The composer writes it on every successful `plan` / `init`. `eristack add` updates `answers` and `installed` after overlaying new layers.
 
 ## Fields
 

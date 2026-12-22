@@ -51,6 +51,18 @@ export function writeTree(root: string, tree: FileTree): string[] {
   return written;
 }
 
+/** Write only the listed relative paths. Used by add so untouched files stay put. */
+export function writeFiles(root: string, tree: FileTree, paths: string[]): string[] {
+  const written: string[] = [];
+  for (const relative of [...paths].sort()) {
+    const content = tree[relative];
+    if (content === undefined) continue;
+    writeText(path.join(root, relative), content);
+    written.push(relative);
+  }
+  return written;
+}
+
 function candidateStandardsDirs(fromUrl: string): string[] {
   const here = path.dirname(fileURLToPath(fromUrl));
   return [

@@ -35,7 +35,14 @@ describe("matrix cells", () => {
       "p3-inventory-moving-average",
       "p3-inventory-standard-cost",
       "p3-payments-express-drizzle",
+      "add-tenancy",
+      "add-accounting",
+      "add-both",
     ]);
+    expect(doc.cells[20]?.addAfter).toEqual(["tenancy"]);
+    expect(doc.cells[21]?.addAfter).toEqual(["accounting"]);
+    expect(doc.cells[22]?.addAfter).toEqual(["accounting", "tenancy"]);
+    expect(doc.cells[22]?.doctor).toBe(true);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
     expect(doc.cells[3]?.answers.tenancy).toBe("schema-per-tenant");

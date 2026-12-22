@@ -58,7 +58,7 @@ These `doctorCheck` texts need runtime or semantic proof the current templates d
 - ESLint `import/no-restricted-paths` — generated apps have no ESLint config
 - CI `schema:check` and API boot — generated `ci.yml` currently runs install, typecheck, and test
 
-`eristack add` is not shipped yet.
+After `eristack add`, run doctor again. See [Add](./add.md).
 
 ## Fixtures
 

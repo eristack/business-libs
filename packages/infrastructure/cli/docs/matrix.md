@@ -24,6 +24,9 @@ Defined in `tests/matrix.answers.json`, set id `phase1`:
 | `p2-magic-link-express-drizzle` | Express + Drizzle with `signIn=[magic-link]` |
 | `p2-api-keys-express-drizzle` | Express + Drizzle with `signIn=[api-keys]` |
 | `p2-abac-express-drizzle` | Express + Drizzle with `authorization=rbac-abac` |
+| `add-tenancy` | Minimal app, then `eristack add tenancy`, then the tenancy HTTP flow |
+| `add-accounting` | Minimal app, then `eristack add accounting`, then the accounting HTTP flow |
+| `add-both` | Minimal app, then `add accounting` and `add tenancy`, then `doctor` reports zero errors |
 
 Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared answers: `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`.
 

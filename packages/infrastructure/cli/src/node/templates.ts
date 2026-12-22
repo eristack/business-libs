@@ -251,6 +251,7 @@ export function loadTemplateLayers(
   layerIds: string[],
   answers: ResolvedAnswers,
   fromUrl: string = import.meta.url,
+  options: { requireBase?: boolean } = {},
 ): Layer[] {
   const catalog = loadCatalog(fromUrl);
   const layers: Layer[] = [];
@@ -258,7 +259,8 @@ export function loadTemplateLayers(
     if (!templateLayerExists(layerId, fromUrl)) continue;
     layers.push(loadTemplateLayer(layerId, answers, { catalog, fromUrl }));
   }
-  if (!layers.some((layer) => layer.id === "base")) {
+  const requireBase = options.requireBase !== false;
+  if (requireBase && !layers.some((layer) => layer.id === "base")) {
     throw new CliError("ANSWERS_INVALID", "Base template layer is missing");
   }
   return layers;

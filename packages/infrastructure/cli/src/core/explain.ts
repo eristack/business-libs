@@ -72,6 +72,16 @@ const ERROR_WHY: Record<string, { title: string; rule: string; why: string }> = 
     rule: "explain needs a known standard, decision, option, layer, or error code.",
     why: "Unknown ids return close matches so the caller can retry.",
   },
+  ADD_NOT_ADDITIVE: {
+    title: "Add not additive",
+    rule: "Foundations chosen at init cannot be added later.",
+    why: "HTTP framework, ORM, frontend, build order, deploy, and archetype stay as answered in eristack.json. Use add for tenancy, gateway, sign-in extras, ABAC, and offered modules.",
+  },
+  ADD_CONFLICT: {
+    title: "Add conflict",
+    rule: "add writes nothing when a file it must change was edited and a marker cannot absorb the change.",
+    why: "Restore the generated file, or re-apply the edit after add. --dry-run lists the files that would change.",
+  },
 };
 
 function menus(decisions: DecisionsDoc): Array<Question | FollowUp> {

@@ -6,4 +6,5 @@ maintainers:
 scope: Start and keep an Eristack ERP from a declarative blueprint.
 skills:
   - cli-init
+  - cli-add
 subscriptions: []

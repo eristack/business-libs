@@ -256,6 +256,53 @@ function postgresEnv(tempRoot, databaseUrl, cell) {
   };
 }
 
+function effectiveAnswers(cell) {
+  const answers = {
+    ...cell.answers,
+    modules: Array.isArray(cell.answers.modules) ? [...cell.answers.modules] : [],
+    signIn: Array.isArray(cell.answers.signIn) ? [...cell.answers.signIn] : [],
+    project: { ...cell.answers.project },
+  };
+  for (const capability of cell.addAfter ?? []) {
+    if (capability === "tenancy") answers.tenancy = "schema-per-tenant";
+    else if (capability === "gateway") {
+      answers.tenancy = "schema-per-tenant";
+      answers.gateway = "vercel";
+    } else if (capability === "abac") answers.authorization = "rbac-abac";
+    else if (capability === "oauth-client" || capability === "magic-link" || capability === "api-keys") {
+      if (!answers.signIn.includes(capability)) answers.signIn.push(capability);
+    } else if (!answers.modules.includes(capability)) {
+      answers.modules.push(capability);
+    }
+  }
+  answers.modules.sort();
+  answers.signIn.sort();
+  return answers;
+}
+
+function runAddCapabilities(cell, appDir, json) {
+  const cliJs = path.join(cliRoot, "dist/cli.js");
+  for (const capability of cell.addAfter ?? []) {
+    run(
+      appDir,
+      process.execPath,
+      [
+        cliJs,
+        "add",
+        capability,
+        "--cwd",
+        appDir,
+        "--json",
+        "--no-install",
+        "--link-workspace",
+        repoRoot,
+      ],
+      {},
+      json,
+    );
+  }
+}
+
 function generateApp(cell, tempRoot, json) {
   const answersFile = path.join(tempRoot, "answers.json");
   writeFileSync(answersFile, `${JSON.stringify(cell.answers, null, 2)}\n`);
@@ -598,28 +645,52 @@ async function runCell(cell, databaseUrl, json) {
   try {
     mark("generate");
     const appDir = generateApp(cell, tempRoot, json);
+    const active = { ...cell, answers: effectiveAnswers(cell) };
+
+    if (Array.isArray(cell.addAfter) && cell.addAfter.length > 0) {
+      mark("add");
+      runAddCapabilities(cell, appDir, json);
+    }
 
     mark("install");
     run(
       appDir,
       "pnpm",
       ["install", "--no-frozen-lockfile"],
-      sqliteEnv(tempRoot, cell),
+      sqliteEnv(tempRoot, active),
       json,
     );
 
     mark("schema-check");
-    run(appDir, "pnpm", ["schema:check"], sqliteEnv(tempRoot, cell), json);
+    run(appDir, "pnpm", ["schema:check"], sqliteEnv(tempRoot, active), json);
 
     mark("typecheck");
-    run(appDir, "pnpm", ["typecheck"], sqliteEnv(tempRoot, cell), json);
+    run(appDir, "pnpm", ["typecheck"], sqliteEnv(tempRoot, active), json);
 
     mark("test");
-    run(appDir, "pnpm", ["test"], sqliteEnv(tempRoot, cell), json);
+    run(appDir, "pnpm", ["test"], sqliteEnv(tempRoot, active), json);
 
-    const backseatFirst = cell.answers.buildOrder === "backseat-first";
-    if (backseatFirst && cell.answers.frontend === "react") {
-      await runReactQaPass(cell, appDir, sqliteEnv(tempRoot, cell), json, {
+    if (cell.doctor) {
+      mark("doctor");
+      const cliJs = path.join(cliRoot, "dist/cli.js");
+      const doctor = spawnSync(
+        process.execPath,
+        [cliJs, "doctor", "--cwd", appDir, "--json"],
+        { encoding: "utf8" },
+      );
+      if (doctor.status !== 0) {
+        throw new Error(`doctor failed\n${doctor.stdout}\n${doctor.stderr}`);
+      }
+      const report = JSON.parse(doctor.stdout);
+      if (report.errors !== 0) {
+        throw new Error(`doctor reported ${report.errors} errors`);
+      }
+      return { id: cell.id, status: "green", steps, detail: "" };
+    }
+
+    const backseatFirst = active.answers.buildOrder === "backseat-first";
+    if (backseatFirst && active.answers.frontend === "react") {
+      await runReactQaPass(active, appDir, sqliteEnv(tempRoot, active), json, {
         dataSource: "backseat",
         apiPort: undefined,
         mark,
@@ -628,8 +699,8 @@ async function runCell(cell, databaseUrl, json) {
 
     mark("migrate");
     await createMatrixDatabase();
-    const pgEnv = postgresEnv(tempRoot, databaseUrl, cell);
-    if (cell.answers.orm === "prisma") {
+    const pgEnv = postgresEnv(tempRoot, databaseUrl, active);
+    if (active.answers.orm === "prisma") {
       run(
         path.join(appDir, "packages/db"),
         "pnpm",
@@ -637,7 +708,7 @@ async function runCell(cell, databaseUrl, json) {
         pgEnv,
         json,
       );
-    } else if (cell.answers.tenancy !== "schema-per-tenant") {
+    } else if (active.answers.tenancy !== "schema-per-tenant") {
       run(
         path.join(appDir, "packages/db"),
         "pnpm",
@@ -648,7 +719,7 @@ async function runCell(cell, databaseUrl, json) {
     }
 
     mark("boot");
-    const boot = await bootApi(cell, appDir, pgEnv);
+    const boot = await bootApi(active, appDir, pgEnv);
     child = boot.child;
     const httpFlow = await loadHttpFlow();
     const baseUrl = `http://127.0.0.1:${boot.port}`;
@@ -661,10 +732,10 @@ async function runCell(cell, databaseUrl, json) {
     }
 
     mark("http");
-    if (cell.answers.tenancy === "schema-per-tenant") {
+    if (active.answers.tenancy === "schema-per-tenant") {
       let gatewayBaseUrl;
-      if (cell.answers.gateway === "vercel") {
-        const gateway = await bootGateway(cell, appDir, pgEnv, boot.port);
+      if (active.answers.gateway === "vercel") {
+        const gateway = await bootGateway(active, appDir, pgEnv, boot.port);
         gatewayChild = gateway.child;
         gatewayBaseUrl = `http://127.0.0.1:${gateway.port}`;
       }
@@ -684,12 +755,12 @@ async function runCell(cell, databaseUrl, json) {
     } else {
       const flow = await httpFlow.runDocumentHttpFlow(baseUrl);
 
-      const modules = Array.isArray(cell.answers.modules) ? cell.answers.modules : [];
+      const modules = Array.isArray(active.answers.modules) ? active.answers.modules : [];
       if (modules.includes("accounting")) {
         await httpFlow.runAccountingHttpFlow(baseUrl);
       }
       if (modules.includes("inventory")) {
-        await httpFlow.runInventoryHttpFlow(baseUrl, cell.answers.costing);
+        await httpFlow.runInventoryHttpFlow(baseUrl, active.answers.costing);
       }
       if (modules.includes("payments")) {
         await httpFlow.runPaymentsHttpFlow(baseUrl, {
@@ -697,11 +768,11 @@ async function runCell(cell, databaseUrl, json) {
         });
       }
 
-      if (cell.answers.sibling === "other") {
+      if (active.answers.sibling === "other") {
         mark("sibling");
-        await probeSiblingOrm(cell, appDir, pgEnv, flow.documentId, json);
+        await probeSiblingOrm(active, appDir, pgEnv, flow.documentId, json);
       }
-      const signIn = Array.isArray(cell.answers.signIn) ? cell.answers.signIn : [];
+      const signIn = Array.isArray(active.answers.signIn) ? active.answers.signIn : [];
       try {
         if (signIn.includes("oauth-client")) {
           await httpFlow.runOAuthHttpFlow(baseUrl);
@@ -712,7 +783,7 @@ async function runCell(cell, databaseUrl, json) {
         if (signIn.includes("api-keys")) {
           await httpFlow.runApiKeyHttpFlow(baseUrl);
         }
-        if (cell.answers.authorization === "rbac-abac") {
+        if (active.answers.authorization === "rbac-abac") {
           await httpFlow.runAbacHttpFlow(baseUrl, flow.documentId);
         }
       } catch (error) {
@@ -722,9 +793,9 @@ async function runCell(cell, databaseUrl, json) {
       }
     }
 
-    if (cell.answers.frontend === "react") {
+    if (active.answers.frontend === "react") {
       if (backseatFirst) {
-        await runReactQaPass(cell, appDir, pgEnv, json, {
+        await runReactQaPass(active, appDir, pgEnv, json, {
           dataSource: "api",
           apiPort: boot.port,
           mark,
@@ -734,13 +805,13 @@ async function runCell(cell, databaseUrl, json) {
         run(
           appDir,
           "pnpm",
-          ["--filter", `@${cell.answers.project.name}/web`, "build"],
+          ["--filter", `@${active.answers.project.name}/web`, "build"],
           pgEnv,
           json,
         );
 
         mark("web-preview");
-        const preview = await bootWebPreview(cell, appDir, pgEnv, boot.port);
+        const preview = await bootWebPreview(active, appDir, pgEnv, boot.port);
         webChild = preview.child;
         const webUrl = `http://127.0.0.1:${preview.port}`;
         try {

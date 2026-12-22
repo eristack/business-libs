@@ -32,4 +32,4 @@ node packages/infrastructure/cli/dist/cli.js explain http:express --json
 
 Unknown ids return `EXPLAIN_UNKNOWN`. The reason lists close matches.
 
-`eristack add` is not shipped yet.
+`ADD_NOT_ADDITIVE` and `ADD_CONFLICT` are explained as error codes. See [Add](./add.md).

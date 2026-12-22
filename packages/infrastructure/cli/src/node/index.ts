@@ -6,9 +6,12 @@ export {
   loadStandards,
   readText,
   resolveStandardsDir,
+  writeFiles,
   writeText,
   writeTree,
 } from "./fs.js";
+export { planAdd, runAdd } from "./add.js";
+export type { AddOptions, AddResult } from "./add.js";
 export { readAppFiles } from "./doctor.js";
 export { planInit, resolveTargetDir, runInit } from "./init.js";
 export type { InitOptions, InitResult } from "./init.js";

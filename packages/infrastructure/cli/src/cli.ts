@@ -28,6 +28,7 @@ import {
   readAppFiles,
   readText,
   resolveTargetDir,
+  runAdd,
   runInit,
 } from "./node/index.js";
 
@@ -54,6 +55,7 @@ function usage(): string {
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
   eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+  eristack add <capability> [--cwd dir] [--answers file] [--dry-run] [--json] [--no-install] [--link-workspace <repoRoot>]
   eristack explain <id> [--json]
   eristack doctor [--cwd dir] [--json] [--fix-hints]
 `;
@@ -182,6 +184,51 @@ export async function runCli(
         io.stdout(renderQuestionsJson(loaded.decisions, loaded.standards));
       } else {
         io.stdout(renderQuestionsJson(loaded.decisions, loaded.standards));
+      }
+      return 0;
+    }
+
+    if (command === "add") {
+      const capability = parsed.positionals[1];
+      if (!capability) {
+        throw new CliError("ANSWERS_INVALID", "add needs a capability");
+      }
+      const extraAnswers = parsed.values.answers
+        ? parseAnswersJson(readText(path.resolve(cwd, parsed.values.answers)))
+        : undefined;
+      const addResult = runAdd({
+        capability,
+        cwd,
+        decisions: loaded.decisions,
+        dryRun: Boolean(parsed.values["dry-run"]),
+        extraAnswers,
+        linkWorkspace: parsed.values["link-workspace"]
+          ? path.resolve(cwd, parsed.values["link-workspace"])
+          : undefined,
+        noInstall: Boolean(parsed.values["no-install"]),
+        standards: loaded.standards,
+      });
+      const payload = {
+        addedLayers: addResult.addedLayers,
+        capability: addResult.capability,
+        diff: addResult.diff,
+        dir: addResult.dir,
+        dryRun: Boolean(parsed.values["dry-run"]),
+        files: addResult.files,
+        layers: addResult.layers,
+        message: addResult.message,
+        noop: addResult.noop,
+        warnings: addResult.warnings,
+      };
+      if (json) printJson(io, payload);
+      else if (parsed.values["dry-run"]) {
+        io.stdout(`${addResult.message}\n`);
+        if (addResult.files.length > 0) {
+          io.stdout(`${addResult.files.join("\n")}\n`);
+          io.stdout(addResult.diff);
+        }
+      } else {
+        io.stdout(`${addResult.message}\n`);
       }
       return 0;
     }

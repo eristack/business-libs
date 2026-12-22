@@ -15,11 +15,10 @@ This package version ships these commands:
 | `eristack plan --answers <file> [--preset <id>] [--yes] [--json]` | Resolve layers, packages, standards, and the file list. Writes nothing |
 | `eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]` | Write the tree. Same answers, same bytes |
 | `eristack explain <id> [--json]` | Print a standard, decision, option, layer, or error code: rule, why, packages, skills |
+| `eristack add <capability> [--cwd dir] [--answers file] [--dry-run] [--json] [--no-install]` | Overlay an offered capability onto an existing generated app |
 | `eristack doctor [--cwd dir] [--json] [--fix-hints]` | Static checks on a generated app. Exit code 1 on errors. Never writes files |
 
-`eristack add` is not shipped yet.
-
-`--json` stdout is JSON only. Errors use `{ "error": { "code", "message", "reason" } }` with codes `ANSWERS_INVALID`, `CONSTRAINT_VIOLATED`, `DIR_NOT_EMPTY`, and `EXPLAIN_UNKNOWN`.
+`--json` stdout is JSON only. Errors use `{ "error": { "code", "message", "reason" } }` with codes `ANSWERS_INVALID`, `CONSTRAINT_VIOLATED`, `DIR_NOT_EMPTY`, `EXPLAIN_UNKNOWN`, `ADD_NOT_ADDITIVE`, and `ADD_CONFLICT`.
 
 ## What this version offers
 
@@ -52,5 +51,6 @@ Generated apps are API-only: `apps/web` is omitted. Production persistence is Dr
 - [Blueprint](./blueprint.md) — `eristack.json`, layer order, ownership hashes
 - [Standards](./standards.md) — mandatory ERP rules from `erp-standards.yaml`
 - [Matrix](./matrix.md) — CI cells and how to run them locally
+- [Add](./add.md) — overlay tenancy, modules, and other offered capabilities
 - [Doctor](./doctor.md) — static checks, findings, and fixtures
 - [Explain](./explain.md) — standards, decisions, layers, and error codes

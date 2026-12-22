@@ -1,4 +1,13 @@
 export {
+  answersFromBlueprint,
+  formatAddDiff,
+  mergeCapability,
+  planAddOverlay,
+  rawAnswersFromResolved,
+  readBlueprintAnswers,
+} from "./add.js";
+export type { CapabilityMerge, PlanAddResult } from "./add.js";
+export {
   answersFromPreset,
   normalizeAnswers,
   parseAnswersJson,

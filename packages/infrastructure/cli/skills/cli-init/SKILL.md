@@ -16,6 +16,7 @@ sources:
   - packages/infrastructure/cli/docs/standards.md
   - packages/infrastructure/cli/docs/doctor.md
   - packages/infrastructure/cli/docs/explain.md
+  - packages/infrastructure/cli/docs/add.md
 ---
 
 # @eristack/cli: start an ERP
@@ -38,6 +39,9 @@ pnpm dlx @eristack/cli init my-erp --answers answers.json --yes --json
 
 # 5. After init: run doctor, fix what it reports, load the named skill
 pnpm dlx @eristack/cli doctor --cwd my-erp --json
+
+# 6. Later: add an offered capability (tenancy, accounting, oauth-client, …)
+pnpm dlx @eristack/cli add tenancy --cwd my-erp --json
 ```
 
 `--json` prints JSON only on stdout; logs go to stderr. The same answers always produce the same bytes. The generated `eristack.json` is the single record of the answers, and the generated `AGENTS.md` lists the `intent load` commands for what was installed.
@@ -52,6 +56,6 @@ Run `eristack doctor --json` on the generated app. Fix every error finding, then
 
 Then install, run `pnpm schema:check`, `pnpm typecheck` and `pnpm test` inside the generated app, boot the API, and check `GET /health`. Money and decimals stay strings. App-supplied ids are `text`; generated primary keys are UUID v7.
 
-`eristack explain <id> --json` prints a standard, decision, layer, or error code. `eristack add` is not shipped yet.
+`eristack explain <id> --json` prints a standard, decision, layer, or error code. `eristack add <capability>` overlays an offered additive option; foundations return `ADD_NOT_ADDITIVE`. See `docs/add.md`.
 
-Details: `docs/getting-started.md`, `docs/blueprint.md`, `docs/standards.md`, `docs/doctor.md`, `docs/explain.md`.
+Details: `docs/getting-started.md`, `docs/blueprint.md`, `docs/standards.md`, `docs/add.md`, `docs/doctor.md`, `docs/explain.md`.

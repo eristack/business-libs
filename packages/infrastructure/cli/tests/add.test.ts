@@ -1,0 +1,219 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { runCli, type CliIo } from "../src/cli.js";
+import {
+  mergeCapability,
+  planAddOverlay,
+  readBlueprintAnswers,
+} from "../src/core/add.js";
+import { compose } from "../src/core/compose.js";
+import { CliError } from "../src/core/errors.js";
+import { stripHashHeader } from "../src/core/hash.js";
+import { resolveOrThrow } from "../src/core/resolve.js";
+import type { FileTree } from "../src/core/types.js";
+import { loadTemplateLayers } from "../src/node/templates.js";
+import { loadFixtureStandards, resolveExample } from "./helpers.js";
+
+function composeAnswers(answers: ReturnType<typeof resolveExample>): FileTree {
+  const { decisions, standards } = loadFixtureStandards();
+  const resolved = resolveOrThrow(answers, decisions, standards);
+  return compose({
+    blueprint: resolved.blueprint,
+    layers: loadTemplateLayers(resolved.layers, resolved.answers),
+  });
+}
+
+function planCapability(
+  current: FileTree,
+  capability: string,
+  expectedOld: FileTree = current,
+) {
+  const { decisions, standards } = loadFixtureStandards();
+  const currentAnswers = readBlueprintAnswers(current, decisions);
+  const merged = mergeCapability(currentAnswers, capability, decisions);
+  const previous = resolveOrThrow(currentAnswers, decisions, standards);
+  const resolved = resolveOrThrow(merged.answers, decisions, standards);
+  const added = resolved.layers.filter((id) => !previous.layers.includes(id));
+  return {
+    merged,
+    planned: planAddOverlay({
+      currentFiles: current,
+      expectedOld,
+      newLayers: loadTemplateLayers(added, resolved.answers, undefined, {
+        requireBase: false,
+      }),
+      resolvedAnswers: resolved.answers,
+      standards,
+      warnings: resolved.warnings,
+    }),
+    resolved,
+  };
+}
+
+const dirs: string[] = [];
+
+afterEach(() => {
+  while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
+});
+
+function captureIo(cwd: string): CliIo & { stdoutText: string; stderrText: string } {
+  const io = {
+    cwd: () => cwd,
+    interactive: () => false,
+    stderrText: "",
+    stdoutText: "",
+    stderr(text: string) {
+      io.stderrText += text;
+    },
+    stdout(text: string) {
+      io.stdoutText += text;
+    },
+  };
+  return io;
+}
+
+describe("add plan", () => {
+  const { decisions } = loadFixtureStandards();
+  const minimal = resolveExample(decisions, "minimal-api-express-drizzle");
+
+  it("overlays tenancy onto a minimal tree in memory", () => {
+    const current = composeAnswers(minimal);
+    const { planned } = planCapability(current, "tenancy");
+    expect(planned.noop).toBe(false);
+    expect(planned.addedLayers).toEqual(["tenancy"]);
+    expect(planned.tree["apps/api/src/app.ts"]).toContain("tenancyMiddleware");
+    expect(planned.tree["apps/api/src/boot.ts"]).toContain("bootTenancy");
+    expect(planned.tree["eristack.json"]).toContain("schema-per-tenant");
+    expect(planned.tree[".env.example"]).toContain("TENANCY_BASE_DOMAIN=");
+    expect(planned.files).toContain("eristack.json");
+    expect(planned.files.every((file) => planned.tree[file] !== undefined)).toBe(true);
+  });
+
+  it("overlays accounting onto a minimal tree in memory", () => {
+    const current = composeAnswers(minimal);
+    const { planned } = planCapability(current, "accounting");
+    expect(planned.addedLayers).toEqual(["module-accounting"]);
+    expect(planned.tree["apps/api/src/app.ts"]).toContain("createFinancialLedger");
+    expect(planned.tree["packages/domain/src/accounting.ts"]).toContain("invoicePostingPairs");
+    expect(planned.tree["eristack.json"]).toContain("accounting");
+  });
+
+  it("is a no-op when the capability is already present", () => {
+    const current = composeAnswers({ ...minimal, tenancy: "schema-per-tenant" });
+    const merged = mergeCapability(
+      readBlueprintAnswers(current, decisions),
+      "tenancy",
+      decisions,
+    );
+    expect(merged.alreadyPresent).toBe(true);
+  });
+
+  it("rejects foundation capabilities", () => {
+    expect(() => mergeCapability(minimal, "nest", decisions)).toThrow(CliError);
+    try {
+      mergeCapability(minimal, "http", decisions);
+    } catch (error) {
+      expect(error).toBeInstanceOf(CliError);
+      expect((error as CliError).code).toBe("ADD_NOT_ADDITIVE");
+    }
+  });
+
+  it("refuses to replace an edited generated file", () => {
+    const current = composeAnswers(minimal);
+    const edited = {
+      ...current,
+      "apps/api/src/app.ts": `${current["apps/api/src/app.ts"] ?? ""}\n// hand edit\n`,
+    };
+    expect(() => planCapability(edited, "tenancy", current)).toThrow(CliError);
+    try {
+      planCapability(edited, "tenancy", current);
+    } catch (error) {
+      expect((error as CliError).code).toBe("ADD_CONFLICT");
+      expect((error as CliError).reason).toContain("apps/api/src/app.ts");
+    }
+  });
+
+  it("absorbs an AGENTS.md edit when the skills marker remains", () => {
+    const current = composeAnswers(minimal);
+    const agents = current["AGENTS.md"] ?? "";
+    const stripped = stripHashHeader(agents);
+    const editedBody = `${stripped.body.trimEnd()}\n\nHand note.\n`;
+    const edited = {
+      ...current,
+      "AGENTS.md": `<!-- @eristack layer=base hash=sha256:${"0".repeat(64)} -->\n${editedBody}`,
+    };
+    const { planned } = planCapability(edited, "tenancy", current);
+    expect(planned.tree["AGENTS.md"]).toContain("Hand note.");
+    expect(planned.tree["AGENTS.md"]).toContain("@eristack/runtime#tenancy-core");
+  });
+});
+
+describe("add cli", () => {
+  it("dry-runs add tenancy on an init tree without writing", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "eristack-add-"));
+    dirs.push(dir);
+    const { decisions } = loadFixtureStandards();
+    const example = decisions.examples.find(
+      (item) => item.id === "minimal-api-express-drizzle",
+    );
+    const answersPath = path.join(dir, "answers.json");
+    writeFileSync(answersPath, `${JSON.stringify(example!.answers, null, 2)}\n`);
+    const target = path.join(dir, "app");
+    const initIo = captureIo(dir);
+    const initCode = await runCli(
+      [
+        "init",
+        target,
+        "--answers",
+        answersPath,
+        "--yes",
+        "--json",
+        "--no-install",
+        "--no-git",
+      ],
+      initIo,
+    );
+    expect(initCode).toBe(0);
+
+    const dryIo = captureIo(dir);
+    const dryCode = await runCli(
+      ["add", "tenancy", "--cwd", target, "--dry-run", "--json", "--no-install"],
+      dryIo,
+    );
+    expect(dryCode).toBe(0);
+    const dry = JSON.parse(dryIo.stdoutText) as { files: string[]; dryRun: boolean };
+    expect(dry.dryRun).toBe(true);
+    expect(dry.files).toContain("apps/api/src/boot.ts");
+
+    const addIo = captureIo(dir);
+    const addCode = await runCli(
+      ["add", "tenancy", "--cwd", target, "--json", "--no-install"],
+      addIo,
+    );
+    expect(addCode).toBe(0);
+    const added = JSON.parse(addIo.stdoutText) as { noop: boolean; layers: string[] };
+    expect(added.noop).toBe(false);
+    expect(added.layers).toContain("tenancy");
+
+    const againIo = captureIo(dir);
+    const againCode = await runCli(
+      ["add", "tenancy", "--cwd", target, "--json", "--no-install"],
+      againIo,
+    );
+    expect(againCode).toBe(0);
+    const again = JSON.parse(againIo.stdoutText) as { noop: boolean; message: string };
+    expect(again.noop).toBe(true);
+    expect(again.message).toContain("already present");
+
+    const nestIo = captureIo(dir);
+    const nestCode = await runCli(
+      ["add", "nest", "--cwd", target, "--json", "--no-install"],
+      nestIo,
+    );
+    expect(nestCode).toBe(1);
+    const nestErr = JSON.parse(nestIo.stdoutText) as { error: { code: string } };
+    expect(nestErr.error.code).toBe("ADD_NOT_ADDITIVE");
+  });
+});

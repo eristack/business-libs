@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Run eristack questions, plan, init, doctor, and explain, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts.
+description: Run eristack questions, plan, init, add, doctor, and explain, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts.
 ---
 
 # Getting started
@@ -19,11 +19,10 @@ Usage:
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
   eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+  eristack add <capability> [--cwd dir] [--answers file] [--dry-run] [--json] [--no-install] [--link-workspace <repoRoot>]
   eristack explain <id> [--json]
   eristack doctor [--cwd dir] [--json] [--fix-hints]
 ```
-
-`eristack add` is not shipped yet.
 
 Parsed flags that usage does not list: `--cwd <dir>` (resolve `--answers`, `[dir]`, and `--link-workspace` against this directory), `--kind` (only `erp`), `--help`.
 
@@ -102,6 +101,9 @@ node packages/infrastructure/cli/dist/cli.js init my-erp --answers answers.json 
 
 # 4. Check the generated app, fix findings, load the named skill
 node packages/infrastructure/cli/dist/cli.js doctor --cwd my-erp --json
+
+# 5. Later, add an offered capability without starting over
+node packages/infrastructure/cli/dist/cli.js add tenancy --cwd my-erp --json
 ```
 
 `questions` prints JSON with or without `--json`. `plan --json` prints `files`, `kind`, `layers`, `omitted`, `packages`, `standards`, and `warnings`. `init --json` prints `dir`, `files`, `layers`, and `warnings`.
@@ -214,13 +216,13 @@ QA_USER=smoke QA_PASSWORD=smoke-password pnpm --filter @minimal-api/web qa
 | --- | --- | --- |
 | `--json` | all | JSON on stdout; errors as the envelope |
 | `--yes` | `plan`, `init` | Fill missing answers from schema defaults |
-| `--answers <file>` | `plan`, `init` | Answers JSON path |
 | `--preset <id>` | `plan`, `init` | Answers from a `decisions.yaml` example id |
-| `--dry-run` | `init` | Resolve without writing |
-| `--no-install` | `init` | Skip `pnpm install` |
+| `--dry-run` | `init`, `add` | Resolve without writing |
+| `--no-install` | `init`, `add` | Skip `pnpm install` |
 | `--no-git` | `init` | Skip `git init` |
 | `--cwd <dir>` | all | Working directory for relative paths |
-| `--link-workspace <repoRoot>` | `init` | Rewrite `@eristack/*` deps to `link:` paths (CI / local) |
+| `--link-workspace <repoRoot>` | `init`, `add` | Rewrite `@eristack/*` deps to `link:` paths (CI / local) |
+| `--answers <file>` | `plan`, `init`, `add` | Answers JSON path (`add` uses it for follow-ups) |
 | `--kind erp` | `questions` | Decision schema kind |
 | `--help` | all | Print usage on stderr |
 | `--fix-hints` | `doctor` | Include a `hint` on each finding |
