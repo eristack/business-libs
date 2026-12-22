@@ -130,7 +130,7 @@ Dialect-specific factories (`createPgsqlDocNumberFormatTable`, `createMysqlDocNu
 
 | Column | pgsql | mysql | sqlite | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | `text` PK | `varchar(64)` PK | `text` PK | From `idFactory` |
+| `id` | `text` PK | `varchar(64)` PK | `text` PK | App-supplied opaque key (max 64). Generated UUID v7 when `registerFormat` omits `id`. |
 | `entity_key` | `text` NOT NULL | `varchar(255)` | `text` | Opaque key |
 | `pattern` | `text` NOT NULL | `varchar(512)` | `text` | Token string |
 | `reset` | `text` NOT NULL | `varchar(32)` | `text` | `never` \| `yearly` \| `monthly` \| `daily` |
@@ -165,6 +165,37 @@ export { docNumberFormats, docNumberSequences } from "./doc-number.js";
 ```
 
 The package never runs DDL, never opens a connection, and never reads `process.env`.
+
+## Upgrading format ids
+
+`doc_number_formats.id` is an app-supplied opaque text key on every dialect (max 64 characters). Sequence row ids stay UUID v7. `doc_number_sequences.format_id` is already `text`.
+
+On Postgres databases created from the earlier schema-first tables, `formats.id` is `uuid`. Slugs such as `fmt-job` then fail with `invalid input syntax for type uuid`. Convert the column in place:
+
+```sql
+-- uuid-typed formats.id (schema-first Postgres)
+ALTER TABLE doc_number_formats
+  ALTER COLUMN id TYPE text USING id::text;
+
+-- confirm the sequence foreign key is already text
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'doc_number_sequences'
+  AND column_name = 'format_id';
+```
+
+If the table was created from the older hand-written text schema, `formats.id` is already `text`. No type change is required:
+
+```sql
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'doc_number_formats'
+  AND column_name = 'id';
+```
+
+Rewrite `doc_number_formats.id` and `doc_number_sequences.format_id` together only when the id values themselves change. A type-only `uuid` → `text` conversion keeps existing UUID strings and leaves sequence rows valid.
+
+Prisma Postgres fragments now emit `id String @id` (no `@db.Uuid`). After `eristack-prisma schema sync`, run your usual Prisma migration so the live column matches.
 
 ## Concurrency recipe
 

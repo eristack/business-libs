@@ -31,7 +31,7 @@ export function createPgsqlDocNumberFormatsTable(tableName = "doc_number_formats
   const table = pgTable(
     tableName,
     {
-      id: entityIdColumn("pgsql", "id").notNull().primaryKey(),
+      id: pgText("id").notNull().primaryKey(),
       entityKey: pgText("entity_key").notNull(),
       pattern: pgText("pattern").notNull(),
       reset: pgText("reset").notNull(),
@@ -66,7 +66,7 @@ export function createMysqlDocNumberFormatsTable(tableName = "doc_number_formats
   const table = mysqlTable(
     tableName,
     {
-      id: entityIdColumn("mysql", "id").notNull().primaryKey(),
+      id: mysqlVarchar("id", { length: 64 }).notNull().primaryKey(),
       entityKey: mysqlVarchar("entity_key", { length: 255 }).notNull(),
       pattern: mysqlVarchar("pattern", { length: 512 }).notNull(),
       reset: mysqlVarchar("reset", { length: 32 }).notNull(),
@@ -101,7 +101,7 @@ export function createSqliteDocNumberFormatsTable(tableName = "doc_number_format
   const table = sqliteTable(
     tableName,
     {
-      id: entityIdColumn("sqlite", "id").notNull().primaryKey(),
+      id: sqliteText("id").notNull().primaryKey(),
       entityKey: sqliteText("entity_key").notNull(),
       pattern: sqliteText("pattern").notNull(),
       reset: sqliteText("reset").notNull(),

@@ -50,7 +50,7 @@ Every option is optional; a method throws `MissingDependencyError` only when it 
 
 | Method | Signature | Notes |
 | --- | --- | --- |
-| `registerFormat` | `(RegisterFormatInput) => Promise<FormatRecord>` | Validates pattern; `active` (default `true`) deactivates siblings for the `entityKey` |
+| `registerFormat` | `(RegisterFormatInput) => Promise<FormatRecord>` | Validates pattern and id (`DOC_NUMBER_FORMAT_ID_INVALID`); `active` (default `true`) deactivates siblings for the `entityKey` |
 | `updateFormat` | `(UpdateFormatInput) => Promise<FormatRecord>` | Patch by id; `prefix: null` clears; resulting `active: true` deactivates siblings |
 | `getFormat` | `(entityKey) => Promise<FormatRecord \| null>` | The **active** record |
 | `getFormatById` | `(id) => Promise<FormatRecord \| null>` | Any record |
@@ -100,6 +100,7 @@ All extend `DocNumberError` and carry a stable `code`:
 | Class | `code` | Thrown when | HTTP |
 | --- | --- | --- | --- |
 | `InvalidPatternError` | `INVALID_PATTERN` | Empty / unknown tokens, zero or multiple SEQ, bad width, negative sequence | `400` |
+| `FormatIdInvalidError` | `DOC_NUMBER_FORMAT_ID_INVALID` | Format id empty, untrimmed, or longer than 64 characters | `400` |
 | `ParseMismatchError` | `PARSE_MISMATCH` | Value does not match the pattern, or SEQ shorter than its width | `400` |
 | `FormatNotFoundError` | `FORMAT_NOT_FOUND` | No active format for an `entityKey`, or unknown id | `404` |
 | `MissingDependencyError` | `MISSING_DEPENDENCY` | Required `formats`, `sequences`, or `incrementer` not supplied | `500` |

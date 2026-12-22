@@ -8,12 +8,25 @@ export const registerFormatBodySchema = z.object({
   reset: resetPeriodSchema.optional(),
   timezone: z.string().min(1).optional(),
   prefix: z.string().optional(),
-  id: z.string().min(1).optional(),
+  id: z
+    .string()
+    .min(1)
+    .max(64)
+    .refine((value) => value === value.trim(), {
+      message: "id must be trimmed",
+    })
+    .optional(),
   active: z.boolean().optional(),
 });
 
 export const updateFormatBodySchema = z.object({
-  id: z.string().min(1),
+  id: z
+    .string()
+    .min(1)
+    .max(64)
+    .refine((value) => value === value.trim(), {
+      message: "id must be trimmed",
+    }),
   entityKey: z.string().min(1).optional(),
   pattern: z.string().min(1).optional(),
   reset: resetPeriodSchema.optional(),

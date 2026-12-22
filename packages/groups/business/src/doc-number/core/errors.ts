@@ -15,6 +15,13 @@ export class InvalidPatternError extends DocNumberError {
   }
 }
 
+export class FormatIdInvalidError extends DocNumberError {
+  constructor(message: string) {
+    super("DOC_NUMBER_FORMAT_ID_INVALID", message);
+    this.name = "FormatIdInvalidError";
+  }
+}
+
 export class FormatNotFoundError extends DocNumberError {
   constructor(entityKeyOrId: string, kind: "entityKey" | "id" = "entityKey") {
     const message =

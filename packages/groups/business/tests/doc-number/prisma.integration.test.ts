@@ -17,7 +17,10 @@ import {
   createDocNumberSequenceTable,
   createDrizzleSequenceStore,
 } from "../../src/doc-number/drizzle/index.js";
-import { createPrismaSequenceStore } from "../../src/doc-number/prisma/index.js";
+import {
+  createPrismaFormatStore,
+  createPrismaSequenceStore,
+} from "../../src/doc-number/prisma/index.js";
 import {
   expectSqliteUnixMs,
   readSqliteRow,
@@ -78,6 +81,40 @@ describe.skipIf(!canUsePrisma())("doc-number prisma integration", () => {
     expect(new Set(sequenceNumbers).size).toBe(10);
     expect(Math.min(...sequenceNumbers)).toBe(1);
     expect(Math.max(...sequenceNumbers)).toBe(10);
+  });
+
+  it("registers slug format id fmt-job and allocates with the Prisma stores", async () => {
+    client = await createPrismaSqliteTestClient({
+      fragments: [DOC_NUMBER_FRAGMENT],
+    });
+    const clock = () => new Date("2026-08-11T00:00:00.000Z");
+    const doc = createDocNumber({
+      formats: createPrismaFormatStore(client.prisma),
+      sequences: createPrismaSequenceStore({
+        prisma: client.prisma,
+        idFactory: () => generateEntityId(),
+      }),
+      clock,
+    });
+
+    const format = await doc.registerFormat({
+      id: "fmt-job",
+      entityKey: "job",
+      pattern: "JOB-{SEQ:3}",
+      reset: "never",
+    });
+    expect(format.id).toBe("fmt-job");
+    expect(await doc.getFormatById("fmt-job")).toMatchObject({
+      id: "fmt-job",
+      entityKey: "job",
+    });
+
+    const next = await doc.next({ entityKey: "job" });
+    expect(next).toMatchObject({
+      formatId: "fmt-job",
+      sequence: 1,
+      value: "JOB-001",
+    });
   });
 
   describe.skipIf(!canUseBetterSqlite())("sqlite drizzle ↔ prisma parity", () => {

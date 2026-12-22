@@ -66,7 +66,29 @@ createDocNumber({
 
 When `incrementer` is set, it replaces `sequences.allocateNext`.
 
+## Format ids
+
+`registerFormat({ id })` takes an opaque string key: non-empty, trimmed, at most 64 characters. Omit `id` to keep the generated value (`idFactory`, default UUID v7). Invalid ids throw `FormatIdInvalidError` (`DOC_NUMBER_FORMAT_ID_INVALID`).
+
 ## Errors
 
-- `InvalidPatternError`, `ParseMismatchError`, `FormatNotFoundError`, `MissingDependencyError`
+- `InvalidPatternError`, `FormatIdInvalidError`, `ParseMismatchError`, `FormatNotFoundError`, `MissingDependencyError`
+
+## Upgrading format ids
+
+`doc_number_formats.id` is an app-supplied opaque text key on every dialect (max 64). Sequence row ids stay UUID v7. `doc_number_sequences.format_id` is already `text`.
+
+Postgres databases created from the earlier schema-first tables still have `formats.id` as `uuid`. Convert in place:
+
+```sql
+ALTER TABLE doc_number_formats
+  ALTER COLUMN id TYPE text USING id::text;
+
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'doc_number_sequences'
+  AND column_name = 'format_id';
+```
+
+If the table already used the older text schema, confirm `formats.id` is `text` and skip the `ALTER`. Rewrite format ids and `format_id` together only when the id values themselves change. Full notes: package doc `docs/doc-number/stores.md` § Upgrading format ids.
 

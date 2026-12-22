@@ -4,7 +4,7 @@ export const tables = {
   formats: defineTable({
     name: "doc_number_formats",
     columns: {
-      id: id().primaryKey(),
+      id: text({ maxLength: 64 }).primaryKey(),
       entityKey: text({ maxLength: 255 }),
       pattern: text({ maxLength: 512 }),
       reset: text({ maxLength: 32 }),

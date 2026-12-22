@@ -1,4 +1,8 @@
-import { FormatNotFoundError, MissingDependencyError } from "./errors.js";
+import {
+  FormatIdInvalidError,
+  FormatNotFoundError,
+  MissingDependencyError,
+} from "./errors.js";
 import { formatDocumentNumber, parseDocumentNumber, previewDocumentNumber } from "./format.js";
 import { formatDataGridSchema } from "./format-grid.js";
 import { periodKeyFor } from "./period.js";
@@ -44,6 +48,16 @@ export interface DocNumberApi {
   preview(input: PreviewInput): string;
   format: typeof formatDocumentNumber;
   parse: typeof parseDocumentNumber;
+}
+
+const FORMAT_ID_MAX_LENGTH = 64;
+
+function assertFormatId(id: string): void {
+  if (id.length === 0 || id.length > FORMAT_ID_MAX_LENGTH || id !== id.trim()) {
+    throw new FormatIdInvalidError(
+      `Format id must be a non-empty trimmed string of at most ${FORMAT_ID_MAX_LENGTH} characters`,
+    );
+  }
 }
 
 export function createDocNumber(options: CreateDocNumberOptions = {}): DocNumberApi {
@@ -110,8 +124,10 @@ export function createDocNumber(options: CreateDocNumberOptions = {}): DocNumber
       const store = requireFormats();
       parsePattern(input.pattern);
       const now = clock();
+      const id = input.id ?? idFactory();
+      assertFormatId(id);
       const record: FormatRecord = {
-        id: input.id ?? idFactory(),
+        id,
         entityKey: input.entityKey,
         pattern: input.pattern,
         reset: input.reset ?? "never",

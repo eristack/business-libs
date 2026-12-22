@@ -13,6 +13,7 @@ export { formatDataGridSchema } from "./core/format-grid.js";
 
 export {
   DocNumberError,
+  FormatIdInvalidError,
   FormatNotFoundError,
   InvalidPatternError,
   MissingDependencyError,

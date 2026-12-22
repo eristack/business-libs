@@ -120,6 +120,7 @@ Errors come back as `{ error: { code, message } }`:
 | Missing `:id` route param | `400` | `INVALID_PARAMS` |
 | Missing / invalid body field | `400` | `INVALID_BODY` |
 | Invalid pattern (`InvalidPatternError`) | `400` | `INVALID_PATTERN` |
+| Invalid format id (`FormatIdInvalidError`) | `400` | `DOC_NUMBER_FORMAT_ID_INVALID` |
 | Parse mismatch (`ParseMismatchError`) | `400` | `PARSE_MISMATCH` |
 | Unknown format id, or no active format | `404` | `FORMAT_NOT_FOUND` |
 | Store / incrementer not configured | `500` | `MISSING_DEPENDENCY` |

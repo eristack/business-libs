@@ -28,9 +28,9 @@ const record = await docNumber.registerFormat({
 | `reset` | No | `"never"` | `never` \| `yearly` \| `monthly` \| `daily` |
 | `prefix` | No | none | Prepended to rendered values, not parsed |
 | `active` | No | `true` | When true, **deactivates every other active format** for the same `entityKey` |
-| `id` | No | `idFactory()` | Supply your own to make registration idempotent |
+| `id` | No | `idFactory()` | Opaque key, max 64 trimmed characters. Supply your own to make registration idempotent. Invalid ids throw `FormatIdInvalidError` (`DOC_NUMBER_FORMAT_ID_INVALID`) |
 
-Ids default to `@eristack/primitives/entity-id` (`entityIdFactory`) unless you inject an `idFactory` into `createDocNumber` — useful for prefixed ids (`fmt_…`) or deterministic ids in tests:
+Ids default to `@eristack/primitives/entity-id` (`entityIdFactory`) unless you inject an `idFactory` into `createDocNumber` — useful for prefixed ids (`fmt_…`) or deterministic ids in tests. A supplied or generated id must be non-empty, already trimmed, and at most 64 characters:
 
 ```ts
 let n = 0;

@@ -1,5 +1,6 @@
 import {
   DocNumberError,
+  FormatIdInvalidError,
   FormatNotFoundError,
   InvalidPatternError,
   MissingDependencyError,
@@ -14,7 +15,11 @@ export function toErrorResponse(error: unknown): RestResponse<RestErrorBody> {
       body: { error: { code: error.code, message: error.message } },
     };
   }
-  if (error instanceof InvalidPatternError || error instanceof ParseMismatchError) {
+  if (
+    error instanceof InvalidPatternError ||
+    error instanceof ParseMismatchError ||
+    error instanceof FormatIdInvalidError
+  ) {
     return {
       status: 400,
       body: { error: { code: error.code, message: error.message } },
