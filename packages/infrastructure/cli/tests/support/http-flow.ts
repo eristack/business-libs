@@ -715,6 +715,204 @@ export async function runAccountingHttpFlow(baseUrl: string): Promise<void> {
   }
 }
 
+const INVENTORY_ISSUE_COST: Record<string, string> = {
+  fifo: "66",
+  lifo: "90",
+  fefo: "90",
+  hifo: "90",
+  lofo: "66",
+  movingAverage: "78",
+  weightedAverage: "78",
+  standardCost: "84",
+};
+
+/**
+ * Inventory cell: two receipts at different costs, one issue, string qty/value,
+ * dual hash-chain verify, Idempotency-Key replay, and over-issue 409.
+ */
+export async function runInventoryHttpFlow(
+  baseUrl: string,
+  costing = "fifo",
+): Promise<void> {
+  const expectedCost = INVENTORY_ISSUE_COST[costing];
+  if (!expectedCost) fail(`Unknown costing method ${costing}`);
+  const accessToken = await loginSmoke(baseUrl);
+  const auth = { authorization: `Bearer ${accessToken}` };
+
+  const item = await requestJson(`${baseUrl}/inventory/items`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...auth },
+    body: JSON.stringify({
+      id: "SKU-1",
+      name: "Widget",
+      uom: "pcs",
+      standardUnitCost: "7",
+    }),
+  });
+  if (item.status !== 201) {
+    fail(`POST /inventory/items expected 201, got ${item.status}: ${item.text.slice(0, 400)}`);
+  }
+
+  const location = await requestJson(`${baseUrl}/inventory/locations`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...auth },
+    body: JSON.stringify({ id: "WH-A", warehouseId: "WH-A" }),
+  });
+  if (location.status !== 201) {
+    fail(
+      `POST /inventory/locations expected 201, got ${location.status}: ${location.text.slice(0, 400)}`,
+    );
+  }
+
+  async function receive(
+    key: string,
+    unitCost: string,
+    receivedAt: string,
+    expiresAt: string,
+  ): Promise<void> {
+    const created = await requestJson(`${baseUrl}/inventory/receipts`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        ...auth,
+        "Idempotency-Key": key,
+      },
+      body: JSON.stringify({
+        itemId: "SKU-1",
+        locationId: "WH-A",
+        lotId: "LOT-1",
+        qty: "10",
+        unit: "pcs",
+        unitCost,
+        currency: "USD",
+        receivedAt,
+        expiresAt,
+        standardUnitCost: "7",
+      }),
+    });
+    if (created.status !== 200) {
+      fail(`POST /inventory/receipts expected 200, got ${created.status}: ${created.text.slice(0, 400)}`);
+    }
+    const body = created.json as { qtyBase?: string; unitCost?: string };
+    if (typeof body.qtyBase !== "string" || typeof body.unitCost !== "string") {
+      fail("Receipt qty and unitCost must stay strings");
+    }
+  }
+
+  await receive("smoke-gr-1", "5", "2026-01-01T00:00:00.000Z", "2026-06-01T00:00:00.000Z");
+  await receive("smoke-gr-2", "8", "2026-02-01T00:00:00.000Z", "2026-03-01T00:00:00.000Z");
+
+  const issueHeaders = {
+    "content-type": "application/json",
+    ...auth,
+    "Idempotency-Key": "smoke-gi-1",
+  };
+  const issueBody = JSON.stringify({
+    itemId: "SKU-1",
+    locationId: "WH-A",
+    lotId: "LOT-1",
+    qty: "12",
+    unit: "pcs",
+    currency: "USD",
+  });
+  const issued = await requestJson(`${baseUrl}/inventory/issues`, {
+    method: "POST",
+    headers: issueHeaders,
+    body: issueBody,
+  });
+  if (issued.status !== 200) {
+    fail(`POST /inventory/issues expected 200, got ${issued.status}: ${issued.text.slice(0, 400)}`);
+  }
+  const issue = issued.json as { qtyBase?: string; totalCost?: string };
+  if (typeof issue.qtyBase !== "string" || typeof issue.totalCost !== "string") {
+    fail("Issue qty and totalCost must stay strings");
+  }
+  if (issue.qtyBase !== "12") {
+    fail(`Issue qtyBase expected "12", got ${String(issue.qtyBase)}`);
+  }
+  if (issue.totalCost !== expectedCost) {
+    fail(`Issue totalCost expected "${expectedCost}" for ${costing}, got ${String(issue.totalCost)}`);
+  }
+
+  const onHand = await requestJson(
+    `${baseUrl}/inventory/on-hand?itemId=SKU-1&locationId=WH-A&lotId=LOT-1`,
+    { headers: auth },
+  );
+  if (onHand.status !== 200) {
+    fail(`GET /inventory/on-hand expected 200, got ${onHand.status}: ${onHand.text.slice(0, 400)}`);
+  }
+  const onHandBody = onHand.json as { qty?: string };
+  if (typeof onHandBody.qty !== "string") fail("On-hand qty must be a string");
+  if (onHandBody.qty !== "8") {
+    fail(`On-hand qty expected "8", got ${String(onHandBody.qty)}`);
+  }
+
+  const valuation = await requestJson(
+    `${baseUrl}/inventory/valuation?itemId=SKU-1&lotId=LOT-1&currency=USD`,
+    { headers: auth },
+  );
+  if (valuation.status !== 200) {
+    fail(`GET /inventory/valuation expected 200, got ${valuation.status}: ${valuation.text.slice(0, 400)}`);
+  }
+  const valuationBody = valuation.json as { qty?: string; method?: string };
+  if (typeof valuationBody.qty !== "string") fail("Valuation qty must be a string");
+  if (valuationBody.qty !== "8") {
+    fail(`Valuation qty expected "8", got ${String(valuationBody.qty)}`);
+  }
+
+  const verified = await requestJson(
+    `${baseUrl}/inventory/verify?itemId=SKU-1&locationId=WH-A&lotId=LOT-1&currency=USD`,
+    { headers: auth },
+  );
+  if (verified.status !== 200) {
+    fail(`GET /inventory/verify expected 200, got ${verified.status}: ${verified.text.slice(0, 400)}`);
+  }
+  const verifyBody = verified.json as { ok?: boolean; qty?: boolean; value?: boolean };
+  if (verifyBody.ok !== true || verifyBody.qty !== true || verifyBody.value !== true) {
+    fail(`GET /inventory/verify expected dual chains ok, got ${verified.text.slice(0, 400)}`);
+  }
+
+  const replay = await requestJson(`${baseUrl}/inventory/issues`, {
+    method: "POST",
+    headers: issueHeaders,
+    body: issueBody,
+  });
+  if (replay.status !== 200) {
+    fail(`Issue replay expected 200, got ${replay.status}: ${replay.text.slice(0, 400)}`);
+  }
+  const onHandReplay = await requestJson(
+    `${baseUrl}/inventory/on-hand?itemId=SKU-1&locationId=WH-A&lotId=LOT-1`,
+    { headers: auth },
+  );
+  if ((onHandReplay.json as { qty?: string }).qty !== "8") {
+    fail("Replay of the same issue request issued stock twice");
+  }
+
+  const oversell = await requestJson(`${baseUrl}/inventory/issues`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...auth,
+      "Idempotency-Key": "smoke-gi-over",
+    },
+    body: JSON.stringify({
+      itemId: "SKU-1",
+      locationId: "WH-A",
+      lotId: "LOT-1",
+      qty: "9",
+      unit: "pcs",
+      currency: "USD",
+    }),
+  });
+  if (oversell.status !== 409) {
+    fail(`Over-issue expected 409, got ${oversell.status}: ${oversell.text.slice(0, 400)}`);
+  }
+  const oversellBody = oversell.json as { error?: { code?: string } };
+  if (!oversellBody.error?.code) {
+    fail(`Over-issue expected 409 envelope, got ${oversell.text.slice(0, 400)}`);
+  }
+}
+
 export async function waitForHealth(baseUrl: string, timeoutMs = 60_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {

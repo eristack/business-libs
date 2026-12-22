@@ -31,6 +31,9 @@ describe("matrix cells", () => {
       "p2-react-express-drizzle",
       "p3-accounting-express-drizzle",
       "p2-react-backseat-first",
+      "p3-inventory-fifo",
+      "p3-inventory-moving-average",
+      "p3-inventory-standard-cost",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
@@ -45,6 +48,10 @@ describe("matrix cells", () => {
     expect(doc.cells[13]?.answers.frontend).toBe("react");
     expect(doc.cells[14]?.answers.modules).toEqual(["documents", "accounting"]);
     expect(doc.cells[15]?.answers.buildOrder).toBe("backseat-first");
+    expect(doc.cells[16]?.answers.modules).toEqual(["documents", "inventory"]);
+    expect(doc.cells[16]?.answers.costing).toBe("fifo");
+    expect(doc.cells[17]?.answers.costing).toBe("movingAverage");
+    expect(doc.cells[18]?.answers.costing).toBe("standardCost");
   });
 
   it("filters to a single cell id", () => {

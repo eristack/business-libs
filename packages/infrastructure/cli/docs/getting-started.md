@@ -46,6 +46,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `modules=accounting`
 - `buildOrder=backseat-first`
 - `modules=documents`
+- `modules=inventory`
 - `signIn=api-keys`
 - `signIn=magic-link`
 - `signIn=oauth-client`
@@ -55,7 +56,14 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `deploy=node`
 - `deploy=vercel`
 - `project=prompt`
-- `costing=[]`
+- `costing=fefo`
+- `costing=fifo`
+- `costing=hifo`
+- `costing=lifo`
+- `costing=lofo`
+- `costing=movingAverage`
+- `costing=standardCost`
+- `costing=weightedAverage`
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 

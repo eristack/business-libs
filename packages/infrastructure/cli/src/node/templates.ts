@@ -85,7 +85,11 @@ function applyCatalogVersions(
 }
 
 function interpolate(content: string, answers: ResolvedAnswers): string {
-  return content.replaceAll("{{project.name}}", answers.project.name);
+  let next = content.replaceAll("{{project.name}}", answers.project.name);
+  if (answers.costing) {
+    next = next.replaceAll("{{costing}}", answers.costing);
+  }
+  return next;
 }
 
 function applyCatalogToJson(

@@ -55,7 +55,7 @@ Example from `--preset minimal-api-express-drizzle`:
 | `answers.project` | `name`, `scope`, `extraLocales`, `gitInit`, `install` |
 | `installed` | Layer ids applied, sorted |
 
-`costing` and `oauthProviders` appear on `answers` only when those follow-ups are present. This CLI version still rejects costing with `CONSTRAINT_VIOLATED` / `not offered in this CLI version`. `oauthProviders=google` is offered with `signIn` `oauth-client`.
+`costing` and `oauthProviders` appear on `answers` only when those follow-ups are present. Costing is asked only with `modules` including `inventory`. `oauthProviders=google` is offered with `signIn` `oauth-client`.
 
 ## Layer order
 
@@ -88,7 +88,7 @@ The composer copies files in this fixed order, then applies marker patches (`// 
 
 This version applies `base`, `http-express` or `http-nest`, `orm-drizzle`, `module-documents`, and either `deploy-node` or `deploy-vercel`. `plan --json` lists unused layers under `omitted`, including `apps/web`.
 
-`base` always brings the mandatory standards packages that do not depend on HTTP or ORM adapters. `http-express` wires Express. `http-nest` wires Nest `registerAsync` modules with explicit `@Inject(...)` on every constructor param. `orm-drizzle` wires `openDrizzle` (`@eristack/drizzle`), dialect `pgsql` in production and `sqlite` in tests. `module-documents` adds header + QUPS lines, `version` / `expectedVersion`, doc-number `next` inside the insert transaction, and pbac transitions. `module-accounting` adds a text-id chart of accounts, the hash-chained financial ledger Drizzle store, fiscal-period checks, `POST /documents/:id/post`, and ledger snapshot/verify routes.
+`base` always brings the mandatory standards packages that do not depend on HTTP or ORM adapters. `http-express` wires Express. `http-nest` wires Nest `registerAsync` modules with explicit `@Inject(...)` on every constructor param. `orm-drizzle` wires `openDrizzle` (`@eristack/drizzle`), dialect `pgsql` in production and `sqlite` in tests. `module-documents` adds header + QUPS lines, `version` / `expectedVersion`, doc-number `next` inside the insert transaction, and pbac transitions. `module-accounting` adds a text-id chart of accounts, the hash-chained financial ledger Drizzle store, fiscal-period checks, `POST /documents/:id/post`, and ledger snapshot/verify routes. `module-inventory` adds text-id items and locations, goods receipt and goods issue documents, stock-movement qty chains, valuations for the chosen costing method, and on-hand / valuation / verify routes.
 
 Templates import existing `@eristack/*` exports. `@eristack/*` versions in a default `init` come from `catalog.json` in this package. `--link-workspace` rewrites those deps to local `link:` paths.
 

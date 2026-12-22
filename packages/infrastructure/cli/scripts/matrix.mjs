@@ -678,6 +678,9 @@ async function runCell(cell, databaseUrl, json) {
       if (modules.includes("accounting")) {
         await httpFlow.runAccountingHttpFlow(baseUrl);
       }
+      if (modules.includes("inventory")) {
+        await httpFlow.runInventoryHttpFlow(baseUrl, cell.answers.costing);
+      }
 
       if (cell.answers.sibling === "other") {
         mark("sibling");

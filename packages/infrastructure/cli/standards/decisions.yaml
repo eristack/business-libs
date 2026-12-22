@@ -242,7 +242,7 @@ questions:
         label: Accounting (financial ledger)
         effect: Adds @eristack/business/financial-ledger on hash-chained-ledger.
       - value: inventory
-        offered: false
+        offered: true
         label: Inventory (stock movement)
         effect: Adds @eristack/business/stock-movement. Triggers the costing follow-up.
       - value: payments
@@ -268,6 +268,11 @@ questions:
         need:
           modulesIncludes: documents
         reason: Accounting posts published documents and requires the documents module.
+      - when:
+          modulesIncludes: inventory
+        need:
+          modulesIncludes: documents
+        reason: Inventory receipts and issues require the documents module.
     conflicts:
       - when:
           modulesIncludes: accounting
@@ -277,6 +282,14 @@ questions:
           modulesIncludes: accounting
           orm: prisma
         reason: Accounting is offered on Drizzle in this CLI version.
+      - when:
+          modulesIncludes: inventory
+          http: nest
+        reason: Inventory is offered on Express in this CLI version.
+      - when:
+          modulesIncludes: inventory
+          orm: prisma
+        reason: Inventory is offered on Drizzle in this CLI version.
     triggers:
       - document with lines
       - fifo
@@ -434,35 +447,35 @@ followUps:
     question: Which costing method?
     options:
       - value: fifo
-        offered: false
+        offered: true
         label: FIFO
         effect: valuations method fifo.
       - value: lifo
-        offered: false
+        offered: true
         label: LIFO
         effect: valuations method lifo.
       - value: fefo
-        offered: false
+        offered: true
         label: FEFO
         effect: valuations method fefo.
       - value: hifo
-        offered: false
+        offered: true
         label: HIFO
         effect: valuations method hifo.
       - value: lofo
-        offered: false
+        offered: true
         label: LOFO
         effect: valuations method lofo.
       - value: movingAverage
-        offered: false
+        offered: true
         label: Moving average
         effect: valuations method movingAverage.
       - value: weightedAverage
-        offered: false
+        offered: true
         label: Weighted average
         effect: valuations method weightedAverage.
       - value: standardCost
-        offered: false
+        offered: true
         label: Standard cost
         effect: valuations method standardCost. Requires standardUnitCost on layers.
     default: fifo

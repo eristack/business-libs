@@ -1,0 +1,15 @@
+{
+  "id": "module-inventory",
+  "requires": ["module-documents", "http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/business#stock-movement-core\npnpm exec intent load @eristack/business#stock-movement-adapters\npnpm exec intent load @eristack/business#valuations-core\npnpm exec intent load @eristack/business#valuations-adapters\npnpm exec intent load @eristack/business#hash-chained-ledger-core\npnpm exec intent load @eristack/primitives#uom-core\n```"
+    }
+  ]
+}

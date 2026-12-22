@@ -160,4 +160,18 @@ describe("resolve", () => {
     expect(result.layers).toContain("frontend-react");
     expect(result.layers).toContain("buildorder-backseat-first");
   });
+
+  it("maps modules documents and inventory onto module layers with costing", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, modules: ["documents", "inventory"], costing: "fifo" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("module-documents");
+    expect(result.layers).toContain("module-inventory");
+    expect(result.blueprint.answers.costing).toBe("fifo");
+  });
 });
