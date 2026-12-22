@@ -281,6 +281,21 @@ const ILLUSTRATIONS: Record<string, (title: string) => ReactNode> = {
       <Label x={172} y={72}>qty</Label>
     </Scene>
   ),
+  "qa:none": (title) => (
+    <Scene title={title}>
+      <Box x={40} y={24} w={160} h={92} />
+      <Label x={72} y={70} muted>no browser tests</Label>
+    </Scene>
+  ),
+  "qa:playwright": (title) => (
+    <Scene title={title}>
+      <Box x={18} y={28} w={96} h={84} />
+      <Label x={32} y={64}>crawl</Label>
+      <Label x={32} y={82} muted>login setup</Label>
+      <Box x={126} y={28} w={96} h={84} />
+      <Label x={140} y={74}>qa.yml CI</Label>
+    </Scene>
+  ),
   "modules:payments": (title) => (
     <Scene title={title}>
       <Box x={18} y={28} w={96} h={84} />

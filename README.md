@@ -30,7 +30,7 @@ Cross-cutting guides (idempotency + outbox, upgrading, HTTP errors, ERP document
 | Registries | [`@eristack/iso-3166`](./packages/registries/iso-3166) | ISO 3166-1 country codes and ISO 3166-2 subdivision normalization — assigned alpha-2/alpha-3 registry |
 | Registries | [`@eristack/unlocode`](./packages/registries/unlocode) | UN/LOCODE port and place codes — normalize five-character locodes with ISO 3166 country validation |
 | Infrastructure | [`@eristack/backseat`](./packages/infrastructure/backseat) | Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks |
-| Infrastructure | [`@eristack/cli`](./packages/infrastructure/cli) | Start and keep an Eristack ERP: questions, plan, init from a declarative blueprint |
+| Infrastructure | [`@eristack/cli`](./packages/infrastructure/cli) | Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint |
 | Infrastructure | [`@eristack/local-monorepo-versioning`](./packages/infrastructure/local-monorepo-versioning) | Headless version.lock.json bump math for private pnpm monorepos without Changesets or npm publish |
 | Infrastructure | [`@eristack/qa`](./packages/infrastructure/qa) | Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents |
 | Features | *(reserved)* | Vertical `@eristack/feature-*` — not started; see [planning/roadmap.md](./planning/roadmap.md) |

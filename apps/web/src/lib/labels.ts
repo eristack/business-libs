@@ -11,6 +11,7 @@ export const PACKAGE_TITLES: Record<string, string> = {
   backseat: "Backseat",
   business: "Business",
   cli: "CLI",
+  "create-eristack": "Create Eristack",
   drizzle: "Drizzle",
   files: "Files",
   "id-wilayah": "ID Wilayah",

@@ -74,7 +74,7 @@ export type CliData = {
   standards: CliStandard[];
 };
 
-export const cliData = cliDataJson as CliData;
+export const cliData = cliDataJson as unknown as CliData;
 
 export function cliMenus(): Array<CliQuestion | CliFollowUp> {
   return [

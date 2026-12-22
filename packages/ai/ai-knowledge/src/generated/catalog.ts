@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "66d33206dc15108e",
+  "generatedAt": "bccd240cd5d45ffc",
   "packages": [
     {
       "name": "@eristack/access",
@@ -426,17 +426,25 @@ export const catalog = {
     {
       "name": "@eristack/cli",
       "version": "0.0.0",
-      "description": "Start and keep an Eristack ERP: questions, plan, init from a declarative blueprint",
+      "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
       "slug": "cli",
       "adapters": [
         "node"
       ],
       "skills": [
         {
+          "id": "cli-add",
+          "name": "cli-add",
+          "packageName": "@eristack/cli",
+          "description": "Add an offered capability to an existing Eristack app with eristack add. Use after init when the user asks for tenancy, a sign-in extra, ABAC, accounting, inventory, payments, messaging, files, or the QA preset. Foundations (http, orm, frontend, buildOrder) return ADD_NOT_ADDITIVE.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/cli#cli-add"
+        },
+        {
           "id": "cli-init",
           "name": "cli-init",
           "packageName": "@eristack/cli",
-          "description": "Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, inventory, messaging, and files, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to scaffold, start or create a new ERP or Eristack app.",
+          "description": "Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to answers, eristack plan to preview, eristack init to write the app, then boot it. On a TTY, init without --answers asks the offered questions. Offers Express or Nest with Drizzle or Prisma, API-only or React (optional Playwright QA preset), documents, accounting, inventory, payments, messaging, files, plus OAuth client, magic link, API keys and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to scaffold, start or create a new ERP or Eristack app.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/cli#cli-init"
         }

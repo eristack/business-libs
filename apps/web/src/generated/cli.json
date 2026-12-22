@@ -704,6 +704,50 @@
           "reason": "Costing method requires inventory."
         }
       ]
+    },
+    {
+      "id": "qa",
+      "parent": "frontend",
+      "when": {
+        "frontend": "react"
+      },
+      "question": "Add the Playwright QA preset?",
+      "multi": false,
+      "options": [
+        {
+          "value": "none",
+          "offered": true,
+          "label": "No QA preset",
+          "effect": "Omits Playwright config, crawl spec, and qa.yml."
+        },
+        {
+          "value": "playwright",
+          "offered": true,
+          "label": "Playwright QA preset (@eristack/qa)",
+          "effect": "Adds defineQaConfig, loginSetup, a crawl spec, qa.yml, and QA_BASE_URL / QA_USER / QA_PASSWORD."
+        }
+      ],
+      "default": "none",
+      "requires": [
+        {
+          "when": {
+            "qa": "playwright"
+          },
+          "reason": "QA preset requires a React frontend; API-only has no apps/web.",
+          "need": {
+            "frontend": "react"
+          }
+        }
+      ],
+      "conflicts": [
+        {
+          "when": {
+            "qa": "playwright",
+            "frontend": "api-only"
+          },
+          "reason": "QA preset requires a React frontend; API-only has no apps/web."
+        }
+      ]
     }
   ],
   "examples": [
