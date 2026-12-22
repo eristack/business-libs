@@ -6,6 +6,14 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: react-dist-missing-react-import
+    kind: bug
+    priority: 1
+    status: open
+    package: "@eristack/access"
+    title: "@eristack/access/jwt-auth/react (and @eristack/business/doc-number/react) dist calls React.createElement without importing React"
+    notes: Found by the CLI React run. Any consumer without a React global gets ReferenceError at render; the generated app works only because Vite injects React. Fix the tsup/tsconfig jsx setting (automatic runtime) in the packages that ship .tsx, rebuild, add a render test that imports from dist. Check every package with a /react subpath.
+
   - id: nest-adapter-gaps
     kind: bug
     priority: 2
