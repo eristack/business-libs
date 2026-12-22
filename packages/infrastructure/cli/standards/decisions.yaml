@@ -128,7 +128,7 @@ questions:
         label: Single tenant
         effect: One database schema. No tenant control routes.
       - value: schema-per-tenant
-        offered: false
+        offered: true
         label: Schema per tenant
         effect: >
           Adds @eristack/runtime/tenancy, control routes, per-tenant JWT audience.
@@ -151,7 +151,7 @@ questions:
         label: No gateway
         effect: Tenant is resolved from host by the API itself.
       - value: vercel
-        offered: false
+        offered: true
         label: Vercel gateway project
         effect: Adds @eristack/runtime/tenancy/vercel for {tenant}.domain/{app}.
     default: none

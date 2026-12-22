@@ -1,19 +1,141 @@
+import http from "node:http";
+import https from "node:https";
+
 export type HttpFlowResult = {
   documentId: string;
   documentNumber: string;
+};
+
+export type HttpFlowOptions = {
+  host?: string;
+  pathPrefix?: string;
+  operatorToken?: string;
+};
+
+type JsonResponse = {
+  status: number;
+  ok: boolean;
+  url: string;
+  text: string;
+  json: unknown;
 };
 
 function fail(message: string): never {
   throw new Error(message);
 }
 
-async function readJson(response: Response): Promise<unknown> {
-  const text = await response.text();
+function parseJson(url: string, text: string): unknown {
   if (!text) return null;
   try {
     return JSON.parse(text) as unknown;
   } catch {
-    fail(`Expected JSON from ${response.url}, got: ${text.slice(0, 200)}`);
+    fail(`Expected JSON from ${url}, got: ${text.slice(0, 200)}`);
+  }
+}
+
+async function readJson(response: Response): Promise<unknown> {
+  return parseJson(response.url, await response.text());
+}
+
+function joinUrl(baseUrl: string, pathPrefix: string | undefined, route: string): string {
+  const prefix = pathPrefix?.replace(/\/$/, "") ?? "";
+  const suffix = route.startsWith("/") ? route : `/${route}`;
+  return `${baseUrl.replace(/\/$/, "")}${prefix}${suffix}`;
+}
+
+/**
+ * Node fetch cannot set Host. Tenant routing reads Host, so tests use
+ * http.request / https.request when a Host header is required.
+ */
+export async function requestJson(
+  urlString: string,
+  init: {
+    method?: string;
+    headers?: Record<string, string>;
+    body?: string;
+    host?: string;
+  } = {},
+): Promise<JsonResponse> {
+  if (!init.host) {
+    const response = await fetch(urlString, {
+      method: init.method,
+      headers: init.headers,
+      body: init.body,
+    });
+    const text = await response.text();
+    return {
+      status: response.status,
+      ok: response.ok,
+      url: response.url,
+      text,
+      json: parseJson(response.url, text),
+    };
+  }
+
+  const url = new URL(urlString);
+  const transport = url.protocol === "https:" ? https : http;
+  const headers = { ...(init.headers ?? {}), host: init.host };
+  const text = await new Promise<string>((resolve, reject) => {
+    const req = transport.request(
+      {
+        protocol: url.protocol,
+        hostname: url.hostname,
+        port: url.port,
+        path: `${url.pathname}${url.search}`,
+        method: init.method ?? "GET",
+        headers,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+        res.on("end", () => {
+          (res as typeof res & { statusCode?: number }).statusCode;
+          resolve(
+            JSON.stringify({
+              status: res.statusCode ?? 0,
+              text: Buffer.concat(chunks).toString("utf8"),
+            }),
+          );
+        });
+      },
+    );
+    req.on("error", reject);
+    if (init.body) req.write(init.body);
+    req.end();
+  });
+  const packed = JSON.parse(text) as { status: number; text: string };
+  return {
+    status: packed.status,
+    ok: packed.status >= 200 && packed.status < 300,
+    url: urlString,
+    text: packed.text,
+    json: parseJson(urlString, packed.text),
+  };
+}
+
+async function provisionTenant(
+  baseUrl: string,
+  key: string,
+  operatorToken: string,
+): Promise<void> {
+  const denied = await requestJson(`${baseUrl}/admin/tenants`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ key, name: key }),
+  });
+  if (denied.status !== 401) {
+    fail(`POST /admin/tenants without operator auth expected 401, got ${denied.status}`);
+  }
+  const created = await requestJson(`${baseUrl}/admin/tenants`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${operatorToken}`,
+    },
+    body: JSON.stringify({ key, name: key }),
+  });
+  if (created.status !== 201 && created.status !== 200) {
+    fail(`POST /admin/tenants ${key} expected 201, got ${created.status}: ${created.text.slice(0, 400)}`);
   }
 }
 
@@ -21,14 +143,20 @@ async function readJson(response: Response): Promise<unknown> {
  * Shared generated-app HTTP proof: health, register/login, two-currency
  * numbered document, Idempotency-Key replay, stale PATCH → 409.
  */
-export async function runDocumentHttpFlow(baseUrl: string): Promise<HttpFlowResult> {
-  const health = await fetch(`${baseUrl}/health`);
+export async function runDocumentHttpFlow(
+  baseUrl: string,
+  options: HttpFlowOptions = {},
+): Promise<HttpFlowResult> {
+  const host = options.host;
+  const prefix = options.pathPrefix;
+  const health = await requestJson(joinUrl(baseUrl, prefix, "/health"), { host });
   if (health.status !== 200) {
     fail(`GET /health expected 200, got ${health.status}`);
   }
 
-  const register = await fetch(`${baseUrl}/auth/register`, {
+  const register = await requestJson(joinUrl(baseUrl, prefix, "/auth/register"), {
     method: "POST",
+    host,
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
       username: "smoke",
@@ -37,18 +165,19 @@ export async function runDocumentHttpFlow(baseUrl: string): Promise<HttpFlowResu
     }),
   });
   if (register.status !== 201) {
-    fail(`POST /auth/register expected 201, got ${register.status}`);
+    fail(`POST /auth/register expected 201, got ${register.status}: ${register.text.slice(0, 400)}`);
   }
 
-  const login = await fetch(`${baseUrl}/auth/login`, {
+  const login = await requestJson(joinUrl(baseUrl, prefix, "/auth/login"), {
     method: "POST",
+    host,
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
   });
   if (login.status !== 200) {
-    fail(`POST /auth/login expected 200, got ${login.status}`);
+    fail(`POST /auth/login expected 200, got ${login.status}: ${login.text.slice(0, 400)}`);
   }
-  const tokens = (await readJson(login)) as { accessToken?: string };
+  const tokens = login.json as { accessToken?: string };
   if (!tokens.accessToken) fail("POST /auth/login did not return accessToken");
 
   const payload = {
@@ -64,16 +193,16 @@ export async function runDocumentHttpFlow(baseUrl: string): Promise<HttpFlowResu
     authorization: `Bearer ${tokens.accessToken}`,
     "Idempotency-Key": "smoke-doc-1",
   };
-  const created = await fetch(`${baseUrl}/documents`, {
+  const created = await requestJson(joinUrl(baseUrl, prefix, "/documents"), {
     method: "POST",
+    host,
     headers,
     body: JSON.stringify(payload),
   });
   if (created.status !== 200) {
-    const body = await created.text();
-    fail(`POST /documents expected 200, got ${created.status}: ${body.slice(0, 400)}`);
+    fail(`POST /documents expected 200, got ${created.status}: ${created.text.slice(0, 400)}`);
   }
-  const document = (await readJson(created)) as {
+  const document = created.json as {
     id: string;
     number: string;
     version: number;
@@ -95,15 +224,16 @@ export async function runDocumentHttpFlow(baseUrl: string): Promise<HttpFlowResu
     fail(`Expected second line currency IDR, got ${String(document.lines[1]?.currency)}`);
   }
 
-  const replay = await fetch(`${baseUrl}/documents`, {
+  const replay = await requestJson(joinUrl(baseUrl, prefix, "/documents"), {
     method: "POST",
+    host,
     headers,
     body: JSON.stringify(payload),
   });
   if (replay.status !== 200) {
     fail(`Idempotent replay expected 200, got ${replay.status}`);
   }
-  const replayed = (await readJson(replay)) as { id: string; number: string };
+  const replayed = replay.json as { id: string; number: string };
   if (replayed.id !== document.id) {
     fail(`Replay id ${replayed.id} !== ${document.id}`);
   }
@@ -111,8 +241,9 @@ export async function runDocumentHttpFlow(baseUrl: string): Promise<HttpFlowResu
     fail(`Replay number ${replayed.number} !== ${document.number}`);
   }
 
-  const stale = await fetch(`${baseUrl}/documents/${document.id}`, {
+  const stale = await requestJson(joinUrl(baseUrl, prefix, `/documents/${document.id}`), {
     method: "PATCH",
+    host,
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${tokens.accessToken}`,
@@ -122,12 +253,109 @@ export async function runDocumentHttpFlow(baseUrl: string): Promise<HttpFlowResu
   if (stale.status !== 409) {
     fail(`Stale PATCH expected 409, got ${stale.status}`);
   }
-  const staleBody = (await readJson(stale)) as { error?: { code?: string } };
+  const staleBody = stale.json as { error?: { code?: string } };
   if (staleBody.error?.code !== "CONFLICT_VERSION") {
     fail(`Stale PATCH expected CONFLICT_VERSION, got ${String(staleBody.error?.code)}`);
   }
 
   return { documentId: document.id, documentNumber: document.number };
+}
+
+export async function runTenancyHttpFlow(
+  apiBaseUrl: string,
+  options: {
+    operatorToken: string;
+    baseDomain?: string;
+    gatewayBaseUrl?: string;
+    pathPrefix?: string;
+  },
+): Promise<void> {
+  const baseDomain = options.baseDomain ?? "example.com";
+  const publicBase = options.gatewayBaseUrl ?? apiBaseUrl;
+  const pathPrefix = options.pathPrefix ?? (options.gatewayBaseUrl ? "/api" : "");
+
+  await provisionTenant(apiBaseUrl, "acme", options.operatorToken);
+  await provisionTenant(apiBaseUrl, "beta", options.operatorToken);
+
+  const acmeHost = `acme.${baseDomain}`;
+  const betaHost = `beta.${baseDomain}`;
+  const created = await runDocumentHttpFlow(publicBase, {
+    host: acmeHost,
+    pathPrefix,
+  });
+
+  const betaList = await requestJson(joinUrl(publicBase, pathPrefix, "/documents"), {
+    host: betaHost,
+    headers: {
+      authorization: `Bearer ${(
+        await loginOnHost(publicBase, pathPrefix, betaHost)
+      )}`,
+    },
+  });
+  if (betaList.status !== 200) {
+    fail(`GET /documents on beta expected 200, got ${betaList.status}: ${betaList.text.slice(0, 400)}`);
+  }
+  const betaBody = betaList.json as { rows?: Array<{ id: string }>; items?: Array<{ id: string }> };
+  const betaRows = betaBody.rows ?? betaBody.items ?? [];
+  if (betaRows.some((row) => row.id === created.documentId)) {
+    fail("Document created in acme is visible in beta");
+  }
+
+  const acmeLogin = await requestJson(joinUrl(publicBase, pathPrefix, "/auth/login"), {
+    method: "POST",
+    host: acmeHost,
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
+  });
+  const acmeToken = (acmeLogin.json as { accessToken?: string }).accessToken;
+  if (!acmeToken) fail("acme login did not return accessToken");
+
+  const stolen = await requestJson(joinUrl(publicBase, pathPrefix, "/documents"), {
+    host: betaHost,
+    headers: { authorization: `Bearer ${acmeToken}` },
+  });
+  if (stolen.status !== 401) {
+    fail(`JWT for acme on beta expected 401, got ${stolen.status}: ${stolen.text.slice(0, 200)}`);
+  }
+
+  const unknown = await requestJson(joinUrl(publicBase, pathPrefix, "/documents"), {
+    host: `unknown.${baseDomain}`,
+  });
+  if (unknown.status !== 404 && unknown.status !== 400) {
+    fail(`Unknown tenant host expected 404 or 400, got ${unknown.status}: ${unknown.text.slice(0, 200)}`);
+  }
+}
+
+async function loginOnHost(
+  baseUrl: string,
+  pathPrefix: string,
+  host: string,
+): Promise<string> {
+  const register = await requestJson(joinUrl(baseUrl, pathPrefix, "/auth/register"), {
+    method: "POST",
+    host,
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      username: "smoke",
+      password: "smoke-password",
+      displayName: "Smoke",
+    }),
+  });
+  if (register.status !== 201 && register.status !== 409) {
+    fail(`beta register expected 201 or 409, got ${register.status}: ${register.text.slice(0, 200)}`);
+  }
+  const login = await requestJson(joinUrl(baseUrl, pathPrefix, "/auth/login"), {
+    method: "POST",
+    host,
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
+  });
+  if (login.status !== 200) {
+    fail(`beta login expected 200, got ${login.status}: ${login.text.slice(0, 200)}`);
+  }
+  const token = (login.json as { accessToken?: string }).accessToken;
+  if (!token) fail("beta login did not return accessToken");
+  return token;
 }
 
 export async function waitForHealth(baseUrl: string, timeoutMs = 60_000): Promise<void> {
@@ -142,4 +370,24 @@ export async function waitForHealth(baseUrl: string, timeoutMs = 60_000): Promis
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   fail(`API at ${baseUrl} did not become healthy`);
+}
+
+export async function waitForHealthHost(
+  baseUrl: string,
+  host: string,
+  pathPrefix = "",
+  timeoutMs = 60_000,
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  const url = joinUrl(baseUrl, pathPrefix, "/health");
+  while (Date.now() < deadline) {
+    try {
+      const response = await requestJson(url, { host });
+      if (response.ok) return;
+    } catch {
+      // still booting
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  fail(`API at ${baseUrl} host ${host} did not become healthy`);
 }

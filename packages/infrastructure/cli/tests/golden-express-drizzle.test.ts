@@ -33,6 +33,7 @@ describe("golden express drizzle", () => {
     ]);
     const files = fileList(tree);
     expect(files).toContain("apps/api/src/main.ts");
+    expect(files).toContain("apps/api/src/boot.ts");
     expect(files).toContain("apps/api/src/app.ts");
     expect(files).toContain("apps/api/src/errors.ts");
     expect(files).toContain("packages/db/src/client.ts");
@@ -61,6 +62,32 @@ describe("golden express drizzle", () => {
   it("is byte-identical across two compose runs", () => {
     expect(serializeTree(composeMinimalExpressDrizzle().tree)).toBe(
       serializeTree(composeMinimalExpressDrizzle().tree),
+    );
+  });
+
+  it("composes tenancy and gateway-vercel layers for offered answers", () => {
+    const { decisions, standards } = loadFixtureStandards();
+    const answers = {
+      ...resolveExample(decisions, "minimal-api-express-drizzle"),
+      tenancy: "schema-per-tenant",
+      gateway: "vercel",
+      deploy: "vercel",
+    };
+    const resolved = resolveOrThrow(answers, decisions, standards);
+    const layers = loadTemplateLayers(resolved.layers, resolved.answers);
+    const tree = compose({ blueprint: resolved.blueprint, layers });
+    const files = fileList(tree);
+    expect(resolved.layers).toContain("tenancy");
+    expect(resolved.layers).toContain("gateway-vercel");
+    expect(files).toContain("packages/db/src/tenancy.ts");
+    expect(files).toContain("apps/api/src/operator.ts");
+    expect(files).toContain("apps/gateway/src/main.ts");
+    expect(tree["apps/api/src/app.ts"]).toContain("tenancyMiddleware");
+    expect(tree["apps/api/src/app.ts"]).toContain("requireOperator");
+    expect(tree["apps/api/src/boot.ts"]).toContain("bootTenancy");
+    expect(tree["apps/gateway/src/gateway.ts"]).toContain("createTenantGateway");
+    expect(tree["AGENTS.md"]).toContain(
+      "pnpm exec intent load @eristack/runtime#tenancy-core",
     );
   });
 

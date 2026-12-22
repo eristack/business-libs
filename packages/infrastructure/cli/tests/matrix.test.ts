@@ -12,15 +12,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const answersPath = path.join(here, "matrix.answers.json");
 
 describe("matrix cells", () => {
-  it("loads the three phase1 cells from tests/matrix.answers.json", () => {
+  it("loads the phase1 cells from tests/matrix.answers.json", () => {
     const doc = loadMatrixSet("phase1", { answersPath });
     expect(doc.cells.map((cell: { id: string }) => cell.id)).toEqual([
       "p1-express-drizzle-node",
       "p1-express-drizzle-vercel",
       "p1-document-defaults",
+      "p2-tenancy-express-drizzle",
+      "p2-gateway-vercel",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
+    expect(doc.cells[3]?.answers.tenancy).toBe("schema-per-tenant");
+    expect(doc.cells[4]?.answers.gateway).toBe("vercel");
   });
 
   it("filters to a single cell id", () => {

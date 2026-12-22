@@ -34,7 +34,9 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `orm=drizzle`
 - `sibling=none`
 - `tenancy=single`
+- `tenancy=schema-per-tenant`
 - `gateway=none`
+- `gateway=vercel`
 - `frontend=api-only`
 - `buildOrder=backend-first`
 - `modules=documents`
@@ -48,7 +50,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — Nest, Prisma, sibling ORM, tenancy, Vercel gateway, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
+Any other combination — Nest, Prisma, sibling ORM, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
 
 ```json
 {

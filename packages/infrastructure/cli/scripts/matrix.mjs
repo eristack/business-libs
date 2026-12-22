@@ -194,21 +194,37 @@ async function createMatrixDatabase() {
   });
 }
 
-function sqliteEnv(tempRoot) {
+function tenancyEnv(cell) {
+  if (cell.answers.tenancy !== "schema-per-tenant") return {};
+  const env = {
+    TENANCY_BASE_DOMAIN: "example.com",
+    OPERATOR_TOKEN: "matrix-operator-token-matrix-operator",
+  };
+  if (cell.answers.gateway === "vercel") {
+    env.TENANT_GATEWAY_SECRET = "matrix-gateway-secret-matrix-gateway";
+  }
+  return env;
+}
+
+function sqliteEnv(tempRoot, cell) {
   return {
     APP_DB_DIALECT: "sqlite",
     DATABASE_URL: "",
     JWT_ACCESS_SECRET: "matrix-access-secret-matrix-access-secret",
     TURBO_CACHE_DIR: path.join(tempRoot, "turbo-cache"),
+    SQLITE_PATH: path.join(tempRoot, "control.sqlite"),
+    TENANCY_SQLITE_DIR: path.join(tempRoot, "tenants"),
+    ...tenancyEnv(cell),
   };
 }
 
-function postgresEnv(tempRoot, databaseUrl) {
+function postgresEnv(tempRoot, databaseUrl, cell) {
   return {
     APP_DB_DIALECT: "pgsql",
     DATABASE_URL: databaseUrl,
     JWT_ACCESS_SECRET: "matrix-access-secret-matrix-access-secret",
     TURBO_CACHE_DIR: path.join(tempRoot, "turbo-cache"),
+    ...tenancyEnv(cell),
   };
 }
 
@@ -258,6 +274,17 @@ createServer((req, res) => {
   return bootPath;
 }
 
+function collectStdio(child) {
+  let stderr = "";
+  child.stderr?.on("data", (chunk) => {
+    stderr += String(chunk);
+  });
+  child.stdout?.on("data", (chunk) => {
+    stderr += String(chunk);
+  });
+  return () => stderr;
+}
+
 async function bootApi(cell, appDir, env) {
   const port = await freePort();
   const projectName = cell.answers.project.name;
@@ -277,14 +304,23 @@ async function bootApi(cell, appDir, env) {
       stdio: "pipe",
     });
   }
-  let stderr = "";
-  child.stderr?.on("data", (chunk) => {
-    stderr += String(chunk);
+  return { child, port, stderr: collectStdio(child) };
+}
+
+async function bootGateway(cell, appDir, env, apiPort) {
+  const port = await freePort();
+  const projectName = cell.answers.project.name;
+  const child = spawn("pnpm", ["--filter", `@${projectName}/gateway`, "start"], {
+    cwd: appDir,
+    env: {
+      ...process.env,
+      ...env,
+      PORT: String(port),
+      GATEWAY_API_UPSTREAM: `http://127.0.0.1:${apiPort}`,
+    },
+    stdio: "pipe",
   });
-  child.stdout?.on("data", (chunk) => {
-    stderr += String(chunk);
-  });
-  return { child, port, stderr: () => stderr };
+  return { child, port, stderr: collectStdio(child) };
 }
 
 async function loadHttpFlow() {
@@ -312,6 +348,27 @@ async function loadHttpFlow() {
           throw new Error(result.stderr || result.stdout || "waitForHealth failed");
         }
       },
+      waitForHealthHost: async (baseUrl, host, pathPrefix) => {
+        const result = spawnSync(
+          process.execPath,
+          ["--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", `
+            import { waitForHealthHost } from ${JSON.stringify(href)};
+            await waitForHealthHost(process.env.MATRIX_BASE_URL, process.env.MATRIX_HOST, process.env.MATRIX_PATH_PREFIX ?? "");
+          `],
+          {
+            encoding: "utf8",
+            env: {
+              ...process.env,
+              MATRIX_BASE_URL: baseUrl,
+              MATRIX_HOST: host,
+              MATRIX_PATH_PREFIX: pathPrefix ?? "",
+            },
+          },
+        );
+        if (result.status !== 0) {
+          throw new Error(result.stderr || result.stdout || "waitForHealthHost failed");
+        }
+      },
       runDocumentHttpFlow: async (baseUrl) => {
         const result = spawnSync(
           process.execPath,
@@ -320,6 +377,30 @@ async function loadHttpFlow() {
         );
         if (result.status !== 0) {
           throw new Error(result.stderr || result.stdout || "HTTP flow failed");
+        }
+      },
+      runTenancyHttpFlow: async (apiBaseUrl, options) => {
+        const result = spawnSync(
+          process.execPath,
+          ["--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", `
+            import { runTenancyHttpFlow } from ${JSON.stringify(href)};
+            await runTenancyHttpFlow(process.env.MATRIX_API_URL, {
+              operatorToken: process.env.MATRIX_OPERATOR_TOKEN,
+              gatewayBaseUrl: process.env.MATRIX_GATEWAY_URL || undefined,
+            });
+          `],
+          {
+            encoding: "utf8",
+            env: {
+              ...process.env,
+              MATRIX_API_URL: apiBaseUrl,
+              MATRIX_OPERATOR_TOKEN: options.operatorToken,
+              MATRIX_GATEWAY_URL: options.gatewayBaseUrl ?? "",
+            },
+          },
+        );
+        if (result.status !== 0) {
+          throw new Error(result.stderr || result.stdout || "Tenancy HTTP flow failed");
         }
       },
     };
@@ -334,6 +415,7 @@ async function runCell(cell, databaseUrl, json) {
   );
   mkdirSync(tempRoot, { recursive: true });
   let child;
+  let gatewayChild;
   const steps = [];
   const mark = (name) => {
     steps.push(name);
@@ -348,29 +430,31 @@ async function runCell(cell, databaseUrl, json) {
       appDir,
       "pnpm",
       ["install", "--no-frozen-lockfile"],
-      sqliteEnv(tempRoot),
+      sqliteEnv(tempRoot, cell),
       json,
     );
 
     mark("schema-check");
-    run(appDir, "pnpm", ["schema:check"], sqliteEnv(tempRoot), json);
+    run(appDir, "pnpm", ["schema:check"], sqliteEnv(tempRoot, cell), json);
 
     mark("typecheck");
-    run(appDir, "pnpm", ["typecheck"], sqliteEnv(tempRoot), json);
+    run(appDir, "pnpm", ["typecheck"], sqliteEnv(tempRoot, cell), json);
 
     mark("test");
-    run(appDir, "pnpm", ["test"], sqliteEnv(tempRoot), json);
+    run(appDir, "pnpm", ["test"], sqliteEnv(tempRoot, cell), json);
 
     mark("migrate");
     await createMatrixDatabase();
-    const pgEnv = postgresEnv(tempRoot, databaseUrl);
-    run(
-      path.join(appDir, "packages/db"),
-      "pnpm",
-      ["exec", "drizzle-kit", "migrate", "--config", "drizzle.config.pgsql.ts"],
-      pgEnv,
-      json,
-    );
+    const pgEnv = postgresEnv(tempRoot, databaseUrl, cell);
+    if (cell.answers.tenancy !== "schema-per-tenant") {
+      run(
+        path.join(appDir, "packages/db"),
+        "pnpm",
+        ["exec", "drizzle-kit", "migrate", "--config", "drizzle.config.pgsql.ts"],
+        pgEnv,
+        json,
+      );
+    }
 
     mark("boot");
     const boot = await bootApi(cell, appDir, pgEnv);
@@ -386,7 +470,29 @@ async function runCell(cell, databaseUrl, json) {
     }
 
     mark("http");
-    await httpFlow.runDocumentHttpFlow(baseUrl);
+    if (cell.answers.tenancy === "schema-per-tenant") {
+      let gatewayBaseUrl;
+      if (cell.answers.gateway === "vercel") {
+        const gateway = await bootGateway(cell, appDir, pgEnv, boot.port);
+        gatewayChild = gateway.child;
+        gatewayBaseUrl = `http://127.0.0.1:${gateway.port}`;
+      }
+      try {
+        if (gatewayBaseUrl) {
+          await httpFlow.waitForHealthHost(gatewayBaseUrl, "acme.example.com", "/api");
+        }
+        await httpFlow.runTenancyHttpFlow(baseUrl, {
+          operatorToken: pgEnv.OPERATOR_TOKEN,
+          gatewayBaseUrl,
+        });
+      } catch (error) {
+        throw new Error(
+          `${error instanceof Error ? error.message : String(error)}\n${boot.stderr()}`,
+        );
+      }
+    } else {
+      await httpFlow.runDocumentHttpFlow(baseUrl);
+    }
 
     return { id: cell.id, status: "green", steps, detail: "" };
   } catch (error) {
@@ -398,6 +504,7 @@ async function runCell(cell, databaseUrl, json) {
     };
   } finally {
     child?.kill("SIGTERM");
+    gatewayChild?.kill("SIGTERM");
     rmSync(tempRoot, { recursive: true, force: true });
   }
 }

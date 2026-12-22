@@ -26,7 +26,7 @@ describe("resolve", () => {
     expect(result.blueprint.answers.orm.primary).toBe("drizzle");
   });
 
-  it("covers examples.full-document-erp-tenancy as not offered in phase 1", () => {
+  it("covers examples.full-document-erp-tenancy as not offered while React stays closed", () => {
     const example = decisions.examples.find(
       (item) => item.id === "full-document-erp-tenancy",
     );
@@ -37,6 +37,34 @@ describe("resolve", () => {
     if (result.ok) return;
     expect(result.code).toBe("CONSTRAINT_VIOLATED");
     expect(result.reason).toBe(NOT_OFFERED);
+  });
+
+  it("offers schema-per-tenant Express Drizzle and the Vercel gateway", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const tenancy = resolveAnswers(
+      { ...answers, tenancy: "schema-per-tenant" },
+      decisions,
+      standards,
+    );
+    expect(tenancy.ok).toBe(true);
+    if (!tenancy.ok) return;
+    expect(tenancy.layers).toContain("tenancy");
+    expect(tenancy.layers).not.toContain("gateway-vercel");
+
+    const gateway = resolveAnswers(
+      {
+        ...answers,
+        tenancy: "schema-per-tenant",
+        gateway: "vercel",
+        deploy: "vercel",
+      },
+      decisions,
+      standards,
+    );
+    expect(gateway.ok).toBe(true);
+    if (!gateway.ok) return;
+    expect(gateway.layers).toContain("tenancy");
+    expect(gateway.layers).toContain("gateway-vercel");
   });
 
   it("covers examples.nest-prisma-sibling as not offered in phase 1", () => {

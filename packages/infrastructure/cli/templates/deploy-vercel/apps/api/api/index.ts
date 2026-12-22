@@ -1,11 +1,6 @@
 import { createVercelExpressHandler } from "@eristack/runtime/vercel-adapters";
-import { bootAppDatabase } from "@{{project.name}}/db";
-import { createApp } from "../src/app.js";
-import { requireEnv } from "../src/errors.js";
+import { bootApi } from "../src/boot.js";
 
-requireEnv("JWT_ACCESS_SECRET");
-
-const boot = await bootAppDatabase();
-const app = await createApp({ boot });
+const { app } = await bootApi();
 
 export default createVercelExpressHandler(app);

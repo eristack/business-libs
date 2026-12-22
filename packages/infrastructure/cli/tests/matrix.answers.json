@@ -72,6 +72,54 @@
           "install": false
         }
       }
+    },
+    {
+      "id": "p2-tenancy-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "schema-per-tenant",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-tenancy",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-gateway-vercel",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "schema-per-tenant",
+        "gateway": "vercel",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "vercel",
+        "project": {
+          "name": "p2-gateway",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
     }
   ]
 }
