@@ -7,6 +7,10 @@ on:
   push:
     branches:
       - main
+  # Full check of every package once a day on main, so the push runs can stay scoped.
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -46,6 +50,13 @@ jobs:
           # turbo --affected and the changesets check diff against origin/main.
           fetch-depth: 0
 
+      - name: Decide scope (full or affected)
+        id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          CI_FULL_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'ci:full') }}
+        run: node tooling/ci-scope.mjs
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
@@ -59,12 +70,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Cache Playwright browsers
+        if: steps.scope.outputs.browser == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Chromium (@eristack/qa browser tests)
+        if: steps.scope.outputs.browser == 'true'
         run: pnpm --filter @eristack/qa exec playwright install --with-deps chromium
 
       - name: Restore turbo cache
@@ -76,10 +89,12 @@ jobs:
           restore-keys: |
             turbo-${{ runner.os }}-
 
-      - name: Check (PR — affected packages)
-        if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'ci:full')
+      - name: Check (affected packages)
+        if: steps.scope.outputs.mode == 'affected'
+        env:
+          TURBO_SCM_BASE: ${{ steps.scope.outputs.base }}
         run: pnpm check
 
-      - name: Check (main push or ci:full label — every package)
-        if: github.event_name == 'push' || contains(github.event.pull_request.labels.*.name, 'ci:full')
+      - name: Check (every package)
+        if: steps.scope.outputs.mode == 'full'
         run: pnpm check:all
