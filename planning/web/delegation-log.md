@@ -141,5 +141,8 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | Run | Task | Tokens |
 | --- | --- | --- |
 | 45 | tenancy M1: keys, sources, signed headers, context, runtime (50 tests) | in 84,655 / out 34,683 (reasoning 16,376); cache read 804,736; 3m |
+| 46 | tenancy M2: pg schema-per-tenant, sqlite file/memory, guard, registry store (73 tests, real Postgres) | in 136,994 / out 46,529 (reasoning 15,627); cache read 2,734,336; 4m12s |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
+
+Claude review of 46: with `controlPoolMax` 4 and `migrateAll` concurrency 4, four lock holders could exhaust the control pool their own work needs and deadlock (reproduced: the regression test hangs on the old code); no `pool.on("error")` listener, so a dropped idle connection would crash the process; a failed advisory unlock returned the connection to the pool still holding the lock. Fixed by Claude: separate lock pool, error listeners, discard the connection on unlock failure (75 tests).
