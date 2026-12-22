@@ -257,6 +257,20 @@ exact command or `eristack.json` the CLI would take.
 Open: illustration style (flat diagram vs. tiny live mini-app) and whether the page lives at
 `/cli` or `/start`.
 
+### CLI is a product, not a package, on the site
+
+- **Navbar:** a top-level "CLI" item beside Packages and Docs, linking to the configurator page.
+  It is a distinct destination with its own landing, configurator and command reference
+  (`init`, `questions`, `plan`, `add`, `doctor`, `explain`).
+- **Not in the package list:** `@eristack/cli` is hidden from the Packages index, package count,
+  layer groups and the home-page package grid. It stays in `site-data.json` under its own
+  `products` key (not `packages`), so counts like "19 packages" stay about libraries.
+- **Still real elsewhere:** it keeps its npm page, changeset, `AGENTS.md` skills and recipe.
+  Only the site presentation changes: a `kind: "tool"` flag in its `ticket.yaml` drives the split.
+- **Checks:** `check-labels` and the web-data check learn the `tool` kind so the CLI needs a navbar
+  label but no layer label; the mapping table and docs nav keep working unchanged.
+- **Docs location:** its docs render under the CLI section (`/cli/docs/...`), not `/packages/cli`.
+
 ## Open questions (need you)
 
 0. **Ids: decided.** `text` for app-supplied ids (valuation layer ids, ledger entry ids, profile
