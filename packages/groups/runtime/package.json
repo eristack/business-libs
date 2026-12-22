@@ -1,6 +1,6 @@
 {
   "name": "@eristack/runtime",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
   "repository": {
     "type": "git",
