@@ -10,11 +10,11 @@
     "dev:turbo": "next dev --hostname 127.0.0.1 --port 3000",
     "dev:3001": "next dev --webpack --hostname 127.0.0.1 --port 3001",
     "dev:clean": "node scripts/dev-clean.mjs && next dev --webpack --hostname 127.0.0.1 --port 3000",
-    "build": "next build",
+    "build": "node scripts/generate-cli-data.mjs && next build",
     "start": "next start --hostname 127.0.0.1 --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node scripts/check-brand-contrast.mjs && node scripts/check-labels.mjs && node scripts/check-messages.mjs && node scripts/check-site-data.mjs && node scripts/check-blog-content.mjs && node scripts/check-blog-tags.mjs && node scripts/check-blog-links.mjs && node scripts/check-doc-links.mjs && node scripts/check-admin.mjs",
+    "test": "node scripts/check-brand-contrast.mjs && node scripts/check-labels.mjs && node scripts/check-messages.mjs && node scripts/check-site-data.mjs && node scripts/generate-cli-data.mjs --check && node scripts/check-cli-data.mjs && node scripts/check-blog-content.mjs && node scripts/check-blog-tags.mjs && node scripts/check-blog-links.mjs && node scripts/check-doc-links.mjs && node scripts/check-admin.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.mjs",
     "blog:ingest": "node scripts/blog-ingest.mjs"

@@ -12,6 +12,7 @@ const MESSAGE_FILES = [
   "philosophy",
   "agents",
   "docs",
+  "cli",
   "blog",
   "community",
   "work",

@@ -1,0 +1,908 @@
+{
+  "kind": "erp",
+  "schemaVersion": "1",
+  "notOfferedReason": "not offered in this CLI version",
+  "layerOrder": [
+    "base",
+    "http-express",
+    "http-nest",
+    "orm-drizzle",
+    "orm-prisma",
+    "orm-drizzle-sibling",
+    "orm-prisma-sibling",
+    "tenancy",
+    "gateway-vercel",
+    "frontend-react",
+    "buildorder-backseat-first",
+    "module-documents",
+    "module-accounting",
+    "module-inventory",
+    "module-payments",
+    "module-messaging",
+    "module-files",
+    "oauth-client",
+    "oauth-provider",
+    "magic-link",
+    "api-keys",
+    "abac",
+    "deploy-vercel",
+    "deploy-node"
+  ],
+  "questions": [
+    {
+      "id": "archetype",
+      "question": "What kind of ERP is this?",
+      "multi": false,
+      "options": [
+        {
+          "value": "document-erp",
+          "offered": true,
+          "label": "Document ERP (orders, invoices, jobs)",
+          "effect": "Presets modules to [documents]. Does not add accounting or inventory."
+        },
+        {
+          "value": "inventory-accounting",
+          "offered": false,
+          "label": "Inventory and accounting",
+          "effect": "Presets modules to [documents, accounting, inventory]. Asks costing next."
+        },
+        {
+          "value": "service-job",
+          "offered": true,
+          "label": "Service / job ERP",
+          "effect": "Presets modules to [documents]. Same document-lines spine as document-erp."
+        },
+        {
+          "value": "custom",
+          "offered": true,
+          "label": "Custom",
+          "effect": "Asks every module in decision 9. No preset."
+        }
+      ],
+      "default": "document-erp",
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "http",
+      "question": "Which HTTP framework?",
+      "multi": false,
+      "options": [
+        {
+          "value": "express",
+          "offered": true,
+          "label": "Express",
+          "effect": "Generates apps/api as Express with package create*Router adapters. Init-time only."
+        },
+        {
+          "value": "nest",
+          "offered": true,
+          "label": "NestJS",
+          "effect": "Generates apps/api as Nest with package *Module + guard adapters. Init-time only."
+        }
+      ],
+      "default": "express",
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "orm",
+      "question": "Which ORM is primary (owns migrations)?",
+      "multi": false,
+      "options": [
+        {
+          "value": "drizzle",
+          "offered": true,
+          "label": "Drizzle",
+          "effect": "openDrizzle once; Drizzle stores; dialect pgsql in production, sqlite in tests."
+        },
+        {
+          "value": "prisma",
+          "offered": true,
+          "label": "Prisma",
+          "effect": "openPrisma once; Prisma fragment stores; one migrator still."
+        }
+      ],
+      "default": "drizzle",
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "sibling",
+      "question": "Generate the other ORM's stores as a sibling?",
+      "multi": false,
+      "options": [
+        {
+          "value": "none",
+          "offered": true,
+          "label": "Primary ORM only",
+          "effect": "One ORM in the generated app."
+        },
+        {
+          "value": "other",
+          "offered": true,
+          "label": "Also generate the other ORM's stores",
+          "effect": "Primary owns migrations. Sibling reads and writes the same tables. plan --json warns with the stack-defaults one-migrator rule."
+        }
+      ],
+      "default": "none",
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "tenancy",
+      "question": "How is tenant data isolated?",
+      "multi": false,
+      "options": [
+        {
+          "value": "single",
+          "offered": true,
+          "label": "Single tenant",
+          "effect": "One database schema. No tenant control routes."
+        },
+        {
+          "value": "schema-per-tenant",
+          "offered": true,
+          "label": "Schema per tenant",
+          "effect": "Adds @eristack/runtime/tenancy, control routes, per-tenant JWT audience. Production storage is pgSchemaPerTenant. Adds TENANCY_BASE_DOMAIN."
+        }
+      ],
+      "default": "single",
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "gateway",
+      "question": "Put a Vercel gateway in front of tenant hosts?",
+      "multi": false,
+      "options": [
+        {
+          "value": "none",
+          "offered": true,
+          "label": "No gateway",
+          "effect": "Tenant is resolved from host by the API itself."
+        },
+        {
+          "value": "vercel",
+          "offered": true,
+          "label": "Vercel gateway project",
+          "effect": "Adds @eristack/runtime/tenancy/vercel for {tenant}.domain/{app}."
+        }
+      ],
+      "default": "none",
+      "requires": [
+        {
+          "when": {
+            "gateway": "vercel"
+          },
+          "reason": "Gateway is only asked when tenancy is on and deploy is Vercel.",
+          "need": {
+            "tenancy": "schema-per-tenant",
+            "deploy": "vercel"
+          }
+        }
+      ],
+      "conflicts": [
+        {
+          "when": {
+            "gateway": "vercel",
+            "tenancy": "single"
+          },
+          "reason": "A Vercel tenant gateway requires schema-per-tenant isolation."
+        },
+        {
+          "when": {
+            "gateway": "vercel",
+            "deploy": "node"
+          },
+          "reason": "The Vercel gateway project requires deploy target vercel."
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "question": "Ship a React web app, or API only?",
+      "multi": false,
+      "options": [
+        {
+          "value": "react",
+          "offered": true,
+          "label": "React + Vite + Tailwind + shadcn (TanStack Router/Query/Form, Zustand)",
+          "effect": "Generates apps/web and the UI packages used by list and document screens."
+        },
+        {
+          "value": "api-only",
+          "offered": true,
+          "label": "API only",
+          "effect": "Omits apps/web and UI packages. Keeps the monorepo shape."
+        }
+      ],
+      "default": "api-only",
+      "requires": [],
+      "conflicts": [
+        {
+          "when": {
+            "frontend": "api-only",
+            "buildOrder": "backseat-first"
+          },
+          "reason": "Backseat-first needs a browser app; API-only has no apps/web."
+        }
+      ]
+    },
+    {
+      "id": "buildOrder",
+      "question": "Start from the real backend, or from a Backseat mock?",
+      "multi": false,
+      "options": [
+        {
+          "value": "backend-first",
+          "offered": true,
+          "label": "Backend first",
+          "effect": "Generates Horizon B wiring (Drizzle/Prisma + Express/Nest) immediately."
+        },
+        {
+          "value": "backseat-first",
+          "offered": true,
+          "label": "Backseat-first (browser mock API, then real backend)",
+          "effect": "Generates the Horizon A seed spine via @eristack/backseat. Phase 2 in the plan."
+        }
+      ],
+      "default": "backend-first",
+      "requires": [
+        {
+          "when": {
+            "buildOrder": "backseat-first"
+          },
+          "reason": "Horizon A runs in the browser.",
+          "need": {
+            "frontend": "react"
+          }
+        }
+      ],
+      "conflicts": [
+        {
+          "when": {
+            "buildOrder": "backseat-first",
+            "frontend": "api-only"
+          },
+          "reason": "Backseat-first cannot run without apps/web."
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "question": "Which optional modules?",
+      "multi": true,
+      "options": [
+        {
+          "value": "documents",
+          "offered": true,
+          "label": "Documents with lines",
+          "effect": "Adds qups, tax, doc-number, doc-transitions, pbac, data-grid document routes."
+        },
+        {
+          "value": "accounting",
+          "offered": true,
+          "label": "Accounting (financial ledger)",
+          "effect": "Adds @eristack/business/financial-ledger on hash-chained-ledger."
+        },
+        {
+          "value": "inventory",
+          "offered": true,
+          "label": "Inventory (stock movement)",
+          "effect": "Adds @eristack/business/stock-movement. Triggers the costing follow-up."
+        },
+        {
+          "value": "payments",
+          "offered": true,
+          "label": "Payments (Stripe, Xendit)",
+          "effect": "Adds @eristack/payments/payment-manager and payment-instrument."
+        },
+        {
+          "value": "messaging",
+          "offered": true,
+          "label": "Messaging (email, SMS, WhatsApp)",
+          "effect": "Adds @eristack/messaging/comms and email-template. Side effects use the outbox."
+        },
+        {
+          "value": "files",
+          "offered": true,
+          "label": "Files (storage, PDF, spreadsheet export)",
+          "effect": "Adds file-manager, pdf-render, spreadsheet-render."
+        }
+      ],
+      "default": [
+        "documents"
+      ],
+      "requires": [
+        {
+          "when": {
+            "modulesIncludes": "inventory"
+          },
+          "reason": "Costing method is asked only when inventory is on.",
+          "needFollowUp": "costing"
+        },
+        {
+          "when": {
+            "modulesIncludes": "accounting"
+          },
+          "reason": "Accounting posts published documents and requires the documents module.",
+          "need": {
+            "modulesIncludes": "documents"
+          }
+        },
+        {
+          "when": {
+            "modulesIncludes": "inventory"
+          },
+          "reason": "Inventory receipts and issues require the documents module.",
+          "need": {
+            "modulesIncludes": "documents"
+          }
+        },
+        {
+          "when": {
+            "modulesIncludes": "payments"
+          },
+          "reason": "Payments settle published documents and require the documents module.",
+          "need": {
+            "modulesIncludes": "documents"
+          }
+        },
+        {
+          "when": {
+            "modulesIncludes": "messaging"
+          },
+          "reason": "Messaging sends published-document email and requires the documents module.",
+          "need": {
+            "modulesIncludes": "documents"
+          }
+        },
+        {
+          "when": {
+            "modulesIncludes": "files"
+          },
+          "reason": "Files attach to documents and require the documents module.",
+          "need": {
+            "modulesIncludes": "documents"
+          }
+        }
+      ],
+      "conflicts": [
+        {
+          "when": {
+            "modulesIncludes": "accounting",
+            "http": "nest"
+          },
+          "reason": "Accounting is offered on Express in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "accounting",
+            "orm": "prisma"
+          },
+          "reason": "Accounting is offered on Drizzle in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "inventory",
+            "http": "nest"
+          },
+          "reason": "Inventory is offered on Express in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "inventory",
+            "orm": "prisma"
+          },
+          "reason": "Inventory is offered on Drizzle in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "payments",
+            "http": "nest"
+          },
+          "reason": "Payments are offered on Express in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "payments",
+            "orm": "prisma"
+          },
+          "reason": "Payments are offered on Drizzle in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "messaging",
+            "http": "nest"
+          },
+          "reason": "Messaging is offered on Express in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "messaging",
+            "orm": "prisma"
+          },
+          "reason": "Messaging is offered on Drizzle in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "files",
+            "http": "nest"
+          },
+          "reason": "Files is offered on Express in this CLI version."
+        },
+        {
+          "when": {
+            "modulesIncludes": "files",
+            "orm": "prisma"
+          },
+          "reason": "Files is offered on Drizzle in this CLI version."
+        }
+      ]
+    },
+    {
+      "id": "signIn",
+      "question": "Any sign-in extras beyond jwt-auth?",
+      "multi": true,
+      "options": [
+        {
+          "value": "oauth-client",
+          "offered": true,
+          "label": "OAuth sign-in (pick providers)",
+          "effect": "Adds @eristack/access/oauth consumer + PKCE; sessions still issue via jwt-auth."
+        },
+        {
+          "value": "oauth-provider",
+          "offered": false,
+          "label": "OAuth provider for partner apps",
+          "effect": "Adds @eristack/access/oauth/provider. User must already be logged in via jwt-auth."
+        },
+        {
+          "value": "magic-link",
+          "offered": true,
+          "label": "Magic link email sign-in",
+          "effect": "Adds @eristack/messaging/comms delivery and jwt-auth session issue on redeem."
+        },
+        {
+          "value": "api-keys",
+          "offered": true,
+          "label": "API keys for partners",
+          "effect": "Adds @eristack/access/api-key. Partner routes use guard order rate-limit → api-key → idempotency → handler."
+        }
+      ],
+      "default": [],
+      "requires": [],
+      "conflicts": [],
+      "followUps": [
+        {
+          "id": "oauthProviders",
+          "when": {
+            "signInIncludes": "oauth-client"
+          },
+          "question": "Which OAuth providers?",
+          "multi": true,
+          "options": [
+            {
+              "value": "google",
+              "offered": true,
+              "label": "Google",
+              "effect": "Registers the google driver."
+            },
+            {
+              "value": "microsoft",
+              "offered": false,
+              "label": "Microsoft",
+              "effect": "Registers the microsoft driver."
+            },
+            {
+              "value": "github",
+              "offered": false,
+              "label": "GitHub",
+              "effect": "Registers the github driver."
+            },
+            {
+              "value": "apple",
+              "offered": false,
+              "label": "Apple",
+              "effect": "Registers the apple driver."
+            },
+            {
+              "value": "okta",
+              "offered": false,
+              "label": "Okta",
+              "effect": "Registers the okta driver."
+            }
+          ],
+          "default": [
+            "google"
+          ],
+          "requires": [],
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "authorization",
+      "question": "Extra authorization beyond RBAC?",
+      "multi": false,
+      "options": [
+        {
+          "value": "rbac",
+          "offered": true,
+          "label": "RBAC only",
+          "effect": "Roles and permissions only. PBAC for document state is already standard."
+        },
+        {
+          "value": "rbac-abac",
+          "offered": true,
+          "label": "Plus attribute policies (ABAC)",
+          "effect": "Adds @eristack/access/abac (createAbac, adapters, POLICY_DENIED)."
+        }
+      ],
+      "default": "rbac",
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "deploy",
+      "question": "Where does this deploy?",
+      "multi": false,
+      "options": [
+        {
+          "value": "vercel",
+          "offered": true,
+          "label": "Vercel + hosted Postgres",
+          "effect": "Adds vercel.json, maxDuration notes, @eristack/runtime/vercel-adapters, memory-store guard."
+        },
+        {
+          "value": "node",
+          "offered": true,
+          "label": "Any Node host",
+          "effect": "Long-running Node process. Still Postgres in production. No Vercel gateway."
+        }
+      ],
+      "default": "vercel",
+      "requires": [],
+      "conflicts": [
+        {
+          "when": {
+            "deploy": "node",
+            "gateway": "vercel"
+          },
+          "reason": "Vercel gateway requires deploy vercel."
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "question": "Project name, scope, extra locales, git init, and install?",
+      "multi": false,
+      "options": [
+        {
+          "value": "prompt",
+          "offered": true,
+          "label": "Ask for name, scope, extra locales, git, install",
+          "effect": "Not architectural. Defaults locales to en+id; git init on; install on."
+        }
+      ],
+      "default": "prompt",
+      "requires": [],
+      "conflicts": [],
+      "fields": [
+        {
+          "id": "name",
+          "kind": "string",
+          "required": true,
+          "default": null
+        },
+        {
+          "id": "scope",
+          "kind": "string",
+          "required": false,
+          "default": null
+        },
+        {
+          "id": "extraLocales",
+          "kind": "string[]",
+          "required": false,
+          "default": [],
+          "note": "en and id are always generated (i18n-and-testing standard)."
+        },
+        {
+          "id": "gitInit",
+          "kind": "boolean",
+          "required": false,
+          "default": true
+        },
+        {
+          "id": "install",
+          "kind": "boolean",
+          "required": false,
+          "default": true
+        }
+      ]
+    }
+  ],
+  "followUps": [
+    {
+      "id": "costing",
+      "parent": "modules",
+      "when": {
+        "modulesIncludes": "inventory"
+      },
+      "question": "Which costing method?",
+      "multi": false,
+      "options": [
+        {
+          "value": "fifo",
+          "offered": true,
+          "label": "FIFO",
+          "effect": "valuations method fifo."
+        },
+        {
+          "value": "lifo",
+          "offered": true,
+          "label": "LIFO",
+          "effect": "valuations method lifo."
+        },
+        {
+          "value": "fefo",
+          "offered": true,
+          "label": "FEFO",
+          "effect": "valuations method fefo."
+        },
+        {
+          "value": "hifo",
+          "offered": true,
+          "label": "HIFO",
+          "effect": "valuations method hifo."
+        },
+        {
+          "value": "lofo",
+          "offered": true,
+          "label": "LOFO",
+          "effect": "valuations method lofo."
+        },
+        {
+          "value": "movingAverage",
+          "offered": true,
+          "label": "Moving average",
+          "effect": "valuations method movingAverage."
+        },
+        {
+          "value": "weightedAverage",
+          "offered": true,
+          "label": "Weighted average",
+          "effect": "valuations method weightedAverage."
+        },
+        {
+          "value": "standardCost",
+          "offered": true,
+          "label": "Standard cost",
+          "effect": "valuations method standardCost. Requires standardUnitCost on layers."
+        }
+      ],
+      "default": "fifo",
+      "requires": [
+        {
+          "when": {
+            "costing": "*"
+          },
+          "reason": "Costing is illegal without the inventory module.",
+          "need": {
+            "modulesIncludes": "inventory"
+          }
+        }
+      ],
+      "conflicts": [
+        {
+          "when": {
+            "costingPresent": true,
+            "modulesExcludes": "inventory"
+          },
+          "reason": "Costing method requires inventory."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "minimal-api-express-drizzle",
+      "title": "Minimal API-only Express + Drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "minimal-api",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": true,
+          "install": true
+        }
+      }
+    },
+    {
+      "id": "full-document-erp-tenancy",
+      "title": "Full document ERP with tenancy",
+      "answers": {
+        "archetype": "document-erp",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "schema-per-tenant",
+        "gateway": "vercel",
+        "frontend": "react",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents",
+          "payments",
+          "files"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "vercel",
+        "project": {
+          "name": "acme-erp",
+          "scope": "@acme",
+          "extraLocales": [],
+          "gitInit": true,
+          "install": true
+        }
+      }
+    },
+    {
+      "id": "nest-prisma-sibling",
+      "title": "Nest + Prisma primary with Drizzle sibling",
+      "answers": {
+        "archetype": "document-erp",
+        "http": "nest",
+        "orm": "prisma",
+        "sibling": "other",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "react",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "vercel",
+        "project": {
+          "name": "nest-prisma-erp",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": true,
+          "install": true
+        }
+      }
+    },
+    {
+      "id": "conflict-gateway-without-tenancy",
+      "title": "Conflicting answers (gateway without tenancy)",
+      "answers": {
+        "archetype": "document-erp",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "vercel",
+        "frontend": "react",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "vercel",
+        "project": {
+          "name": "bad-gateway",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    }
+  ],
+  "standards": [
+    {
+      "id": "multi-currency-money",
+      "title": "Multi-currency money",
+      "rule": "Every amount is a decimal string with a currency; JS number math is forbidden; FX pairs and per-currency rounding policy are explicit."
+    },
+    {
+      "id": "time-model",
+      "title": "Time model",
+      "rule": "Business times use instant or wall timestamps; fiscal periods and business days are first-class, not raw Date or server timezone."
+    },
+    {
+      "id": "uuid-v7-ids",
+      "title": "UUID v7 ids",
+      "rule": "Surrogate primary keys the library generates are UUID v7; serial and identity columns are forbidden."
+    },
+    {
+      "id": "schema-first-tables",
+      "title": "Schema-first tables",
+      "rule": "Library and app tables are generated from definitions; drift fails the build."
+    },
+    {
+      "id": "document-numbering",
+      "title": "Document numbering",
+      "rule": "Document numbers come from per-branch, per-year sequences allocated atomically in the database."
+    },
+    {
+      "id": "document-lines",
+      "title": "Document lines",
+      "rule": "Quantity, price, discount, and tax maths live in one calculator shared by form and server."
+    },
+    {
+      "id": "document-lifecycle",
+      "title": "Document lifecycle",
+      "rule": "Status transitions are registered policies, not scattered if statements."
+    },
+    {
+      "id": "optimistic-locking",
+      "title": "Optimistic locking",
+      "rule": "Every mutable document carries version; PATCH sends expectedVersion; a mismatch is 409 CONFLICT_VERSION."
+    },
+    {
+      "id": "error-envelope",
+      "title": "One error envelope",
+      "rule": "Structured errors use the shared JSON envelope; 409 codes are CONFLICT_VERSION, POLICY_DENIED, BUSINESS_POLICY_DENIED, and STALE_EPOCH."
+    },
+    {
+      "id": "auth-and-roles",
+      "title": "Auth and roles",
+      "rule": "Sign-in is jwt-auth with refresh rotation; credentials are a child of app users; authorization starts with RBAC."
+    },
+    {
+      "id": "idempotent-writes",
+      "title": "Idempotent writes",
+      "rule": "Mutating routes honour Idempotency-Key; side effects leave through the transactional outbox."
+    },
+    {
+      "id": "list-and-cache",
+      "title": "List and cache correctness",
+      "rule": "Lists filter, sort, and page on the server, including decimal amounts; cache freshness uses epoch versions."
+    },
+    {
+      "id": "party-data",
+      "title": "Party data",
+      "rule": "Addresses, phones, emails, contacts, countries, and units of measure are normalised at the API boundary."
+    },
+    {
+      "id": "operations",
+      "title": "Operations",
+      "rule": "The API emits structured logs, exposes liveness and readiness, and rate-limits at the edge."
+    },
+    {
+      "id": "layering",
+      "title": "Layering",
+      "rule": "Presentation calls business, business calls persistence; typed contracts sit at the boundary; lint enforces the direction."
+    },
+    {
+      "id": "durable-by-default",
+      "title": "Durable by default",
+      "rule": "Production persistence is Postgres through the primary ORM; SQLite is for tests; memory stores stay in tests."
+    },
+    {
+      "id": "i18n-and-testing",
+      "title": "i18n and testing",
+      "rule": "Message catalogs ship English and Indonesian; unit tests run on Vitest; CI runs the generated workflow."
+    }
+  ]
+}

@@ -1416,21 +1416,36 @@
       "category": "infrastructure",
       "directory": "packages/infrastructure/cli",
       "version": "0.0.0",
-      "description": "Start and keep an Eristack ERP: questions, plan, init from a declarative blueprint",
+      "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
       "subpaths": [
         ".",
         "./node"
       ],
       "docPages": [
         {
+          "slug": "add",
+          "title": "Add",
+          "description": "Run eristack add on a generated app to overlay an offered capability. Dry-run prints the diff. Edited files that a marker cannot absorb fail with ADD_CONFLICT."
+        },
+        {
           "slug": "blueprint",
           "title": "Blueprint",
           "description": "eristack.json fields, composer layer order, and ownership hashes on generated files."
         },
         {
+          "slug": "doctor",
+          "title": "Doctor",
+          "description": "Run eristack doctor on a generated app. Findings name the standard, file, line, and skill to load. Exit code 1 on errors. Never writes files."
+        },
+        {
+          "slug": "explain",
+          "title": "Explain",
+          "description": "Run eristack explain on a standard, decision, option, layer, or error code. Unknown ids return EXPLAIN_UNKNOWN with close matches."
+        },
+        {
           "slug": "getting-started",
           "title": "Getting started",
-          "description": "Run eristack questions, plan, and init, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts."
+          "description": "Run eristack questions, plan, init, add, doctor, and explain, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts."
         },
         {
           "slug": "index",
@@ -1457,11 +1472,15 @@
             "getting-started",
             "blueprint",
             "standards",
-            "matrix"
+            "matrix",
+            "add",
+            "doctor",
+            "explain"
           ]
         }
       ],
       "skills": [
+        "cli-add",
         "cli-init"
       ],
       "hasTicket": true,
@@ -3856,8 +3875,8 @@
   "stats": {
     "packages": 20,
     "subpaths": 336,
-    "docPages": 420,
-    "skills": 126,
+    "docPages": 423,
+    "skills": 127,
     "mappedSpecifiers": 343,
     "changesets": 4
   },

@@ -11,6 +11,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
 const navItems = [
+  { key: "cli", href: "/cli" },
   { key: "docs", href: "/docs" },
   { key: "agents", href: "/agents" },
   { key: "philosophy", href: "/philosophy" },

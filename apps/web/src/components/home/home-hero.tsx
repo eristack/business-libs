@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 import { LedgerStrip } from "@/components/ui/ledger-strip";
 import { Specimen } from "@/components/ui/specimen";
 import { Link } from "@/i18n/navigation";
-import { siteData } from "@/lib/site-data";
+import { libraryPackages, siteData } from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
 
 const MONEY_EXAMPLE = `import { Money, Rounding } from "@eristack/primitives/money";
@@ -21,7 +21,8 @@ export async function HomeHero() {
   const t = await getTranslations("home");
   const th = await getTranslations("home.hero");
   const tr = await getTranslations("home.hero.result");
-  const { packages, subpaths, docPages, skills } = siteData.stats;
+  const { subpaths, docPages, skills } = siteData.stats;
+  const packages = libraryPackages().length;
 
   return (
     <section className="stack-grid py-12 lg:py-24">
