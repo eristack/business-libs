@@ -274,6 +274,16 @@
         "default": "./dist/tenancy/nest/index.cjs"
       }
     },
+    "./tenancy/vercel": {
+      "import": {
+        "types": "./dist/tenancy/vercel/index.d.ts",
+        "default": "./dist/tenancy/vercel/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/vercel/index.d.ts",
+        "default": "./dist/tenancy/vercel/index.cjs"
+      }
+    },
     "./epoch": {
       "import": {
         "types": "./dist/epoch/index.d.ts",

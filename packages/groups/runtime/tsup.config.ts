@@ -38,6 +38,7 @@ export default defineConfig(
       "tenancy/drizzle/index": "src/tenancy/drizzle/index.ts",
       "tenancy/express/index": "src/tenancy/express/index.ts",
       "tenancy/nest/index": "src/tenancy/nest/index.ts",
+      "tenancy/vercel/index": "src/tenancy/vercel/index.ts",
       "epoch/index": "src/epoch/index.ts",
       "epoch/drizzle/index": "src/epoch/drizzle/index.ts",
       "epoch/prisma/index": "src/epoch/prisma/index.ts",
