@@ -1,0 +1,8 @@
+package: "@eristack/cli"
+title: cli
+kind: tool
+maintainers:
+  - support@eristack.dev
+scope: Start and keep an Eristack ERP from a declarative blueprint.
+skills: []
+subscriptions: []
