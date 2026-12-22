@@ -385,7 +385,7 @@
       "slug": "ai-knowledge",
       "category": "ai",
       "directory": "packages/ai/ai-knowledge",
-      "version": "0.1.29",
+      "version": "0.1.30",
       "description": "Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync",
       "subpaths": [
         "."
@@ -3802,7 +3802,7 @@
     "docPages": 415,
     "skills": 125,
     "mappedSpecifiers": 341,
-    "changesets": 1
+    "changesets": 0
   },
   "mapping": [
     {

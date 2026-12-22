@@ -1,5 +1,11 @@
 # @eristack/ai-knowledge
 
+## 0.1.30
+
+### Patch Changes
+
+- 02f7c19: Adds the `multi-tenant-workspaces` and `qa-web-app` recipes, so agents are routed to `@eristack/runtime#tenancy-core` and `@eristack/qa#qa-setup`, and updates the package map and catalog for `@eristack/qa`.
+
 ## 0.1.29
 
 ### Patch Changes
