@@ -288,7 +288,7 @@ tanstackIntent:
     for: "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery,"
   - id: "@eristack/runtime#data-grid-core"
     run: "pnpm exec intent load @eristack/runtime#data-grid-core"
-    for: "Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts), decimal/money field types for string amount sort/filter without Number(),"
+    for: "Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts; register lists keep an empty URL empty via `validateRegisterRouteSearch`"
   - id: "@eristack/runtime#epoch-adapters"
     run: "pnpm exec intent load @eristack/runtime#epoch-adapters"
     for: "Wire @eristack/runtime/epoch: Drizzle createEpochTables/createDrizzleEpochStore, Prisma createPrismaEpochStore (sync schema.sqlite.prisma or schema.postgresql.prisma with --provider), Express"
