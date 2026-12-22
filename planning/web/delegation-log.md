@@ -145,6 +145,7 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 47 | tenancy M4: Vercel gateway (47 tests) | in 70,219 / out 23,369 (reasoning 11,762); cache read 471,680; 2m12s |
 | 48 | tenancy M3: Express/Nest adapters, error mapping, logger and idempotency propagation | in 101,469 / out 31,273 (reasoning 15,294); cache read 1,662,080; 3m53s |
 | 49 | tenancy M5: test helper, zod, docs (5 pages), 2 skills | in 148,629 / out 33,961 (reasoning 9,281); cache read 2,590,848; 3m27s |
+| 50 | qa run A: preset, guard, loginSetup, uniqueName, pure helpers, fixture site (17 tests) | in 118,271 / out 42,396 (reasoning 18,222); cache read 2,960,640 |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
@@ -155,3 +156,5 @@ Claude review of 47: the gateway forwarded `content-encoding` and `content-lengt
 Claude review of 48: no defects found; full runtime suite re-run by Claude (230 passed with Postgres, 220 passed and 11 skipped without). Docs must say to mount tenancy before the request logger, otherwise `request.finish` is logged outside the tenant context.
 
 Claude review of 49: docs imports checked mechanically against the built package (52 names, all real; the 6 flagged were types); the JWT audience claim was verified against the real `@eristack/access` (acme token rejected by beta). Added by Claude: an operator-auth warning on the provisioning example, the discovery recipe, changeset, the mapping rows and the web folder label that `pnpm check:all` demanded.
+
+Claude review of 50: acceptance (tsc, 17 vitest tests, build) re-run by Claude and green; guard and config read in full. Retries are conditional (`count` 0 plus 2 for INFRA_ERRORS) with `retryStrategy: deferred`, as Playwright 1.66.1 defines them. Added a package .gitignore.
