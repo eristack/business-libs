@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Form</title>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+    </nav>
+    <main>
+      <h1>Customer form</h1>
+      <form>
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" />
+        </label>
+        <label>
+          Role
+          <select name="role">
+            <option>Admin</option>
+            <option>User</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" name="active" />
+          Active
+        </label>
+        <label>
+          <input type="radio" name="plan" value="a" />
+          Plan A
+        </label>
+        <label>
+          <input type="checkbox" role="switch" name="notify" />
+          Notify
+        </label>
+        <button type="submit">Save customer 42</button>
+      </form>
+      <div role="tablist">
+        <button role="tab" aria-selected="true">Details</button>
+        <button role="tab">History</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice 1001</th>
+            <th>Total 99</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>INV-1</td>
+            <td>10.00</td>
+          </tr>
+          <tr>
+            <td>INV-2</td>
+            <td>20.00</td>
+          </tr>
+          <tr>
+            <td>INV-3</td>
+            <td>30.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

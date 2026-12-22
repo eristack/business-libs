@@ -1,0 +1,8 @@
+{
+  "title": "@eristack/qa",
+  "pages": ["index", "getting-started", "guard", "crawl", "skeletons"],
+  "sections": [
+    { "label": "Start", "pages": ["index", "getting-started"] },
+    { "label": "Guides", "pages": ["guard", "crawl", "skeletons"] }
+  ]
+}

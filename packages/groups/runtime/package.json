@@ -234,6 +234,76 @@
         "default": "./dist/rate-limit/index.cjs"
       }
     },
+    "./tenancy": {
+      "import": {
+        "types": "./dist/tenancy/index.d.ts",
+        "default": "./dist/tenancy/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/index.d.ts",
+        "default": "./dist/tenancy/index.cjs"
+      }
+    },
+    "./tenancy/drizzle": {
+      "import": {
+        "types": "./dist/tenancy/drizzle/index.d.ts",
+        "default": "./dist/tenancy/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/drizzle/index.d.ts",
+        "default": "./dist/tenancy/drizzle/index.cjs"
+      }
+    },
+    "./tenancy/express": {
+      "import": {
+        "types": "./dist/tenancy/express/index.d.ts",
+        "default": "./dist/tenancy/express/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/express/index.d.ts",
+        "default": "./dist/tenancy/express/index.cjs"
+      }
+    },
+    "./tenancy/nest": {
+      "import": {
+        "types": "./dist/tenancy/nest/index.d.ts",
+        "default": "./dist/tenancy/nest/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/nest/index.d.ts",
+        "default": "./dist/tenancy/nest/index.cjs"
+      }
+    },
+    "./tenancy/vercel": {
+      "import": {
+        "types": "./dist/tenancy/vercel/index.d.ts",
+        "default": "./dist/tenancy/vercel/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/vercel/index.d.ts",
+        "default": "./dist/tenancy/vercel/index.cjs"
+      }
+    },
+    "./tenancy/testing": {
+      "import": {
+        "types": "./dist/tenancy/testing/index.d.ts",
+        "default": "./dist/tenancy/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/testing/index.d.ts",
+        "default": "./dist/tenancy/testing/index.cjs"
+      }
+    },
+    "./tenancy/zod": {
+      "import": {
+        "types": "./dist/tenancy/zod/index.d.ts",
+        "default": "./dist/tenancy/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/zod/index.d.ts",
+        "default": "./dist/tenancy/zod/index.cjs"
+      }
+    },
     "./epoch": {
       "import": {
         "types": "./dist/epoch/index.d.ts",
@@ -569,6 +639,7 @@
     "pagination",
     "payments",
     "rate-limit",
+    "tenancy",
     "readiness",
     "rest",
     "runtime",
@@ -598,12 +669,20 @@
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-table": "^9.0.0",
     "drizzle-orm": "^0.39.0 || ^0.40.0 || ^0.41.0 || ^0.42.0 || ^0.43.0 || ^0.44.0 || ^0.45.0",
+    "better-sqlite3": "^11.0.0 || ^12.0.0 || ^13.0.0",
     "express": "^4.0.0 || ^5.0.0",
+    "pg": "^8.11.0",
     "react": "^18.0.0 || ^19.0.0",
     "rxjs": "^7.0.0",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
     "@nestjs/common": {
       "optional": true
     },
@@ -655,6 +734,7 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.1",
     "@types/node": "^22.15.29",
+    "@types/pg": "^8.15.0",
     "@types/react": "^19.3.4",
     "better-sqlite3": "^13.2.0",
     "pg": "^8.16.3",

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+  </head>
+  <body>
+    <main>
+      <h1>Sign in</h1>
+      <form id="login">
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" autocomplete="current-password" />
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="error" hidden>Invalid credentials</p>
+    </main>
+    <script>
+      const form = document.getElementById("login");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = form.email.value;
+        const password = form.password.value;
+        if (email === "qa@example.test" && password === "secret") {
+          localStorage.setItem("qa-session", email);
+          location.href = "/dashboard.html";
+          return;
+        }
+        document.getElementById("error").hidden = false;
+      });
+    </script>
+  </body>
+</html>

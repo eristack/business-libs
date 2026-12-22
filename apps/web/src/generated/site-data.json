@@ -2904,6 +2904,64 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/prisma"
     },
     {
+      "name": "@eristack/qa",
+      "slug": "qa",
+      "category": "infrastructure",
+      "directory": "packages/infrastructure/qa",
+      "version": "0.0.0",
+      "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
+      "subpaths": [
+        "./playwright"
+      ],
+      "docPages": [
+        {
+          "slug": "crawl",
+          "title": "Crawl",
+          "description": "Breadth-first same-origin crawl — crawl(page, options), never clicks, deny list, route shapes, session loss, soft failures, and crawl.json."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Install @eristack/qa, wire defineQaConfig, loginSetup, crawl and a guarded spec, set QA_BASE_URL / QA_USER / QA_PASSWORD, and copy the GitHub Actions workflow that runs Playwright on Node 22 with pnpm."
+        },
+        {
+          "slug": "guard",
+          "title": "Guard",
+          "description": "Auto Playwright fixture that fails a test on console errors, uncaught exceptions and HTTP 5xx — allow patterns, enabled flag, and why Failed to load resource is ignored."
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "Playwright QA preset for web apps — defineQaConfig, an auto guard that fails tests on console errors, page errors and 5xx, loginSetup, uniqueName, crawl, and page skeletons via expectSkeleton."
+        },
+        {
+          "slug": "skeletons",
+          "title": "Skeletons",
+          "description": "Structural page baselines from aria snapshots — crawl skeleton mode, expectSkeleton, reduction rules, platform-free files, and --update-snapshots."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "guard",
+            "crawl",
+            "skeletons"
+          ]
+        }
+      ],
+      "skills": [
+        "qa-how-to-test",
+        "qa-setup",
+        "qa-tests"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/qa"
+    },
+    {
       "name": "@eristack/runtime",
       "slug": "runtime",
       "category": "groups",
@@ -2970,6 +3028,13 @@
         "./store/prisma",
         "./store/prisma/schema.postgresql.prisma",
         "./store/prisma/schema.sqlite.prisma",
+        "./tenancy",
+        "./tenancy/drizzle",
+        "./tenancy/express",
+        "./tenancy/nest",
+        "./tenancy/testing",
+        "./tenancy/vercel",
+        "./tenancy/zod",
         "./vercel-adapters"
       ],
       "docPages": [
@@ -3119,6 +3184,31 @@
           "description": "Horizon B Backseat document store — Drizzle or Prisma persistence for workshop mirrors"
         },
         {
+          "slug": "tenancy",
+          "title": "Overview",
+          "description": "Schema-per-tenant isolation for Eristack apps — parse a tenant key from the host or a signed header, open that tenant's Postgres schema, and keep queries unchanged so a missed WHERE cannot leak another tenant's rows."
+        },
+        {
+          "slug": "tenancy/drizzle",
+          "title": "Drizzle",
+          "description": "Postgres schema-per-tenant storage, SQLite file and memory strategies, the tenancy registry table, advisory-lock pools, connection budget, and migration limits for @eristack/runtime/tenancy/drizzle."
+        },
+        {
+          "slug": "tenancy/getting-started",
+          "title": "Getting started",
+          "description": "Production path for schema-per-tenant apps — peers, registry table, createTenantRuntime with pgSchemaPerTenant, host and signed-header resolvers, Express middleware order, provisioning, JWT audience per tenant, migrateOnFirstUse versus migrateAll, and createTestTenancy."
+        },
+        {
+          "slug": "tenancy/http",
+          "title": "HTTP",
+          "description": "Express and Nest adapters for tenancy — middleware and interceptor wiring, mapTenantError status table, logger tenantId and idempotency scope from ambient context, and optional routes that run without a tenant."
+        },
+        {
+          "slug": "tenancy/vercel",
+          "title": "Vercel gateway",
+          "description": "Tenant gateway for Vercel — createTenantGateway options, host routing, reserved labels, app prefix stripping, signed tenant headers, Location rewriting, 502/504, app base paths, and the per-app deploy checklist."
+        },
+        {
           "slug": "vercel-adapters",
           "title": "Overview",
           "description": "Run an Express app as a Vercel Node function — a typed handler wrapper plus the deployment notes (durations, body limits, cold starts, singletons) that stop serverless ERP APIs from misbehaving."
@@ -3220,6 +3310,17 @@
           ]
         },
         {
+          "label": "tenancy",
+          "folder": "tenancy",
+          "pages": [
+            "tenancy",
+            "tenancy/getting-started",
+            "tenancy/drizzle",
+            "tenancy/http",
+            "tenancy/vercel"
+          ]
+        },
+        {
           "label": "vercel-adapters",
           "folder": "vercel-adapters",
           "pages": [
@@ -3240,6 +3341,8 @@
         "outbox-core",
         "rate-limit-core",
         "rest-core",
+        "tenancy-adapters",
+        "tenancy-core",
         "vercel-adapters-core"
       ],
       "hasTicket": true,
@@ -3694,12 +3797,12 @@
     }
   ],
   "stats": {
-    "packages": 18,
-    "subpaths": 326,
-    "docPages": 405,
-    "skills": 120,
-    "mappedSpecifiers": 333,
-    "changesets": 0
+    "packages": 19,
+    "subpaths": 334,
+    "docPages": 415,
+    "skills": 125,
+    "mappedSpecifiers": 341,
+    "changesets": 2
   },
   "mapping": [
     {
@@ -5023,6 +5126,11 @@
       "status": "unchanged"
     },
     {
+      "old": "@eristack/qa/playwright",
+      "new": "@eristack/qa/playwright",
+      "status": "unchanged"
+    },
+    {
       "old": "@eristack/qups",
       "new": "@eristack/business/qups",
       "status": "port"
@@ -5185,6 +5293,41 @@
     {
       "old": "@eristack/runtime/store/prisma/schema.sqlite.prisma",
       "new": "@eristack/runtime/store/prisma/schema.sqlite.prisma",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy",
+      "new": "@eristack/runtime/tenancy",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy/drizzle",
+      "new": "@eristack/runtime/tenancy/drizzle",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy/express",
+      "new": "@eristack/runtime/tenancy/express",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy/nest",
+      "new": "@eristack/runtime/tenancy/nest",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy/testing",
+      "new": "@eristack/runtime/tenancy/testing",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy/vercel",
+      "new": "@eristack/runtime/tenancy/vercel",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/runtime/tenancy/zod",
+      "new": "@eristack/runtime/tenancy/zod",
       "status": "unchanged"
     },
     {

@@ -20,3 +20,5 @@ skills:
   - epoch-adapters
   - data-grid-core
   - data-grid-adapters
+  - tenancy-core
+  - tenancy-adapters

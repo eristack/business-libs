@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "b015f3cd7ba18fae",
+  "generatedAt": "34575fed75ce9c1c",
   "packages": [
     {
       "name": "@eristack/access",
@@ -910,6 +910,41 @@ export const catalog = {
       ]
     },
     {
+      "name": "@eristack/qa",
+      "version": "0.0.0",
+      "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
+      "slug": "qa",
+      "adapters": [
+        "playwright"
+      ],
+      "skills": [
+        {
+          "id": "qa-how-to-test",
+          "name": "qa-how-to-test",
+          "packageName": "@eristack/qa",
+          "description": "From a diff, write the developer-to-QA handoff for an @eristack/qa app: what changed, where to look, risky areas, affected journeys by id, risk tier T0 / T1 / T2. T2 runs npx playwright mcp against QA_BASE_URL. Findings are advice; a reproducible finding becomes a spec. CI pass/fail stays deterministic Playwright.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qa#qa-how-to-test"
+        },
+        {
+          "id": "qa-setup",
+          "name": "qa-setup",
+          "packageName": "@eristack/qa",
+          "description": "Wire @eristack/qa into a web app: Node 22, Playwright >= 1.66, defineQaConfig, loginSetup, crawl, env QA_BASE_URL / QA_USER / QA_PASSWORD, qa/.auth gitignore, GitHub Actions qa.yml, then crawl green, allow remaining guard noise with a reason, turn on skeleton and commit baselines. Done when crawl passes on staging with skeletons.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qa#qa-setup"
+        },
+        {
+          "id": "qa-tests",
+          "name": "qa-tests",
+          "packageName": "@eristack/qa",
+          "description": "Write and repair @eristack/qa Playwright specs: journeys.md, planner and generator agents, healer may change locators and waits only, role/label selectors, uniqueName, no waitForTimeout, lock shared state, tag journey ids, every escaped bug gets a spec. Import test from @eristack/qa/playwright so the guard runs.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/qa#qa-tests"
+        }
+      ]
+    },
+    {
       "name": "@eristack/runtime",
       "version": "0.1.2",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
@@ -974,6 +1009,13 @@ export const catalog = {
         "store/prisma",
         "store/prisma/schema.postgresql.prisma",
         "store/prisma/schema.sqlite.prisma",
+        "tenancy",
+        "tenancy/drizzle",
+        "tenancy/express",
+        "tenancy/nest",
+        "tenancy/testing",
+        "tenancy/vercel",
+        "tenancy/zod",
         "vercel-adapters"
       ],
       "skills": [
@@ -1064,6 +1106,22 @@ export const catalog = {
           "description": "@eristack/runtime/rest declarative route table: defineRoutes([{ method, path \"/orders/:id\", handler(ctx { params, query, body, headers }) → { status, body?, headers? }, summary, tags }]) → router.dispatch() for tests; mountExpressRest / createExpressRestMiddleware (Express 5, unmatched → next) / createExpressRestRouter (Express 4); RestModule.forRoutes (Nest catch-all, 404 JSON); toOpenApiDocument + mergeOpenApiDocuments (3.1 paths only). First-match, :param only, no middleware — auth/logging/idempotency mount before it. Prefer @eristack/business/opinion for ERP docs.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#rest-core"
+        },
+        {
+          "id": "tenancy-adapters",
+          "name": "tenancy-adapters",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/runtime/tenancy adapters: drizzle pgSchemaPerTenant, sqliteFilePerTenant, sqliteMemoryPerTenant, ensureTenancyRegistry, createDrizzleTenantStore, assertMigrationsAreTenantSafe; express tenancyMiddleware, tenantCtx, tenantErrorHandler; nest TenancyModule, TenancyInterceptor, Tenant, TenantCtx, TenantExceptionFilter; vercel createTenantGateway; testing createTestTenancy; zod tenantKeySchema, tenantRecordSchema, provisionTenantInputSchema. Wire schema-per-tenant Postgres, HTTP, the Vercel gateway, tests, and request validation.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#tenancy-adapters"
+        },
+        {
+          "id": "tenancy-core",
+          "name": "tenancy-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/runtime/tenancy schema-per-tenant isolation: parseTenantKey, DEFAULT_RESERVED_TENANT_LABELS, createTenantRuntime (get/provision/reset/remove/migrateAll/evict/closeAll), createTenantResolver, fromHost, fromHeader, fromSignedHeader, signTenantHeaders, runWithTenant, currentTenant, requireTenant, createMemoryTenantStore, mapTenantError. Use when separating data per client, workspace, or subdomain. Postgres schema per tenant — not row-level tenant_id. Queries stay unqualified.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#tenancy-core"
         },
         {
           "id": "vercel-adapters-core",
