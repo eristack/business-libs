@@ -511,6 +511,210 @@ export async function runAbacHttpFlow(
   }
 }
 
+async function loginSmoke(baseUrl: string): Promise<string> {
+  const login = await requestJson(`${baseUrl.replace(/\/$/, "")}/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
+  });
+  if (login.status !== 200) {
+    fail(`POST /auth/login expected 200, got ${login.status}: ${login.text.slice(0, 200)}`);
+  }
+  const accessToken = (login.json as { accessToken?: string }).accessToken;
+  if (!accessToken) fail("POST /auth/login did not return accessToken");
+  return accessToken;
+}
+
+async function publishDocument(
+  baseUrl: string,
+  accessToken: string,
+  documentId: string,
+  version: number,
+): Promise<number> {
+  const submitted = await requestJson(`${baseUrl}/documents/${documentId}`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({
+      expectedVersion: version,
+      action: "submit",
+      status: "submitted",
+    }),
+  });
+  if (submitted.status !== 200) {
+    fail(`PATCH submit expected 200, got ${submitted.status}: ${submitted.text.slice(0, 400)}`);
+  }
+  const submittedVersion = (submitted.json as { version?: number }).version;
+  if (!Number.isInteger(submittedVersion)) fail("Submit did not return version");
+  const published = await requestJson(`${baseUrl}/documents/${documentId}`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({
+      expectedVersion: submittedVersion,
+      action: "publish",
+      status: "published",
+    }),
+  });
+  if (published.status !== 200) {
+    fail(`PATCH publish expected 200, got ${published.status}: ${published.text.slice(0, 400)}`);
+  }
+  const publishedVersion = (published.json as { version?: number }).version;
+  if (!Number.isInteger(publishedVersion)) fail("Publish did not return version");
+  return publishedVersion as number;
+}
+
+async function createTwoCurrencyInvoice(
+  baseUrl: string,
+  accessToken: string,
+  idempotencyKey: string,
+): Promise<{ id: string; version: number }> {
+  const created = await requestJson(`${baseUrl}/documents`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({
+      currency: "USD",
+      customerId: "cust-acct",
+      lines: [
+        { currency: "USD", quantity: "2", unitPrice: "19.99" },
+        { currency: "IDR", quantity: "1", unitPrice: "15000.50" },
+      ],
+    }),
+  });
+  if (created.status !== 200) {
+    fail(`POST /documents expected 200, got ${created.status}: ${created.text.slice(0, 400)}`);
+  }
+  const document = created.json as { id?: string; version?: number };
+  if (!document.id || !Number.isInteger(document.version)) {
+    fail("Created invoice missing id or version");
+  }
+  return { id: document.id, version: document.version as number };
+}
+
+/**
+ * Accounting cell: publish a two-currency invoice, post, snapshots, verify,
+ * closed-period reject, and Idempotency-Key replay.
+ */
+export async function runAccountingHttpFlow(baseUrl: string): Promise<void> {
+  const accessToken = await loginSmoke(baseUrl);
+  const invoice = await createTwoCurrencyInvoice(baseUrl, accessToken, "smoke-acct-1");
+  const publishedVersion = await publishDocument(
+    baseUrl,
+    accessToken,
+    invoice.id,
+    invoice.version,
+  );
+
+  const postHeaders = {
+    "content-type": "application/json",
+    authorization: `Bearer ${accessToken}`,
+    "Idempotency-Key": "smoke-acct-post-1",
+  };
+  const postBody = JSON.stringify({
+    expectedVersion: publishedVersion,
+    postingDate: "2026-12-22",
+  });
+  const posted = await requestJson(`${baseUrl}/documents/${invoice.id}/post`, {
+    method: "POST",
+    headers: postHeaders,
+    body: postBody,
+  });
+  if (posted.status !== 200) {
+    fail(`POST /documents/:id/post expected 200, got ${posted.status}: ${posted.text.slice(0, 400)}`);
+  }
+
+  const usd = await requestJson(
+    `${baseUrl}/ledger/accounts/1100/snapshot?currency=USD`,
+    { headers: { authorization: `Bearer ${accessToken}` } },
+  );
+  if (usd.status !== 200) {
+    fail(`USD snapshot expected 200, got ${usd.status}: ${usd.text.slice(0, 400)}`);
+  }
+  const usdBody = usd.json as { balance?: string };
+  if (typeof usdBody.balance !== "string") fail("USD snapshot balance must be a string");
+  if (usdBody.balance !== "39.98") {
+    fail(`USD AR snapshot expected "39.98", got ${String(usdBody.balance)}`);
+  }
+
+  const idr = await requestJson(
+    `${baseUrl}/ledger/accounts/1100/snapshot?currency=IDR`,
+    { headers: { authorization: `Bearer ${accessToken}` } },
+  );
+  if (idr.status !== 200) {
+    fail(`IDR snapshot expected 200, got ${idr.status}: ${idr.text.slice(0, 400)}`);
+  }
+  const idrBody = idr.json as { balance?: string };
+  if (typeof idrBody.balance !== "string") fail("IDR snapshot balance must be a string");
+  if (idrBody.balance !== "15000.5" && idrBody.balance !== "15000.50") {
+    fail(`IDR AR snapshot expected "15000.50", got ${String(idrBody.balance)}`);
+  }
+
+  const verified = await requestJson(`${baseUrl}/ledger/verify`, {
+    headers: { authorization: `Bearer ${accessToken}` },
+  });
+  if (verified.status !== 200) {
+    fail(`GET /ledger/verify expected 200, got ${verified.status}: ${verified.text.slice(0, 400)}`);
+  }
+  if ((verified.json as { ok?: boolean }).ok !== true) {
+    fail(`GET /ledger/verify expected ok true, got ${verified.text.slice(0, 400)}`);
+  }
+
+  const replay = await requestJson(`${baseUrl}/documents/${invoice.id}/post`, {
+    method: "POST",
+    headers: postHeaders,
+    body: postBody,
+  });
+  if (replay.status !== 200) {
+    fail(`Post replay expected 200, got ${replay.status}: ${replay.text.slice(0, 400)}`);
+  }
+  const usdReplay = await requestJson(
+    `${baseUrl}/ledger/accounts/1100/snapshot?currency=USD`,
+    { headers: { authorization: `Bearer ${accessToken}` } },
+  );
+  if ((usdReplay.json as { balance?: string }).balance !== "39.98") {
+    fail("Replay of the same post request double-posted the USD ledger");
+  }
+
+  const closedInvoice = await createTwoCurrencyInvoice(
+    baseUrl,
+    accessToken,
+    "smoke-acct-closed",
+  );
+  const closedVersion = await publishDocument(
+    baseUrl,
+    accessToken,
+    closedInvoice.id,
+    closedInvoice.version,
+  );
+  const closed = await requestJson(`${baseUrl}/documents/${closedInvoice.id}/post`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+      "Idempotency-Key": "smoke-acct-post-closed",
+    },
+    body: JSON.stringify({
+      expectedVersion: closedVersion,
+      postingDate: "2020-06-15",
+    }),
+  });
+  if (closed.status !== 409) {
+    fail(`Closed-period post expected 409, got ${closed.status}: ${closed.text.slice(0, 400)}`);
+  }
+  const closedBody = closed.json as { error?: { code?: string } };
+  if (closedBody.error?.code !== "PERIOD_CLOSED") {
+    fail(`Closed-period post expected PERIOD_CLOSED, got ${String(closedBody.error?.code)}`);
+  }
+}
+
 export async function waitForHealth(baseUrl: string, timeoutMs = 60_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {

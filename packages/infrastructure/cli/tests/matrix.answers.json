@@ -373,6 +373,33 @@
           "install": false
         }
       }
+    },
+    {
+      "id": "p3-accounting-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents",
+          "accounting"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p3-accounting",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
     }
   ]
 }

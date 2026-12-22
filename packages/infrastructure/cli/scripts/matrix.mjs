@@ -613,6 +613,11 @@ async function runCell(cell, databaseUrl, json) {
     } else {
       const flow = await httpFlow.runDocumentHttpFlow(baseUrl);
 
+      const modules = Array.isArray(cell.answers.modules) ? cell.answers.modules : [];
+      if (modules.includes("accounting")) {
+        await httpFlow.runAccountingHttpFlow(baseUrl);
+      }
+
       if (cell.answers.sibling === "other") {
         mark("sibling");
         await probeSiblingOrm(cell, appDir, pgEnv, flow.documentId, json);

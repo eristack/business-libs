@@ -238,7 +238,7 @@ questions:
         label: Documents with lines
         effect: Adds qups, tax, doc-number, doc-transitions, pbac, data-grid document routes.
       - value: accounting
-        offered: false
+        offered: true
         label: Accounting (financial ledger)
         effect: Adds @eristack/business/financial-ledger on hash-chained-ledger.
       - value: inventory
@@ -263,7 +263,20 @@ questions:
           modulesIncludes: inventory
         needFollowUp: costing
         reason: Costing method is asked only when inventory is on.
-    conflicts: []
+      - when:
+          modulesIncludes: accounting
+        need:
+          modulesIncludes: documents
+        reason: Accounting posts published documents and requires the documents module.
+    conflicts:
+      - when:
+          modulesIncludes: accounting
+          http: nest
+        reason: Accounting is offered on Express in this CLI version.
+      - when:
+          modulesIncludes: accounting
+          orm: prisma
+        reason: Accounting is offered on Drizzle in this CLI version.
     triggers:
       - document with lines
       - fifo

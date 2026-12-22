@@ -96,6 +96,19 @@ describe("resolve", () => {
     expect(result.layers).toContain("orm-prisma");
   });
 
+  it("maps modules documents and accounting onto module layers", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, modules: ["documents", "accounting"] },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("module-documents");
+    expect(result.layers).toContain("module-accounting");
+  });
+
   it("offers React frontend on Express Drizzle", () => {
     const answers = resolveExample(decisions, "minimal-api-express-drizzle");
     const result = resolveAnswers(
