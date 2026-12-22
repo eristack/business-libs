@@ -6,6 +6,14 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: tiga-library-extractions
+    kind: improvement
+    priority: 2
+    status: open
+    title: Extract the reuse-5 candidates found in tiga-sekawan-erp (child-delta, atomic doc-number incrementer, conditionalGet, register URL sync, versioned commit queue, locale decimal draft)
+    detail: planning/items/tiga-library-candidates.md
+    notes: Survey of 2026-12-22. Ranked by reuse over effort; the file lists what stays app-owned and the risks. Money helpers must stay string/BigInt (two candidates use Number today).
+
   - id: http-409-contract-test
     kind: improvement
     priority: 2

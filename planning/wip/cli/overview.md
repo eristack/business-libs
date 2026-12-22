@@ -271,6 +271,17 @@ Open: illustration style (flat diagram vs. tiny live mini-app) and whether the p
   label but no layer label; the mapping table and docs nav keep working unchanged.
 - **Docs location:** its docs render under the CLI section (`/cli/docs/...`), not `/packages/cli`.
 
+## Feeds from the Tiga survey
+
+`planning/items/tiga-library-candidates.md` lists what the reference app still hand-writes. Each
+extraction lands in a library first and then **moves into the generated template** (the CLI never
+embeds a copy). The ones the ERP template should pick up as they ship: atomic doc-number
+incrementer (doc-number standard), `child-delta` (document children persistence), `conditionalGet`
+(data-grid/epoch standard), error-catalog heuristics (409 envelope), authorized fetch with 401
+refresh (jwt-auth, React layer), register URL sync and the versioned commit queue (multitab and
+spreadsheet layers), locale decimal draft (form-ui, id-ID default). `doctor` can then flag apps that
+still carry the hand-written version. Until an extraction ships, the template does not include it.
+
 ## Open questions (need you)
 
 0. **Ids: decided.** `text` for app-supplied ids (valuation layer ids, ledger entry ids, profile
