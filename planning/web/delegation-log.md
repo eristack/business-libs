@@ -149,6 +149,12 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 51 | qa run B: crawl, expectSkeleton, fixture site, integration tests (23 tests total; first attempt exited 144 with no output, rerun fine) | in 108,679 / out 39,248 (reasoning 20,164); cache read 3,053,952 |
 | 52 | qa run C: docs (5 pages), 3 skills, README | in 78,777 / out 21,437 (reasoning 6,878); cache read 1,100,160 |
 | 53 | cli phase 0 drafts: erp-standards.yaml, decisions.yaml, phase1-spec.md | in 133,287 / out 26,566 (reasoning 6,974); cache read 2,324,736 |
+| 54 | extraction batch 1: doc-number atomic incrementer + maxSequenceByPeriod, epoch conditionalGet, form-ui decimal draft | in 135,881 / out 24,092 (reasoning 7,472); cache read 2,161,792 |
+| 55 | cli run 1: engine (questions, plan, init, resolver, composer) | in 104,683 / out 38,640 (reasoning 12,227); cache read 1,368,064 |
+| 56 | cli run 2: base + documents templates, catalog, golden tests | in 135,921 / out 29,747 (reasoning 13,150); cache read 2,168,192 |
+| 57 | extraction batch 2: child-delta, register URL sync, versioned commit queue | in 162,968 / out 42,585 (reasoning 13,161); cache read 3,293,440 |
+| 58 | cli run 3: Express + Drizzle + deploy layers, --link-workspace, smoke test | in 671,730 / out 92,486 (reasoning 28,480); cache read 12,428,288 |
+| 59 | cli run 4: matrix script, cli-matrix workflow, shared http flow | in 124,552 / out 30,725 (reasoning 13,535); cache read 3,300,992 |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
@@ -167,3 +173,5 @@ Claude review of 51: tsc, 23 tests and build re-run by Claude, crawl.ts read in 
 Claude review of 52: skills had 5 sources (limit 3), trimmed by Claude; imports checked against real exports.
 
 Claude review of 53: both YAML files parse with the `yaml` package; all 55 referenced skill ids exist in AGENTS.md. Content not yet reviewed line by line (standards list is the owner's to edit).
+
+Claude review of 54-59: every run's acceptance commands re-run by Claude; CLI smoke and the 3-cell Postgres matrix re-run (3/3 green). Extraction batch 1 gate hit a 300s timeout on a schema parity test that passes alone in 70s (machine under load from parallel runs). Known gaps: doc-number incrementer has no Postgres test; register URL-sync hooks only tested through pure helpers (runtime has no react-dom). Run 3 exposed a library bug (qupsLineColumns dialect union), logged in backlog.
