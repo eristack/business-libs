@@ -206,6 +206,14 @@ function tenancyEnv(cell) {
   return env;
 }
 
+function paymentsEnv(cell) {
+  const modules = Array.isArray(cell.answers.modules) ? cell.answers.modules : [];
+  if (!modules.includes("payments")) return {};
+  return {
+    PAYMENTS_WEBHOOK_SECRET: "matrix-payments-webhook-secret-matrix",
+  };
+}
+
 function signInEnv(cell) {
   const signIn = Array.isArray(cell.answers.signIn) ? cell.answers.signIn : [];
   const env = {};
@@ -232,6 +240,7 @@ function sqliteEnv(tempRoot, cell) {
     TENANCY_SQLITE_DIR: path.join(tempRoot, "tenants"),
     ...tenancyEnv(cell),
     ...signInEnv(cell),
+    ...paymentsEnv(cell),
   };
 }
 
@@ -243,6 +252,7 @@ function postgresEnv(tempRoot, databaseUrl, cell) {
     TURBO_CACHE_DIR: path.join(tempRoot, "turbo-cache"),
     ...tenancyEnv(cell),
     ...signInEnv(cell),
+    ...paymentsEnv(cell),
   };
 }
 
@@ -680,6 +690,11 @@ async function runCell(cell, databaseUrl, json) {
       }
       if (modules.includes("inventory")) {
         await httpFlow.runInventoryHttpFlow(baseUrl, cell.answers.costing);
+      }
+      if (modules.includes("payments")) {
+        await httpFlow.runPaymentsHttpFlow(baseUrl, {
+          webhookSecret: pgEnv.PAYMENTS_WEBHOOK_SECRET,
+        });
       }
 
       if (cell.answers.sibling === "other") {

@@ -2,7 +2,7 @@
 
 Walking-skeleton CLI that generates an Eristack ERP from a declarative answers file. Bin: `eristack`. Commands in this version: `questions`, `plan`, `init`.
 
-This version offers Express or Nest with Drizzle or Prisma, an optional sibling ORM, Backseat-first, the documents and accounting modules, schema-per-tenant isolation, the Vercel tenant gateway, OAuth client sign-in, magic-link sign-in, partner API keys, ABAC beside RBAC, and an optional React web app. Accounting is Express + Drizzle and requires documents. API-only remains the default. Other answers in the questions menu return `CONSTRAINT_VIOLATED` with reason `not offered in this CLI version`.
+This version offers Express or Nest with Drizzle or Prisma, an optional sibling ORM, Backseat-first, the documents, accounting, and payments modules, schema-per-tenant isolation, the Vercel tenant gateway, OAuth client sign-in, magic-link sign-in, partner API keys, ABAC beside RBAC, and an optional React web app. Accounting and payments are Express + Drizzle and require documents. API-only remains the default. Other answers in the questions menu return `CONSTRAINT_VIOLATED` with reason `not offered in this CLI version`.
 
 See [getting started](./docs/getting-started.md).
 

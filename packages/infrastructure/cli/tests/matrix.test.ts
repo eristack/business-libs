@@ -34,6 +34,7 @@ describe("matrix cells", () => {
       "p3-inventory-fifo",
       "p3-inventory-moving-average",
       "p3-inventory-standard-cost",
+      "p3-payments-express-drizzle",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
@@ -52,6 +53,7 @@ describe("matrix cells", () => {
     expect(doc.cells[16]?.answers.costing).toBe("fifo");
     expect(doc.cells[17]?.answers.costing).toBe("movingAverage");
     expect(doc.cells[18]?.answers.costing).toBe("standardCost");
+    expect(doc.cells[19]?.answers.modules).toEqual(["documents", "payments"]);
   });
 
   it("filters to a single cell id", () => {

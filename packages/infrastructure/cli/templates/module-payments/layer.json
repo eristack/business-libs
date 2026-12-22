@@ -1,0 +1,15 @@
+{
+  "id": "module-payments",
+  "requires": ["module-documents", "http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["PAYMENTS_WEBHOOK_SECRET"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/payments#payment-manager-core\npnpm exec intent load @eristack/payments#payment-manager-adapters\npnpm exec intent load @eristack/primitives#payment-instrument-core\npnpm exec intent load @eristack/primitives#money-ledger\npnpm exec intent load @eristack/runtime#idempotency-adapters\npnpm exec intent load @eristack/ai-knowledge#idempotency-and-outbox\n```"
+    }
+  ]
+}

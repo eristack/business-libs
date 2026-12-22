@@ -47,6 +47,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `buildOrder=backseat-first`
 - `modules=documents`
 - `modules=inventory`
+- `modules=payments`
 - `signIn=api-keys`
 - `signIn=magic-link`
 - `signIn=oauth-client`
@@ -67,7 +68,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — inventory, payments, messaging, files, OAuth provider, inventory costing — returns:
+Any other combination — inventory, messaging, files, OAuth provider, inventory costing — returns:
 
 ```json
 {

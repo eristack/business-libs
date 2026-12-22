@@ -246,7 +246,7 @@ questions:
         label: Inventory (stock movement)
         effect: Adds @eristack/business/stock-movement. Triggers the costing follow-up.
       - value: payments
-        offered: false
+        offered: true
         label: Payments (Stripe, Xendit)
         effect: Adds @eristack/payments/payment-manager and payment-instrument.
       - value: messaging
@@ -273,6 +273,11 @@ questions:
         need:
           modulesIncludes: documents
         reason: Inventory receipts and issues require the documents module.
+      - when:
+          modulesIncludes: payments
+        need:
+          modulesIncludes: documents
+        reason: Payments settle published documents and require the documents module.
     conflicts:
       - when:
           modulesIncludes: accounting
@@ -290,6 +295,14 @@ questions:
           modulesIncludes: inventory
           orm: prisma
         reason: Inventory is offered on Drizzle in this CLI version.
+      - when:
+          modulesIncludes: payments
+          http: nest
+        reason: Payments are offered on Express in this CLI version.
+      - when:
+          modulesIncludes: payments
+          orm: prisma
+        reason: Payments are offered on Drizzle in this CLI version.
     triggers:
       - document with lines
       - fifo

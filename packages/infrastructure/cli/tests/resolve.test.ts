@@ -174,4 +174,17 @@ describe("resolve", () => {
     expect(result.layers).toContain("module-inventory");
     expect(result.blueprint.answers.costing).toBe("fifo");
   });
+
+  it("maps modules documents and payments onto module layers", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, modules: ["documents", "payments"] },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("module-documents");
+    expect(result.layers).toContain("module-payments");
+  });
 });

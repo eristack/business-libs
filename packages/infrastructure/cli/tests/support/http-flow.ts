@@ -913,6 +913,207 @@ export async function runInventoryHttpFlow(
   }
 }
 
+async function postStubWebhook(
+  baseUrl: string,
+  secret: string,
+  payload: {
+    id: string;
+    type: string;
+    gatewayIntentId: string;
+    status: string;
+  },
+): Promise<JsonResponse> {
+  const rawBody = JSON.stringify(payload);
+  const { createHmac } = await import("node:crypto");
+  const signature = createHmac("sha256", secret).update(rawBody).digest("hex");
+  return requestJson(`${baseUrl.replace(/\/$/, "")}/payments/webhooks/stub`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-stub-signature": signature,
+    },
+    body: rawBody,
+  });
+}
+
+function outstandingAmount(
+  body: { outstanding?: Array<{ currency?: string; amount?: string }> },
+  currency: string,
+): string {
+  const row = body.outstanding?.find((item) => item.currency === currency);
+  if (!row || typeof row.amount !== "string") {
+    fail(`Outstanding ${currency} missing or not a string`);
+  }
+  return row.amount;
+}
+
+/**
+ * Payments cell: two-currency invoice, partial payment, idempotent replay,
+ * full payment marks paid, over-settlement 409, webhook replay does not double-apply.
+ */
+export async function runPaymentsHttpFlow(
+  baseUrl: string,
+  options: { webhookSecret?: string } = {},
+): Promise<void> {
+  const secret =
+    options.webhookSecret?.trim() ||
+    process.env.PAYMENTS_WEBHOOK_SECRET?.trim() ||
+    "";
+  if (!secret) fail("PAYMENTS_WEBHOOK_SECRET is required for the payments flow");
+  const accessToken = await loginSmoke(baseUrl);
+  const invoice = await createTwoCurrencyInvoice(baseUrl, accessToken, "smoke-pay-1");
+  await publishDocument(baseUrl, accessToken, invoice.id, invoice.version);
+
+  const unpaid = await requestJson(`${baseUrl}/documents/${invoice.id}`, {
+    headers: { authorization: `Bearer ${accessToken}` },
+  });
+  if (unpaid.status !== 200) {
+    fail(`GET unpaid invoice expected 200, got ${unpaid.status}: ${unpaid.text.slice(0, 400)}`);
+  }
+  if ((unpaid.json as { paymentStatus?: string }).paymentStatus !== "unpaid") {
+    fail(`Expected paymentStatus unpaid, got ${unpaid.text.slice(0, 400)}`);
+  }
+
+  const partialHeaders = {
+    "content-type": "application/json",
+    authorization: `Bearer ${accessToken}`,
+    "Idempotency-Key": "smoke-pay-partial-usd",
+  };
+  const partialBody = JSON.stringify({
+    amount: { currency: "USD", amount: "10.00" },
+  });
+  const partial = await requestJson(`${baseUrl}/documents/${invoice.id}/payments`, {
+    method: "POST",
+    headers: partialHeaders,
+    body: partialBody,
+  });
+  if (partial.status !== 200) {
+    fail(`Partial payment expected 200, got ${partial.status}: ${partial.text.slice(0, 400)}`);
+  }
+  const partialIntent = (partial.json as { intent?: { id?: string; gatewayIntentId?: string; amount?: { amount?: string } } }).intent;
+  if (!partialIntent?.id || !partialIntent.gatewayIntentId) {
+    fail("Partial payment did not return intent id and gatewayIntentId");
+  }
+  if (partialIntent.amount?.amount !== "10.00" && partialIntent.amount?.amount !== "10") {
+    fail(`Partial payment amount must stay a string, got ${String(partialIntent.amount?.amount)}`);
+  }
+
+  const replay = await requestJson(`${baseUrl}/documents/${invoice.id}/payments`, {
+    method: "POST",
+    headers: partialHeaders,
+    body: partialBody,
+  });
+  if (replay.status !== 200) {
+    fail(`Payment replay expected 200, got ${replay.status}: ${replay.text.slice(0, 400)}`);
+  }
+  const replayIntent = (replay.json as { intent?: { id?: string } }).intent;
+  if (replayIntent?.id !== partialIntent.id) {
+    fail(`Payment replay id ${String(replayIntent?.id)} !== ${partialIntent.id}`);
+  }
+
+  const webhookPayload = {
+    id: "evt-pay-partial-usd",
+    type: "payment.succeeded",
+    gatewayIntentId: partialIntent.gatewayIntentId,
+    status: "succeeded",
+  };
+  const webhook = await postStubWebhook(baseUrl, secret, webhookPayload);
+  if (webhook.status !== 200) {
+    fail(`Partial webhook expected 200, got ${webhook.status}: ${webhook.text.slice(0, 400)}`);
+  }
+  const afterPartial = await requestJson(`${baseUrl}/documents/${invoice.id}`, {
+    headers: { authorization: `Bearer ${accessToken}` },
+  });
+  const partialDoc = afterPartial.json as {
+    paymentStatus?: string;
+    outstanding?: Array<{ currency?: string; amount?: string }>;
+  };
+  if (partialDoc.paymentStatus !== "partial") {
+    fail(`Expected paymentStatus partial, got ${String(partialDoc.paymentStatus)}`);
+  }
+  if (outstandingAmount(partialDoc, "USD") !== "29.98") {
+    fail(`USD outstanding expected "29.98", got ${outstandingAmount(partialDoc, "USD")}`);
+  }
+
+  const webhookReplay = await postStubWebhook(baseUrl, secret, webhookPayload);
+  if (webhookReplay.status !== 200) {
+    fail(`Webhook replay expected 200, got ${webhookReplay.status}: ${webhookReplay.text.slice(0, 400)}`);
+  }
+  const afterReplay = await requestJson(`${baseUrl}/documents/${invoice.id}`, {
+    headers: { authorization: `Bearer ${accessToken}` },
+  });
+  if (outstandingAmount(afterReplay.json as { outstanding?: Array<{ currency?: string; amount?: string }> }, "USD") !== "29.98") {
+    fail("Webhook replay double-applied the USD settlement");
+  }
+
+  const unsigned = await requestJson(`${baseUrl}/payments/webhooks/stub`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      id: "evt-unsigned",
+      type: "payment.succeeded",
+      gatewayIntentId: partialIntent.gatewayIntentId,
+      status: "succeeded",
+    }),
+  });
+  if (unsigned.status !== 401) {
+    fail(`Unsigned webhook expected 401, got ${unsigned.status}: ${unsigned.text.slice(0, 200)}`);
+  }
+
+  async function payAndSettle(currency: string, amount: string, key: string, eventId: string) {
+    const created = await requestJson(`${baseUrl}/documents/${invoice.id}/payments`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${accessToken}`,
+        "Idempotency-Key": key,
+      },
+      body: JSON.stringify({ amount: { currency, amount } }),
+    });
+    if (created.status !== 200) {
+      fail(`Payment ${currency} ${amount} expected 200, got ${created.status}: ${created.text.slice(0, 400)}`);
+    }
+    const intent = (created.json as { intent?: { gatewayIntentId?: string } }).intent;
+    if (!intent?.gatewayIntentId) fail(`Payment ${key} missing gatewayIntentId`);
+    const settled = await postStubWebhook(baseUrl, secret, {
+      id: eventId,
+      type: "payment.succeeded",
+      gatewayIntentId: intent.gatewayIntentId,
+      status: "succeeded",
+    });
+    if (settled.status !== 200) {
+      fail(`Webhook ${eventId} expected 200, got ${settled.status}: ${settled.text.slice(0, 400)}`);
+    }
+  }
+
+  await payAndSettle("USD", "29.98", "smoke-pay-usd-rest", "evt-pay-usd-rest");
+  await payAndSettle("IDR", "15000.50", "smoke-pay-idr-full", "evt-pay-idr-full");
+
+  const paid = await requestJson(`${baseUrl}/documents/${invoice.id}`, {
+    headers: { authorization: `Bearer ${accessToken}` },
+  });
+  if ((paid.json as { paymentStatus?: string }).paymentStatus !== "paid") {
+    fail(`Expected paymentStatus paid, got ${paid.text.slice(0, 400)}`);
+  }
+
+  const over = await requestJson(`${baseUrl}/documents/${invoice.id}/payments`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+      "Idempotency-Key": "smoke-pay-over",
+    },
+    body: JSON.stringify({ amount: { currency: "USD", amount: "0.01" } }),
+  });
+  if (over.status !== 409) {
+    fail(`Over-settlement expected 409, got ${over.status}: ${over.text.slice(0, 400)}`);
+  }
+  const overBody = over.json as { error?: { code?: string } };
+  if (overBody.error?.code !== "SETTLEMENT_EXCEEDS_OUTSTANDING") {
+    fail(`Over-settlement expected SETTLEMENT_EXCEEDS_OUTSTANDING, got ${String(overBody.error?.code)}`);
+  }
+}
+
 export async function waitForHealth(baseUrl: string, timeoutMs = 60_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
