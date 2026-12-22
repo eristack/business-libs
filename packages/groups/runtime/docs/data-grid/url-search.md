@@ -53,6 +53,14 @@ export const Route = createFileRoute("/orders")({
 
 `fromSearch` normalizes and validates. `toSearch` re-emits a clean, minimal search object (handy after defaults fill in).
 
+Register lists should keep an **empty URL empty**. `validateRegisterRouteSearch` from `@eristack/runtime/data-grid/react` returns the incoming search unchanged when no grid keys are present, so opening `/orders` does not rewrite location to default `page` / `pageSize`. Once the URL already carries `q`, `filters`, `page`, … it normalizes through `fromSearch` / `toSearch`.
+
+```ts
+import { validateRegisterRouteSearch } from "@eristack/runtime/data-grid/react";
+
+validateSearch: (raw) => validateRegisterRouteSearch(raw, orderGridSchema),
+```
+
 In the component:
 
 ```ts

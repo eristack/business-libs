@@ -7,6 +7,9 @@ description: >
   rest createDataGridListAction + {items,pageInfo,query}, express middleware,
   nest DataGridModule + ParseDataGridPipe, client createDataGridClient,
   react useDataGridController (draft/commit filter rows) + useDataGridList,
+  validateRegisterRouteSearch (empty URL stays empty) + useRegisterDataGridSync /
+  useLocalRegisterDataGridSync / useSyncGridQueryToUrl / useRouteSearchGridBoot
+  with router adapter { search, navigate },
   react-table useDataGridTable (@tanstack/react-table v9 manual server table).
   Use when wiring list HTTP/SQL/UI shells.
 metadata:
@@ -28,7 +31,7 @@ Next file is `docs/wiring-production.md` only. Headless — apps inject `db`, `f
 | `/express` | `createDataGridMiddleware` |
 | `/nest` | `DataGridModule`, `ParseDataGridPipe` |
 | `/client` | `createDataGridClient` |
-| `/react` | `useDataGridController`, `useDataGridList` (draft/commit + TanStack Query; wraps `/client`) |
+| `/react` | `useDataGridController`, `useDataGridList` (draft/commit + TanStack Query; wraps `/client`); register URL sync: `validateRegisterRouteSearch` (empty URL stays empty), `useRegisterDataGridSync`, `useLocalRegisterDataGridSync`, `useSyncGridQueryToUrl`, `useRouteSearchGridBoot` — pass `{ search, navigate }` |
 | `/react-table` | `useDataGridTable`, `dataGridTableFeatures`, sort/page mappers → TanStack Table v9 manual mode |
 
 ```tsx

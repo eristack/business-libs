@@ -2,7 +2,8 @@
 name: data-grid-core
 description: >
   Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params
-  (TanStack Router–aligned filters/sorts), decimal/money field types for string
+  (TanStack Router–aligned filters/sorts; register lists keep an empty URL empty via
+  `validateRegisterRouteSearch` on `/react`), decimal/money field types for string
   amount sort/filter without Number(), toSearch/fromSearch, advanced vs search
   modes, filter ops, multi-sort, offset/cursor pagination, applyInMemory.
   Use for dynamic list queries without HTTP or Drizzle.

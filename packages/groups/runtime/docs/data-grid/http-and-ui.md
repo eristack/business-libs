@@ -233,7 +233,7 @@ const list = useDataGridList({
 
 App owns modal/chrome markup — the library is headless. See [Edge cases](./edge-cases.md), and [Recipes](./recipes.md).
 
-### Syncing committed query to TanStack Router
+### Syncing committed query to the URL
 
 When the URL is the source of truth, either:
 
@@ -241,6 +241,28 @@ When the URL is the source of truth, either:
 2. Keep local controller state until the screen stabilizes, then graduate to Router.
 
 Do not write draft search into the URL on every keystroke.
+
+`@eristack/runtime/data-grid/react` ships register helpers that take a router adapter `{ search, navigate }` (no router import):
+
+| Export | Role |
+| --- | --- |
+| `validateRegisterRouteSearch` | `validateSearch`; **empty URL stays empty** |
+| `useRouteSearchGridBoot` | Boot query from URL; ignore self-navigates |
+| `useSyncGridQueryToUrl` | Write **committed** query back with `replace: true` |
+| `useRegisterDataGridSync` | Server list + URL boot/sync |
+| `useLocalRegisterDataGridSync` | In-memory list + the same URL sync |
+
+```tsx
+const grid = useRegisterDataGridSync({
+  schema,
+  client,
+  scope: ["orders"],
+  routeSearch: search,
+  router: { search, navigate },
+});
+```
+
+Pair with `validateRegisterRouteSearch` on the route. Epoch invalidation stays in the app.
 
 ## Response contract
 
