@@ -59,7 +59,7 @@ const client = createJwtAuthClient({
 | Method | Does |
 | --- | --- |
 | `login({ username, password, claims? })` | `POST` login, persist the pair, go `authenticated` |
-| `issue({ subject, claims? })` | `POST` issue, persist the pair (for gated/admin flows) |
+| `issue({ subject, claims? })` | `POST` issue, persist the pair. The server route is off unless `enableIssue: true` + `authorizeIssue`; it signs ANY subject |
 | `acceptTokenPair(pair)` | Persist a pair your app obtained itself (SSO callback) |
 | `refresh()` | Rotate; de-duplicates concurrent calls |
 | `ensureAccessToken()` | Return a valid token, refreshing first if it is near expiry |

@@ -71,6 +71,8 @@ const tokens = await auth.issueTokens({
 });
 ```
 
+`issueTokens` signs a token for **ANY** subject and performs no authentication. Call it only after your app has verified identity. `accessSecret` must be ≥ 32 characters (`allowWeakSecret: true` is for tests).
+
 ### Verify / refresh / revoke
 
 ```ts

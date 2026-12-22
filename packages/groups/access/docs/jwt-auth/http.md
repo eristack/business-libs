@@ -22,7 +22,7 @@ Paths below assume the usual mounts: Express at `app.use("/auth", …)`, Nest's 
 
 | Method | Path | Action | Auth required | Body | Success |
 | --- | --- | --- | --- | --- | --- |
-| `POST` | `/auth/issue` | `issue` | **app-gated** (see below) | `{ subject, claims? }` | `201` + token pair |
+| `POST` | `/auth/issue` | `issue` | **opt-in** (`enableIssue` + `authorizeIssue`) | `{ subject, claims? }` | `201` + token pair |
 | `POST` | `/auth/login` | `login` | none | `{ username, password, claims? }` | `200` + token pair |
 | `POST` | `/auth/change-password` | `changePassword` | Bearer | `{ currentPassword, newPassword }` | `200` `{ ok: true }` |
 | `POST` | `/auth/refresh` | `refresh` | refresh token | `{ refreshToken }` and/or cookie | `200` + token pair |
@@ -31,7 +31,16 @@ Paths below assume the usual mounts: Express at `app.use("/auth", …)`, Nest's 
 | `GET` | `/auth/sessions` | `listSessions` | Bearer | — (data-grid query string) | `200` `{ items, pageInfo, query }` |
 | `DELETE` | `/auth/sessions/:sessionId` | `revokeSession` | Bearer | `{ sessionId }` optional | `200` `{ ok: true }` |
 
-> **`POST /auth/issue` mints tokens for any `subject` with no authentication.** It exists for SSO callbacks and server-to-server issuance. In production either disable it (`paths` / `controller: false`, or don't mount the router) or put your own guard in front of it. See [Security](./security.md#gate-post-authissue).
+> **`POST /auth/issue` signs a token for ANY `subject`.** It is **not registered** unless `enableIssue: true`. Enabling it without `authorizeIssue` throws `JWT_AUTH_ISSUE_UNAUTHORIZED_CONFIG` at construction. A false hook returns `403` `{ error: { code: "ISSUE_FORBIDDEN", message } }`. Caller `claims` are dropped unless listed in `allowedIssueClaims` (default `[]`). See [Security](./security.md#protect-post-issue).
+
+```ts
+createJwtAuthRouter({
+  jwtAuth,
+  enableIssue: true,
+  authorizeIssue: (req) => req.headers["x-service-key"] === process.env.SERVICE_KEY,
+  allowedIssueClaims: ["plan"],
+});
+```
 
 Notes that matter in practice:
 
@@ -125,6 +134,7 @@ Validation inside the actions, before core is reached:
 | Situation | `code` | Status |
 | --- | --- | --- |
 | `issue` without a string `subject` | `INVALID_BODY` | `400` |
+| `issue` when `authorizeIssue` returns false | `ISSUE_FORBIDDEN` | `403` |
 | `login` without `username` / `password` | `INVALID_BODY` | `400` |
 | `change-password` without both password fields | `INVALID_BODY` | `400` |
 | `revokeSession` with no `sessionId` in body or path | `INVALID_BODY` | `400` |
@@ -160,7 +170,7 @@ const response = await actions.login({
 // response: { status, body, headers?, cookies?, clearCookies? }
 ```
 
-The full set: `issue`, `login`, `changePassword`, `refresh`, `logout`, `logoutAll`, `listSessions`, `revokeSession`. Individual factories (`createLoginAction`, `createRefreshAction`, …) are exported too when you want to mount a subset.
+The default set is `login`, `changePassword`, `refresh`, `logout`, `logoutAll`, `listSessions`, `revokeSession`. `issue` is included only when `enableIssue: true` (and `authorizeIssue` is set). Individual factories (`createLoginAction`, `createIssueAction`, …) are exported too when you want to mount a subset. `createIssueAction` always requires `authorizeIssue`.
 
 Cookies come back as descriptors, not headers. Serialize them with the exported helpers:
 
@@ -203,7 +213,7 @@ Router paths are configurable when your product uses different URLs:
 createJwtAuthRouter({
   jwtAuth,
   paths: {
-    issue: "/issue",                       // POST
+    issue: "/issue",                       // POST, only when enableIssue: true
     login: "/sign-in",                     // POST
     changePassword: "/change-password",    // POST
     refresh: "/refresh",                   // POST
@@ -215,7 +225,7 @@ createJwtAuthRouter({
 });
 ```
 
-Omit `paths` and you get the defaults from the [route table](#route-table). Mount only what you need by not using the router at all and wiring individual actions instead — the usual reason is skipping `/issue`.
+Omit `paths` and you get the defaults from the [route table](#route-table). `/issue` stays unmounted unless `enableIssue: true`. When enabled, `paths.issue` still renames the route.
 
 ## Protecting your own routes
 
@@ -293,7 +303,7 @@ export class AppModule {}
 export class AppModule {}
 ```
 
-The module registers `JwtAuthController` (fixed `auth` prefix, same eight routes), provides `JwtAuthGuard`, and exports two tokens:
+The module registers `JwtAuthController` (fixed `auth` prefix; `/issue` only when `enableIssue: true`), provides `JwtAuthGuard`, and exports two tokens:
 
 | Export | What it is |
 | --- | --- |
@@ -301,7 +311,15 @@ The module registers `JwtAuthController` (fixed `auth` prefix, same eight routes
 | `JWT_AUTH_REST_CONFIG` | the `RestAuthConfig`, if you build extra actions |
 | `JwtAuthGuard` | `CanActivate` that verifies Bearer tokens and sets `req.auth` |
 
-Pass `controller: false` to skip the built-in routes and expose your own — useful when you need custom paths, extra validation, or a gate on `/auth/issue`.
+Pass `controller: false` to skip the built-in routes and expose your own. To mount `/auth/issue`:
+
+```ts
+JwtAuthModule.register({
+  jwtAuth,
+  enableIssue: true,
+  authorizeIssue: (req) => req.headers.get("x-service-key") === process.env.SERVICE_KEY,
+});
+```
 
 ```ts
 import { Controller, Get, Inject, Req, UseGuards } from "@nestjs/common";

@@ -92,7 +92,7 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 export const db = drizzle(pool);
 
 export const jwtAuth = createJwtAuth({
-  accessSecret: process.env.JWT_ACCESS_SECRET!, // ≥ 16 chars
+  accessSecret: process.env.JWT_ACCESS_SECRET!, // ≥ 32 chars
   store: createDrizzleRefreshTokenStore({
     dialect: "pgsql",
     db,
@@ -161,7 +161,7 @@ Routes mounted at `/auth`:
 | POST | `/auth/logout` | Revoke current refresh |
 | POST | `/auth/logout-all` | Revoke all sessions |
 | POST | `/auth/change-password` | Authenticated password change |
-| POST | `/auth/issue` | Admin/issue without password |
+| POST | `/auth/issue` | Opt-in only (`enableIssue` + `authorizeIssue`); signs ANY subject |
 | GET | `/auth/sessions` | Data-grid session list |
 | DELETE | `/auth/sessions/:sessionId` | Revoke one device |
 
@@ -274,7 +274,7 @@ Integration tests: sqlite Drizzle + `dialect: "sqlite"` mirrors production query
 
 ## 8. Security checklist
 
-- [ ] `JWT_ACCESS_SECRET` ≥ 16 characters, rotated via env/secrets manager
+- [ ] `JWT_ACCESS_SECRET` ≥ 32 characters, rotated via env/secrets manager
 - [ ] FK from credentials/refresh → `users.id`
 - [ ] HTTPS in production; `Secure` cookie if using cookie transport
 - [ ] Rate-limit `/auth/login`

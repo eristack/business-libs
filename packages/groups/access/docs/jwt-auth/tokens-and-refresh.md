@@ -47,7 +47,7 @@ const tokens = await auth.issueTokens({
 
 Omitting `familyId` (the normal case) starts a **new family** — a new device/session. Pass one only when you are deliberately continuing an existing login, e.g. re-issuing after a claim change without logging the device out.
 
-> **`issueTokens` performs no authentication whatsoever.** It mints credentials for whatever subject you name. Anything that can call it can impersonate any user, which is why the REST `POST /auth/issue` route must be gated by your app in production — see [Security](./security.md#gate-post-authissue).
+> **`issueTokens` performs no authentication whatsoever.** It mints credentials for whatever subject you name. Anything that can call it can impersonate any user. REST `POST /auth/issue` is off unless `enableIssue: true` and `authorizeIssue` is set — see [Security](./security.md#protect-post-issue).
 
 What happens internally:
 
@@ -202,7 +202,7 @@ For most ERP-style apps, thin tokens plus a cached permission lookup is the safe
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `accessSecret` | *required* | `string` of **≥ 16 characters**, or a `Uint8Array` key. Shorter strings throw `ConfigurationError`. |
+| `accessSecret` | *required* | `string` of **≥ 32 characters**, or a `Uint8Array` key. Shorter values throw `ConfigurationError` unless `allowWeakSecret: true`. |
 | `accessTokenTtl` | `"15m"` | Duration string or ms |
 | `refreshTokenTtl` | `"30d"` | Duration string or ms |
 | `issuer` | `undefined` | Sets `iss` and requires it on verify |
@@ -236,7 +236,7 @@ import { createMemoryRefreshTokenStore } from "@eristack/access/jwt-auth/testing
 
 let now = new Date("2026-01-01T00:00:00Z");
 const auth = createJwtAuth({
-  accessSecret: "test-secret-at-least-16",
+  accessSecret: "test-access-secret-min-32-chars!!",
   store: createMemoryRefreshTokenStore(),
   clock: { now: () => now },
   accessTokenTtl: "1m",

@@ -74,7 +74,7 @@ import {
 } from "@eristack/access/jwt-auth/testing";
 
 const auth = createJwtAuth({
-  accessSecret: appConfig.jwtAccessSecret, // ≥ 16 characters
+  accessSecret: appConfig.jwtAccessSecret, // ≥ 32 characters
   store: createMemoryRefreshTokenStore(),
   credentials: createMemoryCredentialStore(),
 });

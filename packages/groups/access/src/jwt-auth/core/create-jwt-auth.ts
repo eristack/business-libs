@@ -44,9 +44,23 @@ function toSecretKey(secret: string | Uint8Array): Uint8Array {
   return secret;
 }
 
+const MIN_ACCESS_SECRET_LENGTH = 32;
+
+function accessSecretLength(secret: string | Uint8Array): number {
+  return typeof secret === "string" ? secret.length : secret.byteLength;
+}
+
 export function createJwtAuth(config: JwtAuthConfig): JwtAuth {
-  if (!config.accessSecret || (typeof config.accessSecret === "string" && config.accessSecret.length < 16)) {
-    throw new ConfigurationError("accessSecret must be at least 16 characters");
+  if (!config.accessSecret) {
+    throw new ConfigurationError("accessSecret is required");
+  }
+  if (
+    !config.allowWeakSecret &&
+    accessSecretLength(config.accessSecret) < MIN_ACCESS_SECRET_LENGTH
+  ) {
+    throw new ConfigurationError(
+      `accessSecret must be at least ${MIN_ACCESS_SECRET_LENGTH} characters`,
+    );
   }
   if (!config.store) {
     throw new ConfigurationError("store is required");

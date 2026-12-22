@@ -12,7 +12,7 @@ import { createJwtAuthRouter } from "../../src/jwt-auth/express/index.js";
 
 function createTestApp() {
   const jwtAuth = createJwtAuth({
-    accessSecret: "test-secret-at-least-16-chars",
+    accessSecret: "test-access-secret-min-32-chars!!",
     store: createMemoryRefreshTokenStore(),
     credentials: createMemoryCredentialStore(),
   });

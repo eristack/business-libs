@@ -39,7 +39,7 @@ Both adapters use **`createRestActions`** — same handlers, same status codes.
 | `POST` | `/auth/logout` | same | same |
 | `POST` | `/auth/logout-all` | same | same |
 | `POST` | `/auth/change-password` | same | same |
-| `POST` | `/auth/issue` | same | same |
+| `POST` | `/auth/issue` | only with `enableIssue: true` + `authorizeIssue` | same |
 | `GET` | `/auth/sessions` | same | same |
 | `DELETE` | `/auth/sessions/:sessionId` | same | same |
 

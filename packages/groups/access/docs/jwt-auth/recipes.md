@@ -32,7 +32,7 @@ const tokens = await auth.issueTokens({
 });
 ```
 
-> **Gate `POST /issue`.** Anyone who can hit an unauthenticated issue endpoint can mint sessions for any subject. See [Security](./security.md).
+> **`POST /issue` is off by default.** It signs a token for ANY subject. Enable only with `enableIssue: true` and `authorizeIssue`. See [Security](./security.md).
 
 ## SPA with body refresh
 

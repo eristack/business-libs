@@ -13,7 +13,7 @@ import {
 
 function createHarness(withCredentials = false) {
   const jwtAuth = createJwtAuth({
-    accessSecret: "test-secret-at-least-16-chars",
+    accessSecret: "test-access-secret-min-32-chars!!",
     store: createMemoryRefreshTokenStore(),
     ...(withCredentials
       ? { credentials: createMemoryCredentialStore() }
@@ -28,22 +28,18 @@ function createHarness(withCredentials = false) {
 
 describe("rest actions", () => {
   it("issues and refreshes tokens through headless actions", async () => {
-    const { actions } = createHarness();
+    const { jwtAuth, actions } = createHarness();
 
-    const issued = await actions.issue({
-      headers: { get: () => null },
-      body: { subject: "user-1", claims: { plan: "pro" } },
+    const issued = await jwtAuth.issueTokens({
+      subject: "user-1",
+      claims: { plan: "pro" },
     });
 
-    expect(issued.status).toBe(201);
-    const issuedBody = issued.body as {
-      accessToken: string;
-      refreshToken: string;
-    };
+    expect(issued.accessToken).toBeTruthy();
 
     const refreshed = await actions.refresh({
       headers: { get: () => null },
-      body: { refreshToken: issuedBody.refreshToken },
+      body: { refreshToken: issued.refreshToken },
     });
 
     expect(refreshed.status).toBe(200);
@@ -51,12 +47,9 @@ describe("rest actions", () => {
   });
 
   it("requireAuth accepts bearer tokens", async () => {
-    const { jwtAuth, actions } = createHarness();
-    const issued = await actions.issue({
-      headers: { get: () => null },
-      body: { subject: "user-1" },
-    });
-    const accessToken = (issued.body as { accessToken: string }).accessToken;
+    const { jwtAuth } = createHarness();
+    const issued = await jwtAuth.issueTokens({ subject: "user-1" });
+    const accessToken = issued.accessToken;
     const requireAuth = createRequireAuth({ jwtAuth });
 
     const ok = await requireAuth({
@@ -75,15 +68,12 @@ describe("rest actions", () => {
   });
 
   it("lists and revokes sessions with access token", async () => {
-    const { actions } = createHarness();
-    const issued = await actions.issue({
-      headers: { get: () => null },
-      body: { subject: "user-1" },
-    });
-    const body = issued.body as {
-      accessToken: string;
-      refreshToken: string;
-      sessionId: string;
+    const { jwtAuth, actions } = createHarness();
+    const issued = await jwtAuth.issueTokens({ subject: "user-1" });
+    const body = {
+      accessToken: issued.accessToken,
+      refreshToken: issued.refreshToken,
+      sessionId: issued.sessionId,
     };
 
     const listed = await actions.listSessions({
@@ -122,12 +112,9 @@ describe("rest actions", () => {
   });
 
   it("logout clears the refresh token", async () => {
-    const { actions } = createHarness();
-    const issued = await actions.issue({
-      headers: { get: () => null },
-      body: { subject: "user-1" },
-    });
-    const refreshToken = (issued.body as { refreshToken: string }).refreshToken;
+    const { jwtAuth, actions } = createHarness();
+    const issued = await jwtAuth.issueTokens({ subject: "user-1" });
+    const refreshToken = issued.refreshToken;
 
     const logout = await actions.logout({
       headers: { get: () => null },

@@ -156,8 +156,12 @@ export type DurationInput =
   | `${number}${"ms" | "s" | "m" | "h" | "d"}`;
 
 export interface JwtAuthConfig {
-  /** Symmetric secret for HS256 access tokens. */
+  /** Symmetric secret for HS256 access tokens. Must be at least 32 characters unless `allowWeakSecret` is true. */
   accessSecret: string | Uint8Array;
+  /**
+   * Allow `accessSecret` shorter than 32 characters. Tests only — never enable in production.
+   */
+  allowWeakSecret?: boolean;
   accessTokenTtl?: DurationInput;
   refreshTokenTtl?: DurationInput;
   store: RefreshTokenStore;

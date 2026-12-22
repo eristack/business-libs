@@ -15,7 +15,7 @@ import {
 
 function createAuth(credentials = false) {
   return createJwtAuth({
-    accessSecret: "test-secret-at-least-16-chars",
+    accessSecret: "test-access-secret-min-32-chars!!",
     accessTokenTtl: "15m",
     refreshTokenTtl: "7d",
     store: createMemoryRefreshTokenStore(),

@@ -244,7 +244,7 @@ import {
 
 // unit tests — no database at all
 const auth = createJwtAuth({
-  accessSecret: "test-secret-at-least-16",
+  accessSecret: "test-access-secret-min-32-chars!!",
   store: createMemoryRefreshTokenStore(),
   credentials: createMemoryCredentialStore(),
   clock: { now: () => frozenNow },

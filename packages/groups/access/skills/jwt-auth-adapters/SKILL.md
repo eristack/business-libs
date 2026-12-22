@@ -93,7 +93,21 @@ const actions = createRestActions({
 
 // POST /auth/login, POST /auth/change-password
 // GET /auth/sessions + DELETE /auth/sessions/:sessionId (Bearer access)
+// POST /auth/issue is OFF by default — it signs a token for ANY subject.
 JwtAuthModule.register({ jwtAuth: auth });
+
+// Only if you must expose HTTP issue:
+// createJwtAuthRouter({
+//   jwtAuth: auth,
+//   enableIssue: true,
+//   authorizeIssue: (req) => req.headers["x-service-key"] === process.env.SERVICE_KEY,
+// });
+// JwtAuthModule.register({
+//   jwtAuth: auth,
+//   enableIssue: true,
+//   authorizeIssue: (req) => req.headers.get("x-service-key") === process.env.SERVICE_KEY,
+// });
+// allowedIssueClaims defaults to [] (caller claims dropped unless listed).
 ```
 
 Express/Nest only map req/res onto `/rest`. Business rules stay in core.

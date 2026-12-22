@@ -16,9 +16,12 @@ export function createJwtAuthRestRoutes(
     revokeSession: string;
   },
   actions: JwtAuthActions,
+  enableIssue = false,
 ) {
   return [
-    { method: "POST" as const, path: joinRoutePath(base, paths.issue), name: "jwt-auth.issue", handler: (req: Parameters<JwtAuthActions["issue"]>[0]) => actions.issue(req) },
+    ...(enableIssue && actions.issue
+      ? [{ method: "POST" as const, path: joinRoutePath(base, paths.issue), name: "jwt-auth.issue", handler: (req: Parameters<NonNullable<JwtAuthActions["issue"]>>[0]) => actions.issue!(req) }]
+      : []),
     { method: "POST" as const, path: joinRoutePath(base, paths.login), name: "jwt-auth.login", handler: (req: Parameters<JwtAuthActions["login"]>[0]) => actions.login(req) },
     { method: "POST" as const, path: joinRoutePath(base, paths.changePassword), name: "jwt-auth.change-password", handler: (req: Parameters<JwtAuthActions["changePassword"]>[0]) => actions.changePassword(req) },
     { method: "POST" as const, path: joinRoutePath(base, paths.refresh), name: "jwt-auth.refresh", handler: (req: Parameters<JwtAuthActions["refresh"]>[0]) => actions.refresh(req) },

@@ -42,7 +42,10 @@ export function registerJwtAuthBackseat(
     revokeSession: options.paths?.revokeSession ?? "/sessions/:sessionId",
   };
 
-  registerRestLikeRoutes(api, createJwtAuthRestRoutes(base, paths, actions));
+  registerRestLikeRoutes(
+    api,
+    createJwtAuthRestRoutes(base, paths, actions, options.enableIssue === true),
+  );
 }
 
 export { createBackseatCredentialStore } from "./credential-store.js";

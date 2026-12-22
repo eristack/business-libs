@@ -40,11 +40,27 @@ export interface RestResponse<T = unknown> {
 
 export type RefreshTokenTransport = "body" | "cookie" | "body-or-cookie";
 
+export type AuthorizeIssue = (
+  req: RestRequest,
+) => boolean | Promise<boolean>;
+
 export interface RestAuthConfig {
   jwtAuth: JwtAuth;
   refreshTokenTransport?: RefreshTokenTransport;
   refreshCookieName?: string;
   refreshCookie?: Omit<SetCookieOptions, "name" | "value" | "expires" | "maxAgeSeconds">;
+  /**
+   * Mount `POST /issue`. Default false. `issue` signs tokens for ANY subject.
+   * When true, `authorizeIssue` is required.
+   */
+  enableIssue?: boolean;
+  /** Required when `enableIssue` is true. Return false to reject with 403. */
+  authorizeIssue?: AuthorizeIssue;
+  /**
+   * Caller-supplied claim keys copied onto issued tokens. Default `[]` drops every
+   * caller claim. Unlisted keys are ignored.
+   */
+  allowedIssueClaims?: string[];
 }
 
 export interface IssueActionBody {

@@ -12,10 +12,15 @@ export {
 export { createRequireAuth } from "./middleware.js";
 export type { RequireAuthResult, RequireAuthResultErr, RequireAuthResultOk } from "./middleware.js";
 export { serializeClearCookie, serializeSetCookie } from "./cookies.js";
-export { toErrorResponse } from "./errors.js";
+export {
+  assertIssueConfig,
+  JwtAuthIssueUnauthorizedConfigError,
+  toErrorResponse,
+} from "./errors.js";
 export type {
   AuthContext,
   AuthSessionBody,
+  AuthorizeIssue,
   ChangePasswordActionBody,
   IssueActionBody,
   LoginActionBody,

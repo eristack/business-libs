@@ -1,5 +1,9 @@
-import type { TokenPair } from "../core/types.js";
-import { toErrorResponse } from "./errors.js";
+import type { JwtClaims, TokenPair } from "../core/types.js";
+import {
+  assertIssueConfig,
+  JwtAuthIssueUnauthorizedConfigError,
+  toErrorResponse,
+} from "./errors.js";
 import type {
   AuthSessionBody,
   ChangePasswordActionBody,
@@ -89,11 +93,62 @@ function includeRefreshInBody(config: RestAuthConfig): boolean {
   return mode === "body" || mode === "body-or-cookie";
 }
 
+function withIndexedHeaders(req: RestRequest): RestRequest {
+  const get = (name: string) => req.headers.get(name);
+  const headers = new Proxy(
+    { get } as RestRequest["headers"] & Record<string, string | undefined>,
+    {
+      get(target, prop, receiver) {
+        if (prop === "get") return get;
+        if (typeof prop === "string") {
+          return get(prop) ?? undefined;
+        }
+        return Reflect.get(target, prop, receiver);
+      },
+    },
+  );
+  return { ...req, headers };
+}
+
+function pickAllowedIssueClaims(
+  claims: unknown,
+  allowed: string[] | undefined,
+): JwtClaims | undefined {
+  if (!claims || typeof claims !== "object" || Array.isArray(claims)) {
+    return undefined;
+  }
+  const allow = new Set(allowed ?? []);
+  if (allow.size === 0) return undefined;
+  const picked: JwtClaims = {};
+  for (const [key, value] of Object.entries(claims as Record<string, unknown>)) {
+    if (allow.has(key)) picked[key] = value;
+  }
+  return Object.keys(picked).length > 0 ? picked : undefined;
+}
+
 export function createIssueAction(config: RestAuthConfig) {
+  if (typeof config.authorizeIssue !== "function") {
+    throw new JwtAuthIssueUnauthorizedConfigError();
+  }
+  const authorizeIssue = config.authorizeIssue;
+
   return async (
     req: RestRequest,
   ): Promise<RestResponse<TokenPairBody | ReturnType<typeof toErrorResponse>["body"]>> => {
     try {
+      const allowed = await authorizeIssue(withIndexedHeaders(req));
+      if (!allowed) {
+        return {
+          status: 403,
+          body: {
+            error: {
+              code: "ISSUE_FORBIDDEN",
+              message: "Issue is not authorized",
+            },
+          },
+        };
+      }
+
       const body = readBodyObject(req) as Partial<IssueActionBody>;
       if (typeof body.subject !== "string" || !body.subject) {
         return {
@@ -109,7 +164,7 @@ export function createIssueAction(config: RestAuthConfig) {
 
       const pair = await config.jwtAuth.issueTokens({
         subject: body.subject,
-        claims: body.claims,
+        claims: pickAllowedIssueClaims(body.claims, config.allowedIssueClaims),
       });
 
       const response: RestResponse<TokenPairBody> = {
@@ -424,8 +479,9 @@ export function createRevokeSessionAction(config: RestAuthConfig) {
 }
 
 export function createRestActions(config: RestAuthConfig) {
+  assertIssueConfig(config);
   return {
-    issue: createIssueAction(config),
+    ...(config.enableIssue ? { issue: createIssueAction(config) } : {}),
     login: createLoginAction(config),
     changePassword: createChangePasswordAction(config),
     refresh: createRefreshAction(config),

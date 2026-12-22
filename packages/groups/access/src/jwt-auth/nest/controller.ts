@@ -12,6 +12,7 @@ import {
 } from "@nestjs/common";
 import type { Request, Response } from "express";
 import {
+  createIssueAction,
   createRestActions,
   serializeClearCookie,
   serializeSetCookie,
@@ -89,15 +90,6 @@ export class JwtAuthController {
     this.actions = createRestActions(config);
   }
 
-  @Post("issue")
-  async issue(
-    @Req() req: Request,
-    @Res() res: Response,
-    @Body() body: unknown,
-  ): Promise<void> {
-    applyRestResponse(res, await this.actions.issue(toRestRequest(req, body)));
-  }
-
   @Post("login")
   async login(
     @Req() req: Request,
@@ -166,5 +158,39 @@ export class JwtAuthController {
       res,
       await this.actions.revokeSession(toRestRequest(req, body, { sessionId })),
     );
+  }
+}
+
+@Controller("auth")
+export class JwtAuthIssueController {
+  private readonly enabled: boolean;
+  private readonly issueAction:
+    | ReturnType<typeof createIssueAction>
+    | undefined;
+
+  constructor(@Inject(JWT_AUTH_REST_CONFIG) config: RestAuthConfig) {
+    this.enabled = config.enableIssue === true;
+    this.issueAction = this.enabled ? createIssueAction(config) : undefined;
+  }
+
+  @Post("issue")
+  async issue(
+    @Req() req: Request,
+    @Res() res: Response,
+    @Body() body: unknown,
+  ): Promise<void> {
+    if (!this.enabled || !this.issueAction) {
+      applyRestResponse(res, {
+        status: 404,
+        body: {
+          error: {
+            code: "NOT_FOUND",
+            message: "Not found",
+          },
+        },
+      });
+      return;
+    }
+    applyRestResponse(res, await this.issueAction(toRestRequest(req, body)));
   }
 }

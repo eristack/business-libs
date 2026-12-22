@@ -10,13 +10,31 @@ Ship these checks before production. The library gives you rotation and hashing;
 
 ## Protect `POST /issue`
 
-`issueTokens` / `POST /issue` mint a full session for any `subject` you pass. That is correct for SSO callbacks and server-side login handlers. It is catastrophic if left open on the public internet.
+`issueTokens` / `POST /issue` mint a full session for **any** `subject` you pass. The HTTP route is **off by default**. Anyone who can call an enabled, unauthenticated issue endpoint can take over any account.
+
+Enable it only with `enableIssue: true` **and** `authorizeIssue`. Caller-supplied `claims` are dropped unless listed in `allowedIssueClaims` (default `[]`).
+
+```ts
+// Express
+app.use("/auth", createJwtAuthRouter({
+  jwtAuth,
+  enableIssue: true,
+  authorizeIssue: (req) => req.headers["x-service-key"] === process.env.SERVICE_KEY,
+}));
+
+// Nest
+JwtAuthModule.register({
+  jwtAuth,
+  enableIssue: true,
+  authorizeIssue: (req) => req.headers.get("x-service-key") === process.env.SERVICE_KEY,
+});
+```
 
 | Environment | Guidance |
 | --- | --- |
-| Password app | Prefer `POST /login` only; omit or admin-gate `/issue` |
+| Password app | Leave `/issue` off; use `POST /login` |
 | SSO callback | Call `issueTokens` in your callback after verifying the IdP assertion |
-| Dev / demos | Open `/issue` is fine; do not copy that into prod routes |
+| Server-to-server | `enableIssue: true` plus a service-key (or equivalent) `authorizeIssue` |
 
 ## Refresh token reuse
 
@@ -31,7 +49,7 @@ Treat reuse as theft of a leaked refresh token (or a race after logout). Force a
 ## Access secret
 
 - HS256 only.
-- `accessSecret` must be **≥ 16 characters** (`ConfigurationError` otherwise).
+- `accessSecret` must be **≥ 32 characters** (`ConfigurationError` otherwise). Tests may pass `allowWeakSecret: true`.
 - Store it in a secret manager; never commit it; rotate with a deliberate cutover plan (short access TTL limits blast radius).
 
 ## Cookies
@@ -80,8 +98,8 @@ await auth.revokeAllForSubject(subject);
 
 ## Checklist
 
-- [ ] `/issue` gated or removed in production password apps
-- [ ] Access secret ≥ 16 chars, from a secret store
+- [ ] `/issue` left off, or enabled only with `authorizeIssue`
+- [ ] Access secret ≥ 32 chars, from a secret store
 - [ ] Refresh transport chosen (body vs cookie) with CSRF considered
 - [ ] Reuse → 401 → force re-login in the client
 - [ ] Password change policy includes `revokeAllForSubject` if required

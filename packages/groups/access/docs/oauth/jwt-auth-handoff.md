@@ -12,7 +12,7 @@ OAuth consumer  →  profile (provider + sub)
        →  SPA stores access + refresh (jwt-auth client)
 ```
 
-Never call `issueTokens` on unverified callbacks. Gate `POST /auth/issue` in production — see [jwt-auth security](/docs/jwt-auth/security).
+Never call `issueTokens` on unverified callbacks. Prefer `issueTokens` in the callback over exposing `POST /auth/issue`. If you enable the route, set `enableIssue: true` and `authorizeIssue` — see [jwt-auth security](/docs/jwt-auth/security).
 
 IdP tokens (`result.tokens.accessToken`) are for **calling the IdP** or offline Google APIs — not your ERP API. Your API continues to use **jwt-auth** access JWTs.
 

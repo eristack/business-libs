@@ -34,9 +34,11 @@ export function createJwtAuthRouter(options: ExpressJwtAuthRouterOptions): Route
 
   const router = Router();
 
-  router.post(paths.issue, async (req, res) => {
-    applyRestResponse(res, await actions.issue(toRestRequest(req)));
-  });
+  if (options.enableIssue) {
+    router.post(paths.issue, async (req, res) => {
+      applyRestResponse(res, await actions.issue!(toRestRequest(req)));
+    });
+  }
 
   router.post(paths.login, async (req, res) => {
     applyRestResponse(res, await actions.login(toRestRequest(req)));

@@ -25,7 +25,7 @@ Frontend-first **fake backend** in the browser — store + router + **your** con
 ## When not to use
 
 - Production persistence → Drizzle + Postgres
-- Auth → `@eristack/access/jwt-auth`
+- Auth → `@eristack/access/jwt-auth`. `registerJwtAuthBackseat` does **not** mount `POST /auth/issue` unless `enableIssue: true` and `authorizeIssue` are set — that route signs a token for ANY subject.
 - Rigid CRUD-only assumption → use custom controllers for workflows
 
 ## Package map

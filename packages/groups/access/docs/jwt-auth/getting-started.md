@@ -54,7 +54,7 @@ const auth = createJwtAuth({
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `accessSecret` | *required* | `string` (≥ 16 characters) or `Uint8Array` key for HS256 |
+| `accessSecret` | *required* | `string` (≥ 32 characters) or `Uint8Array` key for HS256. Tests may set `allowWeakSecret: true`. |
 | `store` | *required* | `RefreshTokenStore` — memory for tests, Drizzle in production |
 | `credentials` | `undefined` | `CredentialStore`; required for `login` / `registerCredentials` / `changePassword` |
 | `accessTokenTtl` | `"15m"` | `"30s"`, `"15m"`, `"2h"`, `"7d"`, or milliseconds |
@@ -191,7 +191,7 @@ app.use(express.json());
 app.use("/auth", createJwtAuthRouter({ jwtAuth: auth, refreshTokenTransport: "body" }));
 ```
 
-That single mount gives you `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/logout-all`, `/auth/change-password`, `/auth/issue`, `GET /auth/sessions`, and `DELETE /auth/sessions/:sessionId`. The full route table lives in [HTTP adapters](./http.md).
+That single mount gives you `POST /auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/logout-all`, `/auth/change-password`, `GET /auth/sessions`, and `DELETE /auth/sessions/:sessionId`. `POST /auth/issue` is **off by default** because it signs a token for ANY subject; enable it only with `enableIssue: true` and `authorizeIssue`. The full route table lives in [HTTP adapters](./http.md).
 
 ## Whole-app wiring
 
