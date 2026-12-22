@@ -708,5 +708,338 @@
         }
       }
     }
-  ]
+  ],
+  "sets": {
+    "pairwise": {
+      "cells": [
+        {
+          "id": "pw-accounting-inventory",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "accounting",
+              "inventory"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-acc-inv",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "costing": "fifo"
+          }
+        },
+        {
+          "id": "pw-accounting-payments",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "accounting",
+              "payments"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-acc-pay",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "pw-accounting-messaging",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "accounting",
+              "messaging"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-acc-msg",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "pw-accounting-files",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "accounting",
+              "files"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-acc-files",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "pw-inventory-payments",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "inventory",
+              "payments"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-inv-pay",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "costing": "fifo"
+          }
+        },
+        {
+          "id": "pw-inventory-messaging",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "inventory",
+              "messaging"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-inv-msg",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "costing": "fifo"
+          }
+        },
+        {
+          "id": "pw-inventory-files",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "inventory",
+              "files"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-inv-files",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "costing": "fifo"
+          }
+        },
+        {
+          "id": "pw-payments-messaging",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "payments",
+              "messaging"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-pay-msg",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "pw-payments-files",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "payments",
+              "files"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-pay-files",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "pw-messaging-files",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "messaging",
+              "files"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-msg-files",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "pw-all-modules",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents",
+              "accounting",
+              "inventory",
+              "payments",
+              "messaging",
+              "files"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "pw-all",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "costing": "fifo"
+          }
+        }
+      ]
+    }
+  }
 }

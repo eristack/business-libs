@@ -60,6 +60,8 @@ export async function findDocumentById(db: any, id: string) {
   return rows[0] ?? null;
 }
 
+// @eristack:documents-helpers
+
 export async function findDocumentByIdempotencyKey(db: any, idempotencyKey: string) {
   const rows = await db
     .select()

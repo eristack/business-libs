@@ -35,12 +35,12 @@ describe("golden accounting express drizzle", () => {
     expect(tree["packages/db/src/schema.ts"]).toContain("createHashChainedLedgerTables");
     expect(tree["packages/db/src/schema.ts"]).toContain("gl_accounts");
     expect(tree["packages/db/src/schema.ts"]).toContain('sqliteText("id").primaryKey()');
-    expect(tree["apps/api/src/app.ts"]).toContain('"/documents/:id/post"');
-    expect(tree["apps/api/src/app.ts"]).toContain("Idempotency-Key");
-    expect(tree["apps/api/src/app.ts"]).toContain("expectedVersion");
-    expect(tree["apps/api/src/app.ts"]).toContain("/ledger/accounts/:id/snapshot");
-    expect(tree["apps/api/src/app.ts"]).toContain("/ledger/verify");
-    expect(tree["apps/api/src/app.ts"]).toContain("assertPostingPeriodOpen");
+    expect(tree["apps/api/src/accounting-http.ts"]).toContain('"/documents/:id/post"');
+    expect(tree["apps/api/src/accounting-http.ts"]).toContain("Idempotency-Key");
+    expect(tree["apps/api/src/accounting-http.ts"]).toContain("expectedVersion");
+    expect(tree["apps/api/src/accounting-http.ts"]).toContain("/ledger/accounts/:id/snapshot");
+    expect(tree["apps/api/src/accounting-http.ts"]).toContain("/ledger/verify");
+    expect(tree["apps/api/src/accounting-http.ts"]).toContain("assertPostingPeriodOpen");
     expect(tree["packages/domain/src/accounting.ts"]).toContain("assertPeriodOpen");
     expect(tree["packages/domain/src/accounting.ts"]).toContain("buildBalancedPostingPair");
     expect(tree["packages/domain/src/accounting.ts"]).toContain("Money.sum");

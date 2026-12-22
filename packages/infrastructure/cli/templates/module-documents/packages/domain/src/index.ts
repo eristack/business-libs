@@ -12,3 +12,4 @@ export type {
   DocumentLineInput,
   DocumentStore,
 } from "./documents.js";
+// @eristack:domain-exports

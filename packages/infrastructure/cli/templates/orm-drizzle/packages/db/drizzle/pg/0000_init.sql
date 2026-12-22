@@ -45,6 +45,7 @@ CREATE TABLE "app_documents" (
 	"status" text NOT NULL,
 	"version" integer DEFAULT 1 NOT NULL,
 	"idempotency_key" text NOT NULL,
+	-- @eristack:document-columns
 	CONSTRAINT "app_documents_number_unique" UNIQUE("number"),
 	CONSTRAINT "app_documents_idempotency_key_unique" UNIQUE("idempotency_key")
 );
@@ -142,3 +143,4 @@ CREATE TABLE "app_users" (
 CREATE UNIQUE INDEX "doc_number_sequences_format_period_scope_uidx" ON "doc_number_sequences" USING btree ("format_id","period_key","scope");--> statement-breakpoint
 CREATE UNIQUE INDEX "idempotency_records_key_uq" ON "idempotency_records" USING btree ("storage_key");--> statement-breakpoint
 CREATE UNIQUE INDEX "outbox_idem_uq" ON "outbox_messages" USING btree ("idempotency_key");
+-- @eristack:module-sql

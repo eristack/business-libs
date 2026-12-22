@@ -80,6 +80,56 @@ describe("matrix cells", () => {
     expect(() => loadMatrixSet("phase2", { answersPath })).toThrow(/Unknown matrix set/);
   });
 
+  it("loads the pairwise module combination cells", () => {
+    const doc = loadMatrixSet("pairwise", { answersPath });
+    expect(doc.cells.map((cell: { id: string }) => cell.id)).toEqual([
+      "pw-accounting-inventory",
+      "pw-accounting-payments",
+      "pw-accounting-messaging",
+      "pw-accounting-files",
+      "pw-inventory-payments",
+      "pw-inventory-messaging",
+      "pw-inventory-files",
+      "pw-payments-messaging",
+      "pw-payments-files",
+      "pw-messaging-files",
+      "pw-all-modules",
+    ]);
+    const optional = ["accounting", "inventory", "payments", "messaging", "files"] as const;
+    const covered = new Set<string>();
+    for (const cell of doc.cells as Array<{
+      doctorAfterHttp?: boolean;
+      answers: { http: string; orm: string; modules: string[]; costing?: string };
+    }>) {
+      expect(cell.answers.http).toBe("express");
+      expect(cell.answers.orm).toBe("drizzle");
+      expect(cell.answers.modules).toContain("documents");
+      expect(cell.doctorAfterHttp).toBe(true);
+      if (cell.answers.modules.includes("inventory")) {
+        expect(cell.answers.costing).toBe("fifo");
+      }
+      const present = optional.filter((name) => cell.answers.modules.includes(name));
+      for (let i = 0; i < present.length; i += 1) {
+        for (let j = i + 1; j < present.length; j += 1) {
+          covered.add(`${present[i]}+${present[j]}`);
+        }
+      }
+    }
+    for (let i = 0; i < optional.length; i += 1) {
+      for (let j = i + 1; j < optional.length; j += 1) {
+        expect(covered.has(`${optional[i]}+${optional[j]}`)).toBe(true);
+      }
+    }
+    expect(doc.cells[10]?.answers.modules).toEqual([
+      "documents",
+      "accounting",
+      "inventory",
+      "payments",
+      "messaging",
+      "files",
+    ]);
+  });
+
   it("parses --set, --cell, and --json", () => {
     expect(parseMatrixArgs(["--set", "phase1", "--cell", "p1-express-drizzle-node", "--json"])).toEqual({
       set: "phase1",

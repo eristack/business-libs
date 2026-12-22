@@ -32,10 +32,10 @@ describe("golden messaging express drizzle", () => {
     const files = fileList(tree);
     expect(files).toContain("packages/domain/src/messaging.ts");
     expect(tree["packages/db/src/schema.ts"]).toContain("createCommsTables");
-    expect(tree["apps/api/src/app.ts"]).toContain("createMemoryCommsDriver");
-    expect(tree["apps/api/src/app.ts"]).toContain("createDrizzleCommsStore");
-    expect(tree["apps/api/src/app.ts"]).toContain("/outbox/deliver");
-    expect(tree["apps/api/src/app.ts"]).toContain("DOCUMENT_PUBLISHED_MESSAGE_TYPE");
+    expect(tree["apps/api/src/messaging-http.ts"]).toContain("createMemoryCommsDriver");
+    expect(tree["apps/api/src/messaging-http.ts"]).toContain("createDrizzleCommsStore");
+    expect(tree["apps/api/src/messaging-http.ts"]).toContain("/outbox/deliver");
+    expect(tree["apps/api/src/messaging-http.ts"]).toContain("DOCUMENT_PUBLISHED_MESSAGE_TYPE");
     expect(tree["packages/domain/src/messaging.ts"]).toContain("email.document.published");
     expect(tree["packages/domain/src/messaging.ts"]).toContain("escapeHtml: true");
     expect(tree["AGENTS.md"]).toContain(

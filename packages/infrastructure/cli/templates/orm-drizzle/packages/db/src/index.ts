@@ -19,3 +19,4 @@ export {
   listDocumentLines,
   patchDocumentRow,
 } from "./documents.js";
+// @eristack:db-exports

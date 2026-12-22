@@ -794,10 +794,12 @@ export async function runMessagingHttpFlow(baseUrl: string): Promise<void> {
   }
   const items = (messages.json as { items?: Array<Record<string, unknown>> }).items;
   if (!Array.isArray(items)) fail("GET /comms/messages did not return items");
-  if (items.length !== 1) {
-    fail(`Deliver twice expected one delivery-log row, got ${items.length}`);
+  const publishedTo = `${customerId}@example.com`;
+  const publishedRows = items.filter((row) => row.to === publishedTo);
+  if (publishedRows.length !== 1) {
+    fail(`Deliver twice expected one delivery-log row, got ${publishedRows.length}`);
   }
-  const metadata = items[0]?.metadata as { html?: string } | undefined;
+  const metadata = publishedRows[0]?.metadata as { html?: string } | undefined;
   const html = typeof metadata?.html === "string" ? metadata.html : "";
   if (!html.includes("Acme &lt;script&gt;alert(1)&lt;/script&gt; &amp; Co")) {
     fail(`Template vars were not escaped, html=${html.slice(0, 200)}`);
@@ -868,7 +870,11 @@ export async function runFilesHttpFlow(baseUrl: string): Promise<void> {
 
   const attached = await requestJson(`${baseUrl}/documents/${document.id}/attachment`, {
     method: "POST",
-    headers: { "content-type": "application/json", ...auth },
+    headers: {
+      "content-type": "application/json",
+      "Idempotency-Key": "smoke-files-attach-1",
+      ...auth,
+    },
     body: JSON.stringify({ fileId: session.fileId }),
   });
   if (attached.status !== 200) {

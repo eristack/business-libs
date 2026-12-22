@@ -125,7 +125,7 @@ describe("add plan", () => {
     const current = composeAnswers(minimal);
     const { planned } = planCapability(current, "accounting");
     expect(planned.addedLayers).toEqual(["module-accounting"]);
-    expect(planned.tree["apps/api/src/app.ts"]).toContain("createFinancialLedger");
+    expect(planned.tree["apps/api/src/accounting-http.ts"]).toContain("createFinancialLedger");
     expect(planned.tree["packages/domain/src/accounting.ts"]).toContain("invoicePostingPairs");
     expect(planned.tree["eristack.json"]).toContain("accounting");
   });

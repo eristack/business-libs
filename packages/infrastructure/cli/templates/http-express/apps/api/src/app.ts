@@ -66,6 +66,7 @@ import {
 } from "@{{project.name}}/db";
 import { mapDomainError, requireEnv, sendError } from "./errors.js";
 // @eristack:imports
+// @eristack:module-imports
 
 export type AppDeps = {
   boot: AppDatabaseBoot;
@@ -133,6 +134,7 @@ export async function createApp(deps: AppDeps): Promise<Express> {
   const pbac = createDocumentPbac();
   const requireAuth = createExpressRequireAuth({ jwtAuth });
   const authLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
+  // @eristack:module-boot
 
   const health = createHealthRegistry();
   health.registerCheck("database", async () => {
@@ -151,6 +153,7 @@ export async function createApp(deps: AppDeps): Promise<Express> {
   const app = express();
   // @eristack:http-middleware
   app.use(createLoggerMiddleware({ logger }));
+  // @eristack:module-middleware
   app.use(express.json());
   app.get("/health", healthHandlers.liveness);
   app.get("/health/live", healthHandlers.liveness);
@@ -198,6 +201,8 @@ export async function createApp(deps: AppDeps): Promise<Express> {
     next();
   });
   app.use("/auth", createJwtAuthRouter({ jwtAuth, refreshTokenTransport: "body" }));
+
+  // @eristack:module-routes-early
 
   app.get(
     "/documents",
@@ -273,7 +278,9 @@ export async function createApp(deps: AppDeps): Promise<Express> {
       return;
     }
     const lines = await listDocumentLines(db, row.id);
-    res.json({ ...row, lines });
+    const body: Record<string, unknown> = { ...row, lines };
+    // @eristack:document-get
+    res.json(body);
   });
 
   app.post(
@@ -390,14 +397,20 @@ export async function createApp(deps: AppDeps): Promise<Express> {
           document: asDocument({ ...current, lines }),
         });
       }
-      const updated = await patchDocumentRow(db, {
-        id: current.id,
-        expectedVersion,
-        status: typeof req.body?.status === "string" ? req.body.status : undefined,
+      const nextStatus =
+        typeof req.body?.status === "string" ? req.body.status : undefined;
+      const updated = await withTransaction(db, dialect, async (tx) => {
+        const patched = await patchDocumentRow(tx, {
+          id: current.id,
+          expectedVersion,
+          status: nextStatus,
+        });
+        if (!patched) {
+          throw new ConflictVersionError();
+        }
+        // @eristack:document-patched
+        return patched;
       });
-      if (!updated) {
-        throw new ConflictVersionError();
-      }
       await epoch.bump("documents");
       const nextLines = await listDocumentLines(db, updated.id);
       res.json({ ...updated, lines: nextLines });
@@ -412,6 +425,8 @@ export async function createApp(deps: AppDeps): Promise<Express> {
       }
     }
   });
+
+  // @eristack:module-routes
 
   app.use(
     (

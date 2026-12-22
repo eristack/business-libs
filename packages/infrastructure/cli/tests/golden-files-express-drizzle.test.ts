@@ -33,12 +33,12 @@ describe("golden files express drizzle", () => {
     expect(files).toContain("packages/domain/src/files.ts");
     expect(tree["packages/db/src/schema.ts"]).toContain("createFileManagerTables");
     expect(tree["packages/db/schema/app.schema.ts"]).toContain("attachmentRef");
-    expect(tree["apps/api/src/app.ts"]).toContain("createMemoryStorageDriver");
-    expect(tree["apps/api/src/app.ts"]).toContain("createStubPdfDriver");
-    expect(tree["apps/api/src/app.ts"]).toContain("createPdfRenderer");
-    expect(tree["apps/api/src/app.ts"]).toContain("/documents/export.csv");
-    expect(tree["apps/api/src/app.ts"]).toContain("/documents/:id/pdf");
-    expect(tree["apps/api/src/app.ts"]).toContain("workbookFromRows");
+    expect(tree["apps/api/src/files-http.ts"]).toContain("createMemoryStorageDriver");
+    expect(tree["apps/api/src/files-http.ts"]).toContain("createStubPdfDriver");
+    expect(tree["apps/api/src/files-http.ts"]).toContain("createPdfRenderer");
+    expect(tree["apps/api/src/files-http.ts"]).toContain("/documents/export.csv");
+    expect(tree["apps/api/src/files-http.ts"]).toContain("/documents/:id/pdf");
+    expect(tree["apps/api/src/files-http.ts"]).toContain("workbookFromRows");
     expect(tree["AGENTS.md"]).toContain(
       "pnpm exec intent load @eristack/files#file-manager-core",
     );

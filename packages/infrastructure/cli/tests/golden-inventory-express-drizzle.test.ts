@@ -37,12 +37,12 @@ describe("golden inventory express drizzle", () => {
     expect(tree["packages/db/src/schema.ts"]).toContain("createValuationLayerTables");
     expect(tree["packages/db/src/schema.ts"]).toContain("inv_items");
     expect(tree["packages/db/src/schema.ts"]).toContain('sqliteText("id").primaryKey()');
-    expect(tree["apps/api/src/app.ts"]).toContain('"/inventory/receipts"');
-    expect(tree["apps/api/src/app.ts"]).toContain('"/inventory/issues"');
-    expect(tree["apps/api/src/app.ts"]).toContain("Idempotency-Key");
-    expect(tree["apps/api/src/app.ts"]).toContain("/inventory/on-hand");
-    expect(tree["apps/api/src/app.ts"]).toContain("/inventory/valuation");
-    expect(tree["apps/api/src/app.ts"]).toContain("/inventory/verify");
+    expect(tree["apps/api/src/inventory-http.ts"]).toContain('"/inventory/receipts"');
+    expect(tree["apps/api/src/inventory-http.ts"]).toContain('"/inventory/issues"');
+    expect(tree["apps/api/src/inventory-http.ts"]).toContain("Idempotency-Key");
+    expect(tree["apps/api/src/inventory-http.ts"]).toContain("/inventory/on-hand");
+    expect(tree["apps/api/src/inventory-http.ts"]).toContain("/inventory/valuation");
+    expect(tree["apps/api/src/inventory-http.ts"]).toContain("/inventory/verify");
     expect(tree["packages/domain/src/inventory.ts"]).toContain('COSTING_METHOD = "fifo"');
     expect(tree["packages/domain/src/inventory.ts"]).toContain("locationIdFromParts");
     expect(tree["packages/domain/src/inventory.ts"]).toContain("convertUom");

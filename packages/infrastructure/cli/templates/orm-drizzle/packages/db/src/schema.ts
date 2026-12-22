@@ -25,6 +25,7 @@ import {
   createPgsqlAppTables,
   createSqliteAppTables,
 } from "./generated/drizzle/app.generated.js";
+// @eristack:schema-imports
 
 export const dialect = resolveAppDbDialect();
 
@@ -69,16 +70,20 @@ function createPgsqlDocumentLines() {
   });
 }
 
+// @eristack:schema-factories
+
 function createSqliteSchema() {
   const appTables = createSqliteAppTables();
   const rbac = createRbacTables("sqlite");
   const epoch = createEpochTables("sqlite");
   const idempotency = createIdempotencyTables("sqlite");
   const outbox = createOutboxTables("sqlite");
+  // @eristack:schema-sqlite-setup
   return {
     users: appTables.users,
     documents: appTables.documents,
     documentLines: createSqliteDocumentLines(),
+    // @eristack:schema-sqlite-fields
     jwtAuthCredentials: createCredentialsTable("sqlite"),
     jwtAuthRefreshTokens: createRefreshTokenTable("sqlite"),
     rbac,
@@ -95,6 +100,7 @@ function createSqliteSchema() {
     epochCounters: epoch.counters,
     idempotencyRecords: idempotency.records,
     outboxMessages: outbox.messages,
+    // @eristack:schema-sqlite-extra
   };
 }
 
@@ -104,10 +110,12 @@ function createPgsqlSchema() {
   const epoch = createEpochTables("pgsql");
   const idempotency = createIdempotencyTables("pgsql");
   const outbox = createOutboxTables("pgsql");
+  // @eristack:schema-pgsql-setup
   return {
     users: appTables.users,
     documents: appTables.documents,
     documentLines: createPgsqlDocumentLines(),
+    // @eristack:schema-pgsql-fields
     jwtAuthCredentials: createCredentialsTable("pgsql"),
     jwtAuthRefreshTokens: createRefreshTokenTable("pgsql"),
     rbac,
@@ -124,6 +132,7 @@ function createPgsqlSchema() {
     epochCounters: epoch.counters,
     idempotencyRecords: idempotency.records,
     outboxMessages: outbox.messages,
+    // @eristack:schema-pgsql-extra
   };
 }
 
@@ -156,6 +165,7 @@ export const rbacSubjectPermissions = rbac.subjectPermissions;
 export const epochCounters = epoch.counters;
 export const idempotencyRecords = idempotency.records;
 export const outboxMessages = outbox.messages;
+// @eristack:schema-exports
 
 export const appSchema = {
   users,
@@ -177,4 +187,5 @@ export const appSchema = {
   epochCounters,
   idempotencyRecords,
   outboxMessages,
+  // @eristack:schema-app
 };

@@ -34,11 +34,11 @@ describe("golden payments express drizzle", () => {
     expect(files).toContain("packages/db/src/payments.ts");
     expect(tree["packages/db/src/schema.ts"]).toContain("createPaymentManagerTables");
     expect(tree["packages/db/src/schema.ts"]).toContain("document_settlements");
-    expect(tree["apps/api/src/app.ts"]).toContain('"/documents/:id/payments"');
-    expect(tree["apps/api/src/app.ts"]).toContain("Idempotency-Key");
-    expect(tree["apps/api/src/app.ts"]).toContain("/payments/webhooks/:gateway");
-    expect(tree["apps/api/src/app.ts"]).toContain("createStubPaymentDriver");
-    expect(tree["apps/api/src/app.ts"]).toContain("handleWebhook");
+    expect(tree["apps/api/src/payments-http.ts"]).toContain('"/documents/:id/payments"');
+    expect(tree["apps/api/src/payments-http.ts"]).toContain("Idempotency-Key");
+    expect(tree["apps/api/src/payments-http.ts"]).toContain("/payments/webhooks/:gateway");
+    expect(tree["apps/api/src/payments-http.ts"]).toContain("createStubPaymentDriver");
+    expect(tree["apps/api/src/payments-http.ts"]).toContain("handleWebhook");
     expect(tree["packages/domain/src/payments.ts"]).toContain("outstandingByCurrency");
     expect(tree["packages/domain/src/payments.ts"]).toContain("Money.of");
     expect(tree["packages/domain/src/payments.ts"]).not.toMatch(/Number\(/);

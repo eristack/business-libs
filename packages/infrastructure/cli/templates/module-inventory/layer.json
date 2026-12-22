@@ -1,6 +1,10 @@
 {
   "id": "module-inventory",
-  "requires": ["module-documents", "http-express", "orm-drizzle"],
+  "requires": [
+    "module-documents",
+    "http-express",
+    "orm-drizzle"
+  ],
   "conflicts": [],
   "deps": {},
   "scripts": {},
@@ -10,6 +14,96 @@
       "file": "AGENTS.md",
       "marker": "<!-- @eristack:skills -->",
       "insert": "```bash\npnpm exec intent load @eristack/business#stock-movement-core\npnpm exec intent load @eristack/business#stock-movement-adapters\npnpm exec intent load @eristack/business#valuations-core\npnpm exec intent load @eristack/business#valuations-adapters\npnpm exec intent load @eristack/business#hash-chained-ledger-core\npnpm exec intent load @eristack/primitives#uom-core\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-imports",
+      "insert": "import { registerInventoryRoutes } from \"./inventory-http.js\";"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes",
+      "insert": "  registerInventoryRoutes(app, { db, dialect, requireAuth, idempotencyGuard, epoch });"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createHashChainedLedgerTables as createStockLedgerTables } from \"@eristack/business/stock-movement/drizzle\";\nimport { createValuationLayerTables } from \"@eristack/business/valuations/drizzle\";"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-factories",
+      "insert": "function createSqliteInvItems() {\n  return sqliteTable(\"inv_items\", {\n    id: sqliteText(\"id\").primaryKey(),\n    name: sqliteText(\"name\").notNull(),\n    uom: sqliteText(\"uom\").notNull(),\n    standardUnitCost: sqliteText(\"standard_unit_cost\"),\n  });\n}\n\nfunction createPgsqlInvItems() {\n  return pgTable(\"inv_items\", {\n    id: pgText(\"id\").primaryKey(),\n    name: pgText(\"name\").notNull(),\n    uom: pgText(\"uom\").notNull(),\n    standardUnitCost: pgText(\"standard_unit_cost\"),\n  });\n}\n\nfunction createSqliteInvLocations() {\n  return sqliteTable(\"inv_locations\", {\n    id: sqliteText(\"id\").primaryKey(),\n    warehouseId: sqliteText(\"warehouse_id\").notNull(),\n    binId: sqliteText(\"bin_id\"),\n    locationId: sqliteText(\"location_id\").notNull(),\n  });\n}\n\nfunction createPgsqlInvLocations() {\n  return pgTable(\"inv_locations\", {\n    id: pgText(\"id\").primaryKey(),\n    warehouseId: pgText(\"warehouse_id\").notNull(),\n    binId: pgText(\"bin_id\"),\n    locationId: pgText(\"location_id\").notNull(),\n  });\n}\n\nfunction createSqliteInvReceipts() {\n  return sqliteTable(\"inv_receipts\", {\n    id: entityIdColumn(\"sqlite\", \"id\").primaryKey(),\n    itemId: sqliteText(\"item_id\").notNull(),\n    locationRowId: sqliteText(\"location_row_id\").notNull(),\n    lotId: sqliteText(\"lot_id\").notNull(),\n    qty: sqliteText(\"qty\").notNull(),\n    unit: sqliteText(\"unit\").notNull(),\n    qtyBase: sqliteText(\"qty_base\").notNull(),\n    unitCost: sqliteText(\"unit_cost\").notNull(),\n    currency: sqliteText(\"currency\").notNull(),\n    expiresAt: sqliteText(\"expires_at\"),\n    receivedAt: sqliteText(\"received_at\").notNull(),\n    idempotencyKey: sqliteText(\"idempotency_key\").notNull().unique(),\n  });\n}\n\nfunction createPgsqlInvReceipts() {\n  return pgTable(\"inv_receipts\", {\n    id: entityIdColumn(\"pgsql\", \"id\").primaryKey(),\n    itemId: pgText(\"item_id\").notNull(),\n    locationRowId: pgText(\"location_row_id\").notNull(),\n    lotId: pgText(\"lot_id\").notNull(),\n    qty: pgText(\"qty\").notNull(),\n    unit: pgText(\"unit\").notNull(),\n    qtyBase: pgText(\"qty_base\").notNull(),\n    unitCost: pgText(\"unit_cost\").notNull(),\n    currency: pgVarchar(\"currency\", { length: 16 }).notNull(),\n    expiresAt: pgText(\"expires_at\"),\n    receivedAt: pgText(\"received_at\").notNull(),\n    idempotencyKey: pgText(\"idempotency_key\").notNull().unique(),\n  });\n}\n\nfunction createSqliteInvIssues() {\n  return sqliteTable(\"inv_issues\", {\n    id: entityIdColumn(\"sqlite\", \"id\").primaryKey(),\n    itemId: sqliteText(\"item_id\").notNull(),\n    locationRowId: sqliteText(\"location_row_id\").notNull(),\n    lotId: sqliteText(\"lot_id\").notNull(),\n    qty: sqliteText(\"qty\").notNull(),\n    unit: sqliteText(\"unit\").notNull(),\n    qtyBase: sqliteText(\"qty_base\").notNull(),\n    currency: sqliteText(\"currency\").notNull(),\n    totalCost: sqliteText(\"total_cost\").notNull(),\n    idempotencyKey: sqliteText(\"idempotency_key\").notNull().unique(),\n  });\n}\n\nfunction createPgsqlInvIssues() {\n  return pgTable(\"inv_issues\", {\n    id: entityIdColumn(\"pgsql\", \"id\").primaryKey(),\n    itemId: pgText(\"item_id\").notNull(),\n    locationRowId: pgText(\"location_row_id\").notNull(),\n    lotId: pgText(\"lot_id\").notNull(),\n    qty: pgText(\"qty\").notNull(),\n    unit: pgText(\"unit\").notNull(),\n    qtyBase: pgText(\"qty_base\").notNull(),\n    currency: pgVarchar(\"currency\", { length: 16 }).notNull(),\n    totalCost: pgText(\"total_cost\").notNull(),\n    idempotencyKey: pgText(\"idempotency_key\").notNull().unique(),\n  });\n}"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const stockLedger = createStockLedgerTables(\"sqlite\", \"stock\");\n  const valuationLedger = createStockLedgerTables(\"sqlite\", \"val\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-fields",
+      "insert": "    invItems: createSqliteInvItems(),\n    invLocations: createSqliteInvLocations(),\n    invReceipts: createSqliteInvReceipts(),\n    invIssues: createSqliteInvIssues(),\n    stockLedger,\n    valuationLedger,\n    valuationLayers: createValuationLayerTables(\"sqlite\"),"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-extra",
+      "insert": "    stockEntries: stockLedger.entries,\n    stockSnapshots: stockLedger.snapshots,\n    valEntries: valuationLedger.entries,\n    valSnapshots: valuationLedger.snapshots,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const stockLedger = createStockLedgerTables(\"pgsql\", \"stock\");\n  const valuationLedger = createStockLedgerTables(\"pgsql\", \"val\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-fields",
+      "insert": "    invItems: createPgsqlInvItems(),\n    invLocations: createPgsqlInvLocations(),\n    invReceipts: createPgsqlInvReceipts(),\n    invIssues: createPgsqlInvIssues(),\n    stockLedger,\n    valuationLedger,\n    valuationLayers: createValuationLayerTables(\"pgsql\"),"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-extra",
+      "insert": "    stockEntries: stockLedger.entries,\n    stockSnapshots: stockLedger.snapshots,\n    valEntries: valuationLedger.entries,\n    valSnapshots: valuationLedger.snapshots, // pgsql"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const invItems = runtimeSchema.invItems as typeof sqliteSchema.invItems;\nexport const invLocations =\n  runtimeSchema.invLocations as typeof sqliteSchema.invLocations;\nexport const invReceipts =\n  runtimeSchema.invReceipts as typeof sqliteSchema.invReceipts;\nexport const invIssues = runtimeSchema.invIssues as typeof sqliteSchema.invIssues;\nexport const stockLedgerTables =\n  runtimeSchema.stockLedger as typeof sqliteSchema.stockLedger;\nexport const valuationLedgerTables =\n  runtimeSchema.valuationLedger as typeof sqliteSchema.valuationLedger;\nexport const valuationLayers =\n  runtimeSchema.valuationLayers as typeof sqliteSchema.valuationLayers;\nexport const stockEntries = stockLedgerTables.entries;\nexport const stockSnapshots = stockLedgerTables.snapshots;\nexport const valEntries = valuationLedgerTables.entries;\nexport const valSnapshots = valuationLedgerTables.snapshots;"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  invItems,\n  invLocations,\n  invReceipts,\n  invIssues,\n  stockEntries,\n  stockSnapshots,\n  valEntries,\n  valSnapshots,\n  valuationLayers,"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export {\n  invIssues,\n  invItems,\n  invLocations,\n  invReceipts,\n  stockLedgerTables,\n  valuationLayers,\n  valuationLedgerTables,\n} from \"./schema.js\";\nexport {\n  findIssueByIdempotencyKey,\n  findItemById,\n  findLocationById,\n  findReceiptByIdempotencyKey,\n  insertIssue,\n  insertItem,\n  insertLocation,\n  insertReceipt,\n} from \"./inventory.js\";"
+    },
+    {
+      "file": "packages/domain/src/index.ts",
+      "marker": "// @eristack:domain-exports",
+      "insert": "export {\n  COSTING_METHOD,\n  COSTING_METHODS,\n  EXPECTED_MATRIX_ISSUE_COST,\n  InsufficientStockError,\n  InventoryValidationError,\n  MATRIX_ISSUE_QTY,\n  MATRIX_RECEIPTS,\n  assertQtyAvailable,\n  inventoryLocationId,\n  isInsufficientStockMessage,\n  issueCostForMethod,\n  onHandFromLayers,\n  qtyInBaseUnit,\n  valuationKey,\n} from \"./inventory.js\";\nexport type { CostingReceipt, InventoryItem } from \"./inventory.js\";"
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-imports",
+      "insert": "import {\n  InsufficientStockError,\n  InventoryValidationError,\n  isInsufficientStockMessage,\n} from \"@{{project.name}}/domain\";"
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-maps",
+      "insert": "if (error instanceof InsufficientStockError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }\n  if (error instanceof InventoryValidationError) {\n    sendError(res, 400, error.code, error.message);\n    return true;\n  }\n  if (error instanceof Error && isInsufficientStockMessage(error.message)) {\n    sendError(res, 409, \"BUSINESS_POLICY_DENIED\", error.message);\n    return true;\n  }"
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"inv_items\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"uom\" text NOT NULL,\n\t\"standard_unit_cost\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"inv_locations\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"warehouse_id\" text NOT NULL,\n\t\"bin_id\" text,\n\t\"location_id\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"inv_receipts\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"item_id\" text NOT NULL,\n\t\"location_row_id\" text NOT NULL,\n\t\"lot_id\" text NOT NULL,\n\t\"qty\" text NOT NULL,\n\t\"unit\" text NOT NULL,\n\t\"qty_base\" text NOT NULL,\n\t\"unit_cost\" text NOT NULL,\n\t\"currency\" varchar(16) NOT NULL,\n\t\"expires_at\" text,\n\t\"received_at\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\tCONSTRAINT \"inv_receipts_idempotency_key_unique\" UNIQUE(\"idempotency_key\")\n);\n--> statement-breakpoint\nCREATE TABLE \"inv_issues\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"item_id\" text NOT NULL,\n\t\"location_row_id\" text NOT NULL,\n\t\"lot_id\" text NOT NULL,\n\t\"qty\" text NOT NULL,\n\t\"unit\" text NOT NULL,\n\t\"qty_base\" text NOT NULL,\n\t\"currency\" varchar(16) NOT NULL,\n\t\"total_cost\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\tCONSTRAINT \"inv_issues_idempotency_key_unique\" UNIQUE(\"idempotency_key\")\n);\n--> statement-breakpoint\nCREATE TABLE \"stock_entries\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"chain_id\" text NOT NULL,\n\t\"sequence\" integer NOT NULL,\n\t\"opening_balance\" text NOT NULL,\n\t\"in_amount\" text NOT NULL,\n\t\"out_amount\" text NOT NULL,\n\t\"adjustment\" text NOT NULL,\n\t\"closing_balance\" text NOT NULL,\n\t\"entry_type\" text NOT NULL,\n\t\"entry_type_id\" text NOT NULL,\n\t\"occurred_at\" text NOT NULL,\n\t\"prev_hash\" text,\n\t\"entry_hash\" text NOT NULL,\n\t\"meta_json\" text,\n\t\"idempotency_key\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"stock_snapshots\" (\n\t\"chain_id\" text PRIMARY KEY NOT NULL,\n\t\"sequence\" integer NOT NULL,\n\t\"balance\" text NOT NULL,\n\t\"entry_hash\" text NOT NULL,\n\t\"updated_at\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"val_entries\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"chain_id\" text NOT NULL,\n\t\"sequence\" integer NOT NULL,\n\t\"opening_balance\" text NOT NULL,\n\t\"in_amount\" text NOT NULL,\n\t\"out_amount\" text NOT NULL,\n\t\"adjustment\" text NOT NULL,\n\t\"closing_balance\" text NOT NULL,\n\t\"entry_type\" text NOT NULL,\n\t\"entry_type_id\" text NOT NULL,\n\t\"occurred_at\" text NOT NULL,\n\t\"prev_hash\" text,\n\t\"entry_hash\" text NOT NULL,\n\t\"meta_json\" text,\n\t\"idempotency_key\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"val_snapshots\" (\n\t\"chain_id\" text PRIMARY KEY NOT NULL,\n\t\"sequence\" integer NOT NULL,\n\t\"balance\" text NOT NULL,\n\t\"entry_hash\" text NOT NULL,\n\t\"updated_at\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"val_cost_layers\" (\n\t\"key_id\" text NOT NULL,\n\t\"id\" uuid NOT NULL,\n\t\"qty\" text NOT NULL,\n\t\"unit_cost_amount\" numeric,\n\t\"currency\" varchar(16) NOT NULL,\n\t\"received_at\" text NOT NULL,\n\t\"expires_at\" text,\n\t\"sort\" integer NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"stock_entries_chain_seq_uq\" ON \"stock_entries\" USING btree (\"chain_id\",\"sequence\");--> statement-breakpoint\nCREATE UNIQUE INDEX \"stock_entries_idem_uq\" ON \"stock_entries\" USING btree (\"chain_id\",\"idempotency_key\");--> statement-breakpoint\nCREATE UNIQUE INDEX \"val_entries_chain_seq_uq\" ON \"val_entries\" USING btree (\"chain_id\",\"sequence\");--> statement-breakpoint\nCREATE UNIQUE INDEX \"val_entries_idem_uq\" ON \"val_entries\" USING btree (\"chain_id\",\"idempotency_key\");"
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `inv_items` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`name` text NOT NULL,\n\t`uom` text NOT NULL,\n\t`standard_unit_cost` text\n);\n--> statement-breakpoint\nCREATE TABLE `inv_locations` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`warehouse_id` text NOT NULL,\n\t`bin_id` text,\n\t`location_id` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `inv_receipts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`item_id` text NOT NULL,\n\t`location_row_id` text NOT NULL,\n\t`lot_id` text NOT NULL,\n\t`qty` text NOT NULL,\n\t`unit` text NOT NULL,\n\t`qty_base` text NOT NULL,\n\t`unit_cost` text NOT NULL,\n\t`currency` text NOT NULL,\n\t`expires_at` text,\n\t`received_at` text NOT NULL,\n\t`idempotency_key` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `inv_receipts_idempotency_key_unique` ON `inv_receipts` (`idempotency_key`);--> statement-breakpoint\nCREATE TABLE `inv_issues` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`item_id` text NOT NULL,\n\t`location_row_id` text NOT NULL,\n\t`lot_id` text NOT NULL,\n\t`qty` text NOT NULL,\n\t`unit` text NOT NULL,\n\t`qty_base` text NOT NULL,\n\t`currency` text NOT NULL,\n\t`total_cost` text NOT NULL,\n\t`idempotency_key` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `inv_issues_idempotency_key_unique` ON `inv_issues` (`idempotency_key`);--> statement-breakpoint\nCREATE TABLE `stock_entries` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`chain_id` text NOT NULL,\n\t`sequence` integer NOT NULL,\n\t`opening_balance` text NOT NULL,\n\t`in_amount` text NOT NULL,\n\t`out_amount` text NOT NULL,\n\t`adjustment` text NOT NULL,\n\t`closing_balance` text NOT NULL,\n\t`entry_type` text NOT NULL,\n\t`entry_type_id` text NOT NULL,\n\t`occurred_at` text NOT NULL,\n\t`prev_hash` text,\n\t`entry_hash` text NOT NULL,\n\t`meta_json` text,\n\t`idempotency_key` text\n);\n--> statement-breakpoint\nCREATE TABLE `stock_snapshots` (\n\t`chain_id` text PRIMARY KEY NOT NULL,\n\t`sequence` integer NOT NULL,\n\t`balance` text NOT NULL,\n\t`entry_hash` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `stock_entries_chain_seq_uq` ON `stock_entries` (`chain_id`,`sequence`);--> statement-breakpoint\nCREATE UNIQUE INDEX `stock_entries_idem_uq` ON `stock_entries` (`chain_id`,`idempotency_key`);--> statement-breakpoint\nCREATE TABLE `val_entries` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`chain_id` text NOT NULL,\n\t`sequence` integer NOT NULL,\n\t`opening_balance` text NOT NULL,\n\t`in_amount` text NOT NULL,\n\t`out_amount` text NOT NULL,\n\t`adjustment` text NOT NULL,\n\t`closing_balance` text NOT NULL,\n\t`entry_type` text NOT NULL,\n\t`entry_type_id` text NOT NULL,\n\t`occurred_at` text NOT NULL,\n\t`prev_hash` text,\n\t`entry_hash` text NOT NULL,\n\t`meta_json` text,\n\t`idempotency_key` text\n);\n--> statement-breakpoint\nCREATE TABLE `val_snapshots` (\n\t`chain_id` text PRIMARY KEY NOT NULL,\n\t`sequence` integer NOT NULL,\n\t`balance` text NOT NULL,\n\t`entry_hash` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `val_entries_chain_seq_uq` ON `val_entries` (`chain_id`,`sequence`);--> statement-breakpoint\nCREATE UNIQUE INDEX `val_entries_idem_uq` ON `val_entries` (`chain_id`,`idempotency_key`);--> statement-breakpoint\nCREATE TABLE `val_cost_layers` (\n\t`key_id` text NOT NULL,\n\t`id` text NOT NULL,\n\t`qty` text NOT NULL,\n\t`unit_cost_amount` text,\n\t`currency` text NOT NULL,\n\t`received_at` text NOT NULL,\n\t`expires_at` text,\n\t`sort` integer NOT NULL\n);"
     }
   ]
 }

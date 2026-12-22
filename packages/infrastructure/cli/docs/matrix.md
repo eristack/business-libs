@@ -1,17 +1,19 @@
 ---
 title: Matrix
-description: How the phase 1 CI matrix generates, installs, typechecks, and boots each offered answer cell, and how to run the same script locally.
+description: How the CLI CI matrix generates, installs, typechecks, and boots each offered answer cell, and how to run the same script locally.
 ---
 
 # Matrix
 
-Phase 1 proves every offered combination by generating a real app, linking workspace `@eristack/*` packages, installing, checking schema, typechecking, testing, booting against Postgres, then hitting `/health`, login, and a multi-currency numbered document.
+The matrix proves every offered combination by generating a real app, linking workspace `@eristack/*` packages, installing, checking schema, typechecking, testing, booting against Postgres, then hitting `/health`, login, and a multi-currency numbered document.
 
-A combination that cannot pass this cell stays unoffered. Pairwise covering of later options waits until those layers exist.
+A combination that cannot pass this cell stays unoffered. An option is offered only after its CI cell is green.
 
 ## Cells
 
-Defined in `tests/matrix.answers.json`, set id `phase1`:
+Defined in `tests/matrix.answers.json`.
+
+Set id `phase1` (pull-request job):
 
 | id | answers |
 | --- | --- |
@@ -31,7 +33,23 @@ Defined in `tests/matrix.answers.json`, set id `phase1`:
 | `p2-react-backseat-first` | React + Backseat-first; boots web preview on the mock, then the API |
 | `p4-qa-react-express-drizzle` | React + `qa=playwright`; install Chromium, boot API and web, run the crawl spec |
 
-Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared answers: `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`.
+Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared answers: `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`. Phase 3 cells add one module at a time (`accounting`, `inventory`, `payments`, `messaging`, `files`).
+
+Set id `pairwise` (nightly job): Express + Drizzle cells that cover every pair among `accounting`, `inventory`, `payments`, `messaging`, and `files`, with `documents` always on, plus one cell with all six modules. Inventory cells use `costing=fifo`. Each pairwise cell runs the same generate / install / typecheck / test / migrate / boot / HTTP / doctor flow as the phase 1 cells.
+
+| id | modules |
+| --- | --- |
+| `pw-accounting-inventory` | documents, accounting, inventory |
+| `pw-accounting-payments` | documents, accounting, payments |
+| `pw-accounting-messaging` | documents, accounting, messaging |
+| `pw-accounting-files` | documents, accounting, files |
+| `pw-inventory-payments` | documents, inventory, payments |
+| `pw-inventory-messaging` | documents, inventory, messaging |
+| `pw-inventory-files` | documents, inventory, files |
+| `pw-payments-messaging` | documents, payments, messaging |
+| `pw-payments-files` | documents, payments, files |
+| `pw-messaging-files` | documents, messaging, files |
+| `pw-all-modules` | documents, accounting, inventory, payments, messaging, files |
 
 ## What one cell does
 
@@ -39,22 +57,25 @@ Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared ans
 2. `node dist/cli.js init <app> --answers answers.json --yes --json --no-install --no-git --link-workspace <repoRoot>`.
 3. `pnpm install --no-frozen-lockfile` inside the generated app. The generated `pnpm-workspace.yaml` keeps that install off the business-libs root lockfile. The first install writes `pnpm-lock.yaml` in the temp app.
 4. `pnpm schema:check`, `pnpm typecheck`, `pnpm test` with `APP_DB_DIALECT=sqlite`.
-5. Create Postgres database `eristack_cli_matrix`, then `drizzle-kit migrate --config drizzle.config.pgsql.ts` in `packages/db`.
+5. Create Postgres database `eristack_cli_matrix` (or `ERISTACK_MATRIX_DB`), then `drizzle-kit migrate --config drizzle.config.pgsql.ts` in `packages/db`.
 6. Boot the API: `pnpm --filter @<project>/api start` for `deploy=node`, or a small HTTP wrapper around the Vercel handler for `deploy=vercel`.
 7. `GET /health`, register, login, `POST /documents` with two currencies and an `Idempotency-Key`.
 8. React cells build and preview `apps/web`. When `qa=playwright`, the cell runs `pnpm exec playwright install chromium` in `apps/web`, then `playwright test qa/crawl.spec.ts`. If Chromium cannot be installed (offline), the cell still typechecks and runs `playwright test --list`.
+7. `GET /health`, register, login, `POST /documents` with two currencies and an `Idempotency-Key`. Module cells then run the matching accounting, inventory, payments, messaging, or files HTTP flow.
+8. Pairwise cells finish with `eristack doctor --json` and require zero errors.
 
 SQLite tests in the generated app do not replace the Postgres boot. Linking uses the workspace, not a registry publish. The script never runs `pnpm install` at the business-libs root.
 
 ## CI
 
-`.github/workflows/cli-matrix.yml` runs on pull requests that touch this package or the libraries the generated app imports, and on `workflow_dispatch`. The job starts Postgres 16, installs the workspace, builds `@eristack/access`, `@eristack/business`, `@eristack/cli`, `@eristack/drizzle`, `@eristack/iso-3166`, `@eristack/primitives`, `@eristack/runtime`, and `@eristack/schema`, then:
+`.github/workflows/cli-matrix.yml` runs the `phase1` set on pull requests that touch this package or the libraries the generated app imports, and on `workflow_dispatch`. A nightly schedule runs the `pairwise` set. Each job starts Postgres 16, installs the workspace, builds `@eristack/access`, `@eristack/business`, `@eristack/cli`, `@eristack/drizzle`, `@eristack/files`, `@eristack/iso-3166`, `@eristack/messaging`, `@eristack/payments`, `@eristack/primitives`, `@eristack/runtime`, and `@eristack/schema`, then:
 
 ```bash
 node scripts/matrix.mjs --set phase1
+node scripts/matrix.mjs --set pairwise
 ```
 
-from `packages/infrastructure/cli`. `DATABASE_URL` points at the service database; the script rewrites the path to `eristack_cli_matrix`.
+from `packages/infrastructure/cli`. `DATABASE_URL` points at the service database; the script rewrites the path to `ERISTACK_MATRIX_DB` (default `eristack_cli_matrix`).
 
 ## Run locally
 
@@ -64,6 +85,7 @@ Postgres must accept connections. Default when `DATABASE_URL` is unset: `postgre
 pnpm --filter @eristack/cli build
 cd packages/infrastructure/cli
 node scripts/matrix.mjs --set phase1
+ERISTACK_MATRIX_DB=eristack_cli_combo node scripts/matrix.mjs --set pairwise
 ```
 
 One cell:
@@ -71,6 +93,7 @@ One cell:
 ```bash
 node scripts/matrix.mjs --set phase1 --cell p1-express-drizzle-node
 ERISTACK_MATRIX_DB=eristack_cli_qa node scripts/matrix.mjs --set phase1 --cell p4-qa-react-express-drizzle
+node scripts/matrix.mjs --set pairwise --cell pw-all-modules
 ```
 
 JSON result on stdout:
@@ -79,6 +102,6 @@ JSON result on stdout:
 node scripts/matrix.mjs --set phase1 --json
 ```
 
-`--help` prints `Usage: node scripts/matrix.mjs --set phase1 [--cell <id>] [--json]`.
+`--help` prints `Usage: node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]`.
 
 The human table lists each cell as `green` or `red` and ends with `n/n green`. Exit code is 0 only when every selected cell is green. Build `dist/cli.js` first; the script exits if that file is missing.

@@ -45,7 +45,7 @@ CREATE TABLE `app_documents` (
 	`currency` text NOT NULL,
 	`status` text NOT NULL,
 	`version` integer DEFAULT 1 NOT NULL,
-	`idempotency_key` text NOT NULL
+	`idempotency_key` text NOT NULL -- @eristack:document-columns
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `app_documents_number_unique` ON `app_documents` (`number`);--> statement-breakpoint
@@ -141,3 +141,4 @@ CREATE TABLE `app_users` (
 	`display_name` text NOT NULL,
 	`created_at` text NOT NULL
 );
+-- @eristack:module-sql

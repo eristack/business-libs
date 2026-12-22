@@ -10,7 +10,7 @@
  * business-libs root is never installed by this script.
  *
  * Usage:
- *   node scripts/matrix.mjs --set phase1 [--cell <id>] [--json]
+ *   node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]
  */
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -52,21 +52,22 @@ export function parseMatrixArgs(argv) {
 export function loadMatrixSet(setId, options = {}) {
   const file = options.answersPath ?? answersPath;
   const parsed = JSON.parse(readFileSync(file, "utf8"));
-  if (parsed.set !== setId) {
+  const cells =
+    parsed.set === setId
+      ? parsed.cells
+      : parsed.sets?.[setId]?.cells;
+  if (!Array.isArray(cells) || cells.length === 0) {
     throw new Error(`Unknown matrix set ${setId}`);
   }
-  if (!Array.isArray(parsed.cells) || parsed.cells.length === 0) {
-    throw new Error(`Matrix set ${setId} has no cells`);
-  }
   const ids = new Set();
-  for (const cell of parsed.cells) {
+  for (const cell of cells) {
     if (!cell?.id || !cell.answers) {
       throw new Error("Each matrix cell needs id and answers");
     }
     if (ids.has(cell.id)) throw new Error(`Duplicate matrix cell ${cell.id}`);
     ids.add(cell.id);
   }
-  return parsed;
+  return { set: setId, cells };
 }
 
 export function selectCells(doc, cellId) {
@@ -847,6 +848,23 @@ async function runCell(cell, databaseUrl, json) {
       }
     }
 
+    if (cell.doctorAfterHttp) {
+      mark("doctor");
+      const cliJs = path.join(cliRoot, "dist/cli.js");
+      const doctor = spawnSync(
+        process.execPath,
+        [cliJs, "doctor", "--cwd", appDir, "--json"],
+        { encoding: "utf8" },
+      );
+      if (doctor.status !== 0) {
+        throw new Error(`doctor failed\n${doctor.stdout}\n${doctor.stderr}`);
+      }
+      const report = JSON.parse(doctor.stdout);
+      if (report.errors !== 0) {
+        throw new Error(`doctor reported ${report.errors} errors`);
+      }
+    }
+
     if (active.answers.frontend === "react") {
       if (backseatFirst) {
         await runReactQaPass(active, appDir, pgEnv, json, {
@@ -910,7 +928,7 @@ export async function runMatrix(argv = process.argv.slice(2)) {
   const args = parseMatrixArgs(argv);
   if (args.help || !args.set) {
     const usage =
-      "Usage: node scripts/matrix.mjs --set phase1 [--cell <id>] [--json]\n";
+      "Usage: node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]\n";
     if (args.json) process.stdout.write(`${JSON.stringify({ error: usage.trim() })}\n`);
     else process.stderr.write(usage);
     return args.help ? 0 : 1;

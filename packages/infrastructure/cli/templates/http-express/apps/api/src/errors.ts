@@ -4,6 +4,7 @@ import { ForbiddenError } from "@eristack/access/rbac";
 import { StaleEpochError } from "@eristack/runtime/epoch";
 import { versionConflict } from "@eristack/runtime/store";
 import { ConflictVersionError } from "@{{project.name}}/domain";
+// @eristack:error-imports
 
 export function requireEnv(name: string): string {
   const value = process.env[name]?.trim();
@@ -56,5 +57,6 @@ export function mapDomainError(error: unknown, res: Response): boolean {
     sendError(res, 409, "STALE_EPOCH", error.message);
     return true;
   }
+  // @eristack:error-maps
   return false;
 }
