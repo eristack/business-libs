@@ -7,6 +7,7 @@ import type BetterSqlite3 from "better-sqlite3";
 import type { ColumnIR, TableIR, TableSetIR } from "../ir.js";
 import { drizzleDdl } from "../drizzle/drizzle-ddl.js";
 import { generatePrismaFragment, resolveModelName } from "../prisma/generate.js";
+import { buildPrismaRelationContext } from "../prisma/relations.js";
 import type { IdColumnImport } from "../drizzle/types.js";
 import { loadSqliteTablesFromIr } from "./drizzle-tables.js";
 import { prismaMigrateDiffScript, runPrisma } from "./prisma-cli.js";
@@ -17,6 +18,8 @@ export interface CompareSqliteInteropOptions {
   readonly modelNames?: Readonly<Record<string, string>>;
   readonly prismaCli?: string;
   readonly packageRoot?: string;
+  /** Other table sets of the same config (resolved); needed for cross-set foreign keys. */
+  readonly siblings?: readonly { readonly set: TableSetIR; readonly modelNames?: Readonly<Record<string, string>> }[];
 }
 
 export interface SqliteInteropReport {
@@ -276,8 +279,26 @@ export default defineConfig({
   };
 }
 
+interface ForeignKeyRow {
+  table: string;
+  from: string;
+  to: string;
+  on_update: string;
+  on_delete: string;
+}
+
+/** Foreign keys as SQLite reports them, in a stable order (SQLite has no constraint names). */
+function readForeignKeys(db: BetterSqlite3.Database, table: string): string[] {
+  const rows = db.prepare(`PRAGMA foreign_key_list("${table}")`).all() as ForeignKeyRow[];
+  return rows
+    .map((r) => `${r.from} -> ${r.table}.${r.to} on update ${r.on_update.toLowerCase()} on delete ${r.on_delete.toLowerCase()}`)
+    .sort();
+}
+
 function applyDdl(dbFile: string, ddl: string): BetterSqlite3.Database {
   const db = new Database(dbFile);
+  // Sample rows reference parents that do not exist; interop is about column encoding, not integrity.
+  db.pragma("foreign_keys = OFF");
   db.exec(ddl);
   return db;
 }
@@ -302,6 +323,7 @@ async function interopTable(
     const drizzleOnlyTables = { [tableKey]: drizzleTable };
     const drizzleDdlText = await drizzleDdl(drizzleOnlyTables as Record<string, unknown>, "sqlite");
     const sqliteDrizzle = applyDdl(dbFile, drizzleDdlText);
+    const drizzleForeignKeys = readForeignKeys(sqliteDrizzle, table.name);
 
     const rowA = buildSampleRow(table, "a");
     const db = drizzle(sqliteDrizzle);
@@ -315,6 +337,9 @@ async function interopTable(
     const prisma = new PrismaClientCtor({
       adapter: new PrismaBetterSqlite3({ url: `file:${dbFile}` }, { timestampFormat: "unixepoch-ms" }),
     });
+    // Sample rows reference parents that do not exist; the interop check is about column encoding only.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (prisma as any).$executeRawUnsafe("PRAGMA foreign_keys = OFF");
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const model = prisma[delegate] as any;
@@ -367,6 +392,14 @@ async function interopTable(
       adapter: new PrismaBetterSqlite3({ url: `file:${prismaDbFile}` }, { timestampFormat: "unixepoch-ms" }),
     });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (prisma2 as any).$executeRawUnsafe("PRAGMA foreign_keys = OFF");
+    const prismaForeignKeys = readForeignKeys(sqlitePrisma, table.name);
+    if (JSON.stringify(drizzleForeignKeys) !== JSON.stringify(prismaForeignKeys)) {
+      diffs.push(
+        `${table.name}: foreign keys differ drizzle=${JSON.stringify(drizzleForeignKeys)} prisma=${JSON.stringify(prismaForeignKeys)}`,
+      );
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const model2 = prisma2[delegate] as any;
     await model2.create({ data: prismaDataFromRow(table, rowA) });
     const rawPrismaDdl = readRawRow(sqlitePrisma, table);
@@ -397,15 +430,34 @@ export async function compareSqliteInterop(
 ): Promise<SqliteInteropReport> {
   await ensureTsxLoader();
   const packageRoot = path.resolve(options.packageRoot ?? process.cwd());
-  const fragment = generatePrismaFragment(options.tables, {
-    provider: "sqlite",
-    modelNames: options.modelNames,
-  });
+  const siblings = options.siblings ?? [];
+  const ownSet = Array.isArray(options.tables) ? undefined : (options.tables as TableSetIR);
+  const relations = ownSet
+    ? buildPrismaRelationContext([
+        { set: ownSet, modelNames: options.modelNames },
+        ...siblings.map((s) => ({ set: s.set, modelNames: s.modelNames })),
+      ])
+    : undefined;
+  const fragment = [
+    generatePrismaFragment(options.tables, {
+      provider: "sqlite",
+      modelNames: options.modelNames,
+      ...(relations ? { relations } : {}),
+    }),
+    ...siblings.map((s) =>
+      generatePrismaFragment(s.set, {
+        provider: "sqlite",
+        modelNames: s.modelNames,
+        ...(relations ? { relations } : {}),
+      }),
+    ),
+  ].join("\n");
 
   await loadSqliteDrivers();
   const drizzleTables = await loadSqliteTablesFromIr(options.tables, {
     idColumn: options.idColumn,
     packageRoot,
+    siblings: siblings.map((s) => s.set),
   });
 
   const allDiffs: string[] = [];

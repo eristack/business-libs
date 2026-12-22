@@ -10,6 +10,7 @@ import { describeTable } from "./db/describe.js";
 import { loadDefinitionIr } from "./db/definition-load.js";
 import { runCheck, runGenerate } from "./db/generate-runner.js";
 import { comparePostgresSchemas } from "./db/parity/compare-postgres.js";
+import { resolveRelations } from "./db/relations.js";
 import { discoverSchemaConfigPaths } from "./db/workspace.js";
 
 const require = createRequire(import.meta.url);
@@ -185,11 +186,17 @@ async function cmdParity(cwd: string, config: string | undefined, url: string): 
   const packageRoot = path.resolve(cwd);
   const loaded = await loadSchemaConfig({ cwd, configPath: config });
   let failed = false;
-  for (const output of loaded.outputs) {
-    const ir = await loadDefinitionIr(output.definition);
+  const sets = resolveRelations(
+    await Promise.all(loaded.outputs.map((o) => loadDefinitionIr(o.definition))),
+  );
+  for (const [i, output] of loaded.outputs.entries()) {
+    const ir = sets[i]!;
     const report = await comparePostgresSchemas({
       url,
       tables: ir,
+      siblings: sets
+        .map((set, j) => ({ set, modelNames: loaded.outputs[j]!.prisma?.modelNames }))
+        .filter((_, j) => j !== i),
       modelNames: output.prisma?.modelNames,
       packageRoot,
       knownDifferences: loaded.knownDifferences,
