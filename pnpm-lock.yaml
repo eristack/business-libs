@@ -73,6 +73,9 @@ importers:
       '@eristack/prisma':
         specifier: workspace:*
         version: link:packages/groups/prisma
+      '@eristack/qa':
+        specifier: workspace:*
+        version: link:packages/infrastructure/qa
       '@eristack/runtime':
         specifier: workspace:*
         version: link:packages/groups/runtime
