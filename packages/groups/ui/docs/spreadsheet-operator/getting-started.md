@@ -55,6 +55,8 @@ Override with `navigableKinds` / `editableKinds` in the config if, say, read-onl
 
 Keep the descriptor stable (`useMemo` on `rows.length`); `useSpreadsheetGrid` re-registers it on every render, so changing `rowCount` is picked up immediately.
 
+`buildGridDescriptor({ id, rows, columns })` maps a column model (`key`, `label`, presentation `kind`: `input` / `select` / `value` / `derived` / `readonly`) onto `GridDescriptor`. `navKindFromCellKind` sends `input` → `editable`, `value`/`derived` → `display`. Persist fast keyboard commits with `createVersionedQueue({ initialVersion })`: each task receives the latest `expectedVersion`, commits run serially, and a failure calls `onError` without skipping later tasks.
+
 ## 2. Mount the React adapter
 
 ```tsx
@@ -304,7 +306,7 @@ expect(getNextEditableAddress(op.getGrid("g")!, { row: 1, col: 1 }, "next")).toE
 
 ## Exports
 
-**Core (`@eristack/ui/spreadsheet-operator`):** `createSpreadsheetOperator`, `reduceOperator`, `keyEventToAction`, `resolveConfig`, `getNextEditableAddress`, `moveActiveAddress`, `tabActiveAddress`, `listNavigableAddresses`, `isNavigable`, `isEditable`, `isKind`, `kindAt`, `sameAddress`, `addressKey`, `cellKey`, `inBounds`, `clampAddress`, `compareRaster`, `DEFAULT_NAVIGABLE_KINDS`, `DEFAULT_EDITABLE_KINDS`; types `GridDescriptor`, `CellDescriptor`, `CellAddress`, `CellNavKind`, `SpreadsheetOperator`, `SpreadsheetOperatorConfig`, `SpreadsheetOperatorState`, `OperatorAction`, `OperatorEffect`, `OperatorKeyEvent`, `SpreadsheetCommitEvent`, `WrapPolicy`, `EnterMove`, `ArrowInEdit`, `MoveDirection`, `TabDirection`, `NavDirection`.
+**Core (`@eristack/ui/spreadsheet-operator`):** `createSpreadsheetOperator`, `reduceOperator`, `keyEventToAction`, `resolveConfig`, `getNextEditableAddress`, `moveActiveAddress`, `tabActiveAddress`, `listNavigableAddresses`, `isNavigable`, `isEditable`, `isKind`, `kindAt`, `sameAddress`, `addressKey`, `cellKey`, `inBounds`, `clampAddress`, `compareRaster`, `DEFAULT_NAVIGABLE_KINDS`, `DEFAULT_EDITABLE_KINDS`, `createVersionedQueue`, `buildGridDescriptor`, `navKindFromCellKind`, `columnCellKind`, `columnLabels`; types `GridDescriptor`, `CellDescriptor`, `CellAddress`, `CellNavKind`, `SpreadsheetOperator`, `SpreadsheetOperatorConfig`, `SpreadsheetOperatorState`, `OperatorAction`, `OperatorEffect`, `OperatorKeyEvent`, `SpreadsheetCommitEvent`, `WrapPolicy`, `EnterMove`, `ArrowInEdit`, `MoveDirection`, `TabDirection`, `NavDirection`, `VersionedQueue`, `VersionedTask`, `OperatorColumn`, `SpreadsheetCellKind`.
 
 **React (`@eristack/ui/spreadsheet-operator/react`):** `SpreadsheetScopeProvider`, `SpreadsheetTable`, `SpreadsheetNavCell`, `SpreadsheetTextCell`, `SpreadsheetGridIdProvider`, `useSpreadsheetGrid`, `useSpreadsheetCellEditor`, `useSpreadsheetScope`, `useSpreadsheetGridId`, `isKeyTargetOutsideActiveGrid`, `isPointerTargetOutsideGrids`; types `SpreadsheetCellEditor`, `SpreadsheetScopeApi`, `SpreadsheetScopeProviderProps`, `SpreadsheetTableProps`, `SpreadsheetNavCellProps`, `SpreadsheetTextCellProps`, `SpreadsheetGridIdProviderProps`, `UseSpreadsheetGridResult`, `UseSpreadsheetCellEditorOptions`, `KeyTargetLike`.
 

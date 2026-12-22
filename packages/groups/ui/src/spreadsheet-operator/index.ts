@@ -49,3 +49,17 @@ export {
   createSpreadsheetOperator,
   type SpreadsheetOperator,
 } from "./core/create-operator.js";
+export {
+  createVersionedQueue,
+  type VersionedQueue,
+  type VersionedQueueOptions,
+  type VersionedTask,
+} from "./core/commit-queue.js";
+export {
+  buildGridDescriptor,
+  columnCellKind,
+  columnLabels,
+  navKindFromCellKind,
+  type OperatorColumn,
+  type SpreadsheetCellKind,
+} from "./core/descriptor.js";
