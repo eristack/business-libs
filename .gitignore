@@ -91,3 +91,4 @@ Desktop.ini
 # Optional local tooling
 .vercel/
 .netlify/
+!packages/infrastructure/cli/tests/fixtures/doctor/**/.env
