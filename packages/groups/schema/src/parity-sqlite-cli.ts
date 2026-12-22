@@ -3,6 +3,7 @@ import path from "node:path";
 import { loadSchemaConfig } from "./db/config-load.js";
 import { resolveConfigModulePath } from "./db/import-specifier.js";
 import { loadDefinitionIr } from "./db/definition-load.js";
+import { resolveRelations } from "./db/relations.js";
 import { compareSqliteInterop } from "./db/parity/compare-sqlite.js";
 
 async function main(): Promise<number> {
@@ -10,11 +11,17 @@ async function main(): Promise<number> {
   const config = process.argv[3] || undefined;
   const loaded = await loadSchemaConfig({ cwd, configPath: config });
   let failed = false;
-  for (const output of loaded.outputs) {
+  const sets = resolveRelations(
+    await Promise.all(loaded.outputs.map((o) => loadDefinitionIr(o.definition))),
+  );
+  for (const [i, output] of loaded.outputs.entries()) {
     if (!output.prisma) continue;
-    const ir = await loadDefinitionIr(output.definition);
+    const ir = sets[i]!;
     const report = await compareSqliteInterop({
       tables: ir,
+      siblings: sets
+        .map((set, j) => ({ set, modelNames: loaded.outputs[j]!.prisma?.modelNames }))
+        .filter((_, j) => j !== i),
       modelNames: output.prisma?.modelNames,
       packageRoot: cwd,
       idColumn: output.drizzle?.idColumn

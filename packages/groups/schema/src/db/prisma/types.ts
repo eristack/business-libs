@@ -1,3 +1,5 @@
+import type { PrismaRelationContext } from "./relations.js";
+
 export type PrismaProvider = "postgresql" | "sqlite";
 
 export interface GeneratePrismaFragmentOptions {
@@ -5,6 +7,8 @@ export interface GeneratePrismaFragmentOptions {
   readonly modelPrefix?: string;
   readonly modelNames?: Readonly<Record<string, string>>;
   readonly header?: string;
+  /** Model names and inbound relations across every output of one config; defaults to this set alone. */
+  readonly relations?: PrismaRelationContext;
 }
 
 export const DEFAULT_PRISMA_HEADER =

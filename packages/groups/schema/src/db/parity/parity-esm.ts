@@ -1,3 +1,5 @@
+import nodeModule from "node:module";
+
 const TYPE_MARKER = ".$type<";
 
 /** Strip `.$type<…>()` to `.$type()` using balanced angle brackets (nested generics safe). */
@@ -36,5 +38,10 @@ function stripDollarTypeGenerics(code: string): string {
 
 /** Prepare generated Drizzle TS for Node dynamic import in parity checks. */
 export function toParityEsm(code: string): string {
+  const strip = (nodeModule as { stripTypeScriptTypes?: (code: string) => string }).stripTypeScriptTypes;
+  if (typeof strip === "function") {
+    // Real TypeScript erasure: handles `type` imports, return annotations and typed parameters.
+    return strip(stripDollarTypeGenerics(code)).replace(/\.\$type\s+\(\)/g, ".$type()");
+  }
   return stripDollarTypeGenerics(code).replace(/^export type .+;\s*$/gm, "");
 }

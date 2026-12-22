@@ -17,5 +17,8 @@ export type {
   InferFieldType,
   TimestampMode,
   FieldBuilder,
+  ReferenceOptions,
+  ReferenceTarget,
+  ReferentialAction,
 } from "./core/types.js";
 export { SchemaDefinitionError, SchemaDefinitionErrorCode } from "./core/errors.js";

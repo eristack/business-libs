@@ -94,6 +94,31 @@ defineTable({
 });
 ```
 
+### Relations and index shapes
+
+```ts
+const jobs = defineTable({
+  name: "jobs",
+  columns: {
+    id: id().primaryKey(),
+    number: text({ maxLength: 32 }),
+    partnerId: id().references("partners.id", { onDelete: "cascade" }), // single column
+    createdBy: id().references("platform.users.id"), // other set, same config
+    parentJobId: id().nullable().references("jobs.id", { onDelete: "set null" }), // self
+    createdAt: timestamp({ mode: "iso" }),
+    archivedAt: timestamp({ mode: "iso" }).nullable(),
+  },
+  // composite / named: foreignKeys: [{ name?, columns, references: { table, columns }, onDelete?, onUpdate? }]
+  indexes: [
+    { name: "jobs_created_desc_idx", columns: [{ column: "createdAt", order: "desc" }] },
+    { name: "jobs_open_idx", columns: ["partnerId"], where: "{archivedAt} is null" },
+    { name: "jobs_number_lower_idx", columns: [{ expression: "lower({number})" }] },
+  ],
+});
+```
+
+Targets are table-set **keys**. Cross-set targets need `defineTableSet({ area, fixedNames: true, … })` on both sets in one `eristack-schema.config`; the Drizzle factory then takes `refs` (`createPgsqlErpTables({ platform: createPgsqlPlatformTables() })`). Prisma emits `@relation` plus back-relations with explicit actions; expression/partial indexes are Drizzle-only (Prisma gets a comment); MySQL throws instead of emitting them. Resolve a whole config with `resolveRelations(sets)`; generate/check/parity already do. Names default to `drizzle-kit`'s, so both ORMs migrate to the same constraints. Migrations come from `drizzle-kit` / `prisma migrate`, never from this package. Full rules: `docs/model.md`.
+
 Errors throw `SchemaDefinitionError` at definition time (`MYSQL_INDEXED_TEXT_NEEDS_MAXLENGTH`, `NO_PRIMARY_KEY`, …). See `packages/groups/schema/docs/errors.md`.
 
 ## Drizzle generator (`@eristack/schema/db/drizzle`)

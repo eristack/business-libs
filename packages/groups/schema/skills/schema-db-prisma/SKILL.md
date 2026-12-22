@@ -45,6 +45,10 @@ const fragment = generatePrismaFragment(set, {
 
 Import `defineTable`, `text`, `int`, `timestamp` from `@eristack/schema/db` alongside `defineTableSet`.
 
+## Relations
+
+Foreign keys emit `@relation(fields, references, onDelete, onUpdate, map)` plus a back-relation on the target model. Actions are always explicit (Prisma's defaults differ from Drizzle's `no action`); `map:` is Postgres-only (SQLite has no named foreign keys). Pass `relations: buildPrismaRelationContext([{ set, modelNames }, …])` when a set references another set, so back-relations land on models in other fragments (`generate` does this per config). Expression and partial indexes become a `// eristack:` comment; `desc` becomes `col(sort: Desc)`. Field/relation naming and overrides: `docs/prisma-generator.md`.
+
 ## Providers
 
 - `postgresql` — native `@db.Uuid`, `@db.JsonB`, `@db.Timestamptz(6)` where needed.

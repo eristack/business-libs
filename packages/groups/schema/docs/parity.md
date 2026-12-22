@@ -13,6 +13,8 @@ For each table in a schema config, `compareSqliteInterop` creates a SQLite datab
 pnpm exec eristack-schema parity --sqlite --cwd packages/groups/runtime
 ```
 
+Foreign keys are compared per table from `PRAGMA foreign_key_list` on both databases (columns, target, update/delete actions). Foreign-key enforcement is switched off for the sample rows, which have no parents. `compareSqliteInterop` takes the same `siblings` option as the Postgres check.
+
 Requires `better-sqlite3`, `@prisma/adapter-better-sqlite3`, `@prisma/client`, `prisma`, and `drizzle-kit` installed in the project (optional peers or dev tools). No database server.
 
 ```ts
@@ -49,6 +51,10 @@ for (const note of report.notes) {
 ```
 
 Compared per table (unless whitelisted): `information_schema` columns (`name`, `data_type`, `udt_name`, nullable, `character_maximum_length`, `datetime_precision`), primary key column order, unique constraints and non-unique indexes (by column set).
+
+Foreign keys are compared by name and definition (`pg_get_constraintdef`, schema qualifiers stripped) on both sides, so a differing `onDelete` / `onUpdate`, target or column fails. Expression and partial indexes cannot exist in Prisma: they are excluded from the Prisma-vs-Drizzle index comparison, **must** exist on the Drizzle side by name (a missing one is a difference), and are listed in `report.notes`.
+
+Tables with cross-set foreign keys need the other sets: resolve the config with `resolveRelations` and pass `siblings: [{ set, modelNames? }]` (the CLI does this). Siblings are created on both sides but only `tables` is compared.
 
 Optional peers: `pg`, `prisma` CLI (located from the package / workspace `node_modules/.bin`).
 

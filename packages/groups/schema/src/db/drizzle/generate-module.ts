@@ -1,4 +1,5 @@
-import type { IndexIR, TableIR, TableSetIR } from "../ir.js";
+import { SchemaDefinitionErrorCode, schemaError } from "../../core/errors.js";
+import { indexEntries, type ForeignKeyIR, type IndexIR, type TableIR, type TableSetIR } from "../ir.js";
 import { emitColumnExpr } from "./emit-column.js";
 import {
   areaToPascal,
@@ -44,7 +45,7 @@ const INLINE_UUID_V7_BLOCK = `function __eristackGenerateUuidV7(unixMs = Date.no
 `;
 
 interface ResolvedSet {
-  readonly mode: "prefix" | "tableName" | "standalone";
+  readonly mode: "prefix" | "tableName" | "standalone" | "fixed";
   readonly area?: string;
   readonly prefixDefault?: string;
   readonly tableNameDefault?: string;
@@ -68,6 +69,9 @@ function resolveInput(input: GenerateDrizzleInput): ResolvedSet {
       tables: set.tables,
     };
   }
+  if (set.naming.mode === "fixed") {
+    return { mode: "fixed", area: set.area, tables: set.tables };
+  }
   return {
     mode: "tableName",
     area: set.area,
@@ -90,6 +94,76 @@ function tableNameExpr(
     return "tableName";
   }
   return JSON.stringify(table.name);
+}
+
+const DIALECT_COLUMN_TYPE: Record<DrizzleDialectId, string> = {
+  pgsql: "AnyPgColumn",
+  mysql: "AnyMySqlColumn",
+  sqlite: "AnySQLiteColumn",
+};
+
+function jsKey(key: string): string {
+  return /^[A-Za-z_$][\w$]*$/.test(key) ? `.${key}` : `[${JSON.stringify(key)}]`;
+}
+
+/** Expression for the target column of a foreign key, as seen inside the table factory. */
+function targetColumnExpr(
+  resolved: ResolvedSet,
+  fk: ForeignKeyIR,
+  column: string,
+  tableVar: string,
+  localVar: string,
+): string {
+  const ref = fk.references;
+  if (ref.area !== undefined) {
+    return `refs${jsKey(ref.area)}${jsKey(ref.table)}${jsKey(column)}`;
+  }
+  const targetVar = resolved.mode === "prefix" || resolved.mode === "fixed" ? ref.table : tableVar;
+  return `${targetVar === tableVar ? localVar : targetVar}${jsKey(column)}`;
+}
+
+function externalRefsType(
+  tables: readonly TableIR[],
+  dialect: DrizzleDialectId,
+): string | undefined {
+  const byArea = new Map<string, Map<string, Set<string>>>();
+  for (const t of tables) {
+    for (const fk of t.foreignKeys ?? []) {
+      if (fk.references.area === undefined) continue;
+      const areaMap = byArea.get(fk.references.area) ?? new Map<string, Set<string>>();
+      const cols = areaMap.get(fk.references.table) ?? new Set<string>();
+      for (const c of fk.references.columns) cols.add(c);
+      areaMap.set(fk.references.table, cols);
+      byArea.set(fk.references.area, areaMap);
+    }
+  }
+  if (byArea.size === 0) return undefined;
+  const colType = DIALECT_COLUMN_TYPE[dialect];
+  const areas = [...byArea.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([area, tablesMap]) => {
+      const tableParts = [...tablesMap.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([key, cols]) => {
+          const colParts = [...cols].sort().map((c) => `${JSON.stringify(c)}: ${colType}`);
+          return `${JSON.stringify(key)}: { ${colParts.join("; ")} }`;
+        });
+      return `${JSON.stringify(area)}: { ${tableParts.join("; ")} }`;
+    });
+  return `{ ${areas.join("; ")} }`;
+}
+
+function isPlainIndex(idx: IndexIR): boolean {
+  return idx.entries === undefined && idx.where === undefined;
+}
+
+function sqlTemplate(source: string, varName: string): string {
+  const body = source
+    .replace(/\\/g, "\\\\")
+    .replace(/`/g, "\\`")
+    .replace(/\$\{/g, "\\${")
+    .replace(/\{([^}]+)\}/g, (_m, prop: string) => `\${${varName}.${prop}}`);
+  return `sql\`${body}\``;
 }
 
 function indexNameExpr(
@@ -179,6 +253,10 @@ function needsImports(
     }
     if (table.primaryKey.length > 1) {
       symbols.add("primaryKey");
+    }
+    for (const fk of table.foreignKeys ?? []) {
+      symbols.add("AnyColumn");
+      if (fk.columns.length > 1 || fk.explicitName === true) symbols.add("foreignKey");
     }
   }
   return symbols;
@@ -272,6 +350,12 @@ function aliasImports(dialect: DrizzleDialectId, symbols: Set<string>): string[]
         dialect === "pgsql" ? "pgPrimaryKey" : dialect === "mysql" ? "mysqlPrimaryKey" : "sqlitePrimaryKey";
       lineSet.add(`primaryKey as ${alias}`);
     }
+    if (sym === "foreignKey") {
+      lineSet.add(`foreignKey as ${p}ForeignKey`);
+    }
+    if (sym === "AnyColumn") {
+      lineSet.add(`type ${DIALECT_COLUMN_TYPE[dialect]}`);
+    }
   }
   return [...lineSet].sort();
 }
@@ -288,44 +372,99 @@ function emitTableBuilder(
   const p = dialectImportPrefix(dialect);
   const tableFn = `${p}Table`;
   const compositePk = table.primaryKey.length > 1;
+  const colType = DIALECT_COLUMN_TYPE[dialect];
+  const fks = table.foreignKeys ?? [];
+  const inlineFks = new Map<string, ForeignKeyIR>();
+  const tableFks: ForeignKeyIR[] = [];
+  for (const fk of fks) {
+    if (fk.columns.length === 1 && fk.explicitName !== true) inlineFks.set(fk.columns[0]!, fk);
+    else tableFks.push(fk);
+  }
+  const actions = (fk: ForeignKeyIR): string => {
+    const parts: string[] = [];
+    if (fk.onDelete !== undefined) parts.push(`onDelete: ${JSON.stringify(fk.onDelete)}`);
+    if (fk.onUpdate !== undefined) parts.push(`onUpdate: ${JSON.stringify(fk.onUpdate)}`);
+    return parts.join(", ");
+  };
   const lines: string[] = [];
   lines.push(`  const ${tableVar} = ${tableFn}(`);
   lines.push(`    ${tableNameExpression},`);
   lines.push(`    {`);
+  const fkColumns = new Set(fks.flatMap((fk) => fk.columns));
   for (const col of table.columns) {
-    lines.push(
-      `      ${col.propertyName}: ${emitColumnExpr(col, dialect, idColumn, compositePk)},`,
-    );
+    let expr = emitColumnExpr(col, dialect, idColumn, compositePk, fkColumns.has(col.propertyName));
+    const fk = inlineFks.get(col.propertyName);
+    if (fk) {
+      const target = targetColumnExpr(resolved, fk, fk.references.columns[0]!, tableVar, tableVar);
+      const act = actions(fk);
+      expr += `.references((): ${colType} => ${target}${act ? `, { ${act} }` : ""})`;
+    }
+    lines.push(`      ${col.propertyName}: ${expr},`);
   }
   lines.push(`    },`);
 
-  const extras: string[] = [];
-  if (table.primaryKey.length > 1) {
+  const entries: string[] = [];
+  if (compositePk) {
     const cols = table.primaryKey.map((c) => `t.${c}`).join(", ");
-    extras.push(
-      `    (t) => [${dialect === "pgsql" ? "pg" : dialect === "mysql" ? "mysql" : "sqlite"}PrimaryKey({ columns: [${cols}] })],`,
-    );
-  } else if (table.indexes.length > 0) {
-    const idxLines = table.indexes.map((idx) => {
-      const idxFn =
-        dialect === "pgsql" ? "pgUniqueIndex" : dialect === "mysql" ? "mysqlUniqueIndex" : "sqliteUniqueIndex";
-      const nonUnique = !idx.unique;
-      const fn = nonUnique
-        ? dialect === "pgsql"
-          ? "pgIndex"
-          : dialect === "mysql"
-            ? "mysqlIndex"
-            : "sqliteIndex"
-        : idxFn;
-      const onCols = idx.columns.map((c) => `t.${c}`).join(", ");
-      const name = indexNameExpr(resolved, table, idx, nameParam);
-      return `${fn}(${name}).on(${onCols})`;
+    entries.push(`${p}PrimaryKey({ columns: [${cols}] })`);
+  }
+  for (const idx of table.indexes) {
+    if (dialect === "mysql") {
+      if (idx.where !== undefined) {
+        schemaError(
+          SchemaDefinitionErrorCode.MYSQL_PARTIAL_INDEX_UNSUPPORTED,
+          `MySQL has no partial indexes (${table.name}.${idx.name}); drop the dialect or the where clause`,
+          `table(${table.name}).indexes.${idx.name}`,
+        );
+      }
+      if (indexEntries(idx).some((e) => e.expression !== undefined)) {
+        schemaError(
+          SchemaDefinitionErrorCode.MYSQL_EXPRESSION_INDEX_UNSUPPORTED,
+          `Expression indexes are not generated for MySQL (${table.name}.${idx.name}); drop the dialect or the expression`,
+          `table(${table.name}).indexes.${idx.name}`,
+        );
+      }
+    }
+    const unique = idx.unique;
+    const fn = `${p}${unique ? "UniqueIndex" : "Index"}`;
+    const name = indexNameExpr(resolved, table, idx, nameParam);
+    const items = indexEntries(idx).map((e) => {
+      if (e.expression !== undefined) return sqlTemplate(e.expression, "t");
+      if (e.order !== "desc") return `t.${e.column}`;
+      // Only pg-core columns carry `.desc()`; MySQL and SQLite take it as a SQL fragment.
+      return dialect === "pgsql" ? `t.${e.column}.desc()` : "sql`${t." + e.column + "} desc`";
     });
-    extras.push(`    (t) => [${idxLines.join(", ")}],`);
+    const where = idx.where !== undefined ? `.where(${sqlTemplate(idx.where, "t")})` : "";
+    entries.push(`${fn}(${name}).on(${items.join(", ")})${where}`);
+  }
+  for (const fk of tableFks) {
+    const local = fk.columns.map((c) => `t.${c}`).join(", ");
+    const foreign = fk.references.columns
+      .map((c) => targetColumnExpr(resolved, fk, c, tableVar, "t"))
+      .join(", ");
+    const parts = [`columns: [${local}]`, `foreignColumns: [${foreign}]`];
+    if (fk.explicitName === true) parts.push(`name: ${JSON.stringify(fk.name)}`);
+    const act = actions(fk);
+    const call = `${p}ForeignKey({ ${parts.join(", ")} })`;
+    entries.push(
+      act
+        ? `${call}${fk.onDelete !== undefined ? `.onDelete(${JSON.stringify(fk.onDelete)})` : ""}${fk.onUpdate !== undefined ? `.onUpdate(${JSON.stringify(fk.onUpdate)})` : ""}`
+        : call,
+    );
   }
 
-  if (extras.length) {
-    lines.push(...extras);
+  if (entries.length > 0) {
+    const legacy =
+      fks.length === 0 &&
+      table.indexes.every(isPlainIndex) &&
+      !(compositePk && table.indexes.length > 0);
+    if (legacy) {
+      lines.push(`    (t) => [${entries.join(", ")}],`);
+    } else {
+      lines.push(`    (t) => [`);
+      for (const e of entries) lines.push(`      ${e},`);
+      lines.push(`    ],`);
+    }
   }
   lines.push(`  );`);
   return lines.join("\n");
@@ -340,7 +479,15 @@ function emitPrefixMode(
   const areaPascal = areaToPascal(resolved.area ?? "Tables");
   const fn = `${exportPrefix}create${dialectLabel(dialect)}${areaPascal}Tables`;
   const lines: string[] = [];
-  lines.push(`export function ${fn}(prefix = ${JSON.stringify(resolved.prefixDefault)}) {`);
+  const refsType =
+    resolved.mode === "fixed" ? externalRefsType(Object.values(resolved.tables), dialect) : undefined;
+  const params =
+    resolved.mode === "fixed"
+      ? refsType
+        ? `refs: ${refsType}`
+        : ""
+      : `prefix = ${JSON.stringify(resolved.prefixDefault)}`;
+  lines.push(`export function ${fn}(${params}) {`);
   for (const [key, table] of Object.entries(resolved.tables)) {
     lines.push(
       emitTableBuilder(
@@ -349,7 +496,7 @@ function emitPrefixMode(
         dialect,
         idColumn,
         tableNameExpr(resolved, key, table),
-        "prefix",
+        resolved.mode === "fixed" ? "literal" : "prefix",
         resolved,
       ),
     );
@@ -441,6 +588,19 @@ export function generateDrizzleModule(
   const needsInlineUuidV7 = idColumn === undefined && hasIdColumns;
   const parts: string[] = [header, ""];
 
+  if (
+    tableList.some((t) =>
+      t.indexes.some(
+        (i) =>
+          i.where !== undefined ||
+          i.entries?.some((e) => e.expression !== undefined || (e.order === "desc" && !dialects.every((d) => d === "pgsql"))),
+      ),
+    )
+  ) {
+    parts.push(`import { sql } from "drizzle-orm";`);
+    parts.push("");
+  }
+
   if (needsInlineUuidV7) {
     parts.push(INLINE_UUID_V7_BLOCK);
     parts.push("");
@@ -469,7 +629,7 @@ export function generateDrizzleModule(
   }
 
   for (const dialect of dialects) {
-    if (resolved.mode === "prefix") {
+    if (resolved.mode === "prefix" || resolved.mode === "fixed") {
       parts.push(...emitPrefixMode(resolved, dialect, idColumn, exportPrefix));
     } else if (resolved.mode === "tableName") {
       parts.push(
@@ -481,7 +641,7 @@ export function generateDrizzleModule(
     parts.push("");
   }
 
-  if (resolved.mode === "prefix") {
+  if (resolved.mode === "prefix" || resolved.mode === "fixed") {
     const areaPascal = areaToPascal(resolved.area ?? "Tables");
     parts.push(
       `export type ${exportPrefix}Any${areaPascal}Tables = ${dialects

@@ -12,7 +12,8 @@ import {
   drizzleEmitImportModule,
   resolveConfigModulePath,
 } from "./import-specifier.js";
-import { generatePrismaFragment } from "./prisma/index.js";
+import { buildPrismaRelationContext, generatePrismaFragment } from "./prisma/index.js";
+import { resolveRelations } from "./relations.js";
 import { DEFAULT_PRISMA_HEADER } from "./prisma/types.js";
 
 export interface GeneratedFile {
@@ -61,8 +62,14 @@ export async function plannedFiles(
   config: SchemaConfig,
 ): Promise<readonly GeneratedFile[]> {
   const files: GeneratedFile[] = [];
-  for (const output of config.outputs) {
-    const ir = await loadDefinitionIr(output.definition);
+  // Resolve foreign keys across every output of this config before emitting anything.
+  const loaded = await Promise.all(config.outputs.map((o) => loadDefinitionIr(o.definition)));
+  const sets = resolveRelations(loaded);
+  const relations = buildPrismaRelationContext(
+    sets.map((set, i) => ({ set, modelNames: config.outputs[i]!.prisma?.modelNames })),
+  );
+  for (const [i, output] of config.outputs.entries()) {
+    const ir = sets[i]!;
     const idColumn = resolveIdColumn(output.drizzle, config.configDir);
     if (output.drizzle) {
       const dialects = output.drizzle.dialects ?? DEFAULT_DIALECTS;
@@ -88,6 +95,7 @@ export async function plannedFiles(
         const fragment = generatePrismaFragment(ir, {
           provider,
           modelNames: output.prisma.modelNames,
+          relations,
           header: output.prisma.header ?? DEFAULT_PRISMA_HEADER,
         });
         files.push({ path: outPath, content: normalizeNewlines(fragment) });

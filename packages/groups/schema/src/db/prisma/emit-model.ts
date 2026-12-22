@@ -1,11 +1,13 @@
-import type { TableIR } from "../ir.js";
+import { indexEntries, type TableIR } from "../ir.js";
 import type { PrismaProvider } from "./types.js";
 import { emitFieldLine } from "./emit-field.js";
+import { emitRelationFields, type PrismaRelationContext } from "./relations.js";
 
 export function emitModel(
   modelName: string,
   table: TableIR,
   provider: PrismaProvider,
+  relation?: { readonly ctx: PrismaRelationContext; readonly area: string; readonly tableKey: string },
 ): string {
   const lines: string[] = [];
   lines.push(`model ${modelName} {`);
@@ -24,6 +26,10 @@ export function emitModel(
     );
   }
 
+  if (relation) {
+    lines.push(...emitRelationFields(relation.ctx, relation.area, relation.tableKey, table, provider));
+  }
+
   if (pk.length > 1) {
     lines.push(`  @@id([${pk.join(", ")}])`);
   } else if (prismaId !== null && prismaId.length > 0) {
@@ -31,7 +37,15 @@ export function emitModel(
   }
 
   for (const idx of table.indexes) {
-    const cols = `[${idx.columns.join(", ")}]`;
+    if (idx.where !== undefined || idx.entries?.some((e) => "expression" in e)) {
+      lines.push(
+        `  // eristack: index "${idx.name}" uses an expression or WHERE clause; Prisma cannot express it (Drizzle migrations keep it)`,
+      );
+      continue;
+    }
+    const cols = `[${indexEntries(idx)
+      .map((e) => (e.order === "desc" ? `${e.column}(sort: Desc)` : e.column))
+      .join(", ")}]`;
     if (idx.unique) {
       lines.push(`  @@unique(${cols}, map: "${idx.name}")`);
     } else {

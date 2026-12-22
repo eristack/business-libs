@@ -1067,9 +1067,12 @@ export const recipes = [
       "definetableset",
       "schema-first table",
       "table code generator",
-      "generate prisma fragment"
+      "generate prisma fragment",
+      "foreign key",
+      "table relations",
+      "references ondelete"
     ],
-    "rationale": "defineTable in schema/*.schema.ts, eristack-schema.config.ts, generate + commit Drizzle and Prisma outputs; check --workspace and Postgres parity in CI. Do not hand-edit generated files. Load @eristack/schema#schema-core and @eristack/ai-knowledge#schema-first-tables.",
+    "rationale": "defineTable in schema/*.schema.ts, eristack-schema.config.ts, generate + commit Drizzle and Prisma outputs (foreign keys, relations, index shapes included; fixedNames sets for app tables); check --workspace and Postgres parity in CI. Migrations come from drizzle-kit / prisma migrate. Do not hand-edit generated files. Load @eristack/schema#schema-core and @eristack/ai-knowledge#schema-first-tables.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#schema-first-tables"
     ],

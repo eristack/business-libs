@@ -33,6 +33,8 @@ export default defineSchemaConfig({
 });
 ```
 
+All outputs of one config are resolved **together**: a foreign key may target a table set that is another output of the same config (`"platform.users.id"`); `generate`, `check` and `parity` fail with a `SchemaDefinitionError` if it cannot be resolved. List app-owned sets with `fixedNames: true` (see [model](./model.md)). Drizzle output for a set with cross-set keys takes the other set's tables as `refs`.
+
 Paths in the config are resolved relative to the config file. Definition modules must export `tables` as a `defineTableSet` / `defineTable` object, a record of table defs, or an array of table defs. TypeScript configs and definitions load via `tsx` when installed.
 
 ## Commands
@@ -42,7 +44,7 @@ Paths in the config are resolved relative to the config file. Definition modules
 | `generate [--cwd dir] [--config file]` | Write all configured outputs (creates directories, LF newlines, trailing newline). Idempotent skip when bytes match. |
 | `check [--cwd dir] [--config file]` | Regenerate in memory; exit `1` if any file is missing or differs. Message suggests `eristack-schema generate`. |
 | `check --workspace [--root dir]` | Discover every `eristack-schema.config.*` under `packages/` (recursive) and run `check` for each. |
-| `describe <definition>` | Print `describeTable` text for each table in a definition file. |
+| `describe <definition>` | Print `describeTable` text for each table in a definition file, including foreign keys and index shapes. |
 | `parity --sqlite [--cwd] [--config]` | SQLite Drizzle↔Prisma physical interop per table (no server). |
 | `parity --url <postgres-url> [--cwd] [--config]` | Run Postgres DDL parity (see [parity](./parity.md)); exit `1` on differences. |
 
