@@ -407,6 +407,56 @@ async function loadHttpFlow() {
   }
 }
 
+async function probeSiblingOrm(cell, appDir, env, documentId, json) {
+  const dbDir = path.join(appDir, "packages/db");
+  if (cell.answers.orm === "drizzle") {
+    run(dbDir, "pnpm", ["prisma:prepare"], env, json);
+    const probePath = path.join(dbDir, "matrix-sibling-probe.mjs");
+    writeFileSync(
+      probePath,
+      `import { readDocumentWithPrisma } from "./src/sibling-prisma.ts";
+const row = await readDocumentWithPrisma(process.env.MATRIX_DOCUMENT_ID);
+if (!row) throw new Error("Prisma sibling did not see the Drizzle document");
+if (row.id !== process.env.MATRIX_DOCUMENT_ID) {
+  throw new Error("Prisma sibling document id mismatch");
+}
+`,
+    );
+    const result = spawnSync("pnpm", ["exec", "tsx", "matrix-sibling-probe.mjs"], {
+      cwd: dbDir,
+      encoding: "utf8",
+      env: { ...process.env, ...env, MATRIX_DOCUMENT_ID: documentId },
+    });
+    if (result.status !== 0) {
+      throw new Error(
+        `Prisma sibling probe failed\n${result.stdout}\n${result.stderr}`,
+      );
+    }
+    return;
+  }
+  const probePath = path.join(dbDir, "matrix-sibling-probe.mjs");
+  writeFileSync(
+    probePath,
+    `import { readDocumentWithDrizzle } from "./src/sibling-drizzle.ts";
+const row = await readDocumentWithDrizzle(process.env.MATRIX_DOCUMENT_ID);
+if (!row) throw new Error("Drizzle sibling did not see the Prisma document");
+if (row.id !== process.env.MATRIX_DOCUMENT_ID) {
+  throw new Error("Drizzle sibling document id mismatch");
+}
+`,
+  );
+  const result = spawnSync("pnpm", ["exec", "tsx", "matrix-sibling-probe.mjs"], {
+    cwd: dbDir,
+    encoding: "utf8",
+    env: { ...process.env, ...env, MATRIX_DOCUMENT_ID: documentId },
+  });
+  if (result.status !== 0) {
+    throw new Error(
+      `Drizzle sibling probe failed\n${result.stdout}\n${result.stderr}`,
+    );
+  }
+}
+
 async function runCell(cell, databaseUrl, json) {
   const tempRoot = path.join(
     repoRoot,
@@ -446,7 +496,15 @@ async function runCell(cell, databaseUrl, json) {
     mark("migrate");
     await createMatrixDatabase();
     const pgEnv = postgresEnv(tempRoot, databaseUrl, cell);
-    if (cell.answers.tenancy !== "schema-per-tenant") {
+    if (cell.answers.orm === "prisma") {
+      run(
+        path.join(appDir, "packages/db"),
+        "pnpm",
+        ["db:migrate"],
+        pgEnv,
+        json,
+      );
+    } else if (cell.answers.tenancy !== "schema-per-tenant") {
       run(
         path.join(appDir, "packages/db"),
         "pnpm",
@@ -491,7 +549,12 @@ async function runCell(cell, databaseUrl, json) {
         );
       }
     } else {
-      await httpFlow.runDocumentHttpFlow(baseUrl);
+      const flow = await httpFlow.runDocumentHttpFlow(baseUrl);
+
+      if (cell.answers.sibling === "other") {
+        mark("sibling");
+        await probeSiblingOrm(cell, appDir, pgEnv, flow.documentId, json);
+      }
     }
 
     return { id: cell.id, status: "green", steps, detail: "" };

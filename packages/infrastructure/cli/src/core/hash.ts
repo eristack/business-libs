@@ -144,7 +144,9 @@ export function shouldSkipHashHeader(filePath: string): boolean {
   return (
     filePath.endsWith(".generated.ts") ||
     filePath.includes("/drizzle/") ||
-    filePath.endsWith(".sql")
+    filePath.endsWith(".sql") ||
+    filePath.endsWith(".prisma") ||
+    filePath.endsWith("migration_lock.toml")
   );
 }
 

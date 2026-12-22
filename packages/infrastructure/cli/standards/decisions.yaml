@@ -87,7 +87,7 @@ questions:
         label: Drizzle
         effect: openDrizzle once; Drizzle stores; dialect pgsql in production, sqlite in tests.
       - value: prisma
-        offered: false
+        offered: true
         label: Prisma
         effect: openPrisma once; Prisma fragment stores; one migrator still.
     default: drizzle
@@ -106,7 +106,7 @@ questions:
         label: Primary ORM only
         effect: One ORM in the generated app.
       - value: other
-        offered: false
+        offered: true
         label: Also generate the other ORM's stores
         effect: >
           Primary owns migrations. Sibling reads and writes the same tables.

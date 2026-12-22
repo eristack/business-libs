@@ -20,6 +20,8 @@ describe("matrix cells", () => {
       "p1-document-defaults",
       "p2-tenancy-express-drizzle",
       "p2-gateway-vercel",
+      "p2-express-prisma",
+      "p2-express-drizzle-prisma-sibling",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");

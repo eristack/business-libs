@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src", "schema", "eristack-schema.config.ts", "prisma.config.ts", "scripts", "prisma/generated"]
+}

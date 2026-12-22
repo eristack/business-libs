@@ -32,7 +32,9 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `archetype=custom`
 - `http=express`
 - `orm=drizzle`
+- `orm=prisma`
 - `sibling=none`
+- `sibling=other`
 - `tenancy=single`
 - `tenancy=schema-per-tenant`
 - `gateway=none`
@@ -50,7 +52,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — Nest, Prisma, sibling ORM, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
+Any other combination — Nest, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
 
 ```json
 {
@@ -147,7 +149,7 @@ pnpm test
 pnpm --filter @minimal-api/api start
 ```
 
-The API listens on `PORT` (default `3001`). `openDrizzle` runs migrations on boot.
+The API listens on `PORT` (default `3001`). Drizzle apps run migrations in `openDrizzle` on boot. Prisma apps run `prisma migrate deploy` from `packages/db` (`pnpm db:migrate`); never `prisma migrate reset` or `db push --accept-data-loss`.
 
 ```bash
 curl -s http://127.0.0.1:3001/health

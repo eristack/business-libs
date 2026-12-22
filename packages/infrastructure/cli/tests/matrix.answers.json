@@ -12,7 +12,9 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "node",
@@ -36,7 +38,9 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "vercel",
@@ -60,7 +64,9 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "node",
@@ -84,7 +90,9 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "node",
@@ -108,12 +116,66 @@
         "gateway": "vercel",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "vercel",
         "project": {
           "name": "p2-gateway",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-express-prisma",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "prisma",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-prisma",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-express-drizzle-prisma-sibling",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "other",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-sibling",
           "scope": null,
           "extraLocales": [],
           "gitInit": false,
