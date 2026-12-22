@@ -1,0 +1,15 @@
+{
+  "id": "oauth-client",
+  "requires": ["http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["OAUTH_REDIRECT_URI", "OAUTH_USE_MEMORY_IDP", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/access#oauth-client-core\n```"
+    }
+  ]
+}

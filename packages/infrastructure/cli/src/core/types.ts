@@ -231,6 +231,7 @@ export const LAYER_ORDER = [
   "module-files",
   "oauth-client",
   "oauth-provider",
+  "magic-link",
   "api-keys",
   "abac",
   "deploy-vercel",

@@ -358,6 +358,159 @@ async function loginOnHost(
   return token;
 }
 
+export async function runOAuthHttpFlow(baseUrl: string): Promise<void> {
+  const redirectUri = `${baseUrl.replace(/\/$/, "")}/oauth/memory/callback`;
+  const login = await fetch(
+    `${baseUrl.replace(/\/$/, "")}/oauth/memory/login?redirect_uri=${encodeURIComponent(redirectUri)}`,
+    { redirect: "manual" },
+  );
+  if (login.status !== 302) {
+    fail(`GET /oauth/memory/login expected 302, got ${login.status}: ${(await login.text()).slice(0, 200)}`);
+  }
+  const location = login.headers.get("location");
+  if (!location) fail("OAuth login did not return a Location header");
+  const authorize = new URL(location);
+  const code = authorize.searchParams.get("code");
+  const state = authorize.searchParams.get("state");
+  if (!code || !state) fail("OAuth IdP redirect missing code or state");
+  const callback = await requestJson(
+    `${baseUrl.replace(/\/$/, "")}/oauth/memory/callback?code=${encodeURIComponent(code)}&state=${encodeURIComponent(state)}`,
+  );
+  if (callback.status !== 200) {
+    fail(`GET /oauth/memory/callback expected 200, got ${callback.status}: ${callback.text.slice(0, 400)}`);
+  }
+  const tokens = callback.json as { accessToken?: string };
+  if (!tokens.accessToken) fail("OAuth callback did not return accessToken");
+}
+
+export async function runMagicLinkHttpFlow(baseUrl: string): Promise<void> {
+  const register = await requestJson(`${baseUrl}/auth/register`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      username: "magic",
+      password: "magic-password",
+      displayName: "Magic",
+      email: "magic@example.test",
+    }),
+  });
+  if (register.status !== 201) {
+    fail(`POST /auth/register for magic-link expected 201, got ${register.status}: ${register.text.slice(0, 400)}`);
+  }
+  const requested = await requestJson(`${baseUrl}/auth/magic-link`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: "magic@example.test" }),
+  });
+  if (requested.status !== 202) {
+    fail(`POST /auth/magic-link expected 202, got ${requested.status}: ${requested.text.slice(0, 400)}`);
+  }
+  const captured = await requestJson(`${baseUrl}/auth/magic-link/capture`);
+  if (captured.status !== 200) {
+    fail(`GET /auth/magic-link/capture expected 200, got ${captured.status}: ${captured.text.slice(0, 200)}`);
+  }
+  const messages = (captured.json as { messages?: string[] }).messages ?? [];
+  const last = messages.at(-1) ?? "";
+  const token = /token=([A-Za-z0-9_-]+)/.exec(last)?.[1];
+  if (!token) fail(`Magic-link email did not contain a token: ${last.slice(0, 200)}`);
+  const redeem = await requestJson(`${baseUrl}/auth/magic-link/redeem`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ token }),
+  });
+  if (redeem.status !== 200) {
+    fail(`POST /auth/magic-link/redeem expected 200, got ${redeem.status}: ${redeem.text.slice(0, 400)}`);
+  }
+  const tokens = redeem.json as { accessToken?: string };
+  if (!tokens.accessToken) fail("Magic-link redeem did not return accessToken");
+}
+
+export async function runApiKeyHttpFlow(baseUrl: string): Promise<void> {
+  const login = await requestJson(`${baseUrl}/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
+  });
+  if (login.status !== 200) {
+    fail(`API-key cell login expected 200, got ${login.status}: ${login.text.slice(0, 200)}`);
+  }
+  const accessToken = (login.json as { accessToken?: string }).accessToken;
+  if (!accessToken) fail("API-key cell login did not return accessToken");
+  const minted = await requestJson(`${baseUrl}/partner/keys`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ partnerId: "partner-1", label: "matrix" }),
+  });
+  if (minted.status !== 201) {
+    fail(`POST /partner/keys expected 201, got ${minted.status}: ${minted.text.slice(0, 400)}`);
+  }
+  const key = (minted.json as { key?: string }).key;
+  if (!key) fail("POST /partner/keys did not return key");
+  const ok = await requestJson(`${baseUrl}/partner/ping`, {
+    headers: { "x-api-key": key },
+  });
+  if (ok.status !== 200) {
+    fail(`GET /partner/ping with valid key expected 200, got ${ok.status}: ${ok.text.slice(0, 200)}`);
+  }
+  const denied = await requestJson(`${baseUrl}/partner/ping`, {
+    headers: { "x-api-key": "esk_wrongkeywrongkeywrongkey12" },
+  });
+  if (denied.status !== 401) {
+    fail(`GET /partner/ping with wrong key expected 401, got ${denied.status}: ${denied.text.slice(0, 200)}`);
+  }
+}
+
+export async function runAbacHttpFlow(
+  baseUrl: string,
+  documentId: string,
+): Promise<void> {
+  const login = await requestJson(`${baseUrl}/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
+  });
+  const accessToken = (login.json as { accessToken?: string }).accessToken;
+  if (!accessToken) fail("ABAC cell login did not return accessToken");
+  const current = await requestJson(`${baseUrl}/documents/${documentId}`, {
+    headers: { authorization: `Bearer ${accessToken}` },
+  });
+  if (current.status !== 200) {
+    fail(`GET /documents/:id expected 200, got ${current.status}`);
+  }
+  const version = (current.json as { version?: number }).version;
+  if (!Number.isInteger(version)) fail("Document version missing");
+  const locked = await requestJson(`${baseUrl}/documents/${documentId}`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ expectedVersion: version, status: "locked" }),
+  });
+  if (locked.status !== 200) {
+    fail(`PATCH lock expected 200, got ${locked.status}: ${locked.text.slice(0, 400)}`);
+  }
+  const lockedVersion = (locked.json as { version?: number }).version;
+  const denied = await requestJson(`${baseUrl}/documents/${documentId}`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ expectedVersion: lockedVersion, status: "draft" }),
+  });
+  if (denied.status !== 409) {
+    fail(`ABAC deny expected 409 (POLICY_DENIED is a 409 flavour), got ${denied.status}: ${denied.text.slice(0, 400)}`);
+  }
+  const body = denied.json as { error?: { code?: string } };
+  if (body.error?.code !== "POLICY_DENIED") {
+    fail(`ABAC deny expected POLICY_DENIED, got ${String(body.error?.code)}`);
+  }
+}
+
 export async function waitForHealth(baseUrl: string, timeoutMs = 60_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {

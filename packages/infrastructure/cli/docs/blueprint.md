@@ -55,7 +55,7 @@ Example from `--preset minimal-api-express-drizzle`:
 | `answers.project` | `name`, `scope`, `extraLocales`, `gitInit`, `install` |
 | `installed` | Layer ids applied, sorted |
 
-`costing` and `oauthProviders` appear on `answers` only when those follow-ups are present. This CLI version rejects both with `CONSTRAINT_VIOLATED` / `not offered in this CLI version`.
+`costing` and `oauthProviders` appear on `answers` only when those follow-ups are present. This CLI version still rejects costing with `CONSTRAINT_VIOLATED` / `not offered in this CLI version`. `oauthProviders=google` is offered with `signIn` `oauth-client`.
 
 ## Layer order
 
@@ -80,10 +80,11 @@ The composer copies files in this fixed order, then applies marker patches (`// 
 17. `module-files`
 18. `oauth-client`
 19. `oauth-provider`
-20. `api-keys`
-21. `abac`
-22. `deploy-vercel`
-23. `deploy-node`
+20. `magic-link`
+21. `api-keys`
+22. `abac`
+23. `deploy-vercel`
+24. `deploy-node`
 
 This version applies `base`, `http-express` or `http-nest`, `orm-drizzle`, `module-documents`, and either `deploy-node` or `deploy-vercel`. `plan --json` lists unused layers under `omitted`, including `apps/web`.
 

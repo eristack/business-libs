@@ -43,9 +43,12 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `frontend=api-only`
 - `buildOrder=backend-first`
 - `modules=documents`
-- `signIn=[]`
-- `oauthProviders=[]`
+- `signIn=api-keys`
+- `signIn=magic-link`
+- `signIn=oauth-client`
+- `oauthProviders=google`
 - `authorization=rbac`
+- `authorization=rbac-abac`
 - `deploy=node`
 - `deploy=vercel`
 - `project=prompt`
@@ -53,7 +56,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
+Any other combination — React, Backseat-first, extra modules, OAuth provider, inventory costing — returns:
 
 ```json
 {

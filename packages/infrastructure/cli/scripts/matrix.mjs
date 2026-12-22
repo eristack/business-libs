@@ -206,6 +206,22 @@ function tenancyEnv(cell) {
   return env;
 }
 
+function signInEnv(cell) {
+  const signIn = Array.isArray(cell.answers.signIn) ? cell.answers.signIn : [];
+  const env = {};
+  if (signIn.includes("oauth-client")) {
+    env.OAUTH_USE_MEMORY_IDP = "1";
+  }
+  if (signIn.includes("magic-link")) {
+    env.COMMS_USE_MEMORY = "1";
+    env.MAGIC_LINK_CAPTURE = "1";
+  }
+  if (signIn.includes("api-keys")) {
+    env.API_KEY_PEPPER = "matrix-api-key-pepper-matrix-api-key";
+  }
+  return env;
+}
+
 function sqliteEnv(tempRoot, cell) {
   return {
     APP_DB_DIALECT: "sqlite",
@@ -215,6 +231,7 @@ function sqliteEnv(tempRoot, cell) {
     SQLITE_PATH: path.join(tempRoot, "control.sqlite"),
     TENANCY_SQLITE_DIR: path.join(tempRoot, "tenants"),
     ...tenancyEnv(cell),
+    ...signInEnv(cell),
   };
 }
 
@@ -225,6 +242,7 @@ function postgresEnv(tempRoot, databaseUrl, cell) {
     JWT_ACCESS_SECRET: "matrix-access-secret-matrix-access-secret",
     TURBO_CACHE_DIR: path.join(tempRoot, "turbo-cache"),
     ...tenancyEnv(cell),
+    ...signInEnv(cell),
   };
 }
 
@@ -554,6 +572,25 @@ async function runCell(cell, databaseUrl, json) {
       if (cell.answers.sibling === "other") {
         mark("sibling");
         await probeSiblingOrm(cell, appDir, pgEnv, flow.documentId, json);
+      }
+      const signIn = Array.isArray(cell.answers.signIn) ? cell.answers.signIn : [];
+      try {
+        if (signIn.includes("oauth-client")) {
+          await httpFlow.runOAuthHttpFlow(baseUrl);
+        }
+        if (signIn.includes("magic-link")) {
+          await httpFlow.runMagicLinkHttpFlow(baseUrl);
+        }
+        if (signIn.includes("api-keys")) {
+          await httpFlow.runApiKeyHttpFlow(baseUrl);
+        }
+        if (cell.answers.authorization === "rbac-abac") {
+          await httpFlow.runAbacHttpFlow(baseUrl, flow.documentId);
+        }
+      } catch (error) {
+        throw new Error(
+          `${error instanceof Error ? error.message : String(error)}\n${boot.stderr()}`,
+        );
       }
     }
 

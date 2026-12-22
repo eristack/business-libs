@@ -234,6 +234,103 @@
           "install": false
         }
       }
+    },
+    {
+      "id": "p2-oauth-client-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": ["oauth-client"],
+        "oauthProviders": ["google"],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-oauth",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-magic-link-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": ["magic-link"],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-magic",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-api-keys-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": ["api-keys"],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-apikeys",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-abac-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": [],
+        "authorization": "rbac-abac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-abac",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
     }
   ]
 }

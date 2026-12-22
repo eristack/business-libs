@@ -31,8 +31,8 @@ This package version ships three commands:
 | `frontend` | `api-only` |
 | `buildOrder` | `backend-first` |
 | `modules` | `[documents]` |
-| `signIn` | `[]` |
-| `authorization` | `rbac` |
+| `signIn` | `[]`, `oauth-client`, `magic-link`, `api-keys` |
+| `authorization` | `rbac` or `rbac-abac` |
 | `deploy` | `vercel` or `node` |
 | `archetype` | `document-erp`, `service-job`, or `custom` (modules must stay `[documents]`) |
 

@@ -1,0 +1,15 @@
+{
+  "id": "magic-link",
+  "requires": ["http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["COMMS_USE_MEMORY", "MAGIC_LINK_CAPTURE", "SENDGRID_API_KEY", "EMAIL_FROM", "APP_PUBLIC_URL"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/messaging#comms-core\npnpm exec intent load @eristack/messaging#comms-adapters\npnpm exec intent load @eristack/access#jwt-auth-core\n```"
+    }
+  ]
+}

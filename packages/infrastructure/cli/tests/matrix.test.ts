@@ -24,6 +24,10 @@ describe("matrix cells", () => {
       "p2-express-drizzle-prisma-sibling",
       "p2-nest-drizzle-node",
       "p2-nest-drizzle-vercel",
+      "p2-oauth-client-express-drizzle",
+      "p2-magic-link-express-drizzle",
+      "p2-api-keys-express-drizzle",
+      "p2-abac-express-drizzle",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
@@ -31,6 +35,10 @@ describe("matrix cells", () => {
     expect(doc.cells[4]?.answers.gateway).toBe("vercel");
     expect(doc.cells[7]?.answers.http).toBe("nest");
     expect(doc.cells[8]?.answers.deploy).toBe("vercel");
+    expect(doc.cells[9]?.answers.signIn).toEqual(["oauth-client"]);
+    expect(doc.cells[10]?.answers.signIn).toEqual(["magic-link"]);
+    expect(doc.cells[11]?.answers.signIn).toEqual(["api-keys"]);
+    expect(doc.cells[12]?.answers.authorization).toBe("rbac-abac");
   });
 
   it("filters to a single cell id", () => {

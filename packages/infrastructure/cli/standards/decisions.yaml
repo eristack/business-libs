@@ -279,15 +279,19 @@ questions:
     multi: true
     options:
       - value: oauth-client
-        offered: false
+        offered: true
         label: OAuth sign-in (pick providers)
         effect: Adds @eristack/access/oauth consumer + PKCE; sessions still issue via jwt-auth.
       - value: oauth-provider
         offered: false
         label: OAuth provider for partner apps
         effect: Adds @eristack/access/oauth/provider. User must already be logged in via jwt-auth.
+      - value: magic-link
+        offered: true
+        label: Magic link email sign-in
+        effect: Adds @eristack/messaging/comms delivery and jwt-auth session issue on redeem.
       - value: api-keys
-        offered: false
+        offered: true
         label: API keys for partners
         effect: >
           Adds @eristack/access/api-key. Partner routes use guard order
@@ -300,6 +304,7 @@ questions:
       - oauth provider
       - partner api
       - api key
+      - magic link
       - sso login
     followUps:
       - id: oauthProviders
@@ -309,7 +314,7 @@ questions:
         multi: true
         options:
           - value: google
-            offered: false
+            offered: true
             label: Google
             effect: Registers the google driver.
           - value: microsoft
@@ -341,7 +346,7 @@ questions:
         label: RBAC only
         effect: Roles and permissions only. PBAC for document state is already standard.
       - value: rbac-abac
-        offered: false
+        offered: true
         label: Plus attribute policies (ABAC)
         effect: Adds @eristack/access/abac (createAbac, adapters, POLICY_DENIED).
     default: rbac

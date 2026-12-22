@@ -1,0 +1,15 @@
+{
+  "id": "abac",
+  "requires": ["http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/access#abac-core\npnpm exec intent load @eristack/access#abac-adapters\npnpm exec intent load @eristack/ai-knowledge#http-errors\n```"
+    }
+  ]
+}

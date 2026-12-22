@@ -1,0 +1,15 @@
+{
+  "id": "api-keys",
+  "requires": ["http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["API_KEY_PEPPER"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/access#api-key-core\npnpm exec intent load @eristack/ai-knowledge#party-and-platform-compose\n```"
+    }
+  ]
+}
