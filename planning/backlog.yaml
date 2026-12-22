@@ -6,6 +6,14 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: id-contract-per-table
+    kind: bug
+    priority: 1
+    status: open
+    title: schema id() is uuid on Postgres while many library APIs take slug strings
+    detail: items/id-contract-audit.md
+    notes: Audit only. Every library table that uses id() rejects non-uuid ids on Postgres (invalid input syntax for type uuid) and accepts them on SQLite. Owner needs a per-table contract (keep uuid vs switch to text). Pre-0.1.0 Postgres DBs with text ids must ALTER COLUMN TYPE; uuid rows cast, slug rows do not.
+
   - id: valuations-layer-table-pk
     kind: bug
     priority: 1
