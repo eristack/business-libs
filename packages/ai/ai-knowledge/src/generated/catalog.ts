@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "34575fed75ce9c1c",
+  "generatedAt": "db93fd23b9cb6114",
   "packages": [
     {
       "name": "@eristack/access",
@@ -422,6 +422,16 @@ export const catalog = {
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#valuations-core"
         }
       ]
+    },
+    {
+      "name": "@eristack/cli",
+      "version": "0.0.0",
+      "description": "Start and keep an Eristack ERP: questions, plan, init from a declarative blueprint",
+      "slug": "cli",
+      "adapters": [
+        "node"
+      ],
+      "skills": []
     },
     {
       "name": "@eristack/drizzle",
