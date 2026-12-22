@@ -6,6 +6,22 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: qups-line-columns-dialect-types
+    kind: bug
+    priority: 2
+    status: open
+    package: "@eristack/business"
+    title: qupsLineColumns published d.ts is a dialect union, so a generated app fails typecheck when it spreads it into a table
+    notes: Found by the CLI smoke test (run 3), which hand-writes the QUPS columns as a workaround. Fix the return type per dialect (overloads or a generic), then drop the workaround in the CLI orm-drizzle template.
+
+  - id: sqlite-async-transaction
+    kind: improvement
+    priority: 3
+    status: open
+    package: "@eristack/drizzle"
+    title: Document how to run a transaction on better-sqlite3 (async db.transaction is rejected) in the app-wiring guide
+    notes: CLI template uses BEGIN/COMMIT for SQLite tests; Postgres uses db.transaction.
+
   - id: tiga-library-extractions
     kind: improvement
     priority: 2
