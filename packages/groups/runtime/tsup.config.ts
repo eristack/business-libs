@@ -34,6 +34,7 @@ export default defineConfig(
       "outbox/drizzle/index": "src/outbox/drizzle/index.ts",
       "outbox/prisma/index": "src/outbox/prisma/index.ts",
       "rate-limit/index": "src/rate-limit/index.ts",
+      "tenancy/index": "src/tenancy/index.ts",
       "epoch/index": "src/epoch/index.ts",
       "epoch/drizzle/index": "src/epoch/drizzle/index.ts",
       "epoch/prisma/index": "src/epoch/prisma/index.ts",

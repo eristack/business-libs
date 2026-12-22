@@ -234,6 +234,16 @@
         "default": "./dist/rate-limit/index.cjs"
       }
     },
+    "./tenancy": {
+      "import": {
+        "types": "./dist/tenancy/index.d.ts",
+        "default": "./dist/tenancy/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/index.d.ts",
+        "default": "./dist/tenancy/index.cjs"
+      }
+    },
     "./epoch": {
       "import": {
         "types": "./dist/epoch/index.d.ts",
@@ -569,6 +579,7 @@
     "pagination",
     "payments",
     "rate-limit",
+    "tenancy",
     "readiness",
     "rest",
     "runtime",
