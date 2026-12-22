@@ -1333,3 +1333,31 @@ entries:
     new: "@eristack/business/valuations/prisma/schema.sqlite.prisma"
     status: unchanged
     tiga_used: null
+  - old: "@eristack/runtime/tenancy"
+    new: "@eristack/runtime/tenancy"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/tenancy/drizzle"
+    new: "@eristack/runtime/tenancy/drizzle"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/tenancy/express"
+    new: "@eristack/runtime/tenancy/express"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/tenancy/nest"
+    new: "@eristack/runtime/tenancy/nest"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/tenancy/testing"
+    new: "@eristack/runtime/tenancy/testing"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/tenancy/vercel"
+    new: "@eristack/runtime/tenancy/vercel"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/runtime/tenancy/zod"
+    new: "@eristack/runtime/tenancy/zod"
+    status: unchanged
+    tiga_used: null
