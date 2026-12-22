@@ -185,6 +185,9 @@ importers:
         specifier: ^5.2.0
         version: 5.2.0
     devDependencies:
+      '@eristack/schema':
+        specifier: workspace:*
+        version: link:../../packages/groups/schema
       '@eslint/eslintrc':
         specifier: ^3.3.7
         version: 3.3.7

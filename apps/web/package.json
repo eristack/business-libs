@@ -46,6 +46,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
+    "@eristack/schema": "workspace:*",
     "@eslint/eslintrc": "^3.3.7",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/hast": "^3.0.4",
