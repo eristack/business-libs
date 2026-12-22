@@ -1,1 +1,227 @@
 #!/usr/bin/env node
+import path from "node:path";
+import { parseArgs } from "node:util";
+import {
+  answersFromPreset,
+  CliError,
+  errorEnvelope,
+  isCliError,
+  normalizeAnswers,
+  parseAnswersJson,
+  renderQuestionsJson,
+  resolveAnswers,
+  stableStringify,
+} from "./core/index.js";
+import { fileList } from "./core/compose.js";
+import { compose } from "./core/compose.js";
+import type { ResolveOk } from "./core/types.js";
+import { fixtureLayers } from "./layers/fixture/index.js";
+import {
+  isInteractive,
+  loadStandards,
+  readText,
+  resolveTargetDir,
+  runInit,
+} from "./node/index.js";
+
+export type CliIo = {
+  stdout: (text: string) => void;
+  stderr: (text: string) => void;
+  cwd: () => string;
+  interactive: () => boolean;
+};
+
+const defaultIo: CliIo = {
+  cwd: () => process.cwd(),
+  interactive: isInteractive,
+  stderr: (text) => {
+    process.stderr.write(text);
+  },
+  stdout: (text) => {
+    process.stdout.write(text);
+  },
+};
+
+function usage(): string {
+  return `Usage:
+  eristack questions --kind erp [--json]
+  eristack plan --answers <file> [--preset <id>] [--yes] [--json]
+  eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git]
+`;
+}
+
+function printJson(io: CliIo, value: unknown): void {
+  io.stdout(stableStringify(value));
+}
+
+function fail(io: CliIo, json: boolean, error: CliError): number {
+  if (json) {
+    printJson(io, errorEnvelope(error));
+  } else {
+    io.stderr(`${error.code}: ${error.reason}\n`);
+  }
+  return 1;
+}
+
+function loadAnswersRaw(
+  decisions: ReturnType<typeof loadStandards>["decisions"],
+  values: {
+    answers?: string;
+    preset?: string;
+  },
+  cwd: string,
+): unknown {
+  if (values.answers) {
+    return parseAnswersJson(readText(path.resolve(cwd, values.answers)));
+  }
+  if (values.preset) {
+    return answersFromPreset(decisions, values.preset);
+  }
+  throw new CliError(
+    "ANSWERS_INVALID",
+    "Non-interactive init/plan needs --answers or --preset",
+  );
+}
+
+function planPayload(resolved: ResolveOk): unknown {
+  const tree = compose({
+    blueprint: resolved.blueprint,
+    layers: fixtureLayers(),
+  });
+  return {
+    files: fileList(tree),
+    kind: resolved.blueprint.kind,
+    layers: resolved.layers,
+    omitted: resolved.omitted,
+    packages: resolved.packages,
+    standards: resolved.standards.map((entry) => ({
+      id: entry.id,
+      packages: entry.packages,
+      rule: entry.rule,
+      title: entry.title,
+    })),
+    warnings: resolved.warnings,
+  };
+}
+
+export async function runCli(
+  argv: string[],
+  io: CliIo = defaultIo,
+): Promise<number> {
+  let json = argv.includes("--json");
+  try {
+    const parsed = parseArgs({
+      allowPositionals: true,
+      args: argv,
+      options: {
+        answers: { type: "string" },
+        cwd: { type: "string" },
+        "dry-run": { type: "boolean", default: false },
+        help: { type: "boolean", default: false },
+        json: { type: "boolean", default: false },
+        kind: { type: "string" },
+        "no-git": { type: "boolean", default: false },
+        "no-install": { type: "boolean", default: false },
+        preset: { type: "string" },
+        yes: { type: "boolean", default: false },
+      },
+    });
+    json = Boolean(parsed.values.json);
+    const cwd = parsed.values.cwd
+      ? path.resolve(io.cwd(), parsed.values.cwd)
+      : io.cwd();
+    const command = parsed.positionals[0];
+
+    if (parsed.values.help || !command) {
+      io.stderr(usage());
+      return command ? 0 : 1;
+    }
+
+    const loaded = loadStandards();
+
+    if (command === "questions") {
+      const kind = parsed.values.kind ?? "erp";
+      if (kind !== "erp") {
+        throw new CliError("ANSWERS_INVALID", `Unknown kind ${kind}`);
+      }
+      if (json) {
+        io.stdout(renderQuestionsJson(loaded.decisions, loaded.standards));
+      } else {
+        io.stdout(renderQuestionsJson(loaded.decisions, loaded.standards));
+      }
+      return 0;
+    }
+
+    if (command === "plan" || command === "init") {
+      if (!parsed.values.answers && !parsed.values.preset) {
+        if (!io.interactive() || !parsed.values.yes) {
+          throw new CliError(
+            "ANSWERS_INVALID",
+            "Non-interactive init/plan needs --answers or --preset",
+          );
+        }
+      }
+      const raw = loadAnswersRaw(
+        loaded.decisions,
+        {
+          answers: parsed.values.answers,
+          preset: parsed.values.preset,
+        },
+        cwd,
+      );
+      const dirArg = command === "init" ? parsed.positionals[1] : undefined;
+      const fallbackName = dirArg ? path.basename(path.resolve(cwd, dirArg)) : undefined;
+      const answers = normalizeAnswers(raw, loaded.decisions, {
+        fallbackName,
+        useDefaults: Boolean(parsed.values.yes) || Boolean(parsed.values.preset),
+      });
+      const resolved = resolveAnswers(answers, loaded.decisions, loaded.standards);
+      if (!resolved.ok) {
+        throw new CliError(resolved.code, resolved.reason);
+      }
+
+      if (command === "plan") {
+        const payload = planPayload(resolved);
+        if (json) printJson(io, payload);
+        else printJson(io, payload);
+        return 0;
+      }
+
+      const targetDir = resolveTargetDir(cwd, dirArg, answers.project.name);
+      const initResult = runInit({
+        answers,
+        decisions: loaded.decisions,
+        dryRun: Boolean(parsed.values["dry-run"]),
+        noGit: Boolean(parsed.values["no-git"]),
+        noInstall: Boolean(parsed.values["no-install"]),
+        standards: loaded.standards,
+        targetDir,
+      });
+      const payload = {
+        dir: initResult.dir,
+        files: initResult.files,
+        layers: initResult.layers,
+        warnings: initResult.warnings,
+      };
+      if (json) printJson(io, payload);
+      else printJson(io, payload);
+      return 0;
+    }
+
+    throw new CliError("ANSWERS_INVALID", `Unknown command ${command}`);
+  } catch (error) {
+    if (isCliError(error)) return fail(io, json, error);
+    const wrapped = new CliError(
+      "ANSWERS_INVALID",
+      error instanceof Error ? error.message : String(error),
+    );
+    return fail(io, json, wrapped);
+  }
+}
+
+const entry = process.argv[1];
+if (entry && path.basename(entry).startsWith("cli.")) {
+  void runCli(process.argv.slice(2)).then((code) => {
+    process.exit(code);
+  });
+}

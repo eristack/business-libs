@@ -1,0 +1,45 @@
+export {
+  answersFromPreset,
+  normalizeAnswers,
+  parseAnswersJson,
+} from "./answers.js";
+export type { NormalizeOptions } from "./answers.js";
+export { parseBlueprint, renderBlueprint, toBlueprint } from "./blueprint.js";
+export { compose, fileList, serializeTree } from "./compose.js";
+export type { ComposeInput } from "./compose.js";
+export {
+  CLI_ERROR_CODES,
+  CliError,
+  errorEnvelope,
+  isCliError,
+} from "./errors.js";
+export type { CliErrorCode, CliErrorEnvelope } from "./errors.js";
+export {
+  applyHashHeader,
+  contentHash,
+  ensureTrailingNewline,
+  sha256Hex,
+  stableStringify,
+  stripHashHeader,
+} from "./hash.js";
+export { applyMarkerPatch, applyMarkerPatches } from "./markers.js";
+export type { MarkerPatch } from "./markers.js";
+export { buildQuestions, renderQuestionsJson } from "./questions.js";
+export type { QuestionsPayload } from "./questions.js";
+export { layersForAnswers, resolveAnswers, resolveOrThrow } from "./resolve.js";
+export { asDecisions, asStandards } from "./schema.js";
+export type {
+  Blueprint,
+  DecisionsDoc,
+  FileTree,
+  Layer,
+  PlanResult,
+  ResolvedAnswers,
+  ResolveResult,
+  StandardsDoc,
+} from "./types.js";
+export {
+  BLUEPRINT_VERSION,
+  LAYER_ORDER,
+  PHASE1_NOT_OFFERED,
+} from "./types.js";
