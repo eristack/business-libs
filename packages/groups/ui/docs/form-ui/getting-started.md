@@ -165,6 +165,29 @@ fireEvent.blur(screen.getByLabelText("price"));
 expect(onAmountChange).toHaveBeenLastCalledWith("12.34");
 ```
 
+## Locale decimal drafts
+
+Typing helpers for spreadsheet and amount cells. Form state stays a **decimal string** — never `Number()`.
+
+```ts
+import {
+  formatDecimalDisplay,
+  normalizeCurrencyAmountInput,
+  normalizeDecimalSeparators,
+  sanitizeNonNegativeDecimalDraft,
+} from "@eristack/ui/form-ui";
+
+sanitizeNonNegativeDecimalDraft("-1.234,5"); // "1.234,5"
+normalizeDecimalSeparators("1.234,5"); // "1234.5"
+normalizeDecimalSeparators("1234.5"); // "1234.5"
+normalizeDecimalSeparators("1,234.5"); // "1234.5"
+formatDecimalDisplay("1234.5", { locale: "id-ID" }); // "1.234,5"
+formatDecimalDisplay("1234.5", { locale: "en-US" }); // "1,234.5"
+normalizeCurrencyAmountInput("1.234,5", "IDR"); // rounded Money amount string
+```
+
+A lone `.` or `,` is the decimal mark; repeated separators are thousands grouping; when both appear, the last one is the decimal mark. `formatDecimalDisplay` groups digits with `Intl` separators for the locale and keeps every integer digit on huge values. `normalizeCurrencyAmountInput` parses through `@eristack/primitives/money` and clamps to `min` (default `"0"`) / optional `max`.
+
 ## Exports
 
 | Symbol | Role |
@@ -174,6 +197,10 @@ expect(onAmountChange).toHaveBeenLastCalledWith("12.34");
 | `PercentInput` | Ratio / rate string |
 | `TimestampWallInput` | Wall date `YYYY-MM-DD` |
 | `SearchableSelect` | Filterable option list for master ids |
+| `normalizeDecimalSeparators` | Locale/wire draft → canonical `"1234.5"` or `null` |
+| `normalizeCurrencyAmountInput` | Draft → currency-rounded amount string, non-negative clamp |
+| `formatDecimalDisplay` | Canonical/locale string → grouped display (no `Number()`) |
+| `sanitizeNonNegativeDecimalDraft` | Digits and `.`/`,` only while typing |
 | `*Props` | prop types for each |
 
 
