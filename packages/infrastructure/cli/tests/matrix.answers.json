@@ -1,0 +1,77 @@
+{
+  "set": "phase1",
+  "cells": [
+    {
+      "id": "p1-express-drizzle-node",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p1-node",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p1-express-drizzle-vercel",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "vercel",
+        "project": {
+          "name": "p1-vercel",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p1-document-defaults",
+      "answers": {
+        "archetype": "document-erp",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": ["documents"],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p1-docs",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    }
+  ]
+}

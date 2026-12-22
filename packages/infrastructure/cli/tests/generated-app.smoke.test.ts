@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import { runCli, type CliIo } from "../src/cli.js";
 import { loadFixtureStandards } from "./helpers.js";
+import { runDocumentHttpFlow, waitForHealth } from "./support/http-flow.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../../..");
@@ -55,20 +56,6 @@ async function freePort(): Promise<number> {
       server.close((error) => (error ? reject(error) : resolve(port)));
     });
   });
-}
-
-async function waitForHealth(port: number): Promise<void> {
-  const deadline = Date.now() + 60_000;
-  while (Date.now() < deadline) {
-    try {
-      const response = await fetch(`http://127.0.0.1:${port}/health`);
-      if (response.ok) return;
-    } catch {
-      // still booting
-    }
-    await new Promise((resolve) => setTimeout(resolve, 250));
-  }
-  throw new Error("API did not become healthy");
 }
 
 describe.skipIf(!process.env.ERISTACK_CLI_SMOKE)("generated app smoke", () => {
@@ -135,83 +122,9 @@ describe.skipIf(!process.env.ERISTACK_CLI_SMOKE)("generated app smoke", () => {
         env: { ...process.env, ...env, PORT: String(port) },
         stdio: "pipe",
       });
-      await waitForHealth(port);
-
-      const health = await fetch(`http://127.0.0.1:${port}/health`);
-      expect(health.status).toBe(200);
-
-      const register = await fetch(`http://127.0.0.1:${port}/auth/register`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          username: "smoke",
-          password: "smoke-password",
-          displayName: "Smoke",
-        }),
-      });
-      expect(register.status).toBe(201);
-
-      const login = await fetch(`http://127.0.0.1:${port}/auth/login`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ username: "smoke", password: "smoke-password" }),
-      });
-      expect(login.status).toBe(200);
-      const tokens = (await login.json()) as { accessToken?: string };
-      expect(tokens.accessToken).toBeTruthy();
-
-      const payload = {
-        currency: "USD",
-        customerId: "cust-1",
-        lines: [
-          { currency: "USD", quantity: "2", unitPrice: "19.99" },
-          { currency: "IDR", quantity: "1", unitPrice: "15000.50" },
-        ],
-      };
-      const headers = {
-        "content-type": "application/json",
-        authorization: `Bearer ${tokens.accessToken}`,
-        "Idempotency-Key": "smoke-doc-1",
-      };
-      const created = await fetch(`http://127.0.0.1:${port}/documents`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(payload),
-      });
-      expect(created.status).toBe(200);
-      const document = (await created.json()) as {
-        id: string;
-        number: string;
-        version: number;
-        lines: Array<{ unitPrice: string; currency: string }>;
-      };
-      expect(document.number).toMatch(/^DOC-/);
-      expect(document.lines).toHaveLength(2);
-      expect(document.lines[0]?.unitPrice).toBe("19.99");
-      expect(typeof document.lines[0]?.unitPrice).toBe("string");
-      expect(document.lines[1]?.currency).toBe("IDR");
-
-      const replay = await fetch(`http://127.0.0.1:${port}/documents`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(payload),
-      });
-      expect(replay.status).toBe(200);
-      const replayed = (await replay.json()) as { id: string; number: string };
-      expect(replayed.id).toBe(document.id);
-      expect(replayed.number).toBe(document.number);
-
-      const stale = await fetch(`http://127.0.0.1:${port}/documents/${document.id}`, {
-        method: "PATCH",
-        headers: {
-          "content-type": "application/json",
-          authorization: `Bearer ${tokens.accessToken}`,
-        },
-        body: JSON.stringify({ expectedVersion: 0, status: "draft" }),
-      });
-      expect(stale.status).toBe(409);
-      const staleBody = (await stale.json()) as { error?: { code?: string } };
-      expect(staleBody.error?.code).toBe("CONFLICT_VERSION");
+      const baseUrl = `http://127.0.0.1:${port}`;
+      await waitForHealth(baseUrl);
+      await runDocumentHttpFlow(baseUrl);
     },
     600_000,
   );

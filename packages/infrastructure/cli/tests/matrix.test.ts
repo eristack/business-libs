@@ -1,0 +1,60 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  formatResultTable,
+  loadMatrixSet,
+  parseMatrixArgs,
+  selectCells,
+} from "../scripts/matrix.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const answersPath = path.join(here, "matrix.answers.json");
+
+describe("matrix cells", () => {
+  it("loads the three phase1 cells from tests/matrix.answers.json", () => {
+    const doc = loadMatrixSet("phase1", { answersPath });
+    expect(doc.cells.map((cell: { id: string }) => cell.id)).toEqual([
+      "p1-express-drizzle-node",
+      "p1-express-drizzle-vercel",
+      "p1-document-defaults",
+    ]);
+    expect(doc.cells[1]?.answers.deploy).toBe("vercel");
+    expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
+  });
+
+  it("filters to a single cell id", () => {
+    const doc = loadMatrixSet("phase1", { answersPath });
+    expect(selectCells(doc, "p1-document-defaults")).toHaveLength(1);
+    expect(() => selectCells(doc, "missing")).toThrow(/Unknown matrix cell/);
+  });
+
+  it("rejects an unknown set", () => {
+    expect(() => loadMatrixSet("phase2", { answersPath })).toThrow(/Unknown matrix set/);
+  });
+
+  it("parses --set, --cell, and --json", () => {
+    expect(parseMatrixArgs(["--set", "phase1", "--cell", "p1-express-drizzle-node", "--json"])).toEqual({
+      set: "phase1",
+      cell: "p1-express-drizzle-node",
+      json: true,
+      help: false,
+    });
+  });
+});
+
+describe("matrix result table", () => {
+  it("prints a status table without running installs", () => {
+    const table = formatResultTable([
+      { id: "p1-express-drizzle-node", status: "green", detail: "" },
+      { id: "p1-express-drizzle-vercel", status: "red", detail: "typecheck failed" },
+    ]);
+    expect(table).toContain("CELL");
+    expect(table).toContain("p1-express-drizzle-node");
+    expect(table).toContain("green");
+    expect(table).toContain("p1-express-drizzle-vercel");
+    expect(table).toContain("red");
+    expect(table).toContain("typecheck failed");
+    expect(table).toContain("1/2 green");
+  });
+});

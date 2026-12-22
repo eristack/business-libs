@@ -1,0 +1,459 @@
+/**
+ * Lockfile strategy: generated apps ship without a committed lockfile and are
+ * their own pnpm workspace (`pnpm-workspace.yaml`). Each cell installs inside
+ * that generated tree with:
+ *   pnpm install --no-frozen-lockfile
+ * The generated `pnpm-workspace.yaml` makes the temp app its own workspace, so
+ * this install does not attach to business-libs (root lockfile stays untouched).
+ * `--no-frozen-lockfile` lets pnpm write `pnpm-lock.yaml` in the temp app on
+ * first install; later commands in the same cell reuse that lockfile. The
+ * business-libs root is never installed by this script.
+ *
+ * Usage:
+ *   node scripts/matrix.mjs --set phase1 [--cell <id>] [--json]
+ */
+import { spawn, spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { createRequire } from "node:module";
+import { createServer } from "node:net";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const MATRIX_DB = "eristack_cli_matrix";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const cliRoot = path.resolve(here, "..");
+const repoRoot = path.resolve(cliRoot, "../../..");
+const answersPath = path.join(cliRoot, "tests/matrix.answers.json");
+
+export function parseMatrixArgs(argv) {
+  const out = { set: undefined, cell: undefined, json: false, help: false };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--json") out.json = true;
+    else if (arg === "--help" || arg === "-h") out.help = true;
+    else if (arg === "--set") out.set = argv[++i];
+    else if (arg === "--cell") out.cell = argv[++i];
+    else throw new Error(`Unknown argument ${arg}`);
+  }
+  return out;
+}
+
+export function loadMatrixSet(setId, options = {}) {
+  const file = options.answersPath ?? answersPath;
+  const parsed = JSON.parse(readFileSync(file, "utf8"));
+  if (parsed.set !== setId) {
+    throw new Error(`Unknown matrix set ${setId}`);
+  }
+  if (!Array.isArray(parsed.cells) || parsed.cells.length === 0) {
+    throw new Error(`Matrix set ${setId} has no cells`);
+  }
+  const ids = new Set();
+  for (const cell of parsed.cells) {
+    if (!cell?.id || !cell.answers) {
+      throw new Error("Each matrix cell needs id and answers");
+    }
+    if (ids.has(cell.id)) throw new Error(`Duplicate matrix cell ${cell.id}`);
+    ids.add(cell.id);
+  }
+  return parsed;
+}
+
+export function selectCells(doc, cellId) {
+  if (!cellId) return doc.cells;
+  const match = doc.cells.filter((cell) => cell.id === cellId);
+  if (match.length === 0) {
+    throw new Error(`Unknown matrix cell ${cellId}`);
+  }
+  return match;
+}
+
+export function formatResultTable(results) {
+  const idWidth = Math.max(4, ...results.map((row) => row.id.length));
+  const statusWidth = 6;
+  const header = `${"CELL".padEnd(idWidth)}  ${"STATUS".padEnd(statusWidth)}  DETAIL`;
+  const lines = [header];
+  for (const row of results) {
+    const detail = row.detail ? String(row.detail).replaceAll("\n", " ") : "";
+    lines.push(
+      `${row.id.padEnd(idWidth)}  ${row.status.padEnd(statusWidth)}  ${detail}`.trimEnd(),
+    );
+  }
+  const green = results.filter((row) => row.status === "green").length;
+  lines.push(`${green}/${results.length} green`);
+  return `${lines.join("\n")}\n`;
+}
+
+function log(json, text) {
+  process.stderr.write(text.endsWith("\n") ? text : `${text}\n`);
+  if (!json) {
+    // table/progress also mirrored to stdout when not in JSON mode, after the run
+  }
+}
+
+function run(cwd, command, args, env, json) {
+  log(json, `$ ${command} ${args.join(" ")}  (cwd=${cwd})`);
+  const result = spawnSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+  });
+  if (result.status !== 0) {
+    throw new Error(
+      `${command} ${args.join(" ")} failed (${result.status})\n${result.stdout}\n${result.stderr}`,
+    );
+  }
+  return result;
+}
+
+async function freePort() {
+  return new Promise((resolve, reject) => {
+    const server = createServer();
+    server.listen(0, "127.0.0.1", () => {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        server.close();
+        reject(new Error("no port"));
+        return;
+      }
+      const port = address.port;
+      server.close((error) => (error ? reject(error) : resolve(port)));
+    });
+  });
+}
+
+function loadPg() {
+  const require = createRequire(path.join(repoRoot, "package.json"));
+  try {
+    return require("pg");
+  } catch {
+    const fallback = createRequire(
+      path.join(repoRoot, "packages/groups/drizzle/package.json"),
+    );
+    return fallback("pg");
+  }
+}
+
+function sourceDatabaseUrl() {
+  const fromEnv = process.env.DATABASE_URL?.trim();
+  if (fromEnv) return fromEnv;
+  return "postgres://localhost:5432/postgres";
+}
+
+function withDatabaseName(urlString, database) {
+  const url = new URL(urlString);
+  url.pathname = `/${database}`;
+  return url.toString();
+}
+
+function adminDatabaseUrl(urlString) {
+  const url = new URL(urlString);
+  if (!url.pathname || url.pathname === "/" || url.pathname === `/${MATRIX_DB}`) {
+    url.pathname = "/postgres";
+  }
+  return url.toString();
+}
+
+async function withAdminClient(work) {
+  const { Client } = loadPg();
+  const client = new Client({ connectionString: adminDatabaseUrl(sourceDatabaseUrl()) });
+  await client.connect();
+  try {
+    return await work(client);
+  } finally {
+    await client.end();
+  }
+}
+
+async function dropMatrixDatabase() {
+  await withAdminClient(async (client) => {
+    await client.query(
+      `SELECT pg_terminate_backend(pid)
+       FROM pg_stat_activity
+       WHERE datname = $1 AND pid <> pg_backend_pid()`,
+      [MATRIX_DB],
+    );
+    await client.query(`DROP DATABASE IF EXISTS ${MATRIX_DB}`);
+  });
+}
+
+async function createMatrixDatabase() {
+  await dropMatrixDatabase();
+  await withAdminClient(async (client) => {
+    await client.query(`CREATE DATABASE ${MATRIX_DB}`);
+  });
+}
+
+function sqliteEnv(tempRoot) {
+  return {
+    APP_DB_DIALECT: "sqlite",
+    DATABASE_URL: "",
+    JWT_ACCESS_SECRET: "matrix-access-secret-matrix-access-secret",
+    TURBO_CACHE_DIR: path.join(tempRoot, "turbo-cache"),
+  };
+}
+
+function postgresEnv(tempRoot, databaseUrl) {
+  return {
+    APP_DB_DIALECT: "pgsql",
+    DATABASE_URL: databaseUrl,
+    JWT_ACCESS_SECRET: "matrix-access-secret-matrix-access-secret",
+    TURBO_CACHE_DIR: path.join(tempRoot, "turbo-cache"),
+  };
+}
+
+function generateApp(cell, tempRoot, json) {
+  const answersFile = path.join(tempRoot, "answers.json");
+  writeFileSync(answersFile, `${JSON.stringify(cell.answers, null, 2)}\n`);
+  const appDir = path.join(tempRoot, "app");
+  const cliJs = path.join(cliRoot, "dist/cli.js");
+  if (!existsSync(cliJs)) {
+    throw new Error("CLI dist/cli.js is missing — build @eristack/cli first");
+  }
+  run(
+    tempRoot,
+    process.execPath,
+    [
+      cliJs,
+      "init",
+      appDir,
+      "--answers",
+      answersFile,
+      "--yes",
+      "--json",
+      "--no-install",
+      "--no-git",
+      "--link-workspace",
+      repoRoot,
+    ],
+    {},
+    json,
+  );
+  return appDir;
+}
+
+function writeVercelBoot(appDir) {
+  const bootPath = path.join(appDir, "apps/api/matrix-boot-vercel.mjs");
+  writeFileSync(
+    bootPath,
+    `import { createServer } from "node:http";
+import handler from "./api/index.ts";
+
+const port = Number(process.env.PORT ?? 3001);
+createServer((req, res) => {
+  void Promise.resolve(handler(req, res));
+}).listen(port, "127.0.0.1");
+`,
+  );
+  return bootPath;
+}
+
+async function bootApi(cell, appDir, env) {
+  const port = await freePort();
+  const projectName = cell.answers.project.name;
+  const childEnv = { ...process.env, ...env, PORT: String(port) };
+  let child;
+  if (cell.answers.deploy === "vercel") {
+    writeVercelBoot(appDir);
+    child = spawn("pnpm", ["exec", "tsx", "matrix-boot-vercel.mjs"], {
+      cwd: path.join(appDir, "apps/api"),
+      env: childEnv,
+      stdio: "pipe",
+    });
+  } else {
+    child = spawn("pnpm", ["--filter", `@${projectName}/api`, "start"], {
+      cwd: appDir,
+      env: childEnv,
+      stdio: "pipe",
+    });
+  }
+  let stderr = "";
+  child.stderr?.on("data", (chunk) => {
+    stderr += String(chunk);
+  });
+  child.stdout?.on("data", (chunk) => {
+    stderr += String(chunk);
+  });
+  return { child, port, stderr: () => stderr };
+}
+
+async function loadHttpFlow() {
+  const href = pathToFileURL(path.join(cliRoot, "tests/support/http-flow.ts")).href;
+  try {
+    return await import(href);
+  } catch {
+    const runner = `
+      import { runDocumentHttpFlow, waitForHealth } from ${JSON.stringify(href)};
+      const baseUrl = process.env.MATRIX_BASE_URL;
+      await waitForHealth(baseUrl);
+      await runDocumentHttpFlow(baseUrl);
+    `;
+    return {
+      waitForHealth: async (baseUrl) => {
+        const result = spawnSync(
+          process.execPath,
+          ["--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", `
+            import { waitForHealth } from ${JSON.stringify(href)};
+            await waitForHealth(process.env.MATRIX_BASE_URL);
+          `],
+          { encoding: "utf8", env: { ...process.env, MATRIX_BASE_URL: baseUrl } },
+        );
+        if (result.status !== 0) {
+          throw new Error(result.stderr || result.stdout || "waitForHealth failed");
+        }
+      },
+      runDocumentHttpFlow: async (baseUrl) => {
+        const result = spawnSync(
+          process.execPath,
+          ["--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", runner],
+          { encoding: "utf8", env: { ...process.env, MATRIX_BASE_URL: baseUrl } },
+        );
+        if (result.status !== 0) {
+          throw new Error(result.stderr || result.stdout || "HTTP flow failed");
+        }
+      },
+    };
+  }
+}
+
+async function runCell(cell, databaseUrl, json) {
+  const tempRoot = path.join(
+    repoRoot,
+    ".tmp-smoke",
+    `matrix-${cell.id}-${randomBytes(4).toString("hex")}`,
+  );
+  mkdirSync(tempRoot, { recursive: true });
+  let child;
+  const steps = [];
+  const mark = (name) => {
+    steps.push(name);
+    log(json, `[${cell.id}] ${name}`);
+  };
+  try {
+    mark("generate");
+    const appDir = generateApp(cell, tempRoot, json);
+
+    mark("install");
+    run(
+      appDir,
+      "pnpm",
+      ["install", "--no-frozen-lockfile"],
+      sqliteEnv(tempRoot),
+      json,
+    );
+
+    mark("schema-check");
+    run(appDir, "pnpm", ["schema:check"], sqliteEnv(tempRoot), json);
+
+    mark("typecheck");
+    run(appDir, "pnpm", ["typecheck"], sqliteEnv(tempRoot), json);
+
+    mark("test");
+    run(appDir, "pnpm", ["test"], sqliteEnv(tempRoot), json);
+
+    mark("migrate");
+    await createMatrixDatabase();
+    const pgEnv = postgresEnv(tempRoot, databaseUrl);
+    run(
+      path.join(appDir, "packages/db"),
+      "pnpm",
+      ["exec", "drizzle-kit", "migrate", "--config", "drizzle.config.pgsql.ts"],
+      pgEnv,
+      json,
+    );
+
+    mark("boot");
+    const boot = await bootApi(cell, appDir, pgEnv);
+    child = boot.child;
+    const httpFlow = await loadHttpFlow();
+    const baseUrl = `http://127.0.0.1:${boot.port}`;
+    try {
+      await httpFlow.waitForHealth(baseUrl);
+    } catch (error) {
+      throw new Error(
+        `${error instanceof Error ? error.message : String(error)}\n${boot.stderr()}`,
+      );
+    }
+
+    mark("http");
+    await httpFlow.runDocumentHttpFlow(baseUrl);
+
+    return { id: cell.id, status: "green", steps, detail: "" };
+  } catch (error) {
+    return {
+      id: cell.id,
+      status: "red",
+      steps,
+      detail: error instanceof Error ? error.message : String(error),
+    };
+  } finally {
+    child?.kill("SIGTERM");
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+}
+
+export async function runMatrix(argv = process.argv.slice(2)) {
+  const args = parseMatrixArgs(argv);
+  if (args.help || !args.set) {
+    const usage =
+      "Usage: node scripts/matrix.mjs --set phase1 [--cell <id>] [--json]\n";
+    if (args.json) process.stdout.write(`${JSON.stringify({ error: usage.trim() })}\n`);
+    else process.stderr.write(usage);
+    return args.help ? 0 : 1;
+  }
+
+  const doc = loadMatrixSet(args.set);
+  const cells = selectCells(doc, args.cell);
+  const databaseUrl = withDatabaseName(sourceDatabaseUrl(), MATRIX_DB);
+  const results = [];
+
+  try {
+    await createMatrixDatabase();
+    for (const cell of cells) {
+      results.push(await runCell(cell, databaseUrl, args.json));
+    }
+  } finally {
+    try {
+      await dropMatrixDatabase();
+    } catch (error) {
+      log(
+        args.json,
+        `Failed to drop ${MATRIX_DB}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+
+  const ok = results.every((row) => row.status === "green") && results.length === cells.length;
+  if (args.json) {
+    process.stdout.write(
+      `${JSON.stringify({ set: args.set, ok, cells: results }, null, 2)}\n`,
+    );
+  } else {
+    process.stdout.write(formatResultTable(results));
+    for (const row of results) {
+      if (row.status === "red") {
+        process.stderr.write(`\n[${row.id}] ${row.detail}\n`);
+      }
+    }
+  }
+  return ok ? 0 : 1;
+}
+
+const entry = process.argv[1];
+if (entry && path.resolve(entry) === fileURLToPath(import.meta.url)) {
+  runMatrix().then(
+    (code) => {
+      process.exit(code);
+    },
+    (error) => {
+      process.stderr.write(`${error instanceof Error ? error.stack : String(error)}\n`);
+      process.exit(1);
+    },
+  );
+}
