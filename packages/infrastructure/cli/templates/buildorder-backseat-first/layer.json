@@ -1,0 +1,15 @@
+{
+  "id": "buildorder-backseat-first",
+  "requires": ["frontend-react"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["VITE_DATA_SOURCE"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/ai-knowledge#backseat-then-backend\npnpm exec intent load @eristack/backseat#backseat-core\npnpm exec intent load @eristack/business#doc-number-core\npnpm exec intent load @eristack/business#qups-line\n```"
+    }
+  ]
+}

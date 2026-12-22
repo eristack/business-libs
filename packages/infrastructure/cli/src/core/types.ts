@@ -222,7 +222,7 @@ export const LAYER_ORDER = [
   "tenancy",
   "gateway-vercel",
   "frontend-react",
-  "backseat",
+  "buildorder-backseat-first",
   "module-documents",
   "module-accounting",
   "module-inventory",

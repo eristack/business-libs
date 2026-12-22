@@ -360,12 +360,64 @@ async function bootWebPreview(cell, appDir, env, apiPort) {
       env: {
         ...process.env,
         ...env,
-        API_PROXY_TARGET: `http://127.0.0.1:${apiPort}`,
+        ...(apiPort
+          ? { API_PROXY_TARGET: `http://127.0.0.1:${apiPort}` }
+          : {}),
       },
       stdio: "pipe",
     },
   );
   return { child, port, stderr: collectStdio(child) };
+}
+
+function playwrightBin() {
+  return path.join(repoRoot, "packages/infrastructure/qa/node_modules/.bin/playwright");
+}
+
+function runWebQa(appDir, webUrl, env, json) {
+  run(
+    path.join(appDir, "apps/web"),
+    playwrightBin(),
+    ["test"],
+    {
+      ...env,
+      QA_BASE_URL: webUrl,
+      QA_USER: "smoke",
+      QA_PASSWORD: "smoke-password",
+    },
+    json,
+  );
+}
+
+async function runReactQaPass(cell, appDir, env, json, options) {
+  const { dataSource, apiPort, mark } = options;
+  mark(dataSource === "backseat" ? "web-build-backseat" : "web-build");
+  run(
+    appDir,
+    "pnpm",
+    ["--filter", `@${cell.answers.project.name}/web`, "build"],
+    {
+      ...env,
+      VITE_DATA_SOURCE: dataSource,
+    },
+    json,
+  );
+
+  mark(dataSource === "backseat" ? "web-preview-backseat" : "web-preview");
+  const preview = await bootWebPreview(cell, appDir, env, apiPort);
+  const webUrl = `http://127.0.0.1:${preview.port}`;
+  try {
+    await waitForUrl(webUrl);
+    mark(dataSource === "backseat" ? "qa-backseat" : "qa");
+    runWebQa(appDir, webUrl, env, json);
+  } catch (error) {
+    throw new Error(
+      `${error instanceof Error ? error.message : String(error)}\n${preview.stderr()}`,
+    );
+  } finally {
+    preview.child.kill("SIGTERM");
+    rmSync(path.join(appDir, "apps/web/qa/.auth"), { recursive: true, force: true });
+  }
 }
 
 async function bootGateway(cell, appDir, env, apiPort) {
@@ -555,6 +607,15 @@ async function runCell(cell, databaseUrl, json) {
     mark("test");
     run(appDir, "pnpm", ["test"], sqliteEnv(tempRoot, cell), json);
 
+    const backseatFirst = cell.answers.buildOrder === "backseat-first";
+    if (backseatFirst && cell.answers.frontend === "react") {
+      await runReactQaPass(cell, appDir, sqliteEnv(tempRoot, cell), json, {
+        dataSource: "backseat",
+        apiPort: undefined,
+        mark,
+      });
+    }
+
     mark("migrate");
     await createMatrixDatabase();
     const pgEnv = postgresEnv(tempRoot, databaseUrl, cell);
@@ -644,43 +705,40 @@ async function runCell(cell, databaseUrl, json) {
     }
 
     if (cell.answers.frontend === "react") {
-      mark("web-build");
-      run(
-        appDir,
-        "pnpm",
-        ["--filter", `@${cell.answers.project.name}/web`, "build"],
-        pgEnv,
-        json,
-      );
-
-      mark("web-preview");
-      const preview = await bootWebPreview(cell, appDir, pgEnv, boot.port);
-      webChild = preview.child;
-      const webUrl = `http://127.0.0.1:${preview.port}`;
-      try {
-        await waitForUrl(webUrl);
-      } catch (error) {
-        throw new Error(
-          `${error instanceof Error ? error.message : String(error)}\n${preview.stderr()}`,
+      if (backseatFirst) {
+        await runReactQaPass(cell, appDir, pgEnv, json, {
+          dataSource: "api",
+          apiPort: boot.port,
+          mark,
+        });
+      } else {
+        mark("web-build");
+        run(
+          appDir,
+          "pnpm",
+          ["--filter", `@${cell.answers.project.name}/web`, "build"],
+          pgEnv,
+          json,
         );
-      }
 
-      mark("qa");
-      // --link-workspace points @eristack/qa at this repo, which resolves
-      // @playwright/test from business-libs. Use that same binary so Playwright
-      // does not load two copies of test().
-      run(
-        path.join(appDir, "apps/web"),
-        path.join(repoRoot, "packages/infrastructure/qa/node_modules/.bin/playwright"),
-        ["test"],
-        {
-          ...pgEnv,
-          QA_BASE_URL: webUrl,
-          QA_USER: "smoke",
-          QA_PASSWORD: "smoke-password",
-        },
-        json,
-      );
+        mark("web-preview");
+        const preview = await bootWebPreview(cell, appDir, pgEnv, boot.port);
+        webChild = preview.child;
+        const webUrl = `http://127.0.0.1:${preview.port}`;
+        try {
+          await waitForUrl(webUrl);
+        } catch (error) {
+          throw new Error(
+            `${error instanceof Error ? error.message : String(error)}\n${preview.stderr()}`,
+          );
+        }
+
+        mark("qa");
+        // --link-workspace points @eristack/qa at this repo, which resolves
+        // @playwright/test from business-libs. Use that same binary so Playwright
+        // does not load two copies of test().
+        runWebQa(appDir, webUrl, pgEnv, json);
+      }
     }
 
     return { id: cell.id, status: "green", steps, detail: "" };

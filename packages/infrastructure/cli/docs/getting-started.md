@@ -44,6 +44,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `frontend=react`
 - `buildOrder=backend-first`
 - `modules=accounting`
+- `buildOrder=backseat-first`
 - `modules=documents`
 - `signIn=api-keys`
 - `signIn=magic-link`
@@ -58,7 +59,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — Backseat-first, inventory, payments, messaging, files, OAuth provider, inventory costing — returns:
+Any other combination — inventory, payments, messaging, files, OAuth provider, inventory costing — returns:
 
 ```json
 {
@@ -136,7 +137,7 @@ Save this as `answers.json` for a Node-hosted API:
 }
 ```
 
-Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`). Use `"frontend": "react"` to generate `apps/web` (Vite + React, TanStack Router). API-only remains the default.
+Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`). Use `"frontend": "react"` to generate `apps/web` (Vite + React, TanStack Router). Use `"buildOrder": "backseat-first"` with React so `apps/web` starts on `@eristack/backseat`; set `VITE_DATA_SOURCE=api` to use the real API with the same fetch client and routes. API-only remains the default.
 
 ## Boot the generated app
 
@@ -181,6 +182,8 @@ With `frontend=react`, boot the API, then:
 pnpm --filter @minimal-api/web build
 API_PROXY_TARGET=http://127.0.0.1:3001 pnpm --filter @minimal-api/web preview
 ```
+
+Backseat-first apps default `VITE_DATA_SOURCE=backseat`. The same screens call `/auth` and `/documents`; flip `VITE_DATA_SOURCE=api` and rebuild to talk to the real API.
 
 QA uses `@eristack/qa/playwright`. Install Chromium once per machine or CI image:
 

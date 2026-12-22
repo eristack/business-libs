@@ -147,4 +147,17 @@ describe("resolve", () => {
     if (!result.ok) return;
     expect(result.layers).toContain("deploy-vercel");
   });
+
+  it("offers Backseat-first on React", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, frontend: "react", buildOrder: "backseat-first" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("frontend-react");
+    expect(result.layers).toContain("buildorder-backseat-first");
+  });
 });

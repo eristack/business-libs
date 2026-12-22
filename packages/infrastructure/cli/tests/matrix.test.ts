@@ -30,6 +30,7 @@ describe("matrix cells", () => {
       "p2-abac-express-drizzle",
       "p2-react-express-drizzle",
       "p3-accounting-express-drizzle",
+      "p2-react-backseat-first",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
@@ -43,6 +44,7 @@ describe("matrix cells", () => {
     expect(doc.cells[12]?.answers.authorization).toBe("rbac-abac");
     expect(doc.cells[13]?.answers.frontend).toBe("react");
     expect(doc.cells[14]?.answers.modules).toEqual(["documents", "accounting"]);
+    expect(doc.cells[15]?.answers.buildOrder).toBe("backseat-first");
   });
 
   it("filters to a single cell id", () => {

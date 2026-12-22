@@ -198,7 +198,7 @@ export function layersForAnswers(answers: ResolvedAnswers): string[] {
   if (answers.tenancy === "schema-per-tenant") layers.add("tenancy");
   if (answers.gateway === "vercel") layers.add("gateway-vercel");
   if (answers.frontend === "react") layers.add("frontend-react");
-  if (answers.buildOrder === "backseat-first") layers.add("backseat");
+  if (answers.buildOrder === "backseat-first") layers.add("buildorder-backseat-first");
   for (const moduleId of answers.modules) {
     layers.add(`module-${moduleId}`);
   }

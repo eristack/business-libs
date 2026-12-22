@@ -39,7 +39,7 @@ pnpm dlx @eristack/cli init my-erp --answers answers.json --yes --json
 
 ## Phase 1 limits
 
-Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express or Nest, Drizzle or Prisma, sibling ORM, schema-per-tenant, Vercel gateway, API-only or React, the documents and accounting modules, OAuth client, magic link, partner API keys, RBAC or ABAC, deploy `node` or `vercel`. Accounting requires documents and is Express + Drizzle. API-only is the default. A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version"; tell the user, do not hand-write the missing layer.
+Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express or Nest, Drizzle or Prisma, sibling ORM, schema-per-tenant, Vercel gateway, API-only or React, Backseat-first, the documents and accounting modules, OAuth client, magic link, partner API keys, RBAC or ABAC, deploy `node` or `vercel`. Accounting requires documents and is Express + Drizzle. API-only is the default. A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version"; tell the user, do not hand-write the missing layer.
 
 ## After init
 

@@ -208,7 +208,7 @@ questions:
         label: Backend first
         effect: Generates Horizon B wiring (Drizzle/Prisma + Express/Nest) immediately.
       - value: backseat-first
-        offered: false
+        offered: true
         label: Backseat-first (browser mock API, then real backend)
         effect: Generates the Horizon A seed spine via @eristack/backseat. Phase 2 in the plan.
     default: backend-first

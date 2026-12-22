@@ -71,7 +71,7 @@ The composer copies files in this fixed order, then applies marker patches (`// 
 8. `tenancy`
 9. `gateway-vercel`
 10. `frontend-react`
-11. `backseat`
+11. `buildorder-backseat-first`
 12. `module-documents`
 13. `module-accounting`
 14. `module-inventory`
