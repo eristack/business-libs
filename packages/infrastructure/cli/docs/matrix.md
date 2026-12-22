@@ -27,6 +27,9 @@ Defined in `tests/matrix.answers.json`, set id `phase1`:
 | `add-tenancy` | Minimal app, then `eristack add tenancy`, then the tenancy HTTP flow |
 | `add-accounting` | Minimal app, then `eristack add accounting`, then the accounting HTTP flow |
 | `add-both` | Minimal app, then `add accounting` and `add tenancy`, then `doctor` reports zero errors |
+| `p2-react-express-drizzle` | React web app on Express + Drizzle; boots API and web preview |
+| `p2-react-backseat-first` | React + Backseat-first; boots web preview on the mock, then the API |
+| `p4-qa-react-express-drizzle` | React + `qa=playwright`; install Chromium, boot API and web, run the crawl spec |
 
 Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared answers: `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`.
 
@@ -39,6 +42,7 @@ Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared ans
 5. Create Postgres database `eristack_cli_matrix`, then `drizzle-kit migrate --config drizzle.config.pgsql.ts` in `packages/db`.
 6. Boot the API: `pnpm --filter @<project>/api start` for `deploy=node`, or a small HTTP wrapper around the Vercel handler for `deploy=vercel`.
 7. `GET /health`, register, login, `POST /documents` with two currencies and an `Idempotency-Key`.
+8. React cells build and preview `apps/web`. When `qa=playwright`, the cell runs `pnpm exec playwright install chromium` in `apps/web`, then `playwright test qa/crawl.spec.ts`. If Chromium cannot be installed (offline), the cell still typechecks and runs `playwright test --list`.
 
 SQLite tests in the generated app do not replace the Postgres boot. Linking uses the workspace, not a registry publish. The script never runs `pnpm install` at the business-libs root.
 
@@ -66,6 +70,7 @@ One cell:
 
 ```bash
 node scripts/matrix.mjs --set phase1 --cell p1-express-drizzle-node
+ERISTACK_MATRIX_DB=eristack_cli_qa node scripts/matrix.mjs --set phase1 --cell p4-qa-react-express-drizzle
 ```
 
 JSON result on stdout:

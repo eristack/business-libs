@@ -47,6 +47,7 @@ export function toBlueprint(
   if (answers.oauthProviders) {
     blueprint.answers.oauthProviders = [...answers.oauthProviders].sort();
   }
+  if (answers.qa) blueprint.answers.qa = answers.qa;
   return blueprint;
 }
 

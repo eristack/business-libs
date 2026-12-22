@@ -5,7 +5,7 @@ import { loadTemplateLayers } from "../src/node/templates.js";
 import { loadFixtureStandards, resolveExample } from "./helpers.js";
 
 describe("golden react express drizzle", () => {
-  it("adds apps/web, tokens, data-grid URL sync, and QA playwright files", () => {
+  it("adds apps/web, tokens, and data-grid URL sync without the QA layer", () => {
     const { decisions, standards } = loadFixtureStandards();
     const answers = {
       ...resolveExample(decisions, "minimal-api-express-drizzle"),
@@ -18,10 +18,11 @@ describe("golden react express drizzle", () => {
     });
     const files = fileList(tree);
     expect(resolved.layers).toContain("frontend-react");
+    expect(resolved.layers).not.toContain("qa");
     expect(files).toContain("apps/web/src/main.tsx");
     expect(files).toContain("apps/web/src/router.tsx");
-    expect(files).toContain("apps/web/qa/crawl.spec.ts");
-    expect(files).toContain("apps/web/playwright.config.ts");
+    expect(files).not.toContain("apps/web/qa/crawl.spec.ts");
+    expect(files).not.toContain("apps/web/playwright.config.ts");
     expect(tree["apps/web/src/router.tsx"]).toContain("validateSearch");
     expect(tree["apps/web/src/pages/documents-list.tsx"]).toContain("useDataGridList");
     expect(tree["apps/web/src/pages/document-new.tsx"]).toContain("useLineGridRecalc");
@@ -29,7 +30,7 @@ describe("golden react express drizzle", () => {
     expect(tree["apps/web/src/api.ts"]).toContain("authClient.refresh");
     expect(tree["apps/api/src/app.ts"]).toContain("applyBrowserCors");
     expect(tree["apps/web/src/pages/document-new.tsx"]).not.toMatch(/Number\(/);
-    expect(tree["AGENTS.md"]).toContain(
+    expect(tree["AGENTS.md"]).not.toContain(
       "pnpm exec intent load @eristack/qa#qa-setup",
     );
   });

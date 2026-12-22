@@ -8,8 +8,5 @@ data/
 .env.*
 !.env.example
 coverage/
-qa/.auth/
-apps/web/qa/.auth/
 apps/web/dist/
-playwright-report/
-test-results/
+# @eristack:gitignore

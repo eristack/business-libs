@@ -131,6 +131,11 @@ function checkFollowUps(
         return "oauthProviders requires signIn oauth-client.";
       }
     }
+    if (followUp.id === "qa") {
+      if (!active && answers.qa === "playwright") {
+        return "QA preset requires a React frontend; API-only has no apps/web.";
+      }
+    }
   }
   return null;
 }
@@ -198,6 +203,7 @@ export function layersForAnswers(answers: ResolvedAnswers): string[] {
   if (answers.tenancy === "schema-per-tenant") layers.add("tenancy");
   if (answers.gateway === "vercel") layers.add("gateway-vercel");
   if (answers.frontend === "react") layers.add("frontend-react");
+  if (answers.qa === "playwright") layers.add("qa");
   if (answers.buildOrder === "backseat-first") layers.add("buildorder-backseat-first");
   for (const moduleId of answers.modules) {
     layers.add(`module-${moduleId}`);
@@ -223,6 +229,7 @@ function omittedFor(answers: ResolvedAnswers, layers: string[]): string[] {
     "tenancy",
     "gateway-vercel",
     "frontend-react",
+    "qa",
   ];
   for (const id of candidates) {
     if (!layers.includes(id)) omitted.push(id);

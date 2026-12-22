@@ -70,6 +70,8 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `costing=movingAverage`
 - `costing=standardCost`
 - `costing=weightedAverage`
+- `qa=none`
+- `qa=playwright`
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
@@ -157,7 +159,7 @@ Save this as `answers.json` for a Node-hosted API:
 }
 ```
 
-Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`). Use `"frontend": "react"` to generate `apps/web` (Vite + React, TanStack Router). Use `"buildOrder": "backseat-first"` with React so `apps/web` starts on `@eristack/backseat`; set `VITE_DATA_SOURCE=api` to use the real API with the same fetch client and routes. API-only remains the default.
+Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`). Use `"frontend": "react"` to generate `apps/web` (Vite + React, TanStack Router). Use `"qa": "playwright"` with React to add the `@eristack/qa` Playwright preset. Use `"buildOrder": "backseat-first"` with React so `apps/web` starts on `@eristack/backseat`; set `VITE_DATA_SOURCE=api` to use the real API with the same fetch client and routes. API-only remains the default. The QA default is `none`.
 
 ## Boot the generated app
 
@@ -205,12 +207,17 @@ API_PROXY_TARGET=http://127.0.0.1:3001 pnpm --filter @minimal-api/web preview
 
 Backseat-first apps default `VITE_DATA_SOURCE=backseat`. The same screens call `/auth` and `/documents`; flip `VITE_DATA_SOURCE=api` and rebuild to talk to the real API.
 
-QA uses `@eristack/qa/playwright`. Install Chromium once per machine or CI image:
+QA is a follow-up on React (`qa=playwright`, or `eristack add qa`). It uses `@eristack/qa/playwright`. Install Chromium once per machine or CI image:
 
 ```bash
 pnpm --filter @minimal-api/web exec playwright install --with-deps chromium
 QA_USER=smoke QA_PASSWORD=smoke-password pnpm --filter @minimal-api/web qa
 ```
+
+- `QA_BASE_URL` — deployed app. Unset or empty uses the local preview/dev URL.
+- `QA_USER` / `QA_PASSWORD` — `loginSetup`. Unset `QA_USER` skips the setup project.
+
+Do not commit `apps/web/qa/.auth/`. API-only answers reject `qa=playwright` with `CONSTRAINT_VIOLATED`.
 
 ## Flags
 

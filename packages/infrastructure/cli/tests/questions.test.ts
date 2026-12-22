@@ -39,6 +39,7 @@ describe("questions", () => {
     const { decisions, standards } = loadFixtureStandards();
     const payload = buildQuestions(decisions, standards);
     expect(payload.followUps.map((item) => item.id)).toContain("costing");
+    expect(payload.followUps.map((item) => item.id)).toContain("qa");
     const signIn = payload.questions.find((question) => question.id === "signIn");
     expect(signIn?.followUps?.map((item) => item.id)).toContain("oauthProviders");
   });

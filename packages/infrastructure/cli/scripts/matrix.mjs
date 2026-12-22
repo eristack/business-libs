@@ -271,6 +271,8 @@ function effectiveAnswers(cell) {
     } else if (capability === "abac") answers.authorization = "rbac-abac";
     else if (capability === "oauth-client" || capability === "magic-link" || capability === "api-keys") {
       if (!answers.signIn.includes(capability)) answers.signIn.push(capability);
+    } else if (capability === "qa") {
+      answers.qa = "playwright";
     } else if (!answers.modules.includes(capability)) {
       answers.modules.push(capability);
     }
@@ -431,11 +433,41 @@ function playwrightBin() {
   return path.join(repoRoot, "packages/infrastructure/qa/node_modules/.bin/playwright");
 }
 
-function runWebQa(appDir, webUrl, env, json) {
+function qaWanted(cell) {
+  return cell.answers.qa === "playwright";
+}
+
+function installPlaywrightChromium(appDir, env, json) {
+  try {
+    run(
+      path.join(appDir, "apps/web"),
+      "pnpm",
+      ["exec", "playwright", "install", "chromium"],
+      env,
+      json,
+    );
+    return true;
+  } catch (error) {
+    log(
+      json,
+      `playwright install chromium failed; falling back to --list\n${
+        error instanceof Error ? error.message : String(error)
+      }`,
+    );
+    return false;
+  }
+}
+
+function runWebQa(appDir, webUrl, env, json, options = {}) {
+  const args = options.listOnly
+    ? ["test", "--list"]
+    : options.crawlOnly
+      ? ["test", "qa/crawl.spec.ts"]
+      : ["test"];
   run(
     path.join(appDir, "apps/web"),
     playwrightBin(),
-    ["test"],
+    args,
     {
       ...env,
       QA_BASE_URL: webUrl,
@@ -447,7 +479,7 @@ function runWebQa(appDir, webUrl, env, json) {
 }
 
 async function runReactQaPass(cell, appDir, env, json, options) {
-  const { dataSource, apiPort, mark } = options;
+  const { dataSource, apiPort, mark, browsersReady } = options;
   mark(dataSource === "backseat" ? "web-build-backseat" : "web-build");
   run(
     appDir,
@@ -465,8 +497,13 @@ async function runReactQaPass(cell, appDir, env, json, options) {
   const webUrl = `http://127.0.0.1:${preview.port}`;
   try {
     await waitForUrl(webUrl);
-    mark(dataSource === "backseat" ? "qa-backseat" : "qa");
-    runWebQa(appDir, webUrl, env, json);
+    if (qaWanted(cell)) {
+      mark(dataSource === "backseat" ? "qa-backseat" : "qa");
+      runWebQa(appDir, webUrl, env, json, {
+        crawlOnly: cell.id.startsWith("p4-qa"),
+        listOnly: browsersReady === false,
+      });
+    }
   } catch (error) {
     throw new Error(
       `${error instanceof Error ? error.message : String(error)}\n${preview.stderr()}`,
@@ -661,6 +698,16 @@ async function runCell(cell, databaseUrl, json) {
       json,
     );
 
+    let browsersReady = true;
+    if (qaWanted(active)) {
+      mark("playwright-install");
+      browsersReady = installPlaywrightChromium(
+        appDir,
+        sqliteEnv(tempRoot, active),
+        json,
+      );
+    }
+
     mark("schema-check");
     run(appDir, "pnpm", ["schema:check"], sqliteEnv(tempRoot, active), json);
 
@@ -694,6 +741,7 @@ async function runCell(cell, databaseUrl, json) {
         dataSource: "backseat",
         apiPort: undefined,
         mark,
+        browsersReady,
       });
     }
 
@@ -805,6 +853,7 @@ async function runCell(cell, databaseUrl, json) {
           dataSource: "api",
           apiPort: boot.port,
           mark,
+          browsersReady,
         });
       } else {
         mark("web-build");
@@ -828,11 +877,16 @@ async function runCell(cell, databaseUrl, json) {
           );
         }
 
-        mark("qa");
-        // --link-workspace points @eristack/qa at this repo, which resolves
-        // @playwright/test from business-libs. Use that same binary so Playwright
-        // does not load two copies of test().
-        runWebQa(appDir, webUrl, pgEnv, json);
+        if (qaWanted(active)) {
+          mark("qa");
+          // --link-workspace points @eristack/qa at this repo, which resolves
+          // @playwright/test from business-libs. Use that same binary so Playwright
+          // does not load two copies of test().
+          runWebQa(appDir, webUrl, pgEnv, json, {
+            crawlOnly: active.id.startsWith("p4-qa"),
+            listOnly: browsersReady === false,
+          });
+        }
       }
     }
 

@@ -271,6 +271,20 @@ export function normalizeAnswers(
     }
   }
 
+  if (raw.qa !== undefined) {
+    const qaFollowUp = followUpById(decisions, "qa");
+    const qa = asString(raw.qa, "qa");
+    if (qaFollowUp && !optionValues(qaFollowUp).has(qa)) {
+      throw new CliError("ANSWERS_INVALID", `qa value ${qa} is not an option`);
+    }
+    answers.qa = qa;
+  } else if (answers.frontend === "react" && options.useDefaults) {
+    const qaFollowUp = followUpById(decisions, "qa");
+    if (qaFollowUp && typeof qaFollowUp.default === "string") {
+      answers.qa = qaFollowUp.default;
+    }
+  }
+
   return answers;
 }
 

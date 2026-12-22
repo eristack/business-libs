@@ -35,6 +35,7 @@ const LAYER_WHY: Record<string, string> = {
   tenancy: "Schema-per-tenant isolation with control routes and per-tenant JWT audience.",
   "gateway-vercel": "Vercel tenant gateway in front of {tenant}.domain hosts.",
   "frontend-react": "React + Vite web app for list and document screens.",
+  qa: "Playwright QA preset: defineQaConfig, loginSetup, crawl spec, and qa.yml.",
   "buildorder-backseat-first": "Horizon A Backseat mock API in the browser before the real backend.",
   "module-documents": "Documents with QUPS lines, doc-number, version, and pbac transitions.",
   "module-accounting": "Financial ledger posting for published documents.",

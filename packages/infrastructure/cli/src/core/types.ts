@@ -127,6 +127,7 @@ export type ResolvedAnswers = {
   project: ProjectAnswers;
   costing?: string;
   oauthProviders?: string[];
+  qa?: string;
 };
 
 export type LayerPatch = {
@@ -175,6 +176,7 @@ export type BlueprintAnswers = {
   project: ProjectAnswers;
   costing?: string;
   oauthProviders?: string[];
+  qa?: string;
 };
 
 export type Blueprint = {
@@ -222,6 +224,7 @@ export const LAYER_ORDER = [
   "tenancy",
   "gateway-vercel",
   "frontend-react",
+  "qa",
   "buildorder-backseat-first",
   "module-documents",
   "module-accounting",

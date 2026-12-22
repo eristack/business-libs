@@ -2,7 +2,7 @@
 name: cli-add
 description: >
   Add an offered capability to an existing Eristack app with eristack add. Use after init when the
-  user asks for tenancy, a sign-in extra, ABAC, accounting, inventory, or payments. Foundations
+  user asks for tenancy, a sign-in extra, ABAC, accounting, inventory, payments, messaging, files, or the QA preset. Foundations
   (http, orm, frontend, buildOrder) return ADD_NOT_ADDITIVE.
 metadata:
   author: eristack
@@ -27,7 +27,7 @@ pnpm dlx @eristack/cli doctor --cwd my-erp --json
 
 `--answers` supplies follow-ups (`costing`, `oauthProviders`, `gateway`). `--dry-run` prints the file list and unified diff. Adding a capability that is already present is a no-op.
 
-Offered additive capabilities: `tenancy`, `gateway` (needs tenancy and `deploy=vercel`), `oauth-client`, `magic-link`, `api-keys`, `abac`, `accounting`, `inventory`, `payments`. `messaging`, `files`, and `qa` are not shipped as addable layers in this version.
+Offered additive capabilities: `tenancy`, `gateway` (needs tenancy and `deploy=vercel`), `oauth-client`, `magic-link`, `api-keys`, `abac`, `accounting`, `inventory`, `payments`, `messaging`, `files`, and `qa` (needs `frontend=react`). `qa` on an API-only app returns `CONSTRAINT_VIOLATED` with "QA preset requires a React frontend; API-only has no apps/web."
 
 `ADD_NOT_ADDITIVE`: http, orm, frontend, buildOrder, deploy, archetype. `ADD_CONFLICT`: a file the new layer must change was edited and has no marker that can absorb the patch. Nothing is written. Restore the generated file or re-apply the edit after add.
 

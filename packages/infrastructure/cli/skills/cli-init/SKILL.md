@@ -3,7 +3,7 @@ name: cli-init
 description: >
   Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to
   answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers
-  Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, inventory, messaging, and files, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to
+  Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, inventory, messaging, files, and the Playwright QA preset on React, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to
   scaffold, start or create a new ERP or Eristack app.
 metadata:
   author: eristack
@@ -48,7 +48,7 @@ pnpm dlx @eristack/cli add tenancy --cwd my-erp --json
 
 ## Phase 1 limits
 
-Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express or Nest, Drizzle or Prisma, sibling ORM, schema-per-tenant, Vercel gateway, API-only or React, Backseat-first, the documents, accounting, inventory (all eight costing methods), and payments modules, OAuth client, magic link, partner API keys, RBAC or ABAC, deploy `node` or `vercel`. Accounting, inventory and payments require documents and are Express + Drizzle. API-only is the default. A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version"; tell the user, do not hand-write the missing layer.
+Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express or Nest, Drizzle or Prisma, sibling ORM, schema-per-tenant, Vercel gateway, API-only or React, Backseat-first, the documents, accounting, inventory (all eight costing methods), payments, messaging, and files modules, OAuth client, magic link, partner API keys, RBAC or ABAC, deploy `node` or `vercel`, and `qa=playwright` on React. Accounting, inventory, payments, messaging, and files require documents and are Express + Drizzle. API-only is the default. QA defaults to `none`. `qa=playwright` without React returns `CONSTRAINT_VIOLATED` with "QA preset requires a React frontend; API-only has no apps/web." A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version"; tell the user, do not hand-write the missing layer.
 
 ## After init
 

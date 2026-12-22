@@ -680,6 +680,33 @@
           "install": false
         }
       }
+    },
+    {
+      "id": "p4-qa-react-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "react",
+        "qa": "playwright",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p4-qa",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
     }
   ]
 }

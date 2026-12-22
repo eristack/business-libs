@@ -22,9 +22,10 @@ Additive and offered in this version:
 - `tenancy` (and `gateway` when tenancy and `deploy=vercel` are already on)
 - sign-in extras: `oauth-client`, `magic-link`, `api-keys`
 - `abac`
-- modules: `accounting`, `inventory` (asks costing, default `fifo`), `payments`
+- modules: `accounting`, `inventory` (asks costing, default `fifo`), `payments`, `messaging`, `files`
+- `qa` when the app already has `frontend=react`
 
-`messaging` and `files` exist in `decisions.yaml` and stay unoffered. `qa` is additive only when a `qa` layer ships. Foundations return `ADD_NOT_ADDITIVE`.
+`qa` without a React frontend returns `CONSTRAINT_VIOLATED` with reason `QA preset requires a React frontend; API-only has no apps/web.` Foundations return `ADD_NOT_ADDITIVE`.
 
 Adding a capability that is already in `eristack.json` is a no-op.
 

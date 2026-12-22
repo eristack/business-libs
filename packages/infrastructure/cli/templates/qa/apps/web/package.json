@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "qa": "playwright test"
+  },
+  "devDependencies": {
+    "@eristack/qa": "catalog:",
+    "@playwright/test": "catalog:"
+  }
+}

@@ -6,7 +6,6 @@
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
     "preview": "vite preview",
-    "qa": "playwright test",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit"
   },
@@ -24,8 +23,6 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
-    "@eristack/qa": "catalog:",
-    "@playwright/test": "1.66.1",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",

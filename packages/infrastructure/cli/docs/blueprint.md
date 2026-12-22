@@ -55,7 +55,7 @@ Example from `--preset minimal-api-express-drizzle`:
 | `answers.project` | `name`, `scope`, `extraLocales`, `gitInit`, `install` |
 | `installed` | Layer ids applied, sorted |
 
-`costing` and `oauthProviders` appear on `answers` only when those follow-ups are present. Costing is asked only with `modules` including `inventory`. `oauthProviders=google` is offered with `signIn` `oauth-client`.
+`costing`, `oauthProviders`, and `qa` appear on `answers` only when those follow-ups are present. Costing is asked only with `modules` including `inventory`. `oauthProviders=google` is offered with `signIn` `oauth-client`. `qa=playwright` is offered only with `frontend=react`; the default is `none`.
 
 ## Layer order
 
@@ -71,20 +71,21 @@ The composer copies files in this fixed order, then applies marker patches (`// 
 8. `tenancy`
 9. `gateway-vercel`
 10. `frontend-react`
-11. `buildorder-backseat-first`
-12. `module-documents`
-13. `module-accounting`
-14. `module-inventory`
-15. `module-payments`
-16. `module-messaging`
-17. `module-files`
-18. `oauth-client`
-19. `oauth-provider`
-20. `magic-link`
-21. `api-keys`
-22. `abac`
-23. `deploy-vercel`
-24. `deploy-node`
+11. `qa`
+12. `buildorder-backseat-first`
+13. `module-documents`
+14. `module-accounting`
+15. `module-inventory`
+16. `module-payments`
+17. `module-messaging`
+18. `module-files`
+19. `oauth-client`
+20. `oauth-provider`
+21. `magic-link`
+22. `api-keys`
+23. `abac`
+24. `deploy-vercel`
+25. `deploy-node`
 
 This version applies `base`, `http-express` or `http-nest`, `orm-drizzle`, `module-documents`, and either `deploy-node` or `deploy-vercel`. `plan --json` lists unused layers under `omitted`, including `apps/web`.
 

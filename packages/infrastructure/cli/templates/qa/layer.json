@@ -1,0 +1,20 @@
+{
+  "id": "qa",
+  "requires": ["frontend-react"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["QA_BASE_URL", "QA_USER", "QA_PASSWORD"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/qa#qa-setup\npnpm exec intent load @eristack/qa#qa-tests\n```"
+    },
+    {
+      "file": ".gitignore",
+      "marker": "# @eristack:gitignore",
+      "insert": "qa/.auth/\napps/web/qa/.auth/\nplaywright-report/\ntest-results/"
+    }
+  ]
+}

@@ -526,6 +526,12 @@ function checkBlueprintMatch(input: DoctorInput, findings: DoctorFinding[]): voi
       message: "answers.authorization is rbac-abac but ABAC wiring is missing",
     });
   }
+  if (answers.qa === "playwright" && !files["apps/web/playwright.config.ts"]) {
+    mismatches.push({
+      file: "apps/web/playwright.config.ts",
+      message: "answers.qa is playwright but apps/web/playwright.config.ts is missing",
+    });
+  }
   for (const layer of blueprint.installed) {
     if (layer === "frontend-react" && !hasPath(files, "apps/web")) {
       mismatches.push({ file: "apps/web", message: "installed includes frontend-react but apps/web is missing" });

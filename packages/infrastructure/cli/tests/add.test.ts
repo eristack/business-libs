@@ -32,7 +32,9 @@ function planCapability(
 ) {
   const { decisions, standards } = loadFixtureStandards();
   const currentAnswers = readBlueprintAnswers(current, decisions);
-  const merged = mergeCapability(currentAnswers, capability, decisions);
+  const merged = mergeCapability(currentAnswers, capability, decisions, undefined, {
+    qaLayerExists: true,
+  });
   const previous = resolveOrThrow(currentAnswers, decisions, standards);
   const resolved = resolveOrThrow(merged.answers, decisions, standards);
   const added = resolved.layers.filter((id) => !previous.layers.includes(id));
@@ -89,6 +91,34 @@ describe("add plan", () => {
     expect(planned.tree[".env.example"]).toContain("TENANCY_BASE_DOMAIN=");
     expect(planned.files).toContain("eristack.json");
     expect(planned.files.every((file) => planned.tree[file] !== undefined)).toBe(true);
+  });
+
+  it("overlays qa onto a React tree in memory", () => {
+    const current = composeAnswers({ ...minimal, frontend: "react" });
+    const { planned } = planCapability(current, "qa");
+    expect(planned.noop).toBe(false);
+    expect(planned.addedLayers).toEqual(["qa"]);
+    expect(planned.tree["apps/web/playwright.config.ts"]).toContain("defineQaConfig");
+    expect(planned.tree["apps/web/qa/crawl.spec.ts"]).toContain("crawl(page");
+    expect(planned.tree["eristack.json"]).toContain('"qa": "playwright"');
+    expect(planned.tree[".gitignore"]).toContain("qa/.auth/");
+  });
+
+  it("rejects add qa when the app is API-only", () => {
+    const { standards } = loadFixtureStandards();
+    const merged = mergeCapability(minimal, "qa", decisions, undefined, {
+      qaLayerExists: true,
+    });
+    expect(() => resolveOrThrow(merged.answers, decisions, standards)).toThrow(CliError);
+    try {
+      resolveOrThrow(merged.answers, decisions, standards);
+    } catch (error) {
+      expect(error).toBeInstanceOf(CliError);
+      expect((error as CliError).code).toBe("CONSTRAINT_VIOLATED");
+      expect((error as CliError).reason).toBe(
+        "QA preset requires a React frontend; API-only has no apps/web.",
+      );
+    }
   });
 
   it("overlays accounting onto a minimal tree in memory", () => {

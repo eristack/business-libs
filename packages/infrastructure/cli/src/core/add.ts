@@ -154,6 +154,7 @@ export function rawAnswersFromResolved(answers: ResolvedAnswers): Record<string,
   };
   if (answers.costing) raw.costing = answers.costing;
   if (answers.oauthProviders) raw.oauthProviders = [...answers.oauthProviders];
+  if (answers.qa) raw.qa = answers.qa;
   return raw;
 }
 
@@ -177,6 +178,7 @@ export function answersFromBlueprint(blueprint: Blueprint): Record<string, unkno
   if (blueprint.answers.oauthProviders) {
     raw.oauthProviders = [...blueprint.answers.oauthProviders];
   }
+  if (blueprint.answers.qa) raw.qa = blueprint.answers.qa;
   return raw;
 }
 
@@ -256,6 +258,7 @@ function applyExtraAnswers(
   if (extra.modules !== undefined) next.modules = extra.modules;
   if (extra.signIn !== undefined) next.signIn = extra.signIn;
   if (extra.authorization !== undefined) next.authorization = extra.authorization;
+  if (extra.qa !== undefined) next.qa = extra.qa;
   return next;
 }
 
@@ -326,6 +329,11 @@ export function mergeCapability(
         "qa layer is not shipped in this CLI version",
       );
     }
+    if (!offeredOption(decisions, "qa", "playwright")) {
+      throw new CliError("CONSTRAINT_VIOLATED", "not offered in this CLI version");
+    }
+    alreadyPresent = current.qa === "playwright";
+    raw.qa = "playwright";
   } else {
     throw new CliError("ANSWERS_INVALID", `Unknown capability ${capabilityRaw}`);
   }

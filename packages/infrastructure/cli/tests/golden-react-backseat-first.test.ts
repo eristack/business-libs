@@ -5,7 +5,7 @@ import { loadTemplateLayers } from "../src/node/templates.js";
 import { loadFixtureStandards, resolveExample } from "./helpers.js";
 
 describe("golden react backseat-first", () => {
-  it("adds the Backseat switch, IndexedDB engine, and two-currency QA", () => {
+  it("adds the Backseat switch and IndexedDB engine", () => {
     const { decisions, standards } = loadFixtureStandards();
     const answers = {
       ...resolveExample(decisions, "minimal-api-express-drizzle"),
@@ -26,9 +26,8 @@ describe("golden react backseat-first", () => {
     expect(tree["apps/web/src/backseat/engine.ts"]).toContain("loadHorizonASeedV1");
     expect(tree["apps/web/src/backseat/engine.ts"]).toContain("createIndexedDbBackseatStore");
     expect(tree["apps/web/src/backseat/documents.ts"]).toContain("DOC-{YYYY}-{SEQ:4}");
-    expect(tree["apps/web/qa/create-document.spec.ts"]).toContain("Line 2 currency");
-    expect(tree["apps/web/qa/create-document.spec.ts"]).toContain("page.reload");
     expect(tree["apps/web/src/pages/document-new.tsx"]).toContain("Line 2 currency");
+    expect(fileList(tree)).not.toContain("apps/web/qa/create-document.spec.ts");
     expect(tree["apps/web/package.json"]).toContain("@eristack/backseat");
     expect(tree["AGENTS.md"]).toContain(
       "pnpm exec intent load @eristack/backseat#backseat-core",

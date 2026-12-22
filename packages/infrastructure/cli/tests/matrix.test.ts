@@ -40,6 +40,7 @@ describe("matrix cells", () => {
       "add-both",
       "p3-messaging-express-drizzle",
       "p3-files-express-drizzle",
+      "p4-qa-react-express-drizzle",
     ]);
     expect(doc.cells[20]?.addAfter).toEqual(["tenancy"]);
     expect(doc.cells[21]?.addAfter).toEqual(["accounting"]);
@@ -65,6 +66,8 @@ describe("matrix cells", () => {
     expect(doc.cells[19]?.answers.modules).toEqual(["documents", "payments"]);
     expect(doc.cells[23]?.answers.modules).toEqual(["documents", "messaging"]);
     expect(doc.cells[24]?.answers.modules).toEqual(["documents", "files"]);
+    expect(doc.cells[25]?.answers.frontend).toBe("react");
+    expect(doc.cells[25]?.answers.qa).toBe("playwright");
   });
 
   it("filters to a single cell id", () => {

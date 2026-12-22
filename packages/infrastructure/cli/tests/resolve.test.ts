@@ -204,4 +204,43 @@ describe("resolve", () => {
     if (!result.ok) return;
     expect(result.layers).toContain("module-files");
   });
+
+  it("offers the QA layer on React and omits it by default", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const react = resolveAnswers(
+      { ...answers, frontend: "react" },
+      decisions,
+      standards,
+    );
+    expect(react.ok).toBe(true);
+    if (!react.ok) return;
+    expect(react.layers).toContain("frontend-react");
+    expect(react.layers).not.toContain("qa");
+    expect(react.omitted).toContain("qa");
+
+    const withQa = resolveAnswers(
+      { ...answers, frontend: "react", qa: "playwright" },
+      decisions,
+      standards,
+    );
+    expect(withQa.ok).toBe(true);
+    if (!withQa.ok) return;
+    expect(withQa.layers).toContain("frontend-react");
+    expect(withQa.layers).toContain("qa");
+  });
+
+  it("rejects the QA preset without a React frontend", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, frontend: "api-only", qa: "playwright" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("CONSTRAINT_VIOLATED");
+    expect(result.reason).toBe(
+      "QA preset requires a React frontend; API-only has no apps/web.",
+    );
+  });
 });
