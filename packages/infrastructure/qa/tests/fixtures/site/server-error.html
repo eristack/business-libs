@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Server error</title>
+  </head>
+  <body>
+    <main>
+      <h1>Server error page</h1>
+      <p>This page fetches an endpoint that returns HTTP 500.</p>
+    </main>
+    <script>
+      fetch("/fail-500");
+    </script>
+  </body>
+</html>

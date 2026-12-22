@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <main>
+      <h1>Dashboard</h1>
+      <p id="who">Signed in</p>
+      <a href="/">Home</a>
+    </main>
+    <script>
+      const user = localStorage.getItem("qa-session");
+      if (!user) location.replace("/login.html");
+      else document.getElementById("who").textContent = "Signed in as " + user;
+    </script>
+  </body>
+</html>
