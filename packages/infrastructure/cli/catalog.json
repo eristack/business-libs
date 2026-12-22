@@ -3,7 +3,7 @@
     "@eristack/access": "^0.1.2",
     "@eristack/backseat": "^0.1.14",
     "@eristack/business": "^0.1.2",
-    "@eristack/cli": "^0.0.0",
+    "@eristack/cli": "^0.1.0",
     "@eristack/drizzle": "^0.1.3",
     "@eristack/files": "^0.1.2",
     "@eristack/iso-3166": "^0.1.0",
@@ -14,7 +14,7 @@
     "@eristack/prisma": "^0.1.0",
     "@eristack/qa": "^0.1.0",
     "@eristack/runtime": "^0.1.3",
-    "@eristack/schema": "^0.1.0",
+    "@eristack/schema": "^0.1.1",
     "@eristack/ui": "^0.1.2"
   },
   "thirdParty": {
