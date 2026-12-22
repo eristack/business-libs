@@ -1,6 +1,6 @@
 {
   "name": "@eristack/qa",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
   "repository": {
     "type": "git",
