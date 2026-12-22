@@ -1,0 +1,6 @@
+{
+  "name": "@broken/api",
+  "dependencies": {
+    "@eristack/primitives": "^9.9.9"
+  }
+}

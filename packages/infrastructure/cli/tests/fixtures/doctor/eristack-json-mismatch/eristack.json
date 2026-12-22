@@ -1,0 +1,25 @@
+{
+  "answers": {
+    "archetype": "custom",
+    "authorization": "rbac",
+    "buildOrder": "backend-first",
+    "deploy": "node",
+    "frontend": "react",
+    "http": "express",
+    "modules": ["documents"],
+    "orm": { "primary": "drizzle", "sibling": null },
+    "project": {
+      "extraLocales": [],
+      "gitInit": false,
+      "install": false,
+      "name": "broken",
+      "scope": null
+    },
+    "signIn": [],
+    "tenancy": { "gateway": "none", "mode": "single" }
+  },
+  "blueprint": "1",
+  "installed": ["base", "frontend-react", "http-express"],
+  "kind": "erp",
+  "standards": "2026.12"
+}

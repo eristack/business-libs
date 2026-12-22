@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Run eristack questions, plan, and init, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts.
+description: Run eristack questions, plan, init, doctor, and explain, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts.
 ---
 
 # Getting started
@@ -19,7 +19,11 @@ Usage:
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
   eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+  eristack explain <id> [--json]
+  eristack doctor [--cwd dir] [--json] [--fix-hints]
 ```
+
+`eristack add` is not shipped yet.
 
 Parsed flags that usage does not list: `--cwd <dir>` (resolve `--answers`, `[dir]`, and `--link-workspace` against this directory), `--kind` (only `erp`), `--help`.
 
@@ -95,6 +99,9 @@ node packages/infrastructure/cli/dist/cli.js plan --answers answers.json --json
 
 # 3. Create the app
 node packages/infrastructure/cli/dist/cli.js init my-erp --answers answers.json --yes --json
+
+# 4. Check the generated app, fix findings, load the named skill
+node packages/infrastructure/cli/dist/cli.js doctor --cwd my-erp --json
 ```
 
 `questions` prints JSON with or without `--json`. `plan --json` prints `files`, `kind`, `layers`, `omitted`, `packages`, `standards`, and `warnings`. `init --json` prints `dir`, `files`, `layers`, and `warnings`.
@@ -216,3 +223,4 @@ QA_USER=smoke QA_PASSWORD=smoke-password pnpm --filter @minimal-api/web qa
 | `--link-workspace <repoRoot>` | `init` | Rewrite `@eristack/*` deps to `link:` paths (CI / local) |
 | `--kind erp` | `questions` | Decision schema kind |
 | `--help` | all | Print usage on stderr |
+| `--fix-hints` | `doctor` | Include a `hint` on each finding |

@@ -4,12 +4,17 @@ import { parseArgs } from "node:util";
 import {
   answersFromPreset,
   CliError,
+  doctorExitCode,
   errorEnvelope,
+  explainId,
   isCliError,
   normalizeAnswers,
   parseAnswersJson,
+  renderDoctorText,
+  renderExplainText,
   renderQuestionsJson,
   resolveAnswers,
+  runDoctor,
   stableStringify,
 } from "./core/index.js";
 import { fileList } from "./core/compose.js";
@@ -17,8 +22,10 @@ import { compose } from "./core/compose.js";
 import type { ResolveOk } from "./core/types.js";
 import {
   isInteractive,
+  loadCatalog,
   loadStandards,
   loadTemplateLayers,
+  readAppFiles,
   readText,
   resolveTargetDir,
   runInit,
@@ -47,6 +54,8 @@ function usage(): string {
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
   eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+  eristack explain <id> [--json]
+  eristack doctor [--cwd dir] [--json] [--fix-hints]
 `;
 }
 
@@ -117,6 +126,7 @@ export async function runCli(
         answers: { type: "string" },
         cwd: { type: "string" },
         "dry-run": { type: "boolean", default: false },
+        "fix-hints": { type: "boolean", default: false },
         help: { type: "boolean", default: false },
         json: { type: "boolean", default: false },
         kind: { type: "string" },
@@ -139,6 +149,29 @@ export async function runCli(
     }
 
     const loaded = loadStandards();
+
+    if (command === "explain") {
+      const id = parsed.positionals[1];
+      if (!id) {
+        throw new CliError("EXPLAIN_UNKNOWN", "explain needs an id");
+      }
+      const explained = explainId(id, loaded.decisions, loaded.standards);
+      if (json) printJson(io, explained);
+      else io.stdout(renderExplainText(explained));
+      return 0;
+    }
+
+    if (command === "doctor") {
+      const report = runDoctor({
+        catalog: loadCatalog(),
+        files: readAppFiles(cwd),
+        fixHints: Boolean(parsed.values["fix-hints"]),
+        standards: loaded.standards,
+      });
+      if (json) printJson(io, report);
+      else io.stdout(renderDoctorText(report));
+      return doctorExitCode(report);
+    }
 
     if (command === "questions") {
       const kind = parsed.values.kind ?? "erp";

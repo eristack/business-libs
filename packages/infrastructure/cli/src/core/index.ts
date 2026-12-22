@@ -8,6 +8,22 @@ export { parseBlueprint, renderBlueprint, toBlueprint } from "./blueprint.js";
 export { compose, fileList, serializeTree } from "./compose.js";
 export type { ComposeInput } from "./compose.js";
 export {
+  DOCTOR_CHECKS,
+  doctorExitCode,
+  renderDoctorText,
+  runDoctor,
+} from "./doctor.js";
+export type {
+  DoctorCatalog,
+  DoctorCheckId,
+  DoctorFinding,
+  DoctorInput,
+  DoctorReport,
+  DoctorSeverity,
+} from "./doctor.js";
+export { explainId, renderExplainText } from "./explain.js";
+export type { ExplainKind, ExplainResult } from "./explain.js";
+export {
   CLI_ERROR_CODES,
   CliError,
   errorEnvelope,

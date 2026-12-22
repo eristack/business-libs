@@ -9,6 +9,7 @@ export {
   writeText,
   writeTree,
 } from "./fs.js";
+export { readAppFiles } from "./doctor.js";
 export { planInit, resolveTargetDir, runInit } from "./init.js";
 export type { InitOptions, InitResult } from "./init.js";
 export {
