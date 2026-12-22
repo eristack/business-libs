@@ -44,3 +44,12 @@ Use for optimistic concurrency on the bump itself (admin “force refresh” too
 
 Epoch is **application-level** and scope-oriented — works the same for Backseat prototypes, REST, and in-process server code. ETags can still wrap HTTP responses; epoch drives Query cache decisions.
 
+`conditionalGet({ headers, epoch, scopes, body, extraHeaders })` from `@eristack/runtime/epoch` builds that wrap:
+
+- **ETag** = current scope versions + a non-cryptographic hash of `JSON.stringify(body)`
+- Matching `If-None-Match` → `{ status: 304, body: null }`
+- Always `Vary: Authorization` so a cached body is never reused across callers
+- Optional `MASTER_CACHE_HEADERS` (`Cache-Control: private, max-age=300`) via `extraHeaders`
+
+Hash the **post-redaction** body (after permission and assignment-scope filtering). The hash is a validator, not a checksum — do not import `@eristack/primitives/checksum` for this.
+
