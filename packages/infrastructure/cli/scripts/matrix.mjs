@@ -767,6 +767,12 @@ async function runCell(cell, databaseUrl, json) {
           webhookSecret: pgEnv.PAYMENTS_WEBHOOK_SECRET,
         });
       }
+      if (modules.includes("messaging")) {
+        await httpFlow.runMessagingHttpFlow(baseUrl);
+      }
+      if (modules.includes("files")) {
+        await httpFlow.runFilesHttpFlow(baseUrl);
+      }
 
       if (active.answers.sibling === "other") {
         mark("sibling");

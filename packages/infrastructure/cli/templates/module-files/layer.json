@@ -1,0 +1,15 @@
+{
+  "id": "module-files",
+  "requires": ["module-documents", "http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": ["APP_PUBLIC_URL"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/files#file-manager-core\npnpm exec intent load @eristack/files#file-manager-adapters\npnpm exec intent load @eristack/files#pdf-render-core\npnpm exec intent load @eristack/files#spreadsheet-render-core\n```"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "module-messaging",
+  "requires": ["module-documents", "http-express", "orm-drizzle"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/messaging#comms-core\npnpm exec intent load @eristack/messaging#comms-adapters\npnpm exec intent load @eristack/messaging#email-template-core\npnpm exec intent load @eristack/runtime#outbox-core\npnpm exec intent load @eristack/ai-knowledge#idempotency-and-outbox\n```"
+    }
+  ]
+}

@@ -250,11 +250,11 @@ questions:
         label: Payments (Stripe, Xendit)
         effect: Adds @eristack/payments/payment-manager and payment-instrument.
       - value: messaging
-        offered: false
+        offered: true
         label: Messaging (email, SMS, WhatsApp)
         effect: Adds @eristack/messaging/comms and email-template. Side effects use the outbox.
       - value: files
-        offered: false
+        offered: true
         label: Files (storage, PDF, spreadsheet export)
         effect: Adds file-manager, pdf-render, spreadsheet-render.
     default: [documents]
@@ -278,6 +278,16 @@ questions:
         need:
           modulesIncludes: documents
         reason: Payments settle published documents and require the documents module.
+      - when:
+          modulesIncludes: messaging
+        need:
+          modulesIncludes: documents
+        reason: Messaging sends published-document email and requires the documents module.
+      - when:
+          modulesIncludes: files
+        need:
+          modulesIncludes: documents
+        reason: Files attach to documents and require the documents module.
     conflicts:
       - when:
           modulesIncludes: accounting
@@ -303,6 +313,22 @@ questions:
           modulesIncludes: payments
           orm: prisma
         reason: Payments are offered on Drizzle in this CLI version.
+      - when:
+          modulesIncludes: messaging
+          http: nest
+        reason: Messaging is offered on Express in this CLI version.
+      - when:
+          modulesIncludes: messaging
+          orm: prisma
+        reason: Messaging is offered on Drizzle in this CLI version.
+      - when:
+          modulesIncludes: files
+          http: nest
+        reason: Files is offered on Express in this CLI version.
+      - when:
+          modulesIncludes: files
+          orm: prisma
+        reason: Files is offered on Drizzle in this CLI version.
     triggers:
       - document with lines
       - fifo

@@ -38,6 +38,8 @@ describe("matrix cells", () => {
       "add-tenancy",
       "add-accounting",
       "add-both",
+      "p3-messaging-express-drizzle",
+      "p3-files-express-drizzle",
     ]);
     expect(doc.cells[20]?.addAfter).toEqual(["tenancy"]);
     expect(doc.cells[21]?.addAfter).toEqual(["accounting"]);
@@ -61,6 +63,8 @@ describe("matrix cells", () => {
     expect(doc.cells[17]?.answers.costing).toBe("movingAverage");
     expect(doc.cells[18]?.answers.costing).toBe("standardCost");
     expect(doc.cells[19]?.answers.modules).toEqual(["documents", "payments"]);
+    expect(doc.cells[23]?.answers.modules).toEqual(["documents", "messaging"]);
+    expect(doc.cells[24]?.answers.modules).toEqual(["documents", "files"]);
   });
 
   it("filters to a single cell id", () => {

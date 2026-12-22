@@ -41,17 +41,10 @@ describe("resolve", () => {
     expect(result.blueprint.answers.http).toBe("nest");
   });
 
-  it("covers examples.full-document-erp-tenancy as not offered while React stays closed", () => {
-    const example = decisions.examples.find(
-      (item) => item.id === "full-document-erp-tenancy",
-    );
-    expect(example?.expect.ok).toBe(true);
+  it("resolves examples.full-document-erp-tenancy now that every choice is offered", () => {
     const answers = resolveExample(decisions, "full-document-erp-tenancy");
     const result = resolveAnswers(answers, decisions, standards);
-    expect(result.ok).toBe(false);
-    if (result.ok) return;
-    expect(result.code).toBe("CONSTRAINT_VIOLATED");
-    expect(result.reason).toBe(NOT_OFFERED);
+    expect(result.ok).toBe(true);
   });
 
   it("offers schema-per-tenant Express Drizzle and the Vercel gateway", () => {
@@ -186,5 +179,29 @@ describe("resolve", () => {
     if (!result.ok) return;
     expect(result.layers).toContain("module-documents");
     expect(result.layers).toContain("module-payments");
+  });
+
+  it("maps modules documents and messaging onto module layers", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, modules: ["documents", "messaging"] },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("module-messaging");
+  });
+
+  it("maps modules documents and files onto module layers", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, modules: ["documents", "files"] },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("module-files");
   });
 });

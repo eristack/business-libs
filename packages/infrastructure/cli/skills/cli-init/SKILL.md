@@ -3,7 +3,7 @@ name: cli-init
 description: >
   Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to
   answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers
-  Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, and inventory, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to
+  Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, inventory, messaging, and files, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to
   scaffold, start or create a new ERP or Eristack app.
 metadata:
   author: eristack

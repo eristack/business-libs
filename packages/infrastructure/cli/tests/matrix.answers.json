@@ -540,7 +540,9 @@
     },
     {
       "id": "add-tenancy",
-      "addAfter": ["tenancy"],
+      "addAfter": [
+        "tenancy"
+      ],
       "answers": {
         "archetype": "custom",
         "http": "express",
@@ -550,7 +552,9 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "node",
@@ -565,7 +569,9 @@
     },
     {
       "id": "add-accounting",
-      "addAfter": ["accounting"],
+      "addAfter": [
+        "accounting"
+      ],
       "answers": {
         "archetype": "custom",
         "http": "express",
@@ -575,7 +581,9 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "node",
@@ -590,7 +598,10 @@
     },
     {
       "id": "add-both",
-      "addAfter": ["accounting", "tenancy"],
+      "addAfter": [
+        "accounting",
+        "tenancy"
+      ],
       "doctor": true,
       "answers": {
         "archetype": "custom",
@@ -601,12 +612,68 @@
         "gateway": "none",
         "frontend": "api-only",
         "buildOrder": "backend-first",
-        "modules": ["documents"],
+        "modules": [
+          "documents"
+        ],
         "signIn": [],
         "authorization": "rbac",
         "deploy": "node",
         "project": {
           "name": "add-both",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p3-messaging-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents",
+          "messaging"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p3-messaging",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p3-files-express-drizzle",
+      "answers": {
+        "archetype": "custom",
+        "http": "express",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents",
+          "files"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p3-files",
           "scope": null,
           "extraLocales": [],
           "gitInit": false,

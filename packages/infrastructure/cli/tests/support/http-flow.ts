@@ -730,6 +730,204 @@ const INVENTORY_ISSUE_COST: Record<string, string> = {
  * Inventory cell: two receipts at different costs, one issue, string qty/value,
  * dual hash-chain verify, Idempotency-Key replay, and over-issue 409.
  */
+/**
+ * Messaging cell: publish a document, outbox row exists, deliver twice,
+ * one delivery-log row, template vars escaped.
+ */
+export async function runMessagingHttpFlow(baseUrl: string): Promise<void> {
+  const accessToken = await loginSmoke(baseUrl);
+  const auth = { authorization: `Bearer ${accessToken}` };
+  const customerId = "Acme <script>alert(1)</script> & Co";
+  const created = await requestJson(`${baseUrl}/documents`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...auth,
+      "Idempotency-Key": "smoke-msg-1",
+    },
+    body: JSON.stringify({
+      currency: "USD",
+      customerId,
+      lines: [{ currency: "USD", quantity: "2", unitPrice: "19.99" }],
+    }),
+  });
+  if (created.status !== 200) {
+    fail(`POST /documents expected 200, got ${created.status}: ${created.text.slice(0, 400)}`);
+  }
+  const document = created.json as { id?: string; version?: number };
+  if (!document.id || !Number.isInteger(document.version)) {
+    fail("Messaging document missing id or version");
+  }
+  await publishDocument(baseUrl, accessToken, document.id, document.version as number);
+
+  const outbox = await requestJson(`${baseUrl}/outbox`, { headers: auth });
+  if (outbox.status !== 200) {
+    fail(`GET /outbox expected 200, got ${outbox.status}: ${outbox.text.slice(0, 400)}`);
+  }
+  const outboxItems = (outbox.json as { items?: Array<{ messageType?: string; aggregateId?: string }> })
+    .items;
+  if (!Array.isArray(outboxItems)) fail("GET /outbox did not return items");
+  const published = outboxItems.find(
+    (row) =>
+      row.messageType === "email.document.published" && row.aggregateId === document.id,
+  );
+  if (!published) fail("Publish did not enqueue email.document.published");
+
+  const first = await requestJson(`${baseUrl}/outbox/deliver`, {
+    method: "POST",
+    headers: auth,
+  });
+  if (first.status !== 200) {
+    fail(`POST /outbox/deliver expected 200, got ${first.status}: ${first.text.slice(0, 400)}`);
+  }
+  const second = await requestJson(`${baseUrl}/outbox/deliver`, {
+    method: "POST",
+    headers: auth,
+  });
+  if (second.status !== 200) {
+    fail(`Second POST /outbox/deliver expected 200, got ${second.status}: ${second.text.slice(0, 400)}`);
+  }
+
+  const messages = await requestJson(`${baseUrl}/comms/messages`, { headers: auth });
+  if (messages.status !== 200) {
+    fail(`GET /comms/messages expected 200, got ${messages.status}: ${messages.text.slice(0, 400)}`);
+  }
+  const items = (messages.json as { items?: Array<Record<string, unknown>> }).items;
+  if (!Array.isArray(items)) fail("GET /comms/messages did not return items");
+  if (items.length !== 1) {
+    fail(`Deliver twice expected one delivery-log row, got ${items.length}`);
+  }
+  const metadata = items[0]?.metadata as { html?: string } | undefined;
+  const html = typeof metadata?.html === "string" ? metadata.html : "";
+  if (!html.includes("Acme &lt;script&gt;alert(1)&lt;/script&gt; &amp; Co")) {
+    fail(`Template vars were not escaped, html=${html.slice(0, 200)}`);
+  }
+  if (html.includes("<script>")) {
+    fail("Escaped HTML still contains a raw script tag");
+  }
+}
+
+/**
+ * Files cell: presign upload, download bytes, PDF content type, CSV money strings.
+ */
+export async function runFilesHttpFlow(baseUrl: string): Promise<void> {
+  const accessToken = await loginSmoke(baseUrl);
+  const auth = { authorization: `Bearer ${accessToken}` };
+  const created = await requestJson(`${baseUrl}/documents`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...auth,
+      "Idempotency-Key": "smoke-files-1",
+    },
+    body: JSON.stringify({
+      currency: "USD",
+      customerId: "cust-files",
+      lines: [{ currency: "USD", quantity: "2", unitPrice: "19.99" }],
+    }),
+  });
+  if (created.status !== 200) {
+    fail(`POST /documents expected 200, got ${created.status}: ${created.text.slice(0, 400)}`);
+  }
+  const document = created.json as { id?: string; number?: string };
+  if (!document.id || !document.number) fail("Files document missing id or number");
+
+  const payload = Buffer.from("hello-attachment");
+  const presign = await requestJson(`${baseUrl}/files/uploads/presign`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...auth },
+    body: JSON.stringify({
+      originalName: "note.txt",
+      mimeType: "text/plain",
+      sizeBytes: payload.byteLength,
+    }),
+  });
+  if (presign.status !== 201) {
+    fail(`POST /files/uploads/presign expected 201, got ${presign.status}: ${presign.text.slice(0, 400)}`);
+  }
+  const session = presign.json as { fileId?: string; uploadUrl?: string };
+  if (!session.fileId || !session.uploadUrl) fail("Presign did not return fileId and uploadUrl");
+
+  const put = await fetch(session.uploadUrl, {
+    method: "PUT",
+    headers: { "content-type": "text/plain" },
+    body: payload,
+  });
+  if (put.status !== 204 && put.status !== 200) {
+    fail(`PUT uploadUrl expected 204, got ${put.status}: ${(await put.text()).slice(0, 200)}`);
+  }
+
+  const complete = await requestJson(`${baseUrl}/files/uploads/complete`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...auth },
+    body: JSON.stringify({ fileId: session.fileId }),
+  });
+  if (complete.status !== 200) {
+    fail(`POST /files/uploads/complete expected 200, got ${complete.status}: ${complete.text.slice(0, 400)}`);
+  }
+
+  const attached = await requestJson(`${baseUrl}/documents/${document.id}/attachment`, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...auth },
+    body: JSON.stringify({ fileId: session.fileId }),
+  });
+  if (attached.status !== 200) {
+    fail(`POST attachment expected 200, got ${attached.status}: ${attached.text.slice(0, 400)}`);
+  }
+  const attachedBody = attached.json as { attachment?: { key?: string }; attachmentRef?: string };
+  if (!attachedBody.attachment && !attachedBody.attachmentRef) {
+    fail("Attachment response missing FileRef JSON");
+  }
+
+  const download = await requestJson(`${baseUrl}/files/${session.fileId}/download-url`, {
+    headers: auth,
+  });
+  if (download.status !== 200) {
+    fail(`GET download-url expected 200, got ${download.status}: ${download.text.slice(0, 400)}`);
+  }
+  const downloadUrl = (download.json as { url?: string }).url;
+  if (!downloadUrl) fail("download-url did not return url");
+  const downloaded = await fetch(downloadUrl);
+  if (!downloaded.ok) {
+    fail(`Download GET expected 200, got ${downloaded.status}`);
+  }
+  const bytes = Buffer.from(await downloaded.arrayBuffer());
+  if (!bytes.equals(payload)) {
+    fail(`Download bytes mismatch: ${bytes.toString("utf8")}`);
+  }
+
+  const pdf = await fetch(`${baseUrl}/documents/${document.id}/pdf`, { headers: auth });
+  if (pdf.status !== 200) {
+    fail(`GET /documents/:id/pdf expected 200, got ${pdf.status}`);
+  }
+  const pdfType = pdf.headers.get("content-type") ?? "";
+  if (!pdfType.startsWith("application/pdf")) {
+    fail(`PDF content-type expected application/pdf, got ${pdfType}`);
+  }
+
+  const csv = await fetch(`${baseUrl}/documents/export.csv`, { headers: auth });
+  if (csv.status !== 200) {
+    fail(`GET /documents/export.csv expected 200, got ${csv.status}`);
+  }
+  const csvType = csv.headers.get("content-type") ?? "";
+  if (!csvType.includes("text/csv")) {
+    fail(`CSV content-type expected text/csv, got ${csvType}`);
+  }
+  const csvText = await csv.text();
+  const csvLines = csvText.trim().split(/\r?\n/);
+  if (csvLines[0] !== "number,status,currency,total") {
+    fail(`CSV headers expected number,status,currency,total, got ${csvLines[0]}`);
+  }
+  const dataRow = csvLines.find((line) => line.startsWith(`${document.number},`));
+  if (!dataRow) fail(`CSV missing row for ${document.number}`);
+  if (!dataRow.includes("39.98")) {
+    fail(`CSV row must keep money as a string, got ${dataRow}`);
+  }
+  if (/"39\.98"/.test(dataRow) === false && !dataRow.endsWith("39.98") && !dataRow.includes(",39.98")) {
+    fail(`CSV money cell missing, got ${dataRow}`);
+  }
+}
+
 export async function runInventoryHttpFlow(
   baseUrl: string,
   costing = "fifo",

@@ -49,8 +49,10 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `modules=accounting`
 - `buildOrder=backseat-first`
 - `modules=documents`
+- `modules=files`
 - `modules=inventory`
 - `modules=payments`
+- `modules=messaging`
 - `signIn=api-keys`
 - `signIn=magic-link`
 - `signIn=oauth-client`
