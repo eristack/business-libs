@@ -233,10 +233,9 @@ standards list reviewed by me.
 
 ## Open questions (need you)
 
-0. **Ids first.** Generated app tables will use UUID v7 ids. Earlier in this session we found that
-   app-supplied ids (valuation layer ids, ledger entry ids, profile ids) fail on Postgres `uuid`
-   columns. That decision (`text` for app-supplied ids, `uuid` for library-generated ones) should
-   be settled **before** phase 1, because the generated schema bakes it in.
+0. **Ids: decided.** `text` for app-supplied ids (valuation layer ids, ledger entry ids, profile
+   ids, anything a caller passes in), native `uuid` for ids the library generates (UUID v7). The
+   generated schema bakes this in from phase 1.
 1. **Standards list.** Edit the table above: anything to add or drop? In particular: mandatory
    audit ledger, fiscal calendar for every ERP, QA preset on by default.
 2. **Name and place.** `@eristack/cli` with bin `eristack` and a `create-eristack` shim, at
