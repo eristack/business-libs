@@ -1,8 +1,9 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { normalizeScope } from "../core/scope.js";
 import type { SequenceStore } from "../core/types.js";
 import type { AnyDocNumberSequenceTable } from "./sequence-table.js";
 import { entityIdFactory } from "@eristack/primitives/entity-id";
+import { createAtomicDocNumberIncrementer } from "./atomic-incrementer.js";
 import type { DrizzleDialect, DrizzleLikeDb } from "./types.js";
 
 export interface CreateDrizzleSequenceStoreOptions {
@@ -34,38 +35,16 @@ export function createDrizzleSequenceStore(
     return rows[0] ?? null;
   }
 
+  const incrementer = createAtomicDocNumberIncrementer({
+    dialect: options.dialect,
+    db,
+    table,
+    idFactory,
+  });
+
   return {
     async allocateNext(input) {
-      const scope = normalizeScope(input.scope);
-      const { formatId, periodKey } = input;
-      const now = new Date();
-
-      const rows = (await db
-        .insert(table)
-        .values({
-          id: idFactory(),
-          formatId,
-          periodKey,
-          scope,
-          currentValue: 1,
-          updatedAt: now,
-        })
-        .onConflictDoUpdate({
-          target: [table.formatId, table.periodKey, table.scope],
-          set: {
-            currentValue: sql`${table.currentValue} + 1`,
-            updatedAt: now,
-          },
-        })
-        .returning({ currentValue: table.currentValue })) as Array<{
-        currentValue: number;
-      }>;
-
-      const row = rows[0];
-      if (!row) {
-        throw new Error("doc-number allocateNext: upsert returned no row");
-      }
-      return Number(row.currentValue);
+      return incrementer(input);
     },
 
     async getCurrent(input) {

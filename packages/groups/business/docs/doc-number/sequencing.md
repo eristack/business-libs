@@ -168,10 +168,40 @@ Register one format; vary **`scope`** at allocation time. Do not register duplic
 | Store | Mechanism | Safe across processes |
 | --- | --- | --- |
 | `createMemorySequenceStore` | In-process async mutex serialising `allocateNext` | **No** |
-| `createDrizzleSequenceStore` | Read-then-update on `(format_id, period_key, scope)` | Only under a transaction with row locks |
+| `createDrizzleSequenceStore` / `createAtomicDocNumberIncrementer` | One `INSERT … ON CONFLICT DO UPDATE … RETURNING` on `(format_id, period_key, scope)` | **Yes** (Postgres production, SQLite tests) |
 | Custom `incrementer` (Redis `INCR`, DB sequence) | Whatever the backend guarantees | Usually yes |
 
-The Drizzle store deliberately does **not** open its own transaction — it uses the `db` you handed it, so your app decides the boundary. Under real concurrency, wrap allocation in a transaction that locks the row:
+`createAtomicDocNumberIncrementer({ dialect, db, table })` is the same upsert the Drizzle store uses for `allocateNext`. Pass it as `incrementer` when you want allocation without going through the store, or keep the store (it already calls this incrementer). After importing historical documents, seed the counter from issued numbers with `raiseDocNumberSequence(options, { formatId, periodKey, scope? }, min)` — it never lowers an existing value. `maxSequenceByPeriod(pattern, reset, docs, parse?)` groups those issued numbers by period so a July max cannot leak into August.
+
+The Drizzle helpers use the `db` you handed them, so your app still decides the transaction boundary around document insert + allocation:
+
+```ts
+import {
+  createAtomicDocNumberIncrementer,
+  raiseDocNumberSequence,
+} from "@eristack/business/doc-number/drizzle";
+import { maxSequenceByPeriod, parseDocumentNumber } from "@eristack/business/doc-number";
+
+const incrementer = createAtomicDocNumberIncrementer({
+  dialect: "pgsql",
+  db,
+  table: docNumberSequences,
+});
+
+const maxByPeriod = maxSequenceByPeriod(
+  format.pattern,
+  format.reset,
+  issuedDocs,
+  parseDocumentNumber,
+);
+await raiseDocNumberSequence(
+  { dialect: "pgsql", db, table: docNumberSequences },
+  { formatId: format.id, periodKey: "2026-08" },
+  maxByPeriod.get("2026-08") ?? 0,
+);
+```
+
+If you still wrap allocation in a transaction that locks the row:
 
 ```ts
 await db.transaction(async (tx) => {

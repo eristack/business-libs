@@ -53,6 +53,7 @@ const next = await docNumber.next({ entityKey: "invoice" });
 - Reset: `never` | `yearly` | `monthly` | `daily` → period keys `*`, `2026`, `2026-08`, `2026-08-11` (UTC default)
 - Optional `timezone` on format (IANA, e.g. `Asia/Jakarta`) — `{YYYY}`/`periodKey` use that zone; omit for UTC
 - Optional `scope` on `next()` / `peekNext()` — per-branch counters; `{SCOPE}` token in pattern
+- Seed from issued numbers: `maxSequenceByPeriod(pattern, reset, docs, parse?)` → `Map<periodKey, max>` (one global max reuses older months)
 
 ## Custom incrementer
 
