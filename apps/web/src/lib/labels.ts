@@ -97,6 +97,7 @@ export const FOLDER_LABELS: Record<string, string> = {
   "policy-ui": "Policy UI",
   qups: "QUPS",
   "rate-limit": "Rate limit",
+  tenancy: "Tenancy",
   rbac: "RBAC",
   rest: "REST",
   "rounding-policy": "Rounding policy",
