@@ -28,6 +28,7 @@ export function emitColumnExpr(
   dialect: DrizzleDialectId,
   idColumn: IdColumnImport | undefined,
   compositePrimaryKey: boolean,
+  foreignKeyColumn = false,
 ): string {
   const sql = col.sqlName;
   let base: string;
@@ -35,14 +36,15 @@ export function emitColumnExpr(
   switch (col.kind) {
     case "id": {
       const sqlName = sql === "id" ? "id" : sql;
+      const generated = foreignKeyColumn ? "" : INLINE_ID_DEFAULT;
       if (idColumn) {
         base = `${idColumn.name}("${dialect}", "${sqlName}")`;
       } else if (dialect === "pgsql") {
-        base = `pgUuid("${sqlName}")${INLINE_ID_DEFAULT}`;
+        base = `pgUuid("${sqlName}")${generated}`;
       } else if (dialect === "mysql") {
-        base = `mysqlChar("${sqlName}", { length: 36 })${INLINE_ID_DEFAULT}`;
+        base = `mysqlChar("${sqlName}", { length: 36 })${generated}`;
       } else {
-        base = `sqliteText("${sqlName}")${INLINE_ID_DEFAULT}`;
+        base = `sqliteText("${sqlName}")${generated}`;
       }
       break;
     }
