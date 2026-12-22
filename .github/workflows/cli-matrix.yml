@@ -62,7 +62,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build workspace packages
-        run: pnpm --filter @eristack/access --filter @eristack/business --filter @eristack/cli --filter @eristack/drizzle --filter @eristack/files --filter @eristack/iso-3166 --filter @eristack/messaging --filter @eristack/payments --filter @eristack/primitives --filter @eristack/runtime --filter @eristack/schema build
+        run: pnpm exec turbo run build --filter='./packages/**' --output-logs=errors-only
+
+      - name: Install Chromium (QA preset cell)
+        run: pnpm --filter @eristack/qa exec playwright install --with-deps chromium
 
       - name: CLI matrix
         working-directory: packages/infrastructure/cli
@@ -107,7 +110,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build workspace packages
-        run: pnpm --filter @eristack/access --filter @eristack/business --filter @eristack/cli --filter @eristack/drizzle --filter @eristack/files --filter @eristack/iso-3166 --filter @eristack/messaging --filter @eristack/payments --filter @eristack/primitives --filter @eristack/runtime --filter @eristack/schema build
+        run: pnpm exec turbo run build --filter='./packages/**' --output-logs=errors-only
 
       - name: CLI pairwise matrix
         working-directory: packages/infrastructure/cli
@@ -152,7 +155,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build workspace packages
-        run: pnpm --filter @eristack/access --filter @eristack/business --filter @eristack/cli --filter @eristack/drizzle --filter @eristack/files --filter @eristack/iso-3166 --filter @eristack/messaging --filter @eristack/payments --filter @eristack/primitives --filter @eristack/runtime --filter @eristack/schema build
+        run: pnpm exec turbo run build --filter='./packages/**' --output-logs=errors-only
 
       - name: CLI options-pairwise matrix
         working-directory: packages/infrastructure/cli
