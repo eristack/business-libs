@@ -3,3 +3,4 @@ playwright-report/
 qa/.auth/
 tests/fixtures/pw/test-results/
 tests/fixtures/pw/qa/**/*-snapshots/
+.auth/

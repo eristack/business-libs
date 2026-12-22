@@ -3,9 +3,9 @@ title: qa
 maintainers:
   - support@eristack.dev
 scope: >
-  Playwright preset for web-app QA: a config that fails every test on console errors, uncaught
-  exceptions and 5xx responses, a crawl test with structural page skeletons, and the skills that
-  carry the testing rules into each repo.
+  Playwright preset for web-app QA: defineQaConfig, an auto guard that fails every test on
+  console errors, uncaught exceptions and 5xx responses, loginSetup, uniqueName, crawl with
+  structural page skeletons, and the skills that carry the testing rules into each repo.
 outOfScope: >
   Standalone CLI, scaffolder, accessibility or pixel-visual checks, mobile, preview environments,
   and anything that calls a model to decide pass or fail.
