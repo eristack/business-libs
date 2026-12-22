@@ -4,6 +4,10 @@ description: >
   Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to
   answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers
   Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, inventory, messaging, files, and the Playwright QA preset on React, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to
+  answers, eristack plan to preview, eristack init to write the app, then boot it. On a TTY, init
+  without --answers asks the offered questions. This version offers Express or Nest with Drizzle or
+  Prisma, API-only or React, documents, accounting, inventory, messaging, and files, plus OAuth client,
+  magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to
   scaffold, start or create a new ERP or Eristack app.
 metadata:
   author: eristack
@@ -36,6 +40,7 @@ pnpm dlx @eristack/cli plan --answers answers.json --json
 
 # 4. Create the app (empty directory only; otherwise DIR_NOT_EMPTY)
 pnpm dlx @eristack/cli init my-erp --answers answers.json --yes --json
+# Humans on a TTY: eristack init my-erp   or   pnpm create eristack my-erp
 
 # 5. After init: run doctor, fix what it reports, load the named skill
 pnpm dlx @eristack/cli doctor --cwd my-erp --json
@@ -44,7 +49,7 @@ pnpm dlx @eristack/cli doctor --cwd my-erp --json
 pnpm dlx @eristack/cli add tenancy --cwd my-erp --json
 ```
 
-`--json` prints JSON only on stdout; logs go to stderr. The same answers always produce the same bytes. The generated `eristack.json` is the single record of the answers, and the generated `AGENTS.md` lists the `intent load` commands for what was installed.
+`--json` prints JSON only on stdout; logs go to stderr. Interactive prompts also write to stderr. Agents stay on `--answers` / `--json` and do not drive the TTY prompts. Non-TTY `init` without `--answers` or `--preset` returns `ANSWERS_INVALID`. The same answers always produce the same bytes. The generated `eristack.json` is the single record of the answers, and the generated `AGENTS.md` lists the `intent load` commands for what was installed.
 
 ## Phase 1 limits
 

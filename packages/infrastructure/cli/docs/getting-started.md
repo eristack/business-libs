@@ -5,7 +5,7 @@ description: Run eristack questions, plan, init, add, doctor, and explain, then 
 
 # Getting started
 
-Build the CLI in this repo, then run the bin. Interactive prompts are not in this version: `plan` and `init` need `--answers` or `--preset`.
+Build the CLI in this repo, then run the bin. On a TTY, `eristack init` with no `--answers` asks the decision questions. Non-TTY `init` and every `plan` still need `--answers` or `--preset` (or `--yes` to fill schema defaults).
 
 ```bash
 pnpm --filter @eristack/cli build
@@ -18,7 +18,7 @@ node packages/infrastructure/cli/dist/cli.js --help
 Usage:
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
-  eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+  eristack init [dir] [--answers <file>] [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
   eristack add <capability> [--cwd dir] [--answers file] [--dry-run] [--json] [--no-install] [--link-workspace <repoRoot>]
   eristack explain <id> [--json]
   eristack doctor [--cwd dir] [--json] [--fix-hints]
@@ -121,7 +121,13 @@ node packages/infrastructure/cli/dist/cli.js init my-erp --preset minimal-api-ex
 
 `--dry-run` resolves and prints the same payload as `init` without writing. `--no-install` skips `pnpm install`. `--no-git` skips `git init`. `--cwd` sets the working directory for relative paths.
 
-`init` into a non-empty directory returns `DIR_NOT_EMPTY`. Missing `--answers` and `--preset` returns `ANSWERS_INVALID`.
+## Interactive init
+
+When stdin and stdout are TTYs, `eristack init [dir]` with no `--answers` and no `--preset` asks each `questions --json` decision in order. The prompt lists only `offered: true` options. Empty input keeps the default. Follow-ups (`costing`, `oauthProviders`) appear only when their parent answer triggers them. Gateway is asked only when tenancy is `schema-per-tenant`. A rejected choice prints the resolver `CONSTRAINT_VIOLATED` reason and asks again. `--yes` skips the prompts and fills schema defaults.
+
+Humans can also run `pnpm create eristack my-erp`, which delegates to `eristack init`.
+
+`init` into a non-empty directory returns `DIR_NOT_EMPTY`. Non-TTY `init` without `--answers` and `--preset` returns `ANSWERS_INVALID`.
 
 From this unpublished workspace, link packages instead of the registry:
 

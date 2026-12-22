@@ -13,7 +13,7 @@ This package version ships these commands:
 | --- | --- |
 | `eristack questions --kind erp [--json]` | Print the decision schema (id, question, options, default, requires, conflicts, triggers) plus follow-ups |
 | `eristack plan --answers <file> [--preset <id>] [--yes] [--json]` | Resolve layers, packages, standards, and the file list. Writes nothing |
-| `eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]` | Write the tree. Same answers, same bytes |
+| `eristack init [dir] [--answers <file>] [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]` | Write the tree. Same answers, same bytes. On a TTY, omit `--answers` to answer the questions interactively |
 | `eristack explain <id> [--json]` | Print a standard, decision, option, layer, or error code: rule, why, packages, skills |
 | `eristack add <capability> [--cwd dir] [--answers file] [--dry-run] [--json] [--no-install]` | Overlay an offered capability onto an existing generated app |
 | `eristack doctor [--cwd dir] [--json] [--fix-hints]` | Static checks on a generated app. Exit code 1 on errors. Never writes files |

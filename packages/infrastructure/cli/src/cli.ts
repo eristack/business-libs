@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import path from "node:path";
+import type { Readable } from "node:stream";
 import { parseArgs } from "node:util";
 import {
   answersFromPreset,
@@ -25,6 +26,7 @@ import {
   loadCatalog,
   loadStandards,
   loadTemplateLayers,
+  promptAnswers,
   readAppFiles,
   readText,
   resolveTargetDir,
@@ -37,11 +39,13 @@ export type CliIo = {
   stderr: (text: string) => void;
   cwd: () => string;
   interactive: () => boolean;
+  stdin?: () => Readable;
 };
 
 const defaultIo: CliIo = {
   cwd: () => process.cwd(),
   interactive: isInteractive,
+  stdin: () => process.stdin,
   stderr: (text) => {
     process.stderr.write(text);
   },
@@ -54,7 +58,7 @@ function usage(): string {
   return `Usage:
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
-  eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
+  eristack init [dir] [--answers <file>] [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
   eristack add <capability> [--cwd dir] [--answers file] [--dry-run] [--json] [--no-install] [--link-workspace <repoRoot>]
   eristack explain <id> [--json]
   eristack doctor [--cwd dir] [--json] [--fix-hints]
@@ -90,7 +94,7 @@ function loadAnswersRaw(
   }
   throw new CliError(
     "ANSWERS_INVALID",
-    "Non-interactive init/plan needs --answers or --preset",
+    "init/plan needs --answers or --preset when stdin is not a TTY",
   );
 }
 
@@ -234,27 +238,42 @@ export async function runCli(
     }
 
     if (command === "plan" || command === "init") {
-      if (!parsed.values.answers && !parsed.values.preset) {
-        if (!io.interactive() || !parsed.values.yes) {
-          throw new CliError(
-            "ANSWERS_INVALID",
-            "Non-interactive init/plan needs --answers or --preset",
-          );
-        }
-      }
-      const raw = loadAnswersRaw(
-        loaded.decisions,
-        {
-          answers: parsed.values.answers,
-          preset: parsed.values.preset,
-        },
-        cwd,
-      );
       const dirArg = command === "init" ? parsed.positionals[1] : undefined;
       const fallbackName = dirArg ? path.basename(path.resolve(cwd, dirArg)) : undefined;
+      const missingAnswers = !parsed.values.answers && !parsed.values.preset;
+      let raw: unknown;
+      if (missingAnswers && command === "init" && io.interactive() && !parsed.values.yes) {
+        raw = await promptAnswers({
+          decisions: loaded.decisions,
+          fallbackName,
+          standards: loaded.standards,
+          streams: { stdin: io.stdin?.() ?? process.stdin, stderr: io.stderr },
+        });
+      } else if (missingAnswers && parsed.values.yes) {
+        raw = {};
+      } else if (missingAnswers) {
+        throw new CliError(
+          "ANSWERS_INVALID",
+          command === "init"
+            ? "init needs --answers or --preset when stdin is not a TTY"
+            : "plan needs --answers or --preset",
+        );
+      } else {
+        raw = loadAnswersRaw(
+          loaded.decisions,
+          {
+            answers: parsed.values.answers,
+            preset: parsed.values.preset,
+          },
+          cwd,
+        );
+      }
       const answers = normalizeAnswers(raw, loaded.decisions, {
         fallbackName,
-        useDefaults: Boolean(parsed.values.yes) || Boolean(parsed.values.preset),
+        useDefaults:
+          Boolean(parsed.values.yes) ||
+          Boolean(parsed.values.preset) ||
+          (missingAnswers && command === "init" && io.interactive()),
       });
       const resolved = resolveAnswers(answers, loaded.decisions, loaded.standards);
       if (!resolved.ok) {

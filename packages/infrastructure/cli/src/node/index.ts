@@ -15,6 +15,8 @@ export type { AddOptions, AddResult } from "./add.js";
 export { readAppFiles } from "./doctor.js";
 export { planInit, resolveTargetDir, runInit } from "./init.js";
 export type { InitOptions, InitResult } from "./init.js";
+export { promptAnswers } from "./prompt.js";
+export type { PromptStreams } from "./prompt.js";
 export {
   loadCatalog,
   loadTemplateLayer,
