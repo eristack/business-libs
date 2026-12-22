@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { id, text, int, bigint, bool, timestamp, json } from "../src/index.js";
+import { id, text, int, bigint, bool, timestamp, json, instant, wall } from "../src/index.js";
 
 describe("field builders", () => {
   it("creates kinds with chained modifiers", () => {
@@ -46,5 +46,15 @@ describe("field builders", () => {
 
   it("primaryKey modifier", () => {
     expect(text().primaryKey()._state.primaryKey).toBe(true);
+  });
+
+  it("instant and wall groups", () => {
+    expect(instant("posted")._state.logicalName).toBe("posted");
+    expect(instant("posted")._state.nullable).toBe(false);
+    expect(instant("posted").nullable()._state.nullable).toBe(true);
+    expect(instant("posted").nullable().notNull()._state.nullable).toBe(false);
+    expect(wall("opened", { timezoneColumn: "openedZone" })._state.options).toEqual({
+      timezoneColumn: "openedZone",
+    });
   });
 });

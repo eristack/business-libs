@@ -28,8 +28,10 @@ export function describeTable(ir: TableIR): string {
             : col.kind;
     const def =
       col.default !== undefined ? ` default=${JSON.stringify(col.default)}` : "";
+    const origin =
+      col.origin !== undefined ? ` from ${col.origin.kind}(${col.origin.logicalName})` : "";
     const flagStr = flags.length > 0 ? ` [${flags.join(", ")}]` : "";
-    lines.push(`  ${col.propertyName}: ${kind} → ${col.sqlName}${flagStr}${def}`);
+    lines.push(`  ${col.propertyName}: ${kind} → ${col.sqlName}${flagStr}${def}${origin}`);
   }
   for (const idx of ir.indexes) {
     const u = idx.unique ? "unique " : "";

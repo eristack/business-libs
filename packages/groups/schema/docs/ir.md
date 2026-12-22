@@ -25,7 +25,9 @@ description: JSON-serialisable intermediate representation consumed by generator
 
 ### `ColumnIR`
 
-`propertyName`, `sqlName`, `kind`, `nullable`, `unique`, `primaryKey`, optional `maxLength`, `mode`, `default`, `description`, `tsType` (json `.$type<…>` text), `mysqlFsp` (optional MySQL datetime fractional seconds).
+`propertyName`, `sqlName`, `kind`, `nullable`, `unique`, `primaryKey`, optional `maxLength`, `mode`, `default`, `description`, `tsType` (json `.$type<…>` text), `mysqlFsp` (optional MySQL datetime fractional seconds), optional `origin` (`{ kind: "instant" \| "wall", logicalName }` when the column was expanded from `instant()` / `wall()`).
+
+`instant()` and `wall()` are builder kinds only. `normalizeTable` writes the two physical columns into `columns`; generators never see `instant` / `wall` as `ColumnIR.kind`.
 
 ### `IndexIR`
 

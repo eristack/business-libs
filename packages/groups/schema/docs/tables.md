@@ -48,6 +48,6 @@ Foreign keys and index shapes (expression, `desc`, partial) are covered in [mode
 
 ## Inference
 
-- `InferRow<T>` — selected row shape
+- `InferRow<T>` — selected row shape (`instant()` / `wall()` expose the expanded columns, e.g. `postedAt` + `postedTimezone`)
 - `InferInsert<T>` — `id()`, defaulted, and nullable columns optional on insert
 - `InferTableSet<T>` — per-table `row` / `insert` for a set definition

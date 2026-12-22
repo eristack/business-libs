@@ -1,10 +1,93 @@
-import type { AnyFieldBuilder, InferFieldType } from "../core/types.js";
+import type {
+  AnyColumnBuilder,
+  AnyColumnGroupBuilder,
+  AnyFieldBuilder,
+  ColumnGroupBuilder,
+  InferFieldType,
+} from "../core/types.js";
+import type { InstantFieldOptions } from "../core/timestamp-naming.js";
 import type { ColumnIR, TableIR } from "./ir.js";
 import type { TableDef } from "./normalize-table.js";
 
-type InferColumnsRow<C extends Record<string, AnyFieldBuilder>> = {
-  [K in keyof C]: InferFieldType<C[K]>;
-};
+type UnionToIntersection<U> = (U extends unknown ? (k: U) => void : never) extends (
+  k: infer I,
+) => void
+  ? I
+  : never;
+
+type SnakeToCamel<S extends string> = S extends `${infer Head}_${infer Tail}`
+  ? `${Head}${Capitalize<SnakeToCamel<Tail>>}`
+  : S;
+
+type InstantAtProp<
+  Name extends string,
+  O extends InstantFieldOptions | undefined,
+> = O extends { naming: { instantSuffix: infer S extends string } }
+  ? SnakeToCamel<`${Name}${S}`>
+  : `${Name}At`;
+
+type WallLocalProp<
+  Name extends string,
+  O extends InstantFieldOptions | undefined,
+> = O extends { naming: { wallLocalSuffix: infer S extends string } }
+  ? SnakeToCamel<`${Name}${S}`>
+  : `${Name}Local`;
+
+type TimezoneProp<
+  Name extends string,
+  O extends InstantFieldOptions | undefined,
+> = O extends { timezoneColumn: infer T extends string }
+  ? SnakeToCamel<T>
+  : O extends { naming: { timezoneSuffix: infer S extends string } }
+    ? SnakeToCamel<`${Name}${S}`>
+    : `${Name}Timezone`;
+
+type StringPort<N extends boolean> = N extends true ? string | null : string;
+
+type ExpandInstant<B extends AnyColumnGroupBuilder> = B extends ColumnGroupBuilder<
+  "instant",
+  infer N,
+  infer Name,
+  infer O
+>
+  ? {
+      [P in InstantAtProp<Name, O>]: StringPort<N>;
+    } & {
+      [P in TimezoneProp<Name, O>]: StringPort<N>;
+    }
+  : never;
+
+type ExpandWall<B extends AnyColumnGroupBuilder> = B extends ColumnGroupBuilder<
+  "wall",
+  infer N,
+  infer Name,
+  infer O
+>
+  ? {
+      [P in WallLocalProp<Name, O>]: StringPort<N>;
+    } & {
+      [P in TimezoneProp<Name, O>]: StringPort<N>;
+    }
+  : never;
+
+type InferOneRow<K extends PropertyKey, F extends AnyColumnBuilder> = F extends ColumnGroupBuilder<
+  "instant",
+  boolean,
+  string,
+  InstantFieldOptions | undefined
+>
+  ? ExpandInstant<F>
+  : F extends ColumnGroupBuilder<"wall", boolean, string, InstantFieldOptions | undefined>
+    ? ExpandWall<F>
+    : F extends AnyFieldBuilder
+      ? { [P in K]: InferFieldType<F> }
+      : never;
+
+type Simplify<T> = { [K in keyof T]: T[K] } & {};
+
+type InferColumnsRow<C extends Record<string, AnyColumnBuilder>> = Simplify<
+  UnionToIntersection<{ [K in keyof C]: InferOneRow<K, C[K]> }[keyof C]>
+>;
 
 type HasDefault<S extends { default?: unknown }> = [S] extends [{ default: infer D }]
   ? [D] extends [undefined]
@@ -20,14 +103,35 @@ type OptionalInsertKey<F extends AnyFieldBuilder> = F["_nullable"] extends true
       ? true
       : false;
 
-type InferColumnsInsert<C extends Record<string, AnyFieldBuilder>> = {
-  [K in keyof C as OptionalInsertKey<C[K]> extends true ? K : never]?: InferFieldType<C[K]>;
-} & {
-  [K in keyof C as OptionalInsertKey<C[K]> extends true ? never : K]: InferFieldType<C[K]>;
-};
+type InferOneInsert<K extends PropertyKey, F extends AnyColumnBuilder> = F extends ColumnGroupBuilder<
+  "instant",
+  infer N,
+  infer Name,
+  infer O
+>
+  ? N extends true
+    ? { [P in InstantAtProp<Name, O>]?: StringPort<N> } & {
+        [P in TimezoneProp<Name, O>]?: StringPort<N>;
+      }
+    : ExpandInstant<F>
+  : F extends ColumnGroupBuilder<"wall", infer N, infer Name, infer O>
+    ? N extends true
+      ? { [P in WallLocalProp<Name, O>]?: StringPort<N> } & {
+          [P in TimezoneProp<Name, O>]?: StringPort<N>;
+        }
+      : ExpandWall<F>
+    : F extends AnyFieldBuilder
+      ? OptionalInsertKey<F> extends true
+        ? { [P in K]?: InferFieldType<F> }
+        : { [P in K]: InferFieldType<F> }
+      : never;
+
+type InferColumnsInsert<C extends Record<string, AnyColumnBuilder>> = Simplify<
+  UnionToIntersection<{ [K in keyof C]: InferOneInsert<K, C[K]> }[keyof C]>
+>;
 
 export type InferRow<T> = T extends TableDef<infer C>
-  ? C extends Record<string, AnyFieldBuilder>
+  ? C extends Record<string, AnyColumnBuilder>
     ? InferColumnsRow<C>
     : never
   : T extends TableIR
@@ -79,7 +183,7 @@ type ColumnPortType<C extends ColumnIR> = C["kind"] extends "id"
                 : never;
 
 export type InferInsert<T> = T extends TableDef<infer C>
-  ? C extends Record<string, AnyFieldBuilder>
+  ? C extends Record<string, AnyColumnBuilder>
     ? InferColumnsInsert<C>
     : never
   : T extends TableIR

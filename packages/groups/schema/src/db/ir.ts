@@ -1,4 +1,5 @@
 import type {
+  ColumnGroupKind,
   FieldDefaultValue,
   FieldKind,
   ReferentialAction,
@@ -24,6 +25,11 @@ export interface ColumnIR {
   /** Drizzle `.$type<…>` text; omitted → `unknown`. */
   readonly tsType?: string;
   readonly mysqlFsp?: 3;
+  /** Present when this column was expanded from `instant()` / `wall()`. */
+  readonly origin?: {
+    readonly kind: ColumnGroupKind;
+    readonly logicalName: string;
+  };
 }
 
 /** One ordered index entry; present on `IndexIR.entries` only when an index is not plain ascending columns. */

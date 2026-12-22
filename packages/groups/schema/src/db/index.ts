@@ -5,6 +5,7 @@ export {
 } from "../core/errors.js";
 export type {
   FieldKind,
+  ColumnGroupKind,
   FieldSpec,
   InferFieldType,
   TimestampMode,
@@ -21,8 +22,15 @@ export {
   bool,
   timestamp,
   json,
+  instant,
+  wall,
 } from "../core/fields.js";
-export type { FieldBuilder } from "../core/types.js";
+export type { FieldBuilder, ColumnGroupBuilder } from "../core/types.js";
+export type {
+  InstantFieldOptions,
+  WallFieldOptions,
+  TimestampColumnNaming,
+} from "../core/timestamp-naming.js";
 export { defineTable, defineTableSet, normalizeTableSet } from "./table-set.js";
 export { normalizeTable } from "./normalize-table.js";
 export type {

@@ -19,11 +19,13 @@ Dependency-free table/field model plus `/db` annotations. Generators read **Tabl
 ## Fields (`@eristack/schema`)
 
 ```ts
-import { id, text, int, timestamp, json } from "@eristack/schema";
+import { id, text, int, timestamp, json, instant, wall } from "@eristack/schema";
 
 const col = text({ maxLength: 64 }).nullable().unique().describe("SKU");
 const claims = json<Record<string, unknown>>().nullable();
 const at = timestamp({ mode: "iso" });
+const posted = instant("posted"); // posted_at + posted_timezone
+const opened = wall("opened"); // opened_local + opened_timezone
 ```
 
 ## Tables (`@eristack/schema/db`)
@@ -35,6 +37,7 @@ import {
   id,
   text,
   timestamp,
+  instant,
   normalizeTable,
   normalizeTableSet,
 } from "@eristack/schema/db";
@@ -45,6 +48,7 @@ const refresh = defineTable({
     id: id().primaryKey(),
     tokenHash: text({ maxLength: 64 }).unique(),
     expiresAt: timestamp({ mode: "date" }),
+    posted: instant("posted"),
     claims: json<Record<string, unknown>>().nullable(),
   },
 });

@@ -75,6 +75,8 @@ model Partner {
 | `json` | `Json @db.JsonB` | `Json` |
 | `timestamp` `date` / `epoch-ms` | `DateTime @db.Timestamptz(6)` | `DateTime` |
 | `timestamp` `iso` | `DateTime @db.Timestamptz(6)` | `String` |
+| `instant()` expanded | `DateTime @db.Timestamptz(6)` + timezone `String @db.VarChar(64)` | `String` + `String` |
+| `wall()` expanded | local `String` + timezone `String @db.VarChar(64)` | `String` + `String` |
 
 Postgres timestamptz precision **6** matches Drizzle’s default `timestamp with time zone` DDL in baseline fixtures.
 

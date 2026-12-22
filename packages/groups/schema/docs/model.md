@@ -17,10 +17,14 @@ description: Field kinds, modifiers, TypeScript port types, physical column mapp
 | `bool()` | Boolean |
 | `timestamp({ mode })` | `date` → `Date`, `iso` → ISO string, `epoch-ms` → ms number |
 | `json<T>()` | JSON value; port type `T` (default `unknown`) |
+| `instant(logicalName, options?)` | Instant pair expanded to `{logical}_at` + `{logical}_timezone` (same names/types as `@eristack/primitives/timestamp` `instantField`) |
+| `wall(logicalName, options?)` | Wall pair expanded to `{logical}_local` + `{logical}_timezone` (same names/types as `wallField`) |
 
 ## Modifiers (immutable chain)
 
 `.nullable()`, `.default(value)`, `.unique()`, `.primaryKey()`, `.column("sql_name")`, `.describe("…")`.
+
+`instant()` / `wall()` accept `.nullable()` (both columns), `.notNull()` (default), `.describe()`, and `InstantFieldOptions` (`naming`, `timezoneColumn`) matching the primitives helpers.
 
 SQL names default from the property key (`camelCase` → `snake_case`). Overrides must stay **snake_case**.
 
@@ -38,6 +42,9 @@ SQL names default from the property key (`camelCase` → `snake_case`). Override
 | timestamp iso | timestamptz / text | datetime / text | text | DateTime | DateTime |
 | timestamp epoch-ms | per dialect | per dialect | integer ms | BigInt on sqlite per spike | BigInt |
 | json | jsonb | json | text json | Json @db.JsonB | Json |
+| instant `{n}_at` | timestamptz | datetime(3) | text | DateTime @db.Timestamptz(6) | String |
+| instant/wall `{n}_timezone` | varchar(64) | varchar(64) | text | String @db.VarChar(64) | String |
+| wall `{n}_local` | text | varchar(64) | text | String | String |
 
 See `planning/schema/spike.md` for SQLite timestamp interop.
 

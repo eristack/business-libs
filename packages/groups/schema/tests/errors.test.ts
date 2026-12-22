@@ -9,6 +9,7 @@ import {
   normalizeTableSet,
   text,
   timestamp,
+  instant,
 } from "../src/db/index.js";
 
 function expectCode(fn: () => unknown, code: string) {
@@ -247,6 +248,20 @@ describe("SchemaDefinitionError codes", () => {
               b: text({ maxLength: 8 }),
             },
             primaryKey: ["a", "a"],
+          }),
+        ),
+    },
+    {
+      code: SchemaDefinitionErrorCode.COLUMN_GROUP_DUPLICATE_COLUMN,
+      run: () =>
+        normalizeTable(
+          defineTable({
+            name: "t",
+            columns: {
+              id: id().primaryKey(),
+              posted: instant("posted"),
+              postedAt: text({ maxLength: 64 }),
+            },
           }),
         ),
     },

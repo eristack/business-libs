@@ -11,7 +11,7 @@ description: Define database tables once and generate typed Drizzle tables and P
 
 | Subpath | Role |
 |---------|------|
-| `@eristack/schema` | Field builders (`id`, `text`, `timestamp`, …) and `FieldSpec` |
+| `@eristack/schema` | Field builders (`id`, `text`, `timestamp`, `instant`, `wall`, …) and `FieldSpec` |
 | `@eristack/schema/db` | `defineTable`, `defineTableSet`, `normalizeTable`, row/`insert` inference |
 | `@eristack/schema/db/drizzle` | `generateDrizzleModule`, `drizzleDdl` |
 | `@eristack/schema/db/prisma` | `generatePrismaFragment` |

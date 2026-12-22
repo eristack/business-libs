@@ -1,5 +1,5 @@
 import { expectTypeOf } from "vitest";
-import { defineTable, id, int, text, timestamp } from "../src/db/index.js";
+import { defineTable, id, instant, int, text, timestamp, wall } from "../src/db/index.js";
 import type { InferInsert, InferRow } from "../src/db/infer.js";
 
 const sample = defineTable({
@@ -34,4 +34,22 @@ expectTypeOf<Insert>().toMatchTypeOf<{
 expectTypeOf<Insert>().toMatchTypeOf<{
   label: string;
   count?: number;
+}>();
+
+const stamped = defineTable({
+  name: "stamped",
+  columns: {
+    id: id().primaryKey(),
+    posted: instant("posted"),
+    opened: wall("opened").nullable(),
+  },
+});
+
+type StampedRow = InferRow<typeof stamped>;
+expectTypeOf<StampedRow>().toEqualTypeOf<{
+  id: string;
+  postedAt: string;
+  postedTimezone: string;
+  openedLocal: string | null;
+  openedTimezone: string | null;
 }>();

@@ -2,12 +2,18 @@ import { SchemaDefinitionErrorCode, schemaError } from "../core/errors.js";
 import { isSnakeCase, propertyToSqlName } from "../core/snake-case.js";
 import {
   REFERENTIAL_ACTIONS,
+  isColumnGroupBuilder,
   toFieldSpec,
-  type AnyFieldBuilder,
+  type AnyColumnBuilder,
+  type AnyColumnGroupBuilder,
   type FieldDefaultValue,
   type ReferenceOptions,
   type ReferenceTarget,
 } from "../core/types.js";
+import {
+  resolveInstantColumnNames,
+  resolveWallColumnNames,
+} from "../core/timestamp-naming.js";
 import { validateDefault } from "./validate-default.js";
 import type { ColumnIR, ForeignKeyIR, IndexEntryIR, IndexIR, TableIR } from "./ir.js";
 import { parseReferenceTarget } from "./relations.js";
@@ -37,7 +43,7 @@ export interface ForeignKeyDef extends ReferenceOptions {
   };
 }
 
-export interface TableDef<C extends Record<string, AnyFieldBuilder> = Record<string, AnyFieldBuilder>> {
+export interface TableDef<C extends Record<string, AnyColumnBuilder> = Record<string, AnyColumnBuilder>> {
   readonly name: string;
   readonly columns: C;
   readonly primaryKey?: readonly string[];
@@ -98,6 +104,115 @@ function assertPropertyPlaceholders(sql: string, props: ReadonlySet<string>, pat
   }
 }
 
+const TIMEZONE_MAX_LENGTH = 64;
+const WALL_LOCAL_MAX_LENGTH = 64;
+
+function expandColumnGroup(field: AnyColumnGroupBuilder): ColumnIR[] {
+  const { kind, logicalName, nullable, options, description } = field._state;
+  const origin = { kind, logicalName };
+  const desc = description !== undefined ? { description } : {};
+  if (kind === "instant") {
+    const names = resolveInstantColumnNames(logicalName, options);
+    return [
+      {
+        propertyName: names.instantProperty,
+        sqlName: names.instantSql,
+        kind: "timestamp",
+        nullable,
+        unique: false,
+        primaryKey: false,
+        mode: "iso",
+        mysqlFsp: 3,
+        origin,
+        ...desc,
+      },
+      {
+        propertyName: names.timezoneProperty,
+        sqlName: names.timezoneSql,
+        kind: "text",
+        nullable,
+        unique: false,
+        primaryKey: false,
+        maxLength: TIMEZONE_MAX_LENGTH,
+        varchar: true,
+        origin,
+        ...desc,
+      },
+    ];
+  }
+  const names = resolveWallColumnNames(logicalName, options);
+  return [
+    {
+      propertyName: names.localProperty,
+      sqlName: names.localSql,
+      kind: "text",
+      nullable,
+      unique: false,
+      primaryKey: false,
+      maxLength: WALL_LOCAL_MAX_LENGTH,
+      origin,
+      ...desc,
+    },
+    {
+      propertyName: names.timezoneProperty,
+      sqlName: names.timezoneSql,
+      kind: "text",
+      nullable,
+      unique: false,
+      primaryKey: false,
+      maxLength: TIMEZONE_MAX_LENGTH,
+      varchar: true,
+      origin,
+      ...desc,
+    },
+  ];
+}
+
+function rememberColumnName(
+  sqlNames: Map<string, string>,
+  propertyNames: Map<string, string>,
+  groupSqlNames: Set<string>,
+  groupPropertyNames: Set<string>,
+  col: ColumnIR,
+  path: string,
+  fromGroup: boolean,
+): void {
+  if (!isSnakeCase(col.sqlName)) {
+    schemaError(
+      SchemaDefinitionErrorCode.NON_SNAKE_CASE_SQL_NAME,
+      `SQL column name must be snake_case: ${col.sqlName}`,
+      path,
+    );
+  }
+  const sqlTaken = sqlNames.has(col.sqlName);
+  const propTaken = propertyNames.has(col.propertyName);
+  if (sqlTaken || propTaken) {
+    const involvedGroup =
+      fromGroup ||
+      groupSqlNames.has(col.sqlName) ||
+      groupPropertyNames.has(col.propertyName);
+    if (involvedGroup) {
+      const clash = sqlTaken ? col.sqlName : col.propertyName;
+      schemaError(
+        SchemaDefinitionErrorCode.COLUMN_GROUP_DUPLICATE_COLUMN,
+        `Column group expands to a name already used in this table: ${clash}`,
+        path,
+      );
+    }
+    schemaError(
+      SchemaDefinitionErrorCode.DUPLICATE_SQL_NAME,
+      `Duplicate SQL column name: ${col.sqlName}`,
+      path,
+    );
+  }
+  sqlNames.set(col.sqlName, col.propertyName);
+  propertyNames.set(col.propertyName, col.sqlName);
+  if (fromGroup) {
+    groupSqlNames.add(col.sqlName);
+    groupPropertyNames.add(col.propertyName);
+  }
+}
+
 export function normalizeTable(
   def: TableDef,
   options: NormalizeTableOptions = {},
@@ -118,6 +233,9 @@ export function normalizeTable(
     : def.name;
 
   const sqlNames = new Map<string, string>();
+  const propertyNameMap = new Map<string, string>();
+  const groupSqlNames = new Set<string>();
+  const groupPropertyNames = new Set<string>();
   const columns: ColumnIR[] = [];
   const indexColumnProps = new Set<string>();
   for (const idx of def.indexes ?? []) {
@@ -130,6 +248,21 @@ export function normalizeTable(
   let columnLevelPk = false;
   for (const [propertyName, field] of entries) {
     const path = `${basePath}.columns.${propertyName}`;
+    if (isColumnGroupBuilder(field)) {
+      for (const col of expandColumnGroup(field)) {
+        rememberColumnName(
+          sqlNames,
+          propertyNameMap,
+          groupSqlNames,
+          groupPropertyNames,
+          col,
+          path,
+          true,
+        );
+        columns.push(col);
+      }
+      continue;
+    }
     const state = field._state;
     validateDefault(state, `${path}.default`);
     if (state.maxLength !== undefined && state.kind !== "text") {
@@ -174,24 +307,9 @@ export function normalizeTable(
       );
     }
     const sqlName = state.sqlName ?? propertyToSqlName(propertyName);
-    if (!isSnakeCase(sqlName)) {
-      schemaError(
-        SchemaDefinitionErrorCode.NON_SNAKE_CASE_SQL_NAME,
-        `SQL column name must be snake_case: ${sqlName}`,
-        path,
-      );
-    }
-    if (sqlNames.has(sqlName)) {
-      schemaError(
-        SchemaDefinitionErrorCode.DUPLICATE_SQL_NAME,
-        `Duplicate SQL column name: ${sqlName}`,
-        path,
-      );
-    }
-    sqlNames.set(sqlName, propertyName);
     if (state.primaryKey) columnLevelPk = true;
     const spec = toFieldSpec(state, sqlName);
-    columns.push({
+    const col: ColumnIR = {
       propertyName,
       sqlName: spec.sqlName,
       kind: spec.kind,
@@ -209,7 +327,17 @@ export function normalizeTable(
       ...(spec.description !== undefined ? { description: spec.description } : {}),
       ...(spec.tsType !== undefined ? { tsType: spec.tsType } : {}),
       ...(spec.mysqlFsp !== undefined ? { mysqlFsp: spec.mysqlFsp } : {}),
-    });
+    };
+    rememberColumnName(
+      sqlNames,
+      propertyNameMap,
+      groupSqlNames,
+      groupPropertyNames,
+      col,
+      path,
+      false,
+    );
+    columns.push(col);
   }
 
   const propertyNames = new Set(columns.map((c) => c.propertyName));
@@ -435,6 +563,7 @@ export function normalizeTable(
     });
   };
   for (const [propertyName, field] of entries) {
+    if (isColumnGroupBuilder(field)) continue;
     const ref = field._state.references;
     if (ref === undefined) continue;
     const target = parseReferenceTarget(ref.target as ReferenceTarget, `${basePath}.columns.${propertyName}`);

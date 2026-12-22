@@ -9,6 +9,9 @@ export type FieldKind =
   | "json"
   | "decimal";
 
+/** Logical timestamp pair; expanded to two physical columns in TableIR. */
+export type ColumnGroupKind = "instant" | "wall";
+
 export type TimestampMode = "date" | "iso" | "epoch-ms";
 
 export const REFERENTIAL_ACTIONS = [
@@ -122,6 +125,48 @@ export interface MutableFieldState {
 
 /** Widened field builder for table column records (preserves per-column inference). */
 export type AnyFieldBuilder = FieldBuilder<FieldKind, boolean, TimestampMode | undefined, unknown>;
+
+/** @internal */
+export interface MutableColumnGroupState {
+  kind: ColumnGroupKind;
+  logicalName: string;
+  nullable: boolean;
+  options?: import("./timestamp-naming.js").InstantFieldOptions;
+  description?: string;
+}
+
+/** Opaque `instant()` / `wall()` builder — one logical property, two SQL columns. */
+export interface ColumnGroupBuilder<
+  K extends ColumnGroupKind = ColumnGroupKind,
+  N extends boolean = false,
+  Name extends string = string,
+  O extends import("./timestamp-naming.js").InstantFieldOptions | undefined = undefined,
+> {
+  readonly _kind: K;
+  readonly _nullable: N;
+  readonly _logicalName: Name;
+  readonly _options: O;
+  /** @internal */
+  readonly _state: MutableColumnGroupState;
+
+  nullable(): ColumnGroupBuilder<K, true, Name, O>;
+  notNull(): ColumnGroupBuilder<K, false, Name, O>;
+  describe(description: string): ColumnGroupBuilder<K, N, Name, O>;
+}
+
+export type AnyColumnGroupBuilder = ColumnGroupBuilder<
+  ColumnGroupKind,
+  boolean,
+  string,
+  import("./timestamp-naming.js").InstantFieldOptions | undefined
+>;
+
+/** Field builder or timestamp column-group builder accepted in `defineTable` columns. */
+export type AnyColumnBuilder = AnyFieldBuilder | AnyColumnGroupBuilder;
+
+export function isColumnGroupBuilder(value: AnyColumnBuilder): value is AnyColumnGroupBuilder {
+  return value._kind === "instant" || value._kind === "wall";
+}
 
 /** Opaque field builder — use `id()`, `text()`, … and chain modifiers. */
 export interface FieldBuilder<

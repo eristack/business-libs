@@ -31,6 +31,7 @@ const set = normalizeTableSet(
           scope: text({ maxLength: 255 }).primaryKey(),
           value: int().default(0),
           updatedAt: timestamp({ mode: "iso" }).nullable(),
+          posted: instant("posted"),
         },
       }),
     },
@@ -43,7 +44,7 @@ const fragment = generatePrismaFragment(set, {
 });
 ```
 
-Import `defineTable`, `text`, `int`, `timestamp` from `@eristack/schema/db` alongside `defineTableSet`.
+Import `defineTable`, `text`, `int`, `timestamp`, `instant` from `@eristack/schema/db` alongside `defineTableSet`.
 
 ## Relations
 

@@ -40,6 +40,8 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 | `timestamp` iso | timestamptz mode string | datetime mode string (+ optional `mysqlFsp: 3`) | text |
 | `timestamp` epoch-ms | timestamptz mode string | datetime mode string | integer mode timestamp_ms |
 | `json` | jsonb `.$type<T>()` | json `.$type<T>()` | text mode json `.$type<T>()` |
+| `instant()` (expanded) | timestamptz mode string + varchar(64) | datetime fsp 3 + varchar(64) | text + text |
+| `wall()` (expanded) | text + varchar(64) | varchar(64) + varchar(64) | text + text |
 
 `json({ tsType: "…" })` sets `ColumnIR.tsType` (default generated `$type<unknown>`).
 

@@ -41,3 +41,4 @@ All errors use `SchemaDefinitionError` with `code`, `message`, and `path`.
 | `INVALID_INDEX_ENTRY` | Index entry without a column or expression, or an empty index | Give each entry a column or `{ expression }` |
 | `MYSQL_PARTIAL_INDEX_UNSUPPORTED` | `where` index generated for the `mysql` dialect | Drop `mysql` from `dialects` or the `where` |
 | `MYSQL_EXPRESSION_INDEX_UNSUPPORTED` | Expression index generated for the `mysql` dialect | Drop `mysql` from `dialects` or the expression |
+| `COLUMN_GROUP_DUPLICATE_COLUMN` | `instant()` / `wall()` expands to a property or SQL name already used in the table | Rename the logical field, the colliding column, or `timezoneColumn` |

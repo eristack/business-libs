@@ -1,12 +1,16 @@
 import type {
+  ColumnGroupBuilder,
+  ColumnGroupKind,
   FieldBuilder,
   FieldDefaultValue,
   FieldKind,
+  MutableColumnGroupState,
   MutableFieldState,
   ReferenceOptions,
   ReferenceTarget,
   TimestampMode,
 } from "./types.js";
+import type { InstantFieldOptions } from "./timestamp-naming.js";
 
 function cloneState(state: MutableFieldState): MutableFieldState {
   return { ...state };
@@ -153,5 +157,93 @@ export function json<T = unknown>(options?: {
     false,
     undefined,
     undefined as T,
+  );
+}
+
+function cloneGroupState(state: MutableColumnGroupState): MutableColumnGroupState {
+  return {
+    ...state,
+    ...(state.options !== undefined ? { options: { ...state.options } } : {}),
+  };
+}
+
+function makeGroupBuilder<
+  K extends ColumnGroupKind,
+  N extends boolean,
+  Name extends string,
+  O extends InstantFieldOptions | undefined,
+>(
+  state: MutableColumnGroupState,
+  kind: K,
+  nullable: N,
+  logicalName: Name,
+  options: O,
+): ColumnGroupBuilder<K, N, Name, O> {
+  const builder = {
+    _kind: kind,
+    _nullable: nullable,
+    _logicalName: logicalName,
+    _options: options,
+    _state: state,
+    nullable() {
+      const next = cloneGroupState(state);
+      next.nullable = true;
+      return makeGroupBuilder(next, kind, true as const, logicalName, options);
+    },
+    notNull() {
+      const next = cloneGroupState(state);
+      next.nullable = false;
+      return makeGroupBuilder(next, kind, false as const, logicalName, options);
+    },
+    describe(description: string) {
+      const next = cloneGroupState(state);
+      next.description = description;
+      return makeGroupBuilder(next, kind, nullable, logicalName, options);
+    },
+  };
+  return builder as ColumnGroupBuilder<K, N, Name, O>;
+}
+
+/**
+ * Instant pair: `{logical}_at` + `{logical}_timezone`.
+ * Naming and SQL types match `@eristack/primitives/timestamp` `instantField`.
+ */
+export function instant<
+  const Name extends string,
+  const O extends InstantFieldOptions | undefined = undefined,
+>(logicalName: Name, options?: O): ColumnGroupBuilder<"instant", false, Name, O> {
+  return makeGroupBuilder(
+    {
+      kind: "instant",
+      logicalName,
+      nullable: false,
+      ...(options !== undefined ? { options } : {}),
+    },
+    "instant",
+    false,
+    logicalName,
+    options as O,
+  );
+}
+
+/**
+ * Wall pair: `{logical}_local` + `{logical}_timezone`.
+ * Naming and SQL types match `@eristack/primitives/timestamp` `wallField`.
+ */
+export function wall<
+  const Name extends string,
+  const O extends InstantFieldOptions | undefined = undefined,
+>(logicalName: Name, options?: O): ColumnGroupBuilder<"wall", false, Name, O> {
+  return makeGroupBuilder(
+    {
+      kind: "wall",
+      logicalName,
+      nullable: false,
+      ...(options !== undefined ? { options } : {}),
+    },
+    "wall",
+    false,
+    logicalName,
+    options as O,
   );
 }

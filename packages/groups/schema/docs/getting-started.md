@@ -8,7 +8,7 @@ description: Define tables, configure codegen, generate Drizzle and Prisma artif
 ## 1. Define tables
 
 ```ts
-import { defineTableSet, defineTable, id, text, int, timestamp } from "@eristack/schema/db";
+import { defineTableSet, defineTable, id, text, int, timestamp, instant } from "@eristack/schema/db";
 
 export const tables = defineTableSet({
   area: "widgets",
@@ -21,6 +21,7 @@ export const tables = defineTableSet({
         sku: text({ maxLength: 64 }).unique(),
         qty: int().default(0),
         archivedAt: timestamp({ mode: "iso" }).nullable(),
+        posted: instant("posted"),
       },
     }),
   },
