@@ -147,6 +147,8 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 49 | tenancy M5: test helper, zod, docs (5 pages), 2 skills | in 148,629 / out 33,961 (reasoning 9,281); cache read 2,590,848; 3m27s |
 | 50 | qa run A: preset, guard, loginSetup, uniqueName, pure helpers, fixture site (17 tests) | in 118,271 / out 42,396 (reasoning 18,222); cache read 2,960,640 |
 | 51 | qa run B: crawl, expectSkeleton, fixture site, integration tests (23 tests total; first attempt exited 144 with no output, rerun fine) | in 108,679 / out 39,248 (reasoning 20,164); cache read 3,053,952 |
+| 52 | qa run C: docs (5 pages), 3 skills, README | in 78,777 / out 21,437 (reasoning 6,878); cache read 1,100,160 |
+| 53 | cli phase 0 drafts: erp-standards.yaml, decisions.yaml, phase1-spec.md | in 133,287 / out 26,566 (reasoning 6,974); cache read 2,324,736 |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
@@ -161,3 +163,7 @@ Claude review of 49: docs imports checked mechanically against the built package
 Claude review of 50: acceptance (tsc, 17 vitest tests, build) re-run by Claude and green; guard and config read in full. Retries are conditional (`count` 0 plus 2 for INFRA_ERRORS) with `retryStrategy: deferred`, as Playwright 1.66.1 defines them. Added a package .gitignore.
 
 Claude review of 51: tsc, 23 tests and build re-run by Claude, crawl.ts read in full. API deviates from plan: `crawl(page, options)` with explicit `login` path; accepted. Untracked a generated `.auth/user.json` Grok had committed.
+
+Claude review of 52: skills had 5 sources (limit 3), trimmed by Claude; imports checked against real exports.
+
+Claude review of 53: both YAML files parse with the `yaml` package; all 55 referenced skill ids exist in AGENTS.md. Content not yet reviewed line by line (standards list is the owner's to edit).
