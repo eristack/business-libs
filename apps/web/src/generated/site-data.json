@@ -3453,7 +3453,7 @@
         {
           "slug": "model",
           "title": "Field model",
-          "description": "Field kinds, modifiers, TypeScript port types, and physical column mapping"
+          "description": "Field kinds, modifiers, TypeScript port types, physical column mapping, foreign keys and index shapes"
         },
         {
           "slug": "parity",
@@ -3468,7 +3468,7 @@
         {
           "slug": "tables",
           "title": "Tables",
-          "description": "defineTable, defineTableSet, composite keys, and indexes"
+          "description": "defineTable, defineTableSet, composite keys, indexes and foreign keys"
         }
       ],
       "nav": [
@@ -3859,7 +3859,7 @@
     "docPages": 420,
     "skills": 126,
     "mappedSpecifiers": 343,
-    "changesets": 3
+    "changesets": 4
   },
   "mapping": [
     {
