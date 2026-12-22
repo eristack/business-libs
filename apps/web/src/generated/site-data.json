@@ -1455,7 +1455,7 @@
         {
           "slug": "matrix",
           "title": "Matrix",
-          "description": "How the phase 1 CI matrix generates, installs, typechecks, and boots each offered answer cell, and how to run the same script locally."
+          "description": "How the CLI CI matrix generates, installs, typechecks, and boots each offered answer cell, and how to run the same script locally."
         },
         {
           "slug": "standards",

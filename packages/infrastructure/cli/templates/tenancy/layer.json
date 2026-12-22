@@ -1,15 +1,27 @@
 {
   "id": "tenancy",
-  "requires": ["http-express", "orm-drizzle"],
+  "requires": [
+    "http-express",
+    "orm-drizzle"
+  ],
   "conflicts": [],
   "deps": {},
   "scripts": {},
-  "env": ["TENANCY_BASE_DOMAIN", "OPERATOR_TOKEN", "TENANCY_SQLITE_DIR"],
+  "env": [
+    "TENANCY_BASE_DOMAIN",
+    "OPERATOR_TOKEN",
+    "TENANCY_SQLITE_DIR"
+  ],
   "patches": [
     {
       "file": "AGENTS.md",
       "marker": "<!-- @eristack:skills -->",
       "insert": "```bash\npnpm exec intent load @eristack/runtime#tenancy-core\npnpm exec intent load @eristack/runtime#tenancy-adapters\n```"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { bootTenancy } from \"./tenancy.js\";\nexport type { TenancyBoot, TenantHandle } from \"./tenancy.js\";"
     }
   ]
 }
