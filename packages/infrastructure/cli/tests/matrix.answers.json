@@ -1040,6 +1040,349 @@
           }
         }
       ]
+    },
+    "options-pairwise": {
+      "cells": [
+        {
+          "id": "op-01",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "op-01",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-02",
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "drizzle",
+            "sibling": "other",
+            "tenancy": "schema-per-tenant",
+            "gateway": "vercel",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "vercel",
+            "project": {
+              "name": "op-02",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "op-03",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "prisma",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "magic-link"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "vercel",
+            "project": {
+              "name": "op-03",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-04",
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "prisma",
+            "sibling": "other",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "api-keys"
+            ],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "op-04",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-05",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "schema-per-tenant",
+            "gateway": "vercel",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "magic-link"
+            ],
+            "authorization": "rbac",
+            "deploy": "vercel",
+            "project": {
+              "name": "op-05",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-06",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "schema-per-tenant",
+            "gateway": "none",
+            "frontend": "react",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "api-keys"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "node",
+            "project": {
+              "name": "op-06",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-07",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "prisma",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client"
+            ],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "op-07",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "op-08",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "other",
+            "tenancy": "schema-per-tenant",
+            "gateway": "vercel",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [],
+            "authorization": "rbac-abac",
+            "deploy": "vercel",
+            "project": {
+              "name": "op-08",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-09",
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "node",
+            "project": {
+              "name": "op-09",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "op-10",
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "schema-per-tenant",
+            "gateway": "vercel",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "api-keys"
+            ],
+            "authorization": "rbac",
+            "deploy": "vercel",
+            "project": {
+              "name": "op-10",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-11",
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "drizzle",
+            "sibling": "other",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "magic-link"
+            ],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "op-11",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        },
+        {
+          "id": "op-12",
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "prisma",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "api-only",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [],
+            "authorization": "rbac",
+            "deploy": "node",
+            "project": {
+              "name": "op-12",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            }
+          }
+        }
+      ]
     }
   }
 }

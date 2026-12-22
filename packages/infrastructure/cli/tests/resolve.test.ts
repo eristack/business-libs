@@ -128,6 +128,52 @@ describe("resolve", () => {
     expect(result.reason).toBe(example?.expect.reason);
   });
 
+  it("rejects gateway vercel with deploy node", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      {
+        ...answers,
+        tenancy: "schema-per-tenant",
+        gateway: "vercel",
+        deploy: "node",
+      },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("CONSTRAINT_VIOLATED");
+    expect(result.reason).toMatch(/Vercel gateway/i);
+  });
+
+  it("rejects backseat-first with api-only", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, frontend: "api-only", buildOrder: "backseat-first" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("CONSTRAINT_VIOLATED");
+    expect(result.reason).toMatch(/Backseat-first/i);
+  });
+
+  it("rejects schema-per-tenant with Prisma", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, orm: "prisma", tenancy: "schema-per-tenant" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("CONSTRAINT_VIOLATED");
+    expect(result.reason).toBe(
+      "Schema-per-tenant is offered on Drizzle in this CLI version.",
+    );
+  });
+
   it("fills YAML defaults when useDefaults is true", () => {
     const answers = resolveExample(decisions, "minimal-api-express-drizzle");
     expect(answers.http).toBe("express");

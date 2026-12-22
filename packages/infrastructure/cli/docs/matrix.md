@@ -105,3 +105,7 @@ node scripts/matrix.mjs --set phase1 --json
 `--help` prints `Usage: node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]`.
 
 The human table lists each cell as `green` or `red` and ends with `n/n green`. Exit code is 0 only when every selected cell is green. Build `dist/cli.js` first; the script exits if that file is missing.
+
+## Options pairwise (nightly)
+
+`node scripts/matrix.mjs --set options-pairwise` runs 12 cells (`op-01` to `op-12`) that cover every pair of offered values among http, orm, sibling, tenancy, gateway, frontend, buildOrder, deploy, signIn and authorization, with only the documents module. Pairs the resolver rejects are covered by resolver unit tests instead. PRs run phase1 only; the nightly and manual dispatch run this set and the module `pairwise` set.

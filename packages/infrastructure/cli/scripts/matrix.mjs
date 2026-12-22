@@ -10,7 +10,7 @@
  * business-libs root is never installed by this script.
  *
  * Usage:
- *   node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]
+ *   node scripts/matrix.mjs --set phase1|pairwise|options-pairwise [--cell <id>] [--json]
  */
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -203,6 +203,9 @@ function tenancyEnv(cell) {
   };
   if (cell.answers.gateway === "vercel") {
     env.TENANT_GATEWAY_SECRET = "matrix-gateway-secret-matrix-gateway";
+  }
+  if (cell.answers.frontend === "react") {
+    env.TENANCY_PROXY_HOST = "acme.example.com";
   }
   return env;
 }
@@ -928,7 +931,7 @@ export async function runMatrix(argv = process.argv.slice(2)) {
   const args = parseMatrixArgs(argv);
   if (args.help || !args.set) {
     const usage =
-      "Usage: node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]\n";
+      "Usage: node scripts/matrix.mjs --set phase1|pairwise|options-pairwise [--cell <id>] [--json]\n";
     if (args.json) process.stdout.write(`${JSON.stringify({ error: usage.trim() })}\n`);
     else process.stderr.write(usage);
     return args.help ? 0 : 1;

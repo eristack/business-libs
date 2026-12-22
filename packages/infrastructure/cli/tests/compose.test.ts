@@ -66,4 +66,22 @@ describe("compose", () => {
     });
     expect(twice).toBe(once);
   });
+
+  it("applies the same insert on a second marker", () => {
+    const once = applyMarkerPatch(
+      "alpha\n<!-- @eristack:sqlite -->\n<!-- @eristack:pgsql -->\nomega\n",
+      {
+        file: "schema.ts",
+        insert: "    ...magic,",
+        marker: "<!-- @eristack:sqlite -->",
+      },
+    );
+    const twice = applyMarkerPatch(once, {
+      file: "schema.ts",
+      insert: "    ...magic,",
+      marker: "<!-- @eristack:pgsql -->",
+    });
+    expect(twice).toContain("<!-- @eristack:sqlite -->\n    ...magic,");
+    expect(twice).toContain("<!-- @eristack:pgsql -->\n    ...magic,");
+  });
 });

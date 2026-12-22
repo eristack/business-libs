@@ -138,6 +138,120 @@ describe("matrix cells", () => {
       help: false,
     });
   });
+
+  it("loads options-pairwise cells and covers every legal option pair", async () => {
+    const { loadFixtureStandards } = await import("./helpers.js");
+    const { resolveAnswers } = await import("../src/core/resolve.js");
+    const { decisions, standards } = loadFixtureStandards();
+    const doc = loadMatrixSet("options-pairwise", { answersPath });
+    expect(doc.cells.map((cell: { id: string }) => cell.id)).toEqual([
+      "op-01",
+      "op-02",
+      "op-03",
+      "op-04",
+      "op-05",
+      "op-06",
+      "op-07",
+      "op-08",
+      "op-09",
+      "op-10",
+      "op-11",
+      "op-12",
+    ]);
+    for (const cell of doc.cells) {
+      expect(cell.answers.modules).toEqual(["documents"]);
+      const resolved = resolveAnswers(cell.answers, decisions, standards);
+      expect(resolved.ok, cell.id).toBe(true);
+    }
+
+    const dims = [
+      "http",
+      "orm",
+      "sibling",
+      "tenancy",
+      "gateway",
+      "frontend",
+      "buildOrder",
+      "deploy",
+      "signIn",
+      "authorization",
+    ] as const;
+    const offered: Record<string, string[]> = {
+      http: ["express", "nest"],
+      orm: ["drizzle", "prisma"],
+      sibling: ["none", "other"],
+      tenancy: ["single", "schema-per-tenant"],
+      gateway: ["none", "vercel"],
+      frontend: ["api-only", "react"],
+      buildOrder: ["backend-first", "backseat-first"],
+      deploy: ["node", "vercel"],
+      signIn: ["", "oauth-client", "magic-link", "api-keys"],
+      authorization: ["rbac", "rbac-abac"],
+    };
+    const base = {
+      archetype: "custom",
+      http: "express",
+      orm: "drizzle",
+      sibling: "none",
+      tenancy: "single",
+      gateway: "none",
+      frontend: "api-only",
+      buildOrder: "backend-first",
+      modules: ["documents"],
+      signIn: [] as string[],
+      authorization: "rbac",
+      deploy: "node",
+      project: {
+        name: "pair",
+        scope: null,
+        extraLocales: [],
+        gitInit: false,
+        install: false,
+      },
+    };
+    const valueOf = (answers: Record<string, unknown>, dim: string) => {
+      if (dim === "signIn") {
+        const list = Array.isArray(answers.signIn) ? answers.signIn : [];
+        return list[0] ? String(list[0]) : "";
+      }
+      return String(answers[dim] ?? "");
+    };
+    const legal = new Set<string>();
+    for (let i = 0; i < dims.length; i += 1) {
+      for (let j = i + 1; j < dims.length; j += 1) {
+        const left = dims[i]!;
+        const right = dims[j]!;
+        for (const a of offered[left]!) {
+          for (const b of offered[right]!) {
+            const answers = {
+              ...base,
+              [left]: left === "signIn" ? (a ? [a] : []) : a,
+              [right]: right === "signIn" ? (b ? [b] : []) : b,
+            };
+            if (answers.signIn.includes("oauth-client")) {
+              (answers as { oauthProviders?: string[] }).oauthProviders = ["google"];
+            }
+            const resolved = resolveAnswers(answers, decisions, standards);
+            if (resolved.ok) legal.add(`${left}=${a}|${right}=${b}`);
+          }
+        }
+      }
+    }
+    const covered = new Set<string>();
+    for (const cell of doc.cells) {
+      for (let i = 0; i < dims.length; i += 1) {
+        for (let j = i + 1; j < dims.length; j += 1) {
+          const left = dims[i]!;
+          const right = dims[j]!;
+          covered.add(
+            `${left}=${valueOf(cell.answers, left)}|${right}=${valueOf(cell.answers, right)}`,
+          );
+        }
+      }
+    }
+    const missing = [...legal].filter((pair) => !covered.has(pair)).sort();
+    expect(missing).toEqual([]);
+  });
 });
 
 describe("matrix result table", () => {

@@ -112,3 +112,48 @@ jobs:
       - name: CLI pairwise matrix
         working-directory: packages/infrastructure/cli
         run: node scripts/matrix.mjs --set pairwise
+
+  options-pairwise:
+    name: options pairwise generated apps
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: eristack
+          POSTGRES_PASSWORD: eristack
+          POSTGRES_DB: eristack_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eristack -d eristack_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://eristack:eristack@localhost:5432/eristack_test
+      ERISTACK_MATRIX_DB: eristack_cli_pair
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace packages
+        run: pnpm --filter @eristack/access --filter @eristack/business --filter @eristack/cli --filter @eristack/drizzle --filter @eristack/files --filter @eristack/iso-3166 --filter @eristack/messaging --filter @eristack/payments --filter @eristack/primitives --filter @eristack/runtime --filter @eristack/schema build
+
+      - name: CLI options-pairwise matrix
+        working-directory: packages/infrastructure/cli
+        run: node scripts/matrix.mjs --set options-pairwise
