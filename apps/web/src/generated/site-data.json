@@ -5526,6 +5526,13 @@
       "package": "@eristack/ai-knowledge"
     },
     {
+      "id": "qups-line-columns-dialect-types",
+      "title": "qupsLineColumns published d.ts is a dialect union, so a generated app fails typecheck when it spreads it into a table",
+      "kind": "bug",
+      "priority": 2,
+      "package": "@eristack/business"
+    },
+    {
       "id": "tiga-library-extractions",
       "title": "Extract the reuse-5 candidates found in tiga-sekawan-erp (child-delta, atomic doc-number incrementer, conditionalGet, register URL sync, versioned commit queue, locale decimal draft)",
       "kind": "improvement",
@@ -5543,6 +5550,13 @@
       "kind": "improvement",
       "priority": 3,
       "package": "@eristack/money"
+    },
+    {
+      "id": "sqlite-async-transaction",
+      "title": "Document how to run a transaction on better-sqlite3 (async db.transaction is rejected) in the app-wiring guide",
+      "kind": "improvement",
+      "priority": 3,
+      "package": "@eristack/drizzle"
     },
     {
       "id": "stub-ui-banners",
