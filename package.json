@@ -60,6 +60,7 @@
       "workspace:@eristack/payments",
       "workspace:@eristack/primitives",
       "workspace:@eristack/prisma",
+      "workspace:@eristack/qa",
       "workspace:@eristack/runtime",
       "workspace:@eristack/schema",
       "workspace:@eristack/ui",
