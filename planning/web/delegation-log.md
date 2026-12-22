@@ -155,6 +155,11 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 57 | extraction batch 2: child-delta, register URL sync, versioned commit queue | in 162,968 / out 42,585 (reasoning 13,161); cache read 3,293,440 |
 | 58 | cli run 3: Express + Drizzle + deploy layers, --link-workspace, smoke test | in 671,730 / out 92,486 (reasoning 28,480); cache read 12,428,288 |
 | 59 | cli run 4: matrix script, cli-matrix workflow, shared http flow | in 124,552 / out 30,725 (reasoning 13,535); cache read 3,300,992 |
+| 60 | cli phase 2 run 6: offered flags in decisions.yaml | in 130,784 / out 14,469 (reasoning 7,710); cache read 611,328 |
+| 61 | cli phase 2 run 7: Nest layer | in 596,798 / out 80,746 (reasoning 24,834); cache read 9,897,472 |
+| 62 | cli phase 2 run 8: Prisma and sibling ORM layers | in 535,108 / out 66,364 (reasoning 21,246); cache read 10,133,376 |
+| 63 | cli phase 2 run 9: tenancy + Vercel gateway | in 172,472 / out 39,847 (reasoning 13,520); cache read 3,409,920 |
+| 64 | cli run 5: docs | in 126,311 / out 19,485 (reasoning 5,036); cache read 1,697,792 |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
@@ -175,3 +180,5 @@ Claude review of 52: skills had 5 sources (limit 3), trimmed by Claude; imports 
 Claude review of 53: both YAML files parse with the `yaml` package; all 55 referenced skill ids exist in AGENTS.md. Content not yet reviewed line by line (standards list is the owner's to edit).
 
 Claude review of 54-59: every run's acceptance commands re-run by Claude; CLI smoke and the 3-cell Postgres matrix re-run (3/3 green). Extraction batch 1 gate hit a 300s timeout on a schema parity test that passes alone in 70s (machine under load from parallel runs). Known gaps: doc-number incrementer has no Postgres test; register URL-sync hooks only tested through pure helpers (runtime has no react-dom). Run 3 exposed a library bug (qupsLineColumns dialect union), logged in backlog.
+
+Claude review of 60-64: runs 7, 8 and 9 ran in parallel worktrees and were merged one by one (conflicts only in lists, docs and matrix.mjs; hand-merged). Full matrix after the last merge: 9/9 green on Postgres. Library bugs found by 7 and 8 are in the backlog. Untested combinations (Nest+Prisma, Nest+tenancy, Prisma+tenancy) belong to the pairwise set in run 13.

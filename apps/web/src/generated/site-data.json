@@ -1435,7 +1435,7 @@
         {
           "slug": "index",
           "title": "Overview",
-          "description": "Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express, Drizzle, API-only, and the documents module."
+          "description": "Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express or Nest, Drizzle, API-only, and the documents module."
         },
         {
           "slug": "matrix",
@@ -5591,6 +5591,18 @@
       "kind": "improvement",
       "priority": 2,
       "package": "@eristack/ai-knowledge"
+    },
+    {
+      "id": "nest-adapter-gaps",
+      "title": "Nest adapters need work before a generated Nest app can use them directly (found by CLI run 7)",
+      "kind": "bug",
+      "priority": 2
+    },
+    {
+      "id": "prisma-adapter-gaps",
+      "title": "Prisma adapter typing and prefix gaps (found by CLI run 8)",
+      "kind": "bug",
+      "priority": 2
     },
     {
       "id": "qups-line-columns-dialect-types",

@@ -6,6 +6,20 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: nest-adapter-gaps
+    kind: bug
+    priority: 2
+    status: open
+    title: Nest adapters need work before a generated Nest app can use them directly (found by CLI run 7)
+    notes: RbacModule and HealthModule only have forRoot (no registerAsync); idempotency Nest is interceptor-only and its constructor has no @Inject; RbacGuard injects Reflector but RbacModule.forRoot does not provide it; JwtAuth Nest has no /auth/register; Health Nest mounts /ready (CLI aliases /health/live and /health/ready); resolveDomainError maps DocumentVersionConflictError by name so an app's own ConflictVersionError is not mapped to 409. The CLI template wraps all of these (AppRbacGuard, AppIdempotencyInterceptor); move the wrappers into the libraries and drop them from the template. Also --link-workspace loads a second Nest copy so Reflector tokens diverge (matrix-only).
+
+  - id: prisma-adapter-gaps
+    kind: bug
+    priority: 2
+    status: open
+    title: Prisma adapter typing and prefix gaps (found by CLI run 8)
+    notes: Prisma 7 $transaction overloads are not assignable to PrismaClientLike; generated delegates are not assignable to the structural store clients; Prisma fragments ignore a Drizzle {prefix} unless table names are {prefix}_users; SQLite ISO timestamps are String while some store types allow Date; openPrisma does not migrate (document it). Postgres URLs without a username fail with P1010 unless PGUSER or USER is set (template sets it).
+
   - id: qups-line-columns-dialect-types
     kind: bug
     priority: 2
