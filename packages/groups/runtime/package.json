@@ -284,6 +284,26 @@
         "default": "./dist/tenancy/vercel/index.cjs"
       }
     },
+    "./tenancy/testing": {
+      "import": {
+        "types": "./dist/tenancy/testing/index.d.ts",
+        "default": "./dist/tenancy/testing/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/testing/index.d.ts",
+        "default": "./dist/tenancy/testing/index.cjs"
+      }
+    },
+    "./tenancy/zod": {
+      "import": {
+        "types": "./dist/tenancy/zod/index.d.ts",
+        "default": "./dist/tenancy/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/tenancy/zod/index.d.ts",
+        "default": "./dist/tenancy/zod/index.cjs"
+      }
+    },
     "./epoch": {
       "import": {
         "types": "./dist/epoch/index.d.ts",
