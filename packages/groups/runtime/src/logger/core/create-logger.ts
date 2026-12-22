@@ -1,3 +1,4 @@
+import { currentTenant } from "../../tenancy/core/context.js";
 import { defaultSink, levelEnabled, normalizeError } from "./levels.js";
 import type {
   CreateLoggerOptions,
@@ -27,6 +28,15 @@ function writeRecord(
   sink(JSON.stringify(record));
 }
 
+function contextWithAmbientTenant(
+  context: LogContext | undefined,
+): LogContext | undefined {
+  if (context?.tenantId != null) return context;
+  const tenantId = currentTenant();
+  if (tenantId == null) return context;
+  return { ...context, tenantId };
+}
+
 function createLoggerImpl(options: {
   name?: string;
   level: LogLevel;
@@ -52,6 +62,7 @@ function createLoggerImpl(options: {
         data = errorOrData as Record<string, unknown> | undefined;
       }
 
+      const context = contextWithAmbientTenant(options.context);
       writeRecord(
         options.sink,
         {
@@ -59,7 +70,7 @@ function createLoggerImpl(options: {
           message,
           timestamp: new Date().toISOString(),
           ...(options.name ? { name: options.name } : {}),
-          ...(options.context ? { context: options.context } : {}),
+          ...(context ? { context } : {}),
           ...(data ? { data } : {}),
           ...(error ? { error } : {}),
         },

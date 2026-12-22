@@ -5,6 +5,7 @@ export {
 } from "./context.js";
 export {
   isTenantError,
+  mapTenantError,
   TenantBusyError,
   TenantError,
   TenantKeyError,

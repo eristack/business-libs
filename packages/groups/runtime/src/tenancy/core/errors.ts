@@ -65,3 +65,18 @@ export class TenantBusyError extends TenantError {
 export function isTenantError(error: unknown): error is TenantError {
   return error instanceof TenantError;
 }
+
+export function mapTenantError(err: unknown): {
+  status: number;
+  body: { error: string; message: string; tenant?: string };
+} | null {
+  if (!isTenantError(err)) return null;
+  return {
+    status: err.status,
+    body: {
+      error: err.code,
+      message: err.message,
+      ...(err.key !== undefined ? { tenant: err.key } : {}),
+    },
+  };
+}
