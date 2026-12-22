@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c0ebab1e9e839804",
+  "generatedAt": "3dd50dc69878e627",
   "packages": [
     {
       "name": "@eristack/access",
@@ -974,6 +974,13 @@ export const catalog = {
         "store/prisma",
         "store/prisma/schema.postgresql.prisma",
         "store/prisma/schema.sqlite.prisma",
+        "tenancy",
+        "tenancy/drizzle",
+        "tenancy/express",
+        "tenancy/nest",
+        "tenancy/testing",
+        "tenancy/vercel",
+        "tenancy/zod",
         "vercel-adapters"
       ],
       "skills": [
@@ -1064,6 +1071,22 @@ export const catalog = {
           "description": "@eristack/runtime/rest declarative route table: defineRoutes([{ method, path \"/orders/:id\", handler(ctx { params, query, body, headers }) → { status, body?, headers? }, summary, tags }]) → router.dispatch() for tests; mountExpressRest / createExpressRestMiddleware (Express 5, unmatched → next) / createExpressRestRouter (Express 4); RestModule.forRoutes (Nest catch-all, 404 JSON); toOpenApiDocument + mergeOpenApiDocuments (3.1 paths only). First-match, :param only, no middleware — auth/logging/idempotency mount before it. Prefer @eristack/business/opinion for ERP docs.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#rest-core"
+        },
+        {
+          "id": "tenancy-adapters",
+          "name": "tenancy-adapters",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/runtime/tenancy adapters: drizzle pgSchemaPerTenant, sqliteFilePerTenant, sqliteMemoryPerTenant, ensureTenancyRegistry, createDrizzleTenantStore, assertMigrationsAreTenantSafe; express tenancyMiddleware, tenantCtx, tenantErrorHandler; nest TenancyModule, TenancyInterceptor, Tenant, TenantCtx, TenantExceptionFilter; vercel createTenantGateway; testing createTestTenancy; zod tenantKeySchema, tenantRecordSchema, provisionTenantInputSchema. Wire schema-per-tenant Postgres, HTTP, the Vercel gateway, tests, and request validation.",
+          "type": "adapter",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#tenancy-adapters"
+        },
+        {
+          "id": "tenancy-core",
+          "name": "tenancy-core",
+          "packageName": "@eristack/runtime",
+          "description": "@eristack/runtime/tenancy schema-per-tenant isolation: parseTenantKey, DEFAULT_RESERVED_TENANT_LABELS, createTenantRuntime (get/provision/reset/remove/migrateAll/evict/closeAll), createTenantResolver, fromHost, fromHeader, fromSignedHeader, signTenantHeaders, runWithTenant, currentTenant, requireTenant, createMemoryTenantStore, mapTenantError. Use when separating data per client, workspace, or subdomain. Postgres schema per tenant — not row-level tenant_id. Queries stay unqualified.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#tenancy-core"
         },
         {
           "id": "vercel-adapters-core",

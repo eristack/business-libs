@@ -2970,6 +2970,13 @@
         "./store/prisma",
         "./store/prisma/schema.postgresql.prisma",
         "./store/prisma/schema.sqlite.prisma",
+        "./tenancy",
+        "./tenancy/drizzle",
+        "./tenancy/express",
+        "./tenancy/nest",
+        "./tenancy/testing",
+        "./tenancy/vercel",
+        "./tenancy/zod",
         "./vercel-adapters"
       ],
       "docPages": [
@@ -3119,6 +3126,31 @@
           "description": "Horizon B Backseat document store — Drizzle or Prisma persistence for workshop mirrors"
         },
         {
+          "slug": "tenancy",
+          "title": "Overview",
+          "description": "Schema-per-tenant isolation for Eristack apps — parse a tenant key from the host or a signed header, open that tenant's Postgres schema, and keep queries unchanged so a missed WHERE cannot leak another tenant's rows."
+        },
+        {
+          "slug": "tenancy/drizzle",
+          "title": "Drizzle",
+          "description": "Postgres schema-per-tenant storage, SQLite file and memory strategies, the tenancy registry table, advisory-lock pools, connection budget, and migration limits for @eristack/runtime/tenancy/drizzle."
+        },
+        {
+          "slug": "tenancy/getting-started",
+          "title": "Getting started",
+          "description": "Production path for schema-per-tenant apps — peers, registry table, createTenantRuntime with pgSchemaPerTenant, host and signed-header resolvers, Express middleware order, provisioning, JWT audience per tenant, migrateOnFirstUse versus migrateAll, and createTestTenancy."
+        },
+        {
+          "slug": "tenancy/http",
+          "title": "HTTP",
+          "description": "Express and Nest adapters for tenancy — middleware and interceptor wiring, mapTenantError status table, logger tenantId and idempotency scope from ambient context, and optional routes that run without a tenant."
+        },
+        {
+          "slug": "tenancy/vercel",
+          "title": "Vercel gateway",
+          "description": "Tenant gateway for Vercel — createTenantGateway options, host routing, reserved labels, app prefix stripping, signed tenant headers, Location rewriting, 502/504, app base paths, and the per-app deploy checklist."
+        },
+        {
           "slug": "vercel-adapters",
           "title": "Overview",
           "description": "Run an Express app as a Vercel Node function — a typed handler wrapper plus the deployment notes (durations, body limits, cold starts, singletons) that stop serverless ERP APIs from misbehaving."
@@ -3220,6 +3252,17 @@
           ]
         },
         {
+          "label": "tenancy",
+          "folder": "tenancy",
+          "pages": [
+            "tenancy",
+            "tenancy/getting-started",
+            "tenancy/drizzle",
+            "tenancy/http",
+            "tenancy/vercel"
+          ]
+        },
+        {
           "label": "vercel-adapters",
           "folder": "vercel-adapters",
           "pages": [
@@ -3240,6 +3283,8 @@
         "outbox-core",
         "rate-limit-core",
         "rest-core",
+        "tenancy-adapters",
+        "tenancy-core",
         "vercel-adapters-core"
       ],
       "hasTicket": true,
@@ -3695,11 +3740,11 @@
   ],
   "stats": {
     "packages": 18,
-    "subpaths": 326,
-    "docPages": 405,
-    "skills": 120,
+    "subpaths": 333,
+    "docPages": 410,
+    "skills": 122,
     "mappedSpecifiers": 333,
-    "changesets": 44
+    "changesets": 45
   },
   "mapping": [
     {
