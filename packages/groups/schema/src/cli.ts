@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { paritySiblings } from "./parity-siblings.js";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -194,9 +195,11 @@ async function cmdParity(cwd: string, config: string | undefined, url: string): 
     const report = await comparePostgresSchemas({
       url,
       tables: ir,
-      siblings: sets
-        .map((set, j) => ({ set, modelNames: loaded.outputs[j]!.prisma?.modelNames }))
-        .filter((_, j) => j !== i),
+      siblings: paritySiblings(
+        sets,
+        loaded.outputs.map((o) => o.prisma?.modelNames),
+        i,
+      ),
       modelNames: output.prisma?.modelNames,
       packageRoot,
       knownDifferences: loaded.knownDifferences,

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { paritySiblings } from "./parity-siblings.js";
 import path from "node:path";
 import { loadSchemaConfig } from "./db/config-load.js";
 import { resolveConfigModulePath } from "./db/import-specifier.js";
@@ -19,9 +20,11 @@ async function main(): Promise<number> {
     const ir = sets[i]!;
     const report = await compareSqliteInterop({
       tables: ir,
-      siblings: sets
-        .map((set, j) => ({ set, modelNames: loaded.outputs[j]!.prisma?.modelNames }))
-        .filter((_, j) => j !== i),
+      siblings: paritySiblings(
+        sets,
+        loaded.outputs.map((o) => o.prisma?.modelNames),
+        i,
+      ),
       modelNames: output.prisma?.modelNames,
       packageRoot: cwd,
       idColumn: output.drizzle?.idColumn
