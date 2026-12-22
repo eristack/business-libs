@@ -1461,7 +1461,9 @@
           ]
         }
       ],
-      "skills": [],
+      "skills": [
+        "cli-init"
+      ],
       "hasTicket": true,
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/cli"
     },
@@ -3855,7 +3857,7 @@
     "packages": 20,
     "subpaths": 336,
     "docPages": 420,
-    "skills": 125,
+    "skills": 126,
     "mappedSpecifiers": 343,
     "changesets": 3
   },

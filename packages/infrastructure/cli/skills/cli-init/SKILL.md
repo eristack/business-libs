@@ -1,0 +1,48 @@
+---
+name: cli-init
+description: >
+  Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to
+  answers, eristack plan to preview, eristack init to write the app, then boot it. Phase 1 offers
+  API-only Express with Drizzle; anything else returns CONSTRAINT_VIOLATED. Use when asked to
+  scaffold, start or create a new ERP or Eristack app.
+metadata:
+  author: eristack
+  version: "0.1"
+  type: core
+  library: "@eristack/cli"
+sources:
+  - packages/infrastructure/cli/docs/getting-started.md
+  - packages/infrastructure/cli/docs/blueprint.md
+  - packages/infrastructure/cli/docs/standards.md
+---
+
+# @eristack/cli: start an ERP
+
+Standards (multi-currency money, UUID v7 ids, doc numbers, optimistic locking, idempotency, the 409 envelope) are applied without asking. Only real trade-offs are questions.
+
+## Loop
+
+```bash
+# 1. Read the menu: every decision with options, defaults, conflicts and trigger phrases
+pnpm dlx @eristack/cli questions --kind erp --json
+
+# 2. Write answers.json from what the user said; ask only about what is unspecified
+
+# 3. Preview. Nothing is written. Read CONSTRAINT_VIOLATED reasons and fix the answers
+pnpm dlx @eristack/cli plan --answers answers.json --json
+
+# 4. Create the app (empty directory only; otherwise DIR_NOT_EMPTY)
+pnpm dlx @eristack/cli init my-erp --answers answers.json --yes --json
+```
+
+`--json` prints JSON only on stdout; logs go to stderr. The same answers always produce the same bytes. The generated `eristack.json` is the single record of the answers, and the generated `AGENTS.md` lists the `intent load` commands for what was installed.
+
+## Phase 1 limits
+
+Offered: Express, Drizzle with Postgres in production (SQLite in tests), single tenant, API only, the documents module, RBAC, deploy `node` or `vercel`. Everything else returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version": tell the user, do not hand-write the missing layer.
+
+## After init
+
+Install, run `pnpm schema:check`, `pnpm typecheck` and `pnpm test` inside the generated app, then boot the API and check `GET /health`. Money and decimals stay strings. App-supplied ids are `text`; generated primary keys are UUID v7.
+
+Details: `docs/getting-started.md`, `docs/blueprint.md`, `docs/standards.md`.
