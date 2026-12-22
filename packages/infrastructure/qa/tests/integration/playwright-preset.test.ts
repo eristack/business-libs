@@ -1,6 +1,7 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
@@ -84,9 +85,18 @@ function runPlaywright(
   env: NodeJS.ProcessEnv,
 ): { status: number | null; report: JsonReport; stdout: string; stderr: string } {
   const playwrightBin = path.join(pkgRoot, "node_modules/.bin/playwright");
+  const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), "qa-pw-"));
   const result = spawnSync(
     playwrightBin,
-    ["test", "--config", "playwright.config.ts", "--reporter=json", ...args],
+    [
+      "test",
+      "--config",
+      "playwright.config.ts",
+      "--reporter=json",
+      "--output",
+      outputDir,
+      ...args,
+    ],
     {
       cwd: fixtureRoot,
       env: { ...process.env, ...env },
@@ -95,9 +105,11 @@ function runPlaywright(
     },
   );
   const stdout = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+  const report = parseReport(result.stdout || stdout);
+  fs.rmSync(outputDir, { recursive: true, force: true });
   return {
     status: result.status,
-    report: parseReport(result.stdout || stdout),
+    report,
     stdout: result.stdout ?? "",
     stderr: result.stderr ?? "",
   };

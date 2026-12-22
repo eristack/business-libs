@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Crawl hub</title>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="/crawl-hub.html">Hub</a>
+      <a href="/list.html">Items</a>
+      <a href="/items/1">Item 1</a>
+      <a href="/items/2">Item 2</a>
+      <a href="/items/3">Item 3</a>
+      <a href="/logout">Logout</a>
+      <a href="/delete/1">Delete item</a>
+      <a href="https://example.com/offsite">Offsite</a>
+    </nav>
+    <main>
+      <h1>Crawl hub</h1>
+      <p>Linked fixture pages for the crawl integration tests.</p>
+      <button
+        type="button"
+        id="mutate"
+        onclick="fetch('/api/mutate', { method: 'POST' })"
+      >
+        Mutate server
+      </button>
+    </main>
+  </body>
+</html>
