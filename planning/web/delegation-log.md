@@ -135,3 +135,11 @@ Claude: clean-room consumer test from a packed tarball (generate, check, tsc, pa
 Claude review of 41-44: 43b hid a stale test-harness build behind an in-memory expiry filter and added an undeclared Prisma import (both removed). `parity --sqlite` was broken for consumers (undeclared peers, temp dir inside the installed package, wrong default model names); fixed by Claude and re-verified from a packed tarball. Also fixed: Postgres-mode test failures, invalid skill code blocks, a two-package changeset.
 
 Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430; cache read 74,121,600.
+
+## Tenancy (`@eristack/runtime/tenancy`), model `grok-4.7-high` (Composer quota paused until about 2026-12-29)
+
+| Run | Task | Tokens |
+| --- | --- | --- |
+| 45 | tenancy M1: keys, sources, signed headers, context, runtime (50 tests) | in 84,655 / out 34,683 (reasoning 16,376); cache read 804,736; 3m |
+
+Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
