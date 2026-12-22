@@ -18,6 +18,15 @@ description: generateDrizzleModule and drizzleDdl — IR to committed Drizzle ta
 | `header` | Generated-by banner |
 | `exportPrefix` | `""` |
 
+## Relations and index shapes
+
+- A foreign key on one column becomes `.references((): AnyPgColumn => jobs.id, { onDelete })` (`AnyMySqlColumn` / `AnySQLiteColumn` per dialect); composite or explicitly named keys become `foreignKey({ columns, foreignColumns, name }).onDelete(…)` in the table's third argument. The constraint name is left to `drizzle-kit` unless you named it; the IR default equals Drizzle's default.
+- `prefix` and `fixedNames` sets are one factory returning every table, so tables reference each other directly (any order, self-references included).
+- A `fixedNames` set that references another set takes **`refs`**: `createPgsqlErpTables({ platform: createPgsqlPlatformTables() })`. The parameter type lists just the referenced columns, and refs must come from the same dialect — checked by the compiler.
+- Foreign-key columns do not get the inline UUID v7 default (only keys and plain `id()` columns do).
+- Indexes: `desc` is `t.col.desc()` on Postgres and a `sql` fragment on SQLite/MySQL; `expression` and `where` use drizzle `sql` templates (`import { sql } from "drizzle-orm"` is added). MySQL cannot generate expression or partial indexes and throws `MYSQL_EXPRESSION_INDEX_UNSUPPORTED` / `MYSQL_PARTIAL_INDEX_UNSUPPORTED` instead of emitting invalid DDL; restrict `dialects` for such sets.
+- Composite primary keys and indexes can now coexist (previously the indexes were dropped).
+
 ## Physical mapping (summary)
 
 | Kind | PostgreSQL | MySQL | SQLite |

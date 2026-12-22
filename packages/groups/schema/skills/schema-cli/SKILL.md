@@ -41,7 +41,7 @@ export default defineSchemaConfig({
 });
 ```
 
-Paths resolve relative to the config file. `.ts` configs load via `tsx` (`import("tsx/esm/api")`).
+Paths resolve relative to the config file. All outputs of a config resolve **together**, so a foreign key can target another output's set (`fixedNames: true` sets); a bad target fails `generate` / `check` / `parity` with a `SchemaDefinitionError`. `.ts` configs load via `tsx` (`import("tsx/esm/api")`).
 
 ## Commands
 
@@ -60,4 +60,4 @@ import { comparePostgresSchemas } from "@eristack/schema/db/parity";
 
 ## Parity
 
-`comparePostgresSchemas({ url, tables, knownDifferences?, idColumn?, prismaCli? })` applies Prisma migrate-diff SQL and Drizzle `drizzleDdl` in separate throwaway schemas, then compares `information_schema`. `noPrimaryKey` tables report expected PK gaps in `report.notes`. Config `knownDifferences: [{ table, reason }]` skips whole tables. Never uses `db push` or `migrate reset`.
+`comparePostgresSchemas({ url, tables, knownDifferences?, idColumn?, prismaCli? })` applies Prisma migrate-diff SQL and Drizzle `drizzleDdl` in separate throwaway schemas, then compares `information_schema`. `noPrimaryKey` tables report expected PK gaps in `report.notes`. Foreign keys are compared by name and definition; expression/partial indexes must exist on the Drizzle side and are noted (Prisma cannot express them). For cross-set keys pass `siblings: [{ set, modelNames? }]` (sets from `resolveRelations`); the CLI does. `compareSqliteInterop` also compares `PRAGMA foreign_key_list`. Config `knownDifferences: [{ table, reason }]` skips whole tables. Never uses `db push` or `migrate reset`.

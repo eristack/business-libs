@@ -334,7 +334,7 @@ describe("parity", () => {
         packageRoot: join(here, ".."),
       });
       expect(report.differences).toEqual([]);
-      expect(report.checkedTables.sort()).toEqual(Object.values(erpIr.tables).map((t) => t.name).sort());
+      expect([...report.checkedTables].sort()).toEqual(Object.values(erpIr.tables).map((t) => t.name).sort());
       expect(report.notes.some((n) => n.includes("ports_code_lower_idx"))).toBe(true);
     },
     120_000,
