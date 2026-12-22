@@ -1,5 +1,12 @@
 # @eristack/primitives
 
+## 0.1.2
+
+### Patch Changes
+
+- 84dfc4f: Peer ranges accept NestJS 12, Drizzle ORM 0.45 and better-sqlite3 12/13 (verified against the monorepo dev versions).
+- a455416: Add Prisma field-line helpers and row codecs for money, timestamp, and entity-id (`/prisma` subpaths).
+
 ## 0.1.1
 
 ### Patch Changes

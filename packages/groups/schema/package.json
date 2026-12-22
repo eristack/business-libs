@@ -1,6 +1,6 @@
 {
   "name": "@eristack/schema",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
   "repository": {
     "type": "git",

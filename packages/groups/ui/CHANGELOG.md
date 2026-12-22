@@ -1,5 +1,11 @@
 # @eristack/ui
 
+## 0.1.2
+
+### Patch Changes
+
+- a455416: Optional TanStack Hotkeys (`command-palette/hotkeys`), Pacer (`form-ui/pacer`), and Virtual (`spreadsheet-operator/react/virtual`) subpaths for palette shortcuts, debounced searchable selects, and virtualized grid bodies with operator scroll-sync.
+
 ## 0.1.1
 
 ### Patch Changes

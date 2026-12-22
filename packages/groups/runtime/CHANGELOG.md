@@ -1,5 +1,18 @@
 # @eristack/runtime
 
+## 0.1.2
+
+### Patch Changes
+
+- 84dfc4f: Peer ranges accept NestJS 12, Drizzle ORM 0.45 and better-sqlite3 12/13 (verified against the monorepo dev versions).
+- a455416: Fix Drizzle data-grid list SQL: honor embedded cursor `page` in `fromSearch`, and cast decimal/money columns for numeric filter/sort on SQLite/MySQL/Postgres.
+- fb99027: Add optional `@eristack/runtime/data-grid/react-table` adapter for TanStack Table v9 server-driven lists (`useDataGridTable` + sort/page mappers).
+- 401ec6f: Add Prisma adapters for idempotency, outbox, Backseat store, and data-grid list execution (schema fragments + stores; decimal fields use raw SQL CAST).
+- 1d374b9: Add Prisma epoch adapter (`@eristack/runtime/epoch/prisma`) and published `epoch_counters` schema fragment matching Drizzle.
+- 15b8c18: Qualify Postgres schema in data-grid Prisma raw decimal SQL via `current_schema()` so `$queryRawUnsafe` lists work outside `public`.
+- 0ae4e6e: Migrate epoch, idempotency, outbox, and store Drizzle/Prisma table artifacts to `@eristack/schema` definitions with committed generated outputs and provider-specific Prisma fragments.
+- 3c36260: Prisma idempotency, outbox, and epoch stores use `@eristack/prisma` timestamp helpers and optional `provider` for exact SQLite iso text parity with Drizzle; cross-ORM sqlite tests; docs/skills updated for shareable sqlite and UUID v7.
+
 ## 0.1.1
 
 ### Patch Changes

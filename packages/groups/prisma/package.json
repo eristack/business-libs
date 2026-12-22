@@ -1,6 +1,6 @@
 {
   "name": "@eristack/prisma",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "App-owned Prisma boot (openPrisma), schema fragment composer, and shared helpers for the Prisma adapters of @eristack packages",
   "repository": {
     "type": "git",
