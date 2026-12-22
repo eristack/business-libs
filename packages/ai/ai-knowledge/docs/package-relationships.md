@@ -75,6 +75,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/messaging/comms` | — | Email/SMS/WhatsApp vendor drivers; pairs with jwt-auth for magic-link content |
 | `@eristack/access/rbac` / `@eristack/access/abac` / `@eristack/access/pbac` | — | Boolean roles vs attrs vs document policies |
 | `@eristack/runtime/epoch` | — | Cache version scopes |
+| `@eristack/runtime/tenancy` | **optional peers:** `pg`, `better-sqlite3` | One workspace per client: Postgres schema per tenant (or SQLite file), tenant from host or signed gateway header, ambient tenant in logger + idempotency; skills `tenancy-core`, `tenancy-adapters`; *recipe* `multi-tenant-workspaces` |
 | `@eristack/files/file-manager` | **peer:** backseat, AWS S3 SDK | Uploads + `FileRef`; `resolveDownloadUrl` inline by default — `{ downloadFilename }` for attachment only |
 | `@eristack/payments/payment-manager` | money | Intents + webhooks; **companion:** payment-instrument for saved cards |
 | `@eristack/business/hash-chained-ledger` | drizzle default | Primitive for stock/financial/valuations |
@@ -91,6 +92,7 @@ Apps compose across layers. **Do not** import Express/React/Drizzle from `*/core
 | `@eristack/drizzle/kit-helpers` | drizzle-kit pg/sqlite config fragments (dev) |
 | `@eristack/local-monorepo-versioning` | Private monorepo `version.lock.json` bump math (not Changesets) |
 | `@eristack/runtime/logger` | JSON-lines logging |
+| `@eristack/qa` | Playwright QA preset for web apps: `defineQaConfig`, console/5xx guard, `loginSetup`, non-clicking `crawl`, aria skeletons; skills `qa-setup` → `qa-tests` → `qa-how-to-test`; *recipe* `qa-web-app` |
 
 ## Which recipe / skill first?
 
