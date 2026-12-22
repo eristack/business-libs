@@ -2984,7 +2984,7 @@
       "slug": "qa",
       "category": "infrastructure",
       "directory": "packages/infrastructure/qa",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
       "subpaths": [
         "./playwright"
@@ -3042,7 +3042,7 @@
       "slug": "runtime",
       "category": "groups",
       "directory": "packages/groups/runtime",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
       "subpaths": [
         "./data-grid",
@@ -3878,7 +3878,7 @@
     "docPages": 423,
     "skills": 127,
     "mappedSpecifiers": 343,
-    "changesets": 6
+    "changesets": 5
   },
   "mapping": [
     {

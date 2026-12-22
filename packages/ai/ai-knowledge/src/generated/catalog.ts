@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "bccd240cd5d45ffc",
+  "generatedAt": "c819bafc44ccefaf",
   "packages": [
     {
       "name": "@eristack/access",
@@ -938,7 +938,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/qa",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "Playwright QA preset: every test fails on console errors and 5xx, a crawl with page skeletons, and QA skills for agents",
       "slug": "qa",
       "adapters": [
@@ -973,7 +973,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/runtime",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
       "slug": "runtime",
       "adapters": [

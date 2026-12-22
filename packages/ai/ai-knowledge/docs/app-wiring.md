@@ -62,6 +62,8 @@ export function bootAppDatabase(sqlitePath = process.env.SQLITE_PATH) {
 
 ## Express composition root (`src/main.ts`)
 
+Multi-tenant apps mount the tenancy middleware **before** the request logger so `request.finish` is logged inside the tenant context (`@eristack/runtime#tenancy-adapters`).
+
 ```ts
 import express from "express";
 import { createLogger } from "@eristack/runtime/logger";
