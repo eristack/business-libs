@@ -26,7 +26,7 @@ import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const MATRIX_DB = "eristack_cli_matrix";
+const MATRIX_DB = process.env.ERISTACK_MATRIX_DB?.trim() || "eristack_cli_matrix";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cliRoot = path.resolve(here, "..");
 const repoRoot = path.resolve(cliRoot, "../../..");
