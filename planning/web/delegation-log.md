@@ -143,9 +143,12 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 45 | tenancy M1: keys, sources, signed headers, context, runtime (50 tests) | in 84,655 / out 34,683 (reasoning 16,376); cache read 804,736; 3m |
 | 46 | tenancy M2: pg schema-per-tenant, sqlite file/memory, guard, registry store (73 tests, real Postgres) | in 136,994 / out 46,529 (reasoning 15,627); cache read 2,734,336; 4m12s |
 | 47 | tenancy M4: Vercel gateway (47 tests) | in 70,219 / out 23,369 (reasoning 11,762); cache read 471,680; 2m12s |
+| 48 | tenancy M3: Express/Nest adapters, error mapping, logger and idempotency propagation | in 101,469 / out 31,273 (reasoning 15,294); cache read 1,662,080; 3m53s |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
 Claude review of 46: with `controlPoolMax` 4 and `migrateAll` concurrency 4, four lock holders could exhaust the control pool their own work needs and deadlock (reproduced: the regression test hangs on the old code); no `pool.on("error")` listener, so a dropped idle connection would crash the process; a failed advisory unlock returned the connection to the pool still holding the lock. Fixed by Claude: separate lock pool, error listeners, discard the connection on unlock failure (75 tests).
 
 Claude review of 47: the gateway forwarded `content-encoding` and `content-length` after `fetch` had already decoded the body, so browsers would be sent plain text labelled gzip (my spec said to keep them; the fake-fetch tests could not see it, a test against a real HTTP upstream reproduced it). Also stopped reflecting an arbitrary client `x-forwarded-proto` into redirects. Fixed by Claude (50 tests).
+
+Claude review of 48: no defects found; full runtime suite re-run by Claude (230 passed with Postgres, 220 passed and 11 skipped without). Docs must say to mount tenancy before the request logger, otherwise `request.finish` is logged outside the tenant context.
