@@ -56,5 +56,12 @@ export default defineSchemaConfig({
         modelNames: { documents: epochIdempotencyModelNames.documents },
       },
     },
+    {
+      definition: "./schema/tenancy.schema.ts",
+      drizzle: {
+        out: "./src/tenancy/drizzle/tables.generated.ts",
+        dialects: ["pgsql", "sqlite"],
+      },
+    },
   ],
 });
