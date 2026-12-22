@@ -23,7 +23,7 @@ Standards (multi-currency money, UUID v7 ids, doc numbers, optimistic locking, i
 ## Loop
 
 ```bash
-# 1. Read the menu: every decision with options, defaults, conflicts and trigger phrases
+# 1. Read the menu: every decision with options, defaults, conflicts, trigger phrases, and offered
 pnpm dlx @eristack/cli questions --kind erp --json
 
 # 2. Write answers.json from what the user said; ask only about what is unspecified
@@ -39,7 +39,7 @@ pnpm dlx @eristack/cli init my-erp --answers answers.json --yes --json
 
 ## Phase 1 limits
 
-Offered: Express, Drizzle with Postgres in production (SQLite in tests), single tenant, API only, the documents module, RBAC, deploy `node` or `vercel`. Everything else returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version": tell the user, do not hand-write the missing layer.
+Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express, Drizzle with Postgres in production (SQLite in tests), single tenant, API only, the documents module, RBAC, deploy `node` or `vercel`. A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version": tell the user, do not hand-write the missing layer.
 
 ## After init
 

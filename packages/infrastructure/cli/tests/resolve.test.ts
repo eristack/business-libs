@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PHASE1_NOT_OFFERED } from "../src/core/types.js";
+import { NOT_OFFERED } from "../src/core/types.js";
 import { resolveAnswers } from "../src/core/resolve.js";
 import { loadFixtureStandards, resolveExample } from "./helpers.js";
 
@@ -36,7 +36,7 @@ describe("resolve", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.code).toBe("CONSTRAINT_VIOLATED");
-    expect(result.reason).toBe(PHASE1_NOT_OFFERED);
+    expect(result.reason).toBe(NOT_OFFERED);
   });
 
   it("covers examples.nest-prisma-sibling as not offered in phase 1", () => {
@@ -49,7 +49,7 @@ describe("resolve", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.code).toBe("CONSTRAINT_VIOLATED");
-    expect(result.reason).toBe(PHASE1_NOT_OFFERED);
+    expect(result.reason).toBe(NOT_OFFERED);
   });
 
   it("rejects examples.conflict-gateway-without-tenancy", () => {

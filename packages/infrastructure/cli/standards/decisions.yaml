@@ -20,6 +20,8 @@
 # ASSUMPTION: implies is encoded inside option.effect and follow-up requires, not as
 #   a fourth top-level constraint key (the questions --json schema lists requires,
 #   conflicts, triggers).
+# ASSUMPTION: each option has offered: true|false. Missing offered defaults to false.
+#   plan/init reject a chosen value whose option is not offered.
 
 kind: erp
 schemaVersion: "1"
@@ -30,15 +32,19 @@ questions:
     question: What kind of ERP is this?
     options:
       - value: document-erp
+        offered: true
         label: Document ERP (orders, invoices, jobs)
         effect: Presets modules to [documents]. Does not add accounting or inventory.
       - value: inventory-accounting
+        offered: false
         label: Inventory and accounting
         effect: Presets modules to [documents, accounting, inventory]. Asks costing next.
       - value: service-job
+        offered: true
         label: Service / job ERP
         effect: Presets modules to [documents]. Same document-lines spine as document-erp.
       - value: custom
+        offered: true
         label: Custom
         effect: Asks every module in decision 9. No preset.
     default: document-erp
@@ -57,9 +63,11 @@ questions:
     question: Which HTTP framework?
     options:
       - value: express
+        offered: true
         label: Express
         effect: Generates apps/api as Express with package create*Router adapters. Init-time only.
       - value: nest
+        offered: false
         label: NestJS
         effect: Generates apps/api as Nest with package *Module + guard adapters. Init-time only.
     default: express
@@ -75,9 +83,11 @@ questions:
     question: Which ORM is primary (owns migrations)?
     options:
       - value: drizzle
+        offered: true
         label: Drizzle
         effect: openDrizzle once; Drizzle stores; dialect pgsql in production, sqlite in tests.
       - value: prisma
+        offered: false
         label: Prisma
         effect: openPrisma once; Prisma fragment stores; one migrator still.
     default: drizzle
@@ -92,9 +102,11 @@ questions:
     question: Generate the other ORM's stores as a sibling?
     options:
       - value: none
+        offered: true
         label: Primary ORM only
         effect: One ORM in the generated app.
       - value: other
+        offered: false
         label: Also generate the other ORM's stores
         effect: >
           Primary owns migrations. Sibling reads and writes the same tables.
@@ -112,9 +124,11 @@ questions:
     question: How is tenant data isolated?
     options:
       - value: single
+        offered: true
         label: Single tenant
         effect: One database schema. No tenant control routes.
       - value: schema-per-tenant
+        offered: false
         label: Schema per tenant
         effect: >
           Adds @eristack/runtime/tenancy, control routes, per-tenant JWT audience.
@@ -133,9 +147,11 @@ questions:
     question: Put a Vercel gateway in front of tenant hosts?
     options:
       - value: none
+        offered: true
         label: No gateway
         effect: Tenant is resolved from host by the API itself.
       - value: vercel
+        offered: false
         label: Vercel gateway project
         effect: Adds @eristack/runtime/tenancy/vercel for {tenant}.domain/{app}.
     default: none
@@ -164,9 +180,11 @@ questions:
     question: Ship a React web app, or API only?
     options:
       - value: react
+        offered: false
         label: React + Vite + Tailwind + shadcn (TanStack Router/Query/Form, Zustand)
         effect: Generates apps/web and the UI packages used by list and document screens.
       - value: api-only
+        offered: true
         label: API only
         effect: Omits apps/web and UI packages. Keeps the monorepo shape.
     default: react
@@ -186,9 +204,11 @@ questions:
     question: Start from the real backend, or from a Backseat mock?
     options:
       - value: backend-first
+        offered: true
         label: Backend first
         effect: Generates Horizon B wiring (Drizzle/Prisma + Express/Nest) immediately.
       - value: backseat-first
+        offered: false
         label: Backseat-first (browser mock API, then real backend)
         effect: Generates the Horizon A seed spine via @eristack/backseat. Phase 2 in the plan.
     default: backend-first
@@ -214,21 +234,27 @@ questions:
     multi: true
     options:
       - value: documents
+        offered: true
         label: Documents with lines
         effect: Adds qups, tax, doc-number, doc-transitions, pbac, data-grid document routes.
       - value: accounting
+        offered: false
         label: Accounting (financial ledger)
         effect: Adds @eristack/business/financial-ledger on hash-chained-ledger.
       - value: inventory
+        offered: false
         label: Inventory (stock movement)
         effect: Adds @eristack/business/stock-movement. Triggers the costing follow-up.
       - value: payments
+        offered: false
         label: Payments (Stripe, Xendit)
         effect: Adds @eristack/payments/payment-manager and payment-instrument.
       - value: messaging
+        offered: false
         label: Messaging (email, SMS, WhatsApp)
         effect: Adds @eristack/messaging/comms and email-template. Side effects use the outbox.
       - value: files
+        offered: false
         label: Files (storage, PDF, spreadsheet export)
         effect: Adds file-manager, pdf-render, spreadsheet-render.
     default: [documents]
@@ -253,12 +279,15 @@ questions:
     multi: true
     options:
       - value: oauth-client
+        offered: false
         label: OAuth sign-in (pick providers)
         effect: Adds @eristack/access/oauth consumer + PKCE; sessions still issue via jwt-auth.
       - value: oauth-provider
+        offered: false
         label: OAuth provider for partner apps
         effect: Adds @eristack/access/oauth/provider. User must already be logged in via jwt-auth.
       - value: api-keys
+        offered: false
         label: API keys for partners
         effect: >
           Adds @eristack/access/api-key. Partner routes use guard order
@@ -280,18 +309,23 @@ questions:
         multi: true
         options:
           - value: google
+            offered: false
             label: Google
             effect: Registers the google driver.
           - value: microsoft
+            offered: false
             label: Microsoft
             effect: Registers the microsoft driver.
           - value: github
+            offered: false
             label: GitHub
             effect: Registers the github driver.
           - value: apple
+            offered: false
             label: Apple
             effect: Registers the apple driver.
           - value: okta
+            offered: false
             label: Okta
             effect: Registers the okta driver.
         default: [google]
@@ -303,9 +337,11 @@ questions:
     question: Extra authorization beyond RBAC?
     options:
       - value: rbac
+        offered: true
         label: RBAC only
         effect: Roles and permissions only. PBAC for document state is already standard.
       - value: rbac-abac
+        offered: false
         label: Plus attribute policies (ABAC)
         effect: Adds @eristack/access/abac (createAbac, adapters, POLICY_DENIED).
     default: rbac
@@ -320,9 +356,11 @@ questions:
     question: Where does this deploy?
     options:
       - value: vercel
+        offered: true
         label: Vercel + hosted Postgres
         effect: Adds vercel.json, maxDuration notes, @eristack/runtime/vercel-adapters, memory-store guard.
       - value: node
+        offered: true
         label: Any Node host
         effect: Long-running Node process. Still Postgres in production. No Vercel gateway.
     default: vercel
@@ -341,6 +379,7 @@ questions:
     question: Project name, scope, extra locales, git init, and install?
     options:
       - value: prompt
+        offered: true
         label: Ask for name, scope, extra locales, git, install
         effect: Not architectural. Defaults locales to en+id; git init on; install on.
     default: prompt
@@ -377,27 +416,35 @@ followUps:
     question: Which costing method?
     options:
       - value: fifo
+        offered: false
         label: FIFO
         effect: valuations method fifo.
       - value: lifo
+        offered: false
         label: LIFO
         effect: valuations method lifo.
       - value: fefo
+        offered: false
         label: FEFO
         effect: valuations method fefo.
       - value: hifo
+        offered: false
         label: HIFO
         effect: valuations method hifo.
       - value: lofo
+        offered: false
         label: LOFO
         effect: valuations method lofo.
       - value: movingAverage
+        offered: false
         label: Moving average
         effect: valuations method movingAverage.
       - value: weightedAverage
+        offered: false
         label: Weighted average
         effect: valuations method weightedAverage.
       - value: standardCost
+        offered: false
         label: Standard cost
         effect: valuations method standardCost. Requires standardUnitCost on layers.
     default: fifo

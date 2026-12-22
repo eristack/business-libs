@@ -42,5 +42,5 @@ export type {
 export {
   BLUEPRINT_VERSION,
   LAYER_ORDER,
-  PHASE1_NOT_OFFERED,
+  NOT_OFFERED,
 } from "./types.js";

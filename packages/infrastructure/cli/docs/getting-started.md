@@ -25,8 +25,11 @@ Parsed flags that usage does not list: `--cwd <dir>` (resolve `--answers`, `[dir
 
 ## Phase 1 answers
 
-This CLI version offers:
+This CLI version offers the options marked `offered: true` in `standards/decisions.yaml`. `questions --json` includes `offered` on every option. The list below must match that YAML set:
 
+- `archetype=document-erp`
+- `archetype=service-job`
+- `archetype=custom`
 - `http=express`
 - `orm=drizzle`
 - `sibling=none`
@@ -34,12 +37,16 @@ This CLI version offers:
 - `gateway=none`
 - `frontend=api-only`
 - `buildOrder=backend-first`
-- `modules=[documents]`
+- `modules=documents`
 - `signIn=[]`
+- `oauthProviders=[]`
 - `authorization=rbac`
-- `deploy=vercel` or `deploy=node`
+- `deploy=node`
+- `deploy=vercel`
+- `project=prompt`
+- `costing=[]`
 
-`archetype` may be `document-erp`, `service-job`, or `custom` when `modules` stays `[documents]`. `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
+`project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
 Any other combination — Nest, Prisma, sibling ORM, tenancy, Vercel gateway, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
 

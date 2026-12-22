@@ -4,6 +4,7 @@ import type {
   ConflictsRule,
   ConstraintNeed,
   ConstraintWhen,
+  DecisionOption,
   DecisionsDoc,
   FollowUp,
   Question,
@@ -12,21 +13,7 @@ import type {
   ResolvedAnswers,
   StandardsDoc,
 } from "./types.js";
-import { LAYER_ORDER, PHASE1_NOT_OFFERED } from "./types.js";
-
-const PHASE1_OFFERED = {
-  authorization: ["rbac"],
-  buildOrder: ["backend-first"],
-  deploy: ["node", "vercel"],
-  frontend: ["api-only"],
-  gateway: ["none"],
-  http: ["express"],
-  modules: ["documents"],
-  orm: ["drizzle"],
-  sibling: ["none"],
-  signIn: [] as string[],
-  tenancy: ["single"],
-} as const;
+import { LAYER_ORDER, NOT_OFFERED } from "./types.js";
 
 function listIncludes(list: string[], value: string): boolean {
   return list.includes(value);
@@ -165,49 +152,39 @@ function checkConstraints(
   return checkFollowUps(decisions, answers);
 }
 
-function offeredViolation(answers: ResolvedAnswers): string | null {
-  if (!PHASE1_OFFERED.http.includes(answers.http as "express")) {
-    return PHASE1_NOT_OFFERED;
+function optionOffered(options: DecisionOption[], value: string): boolean {
+  return options.some((option) => option.value === value && option.offered);
+}
+
+function chosenValues(answers: ResolvedAnswers, id: string): string[] {
+  const value = (answers as unknown as Record<string, unknown>)[id];
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value) && value.every((item) => typeof item === "string")) {
+    return value;
   }
-  if (!PHASE1_OFFERED.orm.includes(answers.orm as "drizzle")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (!PHASE1_OFFERED.sibling.includes(answers.sibling as "none")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (!PHASE1_OFFERED.tenancy.includes(answers.tenancy as "single")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (!PHASE1_OFFERED.gateway.includes(answers.gateway as "none")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (!PHASE1_OFFERED.frontend.includes(answers.frontend as "api-only")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (!PHASE1_OFFERED.buildOrder.includes(answers.buildOrder as "backend-first")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (
-    answers.modules.length !== PHASE1_OFFERED.modules.length ||
-    answers.modules.some((item, index) => item !== PHASE1_OFFERED.modules[index])
-  ) {
-    const sorted = [...answers.modules].sort();
-    if (sorted.length !== 1 || sorted[0] !== "documents") {
-      return PHASE1_NOT_OFFERED;
+  return [];
+}
+
+function decisionMenus(decisions: DecisionsDoc): Array<{
+  id: string;
+  options: DecisionOption[];
+}> {
+  return [
+    ...decisions.questions,
+    ...decisions.followUps,
+    ...decisions.questions.flatMap((question) => question.followUps ?? []),
+  ];
+}
+
+function offeredViolation(
+  answers: ResolvedAnswers,
+  decisions: DecisionsDoc,
+): string | null {
+  for (const menu of decisionMenus(decisions)) {
+    for (const value of chosenValues(answers, menu.id)) {
+      if (!optionOffered(menu.options, value)) return NOT_OFFERED;
     }
   }
-  if (answers.signIn.length !== 0) return PHASE1_NOT_OFFERED;
-  if (!PHASE1_OFFERED.authorization.includes(answers.authorization as "rbac")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (!PHASE1_OFFERED.deploy.includes(answers.deploy as "node" | "vercel")) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (answers.costing !== undefined) return PHASE1_NOT_OFFERED;
-  if (answers.oauthProviders && answers.oauthProviders.length > 0) {
-    return PHASE1_NOT_OFFERED;
-  }
-  if (answers.archetype === "inventory-accounting") return PHASE1_NOT_OFFERED;
   return null;
 }
 
@@ -281,7 +258,7 @@ export function resolveAnswers(
   if (constraint) {
     return { ok: false, code: "CONSTRAINT_VIOLATED", reason: constraint };
   }
-  const offered = offeredViolation(answers);
+  const offered = offeredViolation(answers, decisions);
   if (offered) {
     return { ok: false, code: "CONSTRAINT_VIOLATED", reason: offered };
   }

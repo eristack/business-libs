@@ -5,6 +5,7 @@ export type DecisionOption = {
   value: string;
   label: string;
   effect: string;
+  offered: boolean;
 };
 
 export type ConstraintWhen = Record<string, string | boolean>;
@@ -208,7 +209,7 @@ export type PlanResult = ResolveOk & {
 };
 
 export const BLUEPRINT_VERSION = "1";
-export const PHASE1_NOT_OFFERED = "not offered in this CLI version";
+export const NOT_OFFERED = "not offered in this CLI version";
 
 export const LAYER_ORDER = [
   "base",

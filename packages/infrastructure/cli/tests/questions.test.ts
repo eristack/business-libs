@@ -18,7 +18,21 @@ describe("questions", () => {
       expect(question).toHaveProperty("requires");
       expect(question).toHaveProperty("conflicts");
       expect(question).toHaveProperty("triggers");
+      for (const option of question.options) {
+        expect(typeof option.offered).toBe("boolean");
+      }
     }
+  });
+
+  it("defaults missing offered to false and keeps YAML offered flags", () => {
+    const { decisions } = loadFixtureStandards();
+    const http = decisions.questions.find((question) => question.id === "http");
+    expect(http?.options.find((option) => option.value === "express")?.offered).toBe(
+      true,
+    );
+    expect(http?.options.find((option) => option.value === "nest")?.offered).toBe(
+      false,
+    );
   });
 
   it("includes follow-ups from the decisions document", () => {

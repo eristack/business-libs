@@ -23,6 +23,14 @@ function asString(value: unknown, field: string): string {
   return value;
 }
 
+function asOffered(value: unknown, field: string): boolean {
+  if (value === undefined) return false;
+  if (typeof value !== "boolean") {
+    throw new CliError("ANSWERS_INVALID", `${field} must be a boolean`);
+  }
+  return value;
+}
+
 function asOptions(value: unknown, field: string): DecisionOption[] {
   if (!Array.isArray(value)) {
     throw new CliError("ANSWERS_INVALID", `${field} must be an array`);
@@ -34,6 +42,7 @@ function asOptions(value: unknown, field: string): DecisionOption[] {
     return {
       effect: asString(item.effect, `${field}[${index}].effect`).trim(),
       label: asString(item.label, `${field}[${index}].label`),
+      offered: asOffered(item.offered, `${field}[${index}].offered`),
       value: asString(item.value, `${field}[${index}].value`),
     };
   });
