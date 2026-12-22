@@ -10,6 +10,8 @@ export const PACKAGE_TITLES: Record<string, string> = {
   "ai-ticket-generator": "AI Ticket Generator",
   backseat: "Backseat",
   business: "Business",
+  cli: "CLI",
+  "create-eristack": "Create Eristack",
   drizzle: "Drizzle",
   files: "Files",
   "id-wilayah": "ID Wilayah",

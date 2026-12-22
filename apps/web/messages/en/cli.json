@@ -1,0 +1,28 @@
+{
+  "cli": {
+    "label": "CLI",
+    "title": "Configure an Eristack ERP",
+    "lede": "Toggle each decision, see what it adds, then copy the answers JSON and the matching eristack init command.",
+    "metaTitle": "CLI configurator — Eristack",
+    "metaDescription": "Pick CLI decisions, preview layers, and copy eristack init answers.",
+    "docsLink": "CLI docs",
+    "illustration": "What this choice adds",
+    "standards": "Always included",
+    "alwaysOn": "always on",
+    "plan": "Plan",
+    "planOk": "These answers resolve.",
+    "planBlocked": "Blocked",
+    "layers": "Layers",
+    "omitted": "Omitted",
+    "answersCaption": "answers.json",
+    "commandCaption": "Command",
+    "disabled": "Unavailable",
+    "projectFields": "Project",
+    "projectName": "Name",
+    "projectScope": "Scope",
+    "extraLocales": "Extra locales (comma-separated)",
+    "gitInit": "git init",
+    "install": "pnpm install",
+    "reset": "Reset to defaults"
+  }
+}

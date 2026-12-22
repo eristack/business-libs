@@ -1,0 +1,15 @@
+{
+  "id": "orm-prisma-sibling",
+  "requires": ["orm-drizzle"],
+  "conflicts": ["orm-prisma"],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/prisma#prisma-core\npnpm exec intent load @eristack/ai-knowledge#prisma-adapters\npnpm exec intent load @eristack/schema#schema-db-prisma\n```"
+    }
+  ]
+}

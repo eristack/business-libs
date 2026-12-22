@@ -108,6 +108,11 @@ export function packagesWithDocs(): SitePackage[] {
   return siteData.packages.filter((pkg) => pkg.docPages.length > 0);
 }
 
+/** Library packages shown in the regular package list. CLI is a product, not a package card. */
+export function libraryPackages(): SitePackage[] {
+  return siteData.packages.filter((pkg) => pkg.slug !== "cli");
+}
+
 /** Stack layer label for package cards (groups → folder name; else catalog category). */
 export function packageLayerId(pkg: SitePackage): string {
   if (pkg.category === "groups") {

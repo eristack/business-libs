@@ -2,8 +2,8 @@ import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { CONFIG_BASENAMES } from "./config-load.js";
 
-/** Build output and test trees never hold real package configs. */
-const SKIPPED_DIRS = new Set(["node_modules", "dist", ".git", "tests", "fixtures"]);
+/** Build output, test trees and scaffold templates (they import packages that are not installed) never hold real configs. */
+const SKIPPED_DIRS = new Set(["node_modules", "dist", ".git", "tests", "fixtures", "templates"]);
 
 export function discoverSchemaConfigPaths(rootDir: string): string[] {
   const found: string[] = [];

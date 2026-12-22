@@ -1,0 +1,39 @@
+{
+  "name": "@{{project.name}}/db",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "schema:generate": "eristack-schema generate",
+    "schema:sync": "node scripts/prepare-prisma.mjs --sync-only",
+    "schema:check": "eristack-schema check && node scripts/prepare-prisma.mjs --sync-only",
+    "prisma:prepare": "node scripts/prepare-prisma.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "node scripts/prepare-prisma.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@eristack/access": "catalog:",
+    "@eristack/business": "catalog:",
+    "@eristack/primitives": "catalog:",
+    "@eristack/prisma": "catalog:",
+    "@eristack/runtime": "catalog:",
+    "@eristack/schema": "catalog:",
+    "@prisma/adapter-better-sqlite3": "catalog:",
+    "@prisma/adapter-pg": "catalog:",
+    "@prisma/client": "catalog:",
+    "better-sqlite3": "catalog:",
+    "pg": "catalog:"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "prisma": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

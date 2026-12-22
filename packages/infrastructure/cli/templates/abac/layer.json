@@ -1,0 +1,65 @@
+{
+  "id": "abac",
+  "requires": [
+    "base"
+  ],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/access#abac-core\npnpm exec intent load @eristack/access#abac-adapters\npnpm exec intent load @eristack/ai-knowledge#http-errors\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { authorizeDocumentPatch } from \"./abac-policy.js\";",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:document-patch",
+      "insert": "      await authorizeDocumentPatch({\n        subject: (req as AuthedRequest).auth?.subject ?? \"\",\n        documentId: current.id,\n        status: current.status,\n      });",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-imports",
+      "insert": "import { PolicyDeniedError } from \"@eristack/access/abac\";",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-maps",
+      "insert": "  if (error instanceof PolicyDeniedError) {\n    sendError(res, 409, \"POLICY_DENIED\", error.message);\n    return true;\n  }",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/documents.controller.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { authorizeDocumentPatch } from \"./abac-policy.js\";",
+      "when": {
+        "http": "nest"
+      }
+    },
+    {
+      "file": "apps/api/src/documents.controller.ts",
+      "marker": "// @eristack:document-patch",
+      "insert": "    await authorizeDocumentPatch({\n      subject: req.auth?.subject ?? \"\",\n      documentId: current.id,\n      status: current.status,\n    });",
+      "when": {
+        "http": "nest"
+      }
+    }
+  ]
+}

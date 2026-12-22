@@ -1,6 +1,6 @@
 ---
 title: Tables
-description: defineTable, defineTableSet, composite keys, and indexes
+description: defineTable, defineTableSet, composite keys, indexes and foreign keys
 ---
 
 # Tables
@@ -14,7 +14,8 @@ defineTable({
   primaryKey?: ["colA", "colB"], // composite — exclusive with .primaryKey() on columns
   noPrimaryKey?: true, // SQL has no PK; requires prismaIdentifier
   prismaIdentifier?: ["colA", "colB"], // Prisma @@id only when noPrimaryKey
-  indexes?: [{ name: "…", columns: ["colA"], unique?: true }],
+  indexes?: [{ name: "…", columns: ["colA"], unique?: true }], // also { column, order } / { expression }, where
+  foreignKeys?: [{ columns: ["colA"], references: { table: "other", columns: ["id"] }, onDelete?: "cascade" }],
   description?: "…",
 });
 ```
@@ -41,6 +42,9 @@ Exactly **one** naming mode per set:
 
 - `prefix: { param, default }` — tables use `{prefix}` in names/indexes
 - `tableNameParam: { default }` — single-table factories use `{table}`
+- `fixedNames: true` — app-owned tables with literal names; required for foreign keys across sets
+
+Foreign keys and index shapes (expression, `desc`, partial) are covered in [model](./model.md). Foreign keys inside one set work in `prefix` and `fixedNames` sets; a `tableNameParam` set (one factory per table) can only reference itself.
 
 ## Inference
 

@@ -1,6 +1,7 @@
 import type { TableIR, TableSetIR } from "../ir.js";
 import { defaultModelName } from "./naming.js";
 import { emitModel } from "./emit-model.js";
+import { buildPrismaRelationContext } from "./relations.js";
 import {
   DEFAULT_MODEL_PREFIX,
   DEFAULT_PRISMA_HEADER,
@@ -54,8 +55,20 @@ export function generatePrismaFragment(
     return nameA.localeCompare(nameB);
   });
 
+  const ctx =
+    options.relations ??
+    (isTableSetIr(input)
+      ? buildPrismaRelationContext([
+          { set: input, modelPrefix: options.modelPrefix, modelNames: options.modelNames },
+        ])
+      : undefined);
   const blocks = sorted.map(([key, table]) =>
-    emitModel(resolveModelName(options, area, key, table), table, options.provider),
+    emitModel(
+      resolveModelName(options, area, key, table),
+      table,
+      options.provider,
+      ctx ? { ctx, area, tableKey: key } : undefined,
+    ),
   );
 
   return [header, ...blocks].join("\n\n") + "\n";

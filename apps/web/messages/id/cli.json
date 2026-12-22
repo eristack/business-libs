@@ -1,0 +1,28 @@
+{
+  "cli": {
+    "label": "CLI",
+    "title": "Konfigurasi ERP Eristack",
+    "lede": "Pilih setiap keputusan, lihat apa yang ditambahkan, lalu salin JSON jawaban dan perintah eristack init yang sesuai.",
+    "metaTitle": "Konfigurator CLI — Eristack",
+    "metaDescription": "Pilih keputusan CLI, pratinjau layer, dan salin jawaban eristack init.",
+    "docsLink": "Dokumentasi CLI",
+    "illustration": "Yang ditambahkan pilihan ini",
+    "standards": "Selalu disertakan",
+    "alwaysOn": "selalu aktif",
+    "plan": "Rencana",
+    "planOk": "Jawaban ini dapat diselesaikan.",
+    "planBlocked": "Terblokir",
+    "layers": "Layer",
+    "omitted": "Tidak disertakan",
+    "answersCaption": "answers.json",
+    "commandCaption": "Perintah",
+    "disabled": "Tidak tersedia",
+    "projectFields": "Proyek",
+    "projectName": "Nama",
+    "projectScope": "Scope",
+    "extraLocales": "Locale tambahan (pisahkan dengan koma)",
+    "gitInit": "git init",
+    "install": "pnpm install",
+    "reset": "Kembalikan ke default"
+  }
+}

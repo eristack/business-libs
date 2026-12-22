@@ -1,0 +1,14 @@
+model MagicLinkEmail {
+  email String @id
+  userId String @map("user_id")
+  @@map("magic_link_emails")
+}
+
+model MagicLinkToken {
+  id String @id @default(uuid(7)) @db.Uuid
+  userId String @map("user_id")
+  tokenHash String @map("token_hash")
+  expiresAt String @map("expires_at")
+  consumedAt String? @map("consumed_at")
+  @@map("magic_link_tokens")
+}

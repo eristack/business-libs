@@ -27,6 +27,7 @@ const staticPaths = [
   "/agents",
   "/philosophy",
   "/docs",
+  "/cli",
   "/blog",
 ];
 

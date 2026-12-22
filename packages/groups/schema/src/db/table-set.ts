@@ -2,6 +2,7 @@ import { SchemaDefinitionErrorCode, schemaError } from "../core/errors.js";
 import type { TableIR, TableSetIR } from "./ir.js";
 import { TABLE_IR_VERSION } from "./ir.js";
 import { normalizeTable, type TableDef } from "./normalize-table.js";
+import { resolveRelations } from "./relations.js";
 
 export interface PrefixParam {
   readonly param: string;
@@ -16,6 +17,8 @@ export interface TableSetDefInput {
   readonly area: string;
   readonly prefix?: PrefixParam;
   readonly tableNameParam?: TableNameParam;
+  /** App-owned tables with fixed names (no prefix / table-name parameter). Needed for cross-set foreign keys. */
+  readonly fixedNames?: true;
   readonly tables: Readonly<Record<string, TableDef>>;
 }
 
@@ -41,6 +44,14 @@ export function normalizeTableSet(
   const path = `tableSet(${def.area})`;
   const hasPrefix = def.prefix !== undefined;
   const hasTableName = def.tableNameParam !== undefined;
+  const fixed = def.fixedNames === true;
+  if ((hasPrefix || hasTableName) && fixed) {
+    schemaError(
+      SchemaDefinitionErrorCode.BOTH_TABLE_SET_NAMING_MODES,
+      "fixedNames cannot be combined with prefix or tableNameParam",
+      path,
+    );
+  }
   if (hasPrefix && hasTableName) {
     schemaError(
       SchemaDefinitionErrorCode.BOTH_TABLE_SET_NAMING_MODES,
@@ -48,7 +59,7 @@ export function normalizeTableSet(
       path,
     );
   }
-  if (!hasPrefix && !hasTableName) {
+  if (!hasPrefix && !hasTableName && !fixed) {
     schemaError(
       SchemaDefinitionErrorCode.MISSING_TABLE_SET_NAMING_MODE,
       "Table set requires prefix or tableNameParam naming mode",
@@ -67,10 +78,12 @@ export function normalizeTableSet(
     });
   }
 
-  return {
+  const set: TableSetIR = {
     schemaVersion: TABLE_IR_VERSION,
     area: def.area,
-    naming: hasPrefix
+    naming: fixed
+      ? { mode: "fixed" }
+      : hasPrefix
       ? {
           mode: "prefix",
           param: def.prefix!.param,
@@ -82,4 +95,5 @@ export function normalizeTableSet(
         },
     tables,
   };
+  return resolveRelations([set], { partial: true })[0]!;
 }

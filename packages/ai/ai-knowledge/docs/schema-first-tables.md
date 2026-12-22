@@ -15,6 +15,17 @@ Load: `@eristack/schema#schema-core` for the model · `@eristack/schema#schema-c
 - Configure outputs in `eristack-schema.config.ts` (`defineSchemaConfig`): Drizzle `tables.generated.ts` path, Prisma `*.{provider}.prisma` with `postgresql` and/or `sqlite` (MySQL Drizzle only — **Prisma MySQL is unsupported**).
 - Do **not** hand-edit `tables.generated.ts` or `prisma/*.prisma` — run generate and commit.
 
+## Relational app tables (foreign keys, index shapes)
+
+App-owned relational tables are defined in the same files — no hand-written Drizzle for tables with foreign keys.
+
+- `defineTableSet({ area, fixedNames: true, tables })` for app-owned sets (literal table names; one factory per dialect returning every table).
+- `id().references("partners.id", { onDelete: "cascade" })`, `.nullable().references("jobs.id", { onDelete: "set null" })` (self), `references("platform.users.id")` (another set in the **same** config, `fixedNames` on both), table-level `foreignKeys: [{ columns, references, onDelete?, onUpdate?, name? }]` for composite keys.
+- Indexes: `{ column, order: "desc" }`, `{ expression: "lower({code})" }`, `where: "{archivedAt} is null"`.
+- Drizzle output takes the referenced set as `refs`: `createPgsqlErpTables({ platform: createPgsqlPlatformTables() })`. Prisma output has `@relation` plus back-relations, explicit actions, and constraint names equal to `drizzle-kit`'s.
+- Expression/partial indexes are Drizzle-only (Prisma gets a comment); MySQL throws instead of emitting them.
+- Migrations are **not** generated here: run `drizzle-kit generate` on the generated Drizzle tables, or `prisma migrate` on the synced fragments. Pick one migrator per database.
+
 ## Generate and drift
 
 ```bash
@@ -47,7 +58,7 @@ Stay on hand-written Drizzle (and optional hand Prisma) when a table needs:
 
 - Injected columns (`qupsLineColumns`, `moneyAmountColumn`, `entityIdColumn` helpers, `fileRefFieldLine`, valuations layer spreads).
 - App-only domain tables (your ERP entities).
-- Unsupported schema features (document the reason in the package).
+- Unsupported schema features (document the reason in the package). Foreign keys, composite keys, expression/desc/partial indexes are supported — do not hand-write for them.
 
 ## Do not reinvent
 

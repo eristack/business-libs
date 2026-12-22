@@ -7,9 +7,13 @@ import { loadPgsqlTablesFromIr } from "./drizzle-tables.js";
 import {
   diffTableMetadata,
   fetchColumns,
+  fetchForeignKeys,
+  fetchIndexNames,
   fetchIndexes,
   fetchPrimaryKey,
 } from "./metadata.js";
+import { buildPrismaRelationContext } from "../prisma/relations.js";
+import { indexEntries } from "../ir.js";
 import { prismaMigrateDiffScript } from "./prisma-cli.js";
 
 export interface KnownDifference {
@@ -31,6 +35,11 @@ export interface ComparePostgresSchemasOptions {
   readonly modelNames?: Readonly<Record<string, string>>;
   readonly prismaCli?: string;
   readonly knownDifferences?: readonly KnownDifference[];
+  /**
+   * Other table sets of the same config (already resolved with `resolveRelations`). Required when
+   * `tables` has cross-set foreign keys; they are created on both sides but not compared.
+   */
+  readonly siblings?: readonly { readonly set: TableSetIR; readonly modelNames?: Readonly<Record<string, string>> }[];
   /** Package root for resolving drizzle-orm when loading generated parity modules (CLI --cwd). */
   readonly packageRoot?: string;
 }
@@ -84,10 +93,28 @@ export async function comparePostgresSchemas(
   const drizzleSchema = randomSchema();
 
   try {
-    const fragment = generatePrismaFragment(options.tables, {
-      provider: "postgresql",
-      modelNames: options.modelNames,
-    });
+    const siblings = options.siblings ?? [];
+    const ownSet = Array.isArray(options.tables) ? undefined : (options.tables as TableSetIR);
+    const relations = ownSet
+      ? buildPrismaRelationContext([
+          { set: ownSet, modelNames: options.modelNames },
+          ...siblings.map((s) => ({ set: s.set, modelNames: s.modelNames })),
+        ])
+      : undefined;
+    const fragment = [
+      generatePrismaFragment(options.tables, {
+        provider: "postgresql",
+        modelNames: options.modelNames,
+        ...(relations ? { relations } : {}),
+      }),
+      ...siblings.map((s) =>
+        generatePrismaFragment(s.set, {
+          provider: "postgresql",
+          modelNames: s.modelNames,
+          ...(relations ? { relations } : {}),
+        }),
+      ),
+    ].join("\n");
     const urlPrisma = new URL(options.url);
     urlPrisma.searchParams.set("schema", prismaSchema);
     const prismaDdl = prismaMigrateDiffScript(
@@ -99,11 +126,20 @@ export async function comparePostgresSchemas(
     );
     await applySql(client, prismaSchema, prismaDdl);
 
-    const pgTables = await loadPgsqlTablesFromIr(options.tables, {
+    const loadOptions = {
       idColumn: options.idColumn,
       packageRoot: options.packageRoot,
-    });
-    const drizzleDdlSql = await drizzleDdl(pgTables, "pgsql");
+      siblings: siblings.map((s) => s.set),
+    };
+    const pgTables = await loadPgsqlTablesFromIr(options.tables, loadOptions);
+    const siblingTables: Record<string, unknown> = {};
+    for (const s of siblings) {
+      Object.assign(siblingTables, await loadPgsqlTablesFromIr(s.set, loadOptions));
+    }
+    const drizzleDdlSql = (await drizzleDdl({ ...siblingTables, ...pgTables }, "pgsql")).replaceAll(
+      '"public".',
+      `"${drizzleSchema}".`,
+    );
     await applySql(client, drizzleSchema, drizzleDdlSql);
 
     const names = tableNamesFromInput(options.tables);
@@ -114,13 +150,30 @@ export async function comparePostgresSchemas(
         columns: await fetchColumns(client, prismaSchema, table),
         pk: await fetchPrimaryKey(client, prismaSchema, table),
         indexes: await fetchIndexes(client, prismaSchema, table),
+        foreignKeys: await fetchForeignKeys(client, prismaSchema, table),
       };
       const drizzleMeta = {
         columns: await fetchColumns(client, drizzleSchema, table),
         pk: await fetchPrimaryKey(client, drizzleSchema, table),
         indexes: await fetchIndexes(client, drizzleSchema, table),
+        foreignKeys: await fetchForeignKeys(client, drizzleSchema, table),
       };
-      const tableDiffs = diffTableMetadata(table, prismaMeta, drizzleMeta);
+      // Expression / partial indexes exist only on the Drizzle side by design; they must be there.
+      const ir = tablesFromInput(options.tables).find((t) => t.name === table);
+      const prismaGaps = new Set<string>();
+      const drizzleIndexes = await fetchIndexNames(client, drizzleSchema, table);
+      for (const idx of ir?.indexes ?? []) {
+        const exotic =
+          idx.where !== undefined || indexEntries(idx).some((e) => e.expression !== undefined);
+        if (!exotic) continue;
+        prismaGaps.add(idx.name);
+        if (!drizzleIndexes.has(idx.name)) {
+          allDiffs.push(`${table}: index ${idx.name} (expression/partial) missing in Drizzle schema`);
+        } else {
+          notes.push(`${table}: index ${idx.name} is expression/partial; Prisma cannot express it`);
+        }
+      }
+      const tableDiffs = diffTableMetadata(table, prismaMeta, drizzleMeta, prismaGaps);
       const pkDiffs = tableDiffs.filter(isPkMismatch);
       const rest = tableDiffs.filter((d) => !isPkMismatch(d));
       if (noPk.has(table) && pkDiffs.length > 0) {

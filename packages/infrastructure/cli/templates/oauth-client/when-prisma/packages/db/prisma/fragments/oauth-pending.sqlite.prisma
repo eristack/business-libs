@@ -1,0 +1,11 @@
+model EristackOAuthPendingLogin {
+  state String @id
+  provider String
+  codeVerifier String @map("code_verifier")
+  redirectUri String @map("redirect_uri")
+  scopes String?
+  metadataJson String? @map("metadata_json")
+  createdAt String @map("created_at")
+  expiresAt String @map("expires_at")
+  @@map("oauth_pending_logins")
+}

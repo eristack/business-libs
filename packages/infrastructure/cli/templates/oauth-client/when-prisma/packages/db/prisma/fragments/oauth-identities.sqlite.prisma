@@ -1,0 +1,8 @@
+model OauthIdentity {
+  id String @id @default(uuid(7))
+  provider String
+  subject String
+  userId String @map("user_id")
+  @@unique([provider, subject], map: "oauth_identities_provider_subject_uidx")
+  @@map("oauth_identities")
+}

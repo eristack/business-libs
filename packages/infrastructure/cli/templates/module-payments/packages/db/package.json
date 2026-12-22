@@ -1,0 +1,37 @@
+{
+  "name": "@{{project.name}}/db",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "schema:generate": "eristack-schema generate",
+    "schema:check": "eristack-schema check",
+    "db:generate": "drizzle-kit generate",
+    "db:generate:pgsql": "APP_DB_DIALECT=pgsql drizzle-kit generate --config drizzle.config.pgsql.ts",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eristack/access": "catalog:",
+    "@eristack/business": "catalog:",
+    "@eristack/drizzle": "catalog:",
+    "@eristack/payments": "catalog:",
+    "@eristack/primitives": "catalog:",
+    "@eristack/runtime": "catalog:",
+    "@eristack/schema": "catalog:",
+    "better-sqlite3": "catalog:",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "drizzle-kit": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

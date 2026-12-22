@@ -1,0 +1,15 @@
+{
+  "id": "http-nest",
+  "requires": ["base"],
+  "conflicts": ["http-express"],
+  "deps": {},
+  "scripts": {},
+  "env": ["PORT", "JWT_ACCESS_SECRET"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/access#jwt-auth-adapters\npnpm exec intent load @eristack/access#rbac-adapters\npnpm exec intent load @eristack/runtime#health-core\npnpm exec intent load @eristack/runtime#logger-core\npnpm exec intent load @eristack/runtime#idempotency-adapters\npnpm exec intent load @eristack/runtime#data-grid-adapters\npnpm exec intent load @eristack/business#doc-number-adapters\npnpm exec intent load @eristack/ai-knowledge#http-errors\npnpm exec intent load @eristack/ai-knowledge#optimistic-document-version\n```"
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import type {
   FieldDefaultValue,
   FieldKind,
   MutableFieldState,
+  ReferenceOptions,
+  ReferenceTarget,
   TimestampMode,
 } from "./types.js";
 
@@ -46,6 +48,11 @@ function makeBuilder<K extends FieldKind, N extends boolean, M extends Timestamp
     column(sqlName: string) {
       const next = cloneState(state);
       next.sqlName = sqlName;
+      return makeBuilder(next, kind, nullable, mode, json);
+    },
+    references(target: ReferenceTarget, options: ReferenceOptions = {}) {
+      const next = cloneState(state);
+      next.references = { target, ...options };
       return makeBuilder(next, kind, nullable, mode, json);
     },
     describe(description: string) {

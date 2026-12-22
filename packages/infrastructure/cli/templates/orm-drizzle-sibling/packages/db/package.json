@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@eristack/drizzle": "catalog:",
+    "drizzle-orm": "catalog:"
+  },
+  "devDependencies": {
+    "drizzle-kit": "catalog:"
+  }
+}

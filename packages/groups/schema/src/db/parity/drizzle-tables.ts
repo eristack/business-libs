@@ -22,6 +22,8 @@ export async function loadSqliteTablesFromIr(
     readonly idColumn?: IdColumnImport;
     readonly packageRoot?: string;
     readonly tempDir?: string;
+    /** Other table sets of the same config; needed when this set has cross-set foreign keys. */
+    readonly siblings?: readonly TableSetIR[];
   },
 ): Promise<Record<string, unknown>> {
   const code = generateDrizzleModule(input, {
@@ -43,7 +45,8 @@ export async function loadSqliteTablesFromIr(
 
   try {
     const mod = await import(`${pathToFileURL(modPath).href}?t=${Date.now()}`);
-    return loadSqliteFromModule(mod, input);
+    const refs = await loadRefs(input, options, loadSqliteTablesFromIr);
+    return loadSqliteFromModule(mod, input, refs);
   } finally {
     if (!options?.tempDir) {
       try {
@@ -55,9 +58,43 @@ export async function loadSqliteTablesFromIr(
   }
 }
 
+type TableLoader = (
+  input: TableSetIR | readonly TableIR[],
+  options?: {
+    readonly idColumn?: IdColumnImport;
+    readonly packageRoot?: string;
+    readonly tempDir?: string;
+    readonly siblings?: readonly TableSetIR[];
+  },
+) => Promise<Record<string, unknown>>;
+
+/** Tables of every set this set references, keyed by area (the `refs` argument of its generated factory). */
+async function loadRefs(
+  input: TableSetIR | readonly TableIR[],
+  options: { idColumn?: IdColumnImport; packageRoot?: string; siblings?: readonly TableSetIR[] } | undefined,
+  load: TableLoader,
+): Promise<Record<string, unknown>> {
+  if (Array.isArray(input)) return {};
+  const set = input as TableSetIR;
+  const areas = new Set<string>();
+  for (const table of Object.values(set.tables)) {
+    for (const fk of table.foreignKeys ?? []) {
+      if (fk.references.area !== undefined) areas.add(fk.references.area);
+    }
+  }
+  const refs: Record<string, unknown> = {};
+  for (const area of areas) {
+    const sibling = options?.siblings?.find((s) => s.area === area);
+    if (!sibling) throw new Error(`Parity needs table set "${area}" (referenced by ${set.area}) in siblings`);
+    refs[area] = await load(sibling, { ...options, siblings: options?.siblings });
+  }
+  return refs;
+}
+
 function loadSqliteFromModule(
   mod: Record<string, unknown>,
   input: TableSetIR | readonly TableIR[],
+  refs: Record<string, unknown>,
 ): Record<string, unknown> {
   if (Array.isArray(input)) {
     const out: Record<string, unknown> = {};
@@ -73,6 +110,12 @@ function loadSqliteFromModule(
   }
 
   const set = input as TableSetIR;
+  if (set.naming.mode === "fixed") {
+    const fnName = `create${SQLITE_LABEL}${areaToPascal(set.area)}Tables`;
+    const fn = mod[fnName];
+    if (typeof fn !== "function") throw new Error(`Generated module missing ${fnName}`);
+    return fn(refs);
+  }
   if (set.naming.mode === "prefix") {
     const fnName = `create${SQLITE_LABEL}${areaToPascal(set.area)}Tables`;
     const fn = mod[fnName];
@@ -100,6 +143,8 @@ export async function loadPgsqlTablesFromIr(
     readonly idColumn?: IdColumnImport;
     readonly packageRoot?: string;
     readonly tempDir?: string;
+    /** Other table sets of the same config; needed when this set has cross-set foreign keys. */
+    readonly siblings?: readonly TableSetIR[];
   },
 ): Promise<Record<string, unknown>> {
   const code = generateDrizzleModule(input, {
@@ -121,7 +166,8 @@ export async function loadPgsqlTablesFromIr(
 
   try {
     const mod = await import(`${pathToFileURL(modPath).href}?t=${Date.now()}`);
-    return loadFromModule(mod, input);
+    const refs = await loadRefs(input, options, loadPgsqlTablesFromIr);
+    return loadFromModule(mod, input, refs);
   } finally {
     if (!options?.tempDir) {
       try {
@@ -136,6 +182,7 @@ export async function loadPgsqlTablesFromIr(
 function loadFromModule(
   mod: Record<string, unknown>,
   input: TableSetIR | readonly TableIR[],
+  refs: Record<string, unknown>,
 ): Record<string, unknown> {
   if (Array.isArray(input)) {
     const out: Record<string, unknown> = {};
@@ -151,6 +198,12 @@ function loadFromModule(
   }
 
   const set = input as TableSetIR;
+  if (set.naming.mode === "fixed") {
+    const fnName = `create${PGSQL_LABEL}${areaToPascal(set.area)}Tables`;
+    const fn = mod[fnName];
+    if (typeof fn !== "function") throw new Error(`Generated module missing ${fnName}`);
+    return fn(refs);
+  }
   if (set.naming.mode === "prefix") {
     const fnName = `create${PGSQL_LABEL}${areaToPascal(set.area)}Tables`;
     const fn = mod[fnName];

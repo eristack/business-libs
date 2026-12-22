@@ -23,6 +23,8 @@ Load **once**: `knowledge/package-relationships.md`.
 | Which packages to install | This skill, then `loadPlan()` |
 | Generic REST shell | `@eristack/runtime#rest-core` — not opinion |
 | ERP PATCH actions | `@eristack/business#opinion-core` |
+| Start a whole new ERP app | `@eristack/cli#cli-init` (`eristack questions --json`, then `plan`, `init`; add later with `@eristack/cli#cli-add`; check with `eristack doctor`) |
+| Browser smoke tests for a web app | `@eristack/qa#qa-setup` (or `qa=playwright` in the CLI) |
 
 ## Rules
 

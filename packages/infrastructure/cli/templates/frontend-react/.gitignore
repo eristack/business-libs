@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.turbo/
+data/
+*.sqlite
+*.sqlite-journal
+.env
+.env.*
+!.env.example
+coverage/
+apps/web/dist/
+# @eristack:gitignore

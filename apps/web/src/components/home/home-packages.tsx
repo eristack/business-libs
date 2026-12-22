@@ -3,20 +3,21 @@ import { Section } from "@/components/ui/section";
 import { LayerChip } from "@/components/ui/layer-chip";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
-import { siteData } from "@/lib/site-data";
+import { libraryPackages } from "@/lib/site-data";
 import { PackageVersion } from "@/components/ui/package-version";
 
 export async function HomePackages() {
   const t = await getTranslations("home.packages");
   const label = await getTranslations("home.sections");
   const tc = await getTranslations("common");
-  const count = siteData.stats.packages;
+  const packages = libraryPackages();
+  const count = packages.length;
 
   return (
     <Section label={label("packages")}>
       <h2 className="type-display-l text-foreground">{t("title", { packages: count })}</h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {siteData.packages.map((pkg) => (
+        {packages.map((pkg) => (
           <li key={pkg.slug}>
             <Link href={`/docs/${pkg.slug}`} className="block h-full no-underline">
               <Card className="h-full transition-colors hover:border-[var(--brand-primary-action)]/40">

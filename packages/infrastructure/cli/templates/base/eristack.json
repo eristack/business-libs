@@ -1,0 +1,7 @@
+{
+  "kind": "erp",
+  "blueprint": "1",
+  "standards": "2026.12",
+  "answers": {},
+  "installed": ["base"]
+}

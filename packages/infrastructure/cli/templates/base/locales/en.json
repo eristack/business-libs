@@ -1,0 +1,6 @@
+{
+  "app.title": "ERP",
+  "document.conflictVersion": "This document was changed by someone else.",
+  "document.create": "Create document",
+  "document.policyDenied": "This action is not allowed for the current status."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@{{project.name}}/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eristack/access": "catalog:",
+    "@eristack/iso-3166": "catalog:",
+    "@eristack/primitives": "catalog:",
+    "@eristack/runtime": "catalog:",
+    "@{{project.name}}/contracts": "workspace:*",
+    "@{{project.name}}/db": "workspace:*",
+    "@{{project.name}}/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

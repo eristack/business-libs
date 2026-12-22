@@ -1,0 +1,9 @@
+{
+  "id": "module-documents",
+  "requires": ["base"],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": []
+}

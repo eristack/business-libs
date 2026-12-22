@@ -1,0 +1,17 @@
+import "reflect-metadata";
+import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import { AppModule } from "./app.module.js";
+import { requireEnv } from "./env.js";
+// @eristack:imports
+
+export async function createNestApp(): Promise<NestExpressApplication> {
+  requireEnv("JWT_ACCESS_SECRET");
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    logger: false,
+  });
+  app.useBodyParser("json");
+  // @eristack:http-middleware
+  app.enableShutdownHooks();
+  return app;
+}

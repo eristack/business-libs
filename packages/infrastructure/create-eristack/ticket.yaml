@@ -1,0 +1,8 @@
+package: "create-eristack"
+title: create-eristack
+kind: tool
+maintainers:
+  - support@eristack.dev
+scope: pnpm create eristack shim that delegates to @eristack/cli init.
+skills: []
+subscriptions: []

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@eristack/messaging": "catalog:",
+    "express": "catalog:"
+  }
+}

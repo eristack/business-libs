@@ -1,5 +1,6 @@
 {
   "nav": {
+    "cli": "CLI",
     "docs": "Docs",
     "agents": "Agents",
     "philosophy": "Filosofi",

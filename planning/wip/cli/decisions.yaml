@@ -1,0 +1,552 @@
+# Draft for the owner to edit. Phase 0 of planning/wip/cli/overview.md.
+# This is the `eristack questions --kind erp --json` schema.
+# Standards in erp-standards.yaml are never questions.
+#
+# ASSUMPTION: costing is a follow-up on decision 9 (modules), not a 14th top-level
+#   decision. It is listed under `followUps` so questions --json can still show it.
+# ASSUMPTION: signIn and modules are multi-select; empty array means "none".
+# ASSUMPTION: sibling adapter value "other" means generate the ORM that is not primary.
+# ASSUMPTION: gateway vercel is legal only when tenancy is schema-per-tenant AND
+#   deploy is vercel (overview.md decision 6).
+# ASSUMPTION: backseat-first requires frontend react (Horizon A is a browser mock).
+# ASSUMPTION: tenancy schema-per-tenant in production is Postgres; SQLite tenancy
+#   helpers exist for tests only (@eristack/runtime/tenancy).
+# ASSUMPTION: OAuth provider ids are OAUTH_PRESET_PROVIDERS from
+#   @eristack/access/oauth (google, microsoft, github, apple, …).
+# ASSUMPTION: valuation method ids are fifo, lifo, fefo, hifo, lofo, movingAverage,
+#   weightedAverage, standardCost. specificIdentification exists in the library but
+#   is omitted here because overview.md decision 9 does not list it.
+# ASSUMPTION: CONSTRAINT_VIOLATED is the stable --json error code from overview.md.
+# ASSUMPTION: implies is encoded inside option.effect and follow-up requires, not as
+#   a fourth top-level constraint key (the questions --json schema lists requires,
+#   conflicts, triggers).
+
+kind: erp
+schemaVersion: "1"
+status: draft
+
+questions:
+  - id: archetype
+    question: What kind of ERP is this?
+    options:
+      - value: document-erp
+        label: Document ERP (orders, invoices, jobs)
+        effect: Presets modules to [documents]. Does not add accounting or inventory.
+      - value: inventory-accounting
+        label: Inventory and accounting
+        effect: Presets modules to [documents, accounting, inventory]. Asks costing next.
+      - value: service-job
+        label: Service / job ERP
+        effect: Presets modules to [documents]. Same document-lines spine as document-erp.
+      - value: custom
+        label: Custom
+        effect: Asks every module in decision 9. No preset.
+    default: document-erp
+    requires: []
+    conflicts: []
+    triggers:
+      - document with lines
+      - job order
+      - cost sheet
+      - commercial invoice
+      - service erp
+      - inventory
+      - general ledger
+
+  - id: http
+    question: Which HTTP framework?
+    options:
+      - value: express
+        label: Express
+        effect: Generates apps/api as Express with package create*Router adapters. Init-time only.
+      - value: nest
+        label: NestJS
+        effect: Generates apps/api as Nest with package *Module + guard adapters. Init-time only.
+    default: express
+    requires: []
+    conflicts: []
+    triggers:
+      - express
+      - nest
+      - nestjs
+      - http framework
+
+  - id: orm
+    question: Which ORM is primary (owns migrations)?
+    options:
+      - value: drizzle
+        label: Drizzle
+        effect: openDrizzle once; Drizzle stores; dialect pgsql in production, sqlite in tests.
+      - value: prisma
+        label: Prisma
+        effect: openPrisma once; Prisma fragment stores; one migrator still.
+    default: drizzle
+    requires: []
+    conflicts: []
+    triggers:
+      - drizzle
+      - prisma
+      - orm
+
+  - id: sibling
+    question: Generate the other ORM's stores as a sibling?
+    options:
+      - value: none
+        label: Primary ORM only
+        effect: One ORM in the generated app.
+      - value: other
+        label: Also generate the other ORM's stores
+        effect: >
+          Primary owns migrations. Sibling reads and writes the same tables.
+          plan --json warns with the stack-defaults one-migrator rule.
+    default: none
+    requires: []
+    conflicts: []
+    triggers:
+      - sibling orm
+      - both orms
+      - prisma adapter
+      - drizzle and prisma
+
+  - id: tenancy
+    question: How is tenant data isolated?
+    options:
+      - value: single
+        label: Single tenant
+        effect: One database schema. No tenant control routes.
+      - value: schema-per-tenant
+        label: Schema per tenant
+        effect: >
+          Adds @eristack/runtime/tenancy, control routes, per-tenant JWT audience.
+          Production storage is pgSchemaPerTenant. Adds TENANCY_BASE_DOMAIN.
+    default: single
+    requires: []
+    conflicts: []
+    triggers:
+      - multi-tenant
+      - multi tenant
+      - schema per tenant
+      - separate data per client
+      - tenant subdomain
+
+  - id: gateway
+    question: Put a Vercel gateway in front of tenant hosts?
+    options:
+      - value: none
+        label: No gateway
+        effect: Tenant is resolved from host by the API itself.
+      - value: vercel
+        label: Vercel gateway project
+        effect: Adds @eristack/runtime/tenancy/vercel for {tenant}.domain/{app}.
+    default: none
+    requires:
+      - when:
+          gateway: vercel
+        need:
+          tenancy: schema-per-tenant
+          deploy: vercel
+        reason: Gateway is only asked when tenancy is on and deploy is Vercel.
+    conflicts:
+      - when:
+          gateway: vercel
+          tenancy: single
+        reason: A Vercel tenant gateway requires schema-per-tenant isolation.
+      - when:
+          gateway: vercel
+          deploy: node
+        reason: The Vercel gateway project requires deploy target vercel.
+    triggers:
+      - vercel gateway
+      - tenant gateway
+      - tenant subdomain
+
+  - id: frontend
+    question: Ship a React web app, or API only?
+    options:
+      - value: react
+        label: React + Vite + Tailwind + shadcn (TanStack Router/Query/Form, Zustand)
+        effect: Generates apps/web and the UI packages used by list and document screens.
+      - value: api-only
+        label: API only
+        effect: Omits apps/web and UI packages. Keeps the monorepo shape.
+    default: react
+    requires: []
+    conflicts:
+      - when:
+          frontend: api-only
+          buildOrder: backseat-first
+        reason: Backseat-first needs a browser app; API-only has no apps/web.
+    triggers:
+      - react
+      - api only
+      - headless api
+      - vite
+
+  - id: buildOrder
+    question: Start from the real backend, or from a Backseat mock?
+    options:
+      - value: backend-first
+        label: Backend first
+        effect: Generates Horizon B wiring (Drizzle/Prisma + Express/Nest) immediately.
+      - value: backseat-first
+        label: Backseat-first (browser mock API, then real backend)
+        effect: Generates the Horizon A seed spine via @eristack/backseat. Phase 2 in the plan.
+    default: backend-first
+    requires:
+      - when:
+          buildOrder: backseat-first
+        need:
+          frontend: react
+        reason: Horizon A runs in the browser.
+    conflicts:
+      - when:
+          buildOrder: backseat-first
+          frontend: api-only
+        reason: Backseat-first cannot run without apps/web.
+    triggers:
+      - backseat first
+      - mockup then backend
+      - horizon a
+      - clickable prototype erp
+
+  - id: modules
+    question: Which optional modules?
+    multi: true
+    options:
+      - value: documents
+        label: Documents with lines
+        effect: Adds qups, tax, doc-number, doc-transitions, pbac, data-grid document routes.
+      - value: accounting
+        label: Accounting (financial ledger)
+        effect: Adds @eristack/business/financial-ledger on hash-chained-ledger.
+      - value: inventory
+        label: Inventory (stock movement)
+        effect: Adds @eristack/business/stock-movement. Triggers the costing follow-up.
+      - value: payments
+        label: Payments (Stripe, Xendit)
+        effect: Adds @eristack/payments/payment-manager and payment-instrument.
+      - value: messaging
+        label: Messaging (email, SMS, WhatsApp)
+        effect: Adds @eristack/messaging/comms and email-template. Side effects use the outbox.
+      - value: files
+        label: Files (storage, PDF, spreadsheet export)
+        effect: Adds file-manager, pdf-render, spreadsheet-render.
+    default: [documents]
+    requires:
+      - when:
+          modulesIncludes: inventory
+        needFollowUp: costing
+        reason: Costing method is asked only when inventory is on.
+    conflicts: []
+    triggers:
+      - document with lines
+      - fifo
+      - inventory
+      - stripe
+      - xendit
+      - send email
+      - file upload
+      - invoice pdf
+
+  - id: signIn
+    question: Any sign-in extras beyond jwt-auth?
+    multi: true
+    options:
+      - value: oauth-client
+        label: OAuth sign-in (pick providers)
+        effect: Adds @eristack/access/oauth consumer + PKCE; sessions still issue via jwt-auth.
+      - value: oauth-provider
+        label: OAuth provider for partner apps
+        effect: Adds @eristack/access/oauth/provider. User must already be logged in via jwt-auth.
+      - value: api-keys
+        label: API keys for partners
+        effect: >
+          Adds @eristack/access/api-key. Partner routes use guard order
+          rate-limit → api-key → idempotency → handler.
+    default: []
+    requires: []
+    conflicts: []
+    triggers:
+      - sign in with google
+      - oauth provider
+      - partner api
+      - api key
+      - sso login
+    followUps:
+      - id: oauthProviders
+        when:
+          signInIncludes: oauth-client
+        question: Which OAuth providers?
+        multi: true
+        options:
+          - value: google
+            label: Google
+            effect: Registers the google driver.
+          - value: microsoft
+            label: Microsoft
+            effect: Registers the microsoft driver.
+          - value: github
+            label: GitHub
+            effect: Registers the github driver.
+          - value: apple
+            label: Apple
+            effect: Registers the apple driver.
+          - value: okta
+            label: Okta
+            effect: Registers the okta driver.
+        default: [google]
+        # ASSUMPTION: the questions --json menu lists the five providers named in
+        # @eristack/access#oauth-client-core; the remaining OAUTH_PRESET_PROVIDERS stay available
+        # as free-text ids the resolver accepts if they match the catalog.
+
+  - id: authorization
+    question: Extra authorization beyond RBAC?
+    options:
+      - value: rbac
+        label: RBAC only
+        effect: Roles and permissions only. PBAC for document state is already standard.
+      - value: rbac-abac
+        label: Plus attribute policies (ABAC)
+        effect: Adds @eristack/access/abac (createAbac, adapters, POLICY_DENIED).
+    default: rbac
+    requires: []
+    conflicts: []
+    triggers:
+      - abac
+      - attribute policy
+      - assignmentPairMatch
+
+  - id: deploy
+    question: Where does this deploy?
+    options:
+      - value: vercel
+        label: Vercel + hosted Postgres
+        effect: Adds vercel.json, maxDuration notes, @eristack/runtime/vercel-adapters, memory-store guard.
+      - value: node
+        label: Any Node host
+        effect: Long-running Node process. Still Postgres in production. No Vercel gateway.
+    default: vercel
+    requires: []
+    conflicts:
+      - when:
+          deploy: node
+          gateway: vercel
+        reason: Vercel gateway requires deploy vercel.
+    triggers:
+      - vercel
+      - serverless
+      - node host
+
+  - id: project
+    question: Project name, scope, extra locales, git init, and install?
+    options:
+      - value: prompt
+        label: Ask for name, scope, extra locales, git, install
+        effect: Not architectural. Defaults locales to en+id; git init on; install on.
+    default: prompt
+    requires: []
+    conflicts: []
+    triggers:
+      - project name
+      - locales
+    fields:
+      - id: name
+        kind: string
+        required: true
+      - id: scope
+        kind: string
+        required: false
+        default: null
+      - id: extraLocales
+        kind: string[]
+        required: false
+        default: []
+        note: en and id are always generated (i18n-and-testing standard).
+      - id: gitInit
+        kind: boolean
+        default: true
+      - id: install
+        kind: boolean
+        default: true
+
+followUps:
+  - id: costing
+    parent: modules
+    when:
+      modulesIncludes: inventory
+    question: Which costing method?
+    options:
+      - value: fifo
+        label: FIFO
+        effect: valuations method fifo.
+      - value: lifo
+        label: LIFO
+        effect: valuations method lifo.
+      - value: fefo
+        label: FEFO
+        effect: valuations method fefo.
+      - value: hifo
+        label: HIFO
+        effect: valuations method hifo.
+      - value: lofo
+        label: LOFO
+        effect: valuations method lofo.
+      - value: movingAverage
+        label: Moving average
+        effect: valuations method movingAverage.
+      - value: weightedAverage
+        label: Weighted average
+        effect: valuations method weightedAverage.
+      - value: standardCost
+        label: Standard cost
+        effect: valuations method standardCost. Requires standardUnitCost on layers.
+    default: fifo
+    requires:
+      - when:
+          costing: "*"
+        need:
+          modulesIncludes: inventory
+        reason: Costing is illegal without the inventory module.
+    conflicts:
+      - when:
+          costingPresent: true
+          modulesExcludes: inventory
+        reason: Costing method requires inventory.
+    triggers:
+      - fifo
+      - lifo
+      - fefo
+      - costing
+      - inventory valuation
+
+examples:
+  - id: minimal-api-express-drizzle
+    title: Minimal API-only Express + Drizzle
+    answers:
+      archetype: custom
+      http: express
+      orm: drizzle
+      sibling: none
+      tenancy: single
+      gateway: none
+      frontend: api-only
+      buildOrder: backend-first
+      modules: [documents]
+      signIn: []
+      authorization: rbac
+      deploy: node
+      project:
+        name: minimal-api
+        scope: null
+        extraLocales: []
+        gitInit: true
+        install: true
+    expect:
+      ok: true
+      layers:
+        - base
+        - http-express
+        - orm-drizzle
+        - module-documents
+      omitted:
+        - apps/web
+        - http-nest
+        - orm-prisma
+        - tenancy
+        - gateway-vercel
+        - frontend-react
+
+  - id: full-document-erp-tenancy
+    title: Full document ERP with tenancy
+    answers:
+      archetype: document-erp
+      http: express
+      orm: drizzle
+      sibling: none
+      tenancy: schema-per-tenant
+      gateway: vercel
+      frontend: react
+      buildOrder: backend-first
+      modules: [documents, payments, files]
+      signIn: []
+      authorization: rbac
+      deploy: vercel
+      project:
+        name: acme-erp
+        scope: "@acme"
+        extraLocales: []
+        gitInit: true
+        install: true
+    expect:
+      ok: true
+      layers:
+        - base
+        - http-express
+        - orm-drizzle
+        - tenancy
+        - gateway-vercel
+        - frontend-react
+        - module-documents
+        - module-payments
+        - module-files
+        - deploy-vercel
+
+  - id: nest-prisma-sibling
+    title: Nest + Prisma primary with Drizzle sibling
+    answers:
+      archetype: document-erp
+      http: nest
+      orm: prisma
+      sibling: other
+      tenancy: single
+      gateway: none
+      frontend: react
+      buildOrder: backend-first
+      modules: [documents]
+      signIn: []
+      authorization: rbac
+      deploy: vercel
+      project:
+        name: nest-prisma-erp
+        scope: null
+        extraLocales: []
+        gitInit: true
+        install: true
+    expect:
+      ok: true
+      layers:
+        - base
+        - http-nest
+        - orm-prisma
+        - orm-drizzle-sibling
+        - frontend-react
+        - module-documents
+        - deploy-vercel
+      warnings:
+        - Primary ORM (prisma) owns migrations; drizzle sibling reads and writes the same tables.
+
+  - id: conflict-gateway-without-tenancy
+    title: Conflicting answers (gateway without tenancy)
+    answers:
+      archetype: document-erp
+      http: express
+      orm: drizzle
+      sibling: none
+      tenancy: single
+      gateway: vercel
+      frontend: react
+      buildOrder: backend-first
+      modules: [documents]
+      signIn: []
+      authorization: rbac
+      deploy: vercel
+      project:
+        name: bad-gateway
+        scope: null
+        extraLocales: []
+        gitInit: false
+        install: false
+    expect:
+      ok: false
+      code: CONSTRAINT_VIOLATED
+      reason: A Vercel tenant gateway requires schema-per-tenant isolation.

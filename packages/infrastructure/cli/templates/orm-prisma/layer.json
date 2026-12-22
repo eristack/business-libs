@@ -1,0 +1,15 @@
+{
+  "id": "orm-prisma",
+  "requires": ["base"],
+  "conflicts": ["orm-drizzle"],
+  "deps": {},
+  "scripts": {},
+  "env": ["APP_DB_DIALECT", "DATABASE_URL", "SQLITE_PATH"],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/ai-knowledge#app-wiring\npnpm exec intent load @eristack/prisma#prisma-core\npnpm exec intent load @eristack/ai-knowledge#prisma-adapters\npnpm exec intent load @eristack/schema#schema-db-prisma\npnpm exec intent load @eristack/business#doc-number-adapters\npnpm exec intent load @eristack/business#qups-line\n```"
+    }
+  ]
+}

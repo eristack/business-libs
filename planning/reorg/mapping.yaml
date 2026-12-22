@@ -1365,3 +1365,11 @@ entries:
     new: "@eristack/qa/playwright"
     status: unchanged
     tiga_used: null
+  - old: "@eristack/cli"
+    new: "@eristack/cli"
+    status: unchanged
+    tiga_used: null
+  - old: "@eristack/cli/node"
+    new: "@eristack/cli/node"
+    status: unchanged
+    tiga_used: null

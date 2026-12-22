@@ -51,10 +51,12 @@ function docHref(packageSlug: string, slug: string) {
 }
 
 export function getDocPackages() {
-  return packagesWithDocs().map((pkg) => ({
-    ...pkg,
-    pages: listDocs(pkg.slug),
-  }));
+  return packagesWithDocs()
+    .filter((pkg) => pkg.slug !== "cli")
+    .map((pkg) => ({
+      ...pkg,
+      pages: listDocs(pkg.slug),
+    }));
 }
 
 export function listDocs(packageSlug: DocPackageSlug): DocMeta[] {

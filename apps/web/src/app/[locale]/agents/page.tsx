@@ -6,7 +6,7 @@ import { Specimen } from "@/components/ui/specimen";
 import { Link } from "@/i18n/navigation";
 import { localizedMetadata } from "@/lib/seo";
 import { PASTE_PROMPT, RECOMMEND_SKILL_CMD } from "@/lib/agent-prompts";
-import { siteData } from "@/lib/site-data";
+import { libraryPackages, siteData } from "@/lib/site-data";
 
 type AgentsPageProps = {
   params: Promise<{ locale: string }>;
@@ -28,7 +28,8 @@ export default async function AgentsPage({ params }: AgentsPageProps) {
   setRequestLocale(locale);
   const t = await getTranslations("agents");
   const sections = await getTranslations("agents.sections");
-  const { skills, packages } = siteData.stats;
+  const skills = siteData.stats.skills;
+  const packages = libraryPackages().length;
 
   const entryRows = [
     {

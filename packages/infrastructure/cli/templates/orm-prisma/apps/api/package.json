@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@eristack/prisma": "catalog:",
+    "@prisma/client": "catalog:"
+  }
+}

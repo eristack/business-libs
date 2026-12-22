@@ -1,0 +1,20 @@
+// Hand-written QUPS line columns: generated Prisma fragments do not inject qupsLineColumns.
+
+model AppDocumentLine {
+  id String @id @default(uuid(7))
+  documentId String @map("document_id")
+  lineNo Int @map("line_no")
+  truth String
+  quantity String
+  quantityRatioNumerator String? @map("quantity_ratio_numerator")
+  quantityRatioDenominator String? @map("quantity_ratio_denominator")
+  currency String
+  unitPriceAmount String? @map("unit_price_amount")
+  subtotalAmount String? @map("subtotal_amount")
+  taxAmount String? @map("tax_amount")
+  netAmount String? @map("net_amount")
+  grossAmount String? @map("gross_amount")
+  taxRatePercent String? @map("tax_rate_percent")
+  taxMode String? @map("tax_mode")
+  @@map("document_lines")
+}

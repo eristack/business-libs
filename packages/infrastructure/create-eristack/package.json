@@ -1,0 +1,51 @@
+{
+  "name": "create-eristack",
+  "version": "0.0.0",
+  "description": "pnpm create eristack shim that delegates to @eristack/cli init",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/infrastructure/create-eristack"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/create-eristack",
+  "type": "module",
+  "main": "./dist/cli.cjs",
+  "module": "./dist/cli.js",
+  "bin": {
+    "create-eristack": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "create-eristack",
+    "eristack",
+    "cli",
+    "erp",
+    "scaffold"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../../tooling/lib/chmod-bins.mjs dist/cli.js",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@eristack/cli": "workspace:*",
+    "@types/node": "^22.15.29",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@eristack/cli": "workspace:*"
+  }
+}

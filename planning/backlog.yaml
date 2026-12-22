@@ -6,6 +6,68 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: valuations-layer-table-pk
+    kind: bug
+    priority: 1
+    status: open
+    package: "@eristack/business"
+    title: valuations val_cost_layers.id has no primary key; unitCostAmount is nullable numeric
+    notes: Found by the CLI inventory run. Add the PK and NOT NULL via the schema-first definition (schema/*.schema.ts), regenerate Drizzle and Prisma fragments, add a Postgres parity test. Also - stock-movement allows negative on-hand (apps must check the snapshot; consider an opt-in guard) and valuations over-issue throws a plain Error (use a typed error the HTTP layer can map to the 409 envelope).
+
+  - id: jwt-auth-client-live-fetch
+    kind: improvement
+    priority: 3
+    status: open
+    package: "@eristack/access"
+    title: createJwtAuthClient captures fetch at construction, so a later window.fetch shim (Backseat) misses login
+    notes: Found by the CLI Backseat-first run; the template passes a live fetch. Accept a fetch getter or read globalThis.fetch at call time.
+
+  - id: react-dist-missing-react-import
+    kind: bug
+    priority: 1
+    status: open
+    package: "@eristack/access"
+    title: "@eristack/access/jwt-auth/react (and @eristack/business/doc-number/react) dist calls React.createElement without importing React"
+    notes: Found by the CLI React run. Any consumer without a React global gets ReferenceError at render; the generated app works only because Vite injects React. Fix the tsup/tsconfig jsx setting (automatic runtime) in the packages that ship .tsx, rebuild, add a render test that imports from dist. Check every package with a /react subpath.
+
+  - id: nest-adapter-gaps
+    kind: bug
+    priority: 2
+    status: open
+    title: Nest adapters need work before a generated Nest app can use them directly (found by CLI run 7)
+    notes: RbacModule and HealthModule only have forRoot (no registerAsync); idempotency Nest is interceptor-only and its constructor has no @Inject; RbacGuard injects Reflector but RbacModule.forRoot does not provide it; JwtAuth Nest has no /auth/register; Health Nest mounts /ready (CLI aliases /health/live and /health/ready); resolveDomainError maps DocumentVersionConflictError by name so an app's own ConflictVersionError is not mapped to 409. The CLI template wraps all of these (AppRbacGuard, AppIdempotencyInterceptor); move the wrappers into the libraries and drop them from the template. Also --link-workspace loads a second Nest copy so Reflector tokens diverge (matrix-only).
+
+  - id: prisma-adapter-gaps
+    kind: bug
+    priority: 2
+    status: open
+    title: Prisma adapter typing and prefix gaps (found by CLI run 8)
+    notes: Prisma 7 $transaction overloads are not assignable to PrismaClientLike; generated delegates are not assignable to the structural store clients; Prisma fragments ignore a Drizzle {prefix} unless table names are {prefix}_users; SQLite ISO timestamps are String while some store types allow Date; openPrisma does not migrate (document it). Postgres URLs without a username fail with P1010 unless PGUSER or USER is set (template sets it).
+
+  - id: qups-line-columns-dialect-types
+    kind: bug
+    priority: 2
+    status: open
+    package: "@eristack/business"
+    title: qupsLineColumns published d.ts is a dialect union, so a generated app fails typecheck when it spreads it into a table
+    notes: Found by the CLI smoke test (run 3), which hand-writes the QUPS columns as a workaround. Fix the return type per dialect (overloads or a generic), then drop the workaround in the CLI orm-drizzle template.
+
+  - id: sqlite-async-transaction
+    kind: improvement
+    priority: 3
+    status: open
+    package: "@eristack/drizzle"
+    title: Document how to run a transaction on better-sqlite3 (async db.transaction is rejected) in the app-wiring guide
+    notes: CLI template uses BEGIN/COMMIT for SQLite tests; Postgres uses db.transaction.
+
+  - id: tiga-library-extractions
+    kind: improvement
+    priority: 2
+    status: open
+    title: Extract the reuse-5 candidates found in tiga-sekawan-erp (child-delta, atomic doc-number incrementer, conditionalGet, register URL sync, versioned commit queue, locale decimal draft)
+    detail: items/tiga-library-candidates.md
+    notes: Survey of 2026-12-22. Ranked by reuse over effort; the file lists what stays app-owned and the risks. Money helpers must stay string/BigInt (two candidates use Number today).
+
   - id: http-409-contract-test
     kind: improvement
     priority: 2

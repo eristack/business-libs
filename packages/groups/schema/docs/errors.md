@@ -27,3 +27,17 @@ All errors use `SchemaDefinitionError` with `code`, `message`, and `path`.
 | `INVALID_TEMPLATE_PLACEHOLDER` | `{foo}` other than `{prefix}` / `{table}` | Fix template |
 | `BOTH_TABLE_SET_NAMING_MODES` | Both `prefix` and `tableNameParam` | Use one naming mode |
 | `MISSING_TABLE_SET_NAMING_MODE` | Neither naming mode on a set | Add `prefix` or `tableNameParam` |
+| `INVALID_REFERENCE` | Reference not `"table.column"` / `"area.table.column"` | Fix the target string |
+| `INVALID_REFERENTIAL_ACTION` | `onDelete` / `onUpdate` not one of the five actions | Use `no action`, `cascade`, `set null`, `restrict`, `set default` |
+| `UNKNOWN_REFERENCE_TABLE` | Target table or table set not found | Use a table-set key; list the other set in the same config |
+| `UNKNOWN_REFERENCE_COLUMN` | Target column not on the target table | Use a property name |
+| `REFERENCE_COLUMN_COUNT_MISMATCH` | Different number of local and referenced columns | Match the counts |
+| `REFERENCE_TYPE_MISMATCH` | Local and target column kind (or timestamp mode) differ | Make the types equal |
+| `REFERENCE_TARGET_NOT_UNIQUE` | Target columns are not the PK, a unique column or a unique index | Reference a key, or add a unique index |
+| `SET_NULL_ON_NON_NULLABLE` | `"set null"` on a column that is not nullable | `.nullable()` or another action |
+| `DUPLICATE_CONSTRAINT_NAME` | Two foreign keys (or a foreign key and an index) share a name | Rename one |
+| `CROSS_SET_REFERENCE_UNSUPPORTED` | Cross-set reference where a set is not `fixedNames`, or a `tableNameParam` set references another table | Use `fixedNames: true` on both sets |
+| `CIRCULAR_SET_REFERENCE` | Two table sets reference each other | Merge them into one set |
+| `INVALID_INDEX_ENTRY` | Index entry without a column or expression, or an empty index | Give each entry a column or `{ expression }` |
+| `MYSQL_PARTIAL_INDEX_UNSUPPORTED` | `where` index generated for the `mysql` dialect | Drop `mysql` from `dialects` or the `where` |
+| `MYSQL_EXPRESSION_INDEX_UNSUPPORTED` | Expression index generated for the `mysql` dialect | Drop `mysql` from `dialects` or the expression |

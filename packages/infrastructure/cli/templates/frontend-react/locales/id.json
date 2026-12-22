@@ -1,0 +1,21 @@
+{
+  "app.title": "ERP",
+  "auth.login": "Masuk",
+  "auth.password": "Kata sandi",
+  "auth.register": "Daftar",
+  "auth.username": "Nama pengguna",
+  "document.conflictVersion": "Dokumen ini sudah diubah orang lain.",
+  "document.create": "Buat dokumen",
+  "document.currency": "Mata uang",
+  "document.customer": "Pelanggan",
+  "document.lines": "Baris",
+  "document.list": "Dokumen",
+  "document.new": "Dokumen baru",
+  "document.policyDenied": "Tindakan ini tidak diizinkan untuk status saat ini.",
+  "document.quantity": "Kuantitas",
+  "document.status": "Status",
+  "document.submit": "Kirim",
+  "document.unitPrice": "Harga satuan",
+  "locale.en": "Inggris",
+  "locale.id": "Indonesia"
+}

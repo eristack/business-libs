@@ -1,0 +1,9 @@
+{
+  "id": "deploy-node",
+  "requires": ["base"],
+  "conflicts": ["deploy-vercel"],
+  "deps": {},
+  "scripts": {},
+  "env": ["PORT"],
+  "patches": []
+}

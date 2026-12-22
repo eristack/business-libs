@@ -1,0 +1,126 @@
+{
+  "id": "module-payments",
+  "requires": [
+    "module-documents",
+    "http-express",
+    "orm-drizzle"
+  ],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [
+    "PAYMENTS_WEBHOOK_SECRET"
+  ],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/payments#payment-manager-core\npnpm exec intent load @eristack/payments#payment-manager-adapters\npnpm exec intent load @eristack/primitives#payment-instrument-core\npnpm exec intent load @eristack/primitives#money-ledger\npnpm exec intent load @eristack/runtime#idempotency-adapters\npnpm exec intent load @eristack/ai-knowledge#idempotency-and-outbox\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-imports",
+      "insert": "import { bootPayments, registerPaymentsRoutes, registerPaymentsWebhook } from \"./payments-http.js\";"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-boot",
+      "insert": "  const payments = bootPayments({ db, dialect, epoch });"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-middleware",
+      "insert": "  registerPaymentsWebhook(app, { db, ...payments });"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:document-get",
+      "insert": "    Object.assign(body, await payments.paymentView(String(row.id), lines));"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes",
+      "insert": "  registerPaymentsRoutes(app, { db, rbac, requireAuth, idempotencyGuard, paymentManager: payments.paymentManager, paymentView: payments.paymentView });"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { uniqueIndex as pgUniqueIndex } from \"drizzle-orm/pg-core\";\nimport { uniqueIndex as sqliteUniqueIndex } from \"drizzle-orm/sqlite-core\";\nimport { createPaymentManagerTables } from \"@eristack/payments/payment-manager/drizzle\";"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-factories",
+      "insert": "function createSqliteDocumentSettlements() {\n  return sqliteTable(\n    \"document_settlements\",\n    {\n      id: entityIdColumn(\"sqlite\", \"id\").primaryKey(),\n      documentId: sqliteText(\"document_id\").notNull(),\n      intentId: sqliteText(\"intent_id\").notNull(),\n      currency: sqliteText(\"currency\").notNull(),\n      amount: sqliteText(\"amount\").notNull(),\n      createdAt: sqliteText(\"created_at\").notNull(),\n    },\n    (table) => [sqliteUniqueIndex(\"document_settlements_intent_uq\").on(table.intentId)],\n  );\n}\n\nfunction createPgsqlDocumentSettlements() {\n  return pgTable(\n    \"document_settlements\",\n    {\n      id: entityIdColumn(\"pgsql\", \"id\").primaryKey(),\n      documentId: pgText(\"document_id\").notNull(),\n      intentId: pgText(\"intent_id\").notNull(),\n      currency: pgText(\"currency\").notNull(),\n      amount: pgText(\"amount\").notNull(),\n      createdAt: pgText(\"created_at\").notNull(),\n    },\n    (table) => [pgUniqueIndex(\"document_settlements_intent_uq\").on(table.intentId)],\n  );\n}"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const paymentManager = createPaymentManagerTables(\"sqlite\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-fields",
+      "insert": "    documentSettlements: createSqliteDocumentSettlements(),\n    paymentManager,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-extra",
+      "insert": "    paymentIntents: paymentManager.paymentIntents,\n    gatewayEvents: paymentManager.gatewayEvents,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const paymentManager = createPaymentManagerTables(\"pgsql\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-fields",
+      "insert": "    documentSettlements: createPgsqlDocumentSettlements(),\n    paymentManager,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-extra",
+      "insert": "    paymentIntents: paymentManager.paymentIntents,\n    gatewayEvents: paymentManager.gatewayEvents, // pgsql"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const documentSettlements =\n  runtimeSchema.documentSettlements as typeof sqliteSchema.documentSettlements;\nexport const paymentManagerTables =\n  runtimeSchema.paymentManager as typeof sqliteSchema.paymentManager;\nexport const paymentIntents = paymentManagerTables.paymentIntents;\nexport const gatewayEvents = paymentManagerTables.gatewayEvents;"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  documentSettlements,\n  paymentIntents,\n  gatewayEvents,"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export {\n  documentSettlements,\n  paymentManagerTables,\n} from \"./schema.js\";\nexport {\n  findSettlementByIntentId,\n  insertDocumentSettlement,\n  listDocumentSettlements,\n} from \"./payments.js\";"
+    },
+    {
+      "file": "packages/domain/src/index.ts",
+      "marker": "// @eristack:domain-exports",
+      "insert": "export {\n  DocumentNotSettleableError,\n  OverSettlementError,\n  UnknownSettlementCurrencyError,\n  assertPublishedForSettlement,\n  assertSettlementFits,\n  documentPaymentSnapshot,\n  outstandingByCurrency,\n  parsePaymentAmount,\n  paymentStatusFromOutstanding,\n  settledByCurrency,\n} from \"./payments.js\";\nexport type { CurrencyAmount, PaymentStatus, SettlementAmount } from \"./payments.js\";"
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-imports",
+      "insert": "import {\n  IdempotencyConflictError,\n  InvalidPaymentInputError,\n  PaymentIntentNotFoundError,\n  UnknownGatewayError,\n  WebhookVerificationError,\n} from \"@eristack/payments/payment-manager\";\nimport {\n  DocumentNotSettleableError,\n  OverSettlementError,\n  UnknownSettlementCurrencyError,\n} from \"@{{project.name}}/domain\";"
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-maps",
+      "insert": "if (error instanceof DocumentNotSettleableError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }\n  if (error instanceof OverSettlementError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }\n  if (error instanceof UnknownSettlementCurrencyError) {\n    sendError(res, 400, error.code, error.message);\n    return true;\n  }\n  if (error instanceof WebhookVerificationError) {\n    sendError(res, 401, error.code, error.message);\n    return true;\n  }\n  if (error instanceof PaymentIntentNotFoundError) {\n    sendError(res, 404, error.code, error.message);\n    return true;\n  }\n  if (error instanceof UnknownGatewayError) {\n    sendError(res, 400, error.code, error.message);\n    return true;\n  }\n  if (error instanceof InvalidPaymentInputError) {\n    sendError(res, 400, error.code, error.message);\n    return true;\n  }\n  if (error instanceof IdempotencyConflictError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }"
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"payment_manager_payment_intents\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"gateway\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\t\"amount_json\" text NOT NULL,\n\t\"gateway_intent_id\" text,\n\t\"client_secret\" text,\n\t\"metadata_json\" text,\n\t\"owner_id\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"payment_manager_intent_idem_uq\" ON \"payment_manager_payment_intents\" USING btree (\"gateway\",\"idempotency_key\");--> statement-breakpoint\nCREATE TABLE \"payment_manager_gateway_events\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"gateway\" text NOT NULL,\n\t\"event_type\" text NOT NULL,\n\t\"gateway_event_id\" text,\n\t\"payload_json\" text NOT NULL,\n\t\"intent_id\" text,\n\t\"received_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"payment_manager_gateway_evt_uq\" ON \"payment_manager_gateway_events\" USING btree (\"gateway\",\"gateway_event_id\");--> statement-breakpoint\nCREATE TABLE \"document_settlements\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"document_id\" text NOT NULL,\n\t\"intent_id\" text NOT NULL,\n\t\"currency\" text NOT NULL,\n\t\"amount\" text NOT NULL,\n\t\"created_at\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"document_settlements_intent_uq\" ON \"document_settlements\" USING btree (\"intent_id\");"
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `payment_manager_payment_intents` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`status` text NOT NULL,\n\t`gateway` text NOT NULL,\n\t`idempotency_key` text NOT NULL,\n\t`amount_json` text NOT NULL,\n\t`gateway_intent_id` text,\n\t`client_secret` text,\n\t`metadata_json` text,\n\t`owner_id` text,\n\t`created_at` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `payment_manager_intent_idem_uq` ON `payment_manager_payment_intents` (`gateway`,`idempotency_key`);--> statement-breakpoint\nCREATE TABLE `payment_manager_gateway_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`gateway` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`gateway_event_id` text,\n\t`payload_json` text NOT NULL,\n\t`intent_id` text,\n\t`received_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `payment_manager_gateway_evt_uq` ON `payment_manager_gateway_events` (`gateway`,`gateway_event_id`);--> statement-breakpoint\nCREATE TABLE `document_settlements` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`document_id` text NOT NULL,\n\t`intent_id` text NOT NULL,\n\t`currency` text NOT NULL,\n\t`amount` text NOT NULL,\n\t`created_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `document_settlements_intent_uq` ON `document_settlements` (`intent_id`);"
+    }
+  ]
+}

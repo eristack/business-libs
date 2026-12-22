@@ -1,0 +1,80 @@
+{
+  "name": "@eristack/cli",
+  "version": "0.0.0",
+  "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eristack/business-libs.git",
+    "directory": "packages/infrastructure/cli"
+  },
+  "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/cli",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "eristack": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "require": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "skills",
+    "standards",
+    "templates",
+    "catalog.json",
+    "LICENSE"
+  ],
+  "keywords": [
+    "tanstack-intent",
+    "cli",
+    "erp",
+    "scaffold",
+    "eristack"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node ../../../tooling/lib/chmod-bins.mjs dist/cli.js",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:smoke": "ERISTACK_CLI_SMOKE=1 vitest run tests/generated-app.smoke.test.ts",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@tanstack/intent": "^0.5.7",
+    "@types/node": "^22.15.29",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "^2.8.0"
+  }
+}

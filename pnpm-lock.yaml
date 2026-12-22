@@ -46,6 +46,9 @@ importers:
       '@eristack/business':
         specifier: workspace:*
         version: link:packages/groups/business
+      '@eristack/cli':
+        specifier: workspace:*
+        version: link:packages/infrastructure/cli
       '@eristack/drizzle':
         specifier: workspace:*
         version: link:packages/groups/drizzle
@@ -182,6 +185,9 @@ importers:
         specifier: ^5.2.0
         version: 5.2.0
     devDependencies:
+      '@eristack/schema':
+        specifier: workspace:*
+        version: link:../../packages/groups/schema
       '@eslint/eslintrc':
         specifier: ^3.3.7
         version: 3.3.7
@@ -1069,6 +1075,47 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/infrastructure/cli:
+    dependencies:
+      yaml:
+        specifier: ^2.8.0
+        version: 2.9.1
+    devDependencies:
+      '@tanstack/intent':
+        specifier: ^0.5.7
+        version: 0.5.7
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      tsup:
+        specifier: 'catalog:'
+        version: 9.0.0(@swc/core@1.16.31(@swc/helpers@0.5.24))(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+
+  packages/infrastructure/create-eristack:
+    dependencies:
+      '@eristack/cli':
+        specifier: workspace:*
+        version: link:../cli
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      tsup:
+        specifier: 'catalog:'
+        version: 9.0.0(@swc/core@1.16.31(@swc/helpers@0.5.24))(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.1)(jsdom@26.1.0)(vite@8.2.1(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   packages/infrastructure/local-monorepo-versioning:
     devDependencies:

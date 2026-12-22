@@ -1,0 +1,186 @@
+{
+  "id": "oauth-client",
+  "requires": [
+    "base"
+  ],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [
+    "OAUTH_REDIRECT_URI",
+    "OAUTH_USE_MEMORY_IDP",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET"
+  ],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/access#oauth-client-core\n```"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createOAuthTables, createPgsqlOauthIdentities, createSqliteOauthIdentities } from \"./oauth-tables.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const oauth = createOAuthTables(\"sqlite\");\n  const oauthIdentities = createSqliteOauthIdentities();",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-extra",
+      "insert": "    oauth,\n    oauthPendingLogins: oauth.pendingLogins,\n    oauthIdentities,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const oauth = createOAuthTables(\"pgsql\");\n  const oauthIdentities = createPgsqlOauthIdentities();",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-extra",
+      "insert": "    oauth,\n    oauthPendingLogins: oauth.pendingLogins,\n    oauthIdentities,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const oauth = runtimeSchema.oauth as typeof sqliteSchema.oauth;\nexport const oauthPendingLogins =\n  runtimeSchema.oauthPendingLogins as typeof sqliteSchema.oauthPendingLogins;\nexport const oauthIdentities =\n  runtimeSchema.oauthIdentities as typeof sqliteSchema.oauthIdentities;",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  oauth,\n  oauthPendingLogins,\n  oauthIdentities,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { oauth, oauthIdentities, oauthPendingLogins } from \"./schema.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `oauth_pending_logins` (\n\t`state` text PRIMARY KEY NOT NULL,\n\t`provider` text NOT NULL,\n\t`code_verifier` text NOT NULL,\n\t`redirect_uri` text NOT NULL,\n\t`scopes` text,\n\t`metadata_json` text,\n\t`created_at` text NOT NULL,\n\t`expires_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `oauth_identities` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`provider` text NOT NULL,\n\t`subject` text NOT NULL,\n\t`user_id` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `oauth_identities_provider_subject_uidx` ON `oauth_identities` (`provider`,`subject`);",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"oauth_pending_logins\" (\n\t\"state\" text PRIMARY KEY NOT NULL,\n\t\"provider\" text NOT NULL,\n\t\"code_verifier\" text NOT NULL,\n\t\"redirect_uri\" text NOT NULL,\n\t\"scopes\" text,\n\t\"metadata_json\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"expires_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"oauth_identities\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"provider\" text NOT NULL,\n\t\"subject\" text NOT NULL,\n\t\"user_id\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"oauth_identities_provider_subject_uidx\" ON \"oauth_identities\" USING btree (\"provider\",\"subject\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { registerOAuthRoutes } from \"./oauth-http.js\";",
+      "when": {
+        "http": "express"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerOAuthRoutes(app, () => ({ db, dialect, jwtAuth, rbac }));",
+      "when": {
+        "http": "express",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerOAuthRoutes(app, (req) => {\n    const ctx = ctxOf(req);\n    return { db: ctx.db, dialect, jwtAuth: ctx.jwtAuth, rbac: ctx.rbac };\n  });",
+      "when": {
+        "http": "express",
+        "orm": "drizzle",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerOAuthRoutes(app, () => ({ prisma, jwtAuth, rbac }));",
+      "when": {
+        "http": "express",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";\nimport { RBAC } from \"@eristack/access/rbac/nest\";\nimport { registerOAuthRoutes } from \"./oauth-http.js\";\nimport { APP_DATABASE } from \"./tokens.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  {\n    const boot = app.get(APP_DATABASE);\n    registerOAuthRoutes(app.getHttpAdapter().getInstance(), () => ({\n      db: boot.db,\n      dialect: boot.dialect,\n      jwtAuth: app.get(JWT_AUTH),\n      rbac: app.get(RBAC),\n    }));\n  }",
+      "when": {
+        "http": "nest",
+        "orm": "drizzle",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  {\n    const boot = app.get(APP_DATABASE);\n    registerOAuthRoutes(app.getHttpAdapter().getInstance(), () => ({\n      prisma: boot.prisma,\n      jwtAuth: app.get(JWT_AUTH),\n      rbac: app.get(RBAC),\n    }));\n  }",
+      "when": {
+        "http": "nest",
+        "orm": "prisma"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { registerOAuthRoutes } from \"./oauth-http.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:http-middleware",
+      "insert": "  registerOAuthRoutes(app.getHttpAdapter().getInstance(), (req) => {\n    const ctx = tenantOf(req);\n    return { db: ctx.db, dialect: tenancy.dialect, jwtAuth: ctx.jwtAuth, rbac: ctx.rbac };\n  });",
+      "when": {
+        "http": "nest",
+        "orm": "drizzle",
+        "tenancy": "schema-per-tenant"
+      }
+    }
+  ]
+}

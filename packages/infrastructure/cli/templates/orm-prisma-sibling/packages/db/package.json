@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "schema:sync": "node scripts/prepare-prisma.mjs --sync-only",
+    "schema:check": "eristack-schema check && node scripts/prepare-prisma.mjs --sync-only",
+    "prisma:prepare": "node scripts/prepare-prisma.mjs",
+    "typecheck": "node scripts/prepare-prisma.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@eristack/prisma": "catalog:",
+    "@prisma/adapter-better-sqlite3": "catalog:",
+    "@prisma/adapter-pg": "catalog:",
+    "@prisma/client": "catalog:"
+  },
+  "devDependencies": {
+    "prisma": "catalog:"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "module-accounting",
+  "requires": [
+    "module-documents",
+    "http-express",
+    "orm-drizzle"
+  ],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/business#financial-ledger-core\npnpm exec intent load @eristack/business#financial-ledger-adapters\npnpm exec intent load @eristack/business#hash-chained-ledger-core\npnpm exec intent load @eristack/business#hash-chained-ledger-adapters\npnpm exec intent load @eristack/primitives#fiscal-calendar-core\npnpm exec intent load @eristack/ai-knowledge#ledger-first\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-imports",
+      "insert": "import { bootAccounting, registerAccountingRoutes } from \"./accounting-http.js\";"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-boot",
+      "insert": "  const financialLedger = await bootAccounting(db);"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes",
+      "insert": "  registerAccountingRoutes(app, { db, dialect, rbac, requireAuth, idempotencyGuard, epoch, financialLedger });"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createHashChainedLedgerTables } from \"@eristack/business/financial-ledger/drizzle\";"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-factories",
+      "insert": "function createSqliteGlAccounts() {\n  return sqliteTable(\"gl_accounts\", {\n    id: sqliteText(\"id\").primaryKey(),\n    name: sqliteText(\"name\").notNull(),\n    type: sqliteText(\"type\").notNull(),\n  });\n}\n\nfunction createPgsqlGlAccounts() {\n  return pgTable(\"gl_accounts\", {\n    id: pgText(\"id\").primaryKey(),\n    name: pgText(\"name\").notNull(),\n    type: pgText(\"type\").notNull(),\n  });\n}\n\nfunction createSqliteFiscalPeriods() {\n  return sqliteTable(\"fiscal_periods\", {\n    id: sqliteText(\"id\").primaryKey(),\n    calendarId: sqliteText(\"calendar_id\").notNull(),\n    timezone: sqliteText(\"timezone\").notNull(),\n    fiscalYear: sqliteInteger(\"fiscal_year\").notNull(),\n    periodNumber: sqliteInteger(\"period_number\").notNull(),\n    start: sqliteText(\"start\").notNull(),\n    end: sqliteText(\"end\").notNull(),\n    status: sqliteText(\"status\").notNull(),\n  });\n}\n\nfunction createPgsqlFiscalPeriods() {\n  return pgTable(\"fiscal_periods\", {\n    id: pgText(\"id\").primaryKey(),\n    calendarId: pgText(\"calendar_id\").notNull(),\n    timezone: pgText(\"timezone\").notNull(),\n    fiscalYear: pgInteger(\"fiscal_year\").notNull(),\n    periodNumber: pgInteger(\"period_number\").notNull(),\n    start: pgText(\"start\").notNull(),\n    end: pgText(\"end\").notNull(),\n    status: pgText(\"status\").notNull(),\n  });\n}\n\nfunction createSqliteDocumentLedgerPosts() {\n  return sqliteTable(\"document_ledger_posts\", {\n    documentId: sqliteText(\"document_id\").primaryKey(),\n    postingDate: sqliteText(\"posting_date\").notNull(),\n    postedAt: sqliteText(\"posted_at\").notNull(),\n  });\n}\n\nfunction createPgsqlDocumentLedgerPosts() {\n  return pgTable(\"document_ledger_posts\", {\n    documentId: pgText(\"document_id\").primaryKey(),\n    postingDate: pgText(\"posting_date\").notNull(),\n    postedAt: pgText(\"posted_at\").notNull(),\n  });\n}"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const ledger = createHashChainedLedgerTables(\"sqlite\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-fields",
+      "insert": "    glAccounts: createSqliteGlAccounts(),\n    fiscalPeriods: createSqliteFiscalPeriods(),\n    documentLedgerPosts: createSqliteDocumentLedgerPosts(),\n    ledger,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-extra",
+      "insert": "    ledgerEntries: ledger.entries,\n    ledgerSnapshots: ledger.snapshots,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const ledger = createHashChainedLedgerTables(\"pgsql\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-fields",
+      "insert": "    glAccounts: createPgsqlGlAccounts(),\n    fiscalPeriods: createPgsqlFiscalPeriods(),\n    documentLedgerPosts: createPgsqlDocumentLedgerPosts(),\n    ledger,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-extra",
+      "insert": "    ledgerEntries: ledger.entries,\n    ledgerSnapshots: ledger.snapshots, // pgsql"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const glAccounts = runtimeSchema.glAccounts as typeof sqliteSchema.glAccounts;\nexport const fiscalPeriods =\n  runtimeSchema.fiscalPeriods as typeof sqliteSchema.fiscalPeriods;\nexport const documentLedgerPosts =\n  runtimeSchema.documentLedgerPosts as typeof sqliteSchema.documentLedgerPosts;\nexport const ledgerTables = runtimeSchema.ledger as typeof sqliteSchema.ledger;\nexport const ledgerEntries = ledgerTables.entries;\nexport const ledgerSnapshots = ledgerTables.snapshots;"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  glAccounts,\n  fiscalPeriods,\n  documentLedgerPosts,\n  ledgerEntries,\n  ledgerSnapshots,"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export {\n  documentLedgerPosts,\n  fiscalPeriods,\n  glAccounts,\n  ledgerTables,\n} from \"./schema.js\";\nexport {\n  ensureAccountingSeed,\n  findDocumentPost,\n  insertDocumentPost,\n  listChartAccounts,\n  loadFiscalCalendar,\n} from \"./accounting.js\";"
+    },
+    {
+      "file": "packages/domain/src/index.ts",
+      "marker": "// @eristack:domain-exports",
+      "insert": "export {\n  AR_ACCOUNT_ID,\n  CLOSED_FISCAL_YEAR,\n  DEFAULT_CHART,\n  DocumentAlreadyPostedError,\n  DocumentNotPublishedError,\n  FISCAL_CALENDAR_ID,\n  FISCAL_TIMEZONE,\n  REVENUE_ACCOUNT_ID,\n  assertPostingPeriodOpen,\n  assertPublished,\n  invoicePostingPairs,\n  totalsByCurrency,\n} from \"./accounting.js\";\nexport type { ChartAccount, PostableLine } from \"./accounting.js\";"
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-imports",
+      "insert": "import {\n  FiscalCalendarError,\n  PeriodMissingError,\n} from \"@eristack/primitives/fiscal-calendar\";\nimport {\n  DocumentAlreadyPostedError,\n  DocumentNotPublishedError,\n} from \"@{{project.name}}/domain\";"
+    },
+    {
+      "file": "apps/api/src/errors.ts",
+      "marker": "// @eristack:error-maps",
+      "insert": "if (error instanceof DocumentNotPublishedError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }\n  if (error instanceof DocumentAlreadyPostedError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }\n  if (error instanceof PeriodMissingError) {\n    sendError(res, 409, error.code, error.message);\n    return true;\n  }\n  if (error instanceof FiscalCalendarError) {\n    sendError(res, 409, \"PERIOD_CLOSED\", error.message);\n    return true;\n  }"
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"gl_accounts\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"type\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"fiscal_periods\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"calendar_id\" text NOT NULL,\n\t\"timezone\" text NOT NULL,\n\t\"fiscal_year\" integer NOT NULL,\n\t\"period_number\" integer NOT NULL,\n\t\"start\" text NOT NULL,\n\t\"end\" text NOT NULL,\n\t\"status\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"document_ledger_posts\" (\n\t\"document_id\" text PRIMARY KEY NOT NULL,\n\t\"posting_date\" text NOT NULL,\n\t\"posted_at\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"hcl_entries\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"chain_id\" text NOT NULL,\n\t\"sequence\" integer NOT NULL,\n\t\"opening_balance\" text NOT NULL,\n\t\"in_amount\" text NOT NULL,\n\t\"out_amount\" text NOT NULL,\n\t\"adjustment\" text NOT NULL,\n\t\"closing_balance\" text NOT NULL,\n\t\"entry_type\" text NOT NULL,\n\t\"entry_type_id\" text NOT NULL,\n\t\"occurred_at\" text NOT NULL,\n\t\"prev_hash\" text,\n\t\"entry_hash\" text NOT NULL,\n\t\"meta_json\" text,\n\t\"idempotency_key\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"hcl_snapshots\" (\n\t\"chain_id\" text PRIMARY KEY NOT NULL,\n\t\"sequence\" integer NOT NULL,\n\t\"balance\" text NOT NULL,\n\t\"entry_hash\" text NOT NULL,\n\t\"updated_at\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"hcl_entries_chain_seq_uq\" ON \"hcl_entries\" USING btree (\"chain_id\",\"sequence\");--> statement-breakpoint\nCREATE UNIQUE INDEX \"hcl_entries_idem_uq\" ON \"hcl_entries\" USING btree (\"chain_id\",\"idempotency_key\");"
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `gl_accounts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`name` text NOT NULL,\n\t`type` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `fiscal_periods` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`calendar_id` text NOT NULL,\n\t`timezone` text NOT NULL,\n\t`fiscal_year` integer NOT NULL,\n\t`period_number` integer NOT NULL,\n\t`start` text NOT NULL,\n\t`end` text NOT NULL,\n\t`status` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `document_ledger_posts` (\n\t`document_id` text PRIMARY KEY NOT NULL,\n\t`posting_date` text NOT NULL,\n\t`posted_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `hcl_entries` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`chain_id` text NOT NULL,\n\t`sequence` integer NOT NULL,\n\t`opening_balance` text NOT NULL,\n\t`in_amount` text NOT NULL,\n\t`out_amount` text NOT NULL,\n\t`adjustment` text NOT NULL,\n\t`closing_balance` text NOT NULL,\n\t`entry_type` text NOT NULL,\n\t`entry_type_id` text NOT NULL,\n\t`occurred_at` text NOT NULL,\n\t`prev_hash` text,\n\t`entry_hash` text NOT NULL,\n\t`meta_json` text,\n\t`idempotency_key` text\n);\n--> statement-breakpoint\nCREATE TABLE `hcl_snapshots` (\n\t`chain_id` text PRIMARY KEY NOT NULL,\n\t`sequence` integer NOT NULL,\n\t`balance` text NOT NULL,\n\t`entry_hash` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `hcl_entries_chain_seq_uq` ON `hcl_entries` (`chain_id`,`sequence`);--> statement-breakpoint\nCREATE UNIQUE INDEX `hcl_entries_idem_uq` ON `hcl_entries` (`chain_id`,`idempotency_key`);"
+    }
+  ]
+}

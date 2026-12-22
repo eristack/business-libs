@@ -5,6 +5,29 @@ import type { Recipe } from "../types.js";
 
 export const recipes = [
   {
+    "id": "new-erp-app",
+    "title": "Start a new Eristack ERP",
+    "priority": 5,
+    "triggers": [
+      "new erp",
+      "start an erp",
+      "scaffold erp",
+      "create eristack",
+      "new eristack app",
+      "start an eristack erp"
+    ],
+    "rationale": "Generate the standard ERP with @eristack/cli: eristack questions --json, match the user's words to answers, eristack plan, then eristack init. On a TTY, init without --answers asks the offered questions. pnpm create eristack delegates to the same init. Load @eristack/cli#cli-init.",
+    "packages": [
+      {
+        "name": "@eristack/cli",
+        "skills": [
+          "cli-init"
+        ],
+        "role": "primary"
+      }
+    ]
+  },
+  {
     "id": "money-amounts",
     "title": "Prices, tax, discounts, and totals",
     "priority": 10,
@@ -1067,9 +1090,12 @@ export const recipes = [
       "definetableset",
       "schema-first table",
       "table code generator",
-      "generate prisma fragment"
+      "generate prisma fragment",
+      "foreign key",
+      "table relations",
+      "references ondelete"
     ],
-    "rationale": "defineTable in schema/*.schema.ts, eristack-schema.config.ts, generate + commit Drizzle and Prisma outputs; check --workspace and Postgres parity in CI. Do not hand-edit generated files. Load @eristack/schema#schema-core and @eristack/ai-knowledge#schema-first-tables.",
+    "rationale": "defineTable in schema/*.schema.ts, eristack-schema.config.ts, generate + commit Drizzle and Prisma outputs (foreign keys, relations, index shapes included; fixedNames sets for app tables); check --workspace and Postgres parity in CI. Migrations come from drizzle-kit / prisma migrate. Do not hand-edit generated files. Load @eristack/schema#schema-core and @eristack/ai-knowledge#schema-first-tables.",
     "canonicalSkills": [
       "@eristack/ai-knowledge#schema-first-tables"
     ],

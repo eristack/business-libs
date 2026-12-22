@@ -1,0 +1,15 @@
+{
+  "id": "orm-drizzle-sibling",
+  "requires": ["orm-prisma"],
+  "conflicts": ["orm-drizzle"],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/drizzle#drizzle-core\n```"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "module-messaging",
+  "requires": [
+    "module-documents",
+    "http-express",
+    "orm-drizzle"
+  ],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/messaging#comms-core\npnpm exec intent load @eristack/messaging#comms-adapters\npnpm exec intent load @eristack/messaging#email-template-core\npnpm exec intent load @eristack/runtime#outbox-core\npnpm exec intent load @eristack/ai-knowledge#idempotency-and-outbox\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-imports",
+      "insert": "import { bootMessaging, enqueuePublishedDocumentEmail, registerMessagingRoutes } from \"./messaging-http.js\";"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-boot",
+      "insert": "  const messaging = bootMessaging({ db, outbox });"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:document-patched",
+      "insert": "        await enqueuePublishedDocumentEmail({ tx, patched, current, lines, nextStatus, action: req.body?.action });"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes",
+      "insert": "  registerMessagingRoutes(app, { db, requireAuth, deliverOutbox: messaging.deliverOutbox });"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createCommsTables } from \"@eristack/messaging/comms/drizzle\";"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const comms = createCommsTables(\"sqlite\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-fields",
+      "insert": "    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const comms = createCommsTables(\"pgsql\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-fields",
+      "insert": "    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents, // pgsql"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const comms = runtimeSchema.comms as typeof sqliteSchema.comms;\nexport const commsMessages =\n  runtimeSchema.commsMessages as typeof sqliteSchema.commsMessages;\nexport const commsDeliveryEvents =\n  runtimeSchema.commsDeliveryEvents as typeof sqliteSchema.commsDeliveryEvents;"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  comms,\n  commsMessages,\n  commsDeliveryEvents,"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { listCommsMessages, listOutboxMessages } from \"./messaging.js\";\nexport { comms, commsDeliveryEvents, commsMessages } from \"./schema.js\";"
+    },
+    {
+      "file": "packages/domain/src/index.ts",
+      "marker": "// @eristack:domain-exports",
+      "insert": "export {\n  DOCUMENT_PUBLISHED_HTML,\n  DOCUMENT_PUBLISHED_MESSAGE_TYPE,\n  DOCUMENT_PUBLISHED_TEXT,\n  documentTotalAmount,\n  renderDocumentPublishedEmail,\n} from \"./messaging.js\";\nexport type { DocumentPublishedVars } from \"./messaging.js\";"
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"comms_messages\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"channel\" text NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"to\" text NOT NULL,\n\t\"subject\" text,\n\t\"provider_message_id\" text,\n\t\"metadata_json\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_msg_idem_uq\" ON \"comms_messages\" USING btree (\"vendor\",\"idempotency_key\");\n--> statement-breakpoint\nCREATE TABLE \"comms_delivery_events\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"event_type\" text NOT NULL,\n\t\"provider_event_id\" text,\n\t\"message_id\" text,\n\t\"payload_json\" text NOT NULL,\n\t\"received_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_delivery_evt_uq\" ON \"comms_delivery_events\" USING btree (\"vendor\",\"provider_event_id\");"
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `comms_messages` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`channel` text NOT NULL,\n\t`vendor` text NOT NULL,\n\t`idempotency_key` text NOT NULL,\n\t`status` text NOT NULL,\n\t`to` text NOT NULL,\n\t`subject` text,\n\t`provider_message_id` text,\n\t`metadata_json` text,\n\t`created_at` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_msg_idem_uq` ON `comms_messages` (`vendor`,`idempotency_key`);\n--> statement-breakpoint\nCREATE TABLE `comms_delivery_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`vendor` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`provider_event_id` text,\n\t`message_id` text,\n\t`payload_json` text NOT NULL,\n\t`received_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_delivery_evt_uq` ON `comms_delivery_events` (`vendor`,`provider_event_id`);"
+    }
+  ]
+}

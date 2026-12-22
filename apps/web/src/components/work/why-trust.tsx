@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { LedgerStrip } from "@/components/ui/ledger-strip";
-import { siteData } from "@/lib/site-data";
+import { libraryPackages, siteData } from "@/lib/site-data";
 
 const BULLET_KEYS = ["packages", "docs", "opensource"] as const;
 
 export async function WhyTrust() {
   const t = await getTranslations("work.trust");
-  const { packages, docPages, skills } = siteData.stats;
+  const { docPages, skills } = siteData.stats;
+  const packages = libraryPackages().length;
 
   return (
     <div className="flex flex-col gap-8">

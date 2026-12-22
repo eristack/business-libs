@@ -5,9 +5,12 @@ export { compareSqliteInterop } from "./compare-sqlite.js";
 export {
   diffTableMetadata,
   fetchColumns,
+  fetchForeignKeys,
+  fetchIndexNames,
   fetchIndexes,
   fetchPrimaryKey,
   type ColumnMeta,
+  type ForeignKeyMeta,
   type UniqueIndexMeta,
 } from "./metadata.js";
 export {

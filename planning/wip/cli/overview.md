@@ -231,6 +231,57 @@ Phase 1 is the real risk: it proves the pipeline. Everything after is more layer
 be delegated: layers and templates to Grok (Composer after the reset), the engine and the
 standards list reviewed by me.
 
+## The CLI web page: a visual configurator
+
+A distinct page on the site (not a docs page): **pick choices, watch the app assemble.** It is the
+same decision set the CLI asks (`decisions.yaml`), rendered as a visual builder, and it ends in the
+exact command or `eristack.json` the CLI would take.
+
+- **Layout:** choices on one side, a live illustration of the app on the other. Each choice has its
+  own illustration layer; toggling it adds or removes that layer. Multitab shows a tab strip with
+  several open documents; tenancy shows `acme.` / `beta.` hosts each with its own database schema;
+  idempotency shows a replayed request returning the same result; doc-transitions shows a status graph.
+- **One source of truth:** the page reads the same decision schema and standards list the CLI
+  does, generated into `site-data.json`. A new decision without an illustration fails a check
+  (like web labels today), so the page cannot drift from the CLI.
+- **Standards are shown, not asked:** mandatory standards appear as always-on layers (multi-currency,
+  doc-numbers) with a lock, so people see what they get for free.
+- **Output:** a copyable `pnpm create eristack` line plus the answers JSON for agents; "download
+  eristack.json". No account, no server: pure static, in `apps/web`, en + id.
+- **Illustrations:** small hand-built SVG/React scenes (shared motion tokens from `@eristack/ui`
+  design-system), reduced-motion safe, each with a one-sentence caption linking to its docs page.
+- **Phase:** after the resolver exists (phase 1), because the page runs the real resolver in the
+  browser to grey out conflicting options. First cut can ship with static illustrations for the
+  phase-1 choices only.
+
+Open: illustration style (flat diagram vs. tiny live mini-app) and whether the page lives at
+`/cli` or `/start`.
+
+### CLI is a product, not a package, on the site
+
+- **Navbar:** a top-level "CLI" item beside Packages and Docs, linking to the configurator page.
+  It is a distinct destination with its own landing, configurator and command reference
+  (`init`, `questions`, `plan`, `add`, `doctor`, `explain`).
+- **Not in the package list:** `@eristack/cli` is hidden from the Packages index, package count,
+  layer groups and the home-page package grid. It stays in `site-data.json` under its own
+  `products` key (not `packages`), so counts like "19 packages" stay about libraries.
+- **Still real elsewhere:** it keeps its npm page, changeset, `AGENTS.md` skills and recipe.
+  Only the site presentation changes: a `kind: "tool"` flag in its `ticket.yaml` drives the split.
+- **Checks:** `check-labels` and the web-data check learn the `tool` kind so the CLI needs a navbar
+  label but no layer label; the mapping table and docs nav keep working unchanged.
+- **Docs location:** its docs render under the CLI section (`/cli/docs/...`), not `/packages/cli`.
+
+## Feeds from the Tiga survey
+
+`planning/items/tiga-library-candidates.md` lists what the reference app still hand-writes. Each
+extraction lands in a library first and then **moves into the generated template** (the CLI never
+embeds a copy). The ones the ERP template should pick up as they ship: atomic doc-number
+incrementer (doc-number standard), `child-delta` (document children persistence), `conditionalGet`
+(data-grid/epoch standard), error-catalog heuristics (409 envelope), authorized fetch with 401
+refresh (jwt-auth, React layer), register URL sync and the versioned commit queue (multitab and
+spreadsheet layers), locale decimal draft (form-ui, id-ID default). `doctor` can then flag apps that
+still carry the hand-written version. Until an extraction ships, the template does not include it.
+
 ## Open questions (need you)
 
 0. **Ids: decided.** `text` for app-supplied ids (valuation layer ids, ledger entry ids, profile

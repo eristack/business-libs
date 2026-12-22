@@ -1,0 +1,116 @@
+{
+  "id": "module-files",
+  "requires": [
+    "module-documents",
+    "http-express",
+    "orm-drizzle"
+  ],
+  "conflicts": [],
+  "deps": {},
+  "scripts": {},
+  "env": [
+    "APP_PUBLIC_URL"
+  ],
+  "patches": [
+    {
+      "file": "AGENTS.md",
+      "marker": "<!-- @eristack:skills -->",
+      "insert": "```bash\npnpm exec intent load @eristack/files#file-manager-core\npnpm exec intent load @eristack/files#file-manager-adapters\npnpm exec intent load @eristack/files#pdf-render-core\npnpm exec intent load @eristack/files#spreadsheet-render-core\n```"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-imports",
+      "insert": "import { attachDocumentFile, bootFiles, registerFilesEarlyRoutes } from \"./files-http.js\";"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-boot",
+      "insert": "  const filesBoot = bootFiles(db);"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:module-routes-early",
+      "insert": "  registerFilesEarlyRoutes(app, { db, requireAuth, idempotencyGuard, ...filesBoot });"
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:document-get",
+      "insert": "    body.attachment = attachDocumentFile(row);"
+    },
+    {
+      "file": "packages/db/src/documents.ts",
+      "marker": "// @eristack:documents-helpers",
+      "insert": "export async function listDocuments(db: any) {\n  return db.select().from(documents);\n}\n\nexport async function patchDocumentAttachment(\n  db: any,\n  input: { id: string; attachmentRef: string },\n) {\n  const updated = await db\n    .update(documents)\n    .set({ attachmentRef: input.attachmentRef })\n    .where(eq(documents.id, input.id))\n    .returning();\n  return updated[0] ?? null;\n}"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export {\n  listDocuments,\n  patchDocumentAttachment,\n} from \"./documents.js\";"
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:document-columns",
+      "insert": "\t\"attachment_ref\" text,"
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:document-columns",
+      "insert": "\t,`attachment_ref` text"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createFileManagerTables } from \"@eristack/files/file-manager/drizzle\";"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const files = createFileManagerTables(\"sqlite\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-fields",
+      "insert": "    files,\n    fileManagerFiles: files.files,"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const files = createFileManagerTables(\"pgsql\");"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-fields",
+      "insert": "    files,\n    fileManagerFiles: files.files, // pgsql"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const files = runtimeSchema.files as typeof sqliteSchema.files;\nexport const fileManagerFiles =\n  runtimeSchema.fileManagerFiles as typeof sqliteSchema.fileManagerFiles;"
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  files,\n  fileManagerFiles,"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export {\n  fileManagerFiles,\n  files,\n} from \"./schema.js\";"
+    },
+    {
+      "file": "packages/domain/src/index.ts",
+      "marker": "// @eristack:domain-exports",
+      "insert": "export {\n  documentExportRows,\n  documentExportTotal,\n  documentPdfHtml,\n} from \"./files.js\";\nexport type { ExportableDocument } from \"./files.js\";"
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"file_manager_files\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"namespace\" text NOT NULL,\n\t\"owner_id\" text,\n\t\"client_upload_id\" text,\n\t\"ref_json\" text NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL,\n\t\"ready_at\" timestamp with time zone\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"file_manager_files_client_upload_uq\" ON \"file_manager_files\" USING btree (\"namespace\",\"client_upload_id\");\n--> statement-breakpoint"
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `file_manager_files` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`status` text NOT NULL,\n\t`namespace` text NOT NULL,\n\t`owner_id` text,\n\t`client_upload_id` text,\n\t`ref_json` text NOT NULL,\n\t`created_at` text NOT NULL,\n\t`updated_at` text NOT NULL,\n\t`ready_at` text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `file_manager_files_client_upload_uq` ON `file_manager_files` (`namespace`,`client_upload_id`);"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "31a7d6b7ce9b0a55",
+  "generatedAt": "c819bafc44ccefaf",
   "packages": [
     {
       "name": "@eristack/access",
@@ -420,6 +420,33 @@ export const catalog = {
           "description": "@eristack/business/valuations: FIFO/LIFO/FEFO/HIFO/LOFO/movingAverage/weightedAverage/ standardCost/specificIdentification with dual qty/value hash chains. Default stores are Drizzle ledger + Drizzle layers — memory is tests only.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/business#valuations-core"
+        }
+      ]
+    },
+    {
+      "name": "@eristack/cli",
+      "version": "0.0.0",
+      "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
+      "slug": "cli",
+      "adapters": [
+        "node"
+      ],
+      "skills": [
+        {
+          "id": "cli-add",
+          "name": "cli-add",
+          "packageName": "@eristack/cli",
+          "description": "Add an offered capability to an existing Eristack app with eristack add. Use after init when the user asks for tenancy, a sign-in extra, ABAC, accounting, inventory, payments, messaging, files, or the QA preset. Foundations (http, orm, frontend, buildOrder) return ADD_NOT_ADDITIVE.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/cli#cli-add"
+        },
+        {
+          "id": "cli-init",
+          "name": "cli-init",
+          "packageName": "@eristack/cli",
+          "description": "Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to answers, eristack plan to preview, eristack init to write the app, then boot it. On a TTY, init without --answers asks the offered questions. Offers Express or Nest with Drizzle or Prisma, API-only or React (optional Playwright QA preset), documents, accounting, inventory, payments, messaging, files, plus OAuth client, magic link, API keys and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to scaffold, start or create a new ERP or Eristack app.",
+          "type": "core",
+          "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/cli#cli-init"
         }
       ]
     },

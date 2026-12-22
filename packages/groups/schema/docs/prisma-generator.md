@@ -39,6 +39,29 @@ const text = generatePrismaFragment(tableSetIr, {
 - Column `.unique()`: `@unique(map: "<table>_<sql_column>_unique")` (matches Drizzle Postgres constraint names).
 - Table indexes: `@@index([…], map: "name")` / `@@unique([…], map: "name")`.
 
+## Relations
+
+Every foreign key becomes a forward relation field and a back-relation field on the target model:
+
+```prisma
+model Job {
+  partnerId String @map("partner_id") @db.Uuid
+  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "jobs_partner_id_partners_id_fk")
+  ...
+}
+model Partner {
+  jobs Job[]
+}
+```
+
+- **Actions are always explicit** (`NoAction` when the IR has none). Prisma's own defaults (`Restrict` / `Cascade`) differ from Drizzle's, and both ORMs must migrate to the same constraint.
+- **`map:`** carries the constraint name on Postgres. SQLite has no named foreign keys and Prisma rejects `map:` there, so it is omitted.
+- **Field names:** forward field is the FK column without `Id` (`partnerId` → `partner`; `createdBy` → `createdByRel`; composite → the target key). Back-relation is the source table key (`jobs`). Collisions get a `By<Columns>` suffix; override with `references(…, { field, back })`.
+- **Relation names** (`@relation("<constraint>")`) are added when two relations join the same models or a model references itself.
+- A back-relation is `Model?` when the foreign key is also unique (one-to-one), otherwise `Model[]`.
+- **Cross-set references:** pass `relations: buildPrismaRelationContext([{ set, modelNames }, …])` so each fragment knows the other sets' model names and adds back-relations to models that live in another file. `eristack-schema generate` does this for every output of a config.
+- **Indexes Prisma cannot express** (expression, partial) become a `// eristack: index "…"` comment; `desc` becomes `@@index([col(sort: Desc)])`.
+
 ## Type mapping
 
 | IR kind | PostgreSQL | SQLite |

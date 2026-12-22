@@ -73,10 +73,65 @@ export async function fetchIndexes(
     const colMatch = row.indexdef.match(/\(([^)]+)\)/);
     const inner = colMatch?.[1];
     const cols = inner
-      ? inner.split(",").map((c) => c.trim().replace(/"/g, ""))
+      ? inner
+          .split(",")
+          .map((c) =>
+            c
+              .trim()
+              .replace(/"/g, "")
+              // Default null ordering (ASC NULLS FIRST / DESC NULLS LAST) is not a difference.
+              .replace(/ DESC NULLS LAST$/, " DESC")
+              .replace(/ ASC NULLS FIRST$/, ""),
+          )
       : [];
     return { name: row.indexname, columns: cols, unique: row.indisunique };
   });
+}
+
+export interface ForeignKeyMeta {
+  readonly name: string;
+  /** `FOREIGN KEY (a) REFERENCES t(id) ON DELETE …` with schema qualifiers removed. */
+  readonly definition: string;
+}
+
+export async function fetchForeignKeys(
+  client: pg.Client,
+  schema: string,
+  table: string,
+): Promise<ForeignKeyMeta[]> {
+  const res = await client.query<{ name: string; definition: string }>(
+    `SELECT con.conname AS name, pg_get_constraintdef(con.oid) AS definition
+     FROM pg_constraint con
+     JOIN pg_class t ON t.oid = con.conrelid
+     JOIN pg_namespace n ON n.oid = t.relnamespace
+     WHERE con.contype = 'f' AND n.nspname = $1 AND t.relname = $2
+     ORDER BY con.conname`,
+    [schema, table],
+  );
+  return res.rows.map((r) => ({
+    name: r.name,
+    definition: r.definition
+      .replace(/REFERENCES (?:"?\w+"?\.)?"?(\w+)"?\s*\(/, "REFERENCES $1(")
+      .replace(/\s+/g, " ")
+      .trim(),
+  }));
+}
+
+export async function fetchIndexNames(
+  client: pg.Client,
+  schema: string,
+  table: string,
+): Promise<Map<string, string>> {
+  const res = await client.query<{ name: string; definition: string }>(
+    `SELECT i.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition
+     FROM pg_class t
+     JOIN pg_namespace n ON n.oid = t.relnamespace
+     JOIN pg_index ix ON t.oid = ix.indrelid
+     JOIN pg_class i ON i.oid = ix.indexrelid
+     WHERE n.nspname = $1 AND t.relname = $2 AND NOT ix.indisprimary`,
+    [schema, table],
+  );
+  return new Map(res.rows.map((r) => [r.name, r.definition]));
 }
 
 function columnKey(c: ColumnMeta): string {
@@ -100,12 +155,16 @@ export function diffTableMetadata(
     columns: ColumnMeta[];
     pk: string[];
     indexes: UniqueIndexMeta[];
+    foreignKeys?: ForeignKeyMeta[];
   },
   drizzleSide: {
     columns: ColumnMeta[];
     pk: string[];
     indexes: UniqueIndexMeta[];
+    foreignKeys?: ForeignKeyMeta[];
   },
+  /** Index names Prisma cannot express (expression / partial); excluded from the Prisma↔Drizzle index comparison. */
+  skipIndexes: ReadonlySet<string> = new Set(),
 ): string[] {
   const diffs: string[] = [];
   const aCols = new Map(prismaSide.columns.map((c) => [c.name, c]));
@@ -132,12 +191,20 @@ export function diffTableMetadata(
       `${table}: PK mismatch prisma=[${prismaSide.pk}] drizzle=[${drizzleSide.pk}]`,
     );
   }
-  const aIdx = prismaSide.indexes.map(indexKey).sort();
-  const bIdx = drizzleSide.indexes.map(indexKey).sort();
+  const aIdx = prismaSide.indexes.filter((i) => !skipIndexes.has(i.name)).map(indexKey).sort();
+  const bIdx = drizzleSide.indexes.filter((i) => !skipIndexes.has(i.name)).map(indexKey).sort();
   if (JSON.stringify(aIdx) !== JSON.stringify(bIdx)) {
     diffs.push(
       `${table}: indexes mismatch prisma=${JSON.stringify(aIdx)} drizzle=${JSON.stringify(bIdx)}`,
     );
+  }
+  const aFk = (prismaSide.foreignKeys ?? []).map((f) => `${f.name}: ${f.definition}`).sort();
+  const bFk = (drizzleSide.foreignKeys ?? []).map((f) => `${f.name}: ${f.definition}`).sort();
+  for (const line of aFk) {
+    if (!bFk.includes(line)) diffs.push(`${table}: foreign key only/different in Prisma: ${line}`);
+  }
+  for (const line of bFk) {
+    if (!aFk.includes(line)) diffs.push(`${table}: foreign key only/different in Drizzle: ${line}`);
   }
   return diffs;
 }

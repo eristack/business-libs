@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src", "schema", "eristack-schema.config.ts", "drizzle.config.ts", "drizzle.config.pgsql.ts"]
+}

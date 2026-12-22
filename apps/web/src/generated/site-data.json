@@ -1411,6 +1411,82 @@
       "homepage": "https://github.com/eristack/business-libs/tree/main/packages/groups/business"
     },
     {
+      "name": "@eristack/cli",
+      "slug": "cli",
+      "category": "infrastructure",
+      "directory": "packages/infrastructure/cli",
+      "version": "0.0.0",
+      "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
+      "subpaths": [
+        ".",
+        "./node"
+      ],
+      "docPages": [
+        {
+          "slug": "add",
+          "title": "Add",
+          "description": "Run eristack add on a generated app to overlay an offered capability. Dry-run prints the diff. Edited files that a marker cannot absorb fail with ADD_CONFLICT."
+        },
+        {
+          "slug": "blueprint",
+          "title": "Blueprint",
+          "description": "eristack.json fields, composer layer order, and ownership hashes on generated files."
+        },
+        {
+          "slug": "doctor",
+          "title": "Doctor",
+          "description": "Run eristack doctor on a generated app. Findings name the standard, file, line, and skill to load. Exit code 1 on errors. Never writes files."
+        },
+        {
+          "slug": "explain",
+          "title": "Explain",
+          "description": "Run eristack explain on a standard, decision, option, layer, or error code. Unknown ids return EXPLAIN_UNKNOWN with close matches."
+        },
+        {
+          "slug": "getting-started",
+          "title": "Getting started",
+          "description": "Run eristack questions, plan, init, add, doctor, and explain, then boot the generated API. Lists the answers this CLI version offers and the flags that match src/cli.ts."
+        },
+        {
+          "slug": "index",
+          "title": "Overview",
+          "description": "Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express or Nest, Drizzle, API-only, and the documents module."
+        },
+        {
+          "slug": "matrix",
+          "title": "Matrix",
+          "description": "How the CLI CI matrix generates, installs, typechecks, and boots each offered answer cell, and how to run the same script locally."
+        },
+        {
+          "slug": "standards",
+          "title": "Standards",
+          "description": "Mandatory ERP standards rendered from erp-standards.yaml — id, rule, packages, skills, and doctorCheck. App-supplied ids are text; library-generated ids are UUID v7."
+        }
+      ],
+      "nav": [
+        {
+          "label": "Start",
+          "folder": null,
+          "pages": [
+            "index",
+            "getting-started",
+            "blueprint",
+            "standards",
+            "matrix",
+            "add",
+            "doctor",
+            "explain"
+          ]
+        }
+      ],
+      "skills": [
+        "cli-add",
+        "cli-init"
+      ],
+      "hasTicket": true,
+      "homepage": "https://github.com/eristack/business-libs/tree/main/packages/infrastructure/cli"
+    },
+    {
       "name": "@eristack/drizzle",
       "slug": "drizzle",
       "category": "groups",
@@ -3396,7 +3472,7 @@
         {
           "slug": "model",
           "title": "Field model",
-          "description": "Field kinds, modifiers, TypeScript port types, and physical column mapping"
+          "description": "Field kinds, modifiers, TypeScript port types, physical column mapping, foreign keys and index shapes"
         },
         {
           "slug": "parity",
@@ -3411,7 +3487,7 @@
         {
           "slug": "tables",
           "title": "Tables",
-          "description": "defineTable, defineTableSet, composite keys, and indexes"
+          "description": "defineTable, defineTableSet, composite keys, indexes and foreign keys"
         }
       ],
       "nav": [
@@ -3797,12 +3873,12 @@
     }
   ],
   "stats": {
-    "packages": 19,
-    "subpaths": 334,
-    "docPages": 415,
-    "skills": 125,
-    "mappedSpecifiers": 341,
-    "changesets": 0
+    "packages": 20,
+    "subpaths": 336,
+    "docPages": 423,
+    "skills": 127,
+    "mappedSpecifiers": 343,
+    "changesets": 4
   },
   "mapping": [
     {
@@ -4089,6 +4165,16 @@
       "old": "@eristack/checksum",
       "new": "@eristack/primitives/checksum",
       "status": "port"
+    },
+    {
+      "old": "@eristack/cli",
+      "new": "@eristack/cli",
+      "status": "unchanged"
+    },
+    {
+      "old": "@eristack/cli/node",
+      "new": "@eristack/cli/node",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/command-palette",
@@ -5513,6 +5599,20 @@
   ],
   "roadmap": [
     {
+      "id": "react-dist-missing-react-import",
+      "title": "@eristack/access/jwt-auth/react (and @eristack/business/doc-number/react) dist calls React.createElement without importing React",
+      "kind": "bug",
+      "priority": 1,
+      "package": "@eristack/access"
+    },
+    {
+      "id": "valuations-layer-table-pk",
+      "title": "valuations val_cost_layers.id has no primary key; unitCostAmount is nullable numeric",
+      "kind": "bug",
+      "priority": 1,
+      "package": "@eristack/business"
+    },
+    {
       "id": "adapter-seam-tests",
       "title": "One render or Test.createTestingModule test per UI/Nest package that exports a provider",
       "kind": "improvement",
@@ -5526,10 +5626,42 @@
       "package": "@eristack/ai-knowledge"
     },
     {
+      "id": "nest-adapter-gaps",
+      "title": "Nest adapters need work before a generated Nest app can use them directly (found by CLI run 7)",
+      "kind": "bug",
+      "priority": 2
+    },
+    {
+      "id": "prisma-adapter-gaps",
+      "title": "Prisma adapter typing and prefix gaps (found by CLI run 8)",
+      "kind": "bug",
+      "priority": 2
+    },
+    {
+      "id": "qups-line-columns-dialect-types",
+      "title": "qupsLineColumns published d.ts is a dialect union, so a generated app fails typecheck when it spreads it into a table",
+      "kind": "bug",
+      "priority": 2,
+      "package": "@eristack/business"
+    },
+    {
+      "id": "tiga-library-extractions",
+      "title": "Extract the reuse-5 candidates found in tiga-sekawan-erp (child-delta, atomic doc-number incrementer, conditionalGet, register URL sync, versioned commit queue, locale decimal draft)",
+      "kind": "improvement",
+      "priority": 2
+    },
+    {
       "id": "drizzle-store-vocabulary",
       "title": "One Drizzle store vocabulary across adapters — createXTables(dialect) + createDrizzleXStore({ db, tables })",
       "kind": "improvement",
       "priority": 3
+    },
+    {
+      "id": "jwt-auth-client-live-fetch",
+      "title": "createJwtAuthClient captures fetch at construction, so a later window.fetch shim (Backseat) misses login",
+      "kind": "improvement",
+      "priority": 3,
+      "package": "@eristack/access"
     },
     {
       "id": "money-timestamp-doc-collapse",
@@ -5537,6 +5669,13 @@
       "kind": "improvement",
       "priority": 3,
       "package": "@eristack/money"
+    },
+    {
+      "id": "sqlite-async-transaction",
+      "title": "Document how to run a transaction on better-sqlite3 (async db.transaction is rejected) in the app-wiring guide",
+      "kind": "improvement",
+      "priority": 3,
+      "package": "@eristack/drizzle"
     },
     {
       "id": "stub-ui-banners",
