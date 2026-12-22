@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "3cb25fbd7cae0c04",
+  "generatedAt": "7ac491ca5f5ef904",
   "packages": [
     {
       "name": "@eristack/access",
@@ -436,7 +436,7 @@ export const catalog = {
           "id": "cli-init",
           "name": "cli-init",
           "packageName": "@eristack/cli",
-          "description": "Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers API-only Express or Nest with Drizzle; anything else returns CONSTRAINT_VIOLATED. Use when asked to scaffold, start or create a new ERP or Eristack app.",
+          "description": "Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers Express or Nest with Drizzle or Prisma, API-only or React, documents, accounting, and inventory, plus OAuth client, magic link, API keys, and ABAC; anything else returns CONSTRAINT_VIOLATED. Use when asked to scaffold, start or create a new ERP or Eristack app.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/cli#cli-init"
         }

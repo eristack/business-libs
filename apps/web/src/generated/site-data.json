@@ -5580,6 +5580,20 @@
   ],
   "roadmap": [
     {
+      "id": "react-dist-missing-react-import",
+      "title": "@eristack/access/jwt-auth/react (and @eristack/business/doc-number/react) dist calls React.createElement without importing React",
+      "kind": "bug",
+      "priority": 1,
+      "package": "@eristack/access"
+    },
+    {
+      "id": "valuations-layer-table-pk",
+      "title": "valuations val_cost_layers.id has no primary key; unitCostAmount is nullable numeric",
+      "kind": "bug",
+      "priority": 1,
+      "package": "@eristack/business"
+    },
+    {
       "id": "adapter-seam-tests",
       "title": "One render or Test.createTestingModule test per UI/Nest package that exports a provider",
       "kind": "improvement",
@@ -5622,6 +5636,13 @@
       "title": "One Drizzle store vocabulary across adapters — createXTables(dialect) + createDrizzleXStore({ db, tables })",
       "kind": "improvement",
       "priority": 3
+    },
+    {
+      "id": "jwt-auth-client-live-fetch",
+      "title": "createJwtAuthClient captures fetch at construction, so a later window.fetch shim (Backseat) misses login",
+      "kind": "improvement",
+      "priority": 3,
+      "package": "@eristack/access"
     },
     {
       "id": "money-timestamp-doc-collapse",

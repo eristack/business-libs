@@ -6,6 +6,22 @@
 # Validate: pnpm check --repo
 
 items:
+  - id: valuations-layer-table-pk
+    kind: bug
+    priority: 1
+    status: open
+    package: "@eristack/business"
+    title: valuations val_cost_layers.id has no primary key; unitCostAmount is nullable numeric
+    notes: Found by the CLI inventory run. Add the PK and NOT NULL via the schema-first definition (schema/*.schema.ts), regenerate Drizzle and Prisma fragments, add a Postgres parity test. Also - stock-movement allows negative on-hand (apps must check the snapshot; consider an opt-in guard) and valuations over-issue throws a plain Error (use a typed error the HTTP layer can map to the 409 envelope).
+
+  - id: jwt-auth-client-live-fetch
+    kind: improvement
+    priority: 3
+    status: open
+    package: "@eristack/access"
+    title: createJwtAuthClient captures fetch at construction, so a later window.fetch shim (Backseat) misses login
+    notes: Found by the CLI Backseat-first run; the template passes a live fetch. Accept a fetch getter or read globalThis.fetch at call time.
+
   - id: react-dist-missing-react-import
     kind: bug
     priority: 1
