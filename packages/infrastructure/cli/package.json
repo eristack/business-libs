@@ -1,6 +1,6 @@
 {
   "name": "@eristack/cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
   "repository": {
     "type": "git",

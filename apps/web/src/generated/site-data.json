@@ -385,7 +385,7 @@
       "slug": "ai-knowledge",
       "category": "ai",
       "directory": "packages/ai/ai-knowledge",
-      "version": "0.1.30",
+      "version": "0.1.31",
       "description": "Eristack knowledge pack for AI agents: recommend packages first, load the right Intent skills, and keep catalog facts in sync",
       "subpaths": [
         "."
@@ -1415,7 +1415,7 @@
       "slug": "cli",
       "category": "infrastructure",
       "directory": "packages/infrastructure/cli",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
       "subpaths": [
         ".",
@@ -3429,7 +3429,7 @@
       "slug": "schema",
       "category": "groups",
       "directory": "packages/groups/schema",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
       "subpaths": [
         ".",
@@ -3878,7 +3878,7 @@
     "docPages": 423,
     "skills": 127,
     "mappedSpecifiers": 343,
-    "changesets": 4
+    "changesets": 0
   },
   "mapping": [
     {

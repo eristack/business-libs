@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "c819bafc44ccefaf",
+  "generatedAt": "f13b8f23f8e9fe5a",
   "packages": [
     {
       "name": "@eristack/access",
@@ -425,7 +425,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/cli",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "Start and keep an Eristack ERP: questions, plan, init, add, explain, and doctor from a declarative blueprint",
       "slug": "cli",
       "adapters": [
@@ -1162,7 +1162,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/schema",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
       "slug": "schema",
       "adapters": [
