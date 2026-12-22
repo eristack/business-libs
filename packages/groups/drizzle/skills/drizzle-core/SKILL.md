@@ -5,7 +5,8 @@ description: >
   { db, dialect, location, close } with lazy better-sqlite3/pg, APP_DB_DIALECT or DATABASE_URL
   resolution, migrate per dialect, redacted Postgres URL for health. App calls once — Eristack
   table packages never open connections. @eristack/drizzle/schema: dialect column helpers +
-  createEristackSpineTables (3ss B3 step 2).
+  createEristackSpineTables (3ss B3 step 2). @eristack/drizzle/child-delta: sameRow / diffByKey /
+  writeIdDelta / writeParentKeyDelta / writeSingletonDelta — persist only changed child rows.
 metadata:
   author: eristack
   version: "0.1"
@@ -37,6 +38,17 @@ const { db, dialect, location, close } = await openDrizzle({
 import { createEristackSpineTables, dialectFlag, dialectText } from "@eristack/drizzle/schema";
 const spine = createEristackSpineTables({ dialect: "sqlite", backseatDocuments: true });
 ```
+
+## Child-delta
+
+```ts
+import { writeIdDelta, sameRow } from "@eristack/drizzle/child-delta";
+if (!sameRow(before.lines, after.lines)) {
+  await writeIdDelta(db, lines, before.lines, after.lines);
+}
+```
+
+`sameRow` is key-order independent. `writeParentKeyDelta` compares secondary keys as strings.
 
 ## Do not
 

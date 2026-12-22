@@ -12,6 +12,7 @@ One npm package; runtime boot and kit helpers ship as separate subpaths.
 | `@eristack/drizzle` | `openDrizzle`, dialect resolution, redacted health location |
 | `@eristack/drizzle/schema` | Spine table composer and dialect column helpers |
 | `@eristack/drizzle/kit-helpers` | `defineEristackDrizzleConfig`, pg/sqlite drizzle-kit templates |
+| `@eristack/drizzle/child-delta` | Diff child rows by id / parent+key / singleton and write only the delta |
 
 ## Docs
 

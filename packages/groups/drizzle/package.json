@@ -42,6 +42,16 @@
         "types": "./dist/kit-helpers/index.d.ts",
         "default": "./dist/kit-helpers/index.cjs"
       }
+    },
+    "./child-delta": {
+      "import": {
+        "types": "./dist/child-delta/index.d.ts",
+        "default": "./dist/child-delta/index.js"
+      },
+      "require": {
+        "types": "./dist/child-delta/index.d.ts",
+        "default": "./dist/child-delta/index.cjs"
+      }
     }
   },
   "peerDependencies": {
