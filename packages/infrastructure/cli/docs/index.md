@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express, Drizzle, API-only, and the documents module.
+description: Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express or Nest, Drizzle, API-only, and the documents module.
 ---
 
 # @eristack/cli
@@ -23,7 +23,7 @@ This package version ships three commands:
 
 | Answer | Offered value |
 | --- | --- |
-| `http` | `express` |
+| `http` | `express` or `nest` |
 | `orm` | `drizzle` |
 | `sibling` | `none` |
 | `tenancy` | `single` |

@@ -18,8 +18,10 @@ Defined in `tests/matrix.answers.json`, set id `phase1`:
 | `p1-express-drizzle-node` | Minimal API-only, `deploy=node` |
 | `p1-express-drizzle-vercel` | Same with `deploy=vercel` |
 | `p1-document-defaults` | `archetype=document-erp` plus the phase 1 locked answers, `deploy=node` |
+| `p2-nest-drizzle-node` | Same as the minimal Node cell with `http=nest` |
+| `p2-nest-drizzle-vercel` | Nest + Drizzle with `deploy=vercel` |
 
-Each cell uses `http=express`, `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`.
+Phase 1 Express cells use `http=express`. Nest cells use `http=nest`. Shared answers: `orm=drizzle`, `sibling=none`, `tenancy=single`, `gateway=none`, `frontend=api-only`, `buildOrder=backend-first`, `modules=[documents]`, `signIn=[]`, `authorization=rbac`.
 
 ## What one cell does
 

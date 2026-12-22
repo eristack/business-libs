@@ -26,6 +26,21 @@ describe("resolve", () => {
     expect(result.blueprint.answers.orm.primary).toBe("drizzle");
   });
 
+  it("accepts nest + drizzle + documents", () => {
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const result = resolveAnswers(
+      { ...answers, http: "nest" },
+      decisions,
+      standards,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.layers).toContain("http-nest");
+    expect(result.layers).not.toContain("http-express");
+    expect(result.omitted).toContain("http-express");
+    expect(result.blueprint.answers.http).toBe("nest");
+  });
+
   it("covers examples.full-document-erp-tenancy as not offered while React stays closed", () => {
     const example = decisions.examples.find(
       (item) => item.id === "full-document-erp-tenancy",

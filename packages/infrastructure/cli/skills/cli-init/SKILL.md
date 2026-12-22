@@ -2,8 +2,8 @@
 name: cli-init
 description: >
   Start a new Eristack ERP with @eristack/cli: eristack questions --json, match the user's words to
-  answers, eristack plan to preview, eristack init to write the app, then boot it. Phase 1 offers
-  API-only Express with Drizzle; anything else returns CONSTRAINT_VIOLATED. Use when asked to
+  answers, eristack plan to preview, eristack init to write the app, then boot it. This version offers
+  API-only Express or Nest with Drizzle; anything else returns CONSTRAINT_VIOLATED. Use when asked to
   scaffold, start or create a new ERP or Eristack app.
 metadata:
   author: eristack
@@ -39,7 +39,7 @@ pnpm dlx @eristack/cli init my-erp --answers answers.json --yes --json
 
 ## Phase 1 limits
 
-Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express, Drizzle with Postgres in production (SQLite in tests), single tenant, API only, the documents module, RBAC, deploy `node` or `vercel`. A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version": tell the user, do not hand-write the missing layer.
+Each option in `questions --json` has `offered: true|false` from `standards/decisions.yaml`. Offered now: Express or Nest, Drizzle with Postgres in production (SQLite in tests), single tenant, API only, the documents module, RBAC, deploy `node` or `vercel`. A chosen value whose option is not offered returns `CONSTRAINT_VIOLATED` with "not offered in this CLI version": tell the user, do not hand-write the missing layer.
 
 ## After init
 

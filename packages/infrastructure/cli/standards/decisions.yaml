@@ -67,7 +67,7 @@ questions:
         label: Express
         effect: Generates apps/api as Express with package create*Router adapters. Init-time only.
       - value: nest
-        offered: false
+        offered: true
         label: NestJS
         effect: Generates apps/api as Nest with package *Module + guard adapters. Init-time only.
     default: express

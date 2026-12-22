@@ -35,6 +35,7 @@ describe("golden express drizzle", () => {
     expect(files).toContain("apps/api/src/main.ts");
     expect(files).toContain("apps/api/src/boot.ts");
     expect(files).toContain("apps/api/src/app.ts");
+    expect(files).toContain("apps/api/api/index.ts");
     expect(files).toContain("apps/api/src/errors.ts");
     expect(files).toContain("packages/db/src/client.ts");
     expect(files).toContain("packages/db/src/schema.ts");

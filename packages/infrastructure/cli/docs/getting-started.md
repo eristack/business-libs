@@ -31,6 +31,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 - `archetype=service-job`
 - `archetype=custom`
 - `http=express`
+- `http=nest`
 - `orm=drizzle`
 - `orm=prisma`
 - `sibling=none`
@@ -52,7 +53,7 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — Nest, React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
+Any other combination — React, Backseat-first, extra modules, sign-in extras, ABAC, inventory costing — returns:
 
 ```json
 {
@@ -130,7 +131,7 @@ Save this as `answers.json` for a Node-hosted API:
 }
 ```
 
-Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`).
+Use `"http": "nest"` for the Nest layer (`apps/api/src/app.module.ts`, `registerAsync` modules). Use `"deploy": "vercel"` for the Vercel layer (`apps/api/api/index.ts`, `vercel.json`).
 
 ## Boot the generated app
 

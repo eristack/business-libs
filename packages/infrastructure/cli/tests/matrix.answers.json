@@ -182,6 +182,58 @@
           "install": false
         }
       }
+    },
+    {
+      "id": "p2-nest-drizzle-node",
+      "answers": {
+        "archetype": "custom",
+        "http": "nest",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "node",
+        "project": {
+          "name": "p2-nest-node",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
+    },
+    {
+      "id": "p2-nest-drizzle-vercel",
+      "answers": {
+        "archetype": "custom",
+        "http": "nest",
+        "orm": "drizzle",
+        "sibling": "none",
+        "tenancy": "single",
+        "gateway": "none",
+        "frontend": "api-only",
+        "buildOrder": "backend-first",
+        "modules": [
+          "documents"
+        ],
+        "signIn": [],
+        "authorization": "rbac",
+        "deploy": "vercel",
+        "project": {
+          "name": "p2-nest-vercel",
+          "scope": null,
+          "extraLocales": [],
+          "gitInit": false,
+          "install": false
+        }
+      }
     }
   ]
 }

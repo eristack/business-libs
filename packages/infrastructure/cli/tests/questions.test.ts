@@ -31,7 +31,7 @@ describe("questions", () => {
       true,
     );
     expect(http?.options.find((option) => option.value === "nest")?.offered).toBe(
-      false,
+      true,
     );
   });
 

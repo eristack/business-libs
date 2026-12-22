@@ -1,6 +1,6 @@
 {
   "id": "deploy-vercel",
-  "requires": ["http-express"],
+  "requires": ["base"],
   "conflicts": ["deploy-node"],
   "deps": {},
   "scripts": {},

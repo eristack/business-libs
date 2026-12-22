@@ -22,11 +22,15 @@ describe("matrix cells", () => {
       "p2-gateway-vercel",
       "p2-express-prisma",
       "p2-express-drizzle-prisma-sibling",
+      "p2-nest-drizzle-node",
+      "p2-nest-drizzle-vercel",
     ]);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
     expect(doc.cells[3]?.answers.tenancy).toBe("schema-per-tenant");
     expect(doc.cells[4]?.answers.gateway).toBe("vercel");
+    expect(doc.cells[7]?.answers.http).toBe("nest");
+    expect(doc.cells[8]?.answers.deploy).toBe("vercel");
   });
 
   it("filters to a single cell id", () => {
