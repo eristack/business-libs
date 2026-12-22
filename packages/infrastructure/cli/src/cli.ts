@@ -46,7 +46,7 @@ function usage(): string {
   return `Usage:
   eristack questions --kind erp [--json]
   eristack plan --answers <file> [--preset <id>] [--yes] [--json]
-  eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git]
+  eristack init [dir] --answers <file> [--preset <id>] [--yes] [--json] [--dry-run] [--no-install] [--no-git] [--link-workspace <repoRoot>]
 `;
 }
 
@@ -122,6 +122,7 @@ export async function runCli(
         kind: { type: "string" },
         "no-git": { type: "boolean", default: false },
         "no-install": { type: "boolean", default: false },
+        "link-workspace": { type: "string" },
         preset: { type: "string" },
         yes: { type: "boolean", default: false },
       },
@@ -194,6 +195,9 @@ export async function runCli(
         dryRun: Boolean(parsed.values["dry-run"]),
         noGit: Boolean(parsed.values["no-git"]),
         noInstall: Boolean(parsed.values["no-install"]),
+        linkWorkspace: parsed.values["link-workspace"]
+          ? path.resolve(cwd, parsed.values["link-workspace"])
+          : undefined,
         standards: loaded.standards,
         targetDir,
       });

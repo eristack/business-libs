@@ -34,6 +34,7 @@ yarn-error.log*
 .cache/
 tmp/
 temp/
+.tmp-smoke/
 
 # Example local databases
 *.sqlite

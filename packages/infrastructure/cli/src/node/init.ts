@@ -10,6 +10,7 @@ import type {
   StandardsDoc,
 } from "../core/types.js";
 import { assertDirWritable, writeTree } from "./fs.js";
+import { applyWorkspaceLinks } from "./link-workspace.js";
 import { loadTemplateLayers } from "./templates.js";
 
 export type InitOptions = {
@@ -20,6 +21,8 @@ export type InitOptions = {
   dryRun: boolean;
   noGit: boolean;
   noInstall: boolean;
+  /** Dev/CI only: rewrite @eristack/* deps to link: paths under this repo root. */
+  linkWorkspace?: string;
 };
 
 export type InitResult = {
@@ -62,10 +65,13 @@ export function planInit(options: InitOptions): InitResult {
     options.decisions,
     options.standards,
   );
-  const tree = compose({
+  let tree = compose({
     blueprint: resolved.blueprint,
     layers: loadTemplateLayers(resolved.layers, resolved.answers),
   });
+  if (options.linkWorkspace) {
+    tree = applyWorkspaceLinks(tree, options.linkWorkspace);
+  }
   return {
     dir: options.targetDir,
     files: fileList(tree),

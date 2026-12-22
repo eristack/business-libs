@@ -12,6 +12,7 @@ const repoRoot = path.resolve(here, "../../../..");
 
 const GOLDEN_FILES = [
   ".github/workflows/ci.yml",
+  ".gitignore",
   "AGENTS.md",
   "apps/api/package.json",
   "eristack.json",
@@ -20,13 +21,16 @@ const GOLDEN_FILES = [
   "package.json",
   "packages/contracts/package.json",
   "packages/contracts/src/index.ts",
+  "packages/contracts/tsconfig.json",
   "packages/db/package.json",
   "packages/db/schema/.gitkeep",
   "packages/domain/package.json",
   "packages/domain/src/documents.test.ts",
   "packages/domain/src/documents.ts",
   "packages/domain/src/index.ts",
+  "packages/domain/tsconfig.json",
   "pnpm-workspace.yaml",
+  "tsconfig.base.json",
   "turbo.json",
 ];
 

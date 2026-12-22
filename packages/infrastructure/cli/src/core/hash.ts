@@ -131,11 +131,21 @@ export function headerStyleForPath(filePath: string): HashHeaderStyle {
   if (
     filePath.endsWith(".yml") ||
     filePath.endsWith(".yaml") ||
-    filePath.endsWith(".toml")
+    filePath.endsWith(".toml") ||
+    filePath.endsWith(".sql")
   ) {
     return "hash";
   }
   return "slash";
+}
+
+/** Schema codegen and drizzle journals must stay byte-identical to their tools. */
+export function shouldSkipHashHeader(filePath: string): boolean {
+  return (
+    filePath.endsWith(".generated.ts") ||
+    filePath.includes("/drizzle/") ||
+    filePath.endsWith(".sql")
+  );
 }
 
 export function formatHashHeader(

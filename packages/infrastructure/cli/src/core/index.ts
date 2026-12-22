@@ -19,6 +19,7 @@ export {
   contentHash,
   ensureTrailingNewline,
   sha256Hex,
+  shouldSkipHashHeader,
   stableStringify,
   stripHashHeader,
 } from "./hash.js";

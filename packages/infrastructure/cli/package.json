@@ -62,6 +62,7 @@
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:smoke": "ERISTACK_CLI_SMOKE=1 vitest run tests/generated-app.smoke.test.ts",
     "test:watch": "vitest",
     "clean": "rm -rf dist"
   },

@@ -1,0 +1,9 @@
+{
+  "id": "deploy-vercel",
+  "requires": ["http-express"],
+  "conflicts": ["deploy-node"],
+  "deps": {},
+  "scripts": {},
+  "env": ["DATABASE_URL"],
+  "patches": []
+}

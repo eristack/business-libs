@@ -47,4 +47,6 @@ pnpm exec intent load @eristack/runtime#health-core
 pnpm exec intent load @eristack/runtime#rate-limit-core
 ```
 
+<!-- @eristack:skills -->
+
 Money and QUPS fields stay decimal strings. App-supplied ids are `text`; library-generated ids are UUID v7.

@@ -20,3 +20,4 @@ export {
   templateLayerExists,
 } from "./templates.js";
 export type { LayerManifest, VersionCatalog } from "./templates.js";
+export { applyWorkspaceLinks, scanEristackPackageDirs } from "./link-workspace.js";

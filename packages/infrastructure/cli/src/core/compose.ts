@@ -1,5 +1,10 @@
 import { renderBlueprint } from "./blueprint.js";
-import { applyHashHeader, ensureTrailingNewline, stableStringify } from "./hash.js";
+import {
+  applyHashHeader,
+  ensureTrailingNewline,
+  shouldSkipHashHeader,
+  stableStringify,
+} from "./hash.js";
 import { applyMarkerPatches } from "./markers.js";
 import type { Blueprint, FileTree, Layer } from "./types.js";
 import { LAYER_ORDER } from "./types.js";
@@ -80,6 +85,8 @@ function stampHeaders(files: FileTree, owners: Record<string, string>): FileTree
     if (path.endsWith(".json")) {
       const parsed = JSON.parse(body) as unknown;
       stamped[path] = stableStringify(parsed);
+    } else if (shouldSkipHashHeader(path)) {
+      stamped[path] = ensureTrailingNewline(body);
     } else {
       stamped[path] = applyHashHeader(path, layerId, body);
     }

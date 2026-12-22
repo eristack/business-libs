@@ -1,0 +1,31 @@
+{
+  "name": "@{{project.name}}/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eristack/access": "catalog:",
+    "@eristack/business": "catalog:",
+    "@eristack/drizzle": "catalog:",
+    "@eristack/iso-3166": "catalog:",
+    "@eristack/primitives": "catalog:",
+    "@eristack/runtime": "catalog:",
+    "@{{project.name}}/contracts": "workspace:*",
+    "@{{project.name}}/db": "workspace:*",
+    "@{{project.name}}/domain": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "express": "catalog:"
+  },
+  "devDependencies": {
+    "@types/express": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
