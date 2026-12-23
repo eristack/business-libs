@@ -30,6 +30,14 @@ items:
     title: createJwtAuthClient captures fetch at construction, so a later window.fetch shim (Backseat) misses login
     notes: Found by the CLI Backseat-first run; the template passes a live fetch. Accept a fetch getter or read globalThis.fetch at call time.
 
+  - id: jwt-auth-client-unchanged-state-emits
+    kind: bug
+    priority: 2
+    status: open
+    package: "@eristack/access"
+    title: jwt-auth client emits a new state object on every ensureAccessToken() call, so every API request re-renders all useJwtAuth() consumers
+    notes: Reported by Tiga Sekawan ERP on 0.1.3 (ticket 20261223-053000-bug-access-jwt-auth-client-emits-unchanged-state-5c1d7e); confirmed in source. In createJwtAuthClient, return early from setState when status, accessToken and accessTokenExpiresAt equal the current state. In JwtAuthProvider, memoize the { client, state } context value. Test that a second ensureAccessToken() with a valid token does not call subscribe listeners. The consumer carries both fixes plus the React import (react-dist-missing-react-import) in patches/@eristack__access@0.1.3.patch and can drop it once a release has all three.
+
   - id: react-dist-missing-react-import
     kind: bug
     priority: 1

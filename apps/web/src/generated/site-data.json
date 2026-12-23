@@ -5631,6 +5631,13 @@
       "package": "@eristack/ai-knowledge"
     },
     {
+      "id": "jwt-auth-client-unchanged-state-emits",
+      "title": "jwt-auth client emits a new state object on every ensureAccessToken() call, so every API request re-renders all useJwtAuth() consumers",
+      "kind": "bug",
+      "priority": 2,
+      "package": "@eristack/access"
+    },
+    {
       "id": "nest-adapter-gaps",
       "title": "Nest adapters need work before a generated Nest app can use them directly (found by CLI run 7)",
       "kind": "bug",
