@@ -1,6 +1,6 @@
 {
   "name": "@eristack/business",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
   "repository": {
     "type": "git",

@@ -4,11 +4,11 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "f13b8f23f8e9fe5a",
+  "generatedAt": "078d36e73da02a1e",
   "packages": [
     {
       "name": "@eristack/access",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Access group: RBAC, ABAC, PBAC, JWT auth, OAuth, and API keys — identity and authorization subpaths",
       "slug": "access",
       "adapters": [
@@ -176,7 +176,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/backseat",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
       "slug": "backseat",
       "adapters": [
@@ -230,7 +230,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/business",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Business domain group: QUPS pricing, tax, doc numbers, ledgers, valuations, ERP route table — consume by subpath only",
       "slug": "business",
       "adapters": [
@@ -973,7 +973,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/runtime",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "description": "Runtime group: REST routing, logging, health, idempotency, outbox, rate-limit, epoch, data-grid — HTTP and service infrastructure subpaths",
       "slug": "runtime",
       "adapters": [
@@ -1162,7 +1162,7 @@ export const catalog = {
     },
     {
       "name": "@eristack/schema",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Define tables once, generate typed Drizzle tables and Prisma models (Postgres, SQLite, MySQL) with parity checks — dependency-free core, db subpaths",
       "slug": "schema",
       "adapters": [
