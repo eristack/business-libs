@@ -185,6 +185,9 @@ importers:
         specifier: ^5.2.0
         version: 5.2.0
     devDependencies:
+      '@eristack/cli':
+        specifier: workspace:*
+        version: link:../../packages/infrastructure/cli
       '@eristack/schema':
         specifier: workspace:*
         version: link:../../packages/groups/schema
