@@ -1,5 +1,74 @@
 {
   "cliMore": {
-    "title": "cli-more"
+    "waiting": "Loading the CLI templates…",
+    "add": {
+      "title": "You can add parts later",
+      "lede": "After the app exists, add writes one more part onto it. Pick a part this app does not have yet.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "newFiles": "{count, plural, one {# new file} other {# new files}}",
+      "changedFiles": "{count, plural, one {# changed file} other {# changed files}}",
+      "new": "new",
+      "changed": "changed",
+      "diff": "Diff",
+      "none": "This app already has every part that add can write.",
+      "edited": "I changed {file} myself",
+      "editedHint": "add ran again and says this:",
+      "editedKept": "add ran again. It only inserts its own parts, so your line is still in the file.",
+      "visitorLine": "visitor edit",
+      "capabilities": {
+        "tenancy": "Many companies",
+        "gateway": "Vercel gateway",
+        "oauth-client": "Google",
+        "magic-link": "Email link",
+        "api-keys": "API keys for partners",
+        "abac": "Rules on the document",
+        "accounting": "Accounting",
+        "inventory": "Inventory",
+        "payments": "Payments",
+        "messaging": "Email",
+        "files": "Files",
+        "qa": "Browser tests"
+      }
+    },
+    "doctor": {
+      "title": "A check that keeps the rules",
+      "lede": "doctor reads the generated code and reports each broken rule. Break one below, as people do by accident, and see what it says.",
+      "clean": "On your app: {checks} checks, {errors, plural, one {# error} other {# errors}}.",
+      "repair": "Repair everything",
+      "missing": "This app does not have the line this break needs.",
+      "working": "Checking the app…",
+      "check": "Check",
+      "severity": "Severity",
+      "where": "File and line",
+      "message": "Message",
+      "hint": "Fix",
+      "breaks": {
+        "float-money": "Read a price as a JS number",
+        "patch-expected-version": "Drop expectedVersion from the document PATCH",
+        "post-idempotency": "Remove the Idempotency-Key guard from a POST",
+        "memory-store-imports": "Import a memory store in production code",
+        "error-envelope-409": "Return a 409 without the shared envelope",
+        "create-memory-production": "Call a memory store in production code"
+      }
+    },
+    "standards": {
+      "title": "What you never have to decide",
+      "lede": "These rules are already in every app. The CLI does not ask about them.",
+      "enforced": "Enforced by",
+      "packages": "Packages",
+      "explain": "CLI explain",
+      "none": "No package"
+    },
+    "agents": {
+      "title": "Made for coding agents too",
+      "lede": "An agent can read the questions, preview the app, then create it.",
+      "prompt": "Load the skill @eristack/cli#cli-init. Run pnpm dlx @eristack/cli questions --kind erp --json. Match the user's words to those questions and ask only about what they did not say. Write answers.json. Preview with pnpm dlx @eristack/cli plan --answers answers.json --json and fix any CONSTRAINT_VIOLATED reason. Then run pnpm dlx @eristack/cli init my-app --answers answers.json --yes --json. After init, run pnpm dlx @eristack/cli doctor --json. Never write money as a JavaScript number.",
+      "copy": "Copy prompt",
+      "copied": "Copied",
+      "agentsLink": "How agents use Eristack",
+      "docsLink": "CLI getting started",
+      "shortened": "Output shortened."
+    }
   }
 }

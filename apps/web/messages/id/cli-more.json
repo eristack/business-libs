@@ -1,5 +1,74 @@
 {
   "cliMore": {
-    "title": "cli-more"
+    "waiting": "Memuat templat CLI…",
+    "add": {
+      "title": "Bagian bisa ditambah belakangan",
+      "lede": "Setelah aplikasi ada, add menulis satu bagian lagi ke dalamnya. Pilih bagian yang belum ada di aplikasi ini.",
+      "copy": "Salin",
+      "copied": "Tersalin",
+      "newFiles": "{count} file baru",
+      "changedFiles": "{count} file berubah",
+      "new": "baru",
+      "changed": "berubah",
+      "diff": "Diff",
+      "none": "Aplikasi ini sudah punya setiap bagian yang bisa ditulis add.",
+      "edited": "Saya mengubah {file} sendiri",
+      "editedHint": "add dijalankan lagi, dan ini jawabannya:",
+      "editedKept": "add dijalankan lagi. add hanya menyisipkan bagiannya sendiri, jadi baris Anda tetap ada di file.",
+      "visitorLine": "suntingan pengunjung",
+      "capabilities": {
+        "tenancy": "Banyak perusahaan",
+        "gateway": "Gateway Vercel",
+        "oauth-client": "Google",
+        "magic-link": "Tautan email",
+        "api-keys": "Kunci API untuk mitra",
+        "abac": "Aturan pada dokumen",
+        "accounting": "Akuntansi",
+        "inventory": "Persediaan",
+        "payments": "Pembayaran",
+        "messaging": "Email",
+        "files": "File",
+        "qa": "Tes browser"
+      }
+    },
+    "doctor": {
+      "title": "Pemeriksaan yang menjaga aturan",
+      "lede": "doctor membaca kode yang dibuat dan melaporkan setiap aturan yang dilanggar. Langgar satu di bawah ini, seperti yang sering terjadi tanpa sengaja, lalu lihat laporannya.",
+      "clean": "Pada aplikasi Anda: {checks} pemeriksaan, {errors} kesalahan.",
+      "repair": "Perbaiki semua",
+      "missing": "Aplikasi ini tidak punya baris yang dibutuhkan perubahan ini.",
+      "working": "Memeriksa aplikasi…",
+      "check": "Pemeriksaan",
+      "severity": "Tingkat",
+      "where": "File dan baris",
+      "message": "Pesan",
+      "hint": "Perbaikan",
+      "breaks": {
+        "float-money": "Membaca harga sebagai angka JS",
+        "patch-expected-version": "Menghapus expectedVersion dari PATCH dokumen",
+        "post-idempotency": "Menghapus penjaga Idempotency-Key dari sebuah POST",
+        "memory-store-imports": "Mengimpor penyimpanan memori di kode produksi",
+        "error-envelope-409": "Mengembalikan 409 tanpa amplop bersama",
+        "create-memory-production": "Memanggil penyimpanan memori di kode produksi"
+      }
+    },
+    "standards": {
+      "title": "Yang tidak perlu Anda putuskan",
+      "lede": "Aturan ini sudah ada di setiap aplikasi. CLI tidak menanyakannya.",
+      "enforced": "Ditegakkan oleh",
+      "packages": "Paket",
+      "explain": "explain dari CLI",
+      "none": "Tidak ada paket"
+    },
+    "agents": {
+      "title": "Juga dibuat untuk agen pemrograman",
+      "lede": "Agen bisa membaca pertanyaan, melihat pratinjau aplikasi, lalu membuatnya.",
+      "prompt": "Muat skill @eristack/cli#cli-init. Jalankan pnpm dlx @eristack/cli questions --kind erp --json. Cocokkan kata pengguna dengan pertanyaan itu dan tanyakan hanya yang belum mereka sebut. Tulis answers.json. Pratinjau dengan pnpm dlx @eristack/cli plan --answers answers.json --json dan perbaiki setiap alasan CONSTRAINT_VIOLATED. Lalu jalankan pnpm dlx @eristack/cli init my-app --answers answers.json --yes --json. Setelah init, jalankan pnpm dlx @eristack/cli doctor --json. Jangan menulis uang sebagai angka JavaScript.",
+      "copy": "Salin prompt",
+      "copied": "Tersalin",
+      "agentsLink": "Cara agen memakai Eristack",
+      "docsLink": "Memulai CLI",
+      "shortened": "Keluaran dipendekkan."
+    }
   }
 }

@@ -25,6 +25,7 @@ import {
   toQuery,
 } from "../src/lib/cli/picks.ts";
 import { PACKAGE_ROUTERS } from "../src/lib/cli/routes.ts";
+import { DEMO, demoHash } from "./cli-demo-source.mjs";
 
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repo = path.resolve(web, "../..");
@@ -148,6 +149,8 @@ function* spread() {
   }
 }
 
+const examples = JSON.parse(fs.readFileSync(path.join(web, "src/generated/cli-examples.json"), "utf8"));
+
 let apps = 0;
 for (const picks of [...Object.keys(PRESETS).map((id) => presetPicks(id)), ...spread()]) {
   const resolved = resolvePicks(rules, picks);
@@ -169,6 +172,9 @@ for (const picks of [...Object.keys(PRESETS).map((id) => presetPicks(id)), ...sp
   for (const route of app.routes) {
     if (seen.has(route.id)) problems.add(`${name}: ${route.id} is listed twice`);
     seen.add(route.id);
+    if (!examples[route.id] && !route.id.startsWith("POST /admin/") && !route.id.endsWith(" /ready")) {
+      problems.add(`${route.id} has no recorded answer. Run \`node scripts/record-cli-examples.mjs\``);
+    }
     if (route.guards.some((guard) => SAFE.has(guard.kind))) continue;
     if (!OPEN_ROUTES.some((pattern) => pattern.test(route.id))) {
       problems.add(`${route.id} (${route.file}) has no sign-in check`);
@@ -189,6 +195,13 @@ for (const picks of [...Object.keys(PRESETS).map((id) => presetPicks(id)), ...sp
     ]).length;
   const found = app.routes.filter((route) => !route.router).length;
   if (declared !== found) problems.add(`${name}: the code declares ${declared} routes, the page found ${found}`);
+}
+
+// The demo on the Screens tab is what the CLI writes today.
+const demo = buildApp(rules, source, { ...DEFAULT_PICKS, ...DEMO });
+const built = JSON.parse(fs.readFileSync(path.join(web, "public/cli-demo/source.json"), "utf8"));
+if (built.hash !== demoHash(demo.files)) {
+  problems.add("The web templates changed. Run `node scripts/build-cli-demo.mjs` in apps/web and commit public/cli-demo");
 }
 
 if (problems.size > 0) {

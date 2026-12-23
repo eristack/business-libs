@@ -3,6 +3,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { preload } from "react-dom";
 import { CliProvider } from "@/components/cli/cli-context";
 import { Presets } from "@/components/cli/presets";
+import { AddLater, Doctor, ForAgents, Standards } from "@/components/cli/sections";
 import { Workbench } from "@/components/cli/workbench";
 import { Link } from "@/i18n/navigation";
 import { cliRules } from "@/lib/cli/server";
@@ -50,6 +51,10 @@ export default async function CliPage({ params }: CliPageProps) {
           </div>
         </header>
         <Workbench />
+        <AddLater />
+        <Doctor />
+        <Standards />
+        <ForAgents />
       </CliProvider>
     </NextIntlClientProvider>
   );
