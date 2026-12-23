@@ -337,7 +337,7 @@ describe.skipIf(!PG_URL)("id contract postgres jwt-auth", () => {
       table: createRefreshTokenTable("pgsql"),
     });
     const auth = createJwtAuth({
-      accessSecret: "test-secret-at-least-16-chars",
+      accessSecret: "test-secret-at-least-32-characters-long",
       store: refresh,
       credentials,
     });
