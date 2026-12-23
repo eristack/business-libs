@@ -87,7 +87,7 @@ The composer copies files in this fixed order, then applies marker patches (`// 
 24. `deploy-vercel`
 25. `deploy-node`
 
-This version applies `base`, `http-express` or `http-nest`, `orm-drizzle`, `module-documents`, and either `deploy-node` or `deploy-vercel`. `plan --json` lists unused layers under `omitted`, including `apps/web`.
+Only the layers your answers need are applied. `plan --json` lists the others under `omitted`, including `apps/web`. When two layers ship the same patch (magic link and messaging both need the comms tables), it is applied once.
 
 `base` always brings the mandatory standards packages that do not depend on HTTP or ORM adapters. `http-express` wires Express. `http-nest` wires Nest `registerAsync` modules with explicit `@Inject(...)` on every constructor param. `orm-drizzle` wires `openDrizzle` (`@eristack/drizzle`), dialect `pgsql` in production and `sqlite` in tests. `module-documents` adds header + QUPS lines, `version` / `expectedVersion`, doc-number `next` inside the insert transaction, and pbac transitions. `module-accounting` adds a text-id chart of accounts, the hash-chained financial ledger Drizzle store, fiscal-period checks, `POST /documents/:id/post`, and ledger snapshot/verify routes. `module-inventory` adds text-id items and locations, goods receipt and goods issue documents, stock-movement qty chains, valuations for the chosen costing method, and on-hand / valuation / verify routes. `module-messaging` adds the comms hub with the memory vendor driver, email-template escaping, and outbox delivery of published-document email. `module-files` adds file-manager with the memory storage driver, FileRef JSON on the document, stub PDF render, and CSV export.
 
@@ -116,3 +116,35 @@ After compose, most generated files start with a header that names the owning la
 Markdown and HTML use `<!-- @eristack layer=… hash=sha256:… -->`. YAML uses `# @eristack layer=…`. JSON files are canonical (sorted keys, 2-space indent, trailing newline) and carry no hash header. Schema codegen (`*.generated.ts`), files under `/drizzle/`, and `.sql` stay byte-identical to their tools and skip the header.
 
 The hash covers the body after the header line. Same answers produce the same bytes.
+
+## Compose in code
+
+The root export has no Node imports, so the same planner runs in a browser. `@eristack/cli/node` reads the files.
+
+```ts
+import { buildLayer, composeWithOrigins, normalizeAnswers, resolveOrThrow } from "@eristack/cli";
+import { loadCatalog, loadStandards, readLayerSource } from "@eristack/cli/node";
+
+const { decisions, standards } = loadStandards();
+const answers = normalizeAnswers(
+  { archetype: "custom", project: { name: "acme-erp" } },
+  decisions,
+  { useDefaults: true },
+);
+const resolved = resolveOrThrow(answers, decisions, standards);
+const catalog = loadCatalog();
+const { files, origins } = composeWithOrigins({
+  blueprint: resolved.blueprint,
+  layers: resolved.layers.map((id) => buildLayer(readLayerSource(id), answers, catalog)),
+});
+```
+
+`files` maps each path to its content, the same bytes `init` writes. `origins[path]` says where a file came from:
+
+| Field | Meaning |
+| --- | --- |
+| `layer` | The layer that ships the file |
+| `changedBy` | Other layers that changed it, in the order they were applied |
+| `inserted` | The lines those layers put in: `{ layer, from, to }`, 1-based and inclusive. Empty for JSON, which is merged and sorted |
+
+For a page that runs without a server, serve the `readLayerSource` results and `catalog.json` as one JSON file and call `buildLayer` in the browser. [eristack.dev/en/cli](https://eristack.dev/en/cli) works this way.

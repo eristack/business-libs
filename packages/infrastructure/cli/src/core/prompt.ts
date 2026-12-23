@@ -1,8 +1,7 @@
-import type { Readable } from "node:stream";
-import { normalizeAnswers } from "../core/answers.js";
-import { CliError } from "../core/errors.js";
-import { buildQuestions } from "../core/questions.js";
-import { resolveAnswers } from "../core/resolve.js";
+import { normalizeAnswers } from "./answers.js";
+import { CliError } from "./errors.js";
+import { buildQuestions } from "./questions.js";
+import { resolveAnswers } from "./resolve.js";
 import type {
   ConstraintWhen,
   DecisionOption,
@@ -10,11 +9,18 @@ import type {
   FollowUp,
   ProjectField,
   StandardsDoc,
-} from "../core/types.js";
-import { NOT_OFFERED } from "../core/types.js";
+} from "./types.js";
+import { NOT_OFFERED } from "./types.js";
+
+/** The part of a Node `Readable` the prompt uses, so the same prompt also runs in a browser. */
+export type PromptInput = {
+  on(event: string, listener: (chunk: string | Uint8Array) => void): unknown;
+  resume(): unknown;
+  readableEnded?: boolean;
+};
 
 export type PromptStreams = {
-  stdin: Readable;
+  stdin: PromptInput;
   stderr: (text: string) => void;
 };
 
@@ -208,8 +214,8 @@ class LineReader {
   private ended = false;
   private readonly pending: Array<(line: string | null) => void> = [];
 
-  constructor(stdin: Readable) {
-    stdin.on("data", (chunk: string | Buffer) => {
+  constructor(stdin: PromptInput) {
+    stdin.on("data", (chunk) => {
       this.buffer += String(chunk);
       this.flush();
     });

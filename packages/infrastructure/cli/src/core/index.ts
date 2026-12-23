@@ -14,8 +14,8 @@ export {
 } from "./answers.js";
 export type { NormalizeOptions } from "./answers.js";
 export { parseBlueprint, renderBlueprint, toBlueprint } from "./blueprint.js";
-export { compose, fileList, serializeTree } from "./compose.js";
-export type { ComposeInput } from "./compose.js";
+export { compose, composeWithOrigins, fileList, serializeTree } from "./compose.js";
+export type { ComposeInput, ComposeResult, FileOrigin, InsertedLines } from "./compose.js";
 export {
   DOCTOR_CHECKS,
   doctorExitCode,
@@ -48,8 +48,12 @@ export {
   stableStringify,
   stripHashHeader,
 } from "./hash.js";
+export { buildLayer, parseLayerManifest } from "./layers.js";
+export type { LayerManifest, LayerSource, VersionCatalog } from "./layers.js";
 export { applyMarkerPatch, applyMarkerPatches } from "./markers.js";
 export type { MarkerPatch } from "./markers.js";
+export { promptAnswers } from "./prompt.js";
+export type { PromptInput, PromptStreams } from "./prompt.js";
 export { buildQuestions, renderQuestionsJson } from "./questions.js";
 export type { QuestionsPayload } from "./questions.js";
 export { layersForAnswers, resolveAnswers, resolveOrThrow } from "./resolve.js";

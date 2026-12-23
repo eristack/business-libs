@@ -13,25 +13,31 @@ export type MarkerPatch = {
  * on a different marker still applies. Marker patches never rewrite AST.
  */
 export function applyMarkerPatch(content: string, patch: MarkerPatch): string {
-  const source = normalizeNewlines(content);
-  const insert = ensureTrailingNewline(patch.insert).replace(/\n$/, "");
-  const lines = source.split("\n");
-  const index = lines.findIndex((line) => line.includes(patch.marker));
-  if (index === -1) {
+  const lines = normalizeNewlines(content).split("\n");
+  insertAfterMarker(lines, patch);
+  return ensureTrailingNewline(lines.join("\n"));
+}
+
+/**
+ * Insert into `lines` in place. Returns where the inserted lines start and how
+ * many there are, or null when they already follow the marker.
+ */
+export function insertAfterMarker(
+  lines: string[],
+  patch: MarkerPatch,
+): { index: number; count: number } | null {
+  const insertLines = ensureTrailingNewline(patch.insert).replace(/\n$/, "").split("\n");
+  const marker = lines.findIndex((line) => line.includes(patch.marker));
+  if (marker === -1) {
     throw new CliError(
       "CONSTRAINT_VIOLATED",
       `Marker ${patch.marker} not found in ${patch.file}`,
     );
   }
-  const insertLines = insert.split("\n");
-  const already = insertLines.every(
-    (line, offset) => lines[index + 1 + offset] === line,
-  );
-  if (already) {
-    return ensureTrailingNewline(source);
-  }
-  lines.splice(index + 1, 0, ...insertLines);
-  return ensureTrailingNewline(lines.join("\n"));
+  const index = marker + 1;
+  if (insertLines.every((line, offset) => lines[index + offset] === line)) return null;
+  lines.splice(index, 0, ...insertLines);
+  return { count: insertLines.length, index };
 }
 
 export function markerPatchKey(patch: MarkerPatch): string {
