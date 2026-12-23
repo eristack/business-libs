@@ -1,5 +1,12 @@
 # @eristack/business
 
+## 0.1.3
+
+### Patch Changes
+
+- 9310751: Make caller-chosen `hcl_entries.id`, `qups_pricing_profiles.id`, and `val_cost_layers.id` opaque text keys on every dialect, and give `val_cost_layers` a primary key with a required unit cost. This is a breaking type change for Postgres databases that still store those columns as `uuid`; migrate with the SQL in the hash-chained-ledger, QUPS, and valuations upgrade notes.
+- 0fea92a: Make `doc_number_formats.id` an opaque text key on every dialect. This is a breaking type change for Postgres databases that still store the column as `uuid`; migrate with the SQL in [Upgrading format ids](https://github.com/eristack/business-libs/blob/main/packages/groups/business/docs/doc-number/stores.md#upgrading-format-ids).
+
 ## 0.1.2
 
 ### Patch Changes

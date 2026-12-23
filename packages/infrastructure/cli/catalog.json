@@ -1,8 +1,8 @@
 {
   "eristack": {
-    "@eristack/access": "^0.1.2",
-    "@eristack/backseat": "^0.1.14",
-    "@eristack/business": "^0.1.2",
+    "@eristack/access": "^0.1.3",
+    "@eristack/backseat": "^0.1.15",
+    "@eristack/business": "^0.1.3",
     "@eristack/cli": "^0.1.0",
     "@eristack/drizzle": "^0.1.3",
     "@eristack/files": "^0.1.2",
@@ -13,8 +13,8 @@
     "@eristack/primitives": "^0.1.2",
     "@eristack/prisma": "^0.1.0",
     "@eristack/qa": "^0.1.0",
-    "@eristack/runtime": "^0.1.3",
-    "@eristack/schema": "^0.1.1",
+    "@eristack/runtime": "^0.1.4",
+    "@eristack/schema": "^0.1.2",
     "@eristack/ui": "^0.1.2"
   },
   "thirdParty": {

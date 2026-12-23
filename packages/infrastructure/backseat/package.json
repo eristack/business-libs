@@ -1,6 +1,6 @@
 {
   "name": "@eristack/backseat",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Frontend mock backend engine: in-browser REST server with pluggable store, controllers, TanStack DB collections, and classic TanStack Query hooks",
   "repository": {
     "type": "git",
