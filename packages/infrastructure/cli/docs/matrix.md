@@ -87,6 +87,7 @@ cd packages/infrastructure/cli
 node scripts/matrix.mjs --set phase1
 ERISTACK_MATRIX_DB=eristack_cli_combo node scripts/matrix.mjs --set pairwise
 ERISTACK_MATRIX_DB=eristack_cli_mixed node scripts/matrix.mjs --set modules-options
+ERISTACK_MATRIX_DB=eristack_cli_full node scripts/matrix.mjs --set full-options
 ```
 
 One cell:
@@ -103,7 +104,7 @@ JSON result on stdout:
 node scripts/matrix.mjs --set phase1 --json
 ```
 
-`--help` prints `Usage: node scripts/matrix.mjs --set phase1|pairwise|options-pairwise|modules-options [--cell <id>] [--json]`.
+`--help` prints `Usage: node scripts/matrix.mjs --set phase1|pairwise|options-pairwise|modules-options|full-options [--cell <id>] [--json]`.
 
 The human table lists each cell as `green` or `red` and ends with `n/n green`. Exit code is 0 only when every selected cell is green. Build `dist/cli.js` first; the script exits if that file is missing.
 
@@ -113,9 +114,11 @@ The human table lists each cell as `green` or `red` and ends with `n/n green`. E
 
 `--set modules-options` runs 5 cells (`mo-01` to `mo-05`) that mix modules with the other options. `mo-01` is the fullest single-tenant app: every module, every sign-in extra, ABAC, React, Backseat-first and the Playwright preset. Together the five cells use the costing methods that phase 1 does not.
 
+`--set full-options` runs 5 cells (`fo-01` to `fo-05`) with every sign-in extra, ABAC and React on each mix of server, ORM and tenancy that the modules do not cover. Three choices can clash where every pair of them works.
+
 Two unit tests keep this complete:
 
 - `tests/matrix.test.ts` fails when the resolver accepts a pair of choices that no cell generates.
-- `tests/compose.test.ts` builds every accepted pair in memory and fails on a missing marker or a name declared twice.
+- `tests/compose.test.ts` builds every accepted pair, and every app with everything on, in memory. It fails on a missing marker or a name declared or imported twice.
 
 React cells on a multi-tenant app open the web app on `acme.localhost`, so the browser sends a tenant host. Pull requests run `phase1`. The nightly run and manual dispatch run the other sets.

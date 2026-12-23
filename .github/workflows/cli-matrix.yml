@@ -170,3 +170,7 @@ jobs:
       - name: CLI options-pairwise matrix
         working-directory: packages/infrastructure/cli
         run: node scripts/matrix.mjs --set options-pairwise
+
+      - name: CLI full-options matrix
+        working-directory: packages/infrastructure/cli
+        run: node scripts/matrix.mjs --set full-options

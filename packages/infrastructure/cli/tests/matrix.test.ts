@@ -157,7 +157,7 @@ describe("matrix cells", () => {
 
   it("generates every pair of choices the resolver accepts in some cell", () => {
     const { decisions, standards } = loadFixtureStandards();
-    const sets = ["phase1", "pairwise", "options-pairwise", "modules-options"];
+    const sets = ["phase1", "pairwise", "options-pairwise", "modules-options", "full-options"];
     const cells = sets.flatMap((set) => loadMatrixSet(set, { answersPath }).cells as MatrixCell[]);
     const generated = cells
       .filter((cell) => !cell.addAfter)

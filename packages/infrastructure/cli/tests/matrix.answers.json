@@ -1626,6 +1626,185 @@
           }
         }
       ]
+    },
+    "full-options": {
+      "cells": [
+        {
+          "id": "fo-01",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "react",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client",
+              "magic-link",
+              "api-keys"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "node",
+            "qa": "playwright",
+            "project": {
+              "name": "fo-01",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "fo-02",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "drizzle",
+            "sibling": "none",
+            "tenancy": "schema-per-tenant",
+            "gateway": "vercel",
+            "frontend": "react",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client",
+              "magic-link",
+              "api-keys"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "vercel",
+            "qa": "none",
+            "project": {
+              "name": "fo-02",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "fo-03",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "nest",
+            "orm": "prisma",
+            "sibling": "other",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client",
+              "magic-link",
+              "api-keys"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "node",
+            "qa": "none",
+            "project": {
+              "name": "fo-03",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "fo-04",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "prisma",
+            "sibling": "other",
+            "tenancy": "single",
+            "gateway": "none",
+            "frontend": "react",
+            "buildOrder": "backend-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client",
+              "magic-link",
+              "api-keys"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "vercel",
+            "qa": "none",
+            "project": {
+              "name": "fo-04",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        },
+        {
+          "id": "fo-05",
+          "doctorAfterHttp": true,
+          "answers": {
+            "archetype": "custom",
+            "http": "express",
+            "orm": "drizzle",
+            "sibling": "other",
+            "tenancy": "schema-per-tenant",
+            "gateway": "vercel",
+            "frontend": "react",
+            "buildOrder": "backseat-first",
+            "modules": [
+              "documents"
+            ],
+            "signIn": [
+              "oauth-client",
+              "magic-link",
+              "api-keys"
+            ],
+            "authorization": "rbac-abac",
+            "deploy": "vercel",
+            "qa": "none",
+            "project": {
+              "name": "fo-05",
+              "scope": null,
+              "extraLocales": [],
+              "gitInit": false,
+              "install": false
+            },
+            "oauthProviders": [
+              "google"
+            ]
+          }
+        }
+      ]
     }
   }
 }
