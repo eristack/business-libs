@@ -9,6 +9,7 @@ import {
 import type { NextFunction, Request, Response } from "express";
 import type { TenancyBoot } from "@{{project.name}}/db";
 import { AppModule } from "./app.module.js";
+import { createAuthLimit } from "./auth-limit.js";
 import { requireEnv } from "./env.js";
 import { createAppTenantResolver } from "./tenancy.js";
 import { buildTenantContext, tenantOf, type TenantAppContext } from "./tenant-context.js";
@@ -60,6 +61,7 @@ export async function createNestApp(): Promise<NestExpressApplication> {
       },
     })(req, res, next);
   });
+  expressApp.use("/auth", createAuthLimit());
   expressApp.use("/auth", (req: Request, res: Response, next: NextFunction) => {
     if (req.path === "/register") {
       next();

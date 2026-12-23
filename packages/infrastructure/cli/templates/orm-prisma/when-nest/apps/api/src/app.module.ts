@@ -6,12 +6,6 @@ import {
   createPrismaRefreshTokenStore,
 } from "@eristack/access/jwt-auth/prisma";
 import { JwtAuthModule } from "@eristack/access/jwt-auth/nest";
-import { createDocNumber } from "@eristack/business/doc-number";
-import {
-  createPrismaFormatStore,
-  createPrismaSequenceStore,
-} from "@eristack/business/doc-number/prisma";
-import { DocNumberModule } from "@eristack/business/doc-number/nest";
 import { LoggingInterceptor, LoggerModule } from "@eristack/runtime/logger/nest";
 import { ConflictVersionError } from "@{{project.name}}/domain";
 import { type AppDatabaseBoot } from "@{{project.name}}/db";
@@ -62,15 +56,6 @@ const DomainErrorFilter = createAppDomainErrorFilter({
       }),
     }),
     // @eristack:nest-imports
-    DocNumberModule.registerAsync({
-      inject: [APP_DATABASE],
-      useFactory: (boot: AppDatabaseBoot) => ({
-        docNumber: createDocNumber({
-          formats: createPrismaFormatStore(boot.prisma as never),
-          sequences: createPrismaSequenceStore(boot.prisma as never),
-        }),
-      }),
-    }),
   ],
   controllers: [
     AuthRegisterController,

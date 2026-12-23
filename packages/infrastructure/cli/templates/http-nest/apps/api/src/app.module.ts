@@ -6,12 +6,6 @@ import {
   createDrizzleRefreshTokenStore,
 } from "@eristack/access/jwt-auth/drizzle";
 import { JwtAuthModule } from "@eristack/access/jwt-auth/nest";
-import { createDocNumber } from "@eristack/business/doc-number";
-import {
-  createDrizzleFormatStore,
-  createDrizzleSequenceStore,
-} from "@eristack/business/doc-number/drizzle";
-import { DocNumberModule } from "@eristack/business/doc-number/nest";
 import { LoggingInterceptor, LoggerModule } from "@eristack/runtime/logger/nest";
 import { ConflictVersionError } from "@{{project.name}}/domain";
 import { appSchema, type AppDatabaseBoot } from "@{{project.name}}/db";
@@ -70,23 +64,6 @@ const DomainErrorFilter = createAppDomainErrorFilter({
       }),
     }),
     // @eristack:nest-imports
-    DocNumberModule.registerAsync({
-      inject: [APP_DATABASE],
-      useFactory: (boot: AppDatabaseBoot) => ({
-        docNumber: createDocNumber({
-          formats: createDrizzleFormatStore({
-            dialect: boot.dialect,
-            db: boot.db,
-            table: appSchema.docNumberFormats,
-          }),
-          sequences: createDrizzleSequenceStore({
-            dialect: boot.dialect,
-            db: boot.db,
-            table: appSchema.docNumberSequences,
-          }),
-        }),
-      }),
-    }),
   ],
   controllers: [
     AuthRegisterController,

@@ -56,12 +56,19 @@ describe("nest api boot", () => {
   });
 
   // Prisma generates its client and migrates in child processes on the first boot.
-  it("boots the Nest app against SQLite", { timeout: 30_000 }, async () => {
+  it("boots the Nest app against SQLite and limits sign-in attempts", { timeout: 30_000 }, async () => {
     process.env.APP_DB_DIALECT = "sqlite";
     process.env.SQLITE_PATH = path.join(sqliteDir, "boot.sqlite");
     process.env.JWT_ACCESS_SECRET = "boot-access-secret-boot-access-secret";
     const app = await createNestApp();
-    await app.init();
+    await app.listen(0, "127.0.0.1");
+    const login = `${await app.getUrl()}/auth/login`;
+    const statuses: number[] = [];
+    for (let attempt = 0; attempt < 31; attempt += 1) {
+      statuses.push((await fetch(login, { method: "POST" })).status);
+    }
     await app.close();
+    expect(statuses.slice(0, 30)).not.toContain(429);
+    expect(statuses.at(-1)).toBe(429);
   });
 });

@@ -39,7 +39,9 @@ describe("golden nest drizzle", () => {
     expect(files).toContain("apps/api/api/index.ts");
     expect(tree["apps/api/src/app.ts"]).toContain("NestFactory");
     expect(tree["apps/api/src/app.module.ts"]).toContain("JwtAuthModule.registerAsync");
-    expect(tree["apps/api/src/app.module.ts"]).toContain("DocNumberModule.registerAsync");
+    // Its routes change document numbers and check no sign-in.
+    expect(tree["apps/api/src/app.module.ts"]).not.toContain("DocNumberModule");
+    expect(tree["apps/api/src/app.ts"]).toContain('app.use("/auth", createAuthLimit())');
     expect(tree["apps/api/src/rbac.module.ts"]).toContain("registerAsync");
     expect(tree["apps/api/src/idempotency.interceptor.ts"]).toContain(
       "IdempotencyInterceptor",

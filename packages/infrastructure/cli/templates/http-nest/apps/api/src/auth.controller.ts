@@ -5,24 +5,19 @@ import {
   HttpException,
   Inject,
   Post,
-  Req,
 } from "@nestjs/common";
 import { UsernameTakenError, type JwtAuth } from "@eristack/access/jwt-auth";
 import { JWT_AUTH } from "@eristack/access/jwt-auth/nest";
 import type { Rbac } from "@eristack/access/rbac";
 import { RBAC } from "@eristack/access/rbac/nest";
 import { generateEntityId } from "@eristack/primitives/entity-id";
-import { createRateLimiter } from "@eristack/runtime/rate-limit";
 import {
   appSchema,
   isUniqueViolation,
   type AppDatabaseBoot,
 } from "@{{project.name}}/db";
-import type { Request } from "express";
 import { APP_DATABASE } from "./tokens.js";
 // @eristack:imports
-
-const authLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
 
 @Controller("auth")
 export class AuthRegisterController {
@@ -35,16 +30,8 @@ export class AuthRegisterController {
   @Post("register")
   @HttpCode(201)
   async register(
-    @Req() req: Request,
     @Body() body: { username?: unknown; password?: unknown; displayName?: unknown },
   ) {
-    const limited = authLimiter.check(req.ip ?? "local");
-    if (!limited.allowed) {
-      throw new HttpException(
-        { error: { code: "RATE_LIMITED", message: "Too many auth attempts" } },
-        429,
-      );
-    }
     const username = typeof body?.username === "string" ? body.username : "";
     const password = typeof body?.password === "string" ? body.password : "";
     const displayName =

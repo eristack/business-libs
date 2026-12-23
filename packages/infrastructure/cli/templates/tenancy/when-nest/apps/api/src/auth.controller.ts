@@ -8,13 +8,10 @@ import {
 } from "@nestjs/common";
 import { UsernameTakenError } from "@eristack/access/jwt-auth";
 import { generateEntityId } from "@eristack/primitives/entity-id";
-import { createRateLimiter } from "@eristack/runtime/rate-limit";
 import { appSchema, isUniqueViolation } from "@{{project.name}}/db";
 import type { Request } from "express";
 import { tenantOf } from "./tenant-context.js";
 // @eristack:imports
-
-const authLimiter = createRateLimiter({ windowMs: 60_000, max: 30 });
 
 @Controller("auth")
 export class AuthRegisterController {
@@ -24,13 +21,6 @@ export class AuthRegisterController {
     @Req() req: Request,
     @Body() body: { username?: unknown; password?: unknown; displayName?: unknown; email?: unknown },
   ) {
-    const limited = authLimiter.check(req.ip ?? "local");
-    if (!limited.allowed) {
-      throw new HttpException(
-        { error: { code: "RATE_LIMITED", message: "Too many auth attempts" } },
-        429,
-      );
-    }
     const username = typeof body?.username === "string" ? body.username : "";
     const password = typeof body?.password === "string" ? body.password : "";
     const displayName =

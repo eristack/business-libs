@@ -1,5 +1,5 @@
 CREATE TABLE "doc_number_formats" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" text PRIMARY KEY NOT NULL,
 	"entity_key" text NOT NULL,
 	"pattern" text NOT NULL,
 	"reset" text NOT NULL,
