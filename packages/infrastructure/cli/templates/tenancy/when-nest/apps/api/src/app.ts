@@ -31,6 +31,8 @@ export async function createNestApp(): Promise<NestExpressApplication> {
     requireEnv("TENANCY_BASE_DOMAIN");
   }
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    // By default Nest aborts the process here and hides the reason. Throw it instead.
+    abortOnError: false,
     logger: false,
   });
   app.useBodyParser("json");

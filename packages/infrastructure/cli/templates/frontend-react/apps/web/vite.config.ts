@@ -13,11 +13,14 @@ function spaOrApi(req: {
   return undefined;
 }
 
+// Keep the browser's Host header: a multi-tenant API reads the tenant from it.
+const toApi = { target: api, changeOrigin: false };
+
 const proxy = {
-  "/auth": api,
-  "/documents": { target: api, bypass: spaOrApi },
-  "/document-lines": api,
-  "/health": api,
+  "/auth": toApi,
+  "/documents": { ...toApi, bypass: spaOrApi },
+  "/document-lines": toApi,
+  "/health": toApi,
 };
 
 /**

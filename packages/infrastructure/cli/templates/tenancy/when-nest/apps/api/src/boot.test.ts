@@ -64,7 +64,8 @@ describe("nest api boot", () => {
     expect(missing).toEqual([]);
   });
 
-  it("boots the Nest app against SQLite", async () => {
+  // Prisma generates its client and migrates in child processes on the first boot.
+  it("boots the Nest app against SQLite", { timeout: 30_000 }, async () => {
     process.env.APP_DB_DIALECT = "sqlite";
     process.env.SQLITE_PATH = path.join(sqliteDir, "boot.sqlite");
     process.env.JWT_ACCESS_SECRET = "boot-access-secret-boot-access-secret";
