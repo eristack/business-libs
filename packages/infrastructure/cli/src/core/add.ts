@@ -9,7 +9,7 @@ import {
   stableStringify,
   stripHashHeader,
 } from "./hash.js";
-import { applyMarkerPatch } from "./markers.js";
+import { applyMarkerPatch, markerPatchKey, uniquePatches } from "./markers.js";
 import { layersForAnswers } from "./resolve.js";
 import type {
   Blueprint,
@@ -439,10 +439,16 @@ export function formatAddDiff(current: FileTree, writes: FileTree): string {
  * Overlay new layers onto an existing generated tree. Computes every write in
  * memory. Throws ADD_CONFLICT before returning when a declared file cannot
  * absorb the change.
+ *
+ * `installedLayers` are the layers the app already has, loaded for the new
+ * answers. A new layer can ship its own version of a file (tenancy ships
+ * `apps/api/src/app.ts`); the installed layers' patches go onto that version
+ * again, so the app keeps their routes and guards.
  */
 export function planAddOverlay(input: {
   currentFiles: FileTree;
   expectedOld: FileTree;
+  installedLayers: Layer[];
   newLayers: Layer[];
   resolvedAnswers: ResolvedAnswers;
   standards: StandardsDoc;
@@ -469,22 +475,41 @@ export function planAddOverlay(input: {
     }
   }
 
-  for (const layer of ordered) {
-    for (const patch of layer.patches) {
-      const current = work[patch.file];
-      if (current === undefined) {
-        throw new CliError("ADD_CONFLICT", `Patch target ${patch.file} is missing`);
-      }
-      try {
-        work[patch.file] = applyMarkerPatch(current, patch);
-      } catch (error) {
-        throw new CliError(
-          "ADD_CONFLICT",
-          error instanceof Error ? error.message : String(error),
-        );
-      }
-      owners[patch.file] = owners[patch.file] ?? layer.id;
+  const replaced = new Set(
+    ordered.flatMap((layer) =>
+      layer.files.map((file) => file.path).filter((path) => !path.endsWith(".json")),
+    ),
+  );
+  const addedIds = new Set(ordered.map((layer) => layer.id));
+  const installed = input.installedLayers.filter((layer) => !addedIds.has(layer.id));
+  const inPlace = new Set(
+    installed
+      .flatMap((layer) => layer.patches)
+      .filter((patch) => !replaced.has(patch.file))
+      .map(markerPatchKey),
+  );
+  const patches = uniquePatches(
+    sortLayers([...installed, ...ordered]).flatMap((layer) =>
+      layer.patches
+        .filter((patch) => addedIds.has(layer.id) || replaced.has(patch.file))
+        .map((patch) => ({ ...patch, layerId: layer.id })),
+    ),
+  ).filter((patch) => !inPlace.has(markerPatchKey(patch)));
+
+  for (const patch of patches) {
+    const current = work[patch.file];
+    if (current === undefined) {
+      throw new CliError("ADD_CONFLICT", `Patch target ${patch.file} is missing`);
     }
+    try {
+      work[patch.file] = applyMarkerPatch(current, patch);
+    } catch (error) {
+      throw new CliError(
+        "ADD_CONFLICT",
+        error instanceof Error ? error.message : String(error),
+      );
+    }
+    owners[patch.file] = owners[patch.file] ?? patch.layerId;
   }
 
   for (const layer of ordered) {

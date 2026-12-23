@@ -157,6 +157,7 @@ export function planAdd(options: AddOptions): AddResult {
   const planned = planAddOverlay({
     currentFiles,
     expectedOld,
+    installedLayers: loadTemplateLayers(previous.layers, resolved.answers),
     newLayers,
     resolvedAnswers: resolved.answers,
     standards: options.standards,

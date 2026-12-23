@@ -58,7 +58,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-pgsql-fields",
-      "insert": "    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents, // pgsql"
+      "insert": "    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,"
     },
     {
       "file": "packages/db/src/schema.ts",
@@ -73,7 +73,12 @@
     {
       "file": "packages/db/src/index.ts",
       "marker": "// @eristack:db-exports",
-      "insert": "export { listCommsMessages, listOutboxMessages } from \"./messaging.js\";\nexport { comms, commsDeliveryEvents, commsMessages } from \"./schema.js\";"
+      "insert": "export { listCommsMessages, listOutboxMessages } from \"./messaging.js\";"
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { comms, commsDeliveryEvents, commsMessages } from \"./schema.js\";"
     },
     {
       "file": "packages/domain/src/index.ts",

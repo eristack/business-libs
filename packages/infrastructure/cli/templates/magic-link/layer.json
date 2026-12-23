@@ -22,7 +22,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-imports",
-      "insert": "import { createCommsTables, createPgsqlMagicLinkTables, createSqliteMagicLinkTables } from \"./magic-tables.js\";",
+      "insert": "import { createPgsqlMagicLinkTables, createSqliteMagicLinkTables } from \"./magic-tables.js\";",
       "when": {
         "orm": "drizzle"
       }
@@ -30,7 +30,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-sqlite-setup",
-      "insert": "  const magic = createSqliteMagicLinkTables();\n  const comms = createCommsTables(\"sqlite\");",
+      "insert": "  const magic = createSqliteMagicLinkTables();",
       "when": {
         "orm": "drizzle"
       }
@@ -38,7 +38,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-sqlite-extra",
-      "insert": "    magicLinkEmails: magic.emails,\n    magicLinkTokens: magic.tokens,\n    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,",
+      "insert": "    magicLinkEmails: magic.emails,\n    magicLinkTokens: magic.tokens,",
       "when": {
         "orm": "drizzle"
       }
@@ -46,7 +46,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-pgsql-setup",
-      "insert": "  const magic = createPgsqlMagicLinkTables();\n  const comms = createCommsTables(\"pgsql\");",
+      "insert": "  const magic = createPgsqlMagicLinkTables();",
       "when": {
         "orm": "drizzle"
       }
@@ -54,7 +54,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-pgsql-extra",
-      "insert": "    magicLinkEmails: magic.emails,\n    magicLinkTokens: magic.tokens,\n    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,",
+      "insert": "    magicLinkEmails: magic.emails,\n    magicLinkTokens: magic.tokens,",
       "when": {
         "orm": "drizzle"
       }
@@ -62,7 +62,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-exports",
-      "insert": "export const magicLinkEmails =\n  runtimeSchema.magicLinkEmails as typeof sqliteSchema.magicLinkEmails;\nexport const magicLinkTokens =\n  runtimeSchema.magicLinkTokens as typeof sqliteSchema.magicLinkTokens;\nexport const comms = runtimeSchema.comms as typeof sqliteSchema.comms;",
+      "insert": "export const magicLinkEmails =\n  runtimeSchema.magicLinkEmails as typeof sqliteSchema.magicLinkEmails;\nexport const magicLinkTokens =\n  runtimeSchema.magicLinkTokens as typeof sqliteSchema.magicLinkTokens;",
       "when": {
         "orm": "drizzle"
       }
@@ -70,7 +70,7 @@
     {
       "file": "packages/db/src/schema.ts",
       "marker": "// @eristack:schema-app",
-      "insert": "  magicLinkEmails,\n  magicLinkTokens,\n  comms,",
+      "insert": "  magicLinkEmails,\n  magicLinkTokens,",
       "when": {
         "orm": "drizzle"
       }
@@ -78,7 +78,7 @@
     {
       "file": "packages/db/src/index.ts",
       "marker": "// @eristack:db-exports",
-      "insert": "export { comms, magicLinkEmails, magicLinkTokens } from \"./schema.js\";",
+      "insert": "export { magicLinkEmails, magicLinkTokens } from \"./schema.js\";",
       "when": {
         "orm": "drizzle"
       }
@@ -86,7 +86,7 @@
     {
       "file": "packages/db/drizzle/sqlite/0000_init.sql",
       "marker": "-- @eristack:module-sql",
-      "insert": "--> statement-breakpoint\nCREATE TABLE `magic_link_emails` (\n\t`email` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `magic_link_tokens` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`token_hash` text NOT NULL,\n\t`expires_at` text NOT NULL,\n\t`consumed_at` text\n);\n--> statement-breakpoint\nCREATE TABLE `comms_messages` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`channel` text NOT NULL,\n\t`vendor` text NOT NULL,\n\t`idempotency_key` text NOT NULL,\n\t`status` text NOT NULL,\n\t`to` text NOT NULL,\n\t`subject` text,\n\t`provider_message_id` text,\n\t`metadata_json` text,\n\t`created_at` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_msg_idem_uq` ON `comms_messages` (`vendor`,`idempotency_key`);\n--> statement-breakpoint\nCREATE TABLE `comms_delivery_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`vendor` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`provider_event_id` text,\n\t`message_id` text,\n\t`payload_json` text NOT NULL,\n\t`received_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_delivery_evt_uq` ON `comms_delivery_events` (`vendor`,`provider_event_id`);",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `magic_link_emails` (\n\t`email` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE `magic_link_tokens` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`token_hash` text NOT NULL,\n\t`expires_at` text NOT NULL,\n\t`consumed_at` text\n);",
       "when": {
         "orm": "drizzle"
       }
@@ -94,7 +94,7 @@
     {
       "file": "packages/db/drizzle/pg/0000_init.sql",
       "marker": "-- @eristack:module-sql",
-      "insert": "--> statement-breakpoint\nCREATE TABLE \"magic_link_emails\" (\n\t\"email\" text PRIMARY KEY NOT NULL,\n\t\"user_id\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"magic_link_tokens\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"user_id\" text NOT NULL,\n\t\"token_hash\" text NOT NULL,\n\t\"expires_at\" text NOT NULL,\n\t\"consumed_at\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"comms_messages\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"channel\" text NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"to\" text NOT NULL,\n\t\"subject\" text,\n\t\"provider_message_id\" text,\n\t\"metadata_json\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_msg_idem_uq\" ON \"comms_messages\" USING btree (\"vendor\",\"idempotency_key\");\n--> statement-breakpoint\nCREATE TABLE \"comms_delivery_events\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"event_type\" text NOT NULL,\n\t\"provider_event_id\" text,\n\t\"message_id\" text,\n\t\"payload_json\" text NOT NULL,\n\t\"received_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_delivery_evt_uq\" ON \"comms_delivery_events\" USING btree (\"vendor\",\"provider_event_id\");",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"magic_link_emails\" (\n\t\"email\" text PRIMARY KEY NOT NULL,\n\t\"user_id\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"magic_link_tokens\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"user_id\" text NOT NULL,\n\t\"token_hash\" text NOT NULL,\n\t\"expires_at\" text NOT NULL,\n\t\"consumed_at\" text\n);",
       "when": {
         "orm": "drizzle"
       }
@@ -234,6 +234,86 @@
       "when": {
         "http": "nest",
         "tenancy": "schema-per-tenant"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-imports",
+      "insert": "import { createCommsTables } from \"@eristack/messaging/comms/drizzle\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-setup",
+      "insert": "  const comms = createCommsTables(\"sqlite\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-sqlite-fields",
+      "insert": "    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-setup",
+      "insert": "  const comms = createCommsTables(\"pgsql\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-pgsql-fields",
+      "insert": "    comms,\n    commsMessages: comms.messages,\n    commsDeliveryEvents: comms.deliveryEvents,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-exports",
+      "insert": "export const comms = runtimeSchema.comms as typeof sqliteSchema.comms;\nexport const commsMessages =\n  runtimeSchema.commsMessages as typeof sqliteSchema.commsMessages;\nexport const commsDeliveryEvents =\n  runtimeSchema.commsDeliveryEvents as typeof sqliteSchema.commsDeliveryEvents;",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/schema.ts",
+      "marker": "// @eristack:schema-app",
+      "insert": "  comms,\n  commsMessages,\n  commsDeliveryEvents,",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/src/index.ts",
+      "marker": "// @eristack:db-exports",
+      "insert": "export { comms, commsDeliveryEvents, commsMessages } from \"./schema.js\";",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/pg/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE \"comms_messages\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"channel\" text NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"idempotency_key\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"to\" text NOT NULL,\n\t\"subject\" text,\n\t\"provider_message_id\" text,\n\t\"metadata_json\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_msg_idem_uq\" ON \"comms_messages\" USING btree (\"vendor\",\"idempotency_key\");\n--> statement-breakpoint\nCREATE TABLE \"comms_delivery_events\" (\n\t\"id\" uuid PRIMARY KEY NOT NULL,\n\t\"vendor\" text NOT NULL,\n\t\"event_type\" text NOT NULL,\n\t\"provider_event_id\" text,\n\t\"message_id\" text,\n\t\"payload_json\" text NOT NULL,\n\t\"received_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"comms_delivery_evt_uq\" ON \"comms_delivery_events\" USING btree (\"vendor\",\"provider_event_id\");",
+      "when": {
+        "orm": "drizzle"
+      }
+    },
+    {
+      "file": "packages/db/drizzle/sqlite/0000_init.sql",
+      "marker": "-- @eristack:module-sql",
+      "insert": "--> statement-breakpoint\nCREATE TABLE `comms_messages` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`channel` text NOT NULL,\n\t`vendor` text NOT NULL,\n\t`idempotency_key` text NOT NULL,\n\t`status` text NOT NULL,\n\t`to` text NOT NULL,\n\t`subject` text,\n\t`provider_message_id` text,\n\t`metadata_json` text,\n\t`created_at` text NOT NULL,\n\t`updated_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_msg_idem_uq` ON `comms_messages` (`vendor`,`idempotency_key`);\n--> statement-breakpoint\nCREATE TABLE `comms_delivery_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`vendor` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`provider_event_id` text,\n\t`message_id` text,\n\t`payload_json` text NOT NULL,\n\t`received_at` text NOT NULL\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX `comms_delivery_evt_uq` ON `comms_delivery_events` (`vendor`,`provider_event_id`);",
+      "when": {
+        "orm": "drizzle"
       }
     }
   ]

@@ -333,6 +333,46 @@ questions:
           modulesIncludes: files
           orm: prisma
         reason: Files is offered on Drizzle in this CLI version.
+      - when:
+          modulesIncludes: accounting
+          tenancy: schema-per-tenant
+        reason: Accounting is offered on single-tenant apps in this CLI version.
+      - when:
+          modulesIncludes: inventory
+          tenancy: schema-per-tenant
+        reason: Inventory is offered on single-tenant apps in this CLI version.
+      - when:
+          modulesIncludes: payments
+          tenancy: schema-per-tenant
+        reason: Payments are offered on single-tenant apps in this CLI version.
+      - when:
+          modulesIncludes: messaging
+          tenancy: schema-per-tenant
+        reason: Messaging is offered on single-tenant apps in this CLI version.
+      - when:
+          modulesIncludes: files
+          tenancy: schema-per-tenant
+        reason: Files is offered on single-tenant apps in this CLI version.
+      - when:
+          modulesIncludes: accounting
+          sibling: other
+        reason: Accounting is offered with one ORM in this CLI version.
+      - when:
+          modulesIncludes: inventory
+          sibling: other
+        reason: Inventory is offered with one ORM in this CLI version.
+      - when:
+          modulesIncludes: payments
+          sibling: other
+        reason: Payments are offered with one ORM in this CLI version.
+      - when:
+          modulesIncludes: messaging
+          sibling: other
+        reason: Messaging is offered with one ORM in this CLI version.
+      - when:
+          modulesIncludes: files
+          sibling: other
+        reason: Files is offered with one ORM in this CLI version.
     triggers:
       - document with lines
       - fifo
@@ -603,6 +643,7 @@ examples:
         - http-express
         - orm-drizzle
         - module-documents
+        - deploy-node
       omitted:
         - apps/web
         - http-nest
@@ -612,7 +653,7 @@ examples:
         - frontend-react
 
   - id: full-document-erp-tenancy
-    title: Full document ERP with tenancy
+    title: Document ERP with a schema per tenant
     answers:
       archetype: document-erp
       http: express
@@ -622,7 +663,7 @@ examples:
       gateway: vercel
       frontend: react
       buildOrder: backend-first
-      modules: [documents, payments, files]
+      modules: [documents]
       signIn: []
       authorization: rbac
       deploy: vercel
@@ -642,9 +683,44 @@ examples:
         - gateway-vercel
         - frontend-react
         - module-documents
-        - module-payments
-        - module-files
         - deploy-vercel
+
+  - id: all-modules-single-tenant
+    title: Single-tenant ERP with every module
+    answers:
+      archetype: custom
+      http: express
+      orm: drizzle
+      sibling: none
+      tenancy: single
+      gateway: none
+      frontend: react
+      buildOrder: backend-first
+      modules: [documents, accounting, inventory, payments, messaging, files]
+      costing: fifo
+      signIn: []
+      authorization: rbac
+      deploy: node
+      project:
+        name: all-modules-erp
+        scope: null
+        extraLocales: []
+        gitInit: true
+        install: true
+    expect:
+      ok: true
+      layers:
+        - base
+        - http-express
+        - orm-drizzle
+        - frontend-react
+        - module-documents
+        - module-accounting
+        - module-inventory
+        - module-payments
+        - module-messaging
+        - module-files
+        - deploy-node
 
   - id: nest-prisma-sibling
     title: Nest + Prisma primary with Drizzle sibling

@@ -34,12 +34,30 @@ export function applyMarkerPatch(content: string, patch: MarkerPatch): string {
   return ensureTrailingNewline(lines.join("\n"));
 }
 
+export function markerPatchKey(patch: MarkerPatch): string {
+  return JSON.stringify([patch.file, patch.marker, patch.insert]);
+}
+
+/**
+ * Two layers may need the same lines (magic link and messaging share the comms
+ * tables). They ship the same patch, and it is applied once.
+ */
+export function uniquePatches<T extends MarkerPatch>(patches: T[]): T[] {
+  const seen = new Set<string>();
+  return patches.filter((patch) => {
+    const key = markerPatchKey(patch);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function applyMarkerPatches(
   files: Record<string, string>,
   patches: MarkerPatch[],
 ): Record<string, string> {
   const next = { ...files };
-  for (const patch of patches) {
+  for (const patch of uniquePatches(patches)) {
     const current = next[patch.file];
     if (current === undefined) {
       throw new CliError(

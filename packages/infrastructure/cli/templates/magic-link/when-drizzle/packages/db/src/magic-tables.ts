@@ -1,7 +1,6 @@
 import { entityIdColumn } from "@eristack/primitives/entity-id/drizzle";
 import { pgTable, text as pgText } from "drizzle-orm/pg-core";
 import { sqliteTable, text as sqliteText } from "drizzle-orm/sqlite-core";
-import { createCommsTables } from "@eristack/messaging/comms/drizzle";
 
 export function createSqliteMagicLinkTables() {
   return {
@@ -34,5 +33,3 @@ export function createPgsqlMagicLinkTables() {
     }),
   };
 }
-
-export { createCommsTables };

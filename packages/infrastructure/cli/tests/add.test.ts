@@ -11,7 +11,7 @@ import {
 import { compose } from "../src/core/compose.js";
 import { CliError } from "../src/core/errors.js";
 import { stripHashHeader } from "../src/core/hash.js";
-import { resolveOrThrow } from "../src/core/resolve.js";
+import { resolveAnswers, resolveOrThrow } from "../src/core/resolve.js";
 import type { FileTree } from "../src/core/types.js";
 import { loadTemplateLayers } from "../src/node/templates.js";
 import { loadFixtureStandards, resolveExample } from "./helpers.js";
@@ -23,6 +23,15 @@ function composeAnswers(answers: ReturnType<typeof resolveExample>): FileTree {
     blueprint: resolved.blueprint,
     layers: loadTemplateLayers(resolved.layers, resolved.answers),
   });
+}
+
+/** Lines per file, sorted: a later add inserts after the same marker, so only the order can differ. */
+function sortedLines(tree: FileTree): Record<string, string[]> {
+  return Object.fromEntries(
+    Object.entries(tree)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([file, content]) => [file, stripHashHeader(content).body.split("\n").sort()]),
+  );
 }
 
 function planCapability(
@@ -43,6 +52,7 @@ function planCapability(
     planned: planAddOverlay({
       currentFiles: current,
       expectedOld,
+      installedLayers: loadTemplateLayers(previous.layers, resolved.answers),
       newLayers: loadTemplateLayers(added, resolved.answers, undefined, {
         requireBase: false,
       }),
@@ -128,6 +138,69 @@ describe("add plan", () => {
     expect(planned.tree["apps/api/src/accounting-http.ts"]).toContain("createFinancialLedger");
     expect(planned.tree["packages/domain/src/accounting.ts"]).toContain("invoicePostingPairs");
     expect(planned.tree["eristack.json"]).toContain("accounting");
+  });
+
+  it("gives the same lines as choosing the capability at init", () => {
+    const extras = [
+      ["abac"],
+      ["api-keys"],
+      ["magic-link"],
+      ["oauth-client"],
+      ["accounting"],
+      ["inventory"],
+      ["payments"],
+      ["messaging"],
+      ["files"],
+      ["qa"],
+    ];
+    const everything = [
+      ["oauth-client", "magic-link", "api-keys", "abac", "qa"],
+      ["accounting", "inventory", "payments", "messaging", "files", "abac", "qa"],
+    ];
+    const { standards } = loadFixtureStandards();
+    const base = { ...minimal, frontend: "react" };
+    let compared = 0;
+    for (const http of ["express", "nest"]) {
+      for (const installed of [[], ...extras, ...everything]) {
+        for (const [capability] of [["tenancy"], ...extras]) {
+          let answers = { ...base, http };
+          for (const extra of installed) {
+            answers = mergeCapability(answers, extra, decisions, undefined, {
+              qaLayerExists: true,
+            }).answers;
+          }
+          const merged = mergeCapability(answers, capability!, decisions, undefined, {
+            qaLayerExists: true,
+          });
+          if (merged.alreadyPresent) continue;
+          if (!resolveAnswers(answers, decisions, standards).ok) continue;
+          if (!resolveAnswers(merged.answers, decisions, standards).ok) continue;
+          // Tenancy replaces files; one other capability per installed set is enough.
+          if (capability !== "tenancy" && installed.length !== 1) continue;
+          const { planned } = planCapability(composeAnswers(answers), capability!);
+          expect(sortedLines(planned.tree), `${http} [${installed.join()}] + ${capability}`).toEqual(
+            sortedLines(composeAnswers(merged.answers)),
+          );
+          compared += 1;
+        }
+      }
+    }
+    expect(compared).toBeGreaterThan(80);
+  });
+
+  it("keeps the routes and guards of installed layers when tenancy replaces app.ts", () => {
+    const current = composeAnswers({
+      ...minimal,
+      authorization: "rbac-abac",
+      frontend: "react",
+      signIn: ["api-keys"],
+    });
+    const { planned } = planCapability(current, "tenancy");
+    const app = planned.tree["apps/api/src/app.ts"]!;
+    expect(app).toContain("tenancyMiddleware");
+    expect(app).toContain("applyBrowserCors(app)");
+    expect(app).toContain("authorizeDocumentPatch");
+    expect(app).toContain("registerApiKeyRoutes");
   });
 
   it("is a no-op when the capability is already present", () => {

@@ -41,10 +41,44 @@ describe("resolve", () => {
     expect(result.blueprint.answers.http).toBe("nest");
   });
 
-  it("resolves examples.full-document-erp-tenancy now that every choice is offered", () => {
-    const answers = resolveExample(decisions, "full-document-erp-tenancy");
-    const result = resolveAnswers(answers, decisions, standards);
-    expect(result.ok).toBe(true);
+  it("resolves every example the way it says it does", () => {
+    for (const example of decisions.examples) {
+      const result = resolveAnswers(resolveExample(decisions, example.id), decisions, standards);
+      expect(result.ok, example.id).toBe(example.expect.ok);
+      if (result.ok) expect(result.layers, example.id).toEqual(example.expect.layers ?? result.layers);
+      else expect(result.reason, example.id).toBe(example.expect.reason);
+    }
+  });
+
+  it("refuses optional modules on multi-tenant apps and next to a second ORM", () => {
+    const minimal = resolveExample(decisions, "minimal-api-express-drizzle");
+    const names: Record<string, string> = {
+      accounting: "Accounting is",
+      files: "Files is",
+      inventory: "Inventory is",
+      messaging: "Messaging is",
+      payments: "Payments are",
+    };
+    for (const [module, subject] of Object.entries(names)) {
+      const answers = {
+        ...minimal,
+        modules: ["documents", module],
+        ...(module === "inventory" ? { costing: "fifo" } : {}),
+      };
+      expect(resolveAnswers(answers, decisions, standards).ok, module).toBe(true);
+      expect(
+        resolveAnswers({ ...answers, tenancy: "schema-per-tenant" }, decisions, standards),
+      ).toEqual({
+        code: "CONSTRAINT_VIOLATED",
+        ok: false,
+        reason: `${subject} offered on single-tenant apps in this CLI version.`,
+      });
+      expect(resolveAnswers({ ...answers, sibling: "other" }, decisions, standards)).toEqual({
+        code: "CONSTRAINT_VIOLATED",
+        ok: false,
+        reason: `${subject} offered with one ORM in this CLI version.`,
+      });
+    }
   });
 
   it("offers schema-per-tenant Express Drizzle and the Vercel gateway", () => {

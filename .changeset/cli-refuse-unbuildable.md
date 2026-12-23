@@ -1,0 +1,14 @@
+---
+"@eristack/cli": patch
+---
+
+Refuse answers the CLI cannot build, and fix four generated-app bugs
+
+- `plan` and `init` now refuse accounting, inventory, payments, messaging and files together with `tenancy=schema-per-tenant` or `sibling=other`. They used to accept these and then crash or write an app that did not compile.
+- `eristack add tenancy` keeps the routes and guards of the layers you already have. It used to replace `apps/api/src/app.ts` and drop them, including the ABAC check on documents. If you ran `add tenancy` on an app with a sign-in extra, ABAC or React, compare that file with a fresh `init`.
+- Magic link and messaging can be chosen together. Both declared the comms tables.
+- In multi-tenant React apps, sign-in works through the Vite dev server and preview. The proxy now keeps the host, which is where the API reads the tenant. In an existing app, set `changeOrigin: false` on the proxy entries in `apps/web/vite.config.ts`.
+- Generated Nest apps throw the boot error instead of aborting the process without a reason.
+- The generated Playwright spec passes on Backseat-first apps.
+- New preset `all-modules-single-tenant`.
+- `planAddOverlay` needs `installedLayers`: the layers the app already has.
