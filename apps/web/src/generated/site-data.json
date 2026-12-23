@@ -1450,7 +1450,7 @@
         {
           "slug": "index",
           "title": "Overview",
-          "description": "Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express or Nest, Drizzle, API-only, and the documents module."
+          "description": "Generate an Eristack ERP with eristack questions, plan, and init. What each command does, and which answers this version can build."
         },
         {
           "slug": "matrix",
@@ -3879,7 +3879,7 @@
     "docPages": 423,
     "skills": 127,
     "mappedSpecifiers": 344,
-    "changesets": 8
+    "changesets": 9
   },
   "mapping": [
     {
