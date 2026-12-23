@@ -6,7 +6,7 @@ Load: `@eristack/schema#schema-core` for the model · `@eristack/schema#schema-c
 
 ## Define once
 
-- Use `defineTable` / `defineTableSet` from `@eristack/schema/db` (`id`, `text`, `int`, `bigint`, `bool`, `timestamp`, `json`, `decimal`, modifiers, indexes, composite keys).
+- Use `defineTable` / `defineTableSet` from `@eristack/schema/db` (`id`, `text`, `int`, `bigint`, `bool`, `timestamp`, `json`, `decimal`, modifiers, indexes, composite keys). `instant("posted")` and `wall("due")` each write the two columns that `@eristack/primitives/timestamp` reads.
 - Configure outputs in `eristack-schema.config.ts` (`defineSchemaConfig`): Drizzle `tables.generated.ts` path, Prisma `*.{provider}.prisma` with `postgresql` and/or `sqlite` (MySQL Drizzle only — **Prisma MySQL is unsupported**).
 - Do **not** hand-edit `tables.generated.ts` or `prisma/*.prisma` — run generate and commit.
 

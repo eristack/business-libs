@@ -225,8 +225,7 @@ const doc = createIndexedDbDocNumberStores({ dbName });
 const jwtAuth = createJwtAuth({
   credentials: jwt.credentials,
   store: jwt.refreshTokens,
-  accessSecret: import.meta.env.VITE_ACCESS_SECRET!,
-  refreshSecret: import.meta.env.VITE_REFRESH_SECRET!,
+  accessSecret: import.meta.env.VITE_ACCESS_SECRET!, // 32 characters or more
 });
 
 const docNumber = createDocNumber({
@@ -239,17 +238,9 @@ export const api = createBackseat({
   baseUrl: "/api",
 });
 
-registerJwtAuthBackseat(api, {
-  credentials: jwt.credentials,
-  store: jwt.refreshTokens,
-  accessSecret: import.meta.env.VITE_ACCESS_SECRET!,
-  refreshSecret: import.meta.env.VITE_REFRESH_SECRET!,
-});
+registerJwtAuthBackseat(api, { jwtAuth });
 
-registerDocNumberBackseat(api, {
-  formats: doc.formats,
-  sequences: doc.sequences,
-});
+registerDocNumberBackseat(api, { docNumber });
 
 export { jwtAuth, docNumber };
 ```
@@ -264,16 +255,13 @@ export { jwtAuth, docNumber };
 import { registerJwtAuthBackseat } from "@eristack/backseat/modules/jwt-auth";
 
 registerJwtAuthBackseat(api, {
-  credentials,
-  store: refreshTokens,
-  accessSecret: "...",
-  refreshSecret: "...",
+  jwtAuth, // from createJwtAuth
   basePath: "/auth", // default
   paths: {
     login: "/login",
     refresh: "/refresh",
     sessions: "/sessions",
-    // issue, changePassword, logout, logoutAll, revokeSession
+    // changePassword, logout, logoutAll, revokeSession; issue only when enabled (section 4.1)
   },
 });
 ```
@@ -286,8 +274,7 @@ Routes registered via `@eristack/runtime/store/adapters` REST bridge (same shape
 import { registerDocNumberBackseat } from "@eristack/backseat/modules/doc-number";
 
 registerDocNumberBackseat(api, {
-  formats,
-  sequences,
+  docNumber, // from createDocNumber
   basePath: "/doc-number",
   paths: {
     formats: "/formats",
@@ -349,6 +336,34 @@ Common stable patterns (unchanged across releases):
 | Auth | Credentials child of app `users`; refresh hashes in DB |
 | Money | `Money.of(string)` / `Money.ofMinor`; never JS float literals |
 | Doc numbers | `next` mutates; `peekNext` / `preview` do not |
+
+### 4.1 Breaking changes to handle when you bump
+
+A `0.x` patch can break. Handle the rows for packages the app uses.
+
+| Bumping to | What changes | What to do |
+| --- | --- | --- |
+| `@eristack/access` 0.1.3, `@eristack/backseat` 0.1.15 | `POST /auth/issue` is no longer mounted. It signs tokens for any `subject`. | Log in with `POST /auth/login`; in an SSO callback, call `issueTokens` on the server. Only a trusted service needs the route: set `enableIssue: true` and `authorizeIssue`. Without that hook, setup throws `JWT_AUTH_ISSUE_UNAUTHORIZED_CONFIG`. |
+| same | Claims sent to `/auth/issue` are dropped. | List the ones to keep in `allowedIssueClaims`. |
+| `@eristack/access` 0.1.3 | `createJwtAuth` throws when `accessSecret` is under 32 characters. | Set a longer secret before you deploy. Access tokens signed with the old one stop working, and clients recover through `/auth/refresh`. `allowWeakSecret: true` is for tests only. |
+| `@eristack/business` 0.1.3, `@eristack/runtime` 0.1.4 | Ids the app chooses (`"fmt-job"`, `"msg-1"`) are `text` on Postgres. They were `uuid`, which rejected them. | Run the SQL below for the tables you have. |
+
+```sql
+-- Postgres only, and only where `id` is still uuid. Existing rows keep their value.
+ALTER TABLE doc_number_formats    ALTER COLUMN id TYPE text USING id::text;
+ALTER TABLE qups_pricing_profiles ALTER COLUMN id TYPE text USING id::text;
+ALTER TABLE outbox_messages       ALTER COLUMN id TYPE text USING id::text;
+ALTER TABLE hcl_entries           ALTER COLUMN id TYPE text USING id::text; -- repeat for each ledger prefix, e.g. stock_entries
+
+-- Valuation layers also get a primary key and a required unit cost.
+-- First fix rows that share an id or have a null unit_cost_amount.
+ALTER TABLE val_cost_layers ALTER COLUMN id TYPE text USING id::text;
+ALTER TABLE val_cost_layers ALTER COLUMN id SET NOT NULL;
+ALTER TABLE val_cost_layers ADD PRIMARY KEY (id);
+ALTER TABLE val_cost_layers ALTER COLUMN unit_cost_amount SET NOT NULL;
+```
+
+Ids the library generates (sessions, credentials, payment intents, files, comms messages) stay `uuid`; do not convert those.
 
 ---
 
