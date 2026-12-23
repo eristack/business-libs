@@ -1,5 +1,11 @@
 # @eristack/schema
 
+## 0.1.2
+
+### Patch Changes
+
+- 18ab7e1: Add `instant()` and `wall()` field kinds that expand to the same timestamp column pairs as `@eristack/primitives/timestamp`.
+
 ## 0.1.1
 
 ### Patch Changes

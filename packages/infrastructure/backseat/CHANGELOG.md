@@ -1,5 +1,11 @@
 # @eristack/backseat
 
+## 0.1.15
+
+### Patch Changes
+
+- 9136dca: `registerJwtAuthBackseat` no longer registers `jwt-auth.issue` unless `enableIssue: true`. That route signs tokens for any subject. Enabling it requires `authorizeIssue`; a false hook returns 403. `paths.issue` still renames the route when it is enabled.
+
 ## 0.1.14
 
 ### Patch Changes
