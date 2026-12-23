@@ -10,7 +10,7 @@ import { setupHclSqlite, type HclHarness } from "@eristack/business/hash-chained
 const LAYER_DDL = [
   `CREATE TABLE val_cost_layers (
     key_id TEXT NOT NULL,
-    id TEXT NOT NULL,
+    id TEXT PRIMARY KEY,
     qty TEXT NOT NULL,
     unit_cost_amount TEXT NOT NULL,
     currency TEXT NOT NULL,

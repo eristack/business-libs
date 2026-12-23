@@ -41,6 +41,7 @@ export {
   InvalidTruthError,
   LineNotFoundError,
   MissingDependencyError,
+  PricingProfileIdInvalidError,
   ProfileNotFoundError,
   QupsError,
 } from "./errors.js";

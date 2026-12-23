@@ -38,3 +38,12 @@ await movement.append({
 Dialects: `"pgsql"` (prod), `"mysql"`, `"sqlite"` (real file for local/tests —
 still not an in-memory Map).
 
+## Upgrading ledger entry ids
+
+Stock-movement uses the shared hash-chained ledger table. Postgres `id` is `text`. Upgrade SQL is in `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
+
+```sql
+ALTER TABLE stock_entries
+  ALTER COLUMN id TYPE text USING id::text;
+```
+

@@ -4,7 +4,7 @@ import {
   computeClosing,
   zeroAmount,
 } from "./balance.js";
-import { HashChainedLedgerError } from "./errors.js";
+import { HashChainedLedgerError, LedgerEntryIdInvalidError } from "./errors.js";
 import { hashLedgerEntry } from "./hash.js";
 import type {
   AppendLedgerEntryInput,
@@ -16,6 +16,19 @@ import { isLedgerUniqueViolation } from "./idempotency.js";
 import { assertChainIntact, verifyEntries } from "./verify.js";
 
 const MAX_SEQUENCE_CONTENTION_RETRIES = 32;
+const LEDGER_ENTRY_ID_MAX_LENGTH = 64;
+
+function assertLedgerEntryId(id: string): void {
+  if (
+    id.length === 0 ||
+    id.length > LEDGER_ENTRY_ID_MAX_LENGTH ||
+    id !== id.trim()
+  ) {
+    throw new LedgerEntryIdInvalidError(
+      `Ledger entry id must be a non-empty trimmed string of at most ${LEDGER_ENTRY_ID_MAX_LENGTH} characters`,
+    );
+  }
+}
 
 export function createHashChainedLedger(
   options: CreateHashChainedLedgerOptions,
@@ -77,8 +90,11 @@ export function createHashChainedLedger(
             ? input.occurredAt.toISOString()
             : (input.occurredAt ?? now().toISOString());
 
+        const entryId = input.id ?? idFactory();
+        assertLedgerEntryId(entryId);
+
         const unsigned: Omit<LedgerEntry, "entryHash"> = {
-          id: input.id ?? idFactory(),
+          id: entryId,
           chainId: input.chainId,
           sequence,
           openingBalance,

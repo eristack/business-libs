@@ -23,7 +23,7 @@ CREATE TABLE idempotency_records (
 CREATE UNIQUE INDEX idempotency_records_key_uq ON idempotency_records (storage_key);
 --> statement-breakpoint
 CREATE TABLE outbox_messages (
-  id uuid PRIMARY KEY,
+  id text PRIMARY KEY,
   aggregate_type text NOT NULL,
   aggregate_id text NOT NULL,
   message_type text NOT NULL,

@@ -29,5 +29,19 @@ const store = createPrismaLedgerStore(prisma);
 
 Definitions: `schema/hash-chained-ledger.schema.ts` → `eristack-schema generate`.
 
-Fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`hcl_*` default prefix). SQLite: ISO text columns match Drizzle bytes; entry ids UUID v7.
+Fragments: `@eristack/business/hash-chained-ledger/prisma/schema.postgresql.prisma` / `schema.sqlite.prisma` (`hcl_*` default prefix). SQLite: ISO text columns match Drizzle bytes. Entry ids are opaque text keys on every dialect.
+
+## Upgrading ledger entry ids
+
+Postgres databases created from the earlier schema-first tables still have `{prefix}_entries.id` as `uuid`. Convert in place:
+
+```sql
+ALTER TABLE hcl_entries
+  ALTER COLUMN id TYPE text USING id::text;
+
+ALTER TABLE stock_entries
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
+If the table already used text ids, confirm `id` is `text` and skip the `ALTER`. Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid`. Full notes: package doc `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
 

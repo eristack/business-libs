@@ -1,4 +1,4 @@
-import { decimal, defineTable, defineTableSet, id, int, text } from "@eristack/schema/db";
+import { decimal, defineTable, defineTableSet, int, text } from "@eristack/schema/db";
 
 export const tables = defineTableSet({
   area: "valuations",
@@ -6,13 +6,11 @@ export const tables = defineTableSet({
   tables: {
     costLayers: defineTable({
       name: "{prefix}_cost_layers",
-      noPrimaryKey: true,
-      prismaIdentifier: ["keyId", "id"],
       columns: {
         keyId: text({ maxLength: 191 }),
-        id: id(),
+        id: text({ maxLength: 64 }).primaryKey(),
         qty: text({ maxLength: 64 }),
-        unitCostAmount: decimal().nullable(),
+        unitCostAmount: decimal(),
         currency: text({ maxLength: 16, varchar: true }),
         receivedAt: text({ maxLength: 40 }),
         expiresAt: text({ maxLength: 40 }).nullable(),

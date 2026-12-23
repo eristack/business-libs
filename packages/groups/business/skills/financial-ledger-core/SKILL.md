@@ -69,4 +69,8 @@ entries.map((e) => hydrateLedgerEntry(e, "USD").closingBalance);
 
 Do **not** default to `createMemoryLedgerStore` in apps. Do **not** change hashed amount column types to numeric.
 
+## Entry ids
+
+`post({ id })` takes an optional opaque string key: non-empty, trimmed, at most 64 characters. Omit `id` to keep UUID v7. Invalid ids throw `LEDGER_ENTRY_ID_INVALID`. Postgres `hcl_entries.id` is `text`; upgrade SQL is in `docs/hash-chained-ledger/adapters.md`.
+
 

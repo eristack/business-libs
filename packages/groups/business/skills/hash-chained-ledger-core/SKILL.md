@@ -37,3 +37,18 @@ tamperHclClosingBalance(sqlite, chainId, 0, "999"); // verify must fail
 
 Batch appends should share one DB transaction in production — see [hashing.md](../../docs/hash-chained-ledger/hashing.md) § batch semantics.
 
+## Entry ids
+
+`append({ id })` takes an optional opaque string key: non-empty, trimmed, at most 64 characters. Omit `id` to keep the generated value (`idFactory`, default UUID v7). Invalid ids throw `LedgerEntryIdInvalidError` (`LEDGER_ENTRY_ID_INVALID`).
+
+## Upgrading ledger entry ids
+
+`hcl_entries.id` (and the same column on financial-ledger / stock-movement prefixes) is an opaque text key on every dialect (max 64). Postgres databases created from the earlier schema-first tables still have `id` as `uuid`. Convert in place:
+
+```sql
+ALTER TABLE hcl_entries
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
+If the table already used text ids, confirm `id` is `text` and skip the `ALTER`. Full notes: package doc `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
+

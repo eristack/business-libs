@@ -38,4 +38,15 @@ await db.insert(invoiceLines).values(withQupsColumns({ id, itemId: "SKU-1" }, li
 
 `qupsLineFieldLines()` from `@eristack/business/qups/prisma` for app line models; catalog tables via `createPrismaPricingProfileStore` / `createPrismaPricingLineStore({ prisma: { ...prisma, line: prisma.invoiceLine } })`.
 
+## Upgrading pricing profile ids
+
+`qups_pricing_profiles.id` is an opaque text key. `profile_id` on `qups_pricing_fields` and `qups_pricing_profile_modifier_kinds` is already `text`. Convert a uuid-typed Postgres column in place:
+
+```sql
+ALTER TABLE qups_pricing_profiles
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
+Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid` on profiles. Field and modifier ids stay UUID v7. Full notes: package doc `docs/qups/stores.md` § Upgrading pricing profile ids.
+
 

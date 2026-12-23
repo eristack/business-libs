@@ -52,6 +52,24 @@ await engine.receive({
 
 Layer rows: shared `currency` (ISO code) + `unitCostAmount` numeric column
 (`unit_cost_amount` SQL) via `@eristack/primitives/money/drizzle`. Core `CostLayer.unitCost`
-remains a decimal string amount.
+remains a decimal string amount. `id` is the SQL primary key and an opaque text key.
+
+## Upgrading cost layer ids
+
+```sql
+ALTER TABLE val_cost_layers
+  ALTER COLUMN id TYPE text USING id::text;
+
+ALTER TABLE val_cost_layers
+  ALTER COLUMN id SET NOT NULL;
+
+ALTER TABLE val_cost_layers
+  ADD PRIMARY KEY (id);
+
+ALTER TABLE val_cost_layers
+  ALTER COLUMN unit_cost_amount SET NOT NULL;
+```
+
+Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid`. Full notes: package doc `docs/valuations/getting-started.md` § Upgrading cost layer ids.
 
 

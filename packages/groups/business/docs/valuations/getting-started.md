@@ -82,7 +82,35 @@ The value hash chain still uses decimal **text** inside hashed entries — do no
 change ledger SQL types.
 
 Core API `unitCost` remains a decimal string; Drizzle maps `unitCostAmount` ↔
-`CostLayer.unitCost`.
+`CostLayer.unitCost`. `val_cost_layers.id` is the SQL primary key. `unit_cost_amount` is `NOT NULL`.
+
+`receive({ layerId })` takes an optional caller-chosen opaque key: non-empty, trimmed, at most 64 characters. Omit `layerId` to keep the generated value (`idFactory`, default UUID v7). Invalid ids throw `ValuationLayerIdInvalidError` (`VALUATION_LAYER_ID_INVALID`).
+
+## Upgrading cost layer ids
+
+`val_cost_layers.id` is an app-supplied opaque text key on every dialect (max 64 characters) and the table primary key. `unit_cost_amount` is required.
+
+On Postgres databases created from the earlier schema-first tables, `id` is `uuid`, the table has no SQL primary key, and `unit_cost_amount` is nullable. Convert in place:
+
+```sql
+-- uuid-typed val_cost_layers.id (schema-first Postgres)
+ALTER TABLE val_cost_layers
+  ALTER COLUMN id TYPE text USING id::text;
+
+ALTER TABLE val_cost_layers
+  ALTER COLUMN id SET NOT NULL;
+
+ALTER TABLE val_cost_layers
+  ADD PRIMARY KEY (id);
+
+-- core CostLayer.unitCost is a non-null decimal string
+ALTER TABLE val_cost_layers
+  ALTER COLUMN unit_cost_amount SET NOT NULL;
+```
+
+If any `unit_cost_amount` is null, rewrite those rows before `SET NOT NULL`. If two rows share an `id`, rewrite the duplicates before `ADD PRIMARY KEY`. UUID-valued rows cast cleanly with `id::text`. Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid`, and `unitCostAmount Decimal` (required). After `eristack-prisma schema sync`, run your usual Prisma migration so the live table matches.
+
+Valuation qty/value chains use the shared hash-chained ledger. Convert `{prefix}_entries.id` with the SQL in `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
 
 `createMemoryLayerStore` / `createMemoryLedgerStore` are for Vitest only.
 

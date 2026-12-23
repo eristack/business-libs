@@ -1,5 +1,5 @@
 export { createOutbox, type OutboxHandlers } from "./create-outbox.js";
-export { OutboxDuplicateKeyError } from "./errors.js";
+export { OutboxDuplicateKeyError, OutboxMessageIdInvalidError } from "./errors.js";
 export { createMemoryOutboxStore } from "./memory-store.js";
 export type {
   EnqueueOutboxInput,

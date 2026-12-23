@@ -1,6 +1,7 @@
 import {
   LineNotFoundError,
   MissingDependencyError,
+  PricingProfileIdInvalidError,
   ProfileNotFoundError,
 } from "./errors.js";
 import { PricingLine } from "./line.js";
@@ -27,6 +28,20 @@ import type {
 } from "./stores/types.js";
 import type { QupsTruthMode } from "./qups.js";
 import { entityIdFactory } from "@eristack/primitives/entity-id";
+
+const PRICING_PROFILE_ID_MAX_LENGTH = 64;
+
+function assertPricingProfileId(id: string): void {
+  if (
+    id.length === 0 ||
+    id.length > PRICING_PROFILE_ID_MAX_LENGTH ||
+    id !== id.trim()
+  ) {
+    throw new PricingProfileIdInvalidError(
+      `Pricing profile id must be a non-empty trimmed string of at most ${PRICING_PROFILE_ID_MAX_LENGTH} characters`,
+    );
+  }
+}
 
 export interface CreateQupsOptions {
   profiles?: PricingProfileStore;
@@ -115,6 +130,7 @@ export function createQups(options: CreateQupsOptions = {}): QupsApi {
       const now = clock();
       const truth = input.defaultTruth ?? "quantity+unitPrice";
       const profileId = input.id ?? idFactory();
+      assertPricingProfileId(profileId);
 
       const seeds = input.fields?.length
         ? syncFieldRoles(input.fields, truth)

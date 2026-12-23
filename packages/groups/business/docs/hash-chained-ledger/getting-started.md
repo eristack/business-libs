@@ -55,6 +55,8 @@ await ledger.append({
 Opening balance for the second entry is taken from the tip’s closing — do not
 re-supply a conflicting opening.
 
+`append({ id })` accepts an optional caller-chosen opaque key: non-empty, trimmed, at most 64 characters. Omit `id` to keep the generated value (`idFactory`, default UUID v7). Invalid ids throw `LedgerEntryIdInvalidError` (`LEDGER_ENTRY_ID_INVALID`).
+
 ## Snapshot + verify
 
 ```ts

@@ -36,4 +36,13 @@ await ledger.post({
 });
 ```
 
+## Upgrading ledger entry ids
+
+`hcl_entries.id` is an opaque text key. Upgrade notes: `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
+
+```sql
+ALTER TABLE hcl_entries
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
 

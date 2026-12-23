@@ -35,7 +35,7 @@ model EristackQupsPricingLineModifier {
 }
 
 model EristackQupsPricingProfile {
-  id String @id @default(uuid(7))
+  id String @id
   entityKey String @map("entity_key")
   defaultTruth String @map("default_truth")
   defaultCurrencyCode String @map("default_currency_code")

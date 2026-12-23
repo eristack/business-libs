@@ -1,4 +1,4 @@
-import { defineTable, defineTableSet, id, int, text } from "@eristack/schema/db";
+import { defineTable, defineTableSet, int, text } from "@eristack/schema/db";
 
 export const tables = defineTableSet({
   area: "hash-chained-ledger",
@@ -7,7 +7,7 @@ export const tables = defineTableSet({
     entries: defineTable({
       name: "{prefix}_entries",
       columns: {
-        id: id().primaryKey(),
+        id: text({ maxLength: 64 }).primaryKey(),
         chainId: text({ maxLength: 191 }),
         sequence: int(),
         openingBalance: text({ maxLength: 64 }),

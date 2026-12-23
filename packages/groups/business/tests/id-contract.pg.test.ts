@@ -121,7 +121,7 @@ const DOC_NUMBER_SQLITE_DDL = [
 
 const HCL_PG_DDL = [
   `CREATE TABLE hcl_entries (
-    id uuid PRIMARY KEY,
+    id text PRIMARY KEY,
     chain_id text NOT NULL,
     sequence integer NOT NULL,
     opening_balance text NOT NULL,
@@ -179,7 +179,7 @@ const HCL_SQLITE_DDL = [
 
 const QUPS_PG_DDL = [
   `CREATE TABLE qups_pricing_profiles (
-    id uuid PRIMARY KEY,
+    id text PRIMARY KEY,
     entity_key text NOT NULL,
     default_truth text NOT NULL,
     default_currency_code text NOT NULL,
@@ -309,9 +309,9 @@ const VAL_PG_DDL = [
   ...HCL_PG_DDL,
   `CREATE TABLE val_cost_layers (
     key_id text NOT NULL,
-    id uuid NOT NULL,
+    id text PRIMARY KEY,
     qty text NOT NULL,
-    unit_cost_amount numeric,
+    unit_cost_amount numeric NOT NULL,
     currency varchar(16) NOT NULL,
     received_at text NOT NULL,
     expires_at text,
@@ -323,9 +323,9 @@ const VAL_SQLITE_DDL = [
   ...HCL_SQLITE_DDL,
   `CREATE TABLE val_cost_layers (
     key_id TEXT NOT NULL,
-    id TEXT NOT NULL,
+    id TEXT PRIMARY KEY,
     qty TEXT NOT NULL,
-    unit_cost_amount TEXT,
+    unit_cost_amount TEXT NOT NULL,
     currency TEXT NOT NULL,
     received_at TEXT NOT NULL,
     expires_at TEXT,
@@ -594,9 +594,9 @@ describe.skipIf(!canUseBetterSqlite())("id contract sqlite business", () => {
       ...QUPS_SQLITE_DDL,
       `CREATE TABLE val_cost_layers (
         key_id TEXT NOT NULL,
-        id TEXT NOT NULL,
+        id TEXT PRIMARY KEY,
         qty TEXT NOT NULL,
-        unit_cost_amount TEXT,
+        unit_cost_amount TEXT NOT NULL,
         currency TEXT NOT NULL,
         received_at TEXT NOT NULL,
         expires_at TEXT,
@@ -794,7 +794,7 @@ describe.skipIf(!PG_URL)("id contract postgres business", () => {
   });
 
   describe("hcl_entries", () => {
-    it.fails("accepts slug ids on Postgres", async () => {
+    it("accepts slug ids on Postgres", async () => {
       const pg = await openDrizzlePg(HCL_PG_DDL);
       closePg = pg.close;
       const ledger = createHashChainedLedger({
@@ -814,7 +814,7 @@ describe.skipIf(!PG_URL)("id contract postgres business", () => {
       expect(entry.id).toBe(SLUG);
     });
 
-    it.fails("accepts slug ids on Postgres", async () => {
+    it("accepts slug ids on Postgres", async () => {
       const pg = await openPrismaPg([FRAGMENTS.hcl], HCL_PG_DDL);
       closePg = pg.close;
       const ledger = createHashChainedLedger({
@@ -852,7 +852,7 @@ describe.skipIf(!PG_URL)("id contract postgres business", () => {
   });
 
   describe("qups_pricing_profiles", () => {
-    it.fails("accepts slug ids on Postgres", async () => {
+    it("accepts slug ids on Postgres", async () => {
       const pg = await openDrizzlePg(QUPS_PG_DDL);
       closePg = pg.close;
       const profiles = createDrizzlePricingProfileStore({
@@ -872,7 +872,7 @@ describe.skipIf(!PG_URL)("id contract postgres business", () => {
       expect((await qups.getProfileById(profile.id))?.id).toBe(SLUG);
     });
 
-    it.fails("accepts slug ids on Postgres", async () => {
+    it("accepts slug ids on Postgres", async () => {
       const pg = await openPrismaPg([FRAGMENTS.qups], QUPS_PG_DDL);
       closePg = pg.close;
       const profiles = createPrismaPricingProfileStore(pg.prisma);
@@ -966,7 +966,7 @@ describe.skipIf(!PG_URL)("id contract postgres business", () => {
   });
 
   describe("val_cost_layers", () => {
-    it.fails("accepts slug ids on Postgres", async () => {
+    it("accepts slug ids on Postgres", async () => {
       const pg = await openDrizzlePg(VAL_PG_DDL);
       closePg = pg.close;
       const layers = createDrizzleLayerStore({
@@ -994,7 +994,7 @@ describe.skipIf(!PG_URL)("id contract postgres business", () => {
       expect((await engine.layers(key))[0]?.id).toBe(SLUG);
     });
 
-    it.fails("accepts slug ids on Postgres", async () => {
+    it("accepts slug ids on Postgres", async () => {
       const pg = await openPrismaPg(
         [FRAGMENTS.hcl, FRAGMENTS.valuations],
         VAL_PG_DDL,

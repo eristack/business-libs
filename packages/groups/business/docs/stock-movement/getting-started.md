@@ -91,3 +91,7 @@ Procurement transition rules: `@eristack/ai-knowledge` → `knowledge/pbac-trans
 Unit tests may import `createMemoryLedgerStore` from
 `@eristack/business/hash-chained-ledger` — never as the deployed default.
 
+## Upgrading ledger entry ids
+
+Stock-movement appends to the shared hash-chained ledger table (apps often rename the prefix to `stock`). `append({ id })` uses the same opaque text key. Postgres migration SQL is in `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
+

@@ -39,3 +39,18 @@ Lower-level: `Qups`, `PricingLine`, `AdjustedAmount`, `LineTax` when you already
 Truth mode registry: `QUPS_TRUTH_MODES`, `isQupsTruthMode` — do not copy the three strings in consumers. UI roles: `qupsRolesFor(truth)`.
 Drizzle column injection: `@eristack/business/qups/drizzle` → `qupsLineColumns`.
 
+## Profile ids
+
+`registerProfile({ id })` takes an optional opaque string key: non-empty, trimmed, at most 64 characters. Omit `id` to keep UUID v7. Invalid ids throw `PricingProfileIdInvalidError` (`PRICING_PROFILE_ID_INVALID`). Field and modifier ids stay library-generated UUID v7.
+
+## Upgrading pricing profile ids
+
+`qups_pricing_profiles.id` is an opaque text key on every dialect (max 64). `profile_id` on child tables is already `text`. Postgres databases created from the earlier schema-first tables still have `profiles.id` as `uuid`. Convert in place:
+
+```sql
+ALTER TABLE qups_pricing_profiles
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
+Full notes: package doc `docs/qups/stores.md` § Upgrading pricing profile ids.
+

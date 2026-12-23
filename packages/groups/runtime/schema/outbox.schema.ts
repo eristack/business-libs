@@ -1,4 +1,4 @@
-import { defineTable, defineTableSet, id, int, text, timestamp } from "@eristack/schema/db";
+import { defineTable, defineTableSet, int, text, timestamp } from "@eristack/schema/db";
 
 export const tables = defineTableSet({
   area: "outbox",
@@ -7,7 +7,7 @@ export const tables = defineTableSet({
     messages: defineTable({
       name: "{prefix}_messages",
       columns: {
-        id: id().primaryKey(),
+        id: text({ maxLength: 64 }).primaryKey(),
         aggregateType: text({ maxLength: 128 }).column("aggregate_type"),
         aggregateId: text({ maxLength: 191 }).column("aggregate_id"),
         messageType: text({ maxLength: 128 }).column("message_type"),

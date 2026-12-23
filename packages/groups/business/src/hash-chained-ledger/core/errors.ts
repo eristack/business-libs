@@ -1,7 +1,19 @@
 export class HashChainedLedgerError extends Error {
-  constructor(message: string) {
+  readonly code?: string;
+
+  constructor(message: string, code?: string) {
     super(message);
     this.name = "HashChainedLedgerError";
+    this.code = code;
+  }
+}
+
+export class LedgerEntryIdInvalidError extends HashChainedLedgerError {
+  readonly code = "LEDGER_ENTRY_ID_INVALID" as const;
+
+  constructor(message: string) {
+    super(message, "LEDGER_ENTRY_ID_INVALID");
+    this.name = "LedgerEntryIdInvalidError";
   }
 }
 

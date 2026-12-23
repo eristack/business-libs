@@ -11,6 +11,7 @@ export {
   ChainNotFoundError,
   ChainTamperedError,
   HashChainedLedgerError,
+  LedgerEntryIdInvalidError,
 } from "./errors.js";
 export {
   canonicalLedgerPayload,

@@ -37,11 +37,13 @@ pnpm exec eristack-prisma schema sync @eristack/runtime/outbox/prisma/schema.pos
 pnpm prisma generate
 ```
 
-Definitions: `schema/outbox.schema.ts` → `eristack-schema generate`. `createPrismaOutboxStore(prisma, { provider? })` uses `@eristack/prisma` timestamp helpers; on SQLite, `created_at` / `updated_at` are iso `String` (byte-compatible with Drizzle on a shared sqlite file). Postgres uses `DateTime @db.Timestamptz`; ids default UUID v7.
+Definitions: `schema/outbox.schema.ts` → `eristack-schema generate`. `createPrismaOutboxStore(prisma, { provider? })` uses `@eristack/prisma` timestamp helpers; on SQLite, `created_at` / `updated_at` are iso `String` (byte-compatible with Drizzle on a shared sqlite file). Postgres uses `DateTime @db.Timestamptz`. `id` is an opaque text key on every dialect.
 
 `createPrismaOutboxStore(prisma)` accepts a transaction client — call `outboxIn(tx)` the same way as Drizzle (pass the `tx` from `$transaction`).
 
-Columns: `id` (entity id PK), `aggregate_type`, `aggregate_id`, `message_type`, `payload_json`, `idempotency_key` (unique), `status`, `attempts`, `last_error`, `created_at`, `updated_at`.
+Columns: `id` (opaque text PK, max 64), `aggregate_type`, `aggregate_id`, `message_type`, `payload_json`, `idempotency_key` (unique), `status`, `attempts`, `last_error`, `created_at`, `updated_at`.
+
+`enqueue({ id })` requires a caller-chosen id: non-empty, trimmed, at most 64 characters. Invalid ids throw `OutboxMessageIdInvalidError` (`OUTBOX_MESSAGE_ID_INVALID`). Apps may still pass `generateEntityId()`.
 
 ## 2. A same-transaction enqueue helper
 
@@ -192,6 +194,20 @@ it("dedupes on key and processes once", async () => {
 ```
 
 For the Drizzle store, an in-memory SQLite `db` with `createOutboxTables("sqlite")` exercises the unique-violation path.
+
+## Upgrading outbox message ids
+
+`outbox_messages.id` is a caller-chosen opaque text key on every dialect (max 64 characters).
+
+On Postgres databases created from the earlier schema-first tables, `id` is `uuid`. Slugs such as `msg-job` then fail with `invalid input syntax for type uuid`. Convert the column in place:
+
+```sql
+-- uuid-typed outbox_messages.id (schema-first Postgres)
+ALTER TABLE outbox_messages
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
+If the table already used text ids, confirm `id` is `text` and skip the `ALTER`. UUID-valued rows cast cleanly with `id::text`. Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid`. After `eristack-prisma schema sync`, run your usual Prisma migration so the live column matches.
 
 
 

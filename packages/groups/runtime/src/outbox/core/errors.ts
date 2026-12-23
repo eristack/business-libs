@@ -6,3 +6,12 @@ export class OutboxDuplicateKeyError extends Error {
     this.name = "OutboxDuplicateKeyError";
   }
 }
+
+export class OutboxMessageIdInvalidError extends Error {
+  readonly code = "OUTBOX_MESSAGE_ID_INVALID" as const;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "OutboxMessageIdInvalidError";
+  }
+}

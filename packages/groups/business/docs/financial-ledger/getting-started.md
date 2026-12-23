@@ -123,4 +123,8 @@ Document-with-lines ERP (invoices, POs, jobs) usually totals on **QUPS lines** +
 Unit tests may import `createMemoryLedgerStore` from
 `@eristack/business/hash-chained-ledger` — never as the deployed default.
 
+## Upgrading ledger entry ids
+
+Financial-ledger posts to the shared hash-chained ledger table. `post({ id })` uses the same opaque text key as `append({ id })`. Postgres migration SQL is in `docs/hash-chained-ledger/adapters.md` § Upgrading ledger entry ids.
+
 

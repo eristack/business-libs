@@ -35,6 +35,13 @@ export class ProfileNotFoundError extends QupsError {
   }
 }
 
+export class PricingProfileIdInvalidError extends QupsError {
+  constructor(message: string) {
+    super("PRICING_PROFILE_ID_INVALID", message);
+    this.name = "PricingProfileIdInvalidError";
+  }
+}
+
 export class LineNotFoundError extends QupsError {
   constructor(id: string) {
     super("LINE_NOT_FOUND", `Pricing line not found: ${id}`);

@@ -6,6 +6,7 @@ import {
   type HashChainedLedger,
   type LedgerEntry,
 } from "../../hash-chained-ledger/index.js";
+import { ValuationLayerIdInvalidError } from "./errors.js";
 import {
   issueFromLayers,
   receiveIntoLayers,
@@ -13,6 +14,20 @@ import {
   type IssueResult,
   type ValuationMethod,
 } from "./methods.js";
+
+const VALUATION_LAYER_ID_MAX_LENGTH = 64;
+
+function assertValuationLayerId(id: string): void {
+  if (
+    id.length === 0 ||
+    id.length > VALUATION_LAYER_ID_MAX_LENGTH ||
+    id !== id.trim()
+  ) {
+    throw new ValuationLayerIdInvalidError(
+      `Valuation layer id must be a non-empty trimmed string of at most ${VALUATION_LAYER_ID_MAX_LENGTH} characters`,
+    );
+  }
+}
 
 export type ValuationKey = {
   productId: string;
@@ -86,6 +101,8 @@ export function createValuationEngine(options: {
     async receive(input) {
       const layers = await options.layers.get(input.key);
       const receivedAt = input.receivedAt ?? now().toISOString();
+      const layerId = input.layerId ?? idFactory();
+      assertValuationLayerId(layerId);
       const next = receiveIntoLayers({
         layers,
         method,
@@ -93,7 +110,7 @@ export function createValuationEngine(options: {
         unitCost: input.unitCost,
         currency: input.key.currency,
         receivedAt,
-        layerId: input.layerId ?? idFactory(),
+        layerId,
         expiresAt: input.expiresAt,
         standardUnitCost: input.standardUnitCost,
       });

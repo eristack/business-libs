@@ -1,8 +1,24 @@
+import { OutboxMessageIdInvalidError } from "./errors.js";
 import type { Outbox, OutboxHandlers, OutboxStore } from "./types.js";
+
+const OUTBOX_MESSAGE_ID_MAX_LENGTH = 64;
+
+function assertOutboxMessageId(id: string): void {
+  if (
+    id.length === 0 ||
+    id.length > OUTBOX_MESSAGE_ID_MAX_LENGTH ||
+    id !== id.trim()
+  ) {
+    throw new OutboxMessageIdInvalidError(
+      `Outbox message id must be a non-empty trimmed string of at most ${OUTBOX_MESSAGE_ID_MAX_LENGTH} characters`,
+    );
+  }
+}
 
 export function createOutbox(store: OutboxStore): Outbox {
   return {
-    enqueue(input) {
+    async enqueue(input) {
+      assertOutboxMessageId(input.id);
       return store.enqueue(input);
     },
     async processBatch(limit, handlers) {

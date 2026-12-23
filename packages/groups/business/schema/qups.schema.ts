@@ -7,7 +7,7 @@ export const tables = defineTableSet({
     profiles: defineTable({
       name: "{prefix}_pricing_profiles",
       columns: {
-        id: id().primaryKey(),
+        id: text({ maxLength: 64 }).primaryKey(),
         entityKey: text({ maxLength: 255 }),
         defaultTruth: text({ maxLength: 64 }),
         defaultCurrencyCode: text({ maxLength: 16 }),

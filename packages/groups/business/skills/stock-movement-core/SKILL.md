@@ -49,3 +49,7 @@ await stock.verify({ locationId, lotId: "LOT-1" });
 
 `createMemoryLedgerStore` is unit tests / demos only — not the Vercel default.
 
+## Entry ids
+
+`append({ id })` takes an optional opaque string key: non-empty, trimmed, at most 64 characters. Omit `id` to keep UUID v7. Invalid ids throw `LEDGER_ENTRY_ID_INVALID`. Postgres ledger entry ids are `text`; upgrade SQL is in `docs/hash-chained-ledger/adapters.md`.
+

@@ -46,3 +46,27 @@ await engine.verify(key);
 
 `createMemoryLayerStore` / `createMemoryLedgerStore` — Vitest/demos only.
 
+## Layer ids
+
+`receive({ layerId })` takes an optional opaque string key: non-empty, trimmed, at most 64 characters. Omit `layerId` to keep UUID v7. Invalid ids throw `ValuationLayerIdInvalidError` (`VALUATION_LAYER_ID_INVALID`).
+
+## Upgrading cost layer ids
+
+`val_cost_layers.id` is an opaque text primary key. `unit_cost_amount` is `NOT NULL`. Postgres databases created from the earlier schema-first tables still have `id` as `uuid` with no SQL primary key. Convert in place:
+
+```sql
+ALTER TABLE val_cost_layers
+  ALTER COLUMN id TYPE text USING id::text;
+
+ALTER TABLE val_cost_layers
+  ALTER COLUMN id SET NOT NULL;
+
+ALTER TABLE val_cost_layers
+  ADD PRIMARY KEY (id);
+
+ALTER TABLE val_cost_layers
+  ALTER COLUMN unit_cost_amount SET NOT NULL;
+```
+
+Full notes: package doc `docs/valuations/getting-started.md` § Upgrading cost layer ids.
+

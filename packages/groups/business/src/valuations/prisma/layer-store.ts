@@ -7,7 +7,7 @@ export type EristackValCostLayerRow = {
   keyId: string;
   id: string;
   qty: string;
-  unitCostAmount: string | { toString(): string } | null;
+  unitCostAmount: string | { toString(): string };
   currency: string;
   receivedAt: string;
   expiresAt: string | null;

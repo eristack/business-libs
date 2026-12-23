@@ -27,6 +27,7 @@ export {
   InvalidTruthError,
   LineNotFoundError,
   MissingDependencyError,
+  PricingProfileIdInvalidError,
   ProfileNotFoundError,
   QupsError,
   createQups,

@@ -31,7 +31,7 @@ export function createPgsqlQupsTables(prefix = "qups") {
   const profiles = pgTable(
     `${prefix}_pricing_profiles`,
     {
-      id: entityIdColumn("pgsql", "id").notNull().primaryKey(),
+      id: pgText("id").notNull().primaryKey(),
       entityKey: pgText("entity_key").notNull(),
       defaultTruth: pgText("default_truth").notNull(),
       defaultCurrencyCode: pgText("default_currency_code").notNull(),
@@ -95,7 +95,7 @@ export function createMysqlQupsTables(prefix = "qups") {
   const profiles = mysqlTable(
     `${prefix}_pricing_profiles`,
     {
-      id: entityIdColumn("mysql", "id").notNull().primaryKey(),
+      id: mysqlVarchar("id", { length: 64 }).notNull().primaryKey(),
       entityKey: mysqlVarchar("entity_key", { length: 255 }).notNull(),
       defaultTruth: mysqlVarchar("default_truth", { length: 64 }).notNull(),
       defaultCurrencyCode: mysqlVarchar("default_currency_code", { length: 16 }).notNull(),
@@ -159,7 +159,7 @@ export function createSqliteQupsTables(prefix = "qups") {
   const profiles = sqliteTable(
     `${prefix}_pricing_profiles`,
     {
-      id: entityIdColumn("sqlite", "id").notNull().primaryKey(),
+      id: sqliteText("id").notNull().primaryKey(),
       entityKey: sqliteText("entity_key").notNull(),
       defaultTruth: sqliteText("default_truth").notNull(),
       defaultCurrencyCode: sqliteText("default_currency_code").notNull(),

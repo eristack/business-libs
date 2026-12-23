@@ -59,4 +59,19 @@ await outboxIn(db).processBatch(50, {
 - Put documents in `payloadJson` — ids only, versioned.
 - Use `createMemoryOutboxStore` outside unit tests.
 
+## Message ids
+
+`enqueue({ id })` takes a caller-chosen opaque string key: non-empty, trimmed, at most 64 characters. Invalid ids throw `OutboxMessageIdInvalidError` (`OUTBOX_MESSAGE_ID_INVALID`). `generateEntityId()` remains a valid id.
+
+## Upgrading outbox message ids
+
+`outbox_messages.id` is an opaque text key on every dialect (max 64). Postgres databases created from the earlier schema-first tables still have `id` as `uuid`. Convert in place:
+
+```sql
+ALTER TABLE outbox_messages
+  ALTER COLUMN id TYPE text USING id::text;
+```
+
+If the table already used text ids, confirm `id` is `text` and skip the `ALTER`. Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid`. Full notes: package doc `docs/outbox/getting-started.md` § Upgrading outbox message ids.
+
 

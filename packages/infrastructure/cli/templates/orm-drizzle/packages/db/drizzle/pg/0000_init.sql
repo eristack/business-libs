@@ -93,7 +93,7 @@ CREATE TABLE "jwt_auth_refresh_tokens" (
 );
 --> statement-breakpoint
 CREATE TABLE "outbox_messages" (
-	"id" uuid PRIMARY KEY NOT NULL,
+	"id" text PRIMARY KEY NOT NULL,
 	"aggregate_type" text NOT NULL,
 	"aggregate_id" text NOT NULL,
 	"message_type" text NOT NULL,

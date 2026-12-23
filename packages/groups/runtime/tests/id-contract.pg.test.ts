@@ -37,7 +37,7 @@ const FRAGMENT = path.join(TEST_DIR, "../prisma/outbox.postgresql.prisma");
 
 const PG_DDL = [
   `CREATE TABLE outbox_messages (
-    id uuid PRIMARY KEY,
+    id text PRIMARY KEY,
     aggregate_type text NOT NULL,
     aggregate_id text NOT NULL,
     message_type text NOT NULL,
@@ -252,7 +252,7 @@ describe.skipIf(!PG_URL)("id contract postgres outbox", () => {
     closePg = undefined;
   });
 
-  it.fails("accepts slug ids on Postgres", async () => {
+  it("accepts slug ids on Postgres", async () => {
     const pg = await openDrizzlePg(PG_DDL);
     closePg = pg.close;
     const outbox = createOutbox(
@@ -265,7 +265,7 @@ describe.skipIf(!PG_URL)("id contract postgres outbox", () => {
     expect(row.id).toBe(SLUG);
   });
 
-  it.fails("accepts slug ids on Postgres", async () => {
+  it("accepts slug ids on Postgres", async () => {
     const pg = await openPrismaPg(FRAGMENT, PG_DDL);
     closePg = pg.close;
     const outbox = createOutbox(createPrismaOutboxStore(pg.prisma));

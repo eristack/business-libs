@@ -5,6 +5,7 @@ export {
   type ValuationEngine,
   type ValuationKey,
 } from "./create-valuations.js";
+export { ValuationError, ValuationLayerIdInvalidError } from "./errors.js";
 export {
   issueFromLayers,
   receiveIntoLayers,

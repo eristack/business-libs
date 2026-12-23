@@ -127,6 +127,31 @@ Do not partially update `subtotalAmount` in SQL while leaving SoT fields stale.
 definitions or shared repositories. They are **not** required for form/BE
 calc. Load Intent skill `qups-adapters` when you need them.
 
+`registerProfile({ id })` takes an optional opaque key: non-empty, trimmed, at most 64 characters. Omit `id` to keep the generated value (`idFactory`, default UUID v7). Invalid ids throw `PricingProfileIdInvalidError` (`PRICING_PROFILE_ID_INVALID`). Field ids and line-modifier ids stay library-generated UUID v7. `qups_pricing_fields.profile_id` and `qups_pricing_profile_modifier_kinds.profile_id` are already `text`.
+
+## Upgrading pricing profile ids
+
+`qups_pricing_profiles.id` is an app-supplied opaque text key on every dialect (max 64 characters). Child tables keep UUID v7 row ids; `profile_id` is already `text`.
+
+On Postgres databases created from the earlier schema-first tables, `profiles.id` is `uuid`. Slugs then fail with `invalid input syntax for type uuid`. Convert the column in place:
+
+```sql
+-- uuid-typed qups_pricing_profiles.id (schema-first Postgres)
+ALTER TABLE qups_pricing_profiles
+  ALTER COLUMN id TYPE text USING id::text;
+
+-- confirm referencing columns are already text
+SELECT table_name, column_name, data_type
+FROM information_schema.columns
+WHERE table_name IN (
+    'qups_pricing_fields',
+    'qups_pricing_profile_modifier_kinds'
+  )
+  AND column_name = 'profile_id';
+```
+
+If the table already used text ids, confirm `profiles.id` is `text` and skip the `ALTER`. UUID-valued rows cast cleanly with `id::text`. Prisma Postgres fragments now emit `id String @id` with no `@db.Uuid`. After `eristack-prisma schema sync`, run your usual Prisma migration so the live column matches.
+
 `PricingLineRecord` uses the same field names as injectable columns (`currency`,
 `unitPriceAmount`, …).
 
