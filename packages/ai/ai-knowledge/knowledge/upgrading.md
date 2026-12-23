@@ -343,7 +343,8 @@ A `0.x` patch can break. Handle the rows for packages the app uses.
 | `@eristack/access` 0.1.3 | `createJwtAuth` throws when `accessSecret` is under 32 characters. | Set a longer secret before you deploy. Access tokens signed with the old one stop working, and clients recover through `/auth/refresh`. `allowWeakSecret: true` is for tests only. |
 | `@eristack/business` 0.1.3, `@eristack/runtime` 0.1.4 | Ids the app chooses (`"fmt-job"`, `"msg-1"`) are `text` on Postgres. They were `uuid`, which rejected them. | Run the SQL below for the tables you have. |
 | `@eristack/cli` 0.1.1 | It refuses accounting, inventory, payments, messaging and files on a multi-tenant app or next to a second ORM, and any app without documents. Those answers never produced a working app. | Nothing for existing apps. |
-| same | Two bugs stay in apps generated with 0.1.0. | Multi-tenant with React: set `changeOrigin: false` on every proxy entry in `apps/web/vite.config.ts`, or sign-in cannot find the tenant. If you ran `eristack add tenancy` on an app with a sign-in extra, ABAC or React: compare `apps/api/src/app.ts` with a fresh `init` and restore the missing lines. |
+| same | Apps generated with 0.1.0 let any signed-in user set any document status, and Submit in the web app changes nothing. | Replace the `PATCH /documents/:id` handler with the one from a fresh `eristack init`. It takes only `expectedVersion` and `action`, needs `documents.write`, and gets the new status from `transitionDocument`. |
+| same | Two more bugs stay in apps generated with 0.1.0. | Multi-tenant with React: set `changeOrigin: false` on every proxy entry in `apps/web/vite.config.ts`, or sign-in cannot find the tenant. If you ran `eristack add tenancy` on an app with a sign-in extra, ABAC or React: compare `apps/api/src/app.ts` with a fresh `init` and restore the missing lines. |
 
 ```sql
 -- Postgres only, and only where `id` is still uuid. Existing rows keep their value.
