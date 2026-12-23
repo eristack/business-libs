@@ -1,5 +1,25 @@
 {
   "cliTerminal": {
-    "title": "cli-terminal"
+    "title": "Terminal",
+    "greeting1": "This pane runs the same CLI you would run on your machine.",
+    "greeting2": "answers.json holds the choices on the left. Use a button, or type a command.",
+    "answer": "Answer the questions",
+    "play": "Play my choices",
+    "finish": "Finish",
+    "plan": "plan",
+    "doctor": "doctor",
+    "explain": "explain {id}",
+    "add": "add {capability} --dry-run",
+    "pane": "Terminal output",
+    "input": "Command",
+    "showAll": "Show all",
+    "linesLeft": "{count} more lines",
+    "useAnswers": "Use these answers in the menu",
+    "skippedHost": "This page does not run install or git.",
+    "notFound": "{command}: command not found",
+    "missingFile": "{command}: {file}: No such file or directory",
+    "missingCat": "cat: missing file",
+    "helpShell": "ls, cat, pwd, clear, help",
+    "interrupted": "Stopped."
   }
 }

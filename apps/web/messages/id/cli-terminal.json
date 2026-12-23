@@ -1,5 +1,25 @@
 {
   "cliTerminal": {
-    "title": "cli-terminal"
+    "title": "Terminal",
+    "greeting1": "Panel ini menjalankan CLI yang sama seperti di komputer Anda.",
+    "greeting2": "answers.json berisi pilihan di sebelah kiri. Pakai tombol, atau ketik perintah.",
+    "answer": "Jawab pertanyaannya",
+    "play": "Putar pilihan saya",
+    "finish": "Selesai",
+    "plan": "plan",
+    "doctor": "doctor",
+    "explain": "explain {id}",
+    "add": "add {capability} --dry-run",
+    "pane": "Keluaran terminal",
+    "input": "Perintah",
+    "showAll": "Tampilkan semua",
+    "linesLeft": "{count} baris lagi",
+    "useAnswers": "Pakai jawaban ini di menu",
+    "skippedHost": "Halaman ini tidak menjalankan install atau git.",
+    "notFound": "{command}: perintah tidak ditemukan",
+    "missingFile": "{command}: {file}: Tidak ada berkas atau folder itu",
+    "missingCat": "cat: nama berkas belum diisi",
+    "helpShell": "ls, cat, pwd, clear, help",
+    "interrupted": "Dihentikan."
   }
 }
