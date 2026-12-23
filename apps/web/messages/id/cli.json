@@ -1,28 +1,256 @@
 {
   "cli": {
-    "label": "CLI",
-    "title": "Konfigurasi ERP Eristack",
-    "lede": "Pilih setiap keputusan, lihat apa yang ditambahkan, lalu salin JSON jawaban dan perintah eristack init yang sesuai.",
-    "metaTitle": "Konfigurator CLI — Eristack",
-    "metaDescription": "Pilih keputusan CLI, pratinjau layer, dan salin jawaban eristack init.",
-    "docsLink": "Dokumentasi CLI",
-    "illustration": "Yang ditambahkan pilihan ini",
-    "standards": "Selalu disertakan",
-    "alwaysOn": "selalu aktif",
-    "plan": "Rencana",
-    "planOk": "Jawaban ini dapat diselesaikan.",
-    "planBlocked": "Terblokir",
-    "layers": "Layer",
-    "omitted": "Tidak disertakan",
-    "answersCaption": "answers.json",
-    "commandCaption": "Perintah",
-    "disabled": "Tidak tersedia",
-    "projectFields": "Proyek",
-    "projectName": "Nama",
-    "projectScope": "Scope",
-    "extraLocales": "Locale tambahan (pisahkan dengan koma)",
-    "gitInit": "git init",
-    "install": "pnpm install",
-    "reset": "Kembalikan ke default"
+    "metaTitle": "CLI: lihat aplikasinya sebelum dibuat — Eristack",
+    "metaDescription": "Pilih bagian ERP Anda, lalu lihat layar, file, tabel, dan rute yang akan ditulis Eristack CLI. Setelah itu salin satu perintah.",
+    "title": "Lihat aplikasinya sebelum dibuat",
+    "lede": "Halaman ini menjalankan CLI yang asli di browser Anda. Setiap pilihan menampilkan layar, file, tabel, dan rute yang akan ditulis.",
+    "docsLink": "Baca dokumentasi CLI",
+    "presets": {
+      "title": "Mulai dari",
+      "invoicing": "Faktur dan buku besar",
+      "trading": "Dagang dengan stok",
+      "saas": "SaaS untuk banyak perusahaan",
+      "prototype": "Prototipe yang bisa diklik",
+      "partnerApi": "API untuk mitra"
+    },
+    "rail": {
+      "title": "Pilihan Anda",
+      "name": "Nama proyek",
+      "nameRule": "Pakai huruf kecil, angka, dan tanda hubung. Awali dengan huruf.",
+      "costing": "Metode biaya",
+      "alwaysOn": "Selalu disertakan",
+      "switchesOthers": "Ikut mengubah pilihan lain",
+      "groups": {
+        "web": "Aplikasi web",
+        "api": "API",
+        "database": "Akses database",
+        "companies": "Perusahaan",
+        "modules": "Modul",
+        "signIn": "Cara masuk",
+        "rules": "Izin",
+        "deploy": "Berjalan di"
+      },
+      "always": {
+        "documents": {
+          "label": "Dokumen",
+          "hint": "Dokumen bernomor dengan baris, pajak, dan status. Ada di setiap aplikasi."
+        },
+        "password": {
+          "label": "Nama pengguna dan kata sandi",
+          "hint": "Token akses berumur pendek dan refresh token yang bisa dicabut. Ada di setiap aplikasi."
+        },
+        "roles": {
+          "label": "Peran",
+          "hint": "Setiap peran punya izin, misalnya documents.write. Ada di setiap aplikasi."
+        }
+      }
+    },
+    "options": {
+      "frontend": {
+        "react": {
+          "label": "React",
+          "hint": "Aplikasi web Vite dengan halaman masuk, daftar dokumen, dan halaman dokumen."
+        },
+        "api-only": {
+          "label": "Hanya API",
+          "hint": "Tanpa aplikasi web. Klien Anda sendiri yang memanggil API."
+        }
+      },
+      "buildOrder": {
+        "backseat-first": {
+          "label": "Backend di browser dulu",
+          "hint": "Aplikasi web jalan tanpa server selama Anda merancang. Satu pengaturan memindahkannya ke API asli."
+        }
+      },
+      "qa": {
+        "playwright": {
+          "label": "Tes browser",
+          "hint": "Playwright masuk, membuka setiap halaman, membuat dokumen, lalu mengirimkannya."
+        }
+      },
+      "http": {
+        "express": {
+          "label": "Express",
+          "hint": "Rute Express biasa."
+        },
+        "nest": {
+          "label": "NestJS",
+          "hint": "Modul, controller, dan guard Nest."
+        }
+      },
+      "orm": {
+        "drizzle": {
+          "label": "Drizzle",
+          "hint": "Tabel Drizzle dan migrasi SQL."
+        },
+        "prisma": {
+          "label": "Prisma",
+          "hint": "Model Prisma untuk tabel yang sama."
+        }
+      },
+      "sibling": {
+        "other": {
+          "label": "Tambah pustaka satunya",
+          "hint": "Drizzle dan Prisma di tabel yang sama. Yang dipilih di atas memegang migrasi."
+        }
+      },
+      "tenancy": {
+        "single": {
+          "label": "Satu",
+          "hint": "Satu perusahaan, satu skema database."
+        },
+        "schema-per-tenant": {
+          "label": "Banyak",
+          "hint": "Setiap perusahaan punya skema Postgres sendiri, dikenali dari nama host."
+        }
+      },
+      "gateway": {
+        "vercel": {
+          "label": "Gateway Vercel",
+          "hint": "Satu proyek menerima nama host semua perusahaan dan menandatanganinya untuk API."
+        }
+      },
+      "modules": {
+        "accounting": {
+          "label": "Akuntansi",
+          "hint": "Memposting dokumen ke buku besar yang menunjukkan bila entri lama diubah."
+        },
+        "inventory": {
+          "label": "Persediaan",
+          "hint": "Penerimaan, pengeluaran, dan stok per lokasi, dinilai dengan metode biaya Anda."
+        },
+        "payments": {
+          "label": "Pembayaran",
+          "hint": "Pembayaran untuk dokumen terbit, diselesaikan oleh webhook bertanda tangan."
+        },
+        "messaging": {
+          "label": "Email",
+          "hint": "Menerbitkan dokumen mengirim email, walau server dimulai ulang."
+        },
+        "files": {
+          "label": "File",
+          "hint": "Lampiran, PDF dokumen, dan ekspor CSV."
+        }
+      },
+      "signIn": {
+        "oauth-client": {
+          "label": "Google",
+          "hint": "Masuk dengan akun Google."
+        },
+        "magic-link": {
+          "label": "Tautan email",
+          "hint": "Masuk dengan tautan sekali pakai yang kedaluwarsa setelah 15 menit."
+        },
+        "api-keys": {
+          "label": "Kunci API untuk mitra",
+          "hint": "Sistem lain memanggil API Anda dengan kunci yang bisa dicabut."
+        }
+      },
+      "authorization": {
+        "rbac-abac": {
+          "label": "Aturan pada dokumen",
+          "hint": "Memeriksa dokumennya sendiri, misalnya: dokumen yang ditutup tetap tertutup."
+        }
+      },
+      "deploy": {
+        "vercel": {
+          "label": "Vercel",
+          "hint": "Fungsi serverless dan Postgres terkelola."
+        },
+        "node": {
+          "label": "Host Node apa pun",
+          "hint": "Satu proses Node yang terus berjalan."
+        }
+      },
+      "costing": {
+        "fifo": "FIFO",
+        "lifo": "LIFO",
+        "fefo": "FEFO",
+        "hifo": "HIFO",
+        "lofo": "LOFO",
+        "movingAverage": "Rata-rata bergerak",
+        "weightedAverage": "Rata-rata tertimbang",
+        "standardCost": "Biaya standar"
+      }
+    },
+    "notice": {
+      "switched": "Ikut berubah: {changes}.",
+      "undo": "Batalkan",
+      "close": "Tutup",
+      "noModules": "tanpa modul tambahan",
+      "tenancy": {
+        "single": "satu perusahaan",
+        "schema-per-tenant": "banyak perusahaan"
+      },
+      "gateway": {
+        "none": "tanpa gateway"
+      },
+      "sibling": {
+        "none": "satu pustaka database"
+      },
+      "orm": {
+        "drizzle": "Drizzle"
+      },
+      "http": {
+        "express": "Express"
+      },
+      "deploy": {
+        "vercel": "Vercel"
+      },
+      "frontend": {
+        "react": "aplikasi web React"
+      },
+      "buildOrder": {
+        "backend-first": "API asli sejak awal"
+      },
+      "qa": {
+        "none": "tanpa tes browser"
+      }
+    },
+    "stage": {
+      "title": "Aplikasi Anda",
+      "loading": "Memuat template CLI…",
+      "failed": "Template CLI gagal dimuat. Muat ulang halaman untuk mencoba lagi.",
+      "tabs": {
+        "picture": "Gambar",
+        "screens": "Layar",
+        "files": "File",
+        "database": "Database",
+        "api": "API",
+        "terminal": "Terminal"
+      }
+    },
+    "command": {
+      "summary": "{files} file · {tables} tabel · {routes} rute · {packages} paket",
+      "copy": "Salin perintah",
+      "copied": "Tersalin",
+      "copyHint": "Menyalin satu tempelan untuk terminal: menulis answers.json lalu menjalankan CLI."
+    },
+    "layers": {
+      "base": "Setiap aplikasi",
+      "http-express": "Express",
+      "http-nest": "NestJS",
+      "orm-drizzle": "Drizzle",
+      "orm-prisma": "Prisma",
+      "orm-drizzle-sibling": "Drizzle sebagai pustaka kedua",
+      "orm-prisma-sibling": "Prisma sebagai pustaka kedua",
+      "tenancy": "Banyak perusahaan",
+      "gateway-vercel": "Gateway Vercel",
+      "frontend-react": "Aplikasi web React",
+      "qa": "Tes browser",
+      "buildorder-backseat-first": "Backend di browser",
+      "module-documents": "Dokumen",
+      "module-accounting": "Akuntansi",
+      "module-inventory": "Persediaan",
+      "module-payments": "Pembayaran",
+      "module-messaging": "Email",
+      "module-files": "File",
+      "oauth-client": "Masuk dengan Google",
+      "magic-link": "Tautan email",
+      "api-keys": "Kunci API mitra",
+      "abac": "Aturan pada dokumen",
+      "deploy-vercel": "Vercel",
+      "deploy-node": "Host Node"
+    }
   }
 }

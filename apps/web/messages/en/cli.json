@@ -1,28 +1,256 @@
 {
   "cli": {
-    "label": "CLI",
-    "title": "Configure an Eristack ERP",
-    "lede": "Toggle each decision, see what it adds, then copy the answers JSON and the matching eristack init command.",
-    "metaTitle": "CLI configurator — Eristack",
-    "metaDescription": "Pick CLI decisions, preview layers, and copy eristack init answers.",
-    "docsLink": "CLI docs",
-    "illustration": "What this choice adds",
-    "standards": "Always included",
-    "alwaysOn": "always on",
-    "plan": "Plan",
-    "planOk": "These answers resolve.",
-    "planBlocked": "Blocked",
-    "layers": "Layers",
-    "omitted": "Omitted",
-    "answersCaption": "answers.json",
-    "commandCaption": "Command",
-    "disabled": "Unavailable",
-    "projectFields": "Project",
-    "projectName": "Name",
-    "projectScope": "Scope",
-    "extraLocales": "Extra locales (comma-separated)",
-    "gitInit": "git init",
-    "install": "pnpm install",
-    "reset": "Reset to defaults"
+    "metaTitle": "CLI: see the app before you create it — Eristack",
+    "metaDescription": "Pick the parts of your ERP and look at the screens, files, tables and routes the Eristack CLI would write. Then copy one command.",
+    "title": "See the app before you create it",
+    "lede": "This page runs the real CLI in your browser. Every choice shows the screens, files, tables and routes it would write.",
+    "docsLink": "Read the CLI docs",
+    "presets": {
+      "title": "Start from",
+      "invoicing": "Invoices and ledger",
+      "trading": "Trading with stock",
+      "saas": "SaaS for many companies",
+      "prototype": "Clickable prototype",
+      "partnerApi": "API for partners"
+    },
+    "rail": {
+      "title": "Your choices",
+      "name": "Project name",
+      "nameRule": "Use lowercase letters, numbers and dashes. Start with a letter.",
+      "costing": "Costing",
+      "alwaysOn": "Always included",
+      "switchesOthers": "Also changes another choice",
+      "groups": {
+        "web": "Web app",
+        "api": "API",
+        "database": "Database access",
+        "companies": "Companies",
+        "modules": "Modules",
+        "signIn": "Sign-in",
+        "rules": "Permissions",
+        "deploy": "Runs on"
+      },
+      "always": {
+        "documents": {
+          "label": "Documents",
+          "hint": "Numbered documents with lines, tax and a status. Every app has them."
+        },
+        "password": {
+          "label": "Username and password",
+          "hint": "Short access tokens and refresh tokens you can revoke. Every app has them."
+        },
+        "roles": {
+          "label": "Roles",
+          "hint": "Each role has permissions, such as documents.write. Every app has them."
+        }
+      }
+    },
+    "options": {
+      "frontend": {
+        "react": {
+          "label": "React",
+          "hint": "A Vite web app with sign-in, a document list and document pages."
+        },
+        "api-only": {
+          "label": "API only",
+          "hint": "No web app. Your own client calls the API."
+        }
+      },
+      "buildOrder": {
+        "backseat-first": {
+          "label": "Browser-only backend first",
+          "hint": "The web app works without a server while you design it. One setting switches it to the real API."
+        }
+      },
+      "qa": {
+        "playwright": {
+          "label": "Browser tests",
+          "hint": "Playwright signs in, opens every page, creates a document and submits it."
+        }
+      },
+      "http": {
+        "express": {
+          "label": "Express",
+          "hint": "Plain Express routes."
+        },
+        "nest": {
+          "label": "NestJS",
+          "hint": "Nest modules, controllers and guards."
+        }
+      },
+      "orm": {
+        "drizzle": {
+          "label": "Drizzle",
+          "hint": "Drizzle tables and SQL migrations."
+        },
+        "prisma": {
+          "label": "Prisma",
+          "hint": "Prisma models for the same tables."
+        }
+      },
+      "sibling": {
+        "other": {
+          "label": "Add the other library too",
+          "hint": "Drizzle and Prisma on the same tables. The one above owns the migrations."
+        }
+      },
+      "tenancy": {
+        "single": {
+          "label": "One",
+          "hint": "One company, one database schema."
+        },
+        "schema-per-tenant": {
+          "label": "Many",
+          "hint": "Every company gets its own Postgres schema, found by host name."
+        }
+      },
+      "gateway": {
+        "vercel": {
+          "label": "Vercel gateway",
+          "hint": "One project receives every company's host name and signs it for the API."
+        }
+      },
+      "modules": {
+        "accounting": {
+          "label": "Accounting",
+          "hint": "Posts documents to a ledger that shows if anyone changed an old entry."
+        },
+        "inventory": {
+          "label": "Inventory",
+          "hint": "Receipts, issues and stock per location, valued with your costing method."
+        },
+        "payments": {
+          "label": "Payments",
+          "hint": "Payments for published documents, settled by a signed webhook."
+        },
+        "messaging": {
+          "label": "Email",
+          "hint": "Publishing a document sends an email, even if the server restarts."
+        },
+        "files": {
+          "label": "Files",
+          "hint": "Attachments, a PDF of the document and a CSV export."
+        }
+      },
+      "signIn": {
+        "oauth-client": {
+          "label": "Google",
+          "hint": "Sign in with a Google account."
+        },
+        "magic-link": {
+          "label": "Email link",
+          "hint": "Sign in with a link that works once and expires after 15 minutes."
+        },
+        "api-keys": {
+          "label": "API keys for partners",
+          "hint": "Other systems call your API with a key you can revoke."
+        }
+      },
+      "authorization": {
+        "rbac-abac": {
+          "label": "Rules on the document",
+          "hint": "Checks the document itself, for example: a closed document stays closed."
+        }
+      },
+      "deploy": {
+        "vercel": {
+          "label": "Vercel",
+          "hint": "Serverless functions and a hosted Postgres."
+        },
+        "node": {
+          "label": "Any Node host",
+          "hint": "One long-running Node process."
+        }
+      },
+      "costing": {
+        "fifo": "FIFO",
+        "lifo": "LIFO",
+        "fefo": "FEFO",
+        "hifo": "HIFO",
+        "lofo": "LOFO",
+        "movingAverage": "Moving average",
+        "weightedAverage": "Weighted average",
+        "standardCost": "Standard cost"
+      }
+    },
+    "notice": {
+      "switched": "Also changed: {changes}.",
+      "undo": "Undo",
+      "close": "Close",
+      "noModules": "no extra modules",
+      "tenancy": {
+        "single": "one company",
+        "schema-per-tenant": "many companies"
+      },
+      "gateway": {
+        "none": "no gateway"
+      },
+      "sibling": {
+        "none": "one database library"
+      },
+      "orm": {
+        "drizzle": "Drizzle"
+      },
+      "http": {
+        "express": "Express"
+      },
+      "deploy": {
+        "vercel": "Vercel"
+      },
+      "frontend": {
+        "react": "the React web app"
+      },
+      "buildOrder": {
+        "backend-first": "the real API from the start"
+      },
+      "qa": {
+        "none": "no browser tests"
+      }
+    },
+    "stage": {
+      "title": "Your app",
+      "loading": "Loading the CLI templates…",
+      "failed": "The CLI templates did not load. Reload the page to try again.",
+      "tabs": {
+        "picture": "Picture",
+        "screens": "Screens",
+        "files": "Files",
+        "database": "Database",
+        "api": "API",
+        "terminal": "Terminal"
+      }
+    },
+    "command": {
+      "summary": "{files} files · {tables} tables · {routes} routes · {packages} packages",
+      "copy": "Copy command",
+      "copied": "Copied",
+      "copyHint": "Copies one paste for your terminal: it writes answers.json and runs the CLI."
+    },
+    "layers": {
+      "base": "Every app",
+      "http-express": "Express",
+      "http-nest": "NestJS",
+      "orm-drizzle": "Drizzle",
+      "orm-prisma": "Prisma",
+      "orm-drizzle-sibling": "Drizzle as second library",
+      "orm-prisma-sibling": "Prisma as second library",
+      "tenancy": "Many companies",
+      "gateway-vercel": "Vercel gateway",
+      "frontend-react": "React web app",
+      "qa": "Browser tests",
+      "buildorder-backseat-first": "Browser-only backend",
+      "module-documents": "Documents",
+      "module-accounting": "Accounting",
+      "module-inventory": "Inventory",
+      "module-payments": "Payments",
+      "module-messaging": "Email",
+      "module-files": "Files",
+      "oauth-client": "Google sign-in",
+      "magic-link": "Email link",
+      "api-keys": "Partner API keys",
+      "abac": "Rules on the document",
+      "deploy-vercel": "Vercel",
+      "deploy-node": "Node host"
+    }
   }
 }

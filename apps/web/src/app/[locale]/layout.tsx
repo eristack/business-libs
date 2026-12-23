@@ -71,7 +71,10 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // The CLI page sends its own texts. No other page needs them.
+  const messages = Object.fromEntries(
+    Object.entries(await getMessages()).filter(([name]) => !name.startsWith("cli")),
+  );
   const t = await getTranslations({ locale, namespace: "common" });
 
   return (

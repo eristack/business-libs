@@ -6,6 +6,7 @@
 @import "../styles/utilities.css";
 @import "../styles/prose.css";
 @import "../styles/specimen.css";
+@import "../styles/cli.css";
 
 @theme {
   --color-background: var(--canvas);

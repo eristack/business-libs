@@ -1,0 +1,53 @@
+:root {
+  --cli-added: #15803d;
+  --cli-removed: #b91c1c;
+  --border-strong: #cfcec8;
+}
+
+.dark {
+  --cli-added: #4ade80;
+  --cli-removed: #f87171;
+  --border-strong: #3d3d46;
+}
+
+/* The workbench fits the screen on a desktop. On a phone its parts stack and grow. */
+.cli-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cli-workbench__rail {
+  border-top: 1px solid var(--border);
+}
+
+.cli-workbench__stage {
+  min-height: 30rem;
+}
+
+@media (min-width: 1024px) {
+  .cli-workbench {
+    height: clamp(40rem, calc(100dvh - 6rem), 60rem);
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .cli-workbench__rail {
+    grid-column: 1;
+    grid-row: 1;
+    overflow-y: auto;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .cli-workbench__stage {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .cli-workbench__command {
+    grid-column: 1 / -1;
+  }
+}
