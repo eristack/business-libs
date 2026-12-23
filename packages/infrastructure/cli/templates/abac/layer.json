@@ -24,7 +24,7 @@
     {
       "file": "apps/api/src/app.ts",
       "marker": "// @eristack:document-patch",
-      "insert": "      await authorizeDocumentPatch({\n        subject: (req as AuthedRequest).auth?.subject ?? \"\",\n        documentId: current.id,\n        status: current.status,\n      });",
+      "insert": "        await authorizeDocumentPatch({\n          subject: (req as AuthedRequest).auth?.subject ?? \"\",\n          documentId: current.id,\n          status: current.status,\n        });",
       "when": {
         "http": "express"
       }

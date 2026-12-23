@@ -13,7 +13,6 @@ import { createRbac, type Rbac } from "@eristack/access/rbac";
 import { createDrizzleRbacStore } from "@eristack/access/rbac/drizzle";
 import { createRequirePermission } from "@eristack/access/rbac/express";
 import { createDocNumber } from "@eristack/business/doc-number";
-import { publicationGraph, transitionPolicyId } from "@eristack/business/doc-transitions";
 import {
   createDrizzleFormatStore,
   createDrizzleSequenceStore,
@@ -42,10 +41,10 @@ import { createOutbox } from "@eristack/runtime/outbox";
 import { createDrizzleOutboxStore } from "@eristack/runtime/outbox/drizzle";
 import { createRateLimiter } from "@eristack/runtime/rate-limit";
 import {
-  assertExpectedVersion,
   ConflictVersionError,
   createDocument,
   createDocumentPbac,
+  transitionDocument,
   type DocumentHeader,
 } from "@{{project.name}}/domain";
 import {
@@ -378,55 +377,67 @@ export async function createApp(deps: AppDeps): Promise<Express> {
     ),
   );
 
-  app.patch("/documents/:id", requireAuth, async (req, res) => {
-    try {
-      const expectedVersion = Number(req.body?.expectedVersion);
-      if (!Number.isInteger(expectedVersion)) {
-        sendError(res, 400, "VALIDATION_ERROR", "expectedVersion is required");
-        return;
-      }
-      const current = await findDocumentById(db, String(req.params.id));
-      if (!current) {
-        sendError(res, 404, "NOT_FOUND", "Document not found");
-        return;
-      }
-      const lines = await listDocumentLines(db, current.id);
-      // @eristack:document-patch
-      assertExpectedVersion(asDocument({ ...current, lines }), expectedVersion);
-      if (typeof req.body?.action === "string") {
-        await pbac.authorize(transitionPolicyId("document", publicationGraph.id), {
-          action: req.body.action,
-          document: asDocument({ ...current, lines }),
-        });
-      }
-      const nextStatus =
-        typeof req.body?.status === "string" ? req.body.status : undefined;
-      const updated = await withTransaction(db, dialect, async (tx) => {
-        const patched = await patchDocumentRow(tx, {
-          id: current.id,
-          expectedVersion,
-          status: nextStatus,
-        });
-        if (!patched) {
-          throw new ConflictVersionError();
+  app.patch(
+    "/documents/:id",
+    requireAuth,
+    createRequirePermission({
+      rbac,
+      permission: "documents.write",
+      getSubject: (req) => (req as AuthedRequest).auth?.subject,
+    }),
+    async (req, res) => {
+      try {
+        const expectedVersion = Number(req.body?.expectedVersion);
+        if (!Number.isInteger(expectedVersion)) {
+          sendError(res, 400, "VALIDATION_ERROR", "expectedVersion is required");
+          return;
         }
-        // @eristack:document-patched
-        return patched;
-      });
-      await epoch.bump("documents");
-      const nextLines = await listDocumentLines(db, updated.id);
-      res.json({ ...updated, lines: nextLines });
-    } catch (error) {
-      if (!mapDomainError(error, res)) {
-        sendError(
-          res,
-          500,
-          "INTERNAL_ERROR",
-          error instanceof Error ? error.message : "Internal error",
+        const action = typeof req.body?.action === "string" ? req.body.action : "";
+        if (!action) {
+          sendError(res, 400, "VALIDATION_ERROR", "action is required");
+          return;
+        }
+        const current = await findDocumentById(db, String(req.params.id));
+        if (!current) {
+          sendError(res, 404, "NOT_FOUND", "Document not found");
+          return;
+        }
+        const lines = await listDocumentLines(db, current.id);
+        // @eristack:document-patch
+        // The client names the step. The domain decides which status it leads to.
+        const next = await transitionDocument(
+          pbac,
+          asDocument({ ...current, lines }),
+          action,
+          expectedVersion,
         );
+        const updated = await withTransaction(db, dialect, async (tx) => {
+          const patched = await patchDocumentRow(tx, {
+            id: current.id,
+            expectedVersion,
+            status: next.status,
+          });
+          if (!patched) {
+            throw new ConflictVersionError();
+          }
+          // @eristack:document-patched
+          return patched;
+        });
+        await epoch.bump("documents");
+        const nextLines = await listDocumentLines(db, updated.id);
+        res.json({ ...updated, lines: nextLines });
+      } catch (error) {
+        if (!mapDomainError(error, res)) {
+          sendError(
+            res,
+            500,
+            "INTERNAL_ERROR",
+            error instanceof Error ? error.message : "Internal error",
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
   // @eristack:module-routes
 

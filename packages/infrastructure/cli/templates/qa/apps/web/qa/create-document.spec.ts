@@ -9,4 +9,7 @@ test("J3 create document", { tag: "@J3" }, async ({ page }) => {
   await page.getByLabel("Unit price", { exact: true }).fill("19.99");
   await page.getByRole("button", { name: "Create document" }).click();
   await expect(page.getByText(/^DOC-/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await expect(page.getByText("submitted", { exact: true })).toBeVisible();
 });

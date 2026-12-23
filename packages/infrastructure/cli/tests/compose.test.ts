@@ -109,6 +109,27 @@ describe("compose", () => {
     expect(problems).toEqual([]);
   });
 
+  it("lets the domain choose a document's status, never the client", () => {
+    const { decisions, standards } = loadFixtureStandards();
+    const problems = new Set<string>();
+    const handlers = new Set<string>();
+    for (const { answers } of fullestApps(decisions, standards)) {
+      const resolved = resolveOrThrow(answers, decisions, standards);
+      const layers = loadTemplateLayers(resolved.layers, answers);
+      const files = compose({ blueprint: resolved.blueprint, layers });
+      for (const [file, content] of Object.entries(files)) {
+        if (!/^apps\/(api|web)\/src\/.*\.ts$/.test(file)) continue;
+        if (/\bbody\??\.status\b/.test(content)) problems.add(`${file} takes a status from the request`);
+        if (!/\.patch\(\s*"\/documents|@Patch\("documents|method: "PATCH"/.test(content)) continue;
+        handlers.add(content);
+        if (!content.includes("transitionDocument(")) problems.add(`${file} skips transitionDocument`);
+      }
+    }
+    expect([...problems]).toEqual([]);
+    // Express and Nest, each with Drizzle, Prisma and tenancy, plus the Backseat backend.
+    expect(handlers.size).toBeGreaterThanOrEqual(7);
+  });
+
   it("applies a patch that two layers share only once", () => {
     const patch = { file: "a.ts", insert: "const comms = 1;", marker: "// @eristack:setup" };
     const files = { "a.ts": "// @eristack:setup\n" };

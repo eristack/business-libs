@@ -6,3 +6,4 @@
 - Open New document
 - Enter quantity and unit price as decimal strings
 - The numbered document opens
+- Submit moves it from draft to submitted

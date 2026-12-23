@@ -18,7 +18,6 @@ import { JwtAuthGuard } from "@eristack/access/jwt-auth/nest";
 import type { Pbac } from "@eristack/access/pbac";
 import { RequirePermission } from "@eristack/access/rbac/nest";
 import { createDocNumber } from "@eristack/business/doc-number";
-import { publicationGraph, transitionPolicyId } from "@eristack/business/doc-transitions";
 import {
   createDrizzleFormatStore,
   createDrizzleSequenceStore,
@@ -38,9 +37,9 @@ import type { Epoch } from "@eristack/runtime/epoch";
 import { AppIdempotencyInterceptor } from "./idempotency.interceptor.js";
 import type { Outbox } from "@eristack/runtime/outbox";
 import {
-  assertExpectedVersion,
   ConflictVersionError,
   createDocument,
+  transitionDocument,
   type DocumentHeader,
 } from "@{{project.name}}/domain";
 import {
@@ -276,11 +275,12 @@ export class DocumentsController {
   }
 
   @Patch("documents/:id")
+  @RequirePermission("documents.write")
   async patch(
     @Req() req: AuthedRequest,
     @Param("id") id: string,
     @Body()
-    body: { expectedVersion?: unknown; status?: unknown; action?: unknown },
+    body: { expectedVersion?: unknown; action?: unknown },
   ) {
     const expectedVersion = Number(body?.expectedVersion);
     if (!Number.isInteger(expectedVersion)) {
@@ -294,6 +294,13 @@ export class DocumentsController {
         400,
       );
     }
+    const action = typeof body?.action === "string" ? body.action : "";
+    if (!action) {
+      throw new HttpException(
+        { error: { code: "VALIDATION_ERROR", message: "action is required" } },
+        400,
+      );
+    }
     const current = await findDocumentById(this.boot.db, id);
     if (!current) {
       throw new HttpException(
@@ -303,17 +310,17 @@ export class DocumentsController {
     }
     const lines = await listDocumentLines(this.boot.db, current.id);
     // @eristack:document-patch
-    assertExpectedVersion(asDocument({ ...current, lines }), expectedVersion);
-    if (typeof body?.action === "string") {
-      await this.pbac.authorize(transitionPolicyId("document", publicationGraph.id), {
-        action: body.action,
-        document: asDocument({ ...current, lines }),
-      });
-    }
+    // The client names the step. The domain decides which status it leads to.
+    const next = await transitionDocument(
+      this.pbac,
+      asDocument({ ...current, lines }),
+      action,
+      expectedVersion,
+    );
     const updated = await patchDocumentRow(this.boot.db, {
       id: current.id,
       expectedVersion,
-      status: typeof body?.status === "string" ? body.status : undefined,
+      status: next.status,
     });
     if (!updated) {
       throw new ConflictVersionError();

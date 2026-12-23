@@ -57,37 +57,34 @@ export function bootMessaging(ctx: { db: any; outbox: ReturnType<typeof createOu
   return { deliverOutbox };
 }
 
+/** Runs in the transaction that publishes the document, so the email is queued only if it commits. */
 export async function enqueuePublishedDocumentEmail(input: {
   tx: any;
   patched: any;
   current: any;
   lines: Array<{ currency: string; total: string }>;
-  nextStatus: string | undefined;
-  action: unknown;
 }): Promise<void> {
-  const { tx, patched, current, lines, nextStatus, action } = input;
-  const req = { body: { action } };
-        if (nextStatus === "published" || req.body?.action === "publish") {
-          const total = documentTotalAmount(lines, current.currency);
-          const txOutbox = createOutbox(
-            createDrizzleOutboxStore({ db: tx, tables: appSchema.outbox }),
-          );
-          await txOutbox.enqueue({
-            aggregateId: patched.id,
-            aggregateType: "document",
-            id: generateEntityId(),
-            idempotencyKey: `document.published:${patched.id}`,
-            messageType: DOCUMENT_PUBLISHED_MESSAGE_TYPE,
-            payloadJson: JSON.stringify({
-              currency: patched.currency,
-              customerId: current.customerId,
-              documentId: patched.id,
-              number: patched.number,
-              to: `${current.customerId}@example.com`,
-              total,
-            }),
-          });
-        }
+  const { tx, patched, current, lines } = input;
+  if (patched.status !== "published") return;
+  const total = documentTotalAmount(lines, current.currency);
+  const txOutbox = createOutbox(
+    createDrizzleOutboxStore({ db: tx, tables: appSchema.outbox }),
+  );
+  await txOutbox.enqueue({
+    aggregateId: patched.id,
+    aggregateType: "document",
+    id: generateEntityId(),
+    idempotencyKey: `document.published:${patched.id}`,
+    messageType: DOCUMENT_PUBLISHED_MESSAGE_TYPE,
+    payloadJson: JSON.stringify({
+      currency: patched.currency,
+      customerId: current.customerId,
+      documentId: patched.id,
+      number: patched.number,
+      to: `${current.customerId}@example.com`,
+      total,
+    }),
+  });
 }
 
 export function registerMessagingRoutes(

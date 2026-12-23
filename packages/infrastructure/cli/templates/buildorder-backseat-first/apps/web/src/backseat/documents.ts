@@ -171,11 +171,7 @@ export function registerDocumentRoutes(
     handler: async (ctx) => {
       const auth = await requireSubject(jwtAuth, ctx);
       if (isAuthFailure(auth)) return auth;
-      const body = ctx.json<{
-        expectedVersion?: number;
-        action?: string;
-        status?: string;
-      }>();
+      const body = ctx.json<{ expectedVersion?: number; action?: string }>();
       const expectedVersion = Number(body.expectedVersion);
       if (!Number.isInteger(expectedVersion)) {
         return jsonError({
@@ -184,27 +180,21 @@ export function registerDocumentRoutes(
           message: "expectedVersion is required",
         });
       }
+      const action = typeof body.action === "string" ? body.action : "";
+      if (!action) {
+        return jsonError({
+          status: 400,
+          code: "VALIDATION_ERROR",
+          message: "action is required",
+        });
+      }
       const current = await ctx.store.get(DOCUMENTS, ctx.params.id);
       if (!current) {
         return jsonError({ status: 404, code: "NOT_FOUND", message: "Document not found" });
       }
       const document = asDocument(current);
       try {
-        if (document.version !== expectedVersion) {
-          throw new ConflictVersionError();
-        }
-        let next: DocumentHeader = document;
-        if (typeof body.action === "string") {
-          next = await transitionDocument(pbac, document, body.action, expectedVersion);
-        } else if (typeof body.status === "string") {
-          next = {
-            ...document,
-            status: body.status as DocumentHeader["status"],
-            version: document.version + 1,
-          };
-        } else {
-          next = { ...document, version: document.version + 1 };
-        }
+        const next = await transitionDocument(pbac, document, action, expectedVersion);
         const stored: StoredDocument = {
           ...document,
           ...next,

@@ -1,12 +1,15 @@
 import { createAbac, PolicyDeniedError } from "@eristack/access/abac";
 
+/** Published and cancelled documents are closed. */
+const CLOSED = new Set(["cancelled", "published"]);
+
 const abac = createAbac();
 abac.registerPolicy({
   id: "document.patch",
   evaluate: (ctx) => {
     const status = ctx.resource?.attrs?.status;
-    if (status !== "locked") return true;
-    return ctx.subject.attrs?.canUnlock === true;
+    if (typeof status !== "string" || !CLOSED.has(status)) return true;
+    return ctx.subject.attrs?.canReopen === true;
   },
 });
 
@@ -18,7 +21,8 @@ export async function authorizeDocumentPatch(input: {
   await abac.authorize("document.patch", {
     subject: {
       id: input.subject,
-      attrs: { canUnlock: false },
+      // Load this from your users or roles when someone may reopen a document.
+      attrs: { canReopen: false },
     },
     resource: {
       type: "document",

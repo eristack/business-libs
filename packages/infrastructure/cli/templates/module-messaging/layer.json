@@ -28,7 +28,7 @@
     {
       "file": "apps/api/src/app.ts",
       "marker": "// @eristack:document-patched",
-      "insert": "        await enqueuePublishedDocumentEmail({ tx, patched, current, lines, nextStatus, action: req.body?.action });"
+      "insert": "          await enqueuePublishedDocumentEmail({ tx, patched, current, lines });"
     },
     {
       "file": "apps/api/src/app.ts",

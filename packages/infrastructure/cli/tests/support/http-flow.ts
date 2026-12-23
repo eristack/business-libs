@@ -248,7 +248,7 @@ export async function runDocumentHttpFlow(
       "content-type": "application/json",
       authorization: `Bearer ${tokens.accessToken}`,
     },
-    body: JSON.stringify({ expectedVersion: 0, status: "draft" }),
+    body: JSON.stringify({ expectedVersion: 0, action: "submit" }),
   });
   if (stale.status !== 409) {
     fail(`Stale PATCH expected 409, got ${stale.status}`);
@@ -258,7 +258,63 @@ export async function runDocumentHttpFlow(
     fail(`Stale PATCH expected CONFLICT_VERSION, got ${String(staleBody.error?.code)}`);
   }
 
+  await runStatusRules({
+    url: joinUrl(baseUrl, prefix, `/documents/${document.id}`),
+    host,
+    accessToken: tokens.accessToken as string,
+    version: document.version,
+  });
+
   return { documentId: document.id, documentNumber: document.number };
+}
+
+/** A client names a step. It cannot choose the status, and it cannot skip a step. */
+async function runStatusRules(input: {
+  url: string;
+  host?: string;
+  accessToken: string;
+  version: number;
+}): Promise<void> {
+  const patch = (body: Record<string, unknown>) =>
+    requestJson(input.url, {
+      method: "PATCH",
+      host: input.host,
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${input.accessToken}`,
+      },
+      body: JSON.stringify({ expectedVersion: input.version, ...body }),
+    });
+  const codeOf = (json: unknown) => (json as { error?: { code?: string } }).error?.code;
+
+  const chosen = await patch({ status: "published" });
+  if (chosen.status !== 400 || codeOf(chosen.json) !== "VALIDATION_ERROR") {
+    fail(`PATCH with a status and no action expected 400, got ${chosen.status}: ${chosen.text.slice(0, 200)}`);
+  }
+
+  const skipped = await patch({ action: "publish", status: "published" });
+  if (skipped.status !== 409 || codeOf(skipped.json) !== "BUSINESS_POLICY_DENIED") {
+    fail(`Publishing a draft expected 409 BUSINESS_POLICY_DENIED, got ${skipped.status}: ${skipped.text.slice(0, 200)}`);
+  }
+
+  // What the web app sends when someone clicks Submit.
+  const submitted = await patch({ action: "submit" });
+  const after = submitted.json as { status?: string; version?: number };
+  if (submitted.status !== 200 || after.status !== "submitted") {
+    fail(`Submit expected 200 and "submitted", got ${submitted.status}: ${submitted.text.slice(0, 200)}`);
+  }
+  if (after.version !== input.version + 1) {
+    fail(`Submit expected version ${input.version + 1}, got ${String(after.version)}`);
+  }
+
+  const read = await requestJson(input.url, {
+    host: input.host,
+    headers: { authorization: `Bearer ${input.accessToken}` },
+  });
+  const status = (read.json as { status?: string }).status;
+  if (read.status !== 200 || status !== "submitted") {
+    fail(`GET after submit expected "submitted", got ${read.status} ${String(status)}`);
+  }
 }
 
 export async function runTenancyHttpFlow(
@@ -482,25 +538,25 @@ export async function runAbacHttpFlow(
   }
   const version = (current.json as { version?: number }).version;
   if (!Number.isInteger(version)) fail("Document version missing");
-  const locked = await requestJson(`${baseUrl}/documents/${documentId}`, {
+  const cancelled = await requestJson(`${baseUrl}/documents/${documentId}`, {
     method: "PATCH",
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({ expectedVersion: version, status: "locked" }),
+    body: JSON.stringify({ expectedVersion: version, action: "cancel" }),
   });
-  if (locked.status !== 200) {
-    fail(`PATCH lock expected 200, got ${locked.status}: ${locked.text.slice(0, 400)}`);
+  const closed = cancelled.json as { status?: string; version?: number };
+  if (cancelled.status !== 200 || closed.status !== "cancelled") {
+    fail(`PATCH cancel expected 200 and "cancelled", got ${cancelled.status}: ${cancelled.text.slice(0, 400)}`);
   }
-  const lockedVersion = (locked.json as { version?: number }).version;
   const denied = await requestJson(`${baseUrl}/documents/${documentId}`, {
     method: "PATCH",
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({ expectedVersion: lockedVersion, status: "draft" }),
+    body: JSON.stringify({ expectedVersion: closed.version, action: "submit" }),
   });
   if (denied.status !== 409) {
     fail(`ABAC deny expected 409 (POLICY_DENIED is a 409 flavour), got ${denied.status}: ${denied.text.slice(0, 400)}`);
@@ -537,35 +593,27 @@ async function publishDocument(
       "content-type": "application/json",
       authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({
-      expectedVersion: version,
-      action: "submit",
-      status: "submitted",
-    }),
+    body: JSON.stringify({ expectedVersion: version, action: "submit" }),
   });
-  if (submitted.status !== 200) {
-    fail(`PATCH submit expected 200, got ${submitted.status}: ${submitted.text.slice(0, 400)}`);
+  const waiting = submitted.json as { status?: string; version?: number };
+  if (submitted.status !== 200 || waiting.status !== "submitted") {
+    fail(`PATCH submit expected 200 and "submitted", got ${submitted.status}: ${submitted.text.slice(0, 400)}`);
   }
-  const submittedVersion = (submitted.json as { version?: number }).version;
-  if (!Number.isInteger(submittedVersion)) fail("Submit did not return version");
+  if (!Number.isInteger(waiting.version)) fail("Submit did not return version");
   const published = await requestJson(`${baseUrl}/documents/${documentId}`, {
     method: "PATCH",
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${accessToken}`,
     },
-    body: JSON.stringify({
-      expectedVersion: submittedVersion,
-      action: "publish",
-      status: "published",
-    }),
+    body: JSON.stringify({ expectedVersion: waiting.version, action: "publish" }),
   });
-  if (published.status !== 200) {
-    fail(`PATCH publish expected 200, got ${published.status}: ${published.text.slice(0, 400)}`);
+  const done = published.json as { status?: string; version?: number };
+  if (published.status !== 200 || done.status !== "published") {
+    fail(`PATCH publish expected 200 and "published", got ${published.status}: ${published.text.slice(0, 400)}`);
   }
-  const publishedVersion = (published.json as { version?: number }).version;
-  if (!Number.isInteger(publishedVersion)) fail("Publish did not return version");
-  return publishedVersion as number;
+  if (!Number.isInteger(done.version)) fail("Publish did not return version");
+  return done.version as number;
 }
 
 async function createTwoCurrencyInvoice(

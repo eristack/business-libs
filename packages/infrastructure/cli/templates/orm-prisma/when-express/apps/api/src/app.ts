@@ -13,7 +13,6 @@ import { createRbac, type Rbac } from "@eristack/access/rbac";
 import { createPrismaRbacStore } from "@eristack/access/rbac/prisma";
 import { createRequirePermission } from "@eristack/access/rbac/express";
 import { createDocNumber } from "@eristack/business/doc-number";
-import { publicationGraph, transitionPolicyId } from "@eristack/business/doc-transitions";
 import {
   createPrismaFormatStore,
   createPrismaSequenceStore,
@@ -42,10 +41,10 @@ import { createOutbox } from "@eristack/runtime/outbox";
 import { createPrismaOutboxStore } from "@eristack/runtime/outbox/prisma";
 import { createRateLimiter } from "@eristack/runtime/rate-limit";
 import {
-  assertExpectedVersion,
   ConflictVersionError,
   createDocument,
   createDocumentPbac,
+  transitionDocument,
   type DocumentHeader,
 } from "@{{project.name}}/domain";
 import {
@@ -370,49 +369,63 @@ export async function createApp(deps: AppDeps): Promise<Express> {
     ),
   );
 
-  app.patch("/documents/:id", requireAuth, async (req, res) => {
-    try {
-      const expectedVersion = Number(req.body?.expectedVersion);
-      if (!Number.isInteger(expectedVersion)) {
-        sendError(res, 400, "VALIDATION_ERROR", "expectedVersion is required");
-        return;
-      }
-      const current = await findDocumentById(prisma, String(req.params.id));
-      if (!current) {
-        sendError(res, 404, "NOT_FOUND", "Document not found");
-        return;
-      }
-      const lines = await listDocumentLines(prisma, current.id);
-      // @eristack:document-patch
-      assertExpectedVersion(asDocument({ ...current, lines }), expectedVersion);
-      if (typeof req.body?.action === "string") {
-        await pbac.authorize(transitionPolicyId("document", publicationGraph.id), {
-          action: req.body.action,
-          document: asDocument({ ...current, lines }),
-        });
-      }
-      const updated = await patchDocumentRow(prisma, {
-        id: current.id,
-        expectedVersion,
-        status: typeof req.body?.status === "string" ? req.body.status : undefined,
-      });
-      if (!updated) {
-        throw new ConflictVersionError();
-      }
-      await epoch.bump("documents");
-      const nextLines = await listDocumentLines(prisma, updated.id);
-      res.json({ ...updated, lines: nextLines });
-    } catch (error) {
-      if (!mapDomainError(error, res)) {
-        sendError(
-          res,
-          500,
-          "INTERNAL_ERROR",
-          error instanceof Error ? error.message : "Internal error",
+  app.patch(
+    "/documents/:id",
+    requireAuth,
+    createRequirePermission({
+      rbac,
+      permission: "documents.write",
+      getSubject: (req) => (req as AuthedRequest).auth?.subject,
+    }),
+    async (req, res) => {
+      try {
+        const expectedVersion = Number(req.body?.expectedVersion);
+        if (!Number.isInteger(expectedVersion)) {
+          sendError(res, 400, "VALIDATION_ERROR", "expectedVersion is required");
+          return;
+        }
+        const action = typeof req.body?.action === "string" ? req.body.action : "";
+        if (!action) {
+          sendError(res, 400, "VALIDATION_ERROR", "action is required");
+          return;
+        }
+        const current = await findDocumentById(prisma, String(req.params.id));
+        if (!current) {
+          sendError(res, 404, "NOT_FOUND", "Document not found");
+          return;
+        }
+        const lines = await listDocumentLines(prisma, current.id);
+        // @eristack:document-patch
+        // The client names the step. The domain decides which status it leads to.
+        const next = await transitionDocument(
+          pbac,
+          asDocument({ ...current, lines }),
+          action,
+          expectedVersion,
         );
+        const updated = await patchDocumentRow(prisma, {
+          id: current.id,
+          expectedVersion,
+          status: next.status,
+        });
+        if (!updated) {
+          throw new ConflictVersionError();
+        }
+        await epoch.bump("documents");
+        const nextLines = await listDocumentLines(prisma, updated.id);
+        res.json({ ...updated, lines: nextLines });
+      } catch (error) {
+        if (!mapDomainError(error, res)) {
+          sendError(
+            res,
+            500,
+            "INTERNAL_ERROR",
+            error instanceof Error ? error.message : "Internal error",
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
   // @eristack:module-routes
 
