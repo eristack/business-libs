@@ -1,5 +1,12 @@
 {
   "cliScreens": {
-    "title": "cli-screens"
+    "frame": "The generated web app",
+    "same": "This is the web app the CLI writes, running here with the backend in your browser. Try it: nothing leaves this page.",
+    "backendFirst": "This is the web app the CLI writes. Here your browser answers its calls. In your app, the API does.",
+    "modules": "The extra modules add API routes and tables. They have no screens yet.",
+    "signIn": "Sign in for me",
+    "reset": "Start over",
+    "none": "You chose no web app, so there are no screens. The API tab shows real calls and answers.",
+    "useReact": "Add the React web app"
   }
 }

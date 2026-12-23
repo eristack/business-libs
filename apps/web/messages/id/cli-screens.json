@@ -1,5 +1,12 @@
 {
   "cliScreens": {
-    "title": "cli-screens"
+    "frame": "Aplikasi web yang dibuat CLI",
+    "same": "Ini aplikasi web yang ditulis CLI, berjalan di sini dengan backend di browser Anda. Silakan coba: tidak ada data yang keluar dari halaman ini.",
+    "backendFirst": "Ini aplikasi web yang ditulis CLI. Di sini browser Anda yang menjawab panggilannya. Di aplikasi Anda, API yang menjawab.",
+    "modules": "Modul tambahan memberi rute API dan tabel. Layarnya belum ada.",
+    "signIn": "Masukkan saya",
+    "reset": "Mulai dari awal",
+    "none": "Anda memilih tanpa aplikasi web, jadi tidak ada layar. Tab API menampilkan panggilan dan jawaban yang nyata.",
+    "useReact": "Tambahkan aplikasi web React"
   }
 }
