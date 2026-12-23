@@ -1,5 +1,28 @@
 {
   "cliFiles": {
-    "title": "cli-files"
+    "tree": "File",
+    "search": "Cari file",
+    "searchPlaceholder": "Cari menurut jalur",
+    "parts": "Bagian",
+    "allParts": "Semua bagian",
+    "summaryAdded": "{count, plural, one {# ditambahkan} other {# ditambahkan}}",
+    "summaryChanged": "{count, plural, one {# diubah} other {# diubah}}",
+    "summaryRemoved": "{count, plural, one {# dihapus} other {# dihapus}}",
+    "onlyChanged": "Tampilkan hanya file ini",
+    "showAll": "Tampilkan semua file",
+    "markAdded": "Ditambahkan",
+    "markChanged": "Diubah",
+    "markRemoved": "Dihapus",
+    "folderChanged": "Berisi file yang berubah",
+    "addedBy": "Ditambahkan oleh {layer}",
+    "lines": "{count, plural, one {# baris} other {# baris}}",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "code": "Kode",
+    "whatChanged": "Yang berubah",
+    "view": "Tampilan file",
+    "removedNote": "File ini dihapus oleh pilihan terakhir.",
+    "empty": "Tidak ada file yang cocok.",
+    "markedLine": "Baris {line}"
   }
 }

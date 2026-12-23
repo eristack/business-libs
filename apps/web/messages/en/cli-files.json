@@ -1,5 +1,28 @@
 {
   "cliFiles": {
-    "title": "cli-files"
+    "tree": "Files",
+    "search": "Find files",
+    "searchPlaceholder": "Find by path",
+    "parts": "Part",
+    "allParts": "All parts",
+    "summaryAdded": "{count, plural, one {# added} other {# added}}",
+    "summaryChanged": "{count, plural, one {# changed} other {# changed}}",
+    "summaryRemoved": "{count, plural, one {# removed} other {# removed}}",
+    "onlyChanged": "Show only these files",
+    "showAll": "Show all files",
+    "markAdded": "Added",
+    "markChanged": "Changed",
+    "markRemoved": "Removed",
+    "folderChanged": "Contains a changed file",
+    "addedBy": "Added by {layer}",
+    "lines": "{count, plural, one {# line} other {# lines}}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "code": "Code",
+    "whatChanged": "What changed",
+    "view": "File view",
+    "removedNote": "This file was removed by the last choice.",
+    "empty": "No files match.",
+    "markedLine": "Line {line}"
   }
 }
