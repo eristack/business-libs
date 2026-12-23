@@ -3878,7 +3878,7 @@
     "docPages": 423,
     "skills": 127,
     "mappedSpecifiers": 343,
-    "changesets": 0
+    "changesets": 6
   },
   "mapping": [
     {
@@ -5599,18 +5599,17 @@
   ],
   "roadmap": [
     {
+      "id": "id-contract-per-table",
+      "title": "schema id() is uuid on Postgres while many library APIs take slug strings",
+      "kind": "bug",
+      "priority": 1
+    },
+    {
       "id": "react-dist-missing-react-import",
       "title": "@eristack/access/jwt-auth/react (and @eristack/business/doc-number/react) dist calls React.createElement without importing React",
       "kind": "bug",
       "priority": 1,
       "package": "@eristack/access"
-    },
-    {
-      "id": "valuations-layer-table-pk",
-      "title": "valuations val_cost_layers.id has no primary key; unitCostAmount is nullable numeric",
-      "kind": "bug",
-      "priority": 1,
-      "package": "@eristack/business"
     },
     {
       "id": "adapter-seam-tests",
