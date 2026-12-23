@@ -1,5 +1,87 @@
 {
   "cliData": {
-    "title": "cli-data"
+    "database": {
+      "search": "Search tables or columns",
+      "list": "Tables",
+      "linksNote": "These links are the ones the code follows. The database has no foreign keys: ids belong to the app.",
+      "primaryKey": "Primary key",
+      "unique": "unique",
+      "optional": "optional",
+      "addedBy": "Added by {layer}",
+      "uniqueTogether": "unique together: {columns}",
+      "indexOn": "index: {columns}",
+      "pointsTo": "Points to",
+      "usedBy": "Used by",
+      "openSql": "Open the SQL",
+      "openPrisma": "Open the Prisma model",
+      "prismaSame": "The tables are the same. This app writes them as Prisma models.",
+      "prismaMissing": "This table is a Prisma model. The package schema is added when the app prepares Prisma.",
+      "tenancyLead": "The database is split: one public schema holds the list of companies, and each company has its own schema.",
+      "companies": "Example companies",
+      "sameTables": "This schema has every table listed below.",
+      "noCross": "The same table name exists once per company. A query runs in one schema and does not cross over."
+    },
+    "api": {
+      "search": "Search by path or method",
+      "list": "Routes",
+      "journey": "The way a request goes",
+      "handler": "Handler",
+      "packageRoute": "The package {package} serves this route. The app only mounts it.",
+      "openCode": "Open the code",
+      "exchange": "A real exchange",
+      "hostNote": "With many companies the request also needs the company's host name.",
+      "noExample": "This route has no recorded exchange.",
+      "deny": "If it says no: {status}, error.code {code}.",
+      "denyFlat": "If it says no: {status}, error {code}.",
+      "idempotencyMore": "The same key with the same body returns the first answer. Without a key this route answers 400, error.code VALIDATION_ERROR. A key still in progress answers 409, error IDEMPOTENCY_CONFLICT.",
+      "signInInvalid": "A bad or expired token answers 401, error.code INVALID_ACCESS_TOKEN.",
+      "tenantMore": "An unknown company answers 404, error TENANT_NOT_FOUND.",
+      "open": {
+        "health": "Anyone can call this. A load balancer or a person needs to see if the API is up, without signing in.",
+        "signIn": "Anyone can call this. You cannot send a token before you have signed in.",
+        "oauth": "Anyone can call this. The identity provider sends the visitor back here to finish signing in.",
+        "blob": "Anyone who has the upload URL can call this. The URL is the permission, until you add real storage.",
+        "capture": "This route is for tests. It answers 404 unless MAGIC_LINK_CAPTURE=1.",
+        "other": "Anyone can call this route."
+      },
+      "guards": {
+        "rate-limit": {
+          "name": "Rate limit",
+          "check": "Counts calls from this address and stops a burst."
+        },
+        "tenant": {
+          "name": "Company",
+          "check": "Reads the company from the host name and opens that company's schema."
+        },
+        "operator": {
+          "name": "Operator",
+          "check": "Checks the operator token in the Authorization header."
+        },
+        "signature": {
+          "name": "Signature",
+          "check": "Checks the webhook signature on the raw body."
+        },
+        "sign-in": {
+          "name": "Sign-in",
+          "check": "Checks the access token in the Authorization header."
+        },
+        "api-key": {
+          "name": "API key",
+          "check": "Checks the partner key in the x-api-key header."
+        },
+        "permission": {
+          "name": "Permission",
+          "check": "Checks that the signed-in user has this permission."
+        },
+        "abac": {
+          "name": "Document rule",
+          "check": "Checks the document itself. A published or cancelled document stays closed."
+        },
+        "idempotency": {
+          "name": "Idempotency",
+          "check": "Uses Idempotency-Key so a retry does not run the work twice."
+        }
+      }
+    }
   }
 }

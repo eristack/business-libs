@@ -1,0 +1,1429 @@
+{
+  "GET /health": {
+    "request": {
+      "path": "/health"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  "GET /health/live": {
+    "request": {
+      "path": "/health/live"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  "GET /health/ready": {
+    "request": {
+      "path": "/health/ready"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "checks": {
+          "database": {
+            "status": "up",
+            "durationMs": 1
+          }
+        }
+      }
+    }
+  },
+  "POST /auth/register": {
+    "request": {
+      "path": "/auth/register",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "displayName": "Sari Maju",
+        "email": "sari@toko-maju.example",
+        "password": "<password>",
+        "username": "sari.maju"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "01a2a1a2-da3f-7d54-aac9-42f90a792395",
+        "username": "sari.maju"
+      }
+    }
+  },
+  "POST /auth/login": {
+    "request": {
+      "path": "/auth/login",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "password": "<password>",
+        "username": "sari.maju"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "accessToken": "<access token>",
+        "refreshToken": "<refresh token>",
+        "accessTokenExpiresAt": "2026-12-23T06:57:14.369Z",
+        "refreshTokenExpiresAt": "2027-01-22T06:42:14.369Z",
+        "tokenType": "Bearer",
+        "sessionId": "01a2a1a2-dae1-761c-b7c4-00f7007ee0a1"
+      }
+    }
+  },
+  "GET /auth/sessions": {
+    "request": {
+      "path": "/auth/sessions",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "01a2a1a2-dae1-761c-b7c4-00f7007ee0a1",
+            "familyId": "01a2a1a2-dae1-7370-b1a9-6b4b276df8f0",
+            "createdAt": "2026-12-23T06:42:14.369Z",
+            "expiresAt": "2027-01-22T06:42:14.369Z"
+          }
+        ],
+        "pageInfo": {
+          "mode": "offset",
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1,
+          "hasNext": false,
+          "hasPrev": false
+        },
+        "query": {
+          "mode": "advanced",
+          "sorts": [
+            {
+              "field": "createdAt",
+              "dir": "desc"
+            }
+          ],
+          "page": {
+            "mode": "offset",
+            "page": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    }
+  },
+  "POST /documents": {
+    "request": {
+      "path": "/documents",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "Idempotency-Key": "toko-maju-doc-1",
+        "content-type": "application/json"
+      },
+      "body": {
+        "currency": "USD",
+        "customerId": "cust-toko-maju",
+        "lines": [
+          {
+            "currency": "USD",
+            "quantity": "2",
+            "unitPrice": "19.99"
+          },
+          {
+            "currency": "IDR",
+            "quantity": "1",
+            "unitPrice": "15000.50"
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+        "number": "DOC-2026-0001",
+        "customerId": "cust-toko-maju",
+        "currency": "USD",
+        "status": "draft",
+        "version": 1,
+        "idempotencyKey": "toko-maju-doc-1",
+        "attachmentRef": null,
+        "lines": [
+          {
+            "currency": "USD",
+            "quantity": "2",
+            "unitPrice": "19.99",
+            "subtotal": "39.98",
+            "taxAmount": "0",
+            "total": "39.98",
+            "truth": "quantity+unitPrice",
+            "lineNo": 1
+          },
+          {
+            "currency": "IDR",
+            "quantity": "1",
+            "unitPrice": "15000.5",
+            "subtotal": "15000.5",
+            "taxAmount": "0",
+            "total": "15000.5",
+            "truth": "quantity+unitPrice",
+            "lineNo": 2
+          }
+        ]
+      }
+    }
+  },
+  "GET /documents": {
+    "request": {
+      "path": "/documents",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+            "number": "DOC-2026-0001",
+            "status": "draft",
+            "currency": "USD",
+            "version": 1
+          }
+        ],
+        "pageInfo": {
+          "mode": "offset",
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1,
+          "hasNext": false,
+          "hasPrev": false
+        },
+        "query": {
+          "mode": "advanced",
+          "sorts": [
+            {
+              "field": "number",
+              "dir": "desc"
+            }
+          ],
+          "page": {
+            "mode": "offset",
+            "page": 1,
+            "pageSize": 20
+          }
+        }
+      }
+    }
+  },
+  "GET /documents/:id": {
+    "request": {
+      "path": "/documents/01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+        "number": "DOC-2026-0001",
+        "customerId": "cust-toko-maju",
+        "currency": "USD",
+        "status": "draft",
+        "version": 1,
+        "idempotencyKey": "toko-maju-doc-1",
+        "attachmentRef": null,
+        "lines": [
+          {
+            "currency": "USD",
+            "quantity": "2",
+            "unitPrice": "19.99",
+            "subtotal": "39.98",
+            "taxAmount": "0",
+            "total": "39.98",
+            "truth": "quantity+unitPrice",
+            "lineNo": 1
+          },
+          {
+            "currency": "IDR",
+            "quantity": "1",
+            "unitPrice": "15000.5",
+            "subtotal": "15000.5",
+            "taxAmount": "0",
+            "total": "15000.5",
+            "truth": "quantity+unitPrice",
+            "lineNo": 2
+          }
+        ],
+        "attachment": null,
+        "totals": [
+          {
+            "currency": "IDR",
+            "amount": "15000.5"
+          },
+          {
+            "currency": "USD",
+            "amount": "39.98"
+          }
+        ],
+        "outstanding": [
+          {
+            "currency": "IDR",
+            "amount": "15000.5"
+          },
+          {
+            "currency": "USD",
+            "amount": "39.98"
+          }
+        ],
+        "paymentStatus": "unpaid"
+      }
+    }
+  },
+  "GET /document-lines": {
+    "request": {
+      "path": "/document-lines",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "documentId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+            "quantity": "2",
+            "unitPriceAmount": "19.99",
+            "grossAmount": "39.98",
+            "currency": "USD"
+          },
+          {
+            "documentId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+            "quantity": "1",
+            "unitPriceAmount": "15000.5",
+            "grossAmount": "15000.5",
+            "currency": "IDR"
+          }
+        ],
+        "pageInfo": {
+          "mode": "offset",
+          "page": 1,
+          "pageSize": 50,
+          "total": 2,
+          "totalPages": 1,
+          "hasNext": false,
+          "hasPrev": false
+        },
+        "query": {
+          "mode": "advanced",
+          "sorts": [
+            {
+              "field": "documentId",
+              "dir": "asc"
+            }
+          ],
+          "page": {
+            "mode": "offset",
+            "page": 1,
+            "pageSize": 50
+          }
+        }
+      }
+    }
+  },
+  "PATCH /documents/:id": {
+    "request": {
+      "path": "/documents/01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "action": "submit",
+        "expectedVersion": 1
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+        "number": "DOC-2026-0001",
+        "customerId": "cust-toko-maju",
+        "currency": "USD",
+        "status": "submitted",
+        "version": 2,
+        "idempotencyKey": "toko-maju-doc-1",
+        "attachmentRef": null,
+        "lines": [
+          {
+            "currency": "USD",
+            "quantity": "2",
+            "unitPrice": "19.99",
+            "subtotal": "39.98",
+            "taxAmount": "0",
+            "total": "39.98",
+            "truth": "quantity+unitPrice",
+            "lineNo": 1
+          },
+          {
+            "currency": "IDR",
+            "quantity": "1",
+            "unitPrice": "15000.5",
+            "subtotal": "15000.5",
+            "taxAmount": "0",
+            "total": "15000.5",
+            "truth": "quantity+unitPrice",
+            "lineNo": 2
+          }
+        ]
+      }
+    }
+  },
+  "POST /inventory/items": {
+    "request": {
+      "path": "/inventory/items",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "SKU-KAIN",
+        "name": "Kain katun",
+        "standardUnitCost": "7",
+        "uom": "pcs"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "SKU-KAIN",
+        "name": "Kain katun",
+        "uom": "pcs",
+        "standardUnitCost": "7"
+      }
+    }
+  },
+  "POST /inventory/locations": {
+    "request": {
+      "path": "/inventory/locations",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "WH-TOKO",
+        "warehouseId": "WH-TOKO"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "id": "WH-TOKO",
+        "warehouseId": "WH-TOKO",
+        "binId": null,
+        "locationId": "loc_c143f331b6499cd3d9c265e97354a249"
+      }
+    }
+  },
+  "POST /inventory/receipts": {
+    "request": {
+      "path": "/inventory/receipts",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "Idempotency-Key": "toko-maju-gr-1",
+        "content-type": "application/json"
+      },
+      "body": {
+        "currency": "USD",
+        "expiresAt": "2026-12-01T00:00:00.000Z",
+        "itemId": "SKU-KAIN",
+        "locationId": "WH-TOKO",
+        "lotId": "LOT-MAJU",
+        "qty": "10",
+        "receivedAt": "2026-01-15T00:00:00.000Z",
+        "unit": "pcs",
+        "unitCost": "5.00"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db34-7235-8c00-fa7e8d2c165a",
+        "itemId": "SKU-KAIN",
+        "locationRowId": "WH-TOKO",
+        "lotId": "LOT-MAJU",
+        "qty": "10",
+        "unit": "pcs",
+        "qtyBase": "10",
+        "unitCost": "5.00",
+        "currency": "USD",
+        "expiresAt": "2026-12-01T00:00:00.000Z",
+        "receivedAt": "2026-01-15T00:00:00.000Z",
+        "idempotencyKey": "toko-maju-gr-1"
+      }
+    }
+  },
+  "POST /inventory/issues": {
+    "request": {
+      "path": "/inventory/issues",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "Idempotency-Key": "toko-maju-gi-1",
+        "content-type": "application/json"
+      },
+      "body": {
+        "currency": "USD",
+        "itemId": "SKU-KAIN",
+        "locationId": "WH-TOKO",
+        "lotId": "LOT-MAJU",
+        "qty": "2",
+        "unit": "pcs"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db44-7c84-ba2a-5629b30537cc",
+        "itemId": "SKU-KAIN",
+        "locationRowId": "WH-TOKO",
+        "lotId": "LOT-MAJU",
+        "qty": "2",
+        "unit": "pcs",
+        "qtyBase": "2",
+        "currency": "USD",
+        "totalCost": "10",
+        "idempotencyKey": "toko-maju-gi-1"
+      }
+    }
+  },
+  "GET /inventory/on-hand": {
+    "request": {
+      "path": "/inventory/on-hand?itemId=SKU-KAIN&locationId=WH-TOKO&lotId=LOT-MAJU",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "itemId": "SKU-KAIN",
+        "locationId": "WH-TOKO",
+        "lotId": "LOT-MAJU",
+        "qty": "8"
+      }
+    }
+  },
+  "GET /inventory/valuation": {
+    "request": {
+      "path": "/inventory/valuation?itemId=SKU-KAIN&lotId=LOT-MAJU&currency=USD",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "itemId": "SKU-KAIN",
+        "lotId": "LOT-MAJU",
+        "currency": "USD",
+        "method": "fifo",
+        "qty": "8",
+        "layers": [
+          {
+            "id": "01a2a1a2-db38-710d-9b15-b785ed0389ab",
+            "qty": "8",
+            "unitCost": "5.00",
+            "currency": "USD",
+            "receivedAt": "2026-01-15T00:00:00.000Z",
+            "expiresAt": "2026-12-01T00:00:00.000Z"
+          }
+        ]
+      }
+    }
+  },
+  "GET /inventory/verify": {
+    "request": {
+      "path": "/inventory/verify?itemId=SKU-KAIN&locationId=WH-TOKO&lotId=LOT-MAJU&currency=USD",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "stock": true,
+        "qty": true,
+        "value": true
+      }
+    }
+  },
+  "POST /files/uploads/presign": {
+    "request": {
+      "path": "/files/uploads/presign",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "mimeType": "text/plain",
+        "originalName": "nota.txt",
+        "sizeBytes": 14
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "fileId": "01a2a1a2-db59-7e7e-8867-942da8e24abc",
+        "uploadUrl": "http://127.0.0.1:64239/files/blob?key=default%2F2026%2F12%2F01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+        "uploadMethod": "PUT",
+        "uploadHeaders": {
+          "content-type": "text/plain"
+        },
+        "expiresAt": "2026-12-23T06:57:14.491Z",
+        "ref": {
+          "v": 1,
+          "provider": "memory",
+          "bucket": "memory",
+          "key": "default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+          "mimeType": "text/plain",
+          "sizeBytes": 14,
+          "originalName": "nota.txt"
+        }
+      }
+    }
+  },
+  "PUT /files/blob": {
+    "request": {
+      "path": "/files/blob?key=default%2F2026%2F12%2F01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "body": "<bytes>"
+    },
+    "response": {
+      "status": 204
+    }
+  },
+  "POST /files/uploads/complete": {
+    "request": {
+      "path": "/files/uploads/complete",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "fileId": "01a2a1a2-db59-7e7e-8867-942da8e24abc"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db59-7e7e-8867-942da8e24abc",
+        "status": "ready",
+        "namespace": "default",
+        "ref": {
+          "v": 1,
+          "provider": "memory",
+          "bucket": "memory",
+          "key": "default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+          "mimeType": "text/plain",
+          "sizeBytes": 14,
+          "originalName": "nota.txt"
+        },
+        "createdAt": "2026-12-23T06:42:14.489Z",
+        "updatedAt": "2026-12-23T06:42:14.496Z",
+        "readyAt": "2026-12-23T06:42:14.495Z"
+      }
+    }
+  },
+  "GET /files": {
+    "request": {
+      "path": "/files",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "01a2a1a2-db59-7e7e-8867-942da8e24abc",
+            "status": "ready",
+            "namespace": "default",
+            "ref": {
+              "v": 1,
+              "provider": "memory",
+              "bucket": "memory",
+              "key": "default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+              "mimeType": "text/plain",
+              "sizeBytes": 14,
+              "originalName": "nota.txt"
+            },
+            "createdAt": "2026-12-23T06:42:14.489Z",
+            "updatedAt": "2026-12-23T06:42:14.496Z",
+            "readyAt": "2026-12-23T06:42:14.495Z"
+          }
+        ]
+      }
+    }
+  },
+  "GET /files/:id": {
+    "request": {
+      "path": "/files/01a2a1a2-db59-7e7e-8867-942da8e24abc",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db59-7e7e-8867-942da8e24abc",
+        "status": "ready",
+        "namespace": "default",
+        "ref": {
+          "v": 1,
+          "provider": "memory",
+          "bucket": "memory",
+          "key": "default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+          "mimeType": "text/plain",
+          "sizeBytes": 14,
+          "originalName": "nota.txt"
+        },
+        "createdAt": "2026-12-23T06:42:14.489Z",
+        "updatedAt": "2026-12-23T06:42:14.496Z",
+        "readyAt": "2026-12-23T06:42:14.495Z"
+      }
+    }
+  },
+  "GET /files/:id/download-url": {
+    "request": {
+      "path": "/files/01a2a1a2-db59-7e7e-8867-942da8e24abc/download-url",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "url": "http://127.0.0.1:64239/files/blob?key=default%2F2026%2F12%2F01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+        "expiresAt": "2026-12-23T06:57:14.504Z"
+      }
+    }
+  },
+  "GET /files/blob": {
+    "request": {
+      "path": "/files/blob?key=default%2F2026%2F12%2F01a2a1a2-db59-7e7e-8867-942da8e24abc.txt"
+    },
+    "response": {
+      "status": 200,
+      "body": "nota-toko-maju"
+    }
+  },
+  "POST /documents/:id/attachment": {
+    "request": {
+      "path": "/documents/01a2a1a2-db06-7149-b75c-0de0bd49a70d/attachment",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "Idempotency-Key": "toko-maju-attach-1",
+        "content-type": "application/json"
+      },
+      "body": {
+        "fileId": "01a2a1a2-db59-7e7e-8867-942da8e24abc"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+        "number": "DOC-2026-0001",
+        "customerId": "cust-toko-maju",
+        "currency": "USD",
+        "status": "published",
+        "version": 3,
+        "idempotencyKey": "toko-maju-doc-1",
+        "attachmentRef": "{\"v\":1,\"provider\":\"memory\",\"bucket\":\"memory\",\"key\":\"default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":14,\"originalName\":\"nota.txt\"}",
+        "attachment": {
+          "v": 1,
+          "provider": "memory",
+          "bucket": "memory",
+          "key": "default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt",
+          "mimeType": "text/plain",
+          "sizeBytes": 14,
+          "originalName": "nota.txt"
+        },
+        "lines": [
+          {
+            "currency": "USD",
+            "quantity": "2",
+            "unitPrice": "19.99",
+            "subtotal": "39.98",
+            "taxAmount": "0",
+            "total": "39.98",
+            "truth": "quantity+unitPrice",
+            "lineNo": 1
+          },
+          {
+            "currency": "IDR",
+            "quantity": "1",
+            "unitPrice": "15000.5",
+            "subtotal": "15000.5",
+            "taxAmount": "0",
+            "total": "15000.5",
+            "truth": "quantity+unitPrice",
+            "lineNo": 2
+          }
+        ]
+      }
+    }
+  },
+  "GET /documents/:id/pdf": {
+    "request": {
+      "path": "/documents/01a2a1a2-db06-7149-b75c-0de0bd49a70d/pdf",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "<pdf>"
+    }
+  },
+  "GET /documents/export.csv": {
+    "request": {
+      "path": "/documents/export.csv",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": "number,status,currency,total\nDOC-2026-0001,published,USD,39.98"
+    }
+  },
+  "POST /documents/:id/post": {
+    "request": {
+      "path": "/documents/01a2a1a2-db06-7149-b75c-0de0bd49a70d/post",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "Idempotency-Key": "toko-maju-post-1",
+        "content-type": "application/json"
+      },
+      "body": {
+        "expectedVersion": 3,
+        "postingDate": "2026-12-22"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+        "number": "DOC-2026-0001",
+        "customerId": "cust-toko-maju",
+        "currency": "USD",
+        "status": "published",
+        "version": 4,
+        "idempotencyKey": "toko-maju-doc-1",
+        "attachmentRef": "{\"v\":1,\"provider\":\"memory\",\"bucket\":\"memory\",\"key\":\"default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":14,\"originalName\":\"nota.txt\"}",
+        "lines": [
+          {
+            "currency": "USD",
+            "quantity": "2",
+            "unitPrice": "19.99",
+            "subtotal": "39.98",
+            "taxAmount": "0",
+            "total": "39.98",
+            "truth": "quantity+unitPrice",
+            "lineNo": 1
+          },
+          {
+            "currency": "IDR",
+            "quantity": "1",
+            "unitPrice": "15000.5",
+            "subtotal": "15000.5",
+            "taxAmount": "0",
+            "total": "15000.5",
+            "truth": "quantity+unitPrice",
+            "lineNo": 2
+          }
+        ],
+        "posted": true,
+        "postingDate": "2026-12-22",
+        "totals": [
+          {
+            "currency": "IDR",
+            "amount": "15000.5"
+          },
+          {
+            "currency": "USD",
+            "amount": "39.98"
+          }
+        ]
+      }
+    }
+  },
+  "GET /ledger/accounts/:id/snapshot": {
+    "request": {
+      "path": "/ledger/accounts/1100/snapshot?currency=USD",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "accountId": "1100",
+        "currency": "USD",
+        "balance": "39.98",
+        "sequence": 1
+      }
+    }
+  },
+  "GET /ledger/verify": {
+    "request": {
+      "path": "/ledger/verify",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "results": [
+          {
+            "accountId": "1100",
+            "currency": "IDR",
+            "ok": true
+          },
+          {
+            "accountId": "1100",
+            "currency": "USD",
+            "ok": true
+          },
+          {
+            "accountId": "4000",
+            "currency": "IDR",
+            "ok": true
+          },
+          {
+            "accountId": "4000",
+            "currency": "USD",
+            "ok": true
+          }
+        ]
+      }
+    }
+  },
+  "POST /documents/:id/payments": {
+    "request": {
+      "path": "/documents/01a2a1a2-db06-7149-b75c-0de0bd49a70d/payments",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "Idempotency-Key": "toko-maju-pay-1",
+        "content-type": "application/json"
+      },
+      "body": {
+        "amount": {
+          "amount": "10.00",
+          "currency": "USD"
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "intent": {
+          "id": "01a2a1a2-db94-7793-b93f-26b80d2991e8",
+          "status": "processing",
+          "gateway": "stub",
+          "idempotencyKey": "toko-maju-pay-1",
+          "amount": {
+            "currency": "USD",
+            "amount": "10"
+          },
+          "gatewayIntentId": "mem_01a2a1a2-db95-7912-83e6-ec1cc2d8e2f2",
+          "metadata": {
+            "documentId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d"
+          },
+          "ownerId": "01a2a1a2-da3f-7d54-aac9-42f90a792395",
+          "createdAt": "2026-12-23T06:42:14.548Z",
+          "updatedAt": "2026-12-23T06:42:14.550Z"
+        },
+        "documentId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+        "amount": {
+          "currency": "USD",
+          "amount": "10"
+        }
+      }
+    }
+  },
+  "GET /payments/intents/:id": {
+    "request": {
+      "path": "/payments/intents/01a2a1a2-db94-7793-b93f-26b80d2991e8",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "id": "01a2a1a2-db94-7793-b93f-26b80d2991e8",
+        "status": "processing",
+        "gateway": "stub",
+        "idempotencyKey": "toko-maju-pay-1",
+        "amount": {
+          "currency": "USD",
+          "amount": "10"
+        },
+        "gatewayIntentId": "mem_01a2a1a2-db95-7912-83e6-ec1cc2d8e2f2",
+        "metadata": {
+          "documentId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d"
+        },
+        "ownerId": "01a2a1a2-da3f-7d54-aac9-42f90a792395",
+        "createdAt": "2026-12-23T06:42:14.548Z",
+        "updatedAt": "2026-12-23T06:42:14.550Z"
+      }
+    }
+  },
+  "POST /payments/webhooks/:gateway": {
+    "request": {
+      "path": "/payments/webhooks/stub",
+      "headers": {
+        "content-type": "application/json",
+        "x-stub-signature": "<webhook signature>"
+      },
+      "body": {
+        "gatewayIntentId": "mem_01a2a1a2-db95-7912-83e6-ec1cc2d8e2f2",
+        "id": "evt-toko-maju-1",
+        "status": "succeeded",
+        "type": "payment.succeeded"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "event": {
+          "id": "01a2a1a2-db9e-7f2b-965d-b4ee816d25bd",
+          "gateway": "stub",
+          "eventType": "payment.succeeded",
+          "gatewayEventId": "evt-toko-maju-1",
+          "payloadJson": "{\"gatewayIntentId\":\"mem_01a2a1a2-db95-7912-83e6-ec1cc2d8e2f2\",\"id\":\"evt-toko-maju-1\",\"status\":\"succeeded\",\"type\":\"payment.succeeded\"}",
+          "intentId": "01a2a1a2-db94-7793-b93f-26b80d2991e8",
+          "receivedAt": "2026-12-23T06:42:14.558Z"
+        },
+        "intent": {
+          "id": "01a2a1a2-db94-7793-b93f-26b80d2991e8",
+          "status": "succeeded",
+          "gateway": "stub",
+          "idempotencyKey": "toko-maju-pay-1",
+          "amount": {
+            "currency": "USD",
+            "amount": "10"
+          },
+          "gatewayIntentId": "mem_01a2a1a2-db95-7912-83e6-ec1cc2d8e2f2",
+          "metadata": {
+            "documentId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d"
+          },
+          "ownerId": "01a2a1a2-da3f-7d54-aac9-42f90a792395",
+          "createdAt": "2026-12-23T06:42:14.548Z",
+          "updatedAt": "2026-12-23T06:42:14.557Z"
+        },
+        "document": {
+          "id": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+          "number": "DOC-2026-0001",
+          "customerId": "cust-toko-maju",
+          "currency": "USD",
+          "status": "published",
+          "version": 4,
+          "idempotencyKey": "toko-maju-doc-1",
+          "attachmentRef": "{\"v\":1,\"provider\":\"memory\",\"bucket\":\"memory\",\"key\":\"default/2026/12/01a2a1a2-db59-7e7e-8867-942da8e24abc.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":14,\"originalName\":\"nota.txt\"}",
+          "lines": [
+            {
+              "currency": "USD",
+              "quantity": "2",
+              "unitPrice": "19.99",
+              "subtotal": "39.98",
+              "taxAmount": "0",
+              "total": "39.98",
+              "truth": "quantity+unitPrice",
+              "lineNo": 1
+            },
+            {
+              "currency": "IDR",
+              "quantity": "1",
+              "unitPrice": "15000.5",
+              "subtotal": "15000.5",
+              "taxAmount": "0",
+              "total": "15000.5",
+              "truth": "quantity+unitPrice",
+              "lineNo": 2
+            }
+          ],
+          "totals": [
+            {
+              "currency": "IDR",
+              "amount": "15000.5"
+            },
+            {
+              "currency": "USD",
+              "amount": "39.98"
+            }
+          ],
+          "outstanding": [
+            {
+              "currency": "IDR",
+              "amount": "15000.5"
+            },
+            {
+              "currency": "USD",
+              "amount": "29.98"
+            }
+          ],
+          "paymentStatus": "partial"
+        }
+      }
+    }
+  },
+  "GET /outbox": {
+    "request": {
+      "path": "/outbox",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "01a2a1a2-db0b-7526-8596-049925dac2c5",
+            "aggregateType": "document",
+            "aggregateId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+            "messageType": "document.created",
+            "payloadJson": "{\"id\":\"01a2a1a2-db06-7149-b75c-0de0bd49a70d\",\"number\":\"DOC-2026-0001\"}",
+            "idempotencyKey": "toko-maju-doc-1",
+            "status": "pending",
+            "attempts": 0,
+            "lastError": null,
+            "createdAt": "2026-12-23T06:42:14.411Z",
+            "updatedAt": "2026-12-23T06:42:14.411Z"
+          },
+          {
+            "id": "01a2a1a2-db26-73f3-a398-8031756f5ce1",
+            "aggregateType": "document",
+            "aggregateId": "01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+            "messageType": "email.document.published",
+            "payloadJson": "{\"currency\":\"USD\",\"customerId\":\"cust-toko-maju\",\"documentId\":\"01a2a1a2-db06-7149-b75c-0de0bd49a70d\",\"number\":\"DOC-2026-0001\",\"to\":\"cust-toko-maju@example.com\",\"total\":\"39.98\"}",
+            "idempotencyKey": "document.published:01a2a1a2-db06-7149-b75c-0de0bd49a70d",
+            "status": "pending",
+            "attempts": 0,
+            "lastError": null,
+            "createdAt": "2026-12-23T06:42:14.438Z",
+            "updatedAt": "2026-12-23T06:42:14.438Z"
+          }
+        ]
+      }
+    }
+  },
+  "POST /outbox/deliver": {
+    "request": {
+      "path": "/outbox/deliver",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "processed": 2
+      }
+    }
+  },
+  "GET /comms/messages": {
+    "request": {
+      "path": "/comms/messages",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "items": [
+          {
+            "id": "01a2a1a2-dbac-764e-b876-309f1fd70f46",
+            "channel": "email",
+            "vendor": "memory",
+            "idempotencyKey": "outbox:01a2a1a2-db26-73f3-a398-8031756f5ce1",
+            "status": "sent",
+            "to": "cust-toko-maju@example.com",
+            "subject": "Document DOC-2026-0001 published",
+            "providerMessageId": "memory_msg_1",
+            "metadataJson": "{\"html\":\"<p>Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.</p>\",\"text\":\"Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.\",\"_fingerprint\":\"{\\\"channel\\\":\\\"email\\\",\\\"to\\\":\\\"cust-toko-maju@example.com\\\",\\\"subject\\\":\\\"Document DOC-2026-0001 published\\\",\\\"text\\\":\\\"Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.\\\",\\\"html\\\":\\\"<p>Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.</p>\\\",\\\"from\\\":\\\"\\\"}\"}",
+            "createdAt": "2026-12-23T06:42:14.572Z",
+            "updatedAt": "2026-12-23T06:42:14.573Z",
+            "metadata": {
+              "html": "<p>Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.</p>",
+              "text": "Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.",
+              "_fingerprint": "{\"channel\":\"email\",\"to\":\"cust-toko-maju@example.com\",\"subject\":\"Document DOC-2026-0001 published\",\"text\":\"Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.\",\"html\":\"<p>Document DOC-2026-0001 for cust-toko-maju totals 39.98 USD.</p>\",\"from\":\"\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "POST /auth/magic-link": {
+    "request": {
+      "path": "/auth/magic-link",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "email": "sari@toko-maju.example"
+      }
+    },
+    "response": {
+      "status": 202,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  "GET /auth/magic-link/capture": {
+    "request": {
+      "path": "/auth/magic-link/capture"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "messages": [
+          "Open http://127.0.0.1:64239/accept-magic?token=<magic link token>"
+        ]
+      }
+    }
+  },
+  "POST /auth/magic-link/redeem": {
+    "request": {
+      "path": "/auth/magic-link/redeem",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "token": "<magic link token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "accessToken": "<access token>",
+        "refreshToken": "<refresh token>",
+        "accessTokenExpiresAt": "2026-12-23T06:57:14.588Z",
+        "refreshTokenExpiresAt": "2027-01-22T06:42:14.588Z",
+        "tokenType": "Bearer",
+        "sessionId": "01a2a1a2-dbbc-7fef-975b-659514847eb5"
+      }
+    }
+  },
+  "GET /oauth/:provider/login": {
+    "request": {
+      "path": "/oauth/memory/login?redirect_uri=http%3A%2F%2F127.0.0.1%3A64239%2Foauth%2Fmemory%2Fcallback"
+    },
+    "response": {
+      "status": 302,
+      "body": "Found. Redirecting to https://memory-idp.test/authorize?code=<oauth code>&state=<oauth state>",
+      "headers": {
+        "location": "https://memory-idp.test/authorize?code=<oauth code>&state=<oauth state>"
+      }
+    }
+  },
+  "GET /oauth/:provider/callback": {
+    "request": {
+      "path": "/oauth/memory/callback?code=<oauth code>&state=<oauth state>"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "accessToken": "<access token>",
+        "refreshToken": "<refresh token>",
+        "accessTokenExpiresAt": "2026-12-23T06:57:14.607Z",
+        "refreshTokenExpiresAt": "2027-01-22T06:42:14.607Z",
+        "tokenType": "Bearer",
+        "sessionId": "01a2a1a2-dbcf-7706-9dca-80f11bbde0a5"
+      }
+    }
+  },
+  "POST /oauth/:provider/callback": {
+    "request": {
+      "path": "/oauth/memory/callback",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "code": "<oauth code>",
+        "state": "<oauth state>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "accessToken": "<access token>",
+        "refreshToken": "<refresh token>",
+        "accessTokenExpiresAt": "2026-12-23T06:57:14.621Z",
+        "refreshTokenExpiresAt": "2027-01-22T06:42:14.621Z",
+        "tokenType": "Bearer",
+        "sessionId": "01a2a1a2-dbdd-7b67-8044-b12c5f7cb67f"
+      }
+    }
+  },
+  "POST /partner/keys": {
+    "request": {
+      "path": "/partner/keys",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "label": "toko-maju",
+        "partnerId": "partner-toko-maju"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "key": "<api key>",
+        "keyId": "Z_jg5ipzw6Pt"
+      }
+    }
+  },
+  "GET /partner/ping": {
+    "request": {
+      "path": "/partner/ping",
+      "headers": {
+        "x-api-key": "<api key>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  "POST /auth/change-password": {
+    "request": {
+      "path": "/auth/change-password",
+      "headers": {
+        "authorization": "Bearer <access token>",
+        "content-type": "application/json"
+      },
+      "body": {
+        "currentPassword": "<password>",
+        "newPassword": "<password>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  "POST /auth/refresh": {
+    "request": {
+      "path": "/auth/refresh",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "refreshToken": "<refresh token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "accessToken": "<access token>",
+        "refreshToken": "<refresh token>",
+        "accessTokenExpiresAt": "2026-12-23T06:57:14.956Z",
+        "refreshTokenExpiresAt": "2027-01-22T06:42:14.956Z",
+        "tokenType": "Bearer",
+        "sessionId": "01a2a1a2-dd2c-77f2-8016-0ed1f6b06f10"
+      }
+    }
+  },
+  "DELETE /auth/sessions/:sessionId": {
+    "request": {
+      "path": "/auth/sessions/01a2a1a2-dae1-761c-b7c4-00f7007ee0a1",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  "POST /auth/logout": {
+    "request": {
+      "path": "/auth/logout",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "refreshToken": "<refresh token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  "POST /auth/logout-all": {
+    "request": {
+      "path": "/auth/logout-all",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  },
+  "DELETE /files/:id": {
+    "request": {
+      "path": "/files/01a2a1a2-db59-7e7e-8867-942da8e24abc",
+      "headers": {
+        "authorization": "Bearer <access token>"
+      }
+    },
+    "response": {
+      "status": 204
+    }
+  }
+}

@@ -1,5 +1,87 @@
 {
   "cliData": {
-    "title": "cli-data"
+    "database": {
+      "search": "Cari tabel atau kolom",
+      "list": "Tabel",
+      "linksNote": "Tautan ini yang diikuti kode. Database tidak memakai foreign key: id milik aplikasi.",
+      "primaryKey": "Kunci utama",
+      "unique": "unik",
+      "optional": "opsional",
+      "addedBy": "Ditambah oleh {layer}",
+      "uniqueTogether": "unik bersama: {columns}",
+      "indexOn": "indeks: {columns}",
+      "pointsTo": "Menunjuk ke",
+      "usedBy": "Dipakai oleh",
+      "openSql": "Buka SQL",
+      "openPrisma": "Buka model Prisma",
+      "prismaSame": "Tabelnya sama. Aplikasi ini menulisnya sebagai model Prisma.",
+      "prismaMissing": "Tabel ini adalah model Prisma. Skema paket ditambahkan saat aplikasi menyiapkan Prisma.",
+      "tenancyLead": "Database dibagi: satu skema public menyimpan daftar perusahaan, dan setiap perusahaan punya skema sendiri.",
+      "companies": "Contoh perusahaan",
+      "sameTables": "Skema ini berisi setiap tabel di bawah.",
+      "noCross": "Nama tabel yang sama ada sekali per perusahaan. Kueri berjalan di satu skema dan tidak menyeberang."
+    },
+    "api": {
+      "search": "Cari menurut jalur atau metode",
+      "list": "Rute",
+      "journey": "Jalan yang dilalui permintaan",
+      "handler": "Handler",
+      "packageRoute": "Paket {package} yang melayani rute ini. Aplikasi hanya memasangnya.",
+      "openCode": "Buka kodenya",
+      "exchange": "Pertukaran sungguhan",
+      "hostNote": "Jika ada banyak perusahaan, permintaan juga perlu nama host perusahaan itu.",
+      "noExample": "Rute ini belum punya rekaman pertukaran.",
+      "deny": "Jika ditolak: {status}, error.code {code}.",
+      "denyFlat": "Jika ditolak: {status}, error {code}.",
+      "idempotencyMore": "Kunci yang sama dengan isi yang sama mengembalikan jawaban pertama. Tanpa kunci, rute ini menjawab 400, error.code VALIDATION_ERROR. Kunci yang masih diproses menjawab 409, error IDEMPOTENCY_CONFLICT.",
+      "signInInvalid": "Token yang salah atau kedaluwarsa menjawab 401, error.code INVALID_ACCESS_TOKEN.",
+      "tenantMore": "Perusahaan yang tidak dikenal menjawab 404, error TENANT_NOT_FOUND.",
+      "open": {
+        "health": "Siapa pun boleh memanggil ini. Penyeimbang beban atau seseorang perlu melihat apakah API hidup, tanpa masuk.",
+        "signIn": "Siapa pun boleh memanggil ini. Anda belum bisa mengirim token sebelum masuk.",
+        "oauth": "Siapa pun boleh memanggil ini. Penyedia identitas mengirim pengunjung kembali ke sini untuk menyelesaikan masuk.",
+        "blob": "Siapa pun yang punya URL unggahan boleh memanggil ini. URL itu izinnya, sampai Anda memakai penyimpanan sungguhan.",
+        "capture": "Rute ini untuk tes. Jawabannya 404 kecuali MAGIC_LINK_CAPTURE=1.",
+        "other": "Siapa pun boleh memanggil rute ini."
+      },
+      "guards": {
+        "rate-limit": {
+          "name": "Batas laju",
+          "check": "Menghitung panggilan dari alamat ini dan menghentikan lonjakan."
+        },
+        "tenant": {
+          "name": "Perusahaan",
+          "check": "Membaca perusahaan dari nama host dan membuka skema perusahaan itu."
+        },
+        "operator": {
+          "name": "Operator",
+          "check": "Memeriksa token operator di header Authorization."
+        },
+        "signature": {
+          "name": "Tanda tangan",
+          "check": "Memeriksa tanda tangan webhook pada isi mentah."
+        },
+        "sign-in": {
+          "name": "Masuk",
+          "check": "Memeriksa token akses di header Authorization."
+        },
+        "api-key": {
+          "name": "Kunci API",
+          "check": "Memeriksa kunci mitra di header x-api-key."
+        },
+        "permission": {
+          "name": "Izin",
+          "check": "Memeriksa bahwa pengguna yang masuk punya izin ini."
+        },
+        "abac": {
+          "name": "Aturan dokumen",
+          "check": "Memeriksa dokumennya sendiri. Dokumen yang sudah terbit atau dibatalkan tetap tertutup."
+        },
+        "idempotency": {
+          "name": "Idempotensi",
+          "check": "Memakai Idempotency-Key agar percobaan ulang tidak menjalankan kerja dua kali."
+        }
+      }
+    }
   }
 }
