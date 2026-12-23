@@ -1,5 +1,228 @@
 {
   "cliPicture": {
-    "title": "cli-picture"
+    "follow": "Ikuti satu permintaan",
+    "followHint": "Pilih satu untuk melihat jalurnya dan kode yang menanganinya. Atau pilih bagian mana pun di gambar.",
+    "back": "Kembali",
+    "previous": "Sebelumnya",
+    "next": "Langkah berikutnya",
+    "companies": "Contoh perusahaan",
+    "runsOn": "di {host}",
+    "requestsHere": "Permintaan yang lewat di sini",
+    "routes": "{count} rute",
+    "tables": "{count} tabel",
+    "files": "Lihat {count} file",
+    "more": "dan {count} lagi",
+    "checks": {
+      "company": "Perusahaan",
+      "rate": "Batas panggilan",
+      "token": "Token",
+      "role": "Peran",
+      "once": "Jalan sekali"
+    },
+    "ways": {
+      "password": "Kata sandi",
+      "oauth-client": "Google",
+      "magic-link": "Tautan email",
+      "api-keys": "Kunci API"
+    },
+    "drawings": {
+      "debit": "debit",
+      "credit": "kredit",
+      "firstOut": "pertama",
+      "average": "satu biaya rata-rata per unit",
+      "standard": "biaya per unit yang Anda tetapkan",
+      "paid": "dibayar",
+      "open": "sisa",
+      "queue": "menunggu dikirim",
+      "tabDocuments": "Dokumen",
+      "tabDocument": "Dokumen",
+      "tabNew": "Dokumen baru",
+      "submit": "Ajukan",
+      "backseat": "Menjawab rute yang sama dari browser ini. Tidak perlu server.",
+      "rule": "dokumen tertutup → tidak bisa diubah",
+      "storage": "Di memori sampai Anda menghubungkan S3"
+    },
+    "nodes": {
+      "client": {
+        "title": "Aplikasi web",
+        "text": "Aplikasi React dengan halaman masuk, daftar dokumen, formulir dokumen baru, dan halaman detail. Setiap halaman terbuka di tab sendiri di dalam aplikasi, dan tab itu tetap ada setelah halaman dimuat ulang. Bahasa Inggris dan Indonesia sudah tersedia."
+      },
+      "clientApi": {
+        "title": "Klien Anda",
+        "text": "Anda memilih tanpa aplikasi web. Klien apa pun yang bisa mengirim HTTP dapat memakai API ini: skrip, aplikasi seluler, atau front end yang sudah Anda punya."
+      },
+      "backseat": {
+        "title": "Backend di browser",
+        "text": "Selama Anda merancang layar, bagian ini menjawab panggilan dan menyimpan data di browser (IndexedDB). Aturan dokumennya sama dengan API yang asli. Isi VITE_DATA_SOURCE dengan \"api\" untuk beralih."
+      },
+      "qa": {
+        "title": "Tes browser",
+        "text": "Playwright masuk ke aplikasi, membuka setiap halaman, membuat dokumen, lalu mengajukannya. Alur GitHub Actions menjalankannya di setiap pull request."
+      },
+      "google": {
+        "title": "Google",
+        "text": "Google memastikan siapa penggunanya, lalu mengirimnya kembali ke aplikasi Anda. Anda mengisi client id dan secret sendiri."
+      },
+      "inbox": {
+        "title": "Kotak masuk",
+        "text": "Tempat email akan tiba. Aplikasi dimulai dengan pengganti sementara yang hanya mencatat email. Hubungkan penyedia email untuk benar-benar mengirim."
+      },
+      "partner": {
+        "title": "Sistem mitra",
+        "text": "Perangkat lunak milik perusahaan lain. Sistem ini tidak punya akun pengguna. Kuncinya dikirim di header x-api-key."
+      },
+      "bank": {
+        "title": "Penyedia pembayaran",
+        "text": "Penyedia menerima uangnya dan melapor lewat pesan bertanda tangan. Aplikasi dimulai dengan pengganti sementara, jadi Anda bisa mencoba seluruh jalurnya tanpa akun."
+      },
+      "operator": {
+        "title": "Anda, operatornya",
+        "text": "Anda menambah perusahaan dengan token rahasia yang hanya Anda miliki. Pengguna perusahaan tidak bisa melakukannya."
+      },
+      "gateway": {
+        "title": "Gateway",
+        "text": "Satu proyek Vercel menerima semua nama host perusahaan. Gateway membaca perusahaan dari nama host, menandatanganinya, lalu meneruskan panggilan. API hanya percaya pada panggilan yang bertanda tangan."
+      },
+      "guards": {
+        "title": "Pemeriksaan",
+        "text": "Panggilan melewati pemeriksaan ini sebelum kode Anda berjalan. Tidak semua rute butuh semuanya. Tab API menampilkan daftar pasti untuk setiap rute."
+      },
+      "documents": {
+        "title": "Dokumen",
+        "text": "Dokumen bernomor dengan baris dan pajak. Dokumen dimulai sebagai draf, diajukan, lalu diterbitkan, dikembalikan, atau dibatalkan. API yang menentukan langkah berikutnya, bukan klien."
+      },
+      "accounting": {
+        "title": "Akuntansi",
+        "text": "Membukukan dokumen yang sudah terbit ke buku besar: satu debit dan satu kredit per mata uang. Setiap entri berisi hash dari entri sebelumnya, jadi entri lama yang diubah akan ketahuan saat diverifikasi."
+      },
+      "inventory": {
+        "title": "Persediaan",
+        "text": "Barang, lokasi, penerimaan, dan pengeluaran. Setiap pengeluaran mengurangi stok dan menghitung biayanya dengan metode yang Anda pilih."
+      },
+      "payments": {
+        "title": "Pembayaran",
+        "text": "Menerima pembayaran untuk dokumen yang sudah terbit, boleh bertahap. Jumlahnya tidak pernah melebihi sisa tagihan, dan nomor kartu mentah selalu ditolak."
+      },
+      "messaging": {
+        "title": "Email",
+        "text": "Menerbitkan dokumen menaruh email di antrean dalam database. Email dikirim saat ada yang memanggil POST /outbox/deliver, misalnya tugas terjadwal yang Anda siapkan."
+      },
+      "files": {
+        "title": "File",
+        "text": "Lampirkan file ke dokumen, ambil dokumen sebagai PDF, dan ekspor daftarnya sebagai CSV. PDF dimulai dengan pengganti sementara yang Anda ganti dengan pembuat PDF sungguhan."
+      },
+      "signIn": {
+        "title": "Masuk",
+        "text": "Semua cara masuk berakhir sama: token akses untuk 15 menit dan token refresh untuk 30 hari yang bisa Anda cabut. Kunci API terpisah, untuk sistem tanpa pengguna."
+      },
+      "roles": {
+        "title": "Izin",
+        "text": "Peran adalah daftar izin. Pengguna baru mendapat peran documents.clerk, yang bisa membaca dan menulis dokumen. Dengan aturan dokumen, keadaan dokumen ikut menentukan."
+      },
+      "database": {
+        "title": "Database",
+        "text": "Postgres untuk produksi, SQLite untuk mulai cepat dan tes. Setiap kotak adalah satu tabel, dengan warna bagian yang membawanya. Dengan banyak perusahaan, masing-masing punya skema sendiri berisi semua tabel."
+      },
+      "storage": {
+        "title": "Penyimpanan file",
+        "text": "Awalnya file disimpan di memori, jadi hilang setelah server dimulai ulang. Hubungkan S3 atau layanan yang kompatibel sebelum dipakai sungguhan."
+      }
+    },
+    "flows": {
+      "signIn": {
+        "title": "Seseorang masuk",
+        "client": "Halaman masuk mengirim nama pengguna dan kata sandi.",
+        "clientApi": "Klien Anda mengirim nama pengguna dan kata sandi.",
+        "tenant": "API mencari tahu ini untuk perusahaan mana. Nama pengguna yang sama boleh ada di dua perusahaan.",
+        "limit": "Paling banyak 30 percobaan per menit dari satu alamat.",
+        "tokens": "Kata sandinya cocok. API mengembalikan token akses untuk 15 menit dan token refresh untuk 30 hari.",
+        "stored": "Hanya hash dari token refresh yang disimpan. Orang yang menyalin tabelnya tidak bisa masuk dengan itu."
+      },
+      "create": {
+        "title": "Dokumen baru",
+        "client": "Aplikasi web menambahkan Idempotency-Key, jadi klik ganda atau percobaan ulang tetap membuat satu dokumen, bukan dua.",
+        "clientApi": "Klien Anda menambahkan Idempotency-Key, jadi percobaan ulang tetap membuat satu dokumen, bukan dua.",
+        "tenant": "API mencari tahu ini untuk perusahaan mana, lalu membuka bagian database milik perusahaan itu.",
+        "permission": "Token menunjukkan siapa penggunanya. Perannya harus punya izin documents.write.",
+        "calculate": "API menghitung sendiri setiap baris. Jumlah uang berupa teks, bukan angka JavaScript, jadi tidak ada sen yang hilang.",
+        "transaction": "Nomor dan dokumen disimpan bersama atau tidak sama sekali, jadi penyimpanan yang gagal tidak meninggalkan nomor kosong.",
+        "outbox": "Aplikasi mencatat \"document.created\" di tabel outbox, untuk sistem lain yang ingin tahu."
+      },
+      "submit": {
+        "title": "Dokumen diajukan",
+        "client": "Aplikasi web mengirim langkah \"submit\" dan versi dokumen yang sedang dilihat.",
+        "clientApi": "Klien Anda mengirim langkah \"submit\" dan versi dokumen yang sedang dilihat.",
+        "permission": "Perannya harus punya izin documents.write.",
+        "rule": "Aturan dokumen melihat dokumennya sendiri. Dokumen yang sudah tertutup tidak bisa diubah, apa pun perannya.",
+        "status": "Daftar ini menentukan langkah yang boleh dari setiap status. Selain itu, jawabannya 409.",
+        "version": "Orang lain sudah mengubah dokumennya lebih dulu? Versinya tidak cocok lagi, dan tidak ada yang tertimpa."
+      },
+      "post": {
+        "title": "Faktur masuk ke buku besar",
+        "check": "Hanya dokumen yang sudah terbit yang bisa dibukukan, hanya sekali, dan hanya ke periode yang terbuka.",
+        "pairs": "Untuk setiap mata uang: totalnya menjadi debit di akun 1100 dan kredit di akun 4000.",
+        "chain": "Kedua sisi masuk ke buku besar dalam satu transaksi. Setiap entri membawa hash dari entri sebelumnya."
+      },
+      "stock": {
+        "title": "Barang keluar dari gudang",
+        "unit": "Jumlahnya diubah ke satuan dasar barang, misalnya dari kg ke g.",
+        "available": "Stok di lokasi ini tidak cukup? Pengeluarannya ditolak.",
+        "cost": "Metode biaya Anda menentukan dari penerimaan mana biayanya diambil. Menggantinya cukup satu baris, tetapi lakukan sebelum ada stok.",
+        "chain": "Pergerakan ini masuk ke catatan stok bersama biayanya, dalam satu transaksi."
+      },
+      "pay": {
+        "title": "Pelanggan membayar",
+        "fits": "API membandingkan pembayaran dengan sisa tagihan dan menolak jumlah yang lebih besar.",
+        "intent": "API membuka pembayaran di penyedia dengan Idempotency-Key, jadi percobaan ulang tidak menagih dua kali.",
+        "webhook": "Setelah itu penyedia melapor \"dibayar\". API memeriksa tanda tangannya dulu, karena siapa pun bisa memanggil alamat ini.",
+        "settle": "Pembayaran dicatat pada dokumen satu kali, walaupun penyedia melapor dua kali."
+      },
+      "email": {
+        "title": "Email tentang dokumen yang terbit",
+        "publish": "Saat dokumen terbit, emailnya disiapkan dalam transaksi yang sama.",
+        "queue": "Email disimpan di tabel outbox. Kalau server berhenti sekarang, emailnya tidak hilang.",
+        "deliver": "Panggilan ke POST /outbox/deliver mengirim hingga 50 email yang menunggu. Anda menentukan siapa yang memanggilnya, misalnya tugas terjadwal.",
+        "send": "Email dikirim dengan sebuah kunci, jadi email yang sama tidak terkirim dua kali. Pengirim awalnya hanya pengganti sementara yang mencatat."
+      },
+      "attach": {
+        "title": "File dilampirkan",
+        "ask": "Klien meminta alamat unggah. API menyimpan nama, tipe, dan ukuran file.",
+        "upload": "Klien mengirim file langsung ke penyimpanan. Dengan S3, file tidak melewati API Anda.",
+        "link": "Dokumen mendapat rujukan ke file. Filenya sendiri tidak ada di database."
+      },
+      "google": {
+        "title": "Masuk dengan Google",
+        "start": "API mengirim pengunjung ke Google. Hanya alamat kembali yang Anda daftarkan yang diizinkan.",
+        "consent": "Google bertanya kepada pengunjung, lalu mengirimnya kembali dengan sebuah kode. Aplikasi menukarnya dengan profil pengunjung.",
+        "account": "Pada kali pertama, aplikasi membuat pengguna dan menghubungkan akun Google-nya.",
+        "tokens": "Mulai dari sini sama seperti dengan kata sandi: token akses dan token refresh."
+      },
+      "link": {
+        "title": "Masuk dengan tautan email",
+        "token": "Aplikasi membuat token acak untuk alamat email ini. Jawabannya sama untuk alamat yang tidak dikenal, jadi tidak ada yang bisa mencari tahu siapa yang punya akun.",
+        "hash": "Hanya hash dari token yang disimpan. Tokennya berlaku 15 menit.",
+        "mail": "Tautannya dikirim lewat email. Awalnya, pengganti sementara hanya mencatatnya.",
+        "redeem": "Pemakaian pertama menandai tautan sebagai terpakai dan mengembalikan token. Pemakaian kedua mendapat 401."
+      },
+      "partner": {
+        "title": "Sistem mitra memanggil",
+        "key": "Pengguna yang sudah masuk membuat kuncinya. Mitra melihatnya satu kali. Aplikasi hanya menyimpan hash-nya.",
+        "limit": "Paling banyak 60 panggilan per menit dari satu alamat.",
+        "verify": "Kunci dibandingkan dengan hash yang disimpan. Kunci yang salah atau sudah dicabut mendapat 401."
+      },
+      "company": {
+        "title": "Perusahaan baru bergabung",
+        "token": "Panggilan ini butuh token operator. Perbandingannya selalu makan waktu sama untuk setiap token yang salah, jadi tidak bisa ditebak sedikit demi sedikit.",
+        "schema": "Aplikasi membuat skema untuk perusahaan ini beserta semua tabelnya.",
+        "roles": "Perusahaan mendapat perannya sendiri. Perusahaan bisa langsung mulai, dan tidak pernah melihat data perusahaan lain."
+      },
+      "browserOnly": {
+        "title": "Bekerja tanpa server",
+        "switch": "Satu pengaturan menentukan siapa yang menjawab: browser atau API yang asli. Halamannya tidak berubah.",
+        "catch": "Lapisan tipis di atas fetch menangkap panggilan yang seharusnya ke API.",
+        "domain": "Lapisan ini menjalankan kode dokumen yang sama dengan API, jadi perilaku layarnya nanti tetap sama.",
+        "keep": "Data disimpan di database browser. Data tetap ada setelah halaman dimuat ulang."
+      }
+    }
   }
 }

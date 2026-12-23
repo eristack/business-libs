@@ -1,5 +1,228 @@
 {
   "cliPicture": {
-    "title": "cli-picture"
+    "follow": "Follow a request",
+    "followHint": "Pick one to see where it goes and the code that handles it. Or select any part of the picture.",
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next step",
+    "companies": "Example companies",
+    "runsOn": "on {host}",
+    "requestsHere": "Requests that pass here",
+    "routes": "{count, plural, one {# route} other {# routes}}",
+    "tables": "{count, plural, one {# table} other {# tables}}",
+    "files": "{count, plural, one {See the file} other {See the # files}}",
+    "more": "and {count} more",
+    "checks": {
+      "company": "Company",
+      "rate": "Rate limit",
+      "token": "Token",
+      "role": "Role",
+      "once": "Run once"
+    },
+    "ways": {
+      "password": "Password",
+      "oauth-client": "Google",
+      "magic-link": "Email link",
+      "api-keys": "API key"
+    },
+    "drawings": {
+      "debit": "debit",
+      "credit": "credit",
+      "firstOut": "first",
+      "average": "one average cost per unit",
+      "standard": "the cost you set per unit",
+      "paid": "paid",
+      "open": "open",
+      "queue": "waiting to be sent",
+      "tabDocuments": "Documents",
+      "tabDocument": "Document",
+      "tabNew": "New document",
+      "submit": "Submit",
+      "backseat": "Answers the same routes from this browser. No server needed.",
+      "rule": "closed document → no change",
+      "storage": "In memory until you connect S3"
+    },
+    "nodes": {
+      "client": {
+        "title": "Web app",
+        "text": "A React app with sign-in, a document list, a form for new documents and a detail page. Every page opens in its own tab inside the app, and the tabs are still there after a reload. English and Indonesian are included."
+      },
+      "clientApi": {
+        "title": "Your client",
+        "text": "You chose no web app. Any client that can send HTTP can use the API: a script, a mobile app or a front end you already have."
+      },
+      "backseat": {
+        "title": "Backend in the browser",
+        "text": "While you design the screens, this answers the calls and keeps the data in the browser (IndexedDB). It uses the same document rules as the real API. Set VITE_DATA_SOURCE to \"api\" to switch."
+      },
+      "qa": {
+        "title": "Browser tests",
+        "text": "Playwright signs in, opens every page, creates a document and submits it. A GitHub Actions workflow runs it on every pull request."
+      },
+      "google": {
+        "title": "Google",
+        "text": "Google confirms who someone is and sends them back to your app. You add your own client id and secret."
+      },
+      "inbox": {
+        "title": "Inbox",
+        "text": "Where the emails would arrive. The app starts with a stand-in that only records them. Connect an email provider to really send."
+      },
+      "partner": {
+        "title": "Partner system",
+        "text": "Another company's software. It has no user account. It sends its key in the x-api-key header."
+      },
+      "bank": {
+        "title": "Payment provider",
+        "text": "It takes the money and reports back with a signed message. The app starts with a stand-in, so you can try the whole path without an account."
+      },
+      "operator": {
+        "title": "You, the operator",
+        "text": "You add companies with a secret token that only you have. No company's user can do it."
+      },
+      "gateway": {
+        "title": "Gateway",
+        "text": "One Vercel project receives all company host names. It reads the company from the host name, signs it, and passes the call on. The API trusts only signed calls."
+      },
+      "guards": {
+        "title": "Checks",
+        "text": "A call passes these checks before your code runs. Not every route needs all of them. The API tab shows the exact list for each route."
+      },
+      "documents": {
+        "title": "Documents",
+        "text": "Numbered documents with lines and tax. A document starts as a draft, is submitted, and is then published, sent back or cancelled. The API decides which step is allowed next, not the client."
+      },
+      "accounting": {
+        "title": "Accounting",
+        "text": "Posts a published document to a ledger: one debit and one credit per currency. Every entry contains a hash of the one before it, so a changed old entry shows up when you verify."
+      },
+      "inventory": {
+        "title": "Inventory",
+        "text": "Items, locations, receipts and issues. Each issue takes stock out and calculates its cost with the method you chose."
+      },
+      "payments": {
+        "title": "Payments",
+        "text": "Takes payments for published documents, in parts if needed. It never accepts more than the open amount, and never accepts raw card numbers."
+      },
+      "messaging": {
+        "title": "Email",
+        "text": "Publishing a document puts an email in a queue in the database. It is sent when something calls POST /outbox/deliver, for example a scheduled job that you set up."
+      },
+      "files": {
+        "title": "Files",
+        "text": "Attach files to a document, get it as a PDF, and export the list as CSV. The PDF starts with a stand-in that you replace with a real renderer."
+      },
+      "signIn": {
+        "title": "Sign-in",
+        "text": "Every way to sign in ends the same: an access token for 15 minutes and a refresh token for 30 days that you can revoke. API keys are separate, for systems without a user."
+      },
+      "roles": {
+        "title": "Permissions",
+        "text": "A role is a list of permissions. New users get the role documents.clerk, which can read and write documents. With document rules, the state of the document counts too."
+      },
+      "database": {
+        "title": "Database",
+        "text": "Postgres in production, SQLite for quick starts and tests. Each square is a table, in the colour of the part that brought it. With many companies, each has its own schema with all the tables."
+      },
+      "storage": {
+        "title": "File storage",
+        "text": "Files are kept in memory at first, so they are gone after a restart. Connect S3 or a compatible service before you go live."
+      }
+    },
+    "flows": {
+      "signIn": {
+        "title": "Someone signs in",
+        "client": "The sign-in page sends the username and password.",
+        "clientApi": "Your client sends the username and password.",
+        "tenant": "The API works out which company this is for. The same username can exist in two companies.",
+        "limit": "At most 30 tries per minute from one address.",
+        "tokens": "The password matches. The API returns an access token for 15 minutes and a refresh token for 30 days.",
+        "stored": "Only a hash of the refresh token is saved. Someone who copies the table cannot sign in with it."
+      },
+      "create": {
+        "title": "A new document",
+        "client": "The web app adds an Idempotency-Key, so a double click or a retry creates one document, not two.",
+        "clientApi": "Your client adds an Idempotency-Key, so a retry creates one document, not two.",
+        "tenant": "The API works out which company this is for and opens that company's part of the database.",
+        "permission": "The token says who it is. The role must include documents.write.",
+        "calculate": "The API calculates every line itself. Amounts are text, never JavaScript numbers, so no cent gets lost.",
+        "transaction": "The number and the document are saved together or not at all, so a failed save leaves no gap in the numbers.",
+        "outbox": "The app notes \"document.created\" in its outbox table, for other systems that want to know."
+      },
+      "submit": {
+        "title": "A document is submitted",
+        "client": "The web app sends the step \"submit\" and the version of the document it was looking at.",
+        "clientApi": "Your client sends the step \"submit\" and the version of the document it was looking at.",
+        "permission": "The role must include documents.write.",
+        "rule": "The document rule looks at the document itself. A closed one cannot be changed, whatever the role.",
+        "status": "This list says which steps are allowed from which status. Anything else gets a 409.",
+        "version": "Someone else changed the document first? Then the version no longer fits, and nothing is overwritten."
+      },
+      "post": {
+        "title": "An invoice goes to the ledger",
+        "check": "Only a published document can be posted, only once, and only into an open period.",
+        "pairs": "For every currency: the total as a debit on account 1100 and as a credit on account 4000.",
+        "chain": "Both sides are added to the ledger in one transaction. Each entry carries a hash of the previous one."
+      },
+      "stock": {
+        "title": "Goods leave the warehouse",
+        "unit": "The amount is converted to the item's base unit, for example from kg to g.",
+        "available": "Not enough stock at this location? Then the issue is refused.",
+        "cost": "Your costing method decides which receipts the cost comes from. Changing it is one line, but do it before you have stock.",
+        "chain": "The movement is added to the stock ledger, together with its cost, in one transaction."
+      },
+      "pay": {
+        "title": "A customer pays",
+        "fits": "The API compares the payment with the open amount and refuses more than that.",
+        "intent": "It opens a payment at the provider, with an Idempotency-Key so a retry does not charge twice.",
+        "webhook": "Later the provider reports \"paid\". The API checks the signature first, because anyone can call this address.",
+        "settle": "The payment is saved against the document once, even if the provider reports it twice."
+      },
+      "email": {
+        "title": "An email about a published document",
+        "publish": "When a document becomes published, the email is prepared in the same transaction.",
+        "queue": "It is stored in the outbox table. If the server stops now, the email is not lost.",
+        "deliver": "A call to POST /outbox/deliver sends up to 50 waiting emails. You decide what makes that call, for example a scheduled job.",
+        "send": "The email goes out with a key, so the same one is not sent twice. The first vendor is a stand-in that only records it."
+      },
+      "attach": {
+        "title": "A file is attached",
+        "ask": "The client asks for an upload address. The API saves the file's name, type and size.",
+        "upload": "The client sends the file straight to the storage. With S3 it does not pass through your API.",
+        "link": "The document gets a reference to the file. The file itself is not in the database."
+      },
+      "google": {
+        "title": "Sign-in with Google",
+        "start": "The API sends the visitor to Google. Only the return addresses you listed are allowed.",
+        "consent": "Google asks the visitor and sends them back with a code. The app exchanges it for their profile.",
+        "account": "The first time, the app creates a user and links the Google account to it.",
+        "tokens": "From here it is the same as with a password: an access token and a refresh token."
+      },
+      "link": {
+        "title": "Sign-in with an email link",
+        "token": "The app creates a random token for this email address. The answer is the same for unknown addresses, so nobody can find out who has an account.",
+        "hash": "Only a hash of the token is saved. It expires after 15 minutes.",
+        "mail": "The link is sent by email. At first a stand-in records it instead.",
+        "redeem": "The first use marks the link as used and returns the tokens. A second use gets a 401."
+      },
+      "partner": {
+        "title": "A partner system calls",
+        "key": "Someone who is signed in creates the key. The partner sees it once. The app keeps only a hash.",
+        "limit": "At most 60 calls per minute from one address.",
+        "verify": "The key is compared with the saved hash. A wrong or revoked key gets a 401."
+      },
+      "company": {
+        "title": "A new company joins",
+        "token": "The call needs the operator token. The comparison takes the same time for every wrong token, so it cannot be guessed bit by bit.",
+        "schema": "The app creates a schema for this company and all the tables in it.",
+        "roles": "The company gets its own roles. It can start at once, and it never sees another company's data."
+      },
+      "browserOnly": {
+        "title": "Working without a server",
+        "switch": "One setting decides who answers: the browser or the real API. The pages do not change.",
+        "catch": "A small layer over fetch catches the calls that would go to the API.",
+        "domain": "It runs the same document code as the real API, so the screens behave the same later.",
+        "keep": "The data is kept in the browser's database. It is still there after a reload."
+      }
+    }
   }
 }

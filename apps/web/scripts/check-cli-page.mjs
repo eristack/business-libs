@@ -12,6 +12,7 @@ import {
   templateLayerExists,
 } from "@eristack/cli/node";
 import { buildApp } from "../src/lib/cli/app.ts";
+import { excerptOf, FLOWS, flowsOf } from "../src/lib/cli/flows.ts";
 import { LAYER_COLORS } from "../src/lib/cli/layers.ts";
 import { COSTING, MENU } from "../src/lib/cli/menu.ts";
 import {
@@ -64,6 +65,16 @@ for (const locale of ["en", "id"]) {
   }
   for (const id of ids) {
     if (!cli.layers[id]) problems.add(`messages/${locale}/cli.json has no name for layer ${id}`);
+  }
+  const { cliPicture } = JSON.parse(fs.readFileSync(path.join(web, `messages/${locale}/cli-picture.json`), "utf8"));
+  for (const flow of FLOWS) {
+    const texts = cliPicture.flows[flow.id] ?? {};
+    for (const id of ["title", ...flow.steps.map((step) => step.id)]) {
+      if (!texts[id]) problems.add(`messages/${locale}/cli-picture.json has no text for ${flow.id}.${id}`);
+    }
+    for (const { at } of flow.steps) {
+      if (!cliPicture.nodes[at]) problems.add(`messages/${locale}/cli-picture.json has no text for the part ${at}`);
+    }
   }
 }
 for (const id of ids) if (!LAYER_COLORS[id]) problems.add(`src/lib/cli/layers.ts has no colour for ${id}`);
@@ -161,6 +172,13 @@ for (const picks of [...Object.keys(PRESETS).map((id) => presetPicks(id)), ...sp
     if (route.guards.some((guard) => SAFE.has(guard.kind))) continue;
     if (!OPEN_ROUTES.some((pattern) => pattern.test(route.id))) {
       problems.add(`${route.id} (${route.file}) has no sign-in check`);
+    }
+  }
+  for (const flow of flowsOf(picks)) {
+    if (flow.route && !seen.has(flow.route)) problems.add(`${name}: the request "${flow.id}" uses ${flow.route}, which is not there`);
+    for (const step of flow.steps) {
+      if (step.at === "client" && picks.frontend !== "react") continue;
+      if (!excerptOf(app, step)) problems.add(`${name}: no code found for step ${flow.id}.${step.id}`);
     }
   }
   const declared = Object.entries(app.files)
