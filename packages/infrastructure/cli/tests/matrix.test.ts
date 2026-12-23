@@ -7,9 +7,25 @@ import {
   parseMatrixArgs,
   selectCells,
 } from "../scripts/matrix.mjs";
+import { normalizeAnswers } from "../src/core/answers.js";
+import { resolveAnswers } from "../src/core/resolve.js";
+import { loadFixtureStandards } from "./helpers.js";
+import { acceptedPairs, choiceIds } from "./support/option-pairs.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const answersPath = path.join(here, "matrix.answers.json");
+
+type MatrixCell = { id: string; addAfter?: string[]; answers: Record<string, unknown> };
+
+/** Accepted pairs that need no cell of their own, and why. */
+const NOT_PAIRED: Array<(left: string, right: string) => boolean> = [
+  // The costing method is one constant in the inventory module. Each method has one cell.
+  (left, right) => left.startsWith("costing=") || right.startsWith("costing="),
+  // API-only apps ignore the QA answer "none".
+  (left, right) => left === "frontend=api-only" && right === "qa=none",
+  // The gateway serves the API only, so there is no web page behind it to test.
+  (left, right) => left === "gateway=vercel" && right === "qa=playwright",
+];
 
 describe("matrix cells", () => {
   it("loads the phase1 cells from tests/matrix.answers.json", () => {
@@ -44,8 +60,8 @@ describe("matrix cells", () => {
     ]);
     expect(doc.cells[20]?.addAfter).toEqual(["tenancy"]);
     expect(doc.cells[21]?.addAfter).toEqual(["accounting"]);
-    expect(doc.cells[22]?.addAfter).toEqual(["accounting", "tenancy"]);
-    expect(doc.cells[22]?.doctor).toBe(true);
+    expect(doc.cells[22]?.addAfter).toEqual(["api-keys", "tenancy"]);
+    expect(doc.cells[22]?.doctorAfterHttp).toBe(true);
     expect(doc.cells[1]?.answers.deploy).toBe("vercel");
     expect(doc.cells[2]?.answers.archetype).toBe("document-erp");
     expect(doc.cells[3]?.answers.tenancy).toBe("schema-per-tenant");
@@ -139,118 +155,32 @@ describe("matrix cells", () => {
     });
   });
 
-  it("loads options-pairwise cells and covers every legal option pair", async () => {
-    const { loadFixtureStandards } = await import("./helpers.js");
-    const { resolveAnswers } = await import("../src/core/resolve.js");
+  it("generates every pair of choices the resolver accepts in some cell", () => {
     const { decisions, standards } = loadFixtureStandards();
-    const doc = loadMatrixSet("options-pairwise", { answersPath });
-    expect(doc.cells.map((cell: { id: string }) => cell.id)).toEqual([
-      "op-01",
-      "op-02",
-      "op-03",
-      "op-04",
-      "op-05",
-      "op-06",
-      "op-07",
-      "op-08",
-      "op-09",
-      "op-10",
-      "op-11",
-      "op-12",
-    ]);
-    for (const cell of doc.cells) {
-      expect(cell.answers.modules).toEqual(["documents"]);
-      const resolved = resolveAnswers(cell.answers, decisions, standards);
-      expect(resolved.ok, cell.id).toBe(true);
-    }
+    const sets = ["phase1", "pairwise", "options-pairwise", "modules-options"];
+    const cells = sets.flatMap((set) => loadMatrixSet(set, { answersPath }).cells as MatrixCell[]);
+    const generated = cells
+      .filter((cell) => !cell.addAfter)
+      .map((cell) => {
+        const answers = normalizeAnswers(cell.answers, decisions, { useDefaults: true });
+        expect(resolveAnswers(answers, decisions, standards).ok, cell.id).toBe(true);
+        return choiceIds(answers);
+      });
 
-    const dims = [
-      "http",
-      "orm",
-      "sibling",
-      "tenancy",
-      "gateway",
-      "frontend",
-      "buildOrder",
-      "deploy",
-      "signIn",
-      "authorization",
-    ] as const;
-    const offered: Record<string, string[]> = {
-      http: ["express", "nest"],
-      orm: ["drizzle", "prisma"],
-      sibling: ["none", "other"],
-      tenancy: ["single", "schema-per-tenant"],
-      gateway: ["none", "vercel"],
-      frontend: ["api-only", "react"],
-      buildOrder: ["backend-first", "backseat-first"],
-      deploy: ["node", "vercel"],
-      signIn: ["", "oauth-client", "magic-link", "api-keys"],
-      authorization: ["rbac", "rbac-abac"],
-    };
-    const base = {
-      archetype: "custom",
-      http: "express",
-      orm: "drizzle",
-      sibling: "none",
-      tenancy: "single",
-      gateway: "none",
-      frontend: "api-only",
-      buildOrder: "backend-first",
-      modules: ["documents"],
-      signIn: [] as string[],
-      authorization: "rbac",
-      deploy: "node",
-      project: {
-        name: "pair",
-        scope: null,
-        extraLocales: [],
-        gitInit: false,
-        install: false,
-      },
-    };
-    const valueOf = (answers: Record<string, unknown>, dim: string) => {
-      if (dim === "signIn") {
-        const list = Array.isArray(answers.signIn) ? answers.signIn : [];
-        return list[0] ? String(list[0]) : "";
-      }
-      return String(answers[dim] ?? "");
-    };
-    const legal = new Set<string>();
-    for (let i = 0; i < dims.length; i += 1) {
-      for (let j = i + 1; j < dims.length; j += 1) {
-        const left = dims[i]!;
-        const right = dims[j]!;
-        for (const a of offered[left]!) {
-          for (const b of offered[right]!) {
-            const answers = {
-              ...base,
-              [left]: left === "signIn" ? (a ? [a] : []) : a,
-              [right]: right === "signIn" ? (b ? [b] : []) : b,
-            };
-            if (answers.signIn.includes("oauth-client")) {
-              (answers as { oauthProviders?: string[] }).oauthProviders = ["google"];
-            }
-            const resolved = resolveAnswers(answers, decisions, standards);
-            if (resolved.ok) legal.add(`${left}=${a}|${right}=${b}`);
-          }
-        }
-      }
-    }
-    const covered = new Set<string>();
-    for (const cell of doc.cells) {
-      for (let i = 0; i < dims.length; i += 1) {
-        for (let j = i + 1; j < dims.length; j += 1) {
-          const left = dims[i]!;
-          const right = dims[j]!;
-          covered.add(
-            `${left}=${valueOf(cell.answers, left)}|${right}=${valueOf(cell.answers, right)}`,
-          );
-        }
-      }
-    }
-    const missing = [...legal].filter((pair) => !covered.has(pair)).sort();
+    const missing = acceptedPairs(decisions, standards)
+      .map((pair) => pair.id.split(" + ") as [string, string])
+      .filter(([left, right]) => !NOT_PAIRED.some((skip) => skip(left, right)))
+      .filter(([left, right]) => !generated.some((ids) => ids.has(left) && ids.has(right)))
+      .map((pair) => pair.join(" + "));
     expect(missing).toEqual([]);
+
+    const costing = decisions.followUps.find((item) => item.id === "costing")!;
+    for (const option of costing.options.filter((item) => item.offered)) {
+      expect(
+        generated.some((ids) => ids.has(`costing=${option.value}`)),
+        option.value,
+      ).toBe(true);
+    }
   });
 });
 

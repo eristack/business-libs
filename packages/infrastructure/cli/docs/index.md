@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Generate an Eristack ERP with eristack questions, plan, and init. This CLI version offers Express or Nest, Drizzle, API-only, and the documents module.
+description: Generate an Eristack ERP with eristack questions, plan, and init. What each command does, and which answers this version can build.
 ---
 
 # @eristack/cli
@@ -22,28 +22,28 @@ This package version ships these commands:
 
 ## What this version offers
 
-`plan` and `init` succeed only for this combination:
-
-| Answer | Offered value |
+| Answer | Offered values |
 | --- | --- |
-| `http` | `express` or `nest` |
-| `orm` | `drizzle` |
-| `sibling` | `none` |
-| `tenancy` | `single` |
-| `gateway` | `none` |
-| `frontend` | `api-only` |
-| `buildOrder` | `backend-first` |
-| `modules` | `[documents]` |
-| `signIn` | `[]`, `oauth-client`, `magic-link`, `api-keys` |
-| `authorization` | `rbac` or `rbac-abac` |
-| `deploy` | `vercel` or `node` |
-| `archetype` | `document-erp`, `service-job`, or `custom` (modules must stay `[documents]`) |
+| `archetype` | `document-erp`, `service-job`, `custom` |
+| `http` | `express`, `nest` |
+| `orm` | `drizzle`, `prisma` |
+| `sibling` | `none`, `other` |
+| `tenancy` | `single`, `schema-per-tenant` |
+| `gateway` | `none`, `vercel` |
+| `frontend` | `api-only`, `react` |
+| `buildOrder` | `backend-first`, `backseat-first` |
+| `modules` | `documents`, `accounting`, `inventory`, `payments`, `messaging`, `files` |
+| `signIn` | `oauth-client` (Google), `magic-link`, `api-keys` |
+| `authorization` | `rbac`, `rbac-abac` |
+| `deploy` | `vercel`, `node` |
+| `costing` | with `inventory`: `fifo`, `lifo`, `fefo`, `hifo`, `lofo`, `movingAverage`, `weightedAverage`, `standardCost` |
+| `qa` | with `react`: `none`, `playwright` |
 
-Any other combination returns `CONSTRAINT_VIOLATED` with reason `not offered in this CLI version`. `questions --json` still prints the full decision schema, including options this version rejects.
+Not every combination can be built. [Getting started](./getting-started.md) lists the rules, and `plan` returns the reason as `CONSTRAINT_VIOLATED`. Every accepted pair of choices is generated, type-checked and booted in the [matrix](./matrix.md).
 
-`--yes` fills missing keys from `decisions.yaml` defaults. Several of those defaults (`frontend=react`, and others) are outside the offered set, so a partial answers file plus `--yes` fails until every offered value is set. Pass a complete answers file, or `--preset minimal-api-express-drizzle`.
+`--yes` fills missing answers with the defaults of `decisions.yaml`: Express, Drizzle, one tenant, API-only, documents, RBAC, Vercel.
 
-Generated apps are API-only: `apps/web` is omitted. Production persistence is Drizzle with dialect `pgsql`. SQLite is the local and test default when `APP_DB_DIALECT` and `DATABASE_URL` are unset.
+Production persistence uses the `pgsql` dialect. SQLite is the local and test default when `APP_DB_DIALECT` and `DATABASE_URL` are unset.
 
 ## Next
 

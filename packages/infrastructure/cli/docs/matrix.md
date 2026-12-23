@@ -28,7 +28,7 @@ Set id `phase1` (pull-request job):
 | `p2-abac-express-drizzle` | Express + Drizzle with `authorization=rbac-abac` |
 | `add-tenancy` | Minimal app, then `eristack add tenancy`, then the tenancy HTTP flow |
 | `add-accounting` | Minimal app, then `eristack add accounting`, then the accounting HTTP flow |
-| `add-both` | Minimal app, then `add accounting` and `add tenancy`, then `doctor` reports zero errors |
+| `add-both` | Minimal app, then `eristack add api-keys` and `eristack add tenancy`, then the tenancy HTTP flow, then `doctor` reports zero errors |
 | `p2-react-express-drizzle` | React web app on Express + Drizzle; boots API and web preview |
 | `p2-react-backseat-first` | React + Backseat-first; boots web preview on the mock, then the API |
 | `p4-qa-react-express-drizzle` | React + `qa=playwright`; install Chromium, boot API and web, run the crawl spec |
@@ -86,6 +86,7 @@ pnpm --filter @eristack/cli build
 cd packages/infrastructure/cli
 node scripts/matrix.mjs --set phase1
 ERISTACK_MATRIX_DB=eristack_cli_combo node scripts/matrix.mjs --set pairwise
+ERISTACK_MATRIX_DB=eristack_cli_mixed node scripts/matrix.mjs --set modules-options
 ```
 
 One cell:
@@ -102,10 +103,19 @@ JSON result on stdout:
 node scripts/matrix.mjs --set phase1 --json
 ```
 
-`--help` prints `Usage: node scripts/matrix.mjs --set phase1|pairwise [--cell <id>] [--json]`.
+`--help` prints `Usage: node scripts/matrix.mjs --set phase1|pairwise|options-pairwise|modules-options [--cell <id>] [--json]`.
 
 The human table lists each cell as `green` or `red` and ends with `n/n green`. Exit code is 0 only when every selected cell is green. Build `dist/cli.js` first; the script exits if that file is missing.
 
-## Options pairwise (nightly)
+## Options and modules together (nightly)
 
-`node scripts/matrix.mjs --set options-pairwise` runs 12 cells (`op-01` to `op-12`) that cover every pair of offered values among http, orm, sibling, tenancy, gateway, frontend, buildOrder, deploy, signIn and authorization, with only the documents module. Pairs the resolver rejects are covered by resolver unit tests instead. PRs run phase1 only; the nightly and manual dispatch run this set and the module `pairwise` set.
+`--set options-pairwise` runs 14 cells (`op-01` to `op-14`) with only the documents module. They cover the pairs among http, orm, sibling, tenancy, gateway, frontend, buildOrder, deploy, signIn, authorization and qa.
+
+`--set modules-options` runs 5 cells (`mo-01` to `mo-05`) that mix modules with the other options. `mo-01` is the fullest single-tenant app: every module, every sign-in extra, ABAC, React, Backseat-first and the Playwright preset. Together the five cells use the costing methods that phase 1 does not.
+
+Two unit tests keep this complete:
+
+- `tests/matrix.test.ts` fails when the resolver accepts a pair of choices that no cell generates.
+- `tests/compose.test.ts` builds every accepted pair in memory and fails on a missing marker or a name declared twice.
+
+React cells on a multi-tenant app open the web app on `acme.localhost`, so the browser sends a tenant host. Pull requests run `phase1`. The nightly run and manual dispatch run the other sets.

@@ -112,9 +112,16 @@ jobs:
       - name: Build workspace packages
         run: pnpm exec turbo run build --filter='./packages/**' --output-logs=errors-only
 
+      - name: Install Chromium (QA preset cells)
+        run: pnpm --filter @eristack/qa exec playwright install --with-deps chromium
+
       - name: CLI pairwise matrix
         working-directory: packages/infrastructure/cli
         run: node scripts/matrix.mjs --set pairwise
+
+      - name: CLI modules-options matrix
+        working-directory: packages/infrastructure/cli
+        run: node scripts/matrix.mjs --set modules-options
 
   options-pairwise:
     name: options pairwise generated apps
@@ -156,6 +163,9 @@ jobs:
 
       - name: Build workspace packages
         run: pnpm exec turbo run build --filter='./packages/**' --output-logs=errors-only
+
+      - name: Install Chromium (QA preset cells)
+        run: pnpm --filter @eristack/qa exec playwright install --with-deps chromium
 
       - name: CLI options-pairwise matrix
         working-directory: packages/infrastructure/cli

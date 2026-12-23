@@ -75,21 +75,30 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
-Any other combination — inventory, messaging, files, OAuth provider, inventory costing — returns:
+Three things are listed but not offered yet: `archetype=inventory-accounting`, `signIn=oauth-provider`, and OAuth providers other than `google`. `questions --json` still shows them so an agent can see the full menu. `plan` and `init` reject them with "not offered in this CLI version".
+
+Some offered choices do not go together:
+
+| Choice | Needs |
+| --- | --- |
+| `accounting`, `inventory`, `payments`, `messaging`, `files` | the `documents` module, `http=express`, `orm=drizzle`, `sibling=none` and `tenancy=single` |
+| `tenancy=schema-per-tenant` | `orm=drizzle` |
+| `gateway=vercel` | `tenancy=schema-per-tenant` and `deploy=vercel` |
+| `buildOrder=backseat-first`, `qa=playwright` | `frontend=react` |
+
+`plan` and `init` return the reason:
 
 ```json
 {
   "error": {
     "code": "CONSTRAINT_VIOLATED",
-    "message": "not offered in this CLI version",
-    "reason": "not offered in this CLI version"
+    "message": "Payments are offered on single-tenant apps in this CLI version.",
+    "reason": "Payments are offered on single-tenant apps in this CLI version."
   }
 }
 ```
 
-`questions --json` still lists those options so an agent can see the full menu. `plan` and `init` reject them.
-
-The working preset in this version is `minimal-api-express-drizzle`. Other example ids in the questions schema fail with `CONSTRAINT_VIOLATED`.
+`--preset <id>` uses a ready set of answers: `minimal-api-express-drizzle`, `full-document-erp-tenancy`, `all-modules-single-tenant` or `nest-prisma-sibling`.
 
 ## Agent loop
 
@@ -210,6 +219,8 @@ With `frontend=react`, boot the API, then:
 pnpm --filter @minimal-api/web build
 API_PROXY_TARGET=http://127.0.0.1:3001 pnpm --filter @minimal-api/web preview
 ```
+
+On a multi-tenant app the API reads the tenant from the host. Set `TENANCY_BASE_DOMAIN=localhost` while developing, create a tenant with `POST /admin/tenants`, and open the web app on its host: `http://acme.localhost:4173`. Browsers send `*.localhost` to your machine.
 
 Backseat-first apps default `VITE_DATA_SOURCE=backseat`. The same screens call `/auth` and `/documents`; flip `VITE_DATA_SOURCE=api` and rebuild to talk to the real API.
 

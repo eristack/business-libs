@@ -22,7 +22,7 @@ Additive and offered in this version:
 - `tenancy` (and `gateway` when tenancy and `deploy=vercel` are already on)
 - sign-in extras: `oauth-client`, `magic-link`, `api-keys`
 - `abac`
-- modules: `accounting`, `inventory` (asks costing, default `fifo`), `payments`, `messaging`, `files`
+- modules: `accounting`, `inventory` (asks costing, default `fifo`), `payments`, `messaging`, `files`. They need a single-tenant app on Express with Drizzle as the only ORM
 - `qa` when the app already has `frontend=react`
 
 `qa` without a React frontend returns `CONSTRAINT_VIOLATED` with reason `QA preset requires a React frontend; API-only has no apps/web.` Foundations return `ADD_NOT_ADDITIVE`.
@@ -37,4 +37,4 @@ The planner computes every write in memory. A file a new layer must replace is w
 
 After a successful add, run `pnpm install` (unless `--no-install`), then `eristack doctor --json`.
 
-Tenancy, accounting, inventory, payments, ABAC, and the sign-in extras each ship a full `apps/api/src/app.ts`. Adding two of those in sequence leaves the later layer's `app.ts`. Add one extra of that kind per app until those layers share markers.
+`add` gives the same code as choosing the capability at `init`. When a new layer ships its own version of a file, the patches of the layers you already have are applied to that version again. Example: `add tenancy` replaces `apps/api/src/app.ts`, and the API key routes and ABAC checks stay in it.

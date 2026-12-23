@@ -10,7 +10,7 @@
  * business-libs root is never installed by this script.
  *
  * Usage:
- *   node scripts/matrix.mjs --set phase1|pairwise|options-pairwise [--cell <id>] [--json]
+ *   node scripts/matrix.mjs --set phase1|pairwise|options-pairwise|modules-options [--cell <id>] [--json]
  */
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -195,17 +195,26 @@ async function createMatrixDatabase() {
   });
 }
 
+// Browsers resolve *.localhost to this machine, so a React cell can be opened on a tenant host.
+function tenancyBaseDomain(cell) {
+  const browser = cell.answers.frontend === "react" && cell.answers.gateway !== "vercel";
+  return browser ? "localhost" : "example.com";
+}
+
+function browserUrl(cell, port) {
+  const tenantHost =
+    cell.answers.tenancy === "schema-per-tenant" && tenancyBaseDomain(cell) === "localhost";
+  return `http://${tenantHost ? "acme.localhost" : "127.0.0.1"}:${port}`;
+}
+
 function tenancyEnv(cell) {
   if (cell.answers.tenancy !== "schema-per-tenant") return {};
   const env = {
-    TENANCY_BASE_DOMAIN: "example.com",
+    TENANCY_BASE_DOMAIN: tenancyBaseDomain(cell),
     OPERATOR_TOKEN: "matrix-operator-token-matrix-operator",
   };
   if (cell.answers.gateway === "vercel") {
     env.TENANT_GATEWAY_SECRET = "matrix-gateway-secret-matrix-gateway";
-  }
-  if (cell.answers.frontend === "react") {
-    env.TENANCY_PROXY_HOST = "acme.example.com";
   }
   return env;
 }
@@ -503,7 +512,7 @@ async function runReactQaPass(cell, appDir, env, json, options) {
     await waitForUrl(webUrl);
     if (qaWanted(cell)) {
       mark(dataSource === "backseat" ? "qa-backseat" : "qa");
-      runWebQa(appDir, webUrl, env, json, {
+      runWebQa(appDir, browserUrl(cell, preview.port), env, json, {
         crawlOnly: cell.id.startsWith("p4-qa"),
         listOnly: browsersReady === false,
       });
@@ -796,6 +805,7 @@ async function runCell(cell, databaseUrl, json) {
           await httpFlow.waitForHealthHost(gatewayBaseUrl, "acme.example.com", "/api");
         }
         await httpFlow.runTenancyHttpFlow(baseUrl, {
+          baseDomain: tenancyBaseDomain(active),
           operatorToken: pgEnv.OPERATOR_TOKEN,
           gatewayBaseUrl,
         });
@@ -903,7 +913,7 @@ async function runCell(cell, databaseUrl, json) {
           // --link-workspace points @eristack/qa at this repo, which resolves
           // @playwright/test from business-libs. Use that same binary so Playwright
           // does not load two copies of test().
-          runWebQa(appDir, webUrl, pgEnv, json, {
+          runWebQa(appDir, browserUrl(active, preview.port), pgEnv, json, {
             crawlOnly: active.id.startsWith("p4-qa"),
             listOnly: browsersReady === false,
           });
@@ -931,7 +941,7 @@ export async function runMatrix(argv = process.argv.slice(2)) {
   const args = parseMatrixArgs(argv);
   if (args.help || !args.set) {
     const usage =
-      "Usage: node scripts/matrix.mjs --set phase1|pairwise|options-pairwise [--cell <id>] [--json]\n";
+      "Usage: node scripts/matrix.mjs --set phase1|pairwise|options-pairwise|modules-options [--cell <id>] [--json]\n";
     if (args.json) process.stdout.write(`${JSON.stringify({ error: usage.trim() })}\n`);
     else process.stderr.write(usage);
     return args.help ? 0 : 1;
