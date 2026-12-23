@@ -13,8 +13,29 @@ import { CliError } from "../src/core/errors.js";
 import { stripHashHeader } from "../src/core/hash.js";
 import { resolveAnswers, resolveOrThrow } from "../src/core/resolve.js";
 import type { FileTree } from "../src/core/types.js";
-import { loadTemplateLayers } from "../src/node/templates.js";
-import { loadFixtureStandards, resolveExample } from "./helpers.js";
+import { loadTemplateLayers as readTemplateLayers } from "../src/node/templates.js";
+import { loadFixtureStandards as readFixtureStandards, resolveExample } from "./helpers.js";
+
+function deepFreeze<T>(value: T): T {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    Object.values(value).forEach(deepFreeze);
+  }
+  return value;
+}
+
+/** These tests build hundreds of apps: read each set of templates from disk once, frozen so no test can change it. */
+function once<A extends unknown[], R>(read: (...args: A) => R): (...args: A) => R {
+  const seen = new Map<string, R>();
+  return (...args) => {
+    const key = JSON.stringify(args);
+    if (!seen.has(key)) seen.set(key, deepFreeze(read(...args)));
+    return seen.get(key)!;
+  };
+}
+
+const loadTemplateLayers = once(readTemplateLayers);
+const loadFixtureStandards = once(readFixtureStandards);
 
 function composeAnswers(answers: ReturnType<typeof resolveExample>): FileTree {
   const { decisions, standards } = loadFixtureStandards();
@@ -140,7 +161,10 @@ describe("add plan", () => {
     expect(planned.tree["eristack.json"]).toContain("accounting");
   });
 
-  it("gives the same lines as choosing the capability at init", () => {
+  it.each([
+    ["express", 97],
+    ["nest", 27],
+  ])("gives the same lines as choosing the capability at init (%s)", (http, pairs) => {
     const extras = [
       ["abac"],
       ["api-keys"],
@@ -160,32 +184,30 @@ describe("add plan", () => {
     const { standards } = loadFixtureStandards();
     const base = { ...minimal, frontend: "react" };
     let compared = 0;
-    for (const http of ["express", "nest"]) {
-      for (const installed of [[], ...extras, ...everything]) {
-        for (const [capability] of [["tenancy"], ...extras]) {
-          let answers = { ...base, http };
-          for (const extra of installed) {
-            answers = mergeCapability(answers, extra, decisions, undefined, {
-              qaLayerExists: true,
-            }).answers;
-          }
-          const merged = mergeCapability(answers, capability!, decisions, undefined, {
+    for (const installed of [[], ...extras, ...everything]) {
+      for (const [capability] of [["tenancy"], ...extras]) {
+        let answers = { ...base, http };
+        for (const extra of installed) {
+          answers = mergeCapability(answers, extra, decisions, undefined, {
             qaLayerExists: true,
-          });
-          if (merged.alreadyPresent) continue;
-          if (!resolveAnswers(answers, decisions, standards).ok) continue;
-          if (!resolveAnswers(merged.answers, decisions, standards).ok) continue;
-          // Tenancy replaces files; one other capability per installed set is enough.
-          if (capability !== "tenancy" && installed.length !== 1) continue;
-          const { planned } = planCapability(composeAnswers(answers), capability!);
-          expect(sortedLines(planned.tree), `${http} [${installed.join()}] + ${capability}`).toEqual(
-            sortedLines(composeAnswers(merged.answers)),
-          );
-          compared += 1;
+          }).answers;
         }
+        const merged = mergeCapability(answers, capability!, decisions, undefined, {
+          qaLayerExists: true,
+        });
+        if (merged.alreadyPresent) continue;
+        if (!resolveAnswers(answers, decisions, standards).ok) continue;
+        if (!resolveAnswers(merged.answers, decisions, standards).ok) continue;
+        // Tenancy replaces files; one other capability per installed set is enough.
+        if (capability !== "tenancy" && installed.length !== 1) continue;
+        const { planned } = planCapability(composeAnswers(answers), capability!);
+        expect(sortedLines(planned.tree), `${http} [${installed.join()}] + ${capability}`).toEqual(
+          sortedLines(composeAnswers(merged.answers)),
+        );
+        compared += 1;
       }
     }
-    expect(compared).toBeGreaterThan(80);
+    expect(compared).toBe(pairs);
   });
 
   it("keeps the routes and guards of installed layers when tenancy replaces app.ts", () => {
