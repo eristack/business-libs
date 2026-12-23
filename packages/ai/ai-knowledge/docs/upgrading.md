@@ -347,7 +347,7 @@ A `0.x` patch can break. Handle the rows for packages the app uses.
 | same | Claims sent to `/auth/issue` are dropped. | List the ones to keep in `allowedIssueClaims`. |
 | `@eristack/access` 0.1.3 | `createJwtAuth` throws when `accessSecret` is under 32 characters. | Set a longer secret before you deploy. Access tokens signed with the old one stop working, and clients recover through `/auth/refresh`. `allowWeakSecret: true` is for tests only. |
 | `@eristack/business` 0.1.3, `@eristack/runtime` 0.1.4 | Ids the app chooses (`"fmt-job"`, `"msg-1"`) are `text` on Postgres. They were `uuid`, which rejected them. | Run the SQL below for the tables you have. |
-| `@eristack/cli` 0.1.1 | It refuses accounting, inventory, payments, messaging and files on a multi-tenant app or next to a second ORM. Those answers never produced a working app. | Nothing for existing apps. |
+| `@eristack/cli` 0.1.1 | It refuses accounting, inventory, payments, messaging and files on a multi-tenant app or next to a second ORM, and any app without documents. Those answers never produced a working app. | Nothing for existing apps. |
 | same | Two bugs stay in apps generated with 0.1.0. | Multi-tenant with React: set `changeOrigin: false` on every proxy entry in `apps/web/vite.config.ts`, or sign-in cannot find the tenant. If you ran `eristack add tenancy` on an app with a sign-in extra, ABAC or React: compare `apps/api/src/app.ts` with a fresh `init` and restore the missing lines. |
 
 ```sql

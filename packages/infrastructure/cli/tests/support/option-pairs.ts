@@ -93,6 +93,43 @@ export function acceptedPairs(
   return pairs;
 }
 
+function offeredValues(decisions: DecisionsDoc, question: string): string[] {
+  return offeredChoices(decisions)
+    .filter((choice) => choice.question === question)
+    .map((choice) => choice.value);
+}
+
+/** Every accepted mix of the single-choice options, with every module and extra that mix allows. */
+export function fullestApps(
+  decisions: DecisionsDoc,
+  standards: StandardsDoc,
+): Array<{ id: string; answers: ResolvedAnswers }> {
+  let bases: Array<Record<string, string>> = [{}];
+  for (const question of ["http", "orm", "sibling", "tenancy", "gateway", "frontend", "buildOrder", "deploy"]) {
+    bases = bases.flatMap((base) =>
+      offeredValues(decisions, question).map((value) => ({ ...base, [question]: value })),
+    );
+  }
+  const apps: Array<{ id: string; answers: ResolvedAnswers }> = [];
+  for (const base of bases) {
+    for (const modules of [offeredValues(decisions, "modules"), ["documents"]]) {
+      const raw = {
+        ...structuredClone(BASE),
+        ...base,
+        authorization: "rbac-abac",
+        modules,
+        signIn: offeredValues(decisions, "signIn"),
+        ...(base.frontend === "react" ? { qa: "playwright" } : {}),
+      };
+      const answers = normalizeAnswers(raw, decisions, { useDefaults: true });
+      if (!resolveAnswers(answers, decisions, standards).ok) continue;
+      apps.push({ answers, id: `everything on: ${Object.values(base).join(" ")}` });
+      break;
+    }
+  }
+  return apps;
+}
+
 export function choiceIds(answers: Record<string, unknown>): Set<string> {
   const ids = new Set<string>();
   for (const [question, value] of Object.entries(answers)) {

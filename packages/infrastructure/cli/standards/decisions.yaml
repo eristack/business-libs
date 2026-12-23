@@ -292,6 +292,11 @@ questions:
         need:
           modulesIncludes: documents
         reason: Files attach to documents and require the documents module.
+      - when:
+          modulesExcludes: documents
+        need:
+          modulesIncludes: documents
+        reason: Every app in this CLI version includes the documents module.
     conflicts:
       - when:
           modulesIncludes: accounting

@@ -50,6 +50,19 @@ describe("resolve", () => {
     }
   });
 
+  it("refuses an app without the documents module", () => {
+    const minimal = resolveExample(decisions, "minimal-api-express-drizzle");
+    expect(resolveAnswers({ ...minimal, modules: [] }, decisions, standards)).toEqual({
+      code: "CONSTRAINT_VIOLATED",
+      ok: false,
+      reason: "Every app in this CLI version includes the documents module.",
+    });
+    // A module that needs documents says why it does.
+    expect(resolveAnswers({ ...minimal, modules: ["accounting"] }, decisions, standards)).toMatchObject({
+      reason: "Accounting posts published documents and requires the documents module.",
+    });
+  });
+
   it("refuses optional modules on multi-tenant apps and next to a second ORM", () => {
     const minimal = resolveExample(decisions, "minimal-api-express-drizzle");
     const names: Record<string, string> = {

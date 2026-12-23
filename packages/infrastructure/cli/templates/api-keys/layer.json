@@ -135,7 +135,25 @@
     {
       "file": "apps/api/src/app.ts",
       "marker": "// @eristack:imports",
-      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";\nimport { createExpressRequireAuth } from \"@eristack/access/jwt-auth/express\";\nimport { registerApiKeyRoutes } from \"./api-keys-http.js\";\nimport { APP_DATABASE } from \"./tokens.js\";",
+      "insert": "import { createExpressRequireAuth } from \"@eristack/access/jwt-auth/express\";\nimport { registerApiKeyRoutes } from \"./api-keys-http.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { APP_DATABASE } from \"./tokens.js\";",
       "when": {
         "http": "nest",
         "tenancy": "single"
@@ -163,7 +181,7 @@
     {
       "file": "apps/api/src/app.ts",
       "marker": "// @eristack:imports",
-      "insert": "import { createExpressRequireAuth } from \"@eristack/access/jwt-auth/express\";\nimport { registerApiKeyRoutes } from \"./api-keys-http.js\";\nimport { tenantOf } from \"./tenant-context.js\";",
+      "insert": "import { createExpressRequireAuth } from \"@eristack/access/jwt-auth/express\";\nimport { registerApiKeyRoutes } from \"./api-keys-http.js\";",
       "when": {
         "http": "nest",
         "tenancy": "schema-per-tenant"

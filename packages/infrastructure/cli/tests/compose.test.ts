@@ -1,20 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { compose, serializeTree } from "../src/core/compose.js";
+import { compose, composeWithOrigins, serializeTree } from "../src/core/compose.js";
 import { contentHash, sha256Hex, stripHashHeader } from "../src/core/hash.js";
+import { buildLayer } from "../src/core/layers.js";
 import { applyMarkerPatch, applyMarkerPatches } from "../src/core/markers.js";
 import { resolveOrThrow } from "../src/core/resolve.js";
-import { loadTemplateLayers } from "../src/node/templates.js";
+import { loadCatalog, loadTemplateLayers, readLayerSource } from "../src/node/templates.js";
 import { fixtureLayers } from "./fixture-layers.js";
 import { loadFixtureStandards, resolveExample } from "./helpers.js";
-import { acceptedPairs } from "./support/option-pairs.js";
+import { acceptedPairs, fullestApps } from "./support/option-pairs.js";
 
-/** Top-level names and SQL tables a file declares more than once. */
+/** `{ a, type B, c as d }` → `["a", "B", "d"]`. */
+function importedNames(clause: string): string[] {
+  const braces = /\{([^}]*)\}/.exec(clause)?.[1] ?? "";
+  const rest = clause.replace(/\{[^}]*\}/, "").replace(/^type\s/, "");
+  return [...braces.split(","), ...rest.split(",")]
+    .map((part) => part.trim().replace(/^type\s+/, "").split(/\s+as\s+/).at(-1)!.trim())
+    .filter((name) => /^\w+$/.test(name));
+}
+
+/** Top-level names (imports included) and SQL tables a file declares more than once. */
 function declaredTwice(file: string, content: string): string[] {
-  const pattern = file.endsWith(".sql")
-    ? /CREATE (?:UNIQUE )?(?:TABLE|INDEX) ["`](\w+)["`]/g
-    : /^(?:export )?(?:const|function|class) (\w+)/gm;
   if (!/\.(sql|tsx?)$/.test(file)) return [];
-  const names = [...content.matchAll(pattern)].map((match) => match[1]!);
+  const names = file.endsWith(".sql")
+    ? [...content.matchAll(/CREATE (?:UNIQUE )?(?:TABLE|INDEX) ["`](\w+)["`]/g)].map((match) => match[1]!)
+    : [
+        ...[...content.matchAll(/^(?:export )?(?:const|function|class) (\w+)/gm)].map((match) => match[1]!),
+        ...[...content.matchAll(/^import ([^"']+?) from ["']/gm)].flatMap((match) => importedNames(match[1]!)),
+      ];
   return [...new Set(names.filter((name, index) => names.indexOf(name) !== index))];
 }
 
@@ -65,11 +77,14 @@ describe("compose", () => {
     expect(first[".env.example"]).toContain("ERISTACK_FIXTURE=");
   });
 
-  it("builds every pair of choices the resolver accepts, declaring nothing twice", () => {
+  it("builds every accepted pair of choices and every fullest app, declaring nothing twice", () => {
     const { decisions, standards } = loadFixtureStandards();
     const problems: string[] = [];
     const built = new Set<string>();
-    for (const pair of acceptedPairs(decisions, standards)) {
+    // Layers clash through the lines they add, so the apps with everything on show every clash.
+    const fullest = fullestApps(decisions, standards);
+    expect(fullest.length).toBeGreaterThan(50);
+    for (const pair of [...acceptedPairs(decisions, standards), ...fullest]) {
       const key = JSON.stringify(pair.answers);
       if (built.has(key)) continue;
       built.add(key);
@@ -100,6 +115,51 @@ describe("compose", () => {
     expect(applyMarkerPatches(files, [patch, { ...patch, insert: "const own = 2;" }, patch])).toEqual({
       "a.ts": "// @eristack:setup\nconst own = 2;\nconst comms = 1;\n",
     });
+  });
+
+  it("reports which layer wrote each file and each inserted line", () => {
+    const { decisions, standards } = loadFixtureStandards();
+    const answers = resolveExample(decisions, "all-modules-single-tenant");
+    const resolved = resolveOrThrow(answers, decisions, standards);
+    const layers = loadTemplateLayers(resolved.layers, answers);
+    const { files, origins } = composeWithOrigins({ blueprint: resolved.blueprint, layers });
+    expect(files).toEqual(compose({ blueprint: resolved.blueprint, layers }));
+    expect(Object.keys(origins)).toEqual(Object.keys(files));
+
+    const app = origins["apps/api/src/app.ts"]!;
+    expect(app.layer).toBe("http-express");
+    expect(app.changedBy).toEqual(
+      expect.arrayContaining(["frontend-react", "module-accounting", "module-payments"]),
+    );
+    const lines = files["apps/api/src/app.ts"]!.split("\n");
+    const written = (layer: string) =>
+      app.inserted
+        .filter((item) => item.layer === layer)
+        .flatMap((item) => lines.slice(item.from - 1, item.to));
+    expect(written("module-accounting").join("\n")).toContain("registerAccountingRoutes(app");
+    expect(written("frontend-react").join("\n")).toContain("applyBrowserCors(app)");
+    expect(written("module-inventory")).not.toContain("");
+
+    const sql = origins["packages/db/drizzle/pg/0000_init.sql"]!;
+    const sqlLines = files["packages/db/drizzle/pg/0000_init.sql"]!.split("\n");
+    for (const item of sql.inserted.filter((entry) => entry.layer === "module-payments")) {
+      expect(sqlLines.slice(item.from - 1, item.to).join("\n")).toContain("payment");
+    }
+    expect(origins["package.json"]).toMatchObject({ inserted: [], layer: "base" });
+    expect(origins[".env.example"]!.changedBy).toContain("module-payments");
+  });
+
+  it("builds a layer from its source without touching the disk", () => {
+    const { decisions } = loadFixtureStandards();
+    const answers = resolveExample(decisions, "minimal-api-express-drizzle");
+    const source = readLayerSource("api-keys");
+    expect(source.files.some((file) => file.path.startsWith("when-prisma/"))).toBe(true);
+    const layer = buildLayer(source, answers, loadCatalog());
+    expect(layer.files.every((file) => !file.path.includes("when-"))).toBe(true);
+    expect(layer.files.every((file) => !file.content.includes("{{project.name}}"))).toBe(true);
+    expect(layer.patches.some((patch) => patch.insert.includes("(req) =>"))).toBe(false);
+    const manifest = layer.files.find((file) => file.path.endsWith("package.json"));
+    expect(manifest?.content ?? "").not.toContain("catalog:");
   });
 
   it("keeps marker patches idempotent", () => {

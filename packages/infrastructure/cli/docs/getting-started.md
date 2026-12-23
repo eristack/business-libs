@@ -75,13 +75,15 @@ This CLI version offers the options marked `offered: true` in `standards/decisio
 
 `project.name` is required unless `init [dir]` supplies a fallback from the directory name.
 
+## What does not go together
+
 Three things are listed but not offered yet: `archetype=inventory-accounting`, `signIn=oauth-provider`, and OAuth providers other than `google`. `questions --json` still shows them so an agent can see the full menu. `plan` and `init` reject them with "not offered in this CLI version".
 
-Some offered choices do not go together:
+Every app includes `documents`. Some other choices need each other:
 
 | Choice | Needs |
 | --- | --- |
-| `accounting`, `inventory`, `payments`, `messaging`, `files` | the `documents` module, `http=express`, `orm=drizzle`, `sibling=none` and `tenancy=single` |
+| `accounting`, `inventory`, `payments`, `messaging`, `files` | `http=express`, `orm=drizzle`, `sibling=none` and `tenancy=single` |
 | `tenancy=schema-per-tenant` | `orm=drizzle` |
 | `gateway=vercel` | `tenancy=schema-per-tenant` and `deploy=vercel` |
 | `buildOrder=backseat-first`, `qa=playwright` | `frontend=react` |

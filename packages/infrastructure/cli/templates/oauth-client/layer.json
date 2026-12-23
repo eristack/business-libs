@@ -138,7 +138,25 @@
     {
       "file": "apps/api/src/app.ts",
       "marker": "// @eristack:imports",
-      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";\nimport { RBAC } from \"@eristack/access/rbac/nest\";\nimport { registerOAuthRoutes } from \"./oauth-http.js\";\nimport { APP_DATABASE } from \"./tokens.js\";",
+      "insert": "import { RBAC } from \"@eristack/access/rbac/nest\";\nimport { registerOAuthRoutes } from \"./oauth-http.js\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { JWT_AUTH } from \"@eristack/access/jwt-auth/nest\";",
+      "when": {
+        "http": "nest",
+        "tenancy": "single"
+      }
+    },
+    {
+      "file": "apps/api/src/app.ts",
+      "marker": "// @eristack:imports",
+      "insert": "import { APP_DATABASE } from \"./tokens.js\";",
       "when": {
         "http": "nest",
         "tenancy": "single"
