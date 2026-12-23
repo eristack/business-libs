@@ -29,6 +29,30 @@ function asHttpException(exception: unknown): {
   };
 }
 
+const CODES: Record<number, string> = {
+  400: "BAD_REQUEST",
+  401: "UNAUTHENTICATED",
+  403: "FORBIDDEN",
+  404: "NOT_FOUND",
+};
+
+/** Guards and Nest itself answer in their own shapes. Clients get `{ error: { code, message } }`. */
+function asEnvelope(status: number, body: unknown): unknown {
+  const fields = (typeof body === "string" ? { message: body } : body) as {
+    code?: string;
+    error?: unknown;
+    message?: unknown;
+    statusCode?: number;
+  };
+  if (fields.error !== undefined && fields.statusCode === undefined) return body;
+  return {
+    error: {
+      code: fields.code ?? CODES[status] ?? "HTTP_ERROR",
+      message: String(fields.message ?? "Request failed"),
+    },
+  };
+}
+
 /** Duck-type Nest HTTP errors so duplicate `@nestjs/common` copies still map to 4xx. */
 export function createAppDomainErrorFilter(
   options?: MapDomainErrorOptions,
@@ -44,11 +68,7 @@ export function createAppDomainErrorFilter(
         const status = http.getStatus();
         const body = http.getResponse();
         if (body) {
-          res.status(status).json(
-            typeof body === "string"
-              ? { statusCode: status, message: body }
-              : body,
-          );
+          res.status(status).json(asEnvelope(status, body));
           return;
         }
       }

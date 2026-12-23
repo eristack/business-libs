@@ -1,6 +1,7 @@
 ## J1 Sign in @critical
 - Sign in as the QA user
 - Documents list is visible
+- Without a session, /documents leads to the sign-in page
 
 ## J3 Create a document @critical
 - Open New document

@@ -17,8 +17,11 @@ import { LoginPage } from "./pages/login.js";
 
 const rootRoute = createRootRoute({
   component: function Root() {
-    const pathname = useRouterState({ select: (state) => state.location.pathname });
-    if (pathname === "/login") return <Outlet />;
+    // The matched page, not the address: the address changes before the page does.
+    const signingIn = useRouterState({
+      select: (state) => state.matches.some((match) => match.routeId === "/login"),
+    });
+    if (signingIn) return <Outlet />;
     return <AppShell />;
   },
 });

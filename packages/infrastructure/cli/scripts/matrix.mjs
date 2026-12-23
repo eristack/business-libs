@@ -475,7 +475,7 @@ function runWebQa(appDir, webUrl, env, json, options = {}) {
   const args = options.listOnly
     ? ["test", "--list"]
     : options.crawlOnly
-      ? ["test", "qa/crawl.spec.ts"]
+      ? ["test", "qa/crawl.spec.ts", "qa/sign-in.spec.ts"]
       : ["test"];
   run(
     path.join(appDir, "apps/web"),

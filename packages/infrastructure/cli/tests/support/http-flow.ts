@@ -180,6 +180,12 @@ export async function runDocumentHttpFlow(
   const tokens = login.json as { accessToken?: string };
   if (!tokens.accessToken) fail("POST /auth/login did not return accessToken");
 
+  const signedOut = await requestJson(joinUrl(baseUrl, prefix, "/documents"), { host });
+  const refusal = signedOut.json as { error?: { code?: string } } | null;
+  if (signedOut.status !== 401 || refusal?.error?.code !== "MISSING_ACCESS_TOKEN") {
+    fail(`GET /documents without a token expected 401 MISSING_ACCESS_TOKEN, got ${signedOut.status}: ${signedOut.text.slice(0, 200)}`);
+  }
+
   const payload = {
     currency: "USD",
     customerId: "cust-1",

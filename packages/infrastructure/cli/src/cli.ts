@@ -325,6 +325,8 @@ export async function runCli(
 const entry = process.argv[1];
 if (entry && path.basename(entry).startsWith("cli.")) {
   void runCli(process.argv.slice(2)).then((code) => {
-    process.exit(code);
+    // process.exit() would cut off long output that a pipe has not read yet.
+    process.exitCode = code;
+    process.stdin.destroy();
   });
 }
