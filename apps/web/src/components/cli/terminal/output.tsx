@@ -38,8 +38,8 @@ export function OutputBlock({
           key={line.id}
           className={
             line.kind === "muted" || line.kind === "note"
-              ? "whitespace-pre-wrap break-all text-[color-mix(in_srgb,var(--specimen-fg)_55%,transparent)]"
-              : `whitespace-pre-wrap break-all ${lineClass(line.text)}`
+              ? "whitespace-pre-wrap [overflow-wrap:anywhere] text-[color-mix(in_srgb,var(--specimen-fg)_55%,transparent)]"
+              : `whitespace-pre-wrap [overflow-wrap:anywhere] ${lineClass(line.text)}`
           }
         >
           {line.text || " "}

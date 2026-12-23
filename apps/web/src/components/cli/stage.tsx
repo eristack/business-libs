@@ -58,19 +58,30 @@ export function Stage({ className }: { className?: string }) {
       }
     : {};
 
+  /** On a phone the tabs scroll sideways: keep the open one whole. Never scrolls the page. */
+  const tabs = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const list = tabs.current;
+    const tab = document.getElementById(`cli-tab-${view}`);
+    if (!list || !tab) return;
+    const left = tab.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+    list.scrollTo({ left: left - (list.clientWidth - tab.offsetWidth) / 2 });
+  }, [view]);
+
   const move = (event: React.KeyboardEvent) => {
     const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (step === 0) return;
     event.preventDefault();
     const next = VIEWS[(VIEWS.indexOf(view) + step + VIEWS.length) % VIEWS.length]!;
     open({ view: next });
-    document.getElementById(`cli-tab-${next}`)?.focus();
+    document.getElementById(`cli-tab-${next}`)?.focus({ preventScroll: true });
   };
 
   const needsApp = !app && view !== "picture";
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
       <div
+        ref={tabs}
         role="tablist"
         aria-label={t("stage.title")}
         onKeyDown={move}
@@ -90,7 +101,7 @@ export function Stage({ className }: { className?: string }) {
               tabIndex={on ? 0 : -1}
               onClick={() => open({ view: id })}
               className={cn(
-                "relative flex h-12 shrink-0 items-center gap-2 px-3 text-sm transition-colors duration-150",
+                "relative flex h-12 shrink-0 items-center gap-2 px-3 text-sm transition-colors duration-150 focus-visible:ring-inset focus-visible:ring-offset-0",
                 on ? "text-foreground" : "text-muted hover:text-foreground",
               )}
             >
