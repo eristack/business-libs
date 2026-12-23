@@ -1495,6 +1495,7 @@
       "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
       "subpaths": [
         ".",
+        "./child-delta",
         "./kit-helpers",
         "./schema"
       ],
@@ -3874,11 +3875,11 @@
   ],
   "stats": {
     "packages": 20,
-    "subpaths": 336,
+    "subpaths": 337,
     "docPages": 423,
     "skills": 127,
-    "mappedSpecifiers": 343,
-    "changesets": 6
+    "mappedSpecifiers": 344,
+    "changesets": 13
   },
   "mapping": [
     {
@@ -4420,6 +4421,11 @@
       "old": "@eristack/drizzle-kit-helpers",
       "new": "@eristack/drizzle/kit-helpers",
       "status": "port"
+    },
+    {
+      "old": "@eristack/drizzle/child-delta",
+      "new": "@eristack/drizzle/child-delta",
+      "status": "unchanged"
     },
     {
       "old": "@eristack/drizzle/schema",

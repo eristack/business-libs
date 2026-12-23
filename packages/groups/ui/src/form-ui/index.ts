@@ -10,3 +10,14 @@ export {
   type SearchableSelectOption,
   type SearchableSelectProps,
 } from "./searchable-select.js";
+export {
+  formatDecimalDisplay,
+  normalizeCurrencyAmountInput,
+  normalizeDecimalSeparators,
+  sanitizeNonNegativeDecimalDraft,
+  stripNegativeDecimalDraft,
+} from "./decimal-input.js";
+export type {
+  FormatDecimalDisplayOptions,
+  NormalizeCurrencyAmountOptions,
+} from "./decimal-input.js";

@@ -1,6 +1,15 @@
 export { createEpoch } from "./core/create-epoch.js";
 export { compareEpochs } from "./core/compare.js";
 export {
+  conditionalGet,
+  MASTER_CACHE_HEADERS,
+} from "./core/conditional-get.js";
+export type {
+  ConditionalGetHeaders,
+  ConditionalGetInput,
+  ConditionalGetResult,
+} from "./core/conditional-get.js";
+export {
   logEpochCachePolicy,
   withEpochStaleLogging,
   type EpochLogLevel,

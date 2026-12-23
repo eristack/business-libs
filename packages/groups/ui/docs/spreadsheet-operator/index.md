@@ -93,6 +93,7 @@ Click a cell → arrows move → type `9` starts editing with `9` → Enter comm
 | | `OperatorEffect` | `startEdit { seed? }` \| `commit { fieldKey? }` \| `cancel` — emitted on transitions |
 | | `getNextEditableAddress(grid, from, "up"\|"down"\|"left"\|"right"\|"next"\|"prev", config?)` | Pure navigation query (`null` when nowhere to go) |
 | | `reduceOperator`, `keyEventToAction`, `resolveConfig`, address helpers | Building blocks for custom shells |
+| | `createVersionedQueue`, `buildGridDescriptor`, `navKindFromCellKind` | Serial `expectedVersion` commits; column model → `GridDescriptor` |
 | `@eristack/ui/spreadsheet-operator/react` | `SpreadsheetScopeProvider { config?, onCommit?, deactivateOnOutsidePointerDown? }` | One operator per document tab; window keydown + outside-click deactivate |
 | | `SpreadsheetTable { descriptor, className? }` | `<table role="grid">` + click-to-activate + grid id context |
 | | `SpreadsheetNavCell { address }` | `<td role="gridcell">` with `data-active` / `data-editing` / `aria-selected` / roving `tabIndex` |

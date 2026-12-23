@@ -35,6 +35,8 @@ const { policy, current } = await epoch.resolveCachePolicy("orders", clientEpoch
 compareEpochs(clientEpoch, serverEpoch); // "use-cache" | "refetch"
 ```
 
+HTTP validators: `conditionalGet({ headers, epoch, scopes, body, extraHeaders })` — ETag is scope versions + hash of the **post-redaction** body; matching `If-None-Match` → 304; always `Vary: Authorization`. Pair with `MASTER_CACHE_HEADERS` for master-data GETs.
+
 Production: `@eristack/runtime/epoch/drizzle` — see `#epoch-adapters`.
 
 ## One epoch per aggregate (Query apps)

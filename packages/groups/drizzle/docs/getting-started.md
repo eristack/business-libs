@@ -65,9 +65,45 @@ registerCheck("database", async () => {
 - Call `openDrizzle` from `@eristack/access/jwt-auth`, `@eristack/runtime/epoch`, or other table packages.
 - Open a second pool inside adapters — inject `db` from the app compose root.
 
+## Child-row deltas
+
+`@eristack/drizzle/child-delta` diffs document child collections and writes only inserts, updates, and deletes. Equality ignores object key order. Parent+key writers compare keys as strings so `1` and `"1"` match.
+
+```ts
+import {
+  writeIdDelta,
+  writeParentKeyDelta,
+  writeSingletonDelta,
+} from "@eristack/drizzle/child-delta";
+
+await writeIdDelta(db, lines, previous.lines, next.lines);
+await writeParentKeyDelta(
+  db,
+  totals,
+  totals.parentId,
+  "parentId",
+  parentId,
+  totals.currency,
+  previous.totals,
+  next.totals,
+  (row) => String(row.currency),
+);
+await writeSingletonDelta(
+  db,
+  snapshot,
+  snapshot.parentId,
+  "parentId",
+  parentId,
+  previous.snapshot,
+  next.snapshot,
+);
+```
+
+`insertRows` / `insertRowsIgnore` batch at `WRITE_CHUNK` (100). Unchanged rows issue no SQL.
+
 ## Exports
 
-`openDrizzle`, `resolveAppDbDialect`, `redactDatabaseLocation`, and related option/result types.
+`openDrizzle`, `resolveAppDbDialect`, `redactDatabaseLocation`, and related option/result types. Child-delta: `sameRow`, `diffByKey`, `insertRows`, `insertRowsIgnore`, `writeIdDelta`, `writeParentKeyDelta`, `writeSingletonDelta`, `WRITE_CHUNK`.
 
 
 

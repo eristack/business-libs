@@ -55,6 +55,8 @@ const docNumber = createDocNumber({
 });
 ```
 
+Atomic allocation (Postgres production, SQLite tests): `createAtomicDocNumberIncrementer({ dialect, db, table })` — one `INSERT … ON CONFLICT DO UPDATE … RETURNING`. Seed after import: `raiseDocNumberSequence(options, { formatId, periodKey, scope? }, min)` (never lowers).
+
 ## Prisma
 
 Definitions: `schema/doc-number.schema.ts` → `eristack-schema generate` (do not edit `tables.generated.ts`).

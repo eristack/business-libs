@@ -4,7 +4,7 @@
 import type { KnowledgeCatalog } from "../types.js";
 
 export const catalog = {
-  "generatedAt": "f13b8f23f8e9fe5a",
+  "generatedAt": "cb80620f1c4417ac",
   "packages": [
     {
       "name": "@eristack/access",
@@ -456,6 +456,7 @@ export const catalog = {
       "description": "App-owned Drizzle boot (openDrizzle), schema spine helpers, and shared drizzle-kit config fragments for consumer monorepos",
       "slug": "drizzle",
       "adapters": [
+        "child-delta",
         "kit-helpers",
         "schema"
       ],
@@ -464,7 +465,7 @@ export const catalog = {
           "id": "drizzle-core",
           "name": "drizzle-core",
           "packageName": "@eristack/drizzle",
-          "description": "@eristack/drizzle app-owned boot: openDrizzle({ schema, migrationsFolder, pool }) → { db, dialect, location, close } with lazy better-sqlite3/pg, APP_DB_DIALECT or DATABASE_URL resolution, migrate per dialect, redacted Postgres URL for health. App calls once — Eristack table packages never open connections. @eristack/drizzle/schema: dialect column helpers + createEristackSpineTables (3ss B3 step 2).",
+          "description": "@eristack/drizzle app-owned boot: openDrizzle({ schema, migrationsFolder, pool }) → { db, dialect, location, close } with lazy better-sqlite3/pg, APP_DB_DIALECT or DATABASE_URL resolution, migrate per dialect, redacted Postgres URL for health. App calls once — Eristack table packages never open connections. @eristack/drizzle/schema: dialect column helpers + createEristackSpineTables (3ss B3 step 2). @eristack/drizzle/child-delta: sameRow / diffByKey / writeIdDelta / writeParentKeyDelta / writeSingletonDelta — persist only changed child rows.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/drizzle#drizzle-core"
         },
@@ -1050,7 +1051,7 @@ export const catalog = {
           "id": "data-grid-adapters",
           "name": "data-grid-adapters",
           "packageName": "@eristack/runtime",
-          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList, react-table useDataGridTable (@tanstack/react-table v9 manual server table). Use when wiring list HTTP/SQL/UI shells.",
+          "description": "@eristack/runtime/data-grid adapters: drizzle executeDrizzleList + columnsFromSource, prisma executePrismaList + columnsFromPrismaFields (app-owned models; decimal CAST raw path), buildDrizzleQuery, rest createDataGridListAction + {items,pageInfo,query}, express middleware, nest DataGridModule + ParseDataGridPipe, client createDataGridClient, react useDataGridController (draft/commit filter rows) + useDataGridList, validateRegisterRouteSearch (empty URL stays empty) + useRegisterDataGridSync / useLocalRegisterDataGridSync / useSyncGridQueryToUrl / useRouteSearchGridBoot with router adapter { search, navigate }, react-table useDataGridTable (@tanstack/react-table v9 manual server table). Use when wiring list HTTP/SQL/UI shells.",
           "type": "adapter",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-adapters"
         },
@@ -1058,7 +1059,7 @@ export const catalog = {
           "id": "data-grid-core",
           "name": "data-grid-core",
           "packageName": "@eristack/runtime",
-          "description": "Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts), decimal/money field types for string amount sort/filter without Number(), toSearch/fromSearch, advanced vs search modes, filter ops, multi-sort, offset/cursor pagination, applyInMemory. Use for dynamic list queries without HTTP or Drizzle.",
+          "description": "Pure @eristack/runtime/data-grid: createDataGrid, parse/serialize JSON search params (TanStack Router–aligned filters/sorts; register lists keep an empty URL empty via `validateRegisterRouteSearch` on `/react`), decimal/money field types for string amount sort/filter without Number(), toSearch/fromSearch, advanced vs search modes, filter ops, multi-sort, offset/cursor pagination, applyInMemory. Use for dynamic list queries without HTTP or Drizzle.",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/runtime#data-grid-core"
         },
@@ -1327,7 +1328,7 @@ export const catalog = {
           "id": "spreadsheet-operator-core",
           "name": "spreadsheet-operator-core",
           "packageName": "@eristack/ui",
-          "description": "@eristack/ui/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config) with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }), dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel, getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down, type-to-edit, arrows in edit move the caret. Use for in-browser grids with one active grid per scope; commit → qups patchLine in the app. Not xlsx export (spreadsheet-render) and not HTTP lists (data-grid).",
+          "description": "@eristack/ui/spreadsheet-operator headless Excel-like keyboard machine: createSpreadsheetOperator(config) with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }), dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel, getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down, type-to-edit, arrows in edit move the caret. Also createVersionedQueue (serial PATCH expectedVersion) and buildGridDescriptor(columns) + navKindFromCellKind. Use for in-browser grids with one active grid per scope; commit → qups patchLine in the app. Not xlsx export (spreadsheet-render) and not HTTP lists (data-grid).",
           "type": "core",
           "loadCommand": "pnpm dlx @tanstack/intent@latest load @eristack/ui#spreadsheet-operator-core"
         }

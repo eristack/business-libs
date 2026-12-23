@@ -56,7 +56,7 @@ function LinePricingFields() {
 ## Checklist
 
 1. Form state holds decimal strings / `YYYY-MM-DD`; never `Number()`.
-2. `MoneyInput` blur: `""` untouched; extra decimals rounded HALF_EVEN (or kept with `round: false`); `"1,250"`/`"abc"` throw — attach money validators so errors show before blur.
+2. `MoneyInput` blur: `""` untouched; extra decimals rounded HALF_EVEN (or kept with `round: false`); `"1,250"`/`"abc"` throw — attach money validators so errors show before blur. Locale drafts: `sanitizeNonNegativeDecimalDraft` while typing, `normalizeDecimalSeparators` (`"1.234,5"` and `"1234.5"` → `"1234.5"`), `formatDecimalDisplay` (id-ID / en-US, digit-safe), `normalizeCurrencyAmountInput` (Money parse + non-negative clamp).
 3. Currency change → re-normalise amounts with `Money.of(amount, newCurrency).amountString()`.
 4. Percent/date inputs don't normalise; validate on submit (`@eristack/primitives/percent`, `@eristack/primitives/timestamp/zod`).
 5. Style via `className` passthrough / `.erista-form-field*`; or use headless `useMoneyField` with shadcn `Input` for custom markup.

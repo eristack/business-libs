@@ -24,6 +24,8 @@ export { normalizeScope } from "./core/scope.js";
 export { parsePattern, padSequence } from "./core/tokens.js";
 export type { TokenNode } from "./core/tokens.js";
 export { periodKeyFor, datePartsFor, datePartsUtc } from "./core/period.js";
+export { maxSequenceByPeriod } from "./core/max-sequence.js";
+export type { MaxSequenceParse } from "./core/max-sequence.js";
 
 export type {
   AllocateNextInput,

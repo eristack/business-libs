@@ -5,7 +5,8 @@ description: >
   with registerGrid({ id, rowCount, colCount, cellAt → { kind editable|select|display|readonly, fieldKey } }),
   dispatch/handleKeyDown, state inactive → active → editing, effects startEdit/commit { fieldKey }/cancel,
   getNextEditableAddress. Defaults: Tab wraps, arrows stop at edges, Enter edits then commits and moves down,
-  type-to-edit, arrows in edit move the caret. Use for in-browser grids with one active grid per scope;
+  type-to-edit, arrows in edit move the caret. Also createVersionedQueue (serial PATCH expectedVersion)
+  and buildGridDescriptor(columns) + navKindFromCellKind. Use for in-browser grids with one active grid per scope;
   commit → qups patchLine in the app. Not xlsx export (spreadsheet-render) and not HTTP lists (data-grid).
 metadata:
   type: core
@@ -54,6 +55,7 @@ op.subscribe((state, effects) => { /* commit → read editor value → patchLine
 3. Put `fieldKey` on editable cells so `commit` can be routed without a column lookup.
 4. On `commit`, call `patchLine` / `applyPatch` with strings — never `Number()` in the grid.
 5. Test the machine in Node: `dispatch()` returns `{ state, effects }` synchronously.
+6. Build descriptors with `buildGridDescriptor({ id, rows, columns })`; persist commits through `createVersionedQueue` so `expectedVersion` stays current under fast entry.
 
 ## Do not
 

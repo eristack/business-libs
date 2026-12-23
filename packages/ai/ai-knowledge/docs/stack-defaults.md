@@ -53,6 +53,15 @@ For the full product architecture canon (pnpm monorepo, Express/Nest, Drizzle Po
 - Local/dev may use SQLite via Drizzle; production stays **pgsql**
 - One deployment serving several clients: use `@eristack/runtime/tenancy` (schema per tenant), not a `tenant_id` column on every table; on Vercel front it with the gateway so `{tenant}.domain/{app}` works (*recipe* `multi-tenant-workspaces`)
 
+## Helpers to use instead of hand-writing
+
+- Doc numbers under concurrency: `createAtomicDocNumberIncrementer` (`@eristack/business/doc-number/drizzle`); seed counters with `raiseDocNumberSequence` / `maxSequenceByPeriod`
+- Child rows of a document: `@eristack/drizzle/child-delta` (write only what changed), not delete-all and re-insert
+- List GETs with caching: `conditionalGet` from `@eristack/runtime/epoch` (hash the post-redaction body)
+- Money inputs in id-ID or mixed `.` `,`: `@eristack/ui/form-ui` decimal draft helpers, never `Number()`
+- Registers that restore filters per tab: `@eristack/runtime/data-grid/react` URL sync hooks
+- Fast keyboard grids that PATCH with `expectedVersion`: `createVersionedQueue` from `@eristack/ui/spreadsheet-operator`
+
 ## Browser QA
 
 - Web apps ship a `qa/` Playwright suite from `@eristack/qa/playwright`: `defineQaConfig` for config, the guard that fails any test on console errors, page errors and 5xx, `loginSetup` for the signed-in state, and `crawl` as the smoke test (*recipe* `qa-web-app`)

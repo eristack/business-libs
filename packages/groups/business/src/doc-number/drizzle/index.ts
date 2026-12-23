@@ -30,4 +30,10 @@ export type { CreateDrizzleFormatStoreOptions } from "./format-store.js";
 export { createDrizzleSequenceStore } from "./sequence-store.js";
 export type { CreateDrizzleSequenceStoreOptions } from "./sequence-store.js";
 
+export {
+  createAtomicDocNumberIncrementer,
+  raiseDocNumberSequence,
+} from "./atomic-incrementer.js";
+export type { CreateAtomicDocNumberIncrementerOptions } from "./atomic-incrementer.js";
+
 export type { DrizzleDialect, DrizzleLikeDb } from "./types.js";
