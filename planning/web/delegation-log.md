@@ -168,6 +168,10 @@ Total for the schema work (runs through 44, 23 runs): in 2,262,374 / out 476,430
 | 70 | cli run 16 | in 195,423 / out 40,350 |
 | 71 | cli run 19: explain, doctor | in 174,845 / out 46,947 |
 | 72 | cli run 20: add | in 205,839 / out 53,132 |
+| 73 | /cli page: files tab | in 207,119 / out 75,214 |
+| 74 | /cli page: database and API tabs | in 540,396 / out 55,117 |
+| 75 | /cli page: terminal tab | in 233,443 / out 73,936 |
+| 76 | /cli page: add, doctor, standards, agents | in 214,321 / out 64,850 |
 
 Claude review of 45: a failing `close()` during an idle sweep or LRU eviction would have failed an unrelated `get` (and could leave a closed handle cached), `closeAll` stopped at the first close error, an empty signing secret was accepted, and `provision` proceeded on a tenant being deleted. All fixed by Claude with regression tests (55 tests).
 
